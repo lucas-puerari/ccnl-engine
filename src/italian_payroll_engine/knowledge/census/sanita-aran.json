@@ -1957,11 +1957,14 @@
         "section": "Art. 22 c. 13"
       },
       "discriminant": "assignment_revocation_lower_areas",
-      "rule": "ccnl/sanita-aran:salary_preservation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "salary_preservation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "After qualified 15-year service and reorganization without a new assignment, pay one area DEP as a nonabsorbable personal amount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_revoked_lower_area_assignment_adds_one_protected_differential[operator]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_revoked_lower_area_assignment_adds_one_protected_differential[assistant]"
+      ],
+      "remediation": "PDF p. 33: after certified reorganization without reassignment, 15 continuous assignment years and qualifying ratings, pay one nonabsorbable area DEP."
     },
     {
       "id": "salary_preservation_interarea_progression",

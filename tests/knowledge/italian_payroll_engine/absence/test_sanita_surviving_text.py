@@ -121,6 +121,32 @@ def test_mobility_keeps_imported_leave_without_cashout() -> None:
     assert gross_before_public_tfr(result) == Decimal("2298.21")
 
 
+@pytest.mark.parametrize(
+    ("level", "ordinary", "protected"),
+    [("OPERATORI", "1822.95", "1884.49"), ("ASSISTENTI", "2004.14", "2081.06")],
+    ids=["operator", "assistant"],
+)
+def test_revoked_lower_area_assignment_adds_one_protected_differential(
+    level: str, ordinary: str, protected: str
+) -> None:
+    """Art. 22 c. 13 p. 33 and Table E p. 167: use 800/13 or 1,000/13.
+
+    March: 1,795.45 + 17.95 + 9.55 + 61.54 for an operator;
+    1,913.48 + 19.13 + 71.53 + 76.92 for an assistant.
+    A later EUR 40 progression does not absorb either personal amount.
+    """
+    roles = frozenset({"reorganization_without_assignment"})
+    initial = sanita_run(3, level=level, roles=frozenset())
+    retained = sanita_run(3, level=level, roles=roles)
+    increased = sanita_run(
+        3, level=level, roles=roles, elements=(IndividualElement("dep", Decimal(40)),)
+    )
+
+    assert gross_before_public_tfr(initial) == Decimal(ordinary)
+    assert gross_before_public_tfr(retained) == Decimal(protected)
+    assert gross_before_public_tfr(increased) == Decimal(protected) + 40
+
+
 def test_same_area_profile_replaces_allowances_but_keeps_differential() -> None:
     """Art. 18 c. 3 p. 29: replace EUR 123.94 by 51.97, keep EUR 92.31 DEP."""
     differential = IndividualElement("dep", Decimal("92.31"))

@@ -761,6 +761,75 @@
       },
       "fixed_allowances": [
         {
+          "code": "REORGANIZATION_PERSONAL_PAY",
+          "description": "Nonabsorbable personal pay after certified assignment loss",
+          "role": "reorganization_without_assignment",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "61.54",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "51",
+                    "section": "Art. 31 c. 13",
+                    "quote": "pari al valore di un differenziale dell’area"
+                  },
+                  "transformation": "The first assignment framework already provided the same personal pay. Operators: EUR 800/13 from Table E, PDF p. 167.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T09:28:03+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "61.54"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "33",
+              "section": "Art. 22 c. 13",
+              "quote": "non riassorbibile di importo pari al valore di un differenziale"
+            },
+            "transformation": "Operators receive one nonabsorbable personal amount equal to the area differential, EUR 800 over 13 payments (2019-2021 Table E, PDF p. 167). Declare the role only after certified reorganization with no new assignment, fifteen continuous years of qualifying assignments and the required positive evaluations. The supplement is separate from acquired differentials.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:25:43+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            }
+          }
+        },
+        {
           "code": "IND_SPECIFICITA_INFERMIERISTICA",
           "description": "Indennità di specificità infermieristica (Art. 104 CCNL 2.11.2022, Art. 65 CCNL 27.10.2025)",
           "monthly": {
@@ -1652,6 +1721,75 @@
         ]
       },
       "fixed_allowances": [
+        {
+          "code": "REORGANIZATION_PERSONAL_PAY",
+          "description": "Nonabsorbable personal pay after certified assignment loss",
+          "role": "reorganization_without_assignment",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "76.92",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "51",
+                    "section": "Art. 31 c. 13",
+                    "quote": "pari al valore di un differenziale dell’area"
+                  },
+                  "transformation": "The original assignment framework had the same guarantee. Assistants: EUR 1,000/13 from Table E, PDF p. 167.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T09:28:03+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "76.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "33",
+              "section": "Art. 22 c. 13",
+              "quote": "non riassorbibile di importo pari al valore di un differenziale"
+            },
+            "transformation": "Assistants retain one separate personal amount of EUR 1,000 over 13 payments (2019-2021 Table E, PDF p. 167). Certify the role only for an eligible reorganization without a replacement assignment. All levels of earlier assignments count toward fifteen continuous years; use the last two available ratings if absence precluded a rating in one of the last two years.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:25:43+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            }
+          }
+        },
         {
           "code": "IND_SPECIFICITA_INFERMIERISTICA",
           "description": "Indennità di specificità infermieristica (Art. 104 CCNL 2.11.2022, Art. 65 CCNL 27.10.2025)",
@@ -5834,7 +5972,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "bab49e2c0381671a4ad02087a13e6b7b229ab12c3f11fb9a6a64b5011f5339a6",
+    "source_hash": "06233d96985eb5129aa0478e19ffe2b70e29ac91f9b36f44ee00c41f6e786cd6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
