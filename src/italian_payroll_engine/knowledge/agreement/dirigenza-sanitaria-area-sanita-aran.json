@@ -2264,7 +2264,8 @@
               "effective_from": "2024-02-01"
             },
             "transformation": "Divide by twelve. Keep the inspector role through the last month of eligible duties; omit starting the following month."
-          }
+          },
+          "indemnity_relevant": false
         },
         {
           "code": "IND_RISCHIO_RADIOLOGICO_SPECIALISTA",
@@ -2560,6 +2561,10 @@
       {
         "kind": "info",
         "text": "State only authorised turns. ShiftWorkEvent.service ordinary_guard or emergency_guard prices guards within working hours; do not enter Art. 77 ordinary supplements for the same turn. additional_guard is a distinct authorised night turn. additional_service takes actual hours, not the guard count; a locally authorised total can be entered instead of the national hourly rate. State appropriate radiology or judicial-police role eligibility; the worker does not receive two radiology allowances."
+      },
+      {
+        "kind": "info",
+        "text": "For vertical reduced hours, state the actual WorkPattern and the full-time rota so only the scheduled-day share of the leave accrues. For the entry entitlement state recognised service across public employers. Exit cashout requires affirmative eligibility; the stored exit rate is not a reconstruction of a different vintage of unused leave."
       }
     ]
   },
@@ -2569,7 +2574,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "d908d2b39f83d6bb0a7c689e01081e0ed5017f9d51a10ed9804a0cd44a31a798",
+    "source_hash": "e4baa4abedff59eb97cf15e3321459100e49dbeb6af03202301355f76252b89f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3618,6 +3623,100 @@
           "verification_status": "unverified",
           "effective_from": "2026-03-01"
         }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "32",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "30"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "32"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "title": "CCNL Area Sanità 2022–2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "13",
+              "section": "Art. 9(3-4)",
+              "quote": "la durata delle ferie è di 32 giorni lavorativi."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:42:20+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-28"
+            },
+            "transformation": "Use 30 working days for the first 36 months of public service on a six-day rota; otherwise 32. Include recognised prior public service under Art. 9(4), PDF p. 14."
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-ccnl-area-sanita-2022-2024",
+              "title": "CCNL Area Sanità 2022–2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+              "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+            },
+            "page": "14",
+            "section": "Art. 9(7)",
+            "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T04:42:20+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-28"
+          },
+          "transformation": "Give one twelfth to a month with at least sixteen calendar days of service. Apply the public-service tier also to fixed term (Art. 85(1)(a), signed 23 January 2024, PDF p. 120)."
+        }
+      },
+      "vertical_week_prorated": true,
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": false,
+        "requires_cashout_eligibility": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-ccnl-area-sanita-2022-2024",
+              "title": "CCNL Area Sanità 2022–2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+              "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+            },
+            "page": "15",
+            "section": "Art. 9(12)",
+            "quote": "Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo all’atto della cessazione del rapporto di lavoro,"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T04:42:20+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-28"
+          },
+          "transformation": "Pay only certified eligible leave at exit. Use the individual remuneration referenced by Art. 9(1) over 26 (Art. 59(3), signed 23 January 2024, PDF p. 96). For prior-year balances the clause refers to the missed year; the existing exit reader values the balance at the exit-period rate."
+        }
       }
     },
     "sickness_rules": {
@@ -3821,6 +3920,34 @@
           "verified_by": "claude-opus-5-5",
           "verified_at": "2026-11-01T12:51:22Z",
           "verification_status": "verified"
+        }
+      },
+      "fixed_term_contract_notice": {
+        "contract_days": 15,
+        "maximum_days": 30,
+        "resignation_divisor": 2,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-area-sanita-2019-2021",
+              "title": "CCNL Area Sanità 2019–2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+              "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+            },
+            "page": "122",
+            "section": "Art. 85(4)",
+            "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T04:44:15+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-01-24"
+          },
+          "transformation": "Use agreed duration, not elapsed service, for qualifying early termination. Cap at 30 days; halve and round up for resignation."
         }
       }
     },

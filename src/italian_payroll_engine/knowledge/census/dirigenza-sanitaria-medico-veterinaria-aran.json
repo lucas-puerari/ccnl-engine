@@ -77,11 +77,14 @@
         "section": "Art. 9 c. 12"
       },
       "discriminant": "cashout_termination",
-      "rule": "No executable bundle field for Art. 9 c. 12 (annual_leave_cashout_termination); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.leave_rules.termination",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 9 c. 12 (annual_leave_cashout_termination) with 'Le ferie maturate e non godute per esigenze di servizio sono monetizzabili solo', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_eligible_leave_is_cashed_out_at_exit[True-dirigenza-sanitaria-medico-veterinaria-aran-404.94]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_eligible_leave_is_cashed_out_at_exit[False-dirigenza-sanitaria-medico-veterinaria-aran-404.94]"
+      ],
+      "remediation": "At exit pay EUR 404.94 for the eligible unused March entitlement; do not pay if certification is negative."
     },
     {
       "id": "annual_leave_five_days",
@@ -92,11 +95,13 @@
         "section": "Art. 9 cc. 1-4"
       },
       "discriminant": "five_days",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.leave_rules",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has 26/28 days based on seniority, whereas Art. 9 specifies 28/32 days by five-/six-day working week; correct the schedule before testing. Add an exact CCNL/clause pytest case after correction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[5-36-28-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Credit 28 annual working days on the five-day rota after the first three years of recognised public service."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -107,11 +112,14 @@
         "section": "Art. 87 c. 9"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No executable bundle field for Art. 87 c. 9 (annual_leave_part_time_vertical); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.leave_rules.vertical_week_prorated",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 87 c. 9 (annual_leave_part_time_vertical) with \"soppresse proporzionato alle giornate di lavoro prestate nell'anno.\", its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_vertical_part_time_reduces_days[vertical-dirigenza-sanitaria-medico-veterinaria-aran]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_vertical_part_time_reduces_days[horizontal-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Use the working-day fraction for vertical part time; the same weekly hours spread across five days do not reduce annual days."
     },
     {
       "id": "annual_leave_six_days",
@@ -122,11 +130,13 @@
         "section": "Art. 9 cc. 1-4"
       },
       "discriminant": "six_days",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.leave_rules",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has 26/28 days based on seniority, whereas Art. 9 specifies 28/32 days by five-/six-day working week; correct the schedule before testing. Add an exact CCNL/clause pytest case after correction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[6-36-32-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Switch to 32 annual working days on the six-day rota after the entry period."
     },
     {
       "id": "annual_leave_unpaid_sickness_exception",
@@ -1724,11 +1734,14 @@
         "section": "Art. 20 c. 8"
       },
       "discriminant": "death_or_disability",
-      "rule": "No executable bundle field for Art. 20 c. 8 (termination_notice_death_or_disability); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 20 c. 8 (termination_notice_death_or_disability) with \"l'Azienda o Ente corrisponde agli aventi diritto l'indennità sostitutiva del preavviso\", its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[death-dirigenza-sanitaria-medico-veterinaria-aran-4859.33]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[incapacity-dirigenza-sanitaria-medico-veterinaria-aran-4859.33]"
+      ],
+      "remediation": "Pay the employer notice band to the beneficiaries after death or for termination on certified permanent incapacity."
     },
     {
       "id": "termination_notice_employer",
@@ -1739,11 +1752,13 @@
         "section": "Art. 20 c. 1"
       },
       "discriminant": "employer",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands[0:9]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_the_indemnity_has_the_ratei[dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Use the first employer band of eight months for a March dismissal with under two years of service."
     },
     {
       "id": "termination_notice_fixed_term",
@@ -1754,11 +1769,15 @@
         "section": "Art. 85 c. 4"
       },
       "discriminant": "fixed_term",
-      "rule": "No executable bundle field for Art. 85 c. 4 (termination_notice_fixed_term); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.fixed_term_contract_notice",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 85 c. 4 (termination_notice_fixed_term) with 'il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[dismissal-60-4-dirigenza-sanitaria-medico-veterinaria-aran-4859.33]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[resignation-60-2-dirigenza-sanitaria-medico-veterinaria-aran-4859.33]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[dismissal-580-30-dirigenza-sanitaria-medico-veterinaria-aran-4859.33]"
+      ],
+      "remediation": "Use one notice day per fifteen contracted days, cap at thirty, and round up the half notice owed on resignation."
     },
     {
       "id": "termination_notice_resignation",
@@ -1769,11 +1788,13 @@
         "section": "Art. 20 c. 2"
       },
       "discriminant": "resignation",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands[9]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#work_rules.notice.bands[9]",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[resignation-dirigenza-sanitaria-medico-veterinaria-aran-4859.33]"
+      ],
+      "remediation": "Withhold the three-month recurring-pay equivalent if the resigning manager owes the entire notice period."
     },
     {
       "id": "termination_tfr_new_salary_effect",

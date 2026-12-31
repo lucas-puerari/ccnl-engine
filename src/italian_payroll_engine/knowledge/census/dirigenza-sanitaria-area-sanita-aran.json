@@ -45,11 +45,14 @@
         "section": "Art. 9(4)"
       },
       "discriminant": "first_three_years",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.entitlement_tiers[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "26 days for a five-day rota are encoded; the quoted 30-day six-day rota is missing. Add the six-day tier and a collected CCNL-specific test for both rotas."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[5-35-26-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[6-35-30-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Credit 26 or 30 annual days in the entry tier using recognised public service, not just this employer’s hire date."
     },
     {
       "id": "annual_leave_five_days",
@@ -60,11 +63,13 @@
         "section": "Art. 9(2)"
       },
       "discriminant": "five_days",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.default_annual_days; work_rules.leave_rules.entitlement_tiers[1]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[5-36-28-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Credit 28 annual working days on the five-day rota after the first three years of recognised public service."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -75,11 +80,14 @@
         "section": "Art. 85(1)(a)"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_first_fixed_term_month[16-26-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_first_fixed_term_month[17-0-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Credit a fixed-term March from the 16th with 26/12 days; a March starting on the 17th has only fifteen days of service."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -90,11 +98,14 @@
         "section": "Art. 87(9)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.vertical_week_prorated",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_vertical_part_time_reduces_days[vertical-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_vertical_part_time_reduces_days[horizontal-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Use the working-day fraction for vertical part time; the same weekly hours spread across five days do not reduce annual days."
     },
     {
       "id": "annual_leave_six_days",
@@ -105,11 +116,13 @@
         "section": "Art. 9(3)"
       },
       "discriminant": "six_days",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[6-36-32-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Switch to 32 annual working days on the six-day rota after the entry period."
     },
     {
       "id": "annual_leave_termination_cashout",
@@ -120,11 +133,14 @@
         "section": "Art. 9(12)"
       },
       "discriminant": "termination_cashout",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_eligible_leave_is_cashed_out_at_exit[True-dirigenza-sanitaria-area-sanita-aran-348.01]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_eligible_leave_is_cashed_out_at_exit[False-dirigenza-sanitaria-area-sanita-aran-348.01]"
+      ],
+      "remediation": "At exit pay EUR 348.01 for the eligible unused March entitlement; do not pay if certification is negative."
     },
     {
       "id": "base_salary_ordinary",
@@ -1352,11 +1368,14 @@
         "section": "Art. 20(8)"
       },
       "discriminant": "death_or_disability",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[death-dirigenza-sanitaria-area-sanita-aran-4176.12]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[incapacity-dirigenza-sanitaria-area-sanita-aran-4176.12]"
+      ],
+      "remediation": "Pay the employer notice band to the beneficiaries after death or for termination on certified permanent incapacity."
     },
     {
       "id": "termination_notice_employer",
@@ -1386,11 +1405,15 @@
         "section": "Art. 85(4)"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.fixed_term_contract_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[dismissal-60-4-dirigenza-sanitaria-area-sanita-aran-4176.12]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[resignation-60-2-dirigenza-sanitaria-area-sanita-aran-4176.12]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[dismissal-580-30-dirigenza-sanitaria-area-sanita-aran-4176.12]"
+      ],
+      "remediation": "Use one notice day per fifteen contracted days, cap at thirty, and round up the half notice owed on resignation."
     },
     {
       "id": "termination_notice_pay_basis",
@@ -1401,11 +1424,13 @@
         "section": "Art. 20(9)"
       },
       "discriminant": "pay_basis",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_the_indemnity_has_the_ratei[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Use individual pay including exclusivity and the ongoing advance plus the recurring thirteenth-month share for the notice indemnity."
     },
     {
       "id": "termination_notice_resignation",
@@ -1418,9 +1443,11 @@
       "discriminant": "resignation",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.bands[9]",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[resignation-dirigenza-sanitaria-area-sanita-aran-4176.12]"
+      ],
+      "remediation": "Withhold the three-month recurring-pay equivalent if the resigning manager owes the entire notice period."
     },
     {
       "id": "termination_tfr_reinstated_pensioner",
