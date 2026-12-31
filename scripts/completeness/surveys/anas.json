@@ -18,6 +18,12 @@
       "sha256": "b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804",
       "version": "CCNL Gruppo ANAS 2025-2027, riproduzione FIT-CISL",
       "signed_on": "2025-12-18"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+      "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4",
+      "version": "Protocol of 14 February 1997 in the coordinated 2006-2009 CCNL",
+      "signed_on": "1997-02-14"
     }
   ],
   "institutes": [
@@ -1207,6 +1213,28 @@
       "quote": "A:euro 258,23;",
       "requirement_ids": [
         "zone_allowance_qualified_roles"
+      ]
+    },
+    {
+      "id": "cash_handling",
+      "variant": "protocol_point_3",
+      "clause": "Protocol point 3",
+      "text": 3,
+      "page": 121,
+      "quote": "in ₤ 39.000 mensili.",
+      "requirement_ids": [
+        "cash_handling_protocol_point_3"
+      ]
+    },
+    {
+      "id": "risk_allowance",
+      "variant": "protocol_point_3",
+      "clause": "Protocol point 3",
+      "text": 3,
+      "page": 121,
+      "quote": "₤ 2.400 al giorno per le giornate di effettiva presenza, infortunio sul lavoro, malattie derivanti da infortunio e malattie professionali.",
+      "requirement_ids": [
+        "risk_allowance_protocol_point_3"
       ]
     }
   ],

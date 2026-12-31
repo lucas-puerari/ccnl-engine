@@ -284,6 +284,7 @@ def build_context(
             request.presence_days,
             request.site_presence_days,
             ferie_days_taken(request.events),
+            eligible_days=request.allowance_eligible_days,
             tabellare=full_time.base,
             week_days=request.full_time_week_days,
             duty_days=request.cash_duty_days,

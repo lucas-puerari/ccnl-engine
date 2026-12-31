@@ -120,6 +120,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "measured_hours": "HomeWorkFacts.measured_hours",
     "work_province": "PeriodFacts.work_province",
     "site_presence_days": "PeriodFacts.site_presence_days",
+    "allowance_eligible_days": "PeriodFacts.allowance_eligible_days",
     "other_employers": "InpsBaseYtd.other_employers",
     "other_employers_additional_ivs": "InpsBaseYtd.other_employers_additional_ivs",
     "own_income": "Dependent.own_income",

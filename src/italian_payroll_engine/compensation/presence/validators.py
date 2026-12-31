@@ -49,6 +49,11 @@ def presence_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         ("presence_days", "work") if request.presence_days is None else None,
         ("cash_duty_days", "duty") if request.cash_duty_days is None else None,
         (
+            ("allowance_eligible_days", "eligible")
+            if request.allowance_eligible_days is None
+            else None
+        ),
+        (
             ("site_presence_days", "site")
             if request.site_presence_days is None
             else None

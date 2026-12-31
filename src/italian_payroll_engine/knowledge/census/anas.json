@@ -250,12 +250,14 @@
         "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
         "section": "Art. 108"
       },
-      "discriminant": "protocol_1997",
-      "rule": "ccnl/anas:cash_handling",
+      "discriminant": "continuing formal cash-handling duty",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/anas.json#/levels/0/fixed_allowances/1",
       "calculation": "cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Obtain signed 14 February 1997 protocol and implement cash handling allowance. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[cash]"
+      ],
+      "remediation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base."
     },
     {
       "id": "compensatory_rest_holiday_or_overtime",
@@ -1116,12 +1118,14 @@
         "document_id": "www-stradeanas-it-sites-default-files-azienda-lavora-con-noi-ccnl-2025-2027-pdf",
         "section": "Art. 108"
       },
-      "discriminant": "protocol_1997",
-      "rule": "ccnl/anas:risk_allowance",
+      "discriminant": "continuing risk duty and PeriodFacts.allowance_eligible_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/anas.json#/parameters/daily_presence_allowances/0",
       "calculation": "risk_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Obtain signed 14 February 1997 protocol for rates and eligibility. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[risk]"
+      ],
+      "remediation": "Historical rate, with no later amount found. Convert ITL 2400 at 1936.27 ITL/EUR and round to EUR 1.24 per day. The continuing risk duty role excludes occasional work. The caller counts days of presence, work injury, and illness from injury or occupational disease once each under PeriodFacts.allowance_eligible_days. A missing count is reported, not inferred from ordinary attendance."
     },
     {
       "id": "seniority_apprentice_period",
@@ -1637,6 +1641,40 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay zone allowance 258.23/206.58/154.94 by level for qualifying role and area plus 112/128 meal flat sum. Implement the missing ANAS bundle value and engine path, then collect a clause-specific ANAS pytest test."
+    },
+    {
+      "id": "risk_allowance_protocol_point_3",
+      "institute": "risk_allowance",
+      "variant": "protocol_point_3",
+      "source": {
+        "document_id": "cnel-1291",
+        "section": "Protocol point 3, printed p. 121"
+      },
+      "discriminant": "continuing risk duty and PeriodFacts.allowance_eligible_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/anas.json#/parameters/daily_presence_allowances/0",
+      "calculation": "risk_allowance",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[risk]"
+      ],
+      "remediation": "Historical rate, with no later amount found. Convert ITL 2400 at 1936.27 ITL/EUR and round to EUR 1.24 per day. The continuing risk duty role excludes occasional work. The caller counts days of presence, work injury, and illness from injury or occupational disease once each under PeriodFacts.allowance_eligible_days. A missing count is reported, not inferred from ordinary attendance."
+    },
+    {
+      "id": "cash_handling_protocol_point_3",
+      "institute": "cash_handling",
+      "variant": "protocol_point_3",
+      "source": {
+        "document_id": "cnel-1291",
+        "section": "Protocol point 3, printed p. 121"
+      },
+      "discriminant": "continuing formal cash-handling duty",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/anas.json#/levels/0/fixed_allowances/1",
+      "calculation": "cash_handling",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/presence/test_anas_allowances.py::test_protocol_pay[cash]"
+      ],
+      "remediation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base."
     }
   ]
 }

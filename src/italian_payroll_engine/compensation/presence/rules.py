@@ -40,6 +40,7 @@ def add_daily_presence(
     site_days: int | None,
     ferie_days: Decimal = Decimal(0),
     *,
+    eligible_days: int | None = None,
     tabellare: Decimal = Decimal(0),
     week_days: int | None = None,
     duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None,
@@ -72,7 +73,8 @@ def add_daily_presence(
                 msg = f"incompatible daily presence roles in {group}"
                 raise InvalidInputError(msg, feature="presence_allowances")
             groups.add(group)
-        paid = _paid_fraction(rule, as_of, work_days, site_days, ferie_days, duty_days)
+        days = {"work": work_days, "site": site_days, "eligible": eligible_days}
+        paid = _paid_fraction(rule, as_of, days[rule.day_kind], ferie_days, duty_days)
         if paid is None:
             continue
         allowance = Allowance(
@@ -110,8 +112,7 @@ def _eligible(
 def _paid_fraction(
     rule: DailyPresenceAllowance,
     day: date,
-    work_days: int | None,
-    site_days: int | None,
+    days: int | None,
     ferie_days: Decimal,
     duty_days: tuple[tuple[Decimal, Decimal], ...] | None,
 ) -> Decimal | None:
@@ -122,7 +123,7 @@ def _paid_fraction(
     """
     if rule.duty_floor is not None:
         return _duty_share(rule, duty_days)
-    return _paid_days(rule, day, work_days, site_days, ferie_days)
+    return _paid_days(rule, day, days, ferie_days)
 
 
 def _duty_share(
@@ -151,8 +152,7 @@ def _duty_share(
 def _paid_days(
     rule: DailyPresenceAllowance,
     as_of: date,
-    work_days: int | None,
-    site_days: int | None,
+    days: int | None,
     ferie_days: Decimal,
 ) -> Decimal | None:
     """Return the days ``rule`` pays in the month.
@@ -161,7 +161,6 @@ def _paid_days(
         The counted days of its kind, plus the ferie when the rule pays
         them on ``as_of``; ``None`` when neither is known to be due.
     """
-    days = work_days if rule.day_kind == "work" else site_days
     ferie = (
         ferie_days if rule.ferie_from is not None and rule.ferie_from <= as_of else None
     )

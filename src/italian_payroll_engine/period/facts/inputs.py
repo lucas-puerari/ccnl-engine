@@ -153,6 +153,8 @@ class PeriodFacts:
         presence_days: Days actually present at work in this month, for a home
             worker the days paid; ``None`` means not supplied, zero means no
             qualifying days.
+        allowance_eligible_days: Days qualifying under a daily allowance that may
+            count specified absences; ``None`` means unknown and zero means none.
         site_presence_days: Those of them at the contractual work site; ``None``
             means not supplied.
         cash_duty_days: Employer-certified pairs of cash-desk hours and scheduled
@@ -220,6 +222,7 @@ class PeriodFacts:
     piecework_hourly_average: Decimal | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
+    allowance_eligible_days: int | None = None
     cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
     holidays_as_permit: tuple[str, ...] = ()
     weekly_rest_days: frozenset[date] | None = None
@@ -318,7 +321,10 @@ class PeriodFacts:
             hours = tuple_of(self.earlier_ordinary_hours, path, _hours, feature=feature)
             object.__setattr__(self, "earlier_ordinary_hours", hours)
         validate_presence_days(
-            self.presence_days, self.site_presence_days, owner="PeriodFacts"
+            self.presence_days,
+            self.site_presence_days,
+            owner="PeriodFacts",
+            eligible_days=self.allowance_eligible_days,
         )
         validate_duty_days(self.cash_duty_days, owner="PeriodFacts")
         most_of = {
