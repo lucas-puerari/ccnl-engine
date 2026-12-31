@@ -12,6 +12,12 @@
       "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722",
       "version": "CCNL Comparto Sanità 2019-2021",
       "signed_on": "2022-11-02"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+      "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e",
+      "version": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+      "signed_on": "2024-02-21"
     }
   ],
   "institutes": [
@@ -1466,6 +1472,83 @@
       "requirement_ids": [
         "workplace_injury_full_pay"
       ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "research_classification_transition",
+      "clause": "Art. 16 c. 2",
+      "text": 2,
+      "page": 25,
+      "quote": "mantenuto a titolo di differenziale economico di professionalità",
+      "requirement_ids": [
+        "base_salary_research_classification_transition"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "research_assignment_eligibility",
+      "clause": "Arts. 5 c. 12 b and 13 c. 3",
+      "text": 2,
+      "page": 13,
+      "quote": "che rimane erogabile solo ai collaboratori professionali con incarico di base",
+      "requirement_ids": [
+        "overtime_research_assignment_eligibility"
+      ]
+    },
+    {
+      "id": "performance_bonus",
+      "variant": "research_award",
+      "clause": "Art. 17 c. 2 d",
+      "text": 2,
+      "page": 26,
+      "quote": "a titolo di compenso correlato alla performance",
+      "requirement_ids": [
+        "performance_bonus_research_award"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "research_assignment_guarantee",
+      "clause": "Art. 5 cc. 7-9 and Art. 6 cc. 8-10",
+      "text": 2,
+      "page": 11,
+      "quote": "almeno pari alla parte fissa del precedente incarico",
+      "requirement_ids": [
+        "position_allowance_research_assignment_guarantee"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "research_collaborator",
+      "clause": "Art. 5 cc. 11-13",
+      "text": 2,
+      "page": 12,
+      "quote": "Complessità base 1.000 ---",
+      "requirement_ids": [
+        "position_allowance_research_collaborator"
+      ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "researcher",
+      "clause": "Art. 6 cc. 11-13",
+      "text": 2,
+      "page": 17,
+      "quote": "Base 1.200 4.600",
+      "requirement_ids": [
+        "position_allowance_researcher"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "research_collaborator_selective_differential",
+      "clause": "Art. 4 c. 2",
+      "text": 2,
+      "page": 7,
+      "quote": "con riferimento all’area dei professionisti della salute e dei funzionari",
+      "requirement_ids": [
+        "seniority_research_collaborator_selective_differential"
+      ]
     }
   ],
   "exclusions": [
@@ -1631,5 +1714,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "The two signed texts are locally available and the 2019-2021 article index is reconciled in part. The 21 May 2018 text, earlier carry-forward texts and the 21 February 2024 research section were not found locally; residual articles and annexes are not verified."
+  "perimeter_reason": "The signed CNEL research sections are now available. The compartment article-by-article reconciliation and older carry-forward texts remain open."
 }

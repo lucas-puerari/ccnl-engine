@@ -403,11 +403,14 @@
         "section": "Tabella 2b"
       },
       "discriminant": "research_profiles",
-      "rule": "ccnl/sanita-aran:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Table 2b, PDF p. 107: salary rates are readable; the 21 February 2024 research section governing their payroll is NOT FOUND."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[collaborator]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[researcher]"
+      ],
+      "remediation": "Price both research profiles from Table 2b, independently of the ordinary compartment classification."
     },
     {
       "id": "biological_rest_radiation_exposed",
@@ -2278,6 +2281,123 @@
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_an_injury_keeps_the_whole_pay"
       ],
       "remediation": "Recheck art. 42 c. 1 (PDF p. 62). The 18 months of the comporto of the injury are not checked."
+    },
+    {
+      "id": "base_salary_research_classification_transition",
+      "institute": "base_salary",
+      "variant": "research_classification_transition",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 16 c. 2"
+      },
+      "discriminant": "research_classification_transition",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map legacy researcher bands to their assigned function and preserve the collaborator’s pre-2024 acquired band separately."
+    },
+    {
+      "id": "overtime_research_assignment_eligibility",
+      "institute": "overtime",
+      "variant": "research_assignment_eligibility",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Arts. 5 c. 12 b and 13 c. 3"
+      },
+      "discriminant": "research_assignment_eligibility",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-base]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[researcher]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-medium]"
+      ],
+      "remediation": "Pay overtime only for basic research support assignments, including awarded differentials in the hourly base."
+    },
+    {
+      "id": "performance_bonus_research_award",
+      "institute": "performance_bonus",
+      "variant": "research_award",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 17 c. 2 d"
+      },
+      "discriminant": "research_award",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Accept the institute’s awarded project amount; no national individual rate is specified."
+    },
+    {
+      "id": "position_allowance_research_assignment_guarantee",
+      "institute": "position_allowance",
+      "variant": "research_assignment_guarantee",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 5 cc. 7-9 and Art. 6 cc. 8-10"
+      },
+      "discriminant": "research_assignment_guarantee",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry forward the protected previous fixed amount when an eligible reassignment lowers the function minimum."
+    },
+    {
+      "id": "position_allowance_research_collaborator",
+      "institute": "position_allowance",
+      "variant": "research_collaborator",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 5 cc. 11-13"
+      },
+      "discriminant": "research_collaborator",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "position_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[collaborator]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[support-medium]"
+      ],
+      "remediation": "Pay the fixed assignment in 13 installments; declare the local variable part separately."
+    },
+    {
+      "id": "position_allowance_researcher",
+      "institute": "position_allowance",
+      "variant": "researcher",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 6 cc. 11-13"
+      },
+      "discriminant": "researcher",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "position_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[researcher]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[research-junior]"
+      ],
+      "remediation": "Replace the basic minimum with the selected research assignment; take any approved variable amount as input."
+    },
+    {
+      "id": "seniority_research_collaborator_selective_differential",
+      "institute": "seniority",
+      "variant": "research_collaborator_selective_differential",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 4 c. 2"
+      },
+      "discriminant": "research_collaborator_selective_differential",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-base]"
+      ],
+      "remediation": "Pay each awarded differential at EUR 1,200 over 13 payments; never award one from seniority alone."
     }
   ]
 }
