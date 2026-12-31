@@ -15,13 +15,21 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.agreement.validity.rules import SeriesGapError
+from italian_payroll_engine.agreement.validity.rules import (
+    SeriesGapError,
+    TimeSeries,
+    ValidityPeriod,
+)
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.event.facade import BonusEvent, StandbyEvent, StandbyKind
-from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.event.handlers import FringeThreshold, _EventHandlerCtx
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import CompetencePeriod, StandbyEarning
+from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import (
     bundled_policies,
@@ -30,11 +38,94 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.reconciliation.validators import reconcile
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.standby.handlers import (
+    StandbyTerms,
+    _handle_standby,
+)
+from italian_payroll_engine.working_time.standby.models import (
+    StandbyBand,
+    StandbyRates,
+    StandbyRules,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
 
 _METAL = "metalmeccanico-federmeccanica"
+_DAY = date(2026, 7, 1)
+
+
+def _constant(value: str) -> TimeSeries:
+    return TimeSeries(periods=(ValidityPeriod(
+        valid_from=_DAY, valid_until=None, value=Decimal(value)
+    ),))
+
+
+def _band() -> StandbyBand:
+    rate = _constant("5.005")
+    return StandbyBand(levels=("A",), rates=StandbyRates(
+        worked_day=rate, rest_day=rate, holiday=rate, week=rate,
+        week_holiday=rate, week_holiday_rest_day=rate,
+    ))
+
+
+@pytest.mark.parametrize(
+    ("kind", "calls", "tfr", "rate", "fee", "gross", "issue_codes"),
+    [
+        # Round 3 x 5.005 and 2 x 2.003 separately: 15.02 + 4.01.
+        (StandbyKind.REST_DAY, 2, False, "5.005", "2.003", "19.03",
+         ["standby_travel_hours_unknown"]),
+        (StandbyKind.NIGHT, 0, True, "7.25", "0", "21.75", []),
+    ],
+)
+def test_standby_handler_record(
+    kind: StandbyKind, calls: int, tfr: bool, rate: str, fee: str,
+    gross: str, issue_codes: list[str],
+) -> None:
+    """Cash, tax bases, TFR, decision and issues agree with the paid event."""
+    rules = StandbyRules(
+        bands=(_band(),), call_fee=_constant("2.003"), in_tfr_base=tfr,
+        turn_rate=_constant("30") if tfr else None,
+        travel_share=Decimal("0.85"), night_rate=_constant("7.25"),
+    )
+    payment = date(2026, 8, 4)
+    period = CompetencePeriod(year=2026, month=7)
+    ctx = _EventHandlerCtx(
+        evt_id="standby_sample", cp=period, payment_date=payment,
+        resolver=bundled_policies(), context=PolicyContext(year=2026, as_of=payment),
+        fringe_threshold=FringeThreshold(
+            Decimal(1000), False, Decimal(2000), 2026, "fringe", "2026"
+        ),
+        cumulative_fringe=Decimal(0), cumulative_taxed=Decimal(0),
+        standby=StandbyTerms(rules, "A", "sample", "v2"),
+    )
+    effect = _handle_standby(StandbyEvent(_DAY, kind, Decimal(3), calls), ctx)
+    amount = Decimal(gross)
+    assert effect.items == [StandbyEarning(
+        item_id="standby_sample", competence_period=period, payment_date=payment,
+        quantity=Decimal(3), amount=amount,
+    )]
+    assert effect.intents == [PostingIntent(
+        entry_id="cash_standby_sample", source_item_id="standby_sample",
+        pay_item_kind="standby_earning", account=AccountKind.CASH_EARNINGS,
+        amount=amount, policy_decision_id="it/earning/standby",
+    )]
+    assert (effect.inps_delta, effect.irpef_delta, effect.tfr_delta) == (
+        amount, amount, amount if tfr else Decimal(0),
+    )
+    (decision,) = effect.decisions
+    assert (decision.capability, decision.status, decision.reason_code) == (
+        "standby", CalculationStatus.FINAL, "ccnl_standby_rate_applied",
+    )
+    assert (decision.rule, decision.rule_version, decision.amount, decision.source) == (
+        "sample", "v2", amount, None,
+    )
+    assert decision.inputs == {
+        "level_code": "A", "kind": kind.value, "quantity": Decimal(3),
+        "rate": Decimal(rate), "calls": str(calls), "call_fee": Decimal(fee),
+        "travel_pay": Decimal(0), "in_tfr_base": "true" if tfr else "false",
+    }
+    assert [issue.code for issue in effect.issues] == issue_codes
 
 
 def _run(
