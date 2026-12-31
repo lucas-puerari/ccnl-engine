@@ -20,7 +20,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.change.rules import MonthSegment
-from italian_payroll_engine.compensation.entry.service import months_later
+from italian_payroll_engine.compensation.entry.service.rules import months_later
 from italian_payroll_engine.compensation.ladder.rules import level_below, levels_for
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
 from italian_payroll_engine.errors import (

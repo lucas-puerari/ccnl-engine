@@ -17,9 +17,9 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.compensation.hourly.inclusive import all_inclusive
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
-from italian_payroll_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.hourly.inclusive.rules import all_inclusive
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.rules import (
     hourly_ratio,
     reject_deducted_absences,
 )

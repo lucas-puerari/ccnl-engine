@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.calendar.holiday.models import easter_sunday
-from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+from italian_payroll_engine.compensation.sunday_holiday.coincidence.rules import (
     PATRON,
     extra_day,
     patron_day,

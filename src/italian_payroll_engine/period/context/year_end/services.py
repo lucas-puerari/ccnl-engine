@@ -7,7 +7,9 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.element.indemnity import indemnity_allowances
+from italian_payroll_engine.compensation.element.indemnity.rules import (
+    indemnity_allowances,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.context.request.chain import base_chain
 

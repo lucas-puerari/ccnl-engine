@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING, NoReturn
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.change.rules import MonthSegment, month_change
-from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.compensation.proration.hourly.rules import hourly_ratio
 from italian_payroll_engine.employment.duties.inputs import FEATURE
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError

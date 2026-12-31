@@ -195,7 +195,7 @@
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/proration/hourly_rules.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/proration/hourly/rules.py."
     },
     {
       "id": "base_salary_lower_duties_protection",
@@ -537,7 +537,7 @@
       "calculation": "hourly_divisor",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/proration/hourly_rules.py."
+      "remediation": "Bundle contains the quoted value/rule; verify the signed 2023 variant and add an exact CCNL-specific computed-output pytest test for this clause (loader-only or generic tests do not suffice). Engine consumer: src/italian_payroll_engine/compensation/proration/hourly/rules.py."
     },
     {
       "id": "hourly_divisor_mobile_deductions",

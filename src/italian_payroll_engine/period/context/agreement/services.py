@@ -12,14 +12,14 @@ from italian_payroll_engine.catalog.services import resolve_ccnl
 from italian_payroll_engine.compensation.category_months.rules import (
     with_category_months,
 )
-from italian_payroll_engine.compensation.entry.absences import known_absences
+from italian_payroll_engine.compensation.entry.absences.rules import known_absences
 from italian_payroll_engine.compensation.entry.role.rules import with_role_transitions
 from italian_payroll_engine.compensation.entry.step.rules import category_step
 from italian_payroll_engine.compensation.entry.term.comporto.rules import (
     with_permanent_comporto,
     with_term_comporto,
 )
-from italian_payroll_engine.compensation.entry.transition import (
+from italian_payroll_engine.compensation.entry.transition.rules import (
     require_effective_salary,
 )
 from italian_payroll_engine.compensation.fixed_term.rules import with_fixed_term_tfr

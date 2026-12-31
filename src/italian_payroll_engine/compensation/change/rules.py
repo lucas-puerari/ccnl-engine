@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING, NoReturn
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.proration.hourly.rules import (
     selected_hourly_rate,
 )
 from italian_payroll_engine.compensation.proration.rules import payable_days

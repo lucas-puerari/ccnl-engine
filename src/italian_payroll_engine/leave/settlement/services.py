@@ -29,7 +29,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.element.indemnity import in_tfr
+from italian_payroll_engine.compensation.element.indemnity.rules import in_tfr
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,

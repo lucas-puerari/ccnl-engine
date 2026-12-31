@@ -1758,8 +1758,8 @@
       "calculation": "loyalty_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_dismissal.py::test_dismissal_pays_five_whole_twelfths_not_six",
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_dismissal.py::test_resignation_and_disciplinary_dismissal_pay_zero"
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_dismissal.py::test_dismissal_pays_five_whole_twelfths_not_six",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_dismissal.py::test_resignation_and_disciplinary_dismissal_pay_zero"
       ],
       "remediation": "Recheck Art. 65 (PDF p. 93) when the text changes. Not due after a dismissal for disciplinary reasons."
     },

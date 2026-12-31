@@ -20,7 +20,9 @@ from italian_payroll_engine import (
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.compensation.entry.transition.rules import (
+    transitioned_level,
+)
 from italian_payroll_engine.compensation.option_element.rules import (
     with_option_elements,
 )

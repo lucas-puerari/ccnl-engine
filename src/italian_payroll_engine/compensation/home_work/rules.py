@@ -11,7 +11,9 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Final, NoReturn
 
-from italian_payroll_engine.compensation.hourly.inclusive import without_indirect_pay
+from italian_payroll_engine.compensation.hourly.inclusive.rules import (
+    without_indirect_pay,
+)
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError

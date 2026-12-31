@@ -22,7 +22,7 @@ from italian_payroll_engine.decision.models import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-    from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+    from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
     from italian_payroll_engine.compensation.proration.rules import MonthProration
 
 _SPAN = (date(2026, 3, 9), date(2026, 3, 31))

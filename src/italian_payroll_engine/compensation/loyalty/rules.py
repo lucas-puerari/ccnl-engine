@@ -14,7 +14,10 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.loyalty.base import award_pay, counted_months
+from italian_payroll_engine.compensation.loyalty.base.rules import (
+    award_pay,
+    counted_months,
+)
 from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
@@ -247,7 +250,7 @@ def loyalty_premium(ctx: RunContext) -> LoyaltySettlement:  # noqa: PLR0911
     regular = ctx.run_kind is RunKind.REGULAR
     anniversary = _award_anniversary(ctx, clause, period) if regular else None
     if anniversary is None:
-        from italian_payroll_engine.compensation.loyalty.termination import (  # noqa: PLC0415
+        from italian_payroll_engine.compensation.loyalty.termination.services import (  # noqa: PLC0415
             closing_award,
         )
 
