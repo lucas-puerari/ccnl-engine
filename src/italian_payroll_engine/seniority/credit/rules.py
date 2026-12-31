@@ -45,5 +45,6 @@ def credited_increment_months(
     )
     if duration is None:
         return months
-    total = Decimal(months) + Decimal(duration) * rules.apprenticeship_credit_share
+    eligible = max(duration - rules.apprenticeship_credit_excluded_months, 0)
+    total = Decimal(months) + Decimal(eligible) * rules.apprenticeship_credit_share
     return int(total // 1)

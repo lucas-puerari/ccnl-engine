@@ -52,14 +52,6 @@
         "url": "https://www.redigo.info/2025/05/ccnl-ferrovie-rinnovo-2025",
         "pages": [],
         "published_on": "2025-05-22"
-      },
-      {
-        "document_id": "leggeinchiaro-it-ccnl-ferrovie",
-        "title": "Apprenticeship: apprendistato professionalizzante max 36 months. Pay rates are defined in the Piano Formativo Individuale (PFI) per worker, not as a contract-level table. Source of MISSING coverage determination.",
-        "kind": "altro",
-        "url": "https://www.leggeinchiaro.it/ccnl-ferrovie",
-        "pages": [],
-        "published_on": "2025-05-22"
       }
     ],
     "extraction": {
@@ -104,7 +96,7 @@
       },
       {
         "kind": "info",
-        "text": "APPRENTICESHIP. I320 specifies apprendistato professionalizzante (max 36 months per Art. 29 Parte Generale). Per leggeinchiaro.it, retributive percentages are defined in the Piano Formativo Individuale (PFI) on a per-worker basis and are not published as a contract-level table. No fixed percentage or under-classification track exists in the CCNL text; the apprenticeship array is therefore empty by contract structure, not by modelling omission. Analogous to public-sector contracts where apprendistato is excluded from scope."
+        "text": "APPRENTICESHIP: Art. 21 maps groups B, C and D to signed pay positions; select the standard, appropriate certificate or required masters degree track explicitly. The training plan does not set the contractual minima. State a shorter actual end and recognized prior service where applicable. Role additions or company agreement treatments need their own facts."
       },
       {
         "kind": "info",
@@ -837,6 +829,46 @@
           "review_id": "2026-11-15-ai-trasporto-ferroviario-agens-seniority-table"
         },
         "transformation": "One table for every tranche of the CCNL signed on 22 May 2025: Q1 47.19 ... F2 18.22, at most 7 biennial increments."
+      },
+      "apprenticeship_credit_share": "1",
+      "apprenticeship_credit_excluded_months": 24,
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2023-08-01",
+            "valid_until": "2025-05-22",
+            "gap_kind": "missing"
+          },
+          {
+            "valid_from": "2025-05-22",
+            "valid_until": null,
+            "value": "0",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-mobilita-area-af-2025-05-22",
+                  "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+                  "kind": "associazione",
+                  "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                  "published_on": "2025-05-22",
+                  "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+                },
+                "page": "31",
+                "section": "Art. 21",
+                "quote": "con esclusione dei primi 24 mesi ai soli fini della\n   maturazione degli aumenti periodici di anzianità."
+              },
+              "transformation": "No increment matures during the training term. Once retained, all training counts for service but the first 24 months do not count for increments. State post-training service and training months separately for the seniority calculation.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "effective_from": "2025-05-22",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
       }
     },
     "accrual_rule": {
@@ -3271,14 +3303,857 @@
       }
     }
   ],
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_standard_d3",
+      "destination_levels": [
+        "D3"
+      ],
+      "ladder": [
+        "E1",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_certificate_d3",
+      "destination_levels": [
+        "D3"
+      ],
+      "ladder": [
+        "E1",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_standard_d2",
+      "destination_levels": [
+        "D2"
+      ],
+      "ladder": [
+        "E1",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 2
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_certificate_d2",
+      "destination_levels": [
+        "D2"
+      ],
+      "ladder": [
+        "E1",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_standard_d1",
+      "destination_levels": [
+        "D1"
+      ],
+      "ladder": [
+        "E1",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 3
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_certificate_d1",
+      "destination_levels": [
+        "D1"
+      ],
+      "ladder": [
+        "E1",
+        "D3",
+        "D2",
+        "D1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_standard_c2",
+      "destination_levels": [
+        "C2"
+      ],
+      "ladder": [
+        "D1",
+        "C2",
+        "C1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_certificate_c2",
+      "destination_levels": [
+        "C2"
+      ],
+      "ladder": [
+        "D1",
+        "C2",
+        "C1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_standard_c1",
+      "destination_levels": [
+        "C1"
+      ],
+      "ladder": [
+        "D1",
+        "C2",
+        "C1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 2
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_certificate_c1",
+      "destination_levels": [
+        "C1"
+      ],
+      "ladder": [
+        "D1",
+        "C2",
+        "C1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_standard_b3",
+      "destination_levels": [
+        "B3"
+      ],
+      "ladder": [
+        "C1",
+        "B3",
+        "B2",
+        "B1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_certificate_b3",
+      "destination_levels": [
+        "B3"
+      ],
+      "ladder": [
+        "C1",
+        "B3",
+        "B2",
+        "B1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_standard_b2",
+      "destination_levels": [
+        "B2"
+      ],
+      "ladder": [
+        "C1",
+        "B3",
+        "B2",
+        "B1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 2
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_certificate_b2",
+      "destination_levels": [
+        "B2"
+      ],
+      "ladder": [
+        "C1",
+        "B3",
+        "B2",
+        "B1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_standard_b1",
+      "destination_levels": [
+        "B1"
+      ],
+      "ladder": [
+        "C1",
+        "B3",
+        "B2",
+        "B1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 24,
+          "levels_below": 3
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_certificate_b1",
+      "destination_levels": [
+        "B1"
+      ],
+      "ladder": [
+        "C1",
+        "B3",
+        "B2",
+        "B1"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "30,31,33",
+          "section": "Art. 21",
+          "quote": "per i primi 24 mesi sarà inquadrato\n   nella posizione retributiva più elevata del livello professionale immediatamente inferiore a quello\n   previsto per la figura professionale attribuita e, per i successivi 12 mesi nella posizione\n   retributiva iniziale del livello professionale di destinazione finale.\n\nlo\n   stesso sarà inquadrato per tutta la durata del contratto nella posizione retributiva iniziale del\n   livello professionale previsto per la figura professionale alle cui attività è finalizzata la\n   formazione."
+        },
+        "transformation": "The signed standard roles are in groups B, C and D. Choose the ordinary or certificate track explicitly; the first pays the top position of the lower group through month 24, then the entry position of the destination group. A relevant certificate qualifies for the entry position from hire. State actual end if shorter and elapsed service including recognized prior training. Art. 31 sickness applies; keep ordinary injury and extra-month rules. State any independently due role pay and company-specific premiums separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_technical_administrative_degree_b2",
+      "destination_levels": [
+        "B2"
+      ],
+      "ladder": [
+        "B2",
+        "B1"
+      ],
+      "training_months": 24,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "31",
+          "section": "Art. 21",
+          "quote": "inquadrato, per tutta la durata del contratto, prevista in 24 mesi, nel livello professionale B,\n   posizione retributiva B2."
+        },
+        "transformation": "The named degree track is only for the technical-administrative specialist hired with the required masters degree. Pay B2 for 24 months, then the stated qualified position.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_technical_administrative_degree_b1",
+      "destination_levels": [
+        "B1"
+      ],
+      "ladder": [
+        "B2",
+        "B1"
+      ],
+      "training_months": 24,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          },
+          "page": "31",
+          "section": "Art. 21",
+          "quote": "inquadrato, per tutta la durata del contratto, prevista in 24 mesi, nel livello professionale B,\n   posizione retributiva B2."
+        },
+        "transformation": "The named degree track is only for the technical-administrative specialist hired with the required masters degree. Pay B2 for 24 months, then the stated qualified position.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-05-22",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/trasporto-ferroviario-agens",
     "version": "2026.2",
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "ec894d5cc24ef579f8d2344e3b2472f5f8444cce68791601e27e8a1cf845cb94",
+    "source_hash": "cd026879336bf429a40065dbb6c8ad29317ddae1a0cd281ad55246e6d070e25c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
