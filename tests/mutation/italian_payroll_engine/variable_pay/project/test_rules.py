@@ -7,6 +7,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.variable_pay.inputs import BonusEvent
 from italian_payroll_engine.variable_pay.project.rules import (
     capped_project_events,
@@ -29,7 +30,9 @@ def _ctx(
     Returns:
         Minimal context needed for the annual cap.
     """
-    rule = SimpleNamespace(share=share, provenance=SimpleNamespace(location=None))
+    rule = SimpleNamespace(
+        share=share, salary_fact=False, provenance=SimpleNamespace(location=None)
+    )
     event = BonusEvent(date(2026, 3, 5), Decimal(801), project_pay=True)
     request = SimpleNamespace(
         events=(event,),
@@ -111,3 +114,22 @@ def test_unknown_year_paid_does_not_assume_zero() -> None:
     issue = project_issue(ctx)
     assert issue is not None
     assert issue.fact == "project_paid_ytd"
+
+
+def test_secretary_fee_cap() -> None:
+    """One fifth of certified EUR 50,000 less EUR 2,500 leaves EUR 7,500."""
+    ctx = _ctx(paid=Decimal(2500))
+    contract = load_ccnl("dirigenza-funzioni-locali-aran")
+    parameters = cast("SimpleNamespace", ctx.contract.ccnl.parameters)
+    parameters.project_pay_cap = contract.parameters.project_pay_cap
+    request = cast("SimpleNamespace", ctx.request)
+    request.events = (BonusEvent(date(2026, 3, 5), Decimal(12000), project_pay=True),)
+    request.annual_cap_salary = None
+    assert not capped_project_events(ctx)
+    issue = project_issue(ctx)
+    assert issue is not None
+    assert issue.fact == "annual_cap_salary"
+    request.annual_cap_salary = Decimal(50000)
+    (payable,) = capped_project_events(ctx)
+    assert isinstance(payable, BonusEvent)
+    assert payable.amount == Decimal(7500)

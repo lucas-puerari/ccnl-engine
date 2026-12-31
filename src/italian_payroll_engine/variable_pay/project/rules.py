@@ -18,6 +18,7 @@ from italian_payroll_engine.variable_pay.inputs import BonusEvent
 if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import WorkEvent
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.variable_pay.project.models import ProjectPayCap
 
 
 def _project_events(ctx: RunContext) -> tuple[BonusEvent, ...]:
@@ -45,6 +46,19 @@ def _annual_tabular(ctx: RunContext) -> Decimal:
     return monthly * 12 * (part_time_ratio(ctx.request) or Decimal(1))
 
 
+def _remaining(ctx: RunContext, cap: ProjectPayCap) -> Decimal | None:
+    """Apply the annual share and deduct earlier payments.
+
+    Returns:
+        The nonnegative annual room, or none when a figure is unstated.
+    """
+    prior = ctx.request.project_paid_ytd
+    salary = ctx.request.annual_cap_salary if cap.salary_fact else _annual_tabular(ctx)
+    if prior is None or salary is None:
+        return None
+    return max(Decimal(0), money(salary * cap.share) - prior)
+
+
 def project_issue(ctx: RunContext) -> CalculationIssue | None:
     """Report missing facts or the part of project pay exceeding the cap.
 
@@ -58,20 +72,21 @@ def project_issue(ctx: RunContext) -> CalculationIssue | None:
     assert cap is not None
     source = cap.provenance.location
     section = source.section if source is not None else "contract"
-    request = ctx.request
-    if request.project_paid_ytd is None:
+    allowed = _remaining(ctx, cap)
+    if allowed is None:
+        fact = (
+            "project_paid_ytd"
+            if ctx.request.project_paid_ytd is None
+            else "annual_cap_salary"
+        )
         return CalculationIssue(
             code="project_cap_fact_unknown",
             capability="base_salary",
-            message=f"state project_paid_ytd for the annual cap ({section})",
+            message=f"state {fact} for the annual cap ({section})",
             status=CalculationStatus.INCOMPLETE,
-            fact="project_paid_ytd",
+            fact=fact,
         )
     requested = sum((event.amount for event in events), Decimal(0))
-    allowed = max(
-        money(_annual_tabular(ctx) * cap.share) - request.project_paid_ytd,
-        Decimal(0),
-    )
     if requested <= allowed:
         return None
     return CalculationIssue(
@@ -95,19 +110,11 @@ def capped_project_events(ctx: RunContext) -> tuple[WorkEvent, ...]:
     events = _project_events(ctx)
     if not events:
         return ctx.request.events
-    request = ctx.request
     cap = ctx.contract.ccnl.parameters.project_pay_cap
     assert cap is not None
-    remaining = (
-        max(
-            money(_annual_tabular(ctx) * cap.share) - request.project_paid_ytd,
-            Decimal(0),
-        )
-        if request.project_paid_ytd is not None
-        else Decimal(0)
-    )
+    remaining = _remaining(ctx, cap) or Decimal(0)
     payable: list[WorkEvent] = []
-    for event in request.events:
+    for event in ctx.request.events:
         if not isinstance(event, BonusEvent) or not event.project_pay:
             payable.append(event)
             continue

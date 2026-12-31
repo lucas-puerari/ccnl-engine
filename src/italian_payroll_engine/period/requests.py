@@ -236,6 +236,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     meal_voucher_cost: Decimal | None = None
     standard_meal_cost: Decimal | None = None
     project_paid_ytd: Decimal | None = None
+    annual_cap_salary: Decimal | None = None
     foreign_service: bool = False
     foreign_iis_monthly: Decimal | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
@@ -291,6 +292,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             "meal_voucher_cost",
             "standard_meal_cost",
             "project_paid_ytd",
+            "annual_cap_salary",
         ):
             require_decimal(
                 getattr(self, name),

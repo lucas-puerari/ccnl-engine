@@ -356,6 +356,12 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         _PERIOD_REPORTED,
         "cost of the standard meal is unknown for the worker contribution",
     ),
+    "PeriodFacts.annual_cap_salary": requires_fact(
+        "base_salary",
+        "facts.annual_cap_salary",
+        _PERIOD_REPORTED,
+        "certified annual salary is required for these designated payments",
+    ),
     "PeriodFacts.project_paid_ytd": requires_fact(
         "base_salary",
         "facts.project_paid_ytd",

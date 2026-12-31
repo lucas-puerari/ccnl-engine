@@ -54,6 +54,13 @@
         "kind": "amministrazione",
         "url": "https://docs.univr.it/documenti/Documento/allegati/allegati282860.pdf",
         "sha256": "6d528a617478f98eb6b19256ef312365c9098d0fe812766a42df16245b368cdb"
+      },
+      {
+        "document_id": "dl-90-2014-art-10",
+        "title": "D.L. 90/2014, Art. 10",
+        "kind": "legge",
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2014-06-24;90~art10",
+        "sha256": "98a75e5aa228223870f14e021794396dc08ab3bb1a5e70144d6e8c974393190b"
       }
     ],
     "extraction": {
@@ -239,6 +246,30 @@
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-31T12:57:13.942606+00:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "project_pay_cap": {
+      "share": "0.20",
+      "salary_fact": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "dl-90-2014-art-10",
+            "title": "D.L. 90/2014, Art. 10",
+            "kind": "legge",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2014-06-24;90~art10",
+            "sha256": "98a75e5aa228223870f14e021794396dc08ab3bb1a5e70144d6e8c974393190b"
+          },
+          "section": "Art. 10 c. 2-bis",
+          "quote": "in misura non superiore a un quinto dello stipendio in godimento"
+        },
+        "transformation": "Employer certifies eligibility, the allocated fee as a designated capped bonus, the amount already paid in the calendar year, and the annual salary in enjoyment excluding the result award and the fees. Pay up to the remaining one-fifth ceiling without calculating any share of proceeds.",
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-31T13:27:24.838538+00:00",
           "verification_status": "unverified"
         }
       }
@@ -874,7 +905,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
-    "source_hash": "f5243abb1d2d7a127d0fc9e6420feae2726b108b8ca5e4f431e170282892f469",
+    "source_hash": "211b843c54ee21315cc444dcc1b5976e13126ac2778b47d15dfdc1b843a066bf",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

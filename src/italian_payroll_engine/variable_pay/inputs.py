@@ -73,6 +73,8 @@ class BonusEvent:
             productivity bonus (Logistica art. 37 c. 2) with a notice, and
             without a clause leaves it out.  Only allowed with
             ``"bonus"`` and ``"productivity_bonus"``.
+        project_pay: Designate an employer-approved payment for the annual cap
+            in the agreement, including eligible secretary fees.
         support_contributions_due: For bilateral income support, attest
             whether the fund award is subject to ordinary INPS contributions.
             The award is subject to ordinary IRPEF, not included in TFR.

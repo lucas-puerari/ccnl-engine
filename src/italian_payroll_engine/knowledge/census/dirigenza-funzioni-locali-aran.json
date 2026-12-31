@@ -1588,11 +1588,13 @@
         "section": "Art. 105 cc. 1, 3"
       },
       "discriminant": "statutory",
-      "rule": "ccnl/dirigenza-funzioni-locali-aran:secretary_fees",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-funzioni-locali-aran.json#/parameters/project_pay_cap",
       "calculation": "secretary_fees",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement secretary fee base excluding result and the fees themselves; obtain statutory rates."
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/variable_pay/project/test_rules.py::test_secretary_fee_cap"
+      ],
+      "remediation": "Employer certifies eligibility, the allocated fee as a designated capped bonus, the amount already paid in the calendar year, and the annual salary in enjoyment excluding the result award and the fees. Pay up to the remaining one-fifth ceiling without calculating any share of proceeds."
     },
     {
       "id": "secretary_shared_office_position_offset",

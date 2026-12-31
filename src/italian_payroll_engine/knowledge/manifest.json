@@ -643,7 +643,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/dirigenza-funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "f5243abb1d2d7a127d0fc9e6420feae2726b108b8ca5e4f431e170282892f469",
+      "source_hash": "211b843c54ee21315cc444dcc1b5976e13126ac2778b47d15dfdc1b843a066bf",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/dirigenza-funzioni-locali-aran.json.gz"
@@ -3178,7 +3178,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "4c009813a40a70944ec3cc1388642aad089d2a3e83f80a36e4dd90b2aee33752",
+      "source_hash": "8a08b82e18f8d62b33d3d95dd0a477bc3601ed4312af0c76ed5971ef60ec99b8",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/dirigenza-funzioni-locali-aran.json.gz",
