@@ -15,7 +15,11 @@ from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.holiday_bonus import services
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
-from italian_payroll_engine.compensation.holiday_bonus.rules import bonus_base, schedule
+from italian_payroll_engine.compensation.holiday_bonus.rules import (
+    bonus_base,
+    covers,
+    schedule,
+)
 from italian_payroll_engine.compensation.holiday_bonus.services import (
     HolidayBonusSettlement,
     _accrual,
@@ -394,6 +398,30 @@ def test_seniority_supplies_the_cohort_when_roles_matter() -> None:
     ctx = replace(ctx, request=replace(ctx.request, seniority=seniority))
     assert bonus_needs_roles(ctx, clause)
     assert not bonus_needs_roles(replace(ctx, worker_category=_OPERAIO), clause)
+
+
+@pytest.mark.parametrize(
+    ("start", "category", "roles", "expected"),
+    [
+        (_CUTOFF, _OPERAIO, frozenset(), True),
+        (None, _IMPIEGATO, frozenset({"was_operaio"}), True),
+        (date(2009, 1, 1), _OPERAIO, frozenset(), False),
+    ],
+)
+def test_coverage_uses_the_explicit_hire_or_seniority_and_role(
+    start: date | None, category: WorkerCategory, roles: frozenset[str], expected: bool
+) -> None:
+    """The hire overrides older seniority; a past-service role can qualify a clerk."""
+    clause = _clause(in_service_on=_CUTOFF, categories=(_OPERAIO,), role="was_operaio")
+    period = None if start is None else EmploymentPeriod(start)
+    ctx = _context(7, period, clause)
+    fact = SeniorityFact.since(date(2008, 12, 1), SenioritySource.EMPLOYER_RECORDS)
+    ctx = replace(
+        ctx,
+        worker_category=category,
+        request=replace(ctx.request, seniority=fact, roles=roles),
+    )
+    assert covers(ctx, clause) is expected
 
 
 def test_window_can_accrue_for_a_hire_on_its_last_day() -> None:

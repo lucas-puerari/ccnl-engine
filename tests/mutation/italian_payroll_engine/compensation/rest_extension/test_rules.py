@@ -12,8 +12,10 @@ from italian_payroll_engine.compensation.accrual_comparison.models import (
 )
 from italian_payroll_engine.compensation.rest_extension.rules import (
     extended,
+    rests_past_term,
     with_rest_extension,
 )
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.inputs import FixedTerm, Permanent
@@ -52,8 +54,18 @@ def test_extended(
 
 def test_an_extended_term_accrues_in_26ths() -> None:
     """Art. 127 c. 3: ratei and ferie by 26ths, never below the cumulated days."""
+    original = _FIPE.parameters.accrual_rule
+    assert original is not None
+    before = _FIPE.model_copy(
+        update={
+            "parameters": _FIPE.parameters.model_copy(
+                update={"accrual_rule_by_category": {WorkerCategory.OPERAIO: original}}
+            ),
+        }
+    )
+    assert rests_past_term(before, _term(), _SEASONAL)
     ccnl = with_rest_extension(
-        _FIPE, _term(), EmploymentPeriod(_HIRED, date(2026, 10, 3)), _SEASONAL
+        before, _term(), EmploymentPeriod(_HIRED, date(2026, 10, 3)), _SEASONAL
     )
 
     rule = ccnl.parameters.accrual_rule
@@ -79,6 +91,7 @@ def test_a_ccnl_without_the_clause_is_kept() -> None:
     """A CCNL without the clause keeps its own rule."""
     turismo = load_ccnl("turismo-federalberghi")
     period = EmploymentPeriod(_HIRED, date(2026, 10, 3))
+    assert not rests_past_term(turismo, _term(), _SEASONAL)
     assert with_rest_extension(turismo, _term(), period, _SEASONAL) is turismo
 
 
@@ -95,6 +108,7 @@ def test_a_ccnl_without_the_rules_is_kept(level: str) -> None:
         }
     )
     period = EmploymentPeriod(_HIRED, date(2026, 10, 3))
+    assert not rests_past_term(bare, _term(), _SEASONAL)
     assert with_rest_extension(bare, _term(), period, _SEASONAL) is bare
 
 
@@ -136,4 +150,5 @@ def test_only_a_seasonal_worker_of_a_seasonal_business_is_extended(
 ) -> None:
     """Art. 127: "lavoratori stagionali in aziende di stagione"."""
     period = EmploymentPeriod(_HIRED, date(2026, 10, 3))
+    assert not rests_past_term(_FIPE, contract, options)
     assert with_rest_extension(_FIPE, contract, period, options) is _FIPE

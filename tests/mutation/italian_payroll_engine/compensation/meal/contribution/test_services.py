@@ -2,21 +2,37 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine.compensation.meal.contribution.services import (
+    contribution_decision,
     contribution_due,
     contribution_issue,
+    withhold_meal_contribution,
 )
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
+from italian_payroll_engine.pay_item.services import _make_entry
+from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.run.types import RunKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
 
-def _ctx(cost: str, standard: str, days: int) -> RunContext:
+_DAY = date(2026, 6, 1)
+
+
+def _ctx(
+    cost: str | None, standard: str | None, days: int, numerator: int = 1
+) -> RunContext:
     """Use a fraction stated in the rule, not an engine-derived expected amount.
 
     Returns:
@@ -29,15 +45,23 @@ def _ctx(cost: str, standard: str, days: int) -> RunContext:
                 ccnl=SimpleNamespace(
                     parameters=SimpleNamespace(
                         meal_employee_contribution=SimpleNamespace(
-                            numerator=1, denominator=3
+                            numerator=numerator,
+                            denominator=3,
+                            provenance=SimpleNamespace(location=None),
                         )
                     )
-                )
+                ),
+                tctx=SimpleNamespace(competence=_DAY),
             ),
             run_kind=RunKind.REGULAR,
+            run_id="regular",
+            cp=CompetencePeriod(year=2026, month=6),
+            policy_context=PolicyContext(year=2026, as_of=_DAY),
+            resolver=bundled_policies(),
             request=SimpleNamespace(
-                meal_voucher_cost=Decimal(cost),
-                standard_meal_cost=Decimal(standard),
+                payment_date=_DAY,
+                meal_voucher_cost=None if cost is None else Decimal(cost),
+                standard_meal_cost=None if standard is None else Decimal(standard),
                 meal_voucher_count=days,
             ),
         ),
@@ -45,8 +69,8 @@ def _ctx(cost: str, standard: str, days: int) -> RunContext:
 
 
 def test_share_of_positive_excess_per_voucher() -> None:
-    """EUR 7 excess costs EUR 2.33 per voucher, EUR 6.99 for three."""
-    assert contribution_due(_ctx("11", "4", 3)) == Decimal("6.99")
+    """Two thirds of EUR 7 round to EUR 4.67, then three cost EUR 14.01."""
+    assert contribution_due(_ctx("11", "4", 3, numerator=2)) == Decimal("14.01")
 
 
 def test_no_negative_contribution_below_standard() -> None:
@@ -66,3 +90,47 @@ def test_other_contract_has_no_worker_contribution() -> None:
 def test_zero_count_produces_zero() -> None:
     """Even a EUR 6 excess is free of a contribution without vouchers."""
     assert contribution_due(_ctx("10", "4", 0)) == Decimal(0)
+    assert contribution_issue(_ctx(None, "4", 0)) is None
+
+
+@pytest.mark.parametrize(
+    ("cost", "standard", "field"),
+    [(None, "4", "meal_voucher_cost"), ("9", None, "standard_meal_cost")],
+)
+def test_a_missing_cost_blocks_the_calculation_of_the_share(
+    cost: str | None, standard: str | None, field: str
+) -> None:
+    """Three vouchers without either price incur no assumed deduction."""
+    ctx = _ctx(cost, standard, 3)
+    assert contribution_due(ctx) == 0
+    issue = contribution_issue(ctx)
+    assert issue is not None
+    assert (issue.fact, issue.status) == (field, CalculationStatus.INCOMPLETE)
+
+
+def test_the_decision_excludes_other_entries_and_uses_the_capped_amount() -> None:
+    """EUR 6.99 due; EUR 5 net can be withheld, leaving EUR 1.99 unpaid."""
+    ctx = _ctx("11", "4", 3)
+    cash = _make_entry(
+        "base",
+        "base",
+        "base_salary_earning",
+        ctx.cp,
+        _DAY,
+        AccountKind.CASH_EARNINGS,
+        Decimal(5),
+    )
+    assert contribution_decision(ctx, (cash,)) == ()
+    items, entries, issues = withhold_meal_contribution(
+        ctx, (cash,), contribution_due(ctx)
+    )
+    (item,) = items
+    (entry,) = entries
+    (issue,) = issues
+    (decision,) = contribution_decision(ctx, (cash, entry))
+    assert (item.amount, entry.amount, decision.amount) == (Decimal(5),) * 3
+    assert (entry.account, issue.code) == (
+        AccountKind.PERSONAL_WITHHOLDINGS,
+        "meal_contribution_uncovered",
+    )
+    assert decision.inputs == {"voucher_cost": "11", "standard_cost": "4", "days": "3"}
