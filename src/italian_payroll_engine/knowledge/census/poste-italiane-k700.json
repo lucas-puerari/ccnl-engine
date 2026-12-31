@@ -1630,7 +1630,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands holds relevant values; collect an exact poste-italiane-k700 test for sickness_ordinary_609_502 asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "test_poste_limits_text.py proves the 502 full-pay and 609 retention boundaries. Add an episode-start anchor for the 48-month lookback per Art. 41 I p. 111, rather than sliding it on every absent day."
     },
     {
       "id": "sickness_part_time_vertical_comporto",
@@ -1660,7 +1660,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/poste-italiane-k700.json#work_rules.sickness_rules.cumulation.bands holds relevant values; collect an exact poste-italiane-k700 test for sickness_special_730_full_pay asserting the source value and eligibility, and implement any missing condition."
+      "remediation": "test_poste_limits_text.py proves full pay through the 730th qualifying day. Add the episode-start anchor for the combined 48-month history per Art. 41 II pp. 111-112; the current daily-sliding window can drop earlier sickness mid-episode."
     },
     {
       "id": "sunday_holiday_coincident_holiday_one_26th",
@@ -2302,7 +2302,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply apprentice injury paid leave and retention half original term; collect test."
+      "remediation": "Art. 24 Trattamento normativo II p. 70 requires an apprentice pay and retention pool of half the term across single or repeated injuries. Add a term-share injury pool keyed to apprenticeship, retaining the non-probation condition and employment expiry."
     },
     {
       "id": "workplace_injury_first_sixteen_months_excluded",
@@ -2317,7 +2317,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement workplace_injury/first_sixteen_months_excluded per Art. 50 VI, including eligibility and amount, and collect a variant-specific test."
+      "remediation": "Art. 50 VI p. 128 excludes the first 16 months before adding injury or occupational disease days to Art. 41 retention. Add a calendar-month injury exclusion to shared retention, not a 16-month stop on employer pay or an unconditional shared count."
     },
     {
       "id": "workplace_injury_fixed_term_retention",
@@ -2332,7 +2332,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply injury job retention capped by contract expiry; collect test."
+      "remediation": "Payroll already clips to employment days; Art. 22 XIV p. 58 separately caps protected retention at the earlier of the permanent-worker limit and contract expiry. Add that retention calculation with the shared Art. 50 VI exclusion."
     },
     {
       "id": "workplace_injury_full_pay",
