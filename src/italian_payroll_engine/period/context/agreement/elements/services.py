@@ -35,7 +35,7 @@ from italian_payroll_engine.compensation.second_level.rules import (
 )
 from italian_payroll_engine.compensation.task.rules import with_assigned_tasks
 from italian_payroll_engine.fund.health.alternative.pay.rules import with_fund_elements
-from italian_payroll_engine.period.context.agreement.commission import (
+from italian_payroll_engine.period.context.agreement.commission.services import (
     with_commission_pay,
 )
 from italian_payroll_engine.territorial.absence import daily_hours, deducted_days

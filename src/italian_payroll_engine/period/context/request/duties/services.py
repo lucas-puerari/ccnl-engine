@@ -13,7 +13,7 @@ from italian_payroll_engine.compensation.proration.duties.models import LevelPay
 from italian_payroll_engine.compensation.proration.hourly.rules import hourly_ratio
 from italian_payroll_engine.compensation.proration.month.results import CountedHours
 from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
-from italian_payroll_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.period.context.request.chain.services import base_chain
 
 if TYPE_CHECKING:
     from datetime import date

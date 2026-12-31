@@ -29,10 +29,10 @@ from italian_payroll_engine.employment.week_days.inputs import check_week_days
 from italian_payroll_engine.employment.withheld.inputs import WithheldSums
 from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
-from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.period.opening.requests import validate_tax_year
-from italian_payroll_engine.period.request.fields import period_field_specs
-from italian_payroll_engine.period.request.opening_state import stated_opening
+from italian_payroll_engine.period.request.opening_state.services import stated_opening
+from italian_payroll_engine.period.request.types import period_field_specs
 from italian_payroll_engine.period.request.validators import (
     check_day_counts,
     check_employment_fit,

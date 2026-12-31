@@ -19,7 +19,9 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.context.models import TemporalContext
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
-from italian_payroll_engine.period.context.agreement.hire_day import from_the_hire_day
+from italian_payroll_engine.period.context.agreement.hire_day.rules import (
+    from_the_hire_day,
+)
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.support import regular_period
 

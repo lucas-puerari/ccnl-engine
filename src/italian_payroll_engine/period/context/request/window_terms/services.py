@@ -16,7 +16,7 @@ from dataclasses import replace
 from itertools import starmap
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.period.context.request.chain.services import base_chain
 from italian_payroll_engine.seniority.promotion.rules import before_promotion
 from italian_payroll_engine.variable_pay.commission.rules import (
     extra_month_chain,

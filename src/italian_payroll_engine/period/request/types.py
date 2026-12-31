@@ -26,8 +26,8 @@ from italian_payroll_engine.employment.rota.inputs import Rota
 from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
 from italian_payroll_engine.irpef.other_income.inputs import CurrentYearTaxFacts
 from italian_payroll_engine.pension_fund.inputs import PENSION_FUND_TYPES
-from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
-from italian_payroll_engine.period.request.field_specs import contract_field_specs
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
+from italian_payroll_engine.period.request.contract.types import contract_field_specs
 from italian_payroll_engine.regime.impatriati.inputs import ImpatriatiRegime
 from italian_payroll_engine.regime.models import EmploymentSector
 from italian_payroll_engine.run.types import PeriodId
