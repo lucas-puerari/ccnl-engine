@@ -3,6 +3,23 @@
   "ccnl_id": "ceramica-industria-confindustria",
   "requirements": [
     {
+      "id": "absence_deduction_ordinary_hours",
+      "institute": "absence_deduction",
+      "variant": "ordinary_hours",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 66"
+      },
+      "discriminant": "ordinary_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_hourly_absence"
+      ],
+      "remediation": "Second-read the derived hourly method before full-day posting; identify any locally agreed deviation and its explicit deduction clause."
+    },
+    {
       "id": "annual_hours_bonus_discontinuous_2530_threshold",
       "institute": "annual_hours_bonus",
       "variant": "discontinuous_2530_threshold",
@@ -924,7 +941,7 @@
       "calculation": "src/italian_payroll_engine: piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 50% loss guarantee after >20 years and age threshold."
+      "remediation": "Model the recurring personal allowance for an eligible transfer to time work. A EUR 100 monthly loss measured over three prior years gives EUR 50 after verifying age and piecework service."
     },
     {
       "id": "piecework_four_percent_minimum",
@@ -935,11 +952,13 @@
         "section": "pp. 50"
       },
       "discriminant": "four_percent_minimum",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.piecework",
       "calculation": "src/italian_payroll_engine: piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement guaranteed piecework minimum four percent."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_piecework"
+      ],
+      "remediation": "Include IPO as a named source element in the event floor. On D2 December 2026 base plus IPO of EUR 1,982.15, 8 hours at 4% / 173 give EUR 3.67."
     },
     {
       "id": "piecework_older_worker_50_percent_loss",
@@ -954,7 +973,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute 50% of three-year average lost piecework earnings on permanent transfer after 20 years and age threshold; test."
+      "remediation": "Require both the age threshold and more than 20 years of piecework for the recurring loss-based allowance; a EUR 20 loss gives EUR 10."
     },
     {
       "id": "piecework_trainee_minor_35_55_70",
@@ -969,7 +988,7 @@
       "calculation": "src/italian_payroll_engine: piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement trainee minor 35/55/70% piecework share."
+      "remediation": "Accept a protected trainee year and the corresponding qualified benchmark profit; EUR 20 gives EUR 7 in year one instead of applying the ordinary event floor."
     },
     {
       "id": "seniority_apprentice_conversion",
@@ -1032,6 +1051,23 @@
       "remediation": "Implement two-shift premium on minimum+IPO."
     },
     {
+      "id": "sickness_hospital_extension",
+      "institute": "sickness",
+      "variant": "hospital_extension",
+      "source": {
+        "document_id": "cnel-accordi-482",
+        "section": "Art. 37"
+      },
+      "discriminant": "hospital_extension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sickness_rules.cumulation.hospital_comporto",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_hospital_extension"
+      ],
+      "remediation": "Verify the hospital declaration and reserve the half-pay extension for certified days; do not extend it for therapy-only exclusions."
+    },
+    {
       "id": "sickness_seniority_three_bands_and_net",
       "institute": "sickness",
       "variant": "seniority_three_bands_and_net",
@@ -1043,8 +1079,10 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sickness_rules",
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has work_rules.sickness_rules; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_sickness_reduced"
+      ],
+      "remediation": "Add exact calendar cutoff at the end of the intermediate three months and restart after two months of actual service, not a calendar gap. Verify integration on CIG and during notice independently."
     },
     {
       "id": "sickness_serious_illness_comporto",
@@ -1055,11 +1093,13 @@
         "section": "Art. 37"
       },
       "discriminant": "serious_illness_comporto",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sickness_rules.cumulation",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track certified life-saving-therapy absences for four diagnoses, exempt up to 100% of the applicable comporto; test each limit."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_therapy_keeps_job_without_extending_pay"
+      ],
+      "remediation": "Confirm declared therapy is tied to one of the four qualifying diagnoses; add a separate requested unpaid extension if the 7 plus 4 month option applies."
     },
     {
       "id": "sunday_holiday_local_patron_saint",
@@ -1348,7 +1388,7 @@
       "calculation": "src/italian_payroll_engine: union_dues",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement voluntary monthly withholding and territorial override."
+      "remediation": "Read named table allowances at the same prior December date as the table minimum. Current allowance handling reads July IPO of EUR 62.86 instead of December EUR 60.13, which overwithholds EUR 0.03 for D2. Until then use the exact delegated amount."
     },
     {
       "id": "worker_category_apprentice_duration_levels",
@@ -1554,11 +1594,13 @@
         "section": "p. 56"
       },
       "discriminant": "integration_by_seniority",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.insured_absence.injury",
       "calculation": "src/italian_payroll_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement net full pay three/four/six months by seniority, then statutory INAIL."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_injury"
+      ],
+      "remediation": "Record actual INAIL and any provident payments; distinguish job protection at clinical recovery, pensionable notice and the 30-month occupational disease limit. Exact anniversary requires day precision."
     }
   ]
 }

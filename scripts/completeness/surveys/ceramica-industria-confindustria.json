@@ -1159,6 +1159,28 @@
       "requirement_ids": [
         "workplace_injury_integration_by_seniority"
       ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "ordinary_hours",
+      "clause": "Art. 66",
+      "text": 2,
+      "page": 77,
+      "quote": "in ragione di 1/173 della retribuzione mensile per ogni ora non lavorata o comunque non retribuibile.",
+      "requirement_ids": [
+        "absence_deduction_ordinary_hours"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_extension",
+      "clause": "Art. 37",
+      "text": 2,
+      "page": 55,
+      "quote": "fino ad un massimo di 60 giorni",
+      "requirement_ids": [
+        "sickness_hospital_extension"
+      ]
     }
   ],
   "exclusions": [

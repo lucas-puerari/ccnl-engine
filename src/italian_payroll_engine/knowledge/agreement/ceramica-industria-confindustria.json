@@ -3042,7 +3042,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "33410b12fe2a2b1ff6c59544cc6d9986fba68a8d6d101ef16ca2b819fa00680d",
+    "source_hash": "e051cb179c4fce1e4568445a6e21af0d2360a84b2b7a0b2c276254e5040e2d46",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3706,24 +3706,55 @@
       ]
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
+      "hours": {
+        "method": "each_hour",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordi-482",
+              "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+              "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+            },
+            "page": "76-77",
+            "section": "Chapter VI, Art. 66",
+            "quote": "in ragione di 1/173 della retribuzione mensile per ogni ora non lavorata o comunque non retribuibile."
+          },
+          "transformation": "For ordinary schedules deduct monthly actual pay / 173 for each scheduled unpaid hour, including a whole day (eight hours on a five-day 40-hour week). The 2020 declaration created a commission for locally agreed hours unlike 40 but did not change this formula. The 2024 renewal did not replace Art. 66.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:12:44.284947+00:00",
+            "effective_from": "2024-07-22",
+            "verification_status": "unverified"
+          }
+        }
+      },
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ceramica-industria-confindustria",
-            "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+            "document_id": "cnel-accordi-482",
+            "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+            "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
           },
-          "section": "Divisore giornaliero 26 (industria ceramica)"
+          "page": "76-77",
+          "section": "Chapter VI, Art. 66",
+          "quote": "in ragione di 1/173 della retribuzione mensile per ogni ora non lavorata o comunque non retribuibile."
         },
+        "transformation": "For ordinary schedules deduct monthly actual pay / 173 for each scheduled unpaid hour, including a whole day (eight hours on a five-day 40-hour week). The 2020 declaration created a commission for locally agreed hours unlike 40 but did not change this formula. The 2024 renewal did not replace Art. 66.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-07-22"
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:12:44.284947+00:00",
+          "effective_from": "2024-07-22",
+          "verification_status": "unverified"
         }
       }
     },
@@ -3757,42 +3788,107 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
+      "net_basis": true,
+      "after_probation": true,
+      "daily_divisor_method": "by_26",
+      "excluded_treatment_days": true,
+      "cumulation": {
+        "window_years": 3,
+        "reduced_integration_rate": "0.50",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 91,
+            "comporto_days": 243,
+            "full_pay_months": 3,
+            "comporto_months": 8,
+            "window_months": 36,
+            "steps": [
+              {
+                "day_from": 92,
+                "day_until": 184,
+                "integration_rate": "0.66"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "full_pay_days": 122,
+            "comporto_days": 304,
+            "full_pay_months": 4,
+            "comporto_months": 10,
+            "window_months": 36,
+            "steps": [
+              {
+                "day_from": 123,
+                "day_until": 214,
+                "integration_rate": "0.66"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "full_pay_days": 213,
+            "comporto_days": 365,
+            "full_pay_months": 7,
+            "comporto_months": 12,
+            "window_months": 36
+          }
+        ],
+        "hospital_comporto": {
+          "more_than_days": 0,
+          "max_days": 60,
+          "pay_as_other_days": true
+        },
+        "therapy_cap_share": "1",
+        "therapy_unpaid": true
+      },
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ceramica-industria-confindustria",
-            "title": "CCNL per i lavoratori dell'industria della ceramica (Confindustria Ceramica)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/ceramica---industria"
+            "document_id": "cnel-accordi-482",
+            "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+            "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
           },
-          "section": "Malattia — integrazione 100% ferie ratei; comporto da definire; max 180 gg stimato"
+          "page": "55",
+          "section": "Art. 37",
+          "quote": "al 66% peri 3 mesi successivi e al 50% per gli ultimi 2"
         },
+        "transformation": "Ordinary net bands: 3/3/2, 4/3/3 and 7/0/5 months at 100%, 66% and 50%; whole calendar limits on a single illness and equivalent counted days over 36 months. Retain the declared conventional insured quota 1/26. Hospital extends the half-pay period up to 60 days without restarting pay. Exact calendar mid-band and two months of actual return to work remain open.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-07-22"
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:12:44.284956+00:00",
+          "effective_from": "2024-07-22",
+          "verification_status": "unverified"
         }
       },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 36,
-          "comporto_days": 243
+      "serious_therapy_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+            "title": "Ceramica signed renewal 22 July 2024",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027.pdf",
+            "sha256": "b3ba1b4418666d8e2dfb9e98787a93006734fb1b887feba2159f0058cdb5593d"
+          },
+          "page": "4",
+          "section": "Art. 37, amended letter b",
+          "quote": "comporto spettante"
         },
-        {
-          "seniority_months_from": 36,
-          "window_months": 36,
-          "comporto_days": 304
-        },
-        {
-          "seniority_months_from": 72,
-          "window_months": 36,
-          "comporto_days": 365
+        "transformation": "Pursuant to the amended letter b, declare certified life-saving therapy absences only for oncology, ALS, Parkinson or Alzheimer; exclude up to 100% of the comporto. Extension solely for therapy protects employment but does not extend employer pay.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:12:44.284958+00:00",
+          "effective_from": "2024-07-22",
+          "verification_status": "unverified"
         }
-      ]
+      }
     },
     "parental_hourly": {
       "provenance": {
@@ -4400,6 +4496,155 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-ceramica-industria-confindustria-maternity-top-up"
           }
+        }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordi-482",
+              "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+              "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+            },
+            "page": "56",
+            "section": "Art. 38",
+            "quote": "alla retribuzione di fatto netta per i primi 3 mesi;"
+          },
+          "transformation": "Top up recognized INAIL to full actual net pay during the ordinary 3, 4 or 6 calendar months. On the worker-favourable reading of durante l’interruzione, waiting days receive full pay. No advance stated for injury. The insurer award continues after contractual pay stops; clinical recovery concerns retention. Exact anniversary and actual award reconciliation remain open. The 2024 Art. 37 amendment does not replace Art. 38.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:12:44.284855+00:00",
+            "effective_from": "2024-07-22",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "piecework": {
+      "minimum_by_level": {
+        "F": {
+          "periods": [
+            {
+              "valid_from": "2024-09-01",
+              "valid_until": null,
+              "value": "0.04"
+            }
+          ]
+        },
+        "E2": {
+          "periods": [
+            {
+              "valid_from": "2024-09-01",
+              "valid_until": null,
+              "value": "0.04"
+            }
+          ]
+        },
+        "D3": {
+          "periods": [
+            {
+              "valid_from": "2024-09-01",
+              "valid_until": null,
+              "value": "0.04"
+            }
+          ]
+        },
+        "C3": {
+          "periods": [
+            {
+              "valid_from": "2024-09-01",
+              "valid_until": null,
+              "value": "0.04"
+            }
+          ]
+        },
+        "B2": {
+          "periods": [
+            {
+              "valid_from": "2024-09-01",
+              "valid_until": null,
+              "value": "0.04"
+            }
+          ]
+        },
+        "A": {
+          "periods": [
+            {
+              "valid_from": "2024-09-01",
+              "valid_until": null,
+              "value": "0.04"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-accordi-482",
+            "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+            "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+          },
+          "page": "50",
+          "section": "Art. 26",
+          "quote": "un utile di cottimo non inferiore al 4% del totale di minimo e IPO."
+        },
+        "transformation": "Eligible shortage after a stated piecework event is paid to 4% of hourly table pay in levels without IPO. Levels with IPO need selection of that allowance in the floor base, not an understatement at 4% of the minimum alone.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:12:44.284969+00:00",
+          "effective_from": "2024-07-22",
+          "verification_status": "unverified"
         }
       }
     }
