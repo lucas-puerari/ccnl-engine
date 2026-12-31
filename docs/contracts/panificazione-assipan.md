@@ -126,7 +126,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 21 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 7 bis | non ancora calcolata |
 
-??? note "Malattia e infortunio: 12 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 44-45 | calcolata, lettura da confermare |
@@ -135,7 +135,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia (2 clausole) | Art. 45 | non ancora calcolata |
     | Malattia | Art. 45 ter | non ancora calcolata |
     | Malattia | Art. 46 | calcolata |
-    | Malattia (2 clausole) | Art. 46 | non ancora calcolata |
+    | Malattia | Art. 46 | calcolata, lettura da confermare |
+    | Malattia | Art. 46 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 47 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"

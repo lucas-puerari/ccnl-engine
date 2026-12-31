@@ -151,7 +151,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 7 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 8 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 21 clausole, 8 calcolate"
+??? note "Malattia e infortunio: 21 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro (4 clausole) | Art. 50 | non ancora calcolata |
@@ -161,7 +161,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 12 | calcolata |
     | Malattia (2 clausole) | Art. 50 | calcolata |
     | Malattia (2 clausole) | Art. 62 | calcolata |
-    | Malattia (4 clausole) | Art. 62 | non ancora calcolata |
+    | Malattia (4 clausole) | Art. 62 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 63 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
