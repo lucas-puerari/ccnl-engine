@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -77,10 +76,10 @@ def test_unworked_hours() -> None:
         events=(AbsenceEvent(day, Decimal(8)),),
     )
     assert actual.unpaid_absence_deduction == Decimal("105.54")
-    with pytest.raises(MissingRuleError, match="status derived"):
-        regular_period(
-            ccnl_id=_AGREEMENT,
-            month=7,
-            employer=opts,
-            events=(AbsenceEvent(day, Decimal(8), working_days=1),),
-        )
+    whole = regular_period(
+        ccnl_id=_AGREEMENT,
+        month=7,
+        employer=opts,
+        events=(AbsenceEvent(day, Decimal(8), working_days=1),),
+    )
+    assert whole.unpaid_absence_deduction == Decimal("105.54")

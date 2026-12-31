@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.assurance.limitation.notices import with_scope_notices
+from italian_payroll_engine.assurance.limitation.rules import with_scope_notices
 from italian_payroll_engine.assurance.ruleset.services import provisional_paths
 from italian_payroll_engine.capability.results import CapabilityScope
 from italian_payroll_engine.fund.contractual.rules import contractual_paths

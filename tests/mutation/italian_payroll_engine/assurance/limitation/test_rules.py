@@ -7,7 +7,7 @@ from datetime import date
 
 import pytest
 
-from italian_payroll_engine.assurance.limitation.notices import with_scope_notices
+from italian_payroll_engine.assurance.limitation.rules import with_scope_notices
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.limitation.models import (
     LimitationFacts,

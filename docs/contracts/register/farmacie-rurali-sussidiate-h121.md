@@ -42,7 +42,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 18 verified / 39 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 19 verified / 38 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -50,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2021-09-07 |
-| **Ultimo controllo** | 2026-12-25 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2021-11-01 |
 
 ## Storia dei controlli
@@ -77,6 +77,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-24 | gpt-6-sol (ai) | confirmed |
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | gpt-6-sol (ai) | flagged |
+| 2026-12-31 | claude-sonnet-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text. (copied from farmacie-private-h121: covers the rules the two tables share, not the paga base of Tabella B)
@@ -192,6 +193,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - OPEN: the permits. For a month of unpaid leave or of optional parental leave the reader prefers eleven months, and notes that the note names the causes and writes no sum; twelve would stand if the note only classed the absence. For a part of a month it finds no figure on the page; the file takes art. 51, more than fifteen days.
     - OPEN: 'per una delle cause previste dal presente contratto': the pages do not say whether an unpaid leave or a strike is one. The file takes every absence without pay.
     - OPEN: the reader sees a second measure for the 13th and the 14th, less supported where a rule on the month is written: a share of the days, 1,150 of 1,200 for a leave from the 1st to the 15th of April and 1,196.67 for a day. The file counts by month, as the clauses of these texts on the fractions of the month say.
+
+??? note "Controllo 2026-12-31: claude-sonnet-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid absence, read on the page text of the signed agreement with the rule of the file beside it.
+
+    - PDF page 25: Art. 33 p.18 withholds the actual daily pay for unjustified absence; Art. 57 sets /26.
 
 ## Minimi con descrizione
 

@@ -523,6 +523,27 @@
         "findings": [
           "The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-sonnet-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid absence, read on the page text of the signed agreement with the rule of the file beside it.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          }
+        ],
+        "findings": [
+          "PDF page 142: Art. 45 b. 5-day 40h day = 8/173 = 92.49 on 2,000; 6-day 6h40 = 77.07. by_hourly takes the hours stated by the caller."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6369,7 +6390,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
-    "source_hash": "80bdf07f8eed175c9c6b75a989b16ad55e87044951bbb3a75f825b1ee33b03d4",
+    "source_hash": "a97acd323ea8612856ff7dd6b2f073f50dd9ef9d29c58ef91e4ebd05bea993f7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16205,7 +16226,7 @@
       "daily_divisor_method": "by_hourly",
       "daily_hours": "8",
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
@@ -16221,7 +16242,10 @@
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-31T00:00:00Z",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-31T03:27:45Z",
+          "review_id": "2026-12-31-claude-sonnet-unpaid-day"
         },
         "note": "Unworked normal hours times monthly pay divided by 173. Include EDR in the monthly base, exclude items already inclusive of their incidence. Eight hours on an ordinary five-day 40-hour week; other schedules supply actual lost hours. Art. 45 is an unpaid-hour rule, not a daily basis for insured absence: keep /26 for sickness, injury and maternity pending independent reading."
       },
@@ -16257,7 +16281,7 @@
         {
           "method": "hours",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
@@ -16274,7 +16298,10 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-sonnet-5-6",
+              "verified_at": "2026-12-31T03:27:45Z",
+              "review_id": "2026-12-31-claude-sonnet-unpaid-day"
             },
             "transformation": "Withhold each scheduled missed hour at monthly pay over 173, retaining the existing exclusions."
           },

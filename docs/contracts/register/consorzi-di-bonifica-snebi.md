@@ -200,7 +200,7 @@ Solo per memoria, non sono più limiti.
     **Nota di chiusura:** Resolved: art. 72 read on 2026-11-15, one unit amount for every increment.
 
 !!! note "consorzi-di-bonifica-snebi/quadri_function_allowance · base_salary · effetto sugli importi: unknown · resolved"
-    The engine pays a 140.00 function allowance over 14 months at levels AQ162, AQ164, AQ185 and AQ187.
+    The engine pays a 140.00 function allowance over 14 months at levels AQ162, AQ164, AQ185 and AQ187 (2026 agreement, p. 83).
 
     **Ambito registrato:** si applica `base_salary`; livello: AQ162, AQ164, AQ185, AQ187.
 

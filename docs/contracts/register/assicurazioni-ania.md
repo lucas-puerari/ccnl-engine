@@ -178,16 +178,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "assicurazioni-ania/inps_credit_rate_unverified · inps_employer · effetto sugli importi: unknown · resolved"
     The credit contribution table uses 26.76% from the INPS 2012 table. The solidarity fund is handled separately.
 
-    **Quando:** si applica `inps_employer`.
+    **Ambito registrato:** si applica `inps_employer`.
 
-    **Come si risolve:** The earlier review closed this duplicate by decision. The 2026 rate was not confirmed by an INPS source for 2026.
+    **Nota di chiusura:** The earlier review closed this duplicate by decision. The 2026 rate was not confirmed by an INPS source for 2026.
 
 ### Di tutto il motore
 

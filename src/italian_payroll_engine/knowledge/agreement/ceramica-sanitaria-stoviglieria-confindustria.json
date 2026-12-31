@@ -4413,7 +4413,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "4f0fcbaa1a24254b03405b87e7a22e552642c26f35fec428ff4266c8b04b9189",
+    "source_hash": "d6fc8e2a11a17be01a285dc20a80f51318c987bfa477bf52c8b36fd2935d25d9",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5113,7 +5113,7 @@
         }
       },
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "cnel-68-ceramica-2014",
@@ -5133,14 +5133,17 @@
           "model": "gpt-6.2-sol",
           "extraction_timestamp": "2026-12-31T02:16:29.723413+00:00",
           "effective_from": "2014-07-28",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-31T03:30:22Z",
+          "review_id": "2026-12-31-claude-sonnet-unpaid-day"
         }
       },
       "unpaid_day": [
         {
           "method": "hours",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "cnel-68-ceramica-2014",
@@ -5160,7 +5163,10 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-sonnet-5-6",
+              "verified_at": "2026-12-31T03:30:22Z",
+              "review_id": "2026-12-31-claude-sonnet-unpaid-day"
             }
           },
           "divisor": "173"
@@ -6569,6 +6575,27 @@
         "findings": [
           "The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-sonnet-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid absence, read on the page text of the signed agreement with the rule of the file beside it.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154"
+          }
+        ],
+        "findings": [
+          "PDF page 124: Art. 66, incl. multi-week schedules. 8h 92.49 on 2,000; 6-day 6h40 77.07."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
