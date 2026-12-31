@@ -14,7 +14,7 @@ from italian_payroll_engine.absence.weekly.rules import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.sickness.term.rules import DailyQuota
-from italian_payroll_engine.working_time.week.issue import assumed_week_issue
+from italian_payroll_engine.working_time.week.assumed.policies import assumed_week_issue
 
 
 @pytest.mark.parametrize(

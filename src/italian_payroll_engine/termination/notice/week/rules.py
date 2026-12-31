@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.termination.notice.selection import NOTICE
-from italian_payroll_engine.working_time.week.issue import assumed_week_issue
+from italian_payroll_engine.working_time.week.assumed.policies import assumed_week_issue
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationIssue

@@ -3204,7 +3204,7 @@
           }
         ],
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
@@ -3222,9 +3222,7 @@
             "method": "ai",
             "model": "gpt-6.2-sol",
             "extraction_timestamp": "2026-12-31T00:00:00Z",
-            "verification_status": "verified",
-            "verified_by": "gpt-6.2-sol",
-            "verified_at": "2026-12-31T00:00:00Z"
+            "verification_status": "unverified"
           }
         }
       }

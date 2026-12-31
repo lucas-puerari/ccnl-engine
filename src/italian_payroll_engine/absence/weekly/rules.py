@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
-from italian_payroll_engine.working_time.week.issue import (
+from italian_payroll_engine.working_time.week.assumed.policies import (
     SIX_DAY_WEEK,
     assumed_week_issue,
 )
