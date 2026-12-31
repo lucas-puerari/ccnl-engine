@@ -1852,6 +1852,83 @@
       "requirement_ids": [
         "annual_leave_mobility_carryover"
       ]
+    },
+    {
+      "id": "position_allowance",
+      "variant": "reorganization_fixed",
+      "text": 0,
+      "page": 33,
+      "clause": "Art. 22 cc. 11-12",
+      "quote": "fino alla naturale scadenza dell’incarico precedentemente assegnato.",
+      "requirement_ids": [
+        "position_allowance_reorganization_fixed"
+      ]
+    },
+    {
+      "id": "salary_preservation",
+      "variant": "assignment_revocation_lower_areas",
+      "text": 0,
+      "page": 33,
+      "clause": "Art. 22 c. 13",
+      "quote": "non riassorbibile di importo pari al valore di un differenziale",
+      "requirement_ids": [
+        "salary_preservation_assignment_revocation_lower_areas"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "function_absorption_over_5000",
+      "text": 0,
+      "page": 34,
+      "clause": "Art. 23 c. 6",
+      "quote": "valore superiore a 5.000 euro annui",
+      "requirement_ids": [
+        "overtime_function_absorption_over_5000"
+      ]
+    },
+    {
+      "id": "salary_preservation",
+      "variant": "probation_reintegration",
+      "text": 0,
+      "page": 37,
+      "clause": "Art. 25 c. 9",
+      "quote": "differenziale economico di professionalità ed eventuale assegno ad personam in godimento",
+      "requirement_ids": [
+        "salary_preservation_probation_reintegration"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "probation_exemption",
+      "text": 0,
+      "page": 38,
+      "clause": "Art. 25 cc. 11-12",
+      "quote": "l’esonero determina la cessazione del rapporto",
+      "requirement_ids": [
+        "termination_notice_probation_exemption"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term_expiry",
+      "text": 0,
+      "page": 72,
+      "clause": "Art. 50 c. 10",
+      "quote": "automaticamente, senza diritto al preavviso",
+      "requirement_ids": [
+        "termination_notice_fixed_term_expiry"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "notice_schedule",
+      "text": 0,
+      "page": 80,
+      "clause": "Arts. 36 c. 1 and 53 c. 6",
+      "quote": "è consentita la fruizione delle ferie a",
+      "requirement_ids": [
+        "annual_leave_notice_schedule"
+      ]
     }
   ],
   "exclusions": [
@@ -2017,5 +2094,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All three older signed texts and the flagged residual articles of 2019-2021 were reread. The newest crosswalk is still partial and earlier referenced CCNL originals are not available."
+  "perimeter_reason": "All three older signed texts, the flagged residual articles of 2019-2021 and the 2022-2024 compartment text were reread. Earlier expressly referenced CCNL originals and local rates are still missing."
 }

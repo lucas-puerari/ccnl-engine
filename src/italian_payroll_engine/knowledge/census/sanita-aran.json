@@ -154,6 +154,21 @@
       "remediation": "Carry unused leave into the receiving employer’s opening balance rather than cashing it out."
     },
     {
+      "id": "annual_leave_notice_schedule",
+      "institute": "annual_leave",
+      "variant": "notice_schedule",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Arts. 36 c. 1 and 53 c. 6"
+      },
+      "discriminant": "notice_schedule",
+      "rule": "ccnl/sanita-aran:annual_leave",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Allow approved whole-day legacy leave during notice, deducting it from the residual available for cashout."
+    },
+    {
       "id": "annual_leave_part_time_vertical",
       "institute": "annual_leave",
       "variant": "part_time_vertical",
@@ -844,6 +859,21 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_the_overtime_hour[day]"
       ],
       "remediation": "Recheck art. 45 c. 7 (PDF p. 68). The caller states the hours as overtime, or as banked, or nothing when a rest was taken instead."
+    },
+    {
+      "id": "overtime_function_absorption_over_5000",
+      "institute": "overtime",
+      "variant": "function_absorption_over_5000",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 23 c. 6"
+      },
+      "discriminant": "function_absorption_over_5000",
+      "rule": "ccnl/sanita-aran:overtime",
+      "calculation": "overtime",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the actual fixed-plus-variable function allowance for overtime absorption and keep standby call-out pay."
     },
     {
       "id": "overtime_night_holiday_30",
@@ -1545,6 +1575,21 @@
       "remediation": "Recheck art. 22 c. 3 (PDF p. 31)."
     },
     {
+      "id": "position_allowance_reorganization_fixed",
+      "institute": "position_allowance",
+      "variant": "reorganization_fixed",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 22 cc. 11-12"
+      },
+      "discriminant": "reorganization_fixed",
+      "rule": "ccnl/sanita-aran:position_allowance",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Preserve the previous fixed function minimum on qualifying reorganization through the original expiry if reverted to basic."
+    },
+    {
       "id": "position_allowance_research_assignment_guarantee",
       "institute": "position_allowance",
       "variant": "research_assignment_guarantee",
@@ -1894,6 +1939,21 @@
       "remediation": "PDF p. 26: keep the stated individual ARPA transfer allowance after pay increases."
     },
     {
+      "id": "salary_preservation_assignment_revocation_lower_areas",
+      "institute": "salary_preservation",
+      "variant": "assignment_revocation_lower_areas",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 22 c. 13"
+      },
+      "discriminant": "assignment_revocation_lower_areas",
+      "rule": "ccnl/sanita-aran:salary_preservation",
+      "calculation": "salary_preservation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "After qualified 15-year service and reorganization without a new assignment, pay one area DEP as a nonabsorbable personal amount."
+    },
+    {
       "id": "salary_preservation_interarea_progression",
       "institute": "salary_preservation",
       "variant": "interarea_progression",
@@ -1937,6 +1997,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Keep tabular pay and DEP on the specified new appointment; allocate the excess as a DEP and absorbable personal balance."
+    },
+    {
+      "id": "salary_preservation_probation_reintegration",
+      "institute": "salary_preservation",
+      "variant": "probation_reintegration",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 25 c. 9"
+      },
+      "discriminant": "probation_reintegration",
+      "rule": "ccnl/sanita-aran:salary_preservation",
+      "calculation": "salary_preservation",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "On failed probation or withdrawal from the new public appointment, restore the former area, profile, DEP and personal balance."
     },
     {
       "id": "salary_preservation_same_area_profile_change",
@@ -2299,6 +2374,21 @@
       "remediation": "Use agreed contract days, not elapsed service. For a resignation count complete 15-day blocks, halve and round up."
     },
     {
+      "id": "termination_notice_fixed_term_expiry",
+      "institute": "termination_notice",
+      "variant": "fixed_term_expiry",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 50 c. 10"
+      },
+      "discriminant": "fixed_term_expiry",
+      "rule": "ccnl/sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Do not post notice at agreed expiry or the early return of the substituted worker."
+    },
+    {
       "id": "termination_notice_incapacity_indemnity",
       "institute": "termination_notice",
       "variant": "incapacity_indemnity",
@@ -2316,6 +2406,21 @@
         "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[4-months]"
       ],
       "remediation": "Recheck art. 40 c. 5 (PDF p. 59). The same indemnity as a dismissal without notice: the caller states a dismissal with the notice not given."
+    },
+    {
+      "id": "termination_notice_probation_exemption",
+      "institute": "termination_notice",
+      "variant": "probation_exemption",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 25 cc. 11-12"
+      },
+      "discriminant": "probation_exemption",
+      "rule": "ccnl/sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Exclude origin-job notice when the new appointment qualifies for the contractual waiver of probation."
     },
     {
       "id": "termination_notice_research_probation",
