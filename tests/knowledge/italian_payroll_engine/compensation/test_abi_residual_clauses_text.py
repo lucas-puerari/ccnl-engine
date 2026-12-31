@@ -10,9 +10,15 @@ import pytest
 
 from italian_payroll_engine import PayrollRun
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
-from italian_payroll_engine.events import AbsenceEvent, BonusEvent
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    BonusEvent,
+    DocumentedRefund,
+    TravelAllowanceEvent,
+)
 from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, WeeklyHours
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
 from italian_payroll_engine.personal_withholding.inputs import (
     PersonalWithholding,
     PersonalWithholdingKind,
@@ -96,6 +102,40 @@ def test_a_full_unpaid_month_loses_ferie_and_thirteenth_accrual() -> None:
         plain.extra_month_windows[0].matured - suspended.extra_month_windows[0].matured
         == 1
     )
+
+
+def test_short_unpaid_suspension_keeps_ferie_twelfth() -> None:
+    """Four scheduled days absent in March leave the full 20/12 days of ferie."""
+    absence = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal("29.6"),
+        end_date=date(2026, 3, 5),
+        no_pay_due=True,
+        suspends_accrual=True,
+        reason="drug_rehabilitation",
+    )
+    result = _run(absence)
+    balance = result.closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026)
+    assert balance.accrued_twelfths == 20
+
+
+def test_third_work_period_tram_refund() -> None:
+    """Two EUR 2.20 fares are repaid; no exemption is assumed."""
+    event = TravelAllowanceEvent(
+        date(2026, 3, 10),
+        1,
+        False,
+        "none",
+        documented_refund=DocumentedRefund(
+            "third_work_period_expense", Decimal("4.40"), Decimal(0)
+        ),
+    )
+    result = _run(event, level="1e2A")
+    (refund,) = [
+        item for item in result.pay_items if isinstance(item, TravelAllowanceItem)
+    ]
+    assert refund.amount == refund.taxable_amount == Decimal("4.40")
+    assert refund.exempt_amount == 0
 
 
 def test_qualifying_part_time_underground_service() -> None:

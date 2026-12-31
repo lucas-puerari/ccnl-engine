@@ -53,6 +53,17 @@ from italian_payroll_engine.termination.notice.validators import grows, ladders
 __all__ = ["NoticeRules"]
 
 
+class NoticeLevelByRole(BaseModel):
+    """Use another level's notice table, but keep the worker's own pay base."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    level: str
+    role: str
+    table_level: str
+    provenance: RuleProvenance
+
+
 class NoticeRules(BaseModel):
     """The notice of a CCNL, by level, cause and length of service.
 
@@ -216,6 +227,20 @@ class NoticeRules(BaseModel):
     just_cause_resignation: JustCauseResignation | None = None
     ownership_doubling: OwnershipDoubling | None = None
     provenance: RuleProvenance
+    levels_by_role: tuple[NoticeLevelByRole, ...] = ()
+
+    def level_override(
+        self, level: str, roles: frozenset[str]
+    ) -> NoticeLevelByRole | None:
+        """Look up the notice table for a protected cohort.
+
+        Returns:
+            The first substitution for this level and role, if any.
+        """
+        return next(
+            (r for r in self.levels_by_role if r.level == level and r.role in roles),
+            None,
+        )
 
     @model_validator(mode="after")
     def _band_only_start(self) -> Self:

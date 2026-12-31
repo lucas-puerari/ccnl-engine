@@ -35,6 +35,7 @@ from italian_payroll_engine.absence.insured.permit.inputs import (
 )
 from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from italian_payroll_engine.absence.insured.rest.inputs import NursingRestEvent
+from italian_payroll_engine.absence.insured.support.inputs import WageSupportEvent
 from italian_payroll_engine.absence.insured.violence.inputs import (
     GenderViolenceLeaveEvent,
 )
@@ -155,6 +156,7 @@ __all__ = [
     "TfrAdvanceEvent",
     "TrainingHoursEvent",
     "TravelAllowanceEvent",
+    "WageSupportEvent",
     "WeatherStopDay",
     "WeatherStopEvent",
     "WelfareEvent",

@@ -178,6 +178,8 @@ def _covers(ctx: RunContext, fund: ContractualFund) -> bool:
         True when the category, level and contract are covered and the fund
         or its element is due on the kind of run.
     """
+    if fund.regular_only and ctx.run_kind is not RunKind.REGULAR:
+        return False
     level, day = ctx.contract.level.code, ctx.contract.tctx.competence
     if not covers_worker(fund, ctx.request, ctx.worker_category, level, day):
         return False

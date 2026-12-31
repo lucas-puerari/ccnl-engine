@@ -18,9 +18,11 @@ from italian_payroll_engine import Employment
 from italian_payroll_engine.events import AbsenceEvent, LeaveBucket, LeaveTakenEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
+    FixedTerm,
     LeaveBalance,
     NoPensionFund,
     Permanent,
+    WeeklyHours,
     WorkPattern,
 )
 from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
@@ -88,6 +90,36 @@ def test_a_quadro_loses_the_first_qualifying_day_through_2026() -> None:
         Decimal(0),
         Decimal("7.4"),
         Decimal("22.2"),
+    ]
+
+
+def test_36_hour_area_staff_waive_the_first_qualifying_day() -> None:
+    """The area worker without banked reduction loses 7.4 hours once, not twice."""
+    week = WeeklyHours(Decimal(36))
+    march = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A4",
+        month=3,
+        full_time_weekly_hours=week,
+    )
+    may = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A4",
+        month=5,
+        full_time_weekly_hours=week,
+        opening=march.closing_state,
+    )
+    fixed = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A4",
+        month=3,
+        full_time_weekly_hours=week,
+        contract_type=FixedTerm(),
+    )
+    assert [_credit(result) for result in (march, may, fixed)] == [
+        Decimal(0),
+        Decimal("7.4"),
+        Decimal("7.4"),
     ]
 
 

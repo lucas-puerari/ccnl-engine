@@ -147,6 +147,8 @@ class ContractualFund(FundScope):
             funds, with a notice, and only when named once it states them
             (Sanedil: unless the Cassa Edile collects it).
         on_statement: Whether only naming it posts the fund (Commercio art. 259).
+        regular_only: Whether only a regular payroll can post the fund, even
+            when other runs have the same competence month.
         minimum_hours: Hours a month a rate is read on at least, for a worker paid
             by the hour, on the full-time hourly base (Sanedil: 120); ``None``: none.
         alternative: Elemento distinto the worker is owed when the employer
@@ -222,6 +224,7 @@ class ContractualFund(FundScope):
     solidarity_rate: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     default_paid: bool = False
     on_statement: bool = False
+    regular_only: bool = False
     minimum_hours: Decimal | None = Field(default=None, gt=0)
     alternative: FundAmount | None = None
     alternative_in: str | None = None

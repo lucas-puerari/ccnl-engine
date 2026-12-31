@@ -59,7 +59,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | Ambito | native | caller_supplied | partial | unsupported |
 |---|---:|---:|---:|---:|
 | core | 34 | 0 | 0 | 0 |
-| scenario | 28 | 11 | 0 | 0 |
+| scenario | 29 | 11 | 0 | 0 |
 | outside_input | 0 | 0 | 0 | 0 |
 
 | Funzione | Descrizione | Ambito | Livello | Attuazione | Quando si applica | Gestore | Dati | Varianti | Etichetta | Regole (v / d / a / m) |
@@ -76,6 +76,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `paternity_leave` | Congedo di paternità obbligatorio: indennità INPS al 100% anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `gender_violence_leave` | Congedo delle donne vittime di violenza di genere (art. 24 D.Lgs. 80/2015): indennità INPS al 100% anticipata dal datore, giornaliera o oraria, e giorni aggiunti dal CCNL a carico del datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `military_recall` | Richiamo alle armi (L. 653/1940; CCNL): giorni trattenuti e tenuti nella base del TFR, ferie e mensilità aggiuntive sospese, indennità INPS anticipata dal datore alle categorie che l'INPS non paga direttamente | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
+| `wage_support` | Ordinary bilateral fund allowance advanced for certified unworked hours, with dated ceilings and a general wage-guarantee floor. | scenario | work_rules | native | event | event | nessuno | ordinary_fund_allowance | attuato | nessuna regola inclusa |
 | `weather_stop` | Sosta per cause meteorologiche in cantiere: integrazione salariale ordinaria anticipata dal datore (D.Lgs. 148/2015) e differenza a carico dell'impresa per le ore di permanenza in cantiere (CCNL edilizia artt. 8-9) | scenario | work_rules | native | event | event | nessuno | inps_indemnity, ccnl_top_up | attuato | 0 / 2 / 0 / 0 |
 | `parental_leave` | Congedo parentale: indennità INPS al 30% o all'80% anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `disability_permits` | Permessi L. 104/1992: indennità INPS pari all'intera retribuzione dei giorni, anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
@@ -124,7 +125,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `shift_work` | Lavoro a turni | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 413 / 29 / 0 / 0 |
 | `standby` | Reperibilità (importi del CCNL per livello) | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | nessuna regola inclusa |
 | `absence` | Assenze ingiustificate | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 137 / 0 / 0 / 0 |
-| `leave` | Ferie, ROL ed ex festività godute e permessi di studio: retribuiti nella paga del mese; le prime scalano il saldo maturato, i secondi si verificano sul monte ore del CCNL | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | 136 / 31 / 0 / 0 |
+| `leave` | Ferie, ROL ed ex festività godute e permessi di studio: retribuiti nella paga del mese; le prime scalano il saldo maturato, i secondi si verificano sul monte ore del CCNL | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | 135 / 32 / 0 / 0 |
 | `sickness` | Malattia: episodi su più periodi, carenza, fasce INPS e integrazione CCNL | scenario | work_rules | native | event | event | nessuno | multi_period_episode, inps_bands_and_carenza, ccnl_tiers | attuato | 181 / 110 / 0 / 0 |
 | `fringe_benefit` | Fringe benefit (informativo) | scenario | work_rules | native | event | event | nessuno | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `travel_allowance` | Indennità di trasferta (importo giornaliero dal chiamante, quota esente art. 51 c. 5 TUIR) | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |

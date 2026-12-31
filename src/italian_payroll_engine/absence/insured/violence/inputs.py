@@ -7,7 +7,9 @@ dell'orario medio giornaliero" of the pay period before the one the leave
 starts in (c. 5), and INPS pays it half the daily indemnity (circ. 65/2016
 par. 1).  The leave is not open to domestic workers (circ. 65/2016 par. 6)
 nor after the employment ends.  Pass the event to the run of every month
-that holds one of its days; each run pays the days of its month.
+that holds one of its days; each run pays the days of its month. The caller
+certifies the work schedule and the three-year window from the start of the
+protection path, including any extension counted in working days.
 """
 
 from __future__ import annotations

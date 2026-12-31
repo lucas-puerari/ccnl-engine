@@ -12,6 +12,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     GenderViolenceLeaveEvent,
     InpsSicknessBase,
@@ -113,7 +114,7 @@ def test_hourly_protected_leave_pays_half_a_statutory_day() -> None:
 
 
 def test_fourth_month_is_paid_by_the_employer_only() -> None:
-    """All 22 working days of March restore one 3A1 month of EUR 2,742.34."""
+    """22 daily quotas leave gross unchanged because the employer restores them."""
     days = tuple(date(2026, 3, n) for n in range(1, 32))
     event = GenderViolenceLeaveEvent(
         days=tuple(day for day in days if day.weekday() < 5),
@@ -127,11 +128,17 @@ def test_fourth_month_is_paid_by_the_employer_only() -> None:
     )
     assert [
         item.amount for item in result.pay_items if item.kind == "absence_deduction"
-    ] == [Decimal("2742.34")]
+    ] == [Decimal("2178.67")]
     assert not any(item.kind == "maternity_item" for item in result.pay_items)
     assert [
         item.amount for item in result.pay_items if item.item_id.endswith("_own")
-    ] == [Decimal("2742.34")]
+    ] == [Decimal("2178.67")]
+    plain = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert result.paid_gross == plain.paid_gross
 
 
 def test_hourly_fourth_month_is_paid_by_the_employer_only() -> None:
@@ -150,3 +157,24 @@ def test_hourly_fourth_month_is_paid_by_the_employer_only() -> None:
     assert [
         item.amount for item in result.pay_items if item.item_id.endswith("_own")
     ] == [Decimal("49.52")]
+
+
+def test_spaced_fourth_month_extends_to_thirty_working_days() -> None:
+    """A later half day still pays EUR 49.52 at 119.5; at 120 it is refused."""
+    day = LeaveHours(date(2026, 3, 9), Decimal("3.7"))
+    event = GenderViolenceLeaveEvent(hours=(day,), days_taken_before=Decimal("119.5"))
+    result = commercio_run(
+        event,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert [
+        item.amount for item in result.pay_items if item.item_id.endswith("_own")
+    ] == [Decimal("49.52")]
+    with pytest.raises(InvalidInputError, match="past the 90 days"):
+        commercio_run(
+            GenderViolenceLeaveEvent(hours=(day,), days_taken_before=Decimal(120)),
+            ccnl_id="bancari-abi",
+            level_code="3A1",
+        )
