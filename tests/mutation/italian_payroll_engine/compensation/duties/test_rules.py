@@ -22,6 +22,7 @@ from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     HigherDuties,
+    IndividualElement,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
@@ -162,6 +163,22 @@ def test_an_unknown_level_and_an_apprentice() -> None:
         )
     assert raised.value.field == "Employment.higher_duties"
     assert raised.value.feature == "base_salary"
+
+
+@pytest.mark.parametrize(
+    ("role", "gap"), [("oil_industry", "0"), ("sugar_industry", "3.09")]
+)
+def test_cash_above_the_higher_minimum_leaves_only_the_section_premium(
+    role: str, gap: str
+) -> None:
+    """Excess actual pay cannot absorb a separate fixed production premium."""
+    request = _request(
+        HigherDuties("5", date(2026, 3, 1), replaces_absent=False),
+        ccnl_id="alimentari-federalimentare",
+        roles=frozenset({role}),
+        individual_elements=(IndividualElement("duty_cash", Decimal(1000)),),
+    )
+    assert _duties(_run(request)) == Decimal(gap)
 
 
 def test_the_ratei_of_an_end_during_the_duties() -> None:

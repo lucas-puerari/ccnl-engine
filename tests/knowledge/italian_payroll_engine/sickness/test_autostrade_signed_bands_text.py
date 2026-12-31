@@ -107,5 +107,6 @@ def test_fixed_term_pay_banks(end_day: int, full: int, expected: str) -> None:
     assert decision.inputs["band_comporto_days"] == Decimal(365)
     integration = decision.inputs["employer_integration"]
     waiting = decision.inputs["carenza_pay"]
-    assert isinstance(integration, Decimal) and isinstance(waiting, Decimal)
+    assert isinstance(integration, Decimal)
+    assert isinstance(waiting, Decimal)
     assert integration + waiting == Decimal(expected)
