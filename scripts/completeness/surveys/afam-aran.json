@@ -36,9 +36,32 @@
       "sha256": "8ac434882c0ceae5887f558babad77cbaaf631dd88eb215adf413db6035bb0ff",
       "version": "AFAM 2006-2009 agreement signed 4 August 2010",
       "signed_on": "2010-08-04"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Afam_Raccolta-sistematica_Gennaio_2017.pdf",
+      "sha256": "2be9f6c0127f627e8f27b3668955df1e5c7bcab618243980163efda1f30a1d8b",
+      "version": "ARAN AFAM compilation, January 2017; excerpt of the 4 August 2010 second economic biennium",
+      "signed_on": "2010-08-04"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL_-ISTR-RICERCA-SIGLATO-19_4_2018-DEF_PUBB_2.pdf",
+      "sha256": "e3e567d838c91749a194acedf737b06c676bd6fcfc39007c3d7077641fb18341",
+      "version": "CCNL Istruzione e Ricerca 19 aprile 2018, signed edition",
+      "signed_on": "2018-04-19"
     }
   ],
   "institutes": [
+    {
+      "id": "annual_leave",
+      "variant": "cashout_at_termination",
+      "clause": "Art. 9 c. 13",
+      "text": 3,
+      "page": 9,
+      "quote": "si procede al pagamento sostitutivo delle stesse sulla base del trattamento\neconomico di cui al comma 1.",
+      "requirement_ids": [
+        "annual_leave_cashout_at_termination"
+      ]
+    },
     {
       "id": "annual_leave",
       "variant": "five_day_teaching_26_28",
@@ -562,7 +585,7 @@
       "clause": "Art. 10 cc. 4, 6",
       "text": 5,
       "page": 7,
-      "quote": "senza obbligo di preavviso né di indennità sostitutiva del preavviso",
+      "quote": "retribuzione corrispondente alle giornate di ferie maturate e non godute.",
       "requirement_ids": [
         "termination_teacher_probation_exit"
       ]
@@ -940,6 +963,237 @@
       "requirement_ids": [
         "thirteenth_month_afam_probation_exit"
       ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "fixed_term_exams",
+      "clause": "Art. 13(6)-(7)",
+      "text": 3,
+      "page": 13,
+      "quote": "sono concessi permessi non retribuiti, per la partecipazione a concorsi od esami",
+      "requirement_ids": [
+        "unpaid_leave_fixed_term_exams"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "fixed_term_personal",
+      "clause": "Art. 13(6)-(7)",
+      "text": 3,
+      "page": 13,
+      "quote": "permessi non retribuiti, fino ad un massimo di sei giorni",
+      "requirement_ids": [
+        "unpaid_leave_fixed_term_personal"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "outside_appointment",
+      "clause": "Art. 26(3)",
+      "text": 3,
+      "page": 22,
+      "quote": "aspettativa senza assegni",
+      "requirement_ids": [
+        "unpaid_leave_outside_appointment"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "unpaid_teacher_sabbatical",
+      "clause": "Art. 29(2)",
+      "text": 3,
+      "page": 23,
+      "quote": "non è da considerarsi utile ai fini della carriera e dell’anzianità di servizio.",
+      "requirement_ids": [
+        "unpaid_leave_unpaid_teacher_sabbatical"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "unrecovered_lateness",
+      "clause": "Art. 37(2)",
+      "text": 3,
+      "page": 28,
+      "quote": "si opera la proporzionale decurtazione della retribuzione cumulando le frazioni di ritardo",
+      "requirement_ids": [
+        "unpaid_leave_unrecovered_lateness"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "technical_temporary_appointment",
+      "clause": "Art. 43",
+      "text": 3,
+      "page": 31,
+      "quote": "mantenendo senza assegni, complessivamente per ulteriori tre anni",
+      "requirement_ids": [
+        "unpaid_leave_technical_temporary_appointment"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "teacher_personal_family",
+      "clause": "Art. 4",
+      "text": 5,
+      "page": 5,
+      "quote": "18 ore di permesso retribuito per motivi personali o familiari",
+      "requirement_ids": [
+        "paid_leave_teacher_personal_family"
+      ]
+    },
+    {
+      "id": "paid_leave",
+      "variant": "safety_delegate",
+      "clause": "Art. 47",
+      "text": 3,
+      "page": 34,
+      "quote": "permessi retribuiti orari pari a 40 ore annue per ogni rappresentante",
+      "requirement_ids": [
+        "paid_leave_safety_delegate"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "five_day_technical_admin_26_28",
+      "clause": "Art. 6",
+      "text": 5,
+      "page": 5,
+      "quote": "sono ridotti, rispettivamente, a 28 e 26",
+      "requirement_ids": [
+        "annual_leave_five_day_technical_admin_26_28"
+      ]
+    },
+    {
+      "id": "disciplinary_fine",
+      "variant": "technical_administrative_four_hours",
+      "clause": "Art. 25(3)",
+      "text": 2,
+      "page": 36,
+      "quote": "multa di importo pari a quattro ore di retribuzione",
+      "requirement_ids": [
+        "disciplinary_fine_technical_administrative_four_hours"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "disciplinary_suspension",
+      "clause": "Art. 25(4)",
+      "text": 2,
+      "page": 37,
+      "quote": "sospensione dal servizio con privazione della retribuzione fino a un massimo di 10 giorni",
+      "requirement_ids": [
+        "unpaid_leave_disciplinary_suspension"
+      ]
+    },
+    {
+      "id": "disciplinary_suspension",
+      "variant": "paid_hold_final_sanction",
+      "clause": "Art. 26(2)",
+      "text": 2,
+      "page": 40,
+      "quote": "privazione della retribuzione relativa ai giorni complessivi di sospensione irrogati",
+      "requirement_ids": [
+        "disciplinary_suspension_paid_hold_final_sanction"
+      ]
+    },
+    {
+      "id": "overtime",
+      "variant": "remote_excluded",
+      "clause": "Art. 14(3)",
+      "text": 2,
+      "page": 25,
+      "quote": "non è possibile effettuare lavoro straordinario, trasferte, lavoro disagiato, lavoro svolto in condizioni di rischio.",
+      "requirement_ids": [
+        "overtime_remote_excluded"
+      ]
+    },
+    {
+      "id": "back_pay",
+      "variant": "reinstated_acquittal",
+      "clause": "Art. 28(4)",
+      "text": 2,
+      "page": 43,
+      "quote": "ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
+      "requirement_ids": [
+        "back_pay_reinstated_acquittal"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "teacher_director",
+      "clause": "Art. 21",
+      "text": 3,
+      "page": 20,
+      "quote": "continua a percepire l’indennità di funzione",
+      "requirement_ids": [
+        "role_allowance_teacher_director"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "acting_admin_director",
+      "clause": "Art. 40",
+      "text": 3,
+      "page": 29,
+      "quote": "percepirà la differenza tra la propria indennità di amministrazione e quella del direttore amministrativo.",
+      "requirement_ids": [
+        "role_allowance_acting_admin_director"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "fixed_term_expiry",
+      "clause": "Art. 44",
+      "text": 3,
+      "page": 31,
+      "quote": "senza diritto al preavviso, alla scadenza del termine indicato nel contratto individuale.",
+      "requirement_ids": [
+        "termination_notice_fixed_term_expiry"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "former_grade_restoration",
+      "clause": "Art. 45",
+      "text": 3,
+      "page": 32,
+      "quote": "il trattamento giuridico ed economico che gli sarebbe spettato in caso di permanenza nella qualifica stessa.",
+      "requirement_ids": [
+        "base_salary_former_grade_restoration"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "overseas_iis_offset",
+      "clause": "Art. 65 minute",
+      "text": 3,
+      "page": 53,
+      "quote": "una ritenuta sullo stipendio metropolitano",
+      "requirement_ids": [
+        "base_salary_overseas_iis_offset"
+      ]
+    },
+    {
+      "id": "thirteenth_month",
+      "variant": "disciplinary_exit",
+      "clause": "Art. 67(5)",
+      "text": 3,
+      "page": 54,
+      "quote": "non sono dovuti al personale cessato dal servizio per motivi disciplinari.",
+      "requirement_ids": [
+        "thirteenth_month_disciplinary_exit"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "teaching_probation_cashout",
+      "clause": "Art. 10(6)",
+      "text": 5,
+      "page": 7,
+      "quote": "la retribuzione corrispondente alle giornate di ferie maturate e non godute.",
+      "requirement_ids": [
+        "annual_leave_teaching_probation_cashout"
+      ]
     }
   ],
   "exclusions": [
@@ -1014,8 +1268,48 @@
       "page": 8,
       "quote": "tranne che per il personale tecnico e amministrativo",
       "reason": "The signed 2010 Art. 6 replaces paragraph 5 without the technical/administrative exception, effective 4 August 2010 (2010 Art. 1(4), p. 3). Five-day staff now receive 26/28 days."
+    },
+    {
+      "institute": "late_renewal_advance",
+      "clause": "Art. 16(3)",
+      "text": 0,
+      "page": 14,
+      "quote": "devono intendersi comprensivi dell’anticipazione",
+      "reason": "The signed 2025-2027 renewal absorbs this statutory advance in the new tables; see July 2026 Art. 16(3), physical p. 14. Do not add a separate advance to those tables."
+    },
+    {
+      "institute": "historical_equalisation_award",
+      "clause": "Art. 107",
+      "text": 7,
+      "page": 140,
+      "quote": "un elemento perequativo mensile una tantum",
+      "reason": "This historical payment or placement ended before 2026, the first year covered by the engine."
+    },
+    {
+      "institute": "historical_biennium_award",
+      "clause": "Art. 4",
+      "text": 6,
+      "page": 81,
+      "quote": "un importo una tantum da corrispondere entro il 31/12/2010",
+      "reason": "This historical payment or placement ended before 2026, the first year covered by the engine."
+    },
+    {
+      "institute": "historical_dsga_uplift",
+      "clause": "Art. 73",
+      "text": 3,
+      "page": 56,
+      "quote": "un incremento retributivo pari al 30% del differenziale",
+      "reason": "This historical payment or placement ended before 2026, the first year covered by the engine."
+    },
+    {
+      "institute": "historical_ex_vi_bis_placement",
+      "clause": "Art. 74",
+      "text": 3,
+      "page": 57,
+      "quote": "con il criterio della temporizzazione",
+      "reason": "This historical payment or placement ended before 2026, the first year covered by the engine."
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "Read the AFAM 2006-2009 agreement signed 4 August 2010, PDF pp. 1-18, and the July 2026 renewal, PDF pp. 1-35. Earlier and later referrals, including the 11 April 2006 agreement, are not fully audited. The older quadriennium extract and pension-fund supplement also need source-text checks."
+  "perimeter_reason": "NOT FOUND as standalone signed local texts: AFAM 11 April 2006 and the separate 4 August 2010 second economic biennium (2008-2009). The ARAN compilation supplies excerpts only. The 2005 harassment annex and the referred 1995/1999 teacher-director rates were not located. Legacy clauses are not exhaustively audited."
 }

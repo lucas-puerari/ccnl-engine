@@ -72,7 +72,7 @@ def _entry(result: PeriodResult, account: str) -> Decimal:
         ),
         ("sanita-aran", "PROFESSIONISTI", "PERSEO_SIRIO", "21.74", "2.17"),
     ],
-    ids=["espero", "perseo_sirio"],
+    ids=["istruzione-ricerca-aran-espero", "sanita-aran-perseo_sirio"],
 )
 def test_one_percent_each_with_the_tfr_notional(
     slug: str, level: str, fund: str, each: str, solidarity: str
