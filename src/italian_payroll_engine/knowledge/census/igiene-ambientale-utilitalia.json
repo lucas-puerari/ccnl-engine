@@ -6258,30 +6258,40 @@
       "institute": "termination_notice",
       "variant": "former_july_2016_30_60_90_120",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 69 comma 4"
       },
       "discriminant": "former_july_2016_30_60_90_120",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_former_july_2016_30_60_90_120 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+      ],
+      "remediation": "Price the retained employer regime at 30, 60, 90 and 120 days on former 4B global pay."
     },
     {
       "id": "termination_notice_global_pay_in_lieu",
       "institute": "termination_notice",
       "variant": "global_pay_in_lieu",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 70"
       },
       "discriminant": "global_pay_in_lieu",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_global_pay_in_lieu asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+      ],
+      "remediation": "Use the global base for unworked dismissal notice, including the integrativa and EDR in their own monthly shares."
     },
     {
       "id": "termination_notice_level_6_to_q",
@@ -6294,9 +6304,12 @@
       "discriminant": "level_6_to_q",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_level_6_to_q asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+      ],
+      "remediation": "Price 90 days through ten years and 180 days above ten years for workers in the ordinary upper band."
     },
     {
       "id": "termination_notice_level_j_to_5",
@@ -6309,24 +6322,30 @@
       "discriminant": "level_j_to_5",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_level_j_to_5 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]"
+      ],
+      "remediation": "Check both ordinary J–5 dismissal bands against the January global indemnity, not just the notice length."
     },
     {
       "id": "termination_notice_lower_levels_30_60_days",
       "institute": "termination_notice",
       "variant": "lower_levels_30_60_days",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 69 comma 3"
       },
       "discriminant": "lower_levels_30_60_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_lower_levels_30_60_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]"
+      ],
+      "remediation": "Check the lower group at both 30 and 60 days using the former 4B January minimum and seniority."
     },
     {
       "id": "termination_notice_payment_in_lieu",
@@ -6339,9 +6358,18 @@
       "discriminant": "payment_in_lieu",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_payment_in_lieu asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+      ],
+      "remediation": "Assert gross cash in lieu of notice in each ordinary and legacy dismissal band on the January payslip."
     },
     {
       "id": "termination_notice_prior_2016_utilitalia",
@@ -6354,9 +6382,14 @@
       "discriminant": "prior_2016_utilitalia",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_prior_2016_utilitalia asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+      ],
+      "remediation": "For employers that retained the July 2016 regime, prove each of its four consecutive service brackets."
     },
     {
       "id": "termination_notice_probation",
@@ -6412,41 +6445,50 @@
         "section": "Art. 69"
       },
       "discriminant": "retirement_age",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 69); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_notice_retirement_age. Notice eight calendar days at old-age pension eligibility"
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ordinary_regime]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]"
+      ],
+      "remediation": "Pay eight calendar days of notice to a worker eligible for old-age retirement in either employer regime."
     },
     {
       "id": "termination_notice_retirement_eight_days",
       "institute": "termination_notice",
       "variant": "retirement_eight_days",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 69 comma 5"
       },
       "discriminant": "retirement_eight_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_retirement_eight_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ordinary_regime]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]"
+      ],
+      "remediation": "Verify the old-age retirement override pays €676.71 in January at C1 regardless of the employer regime."
     },
     {
       "id": "termination_notice_upper_levels_90_180_days",
       "institute": "termination_notice",
       "variant": "upper_levels_90_180_days",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 69 comma 3"
       },
       "discriminant": "upper_levels_90_180_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_upper_levels_90_180_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+      ],
+      "remediation": "Price the former 6B dismissal at both ordinary upper-group durations, including the two extra-month shares."
     },
     {
       "id": "termination_severance_disability_partial",

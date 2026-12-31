@@ -14,7 +14,7 @@ January 2026, eleven years of service:
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -45,23 +45,29 @@ if TYPE_CHECKING:
 _HIRED, _ENDED = date(2015, 1, 1), date(2026, 1, 31)
 
 
-def _run(subsector: str | None, ground: DismissalGround | None) -> PeriodResult:
+def _run(
+    subsector: str | None,
+    ground: DismissalGround | None,
+    *,
+    hired: date = _HIRED,
+    level: str = "C1",
+) -> PeriodResult:
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 1),
             payment_date=_ENDED,
             employment=Employment(
                 ccnl_id="igiene-ambientale-utilitalia",
-                level_code="C1",
+                level_code=level,
                 contract_type=Permanent(),
                 employment_period=EmploymentPeriod(
-                    _HIRED,
+                    hired,
                     _ENDED,
                     ended_by=TerminationCause.DISMISSAL,
                     just_cause=False,
                     dismissal_ground=ground,
                 ),
-                seniority=SeniorityFact.since(_HIRED, SenioritySource.EMPLOYER_RECORDS),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
             ),
@@ -96,6 +102,60 @@ def test_the_employer_regime_selects_the_notice(
 ) -> None:
     """The regime is the employer's, the 8 days the worker's."""
     assert _months(subsector, ground) == months
+
+
+@pytest.mark.census("igiene-ambientale-utilitalia")
+@pytest.mark.parametrize(
+    ("regime", "level", "hire_year", "days", "base", "steps"),
+    [
+        ("ordinary_regime", "C1", 2025, 30, "2059.93", "0"),
+        ("ordinary_regime", "C1", 2015, 60, "2059.93", "62.76"),
+        ("ordinary_regime", "B1", 2025, 90, "2440.06", "0"),
+        ("ordinary_regime", "B1", 2015, 180, "2440.06", "73.95"),
+        ("ccnl_2016_regime", "C1", 2025, 30, "2059.93", "0"),
+        ("ccnl_2016_regime", "C1", 2022, 60, "2059.93", "20.92"),
+        ("ccnl_2016_regime", "C1", 2015, 90, "2059.93", "62.76"),
+        ("ccnl_2016_regime", "C1", 2010, 120, "2059.93", "104.60"),
+    ],
+    ids=[
+        "lower-30",
+        "lower-60",
+        "upper-90",
+        "upper-180",
+        "old-30",
+        "old-60",
+        "old-90",
+        "old-120",
+    ],
+)
+def test_notice_indemnity_for_each_dismissal_band(
+    regime: str, level: str, hire_year: int, days: int, base: str, steps: str
+) -> None:
+    """Arts. 69-70, 2022 pp. 177-178 and consolidated pp. 175-176.
+
+    Per 30 days: January base plus seniority, €10.33 EDR, €50.00 allowance,
+    and one twelfth of each extra month (EDR in the thirteenth only).
+    """
+    individual = Decimal(base) + Decimal(steps)
+    global_month = individual + Decimal("60.33")
+    ratei = (2 * individual + Decimal("10.33")) / 12
+    expected = ((global_month + ratei) * days / 30).quantize(
+        Decimal("0.01"), rounding=ROUND_HALF_UP
+    )
+    result = _run(regime, None, hired=date(hire_year, 1, 1), level=level)
+    assert [
+        item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
+    ] == [expected]
+
+
+@pytest.mark.census("igiene-ambientale-utilitalia")
+@pytest.mark.parametrize("regime", ["ordinary_regime", "ccnl_2016_regime"])
+def test_retirement_keeps_eight_days_in_either_regime(regime: str) -> None:
+    """January C1: €2537.6625 × 8/30 = €676.71 (art. 69 c. 5)."""
+    result = _run(regime, DismissalGround.RETIREMENT)
+    assert [
+        item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
+    ] == [Decimal("676.71")]
 
 
 def test_an_unstated_regime_is_a_missing_fact() -> None:
