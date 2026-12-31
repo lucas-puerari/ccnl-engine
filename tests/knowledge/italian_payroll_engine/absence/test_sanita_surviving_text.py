@@ -147,6 +147,25 @@ def test_revoked_lower_area_assignment_adds_one_protected_differential(
     assert gross_before_public_tfr(increased) == Decimal(protected) + 40
 
 
+def test_pay_after_certified_return_from_probation_restores_previous_elements() -> None:
+    """Art. 25 c. 9 p. 37: certified reinstatement restores the former profile.
+
+    In the origin employer's March payroll the former nurse returns at
+    EUR 2,298.21 + 92.31 earned DEP + 35.00 personal balance = EUR 2,425.52.
+    Starting the old profile afresh would lose EUR 127.31.
+    """
+    roles = frozenset({"infermiere"})
+    allowance = IndividualElement(
+        "personal_balance", Decimal(35), absorbable=True, as_of=date(2026, 3, 1)
+    )
+    differential = IndividualElement("dep", Decimal("92.31"))
+    initial = _run(roles=roles)
+    restored = _run(roles=roles, individual_elements=(differential, allowance))
+
+    assert gross_before_public_tfr(initial) == Decimal("2298.21")
+    assert gross_before_public_tfr(restored) == Decimal("2425.52")
+
+
 def test_same_area_profile_replaces_allowances_but_keeps_differential() -> None:
     """Art. 18 c. 3 p. 29: replace EUR 123.94 by 51.97, keep EUR 92.31 DEP."""
     differential = IndividualElement("dep", Decimal("92.31"))

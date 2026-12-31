@@ -2020,11 +2020,13 @@
         "section": "Art. 25 c. 9"
       },
       "discriminant": "probation_reintegration",
-      "rule": "ccnl/sanita-aran:salary_preservation",
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "salary_preservation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "On failed probation or withdrawal from the new public appointment, restore the former area, profile, DEP and personal balance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_pay_after_certified_return_from_probation_restores_previous_elements"
+      ],
+      "remediation": "PDF p. 37: for certified return, restore the recorded area and profile and declare the earned DEP and residual personal pay, with their prior terms."
     },
     {
       "id": "salary_preservation_same_area_profile_change",
