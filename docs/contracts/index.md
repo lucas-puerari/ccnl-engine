@@ -108,7 +108,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Laterizi e Manufatti Cementizi - Industria](laterizi-industria-f021.md) | 16.535 | ottobre&nbsp;2025 | 27 su 116 | 📝&nbsp;Bozza |
 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | 15.290 | maggio&nbsp;2024 | 9 su 164 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | 14.074 | febbraio&nbsp;2026 | 12 su 100 | 📝&nbsp;Bozza |
-| [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | 13.687 | gennaio&nbsp;2023 | 6 su 76 | 📝&nbsp;Bozza |
+| [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | 13.687 | gennaio&nbsp;2023 | 6 su 77 | 📝&nbsp;Bozza |
 | [CCNL Lavanderie Industriali (Assosistema Confindustria)](lavanderie-industriali-assosistema.md) | 13.251 | maggio&nbsp;2026 | 12 su 179 | 📝&nbsp;Bozza |
 | [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | 13.145 | giugno&nbsp;2025 | 25 su 227 | 📝&nbsp;Bozza |
 | [CCNL Radiotelevisivo — Settore Radiofonico](radiotelevisive-radiofonico.md) | 12.941 | gennaio&nbsp;2026 | da leggere | 📝&nbsp;Bozza |

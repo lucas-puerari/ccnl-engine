@@ -21925,7 +21925,36 @@
             "full_pay_days": 240,
             "comporto_days": 480
           }
-        ]
+        ],
+        "hospital_comporto": {
+          "more_than_days": 19,
+          "max_days": 60,
+          "once_from_onset": true,
+          "therapy_from_onset_days": 360,
+          "pay_as_other_days": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b132-135749",
+                "title": "CCNL 19 giugno 2020, testo sottoscritto depositato nel 2021",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f",
+                "published_on": "2020-06-19"
+              },
+              "page": "121",
+              "section": "Art. 52 B",
+              "quote": "sospende per una sola volta nell'arco temporale di 36 mesi"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Only the first qualifying sickness event in 36 months suspends job protection. Count hospital days of stays of at least 20 days and through day 60 from onset, merging contiguous stay certificates. Through day 360 from onset also leave out qualified certified therapy dates as stated in excluded_comporto_days. No second suspension within the same window and no restart of the economic bands."
+          }
+        }
       },
       "provenance": {
         "status": "verified",
@@ -21994,7 +22023,36 @@
               "full_pay_days": 240,
               "comporto_days": 480
             }
-          ]
+          ],
+          "hospital_comporto": {
+            "more_than_days": 19,
+            "max_days": 60,
+            "once_from_onset": true,
+            "therapy_from_onset_days": 360,
+            "pay_as_other_days": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-b132-135749",
+                  "title": "CCNL 19 giugno 2020, testo sottoscritto depositato nel 2021",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f",
+                  "published_on": "2020-06-19"
+                },
+                "page": "121",
+                "section": "Art. 52 B",
+                "quote": "sospende per una sola volta nell'arco temporale di 36 mesi"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Only the first qualifying sickness event in 36 months suspends job protection. Count hospital days of stays of at least 20 days and through day 60 from onset, merging contiguous stay certificates. Through day 360 from onset also leave out qualified certified therapy dates as stated in excluded_comporto_days. No second suspension within the same window and no restart of the economic bands."
+            }
+          }
         },
         "provenance": {
           "status": "verified",
@@ -22061,7 +22119,36 @@
               "full_pay_days": 240,
               "comporto_days": 480
             }
-          ]
+          ],
+          "hospital_comporto": {
+            "more_than_days": 19,
+            "max_days": 60,
+            "once_from_onset": true,
+            "therapy_from_onset_days": 360,
+            "pay_as_other_days": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-b132-135749",
+                  "title": "CCNL 19 giugno 2020, testo sottoscritto depositato nel 2021",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f",
+                  "published_on": "2020-06-19"
+                },
+                "page": "121",
+                "section": "Art. 52 B",
+                "quote": "sospende per una sola volta nell'arco temporale di 36 mesi"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Only the first qualifying sickness event in 36 months suspends job protection. Count hospital days of stays of at least 20 days and through day 60 from onset, merging contiguous stay certificates. Through day 360 from onset also leave out qualified certified therapy dates as stated in excluded_comporto_days. No second suspension within the same window and no restart of the economic bands."
+            }
+          }
         },
         "provenance": {
           "status": "verified",

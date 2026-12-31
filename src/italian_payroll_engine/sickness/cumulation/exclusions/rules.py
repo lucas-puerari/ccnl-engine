@@ -32,6 +32,7 @@ from typing import TYPE_CHECKING, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable, Iterator
@@ -46,6 +47,8 @@ class CountExclusions(BaseModel):
 
     Attributes:
         therapy_days: Whether the stated days (therapies, T.B.C.) are left out.
+        certified_hospital: Exclude hospital days of a stated qualifying serious
+            illness alongside the stated treatment dates.
         therapy_in_full: Whether each of them is paid in full, whatever the
             count of the other days has reached.
         therapy_comporto_only: Keep the stated days in the ordinary pay
@@ -64,6 +67,7 @@ class CountExclusions(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     therapy_days: bool = False
+    certified_hospital: bool = False
     therapy_in_full: bool = False
     therapy_comporto_only: bool = False
     serious_after_days: int | None = Field(default=None, ge=1)
@@ -92,7 +96,32 @@ def therapy_in_full(
     """
     if other is None or not other.therapy_in_full:
         return False
-    return day in (episode.excluded_comporto_days or ())
+    return day in (episode.excluded_comporto_days or ()) or (
+        other.certified_hospital and _certified_stay(episode, day)
+    )
+
+
+def _certified_stay(episode: SicknessEpisode, day: date) -> bool:
+    """Identify a stay for a stated qualifying serious illness.
+
+    Returns:
+        Whether the day is within a stay for such an illness.
+    """
+    return _certified(episode) and any(
+        first <= day <= last for first, last in episode.hospital_stays or ()
+    )
+
+
+def _certified(episode: SicknessEpisode) -> bool:
+    """Use either existing declaration of the clause's qualifying condition.
+
+    Returns:
+        Whether the qualifying serious condition has been stated.
+    """
+    return episode.serious_illness is True or (
+        episode.serious_illness_kind
+        is SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY
+    )
 
 
 def excluded_days(
@@ -125,6 +154,8 @@ def excluded_days(
             for d in episode.excluded_comporto_days or ()
             if first <= d <= last
         )
+    if other.certified_hospital:
+        left.update(_stay_days([e for e in ordered if _certified(e)], first, last))
     spans = _serious_spans(ordered, first, last, other)
     if not left:
         # A long illness counts its window again for every day of every month:

@@ -1931,9 +1931,10 @@
       "calculation": "union_dues",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_concia_gaps_text.py::test_delegated_dues"
+        "tests/knowledge/italian_payroll_engine/absence/test_concia_gaps_text.py::test_delegated_dues[table]",
+        "tests/knowledge/italian_payroll_engine/absence/test_concia_gaps_text.py::test_delegated_dues[override]"
       ],
-      "remediation": "Value fixed allowances at the reference date as well as the minimum, then enable automatic amounts. Caller-supplied amount is exact; expiry and annual cancellation timing remain caller facts."
+      "remediation": "Automatic amount uses the previous December minimum and IPO. Independent review is pending. Expiry and annual cancellation timing remain caller facts."
     },
     {
       "id": "union_leave_officeholder",

@@ -786,11 +786,13 @@
         "section": "Art. 17"
       },
       "discriminant": "life_saving_2009",
-      "rule": "No operative bundle value/reader for sickness_life_saving_2009 in repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "DPR 51/2009 Art. 17, PDF p. 20: certified days of hospital, day hospital and life-saving therapy for qualifying serious disease are paid like service excluding overtime and actual-duty amounts, and excluded from both extraordinary leave and health-related availability clocks. Model separate clocks and the eligible remuneration; a protected EUR 100 day at an otherwise unpaid boundary retains EUR 100. Ordinary hospitalisation alone does not qualify as this variant."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_police_certified_service"
+      ],
+      "remediation": "Count stated certified life-saving dates (excluded_comporto_days) and qualifying stays (hospital_stays plus serious_illness true or certified_related_life_saving_therapy) as service at normal fixed pay, outside both economic and job-protection sickness counts. Declare only Art. 17 certified serious episodes/dates. Extraordinary leave is tracked by the administration, not independently accumulated by the engine; never enter these dates again as extraordinary leave or state actual-duty allowances or overtime for them."
     },
     {
       "id": "sickness_service_injury_2009",

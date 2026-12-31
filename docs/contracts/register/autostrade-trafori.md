@@ -10,7 +10,7 @@
 | **Lavoratori** | 13.687 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 6 su 76 |
+| **Clausole con risposta** | 6 su 77 |
 
 [← Scheda del contratto](../autostrade-trafori.md)
 

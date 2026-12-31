@@ -1,5 +1,7 @@
 """Sickness rule models for CCNL contracts."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Literal, Self
@@ -37,6 +39,9 @@ from italian_payroll_engine.sickness.integration.hourly.rules import (
 from italian_payroll_engine.sickness.integration.share.models import FixedTermDailyShare
 from italian_payroll_engine.sickness.integration.tier.models import SicknessTier
 from italian_payroll_engine.sickness.owed.models import OwedSickPay
+from italian_payroll_engine.sickness.pay.site_allowance.models import (
+    HospitalDailyAllowance,
+)
 from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
 
 _ONE = Decimal(1)
@@ -138,6 +143,7 @@ class SicknessRules(BaseModel):
         site_allowance_unpaid_until: Last episode day subject to the cut;
             ``None`` means no upper boundary.
         site_allowance_provenance: Source of the episode-day boundaries.
+        hospital_daily_allowance: Daily allowance separate from sickness integration.
         hospital_employer_share: Share of the gross daily pay the employer
             pays on each day of a hospital stay within the comporto: on top
             of the INPS share of an indemnified day, at least this share on a
@@ -219,6 +225,7 @@ class SicknessRules(BaseModel):
     site_allowance_paid_days: int | None = Field(default=None, ge=1)
     site_allowance_unpaid_until: int | None = Field(default=None, ge=1)
     site_allowance_provenance: RuleProvenance | None = None
+    hospital_daily_allowance: HospitalDailyAllowance | None = None
     service_cause_provenance: RuleProvenance | None = None
     serious_therapy_only: bool = False
     other_serious_comporto_days: int | None = Field(default=None, ge=1)
@@ -277,10 +284,10 @@ class SicknessRules(BaseModel):
     owed: OwedSickPay | None = None
     short_absence_deductions: ShortSicknessDeductions | None = None
     provenance: RuleProvenance | None = None
-    changes: tuple["SicknessRulesChange", ...] = ()
+    changes: tuple[SicknessRulesChange, ...] = ()
     disability_extension: DisabilityExtension | None = None
 
-    def in_force(self, day: date) -> "SicknessRules":
+    def in_force(self, day: date) -> SicknessRules:
         """Return the rules in force on ``day``.
 
         Returns:

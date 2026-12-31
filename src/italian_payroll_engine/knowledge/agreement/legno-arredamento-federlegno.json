@@ -7782,6 +7782,40 @@
           }
         ]
       }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2020-10-19",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-federlegno-2020",
+                  "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                  "kind": "cnel",
+                  "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                  "published_on": "2020-10-19"
+                },
+                "page": "11",
+                "section": "Art. 5",
+                "quote": "pari all’1% su tutti gli\nelementi della retribuzione, saranno effettuate ogni mese, sulle relative competenze del lavoratore."
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Use posted gross earnings less unpaid absences, including variable pay and actual proration, on monthly runs. The November 2026 fee for eligible nonmembers and earlier company collection schedules are separate."
+            }
+          }
+        ]
+      },
+      "paid_gross": true
     }
   }
 }
