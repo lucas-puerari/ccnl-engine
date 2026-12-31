@@ -344,7 +344,6 @@ def test_excluded_band_pays_the_turnista_its_own_rate() -> None:
         ("turn", "50.40", "0.30", 2),
         ("day", "19.38", "0.30", 0),
         ("service", "24", "0.30", 8),
-        ("hour_without_hours", "0", "0.30", 0),
     ],
 )
 def test_resolve_supplement_units(
@@ -356,7 +355,6 @@ def test_resolve_supplement_units(
         "turn": {"per_shift": True, "shift_divisor": 20},
         "day": {"per_day": True},
         "service": {"service": "named"},
-        "hour_without_hours": {},
     }
     plain = band.model_copy(update={"code": "plain"})
     band = band.model_copy(update=updates[style])
@@ -378,6 +376,18 @@ def test_resolve_supplement_units(
     if style == "turn":
         inputs = supplement_decision(event, pay, terms).inputs
         assert (inputs["per_shift"], inputs["shift_divisor"]) == ("true", Decimal(20))
+
+
+def test_a_band_paid_by_the_hour_asks_for_the_hours() -> None:
+    """Two turns alone do not price an hourly band: no silent zero."""
+    band = next(b for b in _bands() if b.code == "TDS_DOMENICA")
+    event = HolidayWorkEvent(_DAY, kind=HolidayWorkKind.SUNDAY, shifts=2)
+    with pytest.raises(InvalidInputError) as raised:
+        resolve_supplement(event, _terms(_with_bands((band,))))
+    error = raised.value
+    assert (error.field, error.feature) == ("HolidayWorkEvent.hours", "holiday_work")
+    assert "2026-03-15" in str(error)
+    assert "the band pays the hour, not the turn" in str(error)
 
 
 def test_resolve_supplement_passes_hourly_error_context() -> None:
