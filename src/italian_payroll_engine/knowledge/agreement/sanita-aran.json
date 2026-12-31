@@ -5834,7 +5834,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "358db789a551d76b4f17680e26784758b12ce77b25a7e4574b8e0f82c3e75b2f",
+    "source_hash": "a85bc2c56c15ad3020730e20dc7f8c40b6c9a6f790d89f24a3dc621dba6bafa8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7782,6 +7782,34 @@
       "hospital_convalescence_preserves_accessory": true,
       "service_cause_full_pay": true,
       "medical_visit_hours_limit": "18",
+      "medical_visit_fixed_term_bank": {
+        "minimum_months": 6,
+        "round_half_up_only": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "75",
+            "section": "Art. 51 c. 1 f, h",
+            "quote": "riproporzionato in relazione alla durata temporale nell’anno del contratto a termine"
+          },
+          "transformation": "After six continuous months of agreed term including extensions (c. 1 e, PDF p. 74), prorate the annual visit bank by inclusive agreed days in the calendar year. Round fractions of at least half an hour up. Below half an hour, retain the fraction rather than dropping it: 18 × 212/365 leaves 0.455 extra hours (EUR 6.70 of paid time at EUR 2,298.21/156). On permanent hiring, include any same-year SSN term usage in used_hours under h.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:14:34+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
+          }
+        }
+      },
       "medical_visit_provenance": {
         "status": "derived",
         "location": {
@@ -8448,6 +8476,33 @@
         "hours": "150",
         "years": 1,
         "part_time_proportional": false,
+        "fixed_term_bank": {
+          "minimum_months": 6,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "88",
+              "section": "Art. 62 c. 2",
+              "quote": "riproporzionata alla durata temporale, nell’anno solare di riferimento"
+            },
+            "transformation": "Prorate the 150-hour bank by the inclusive days of the agreed term that fall within each calendar year after certifying a continuous term of at least six months, including extensions. Do not round down fractional hours. The employer certifies course and institutional quota approval; statutory fallbacks are separate.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:14:34+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-03"
+            }
+          }
+        },
         "provenance": {
           "status": "verified",
           "location": {

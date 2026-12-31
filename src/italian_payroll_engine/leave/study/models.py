@@ -14,6 +14,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.leave.term.models import TermLeaveBank  # noqa: TC001
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
 
 __all__ = ["StudyPermitAllowance", "StudyPermitKind", "StudyPermits"]
@@ -46,6 +47,7 @@ class StudyPermitAllowance(BaseModel):
         years: Years the hours are granted for.
         part_time_proportional: Whether a part-time worker's hours are in
             the proportion of the reduced to the full weekly hours.
+        fixed_term_bank: Separate eligibility and proration for a fixed term.
         provenance: Source of the hours and of the proportion.
     """
 
@@ -56,6 +58,7 @@ class StudyPermitAllowance(BaseModel):
     part_time_proportional: bool
     per_event_hours: Decimal | None = Field(default=None, gt=0)
     required_role: str | None = None
+    fixed_term_bank: TermLeaveBank | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")

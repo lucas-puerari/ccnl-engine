@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.event.allocation.stretch.services import StretchTerms
     from italian_payroll_engine.leave.handlers import LeaveTerms
+    from italian_payroll_engine.leave.term.models import TermLeaveDates
     from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver
     from italian_payroll_engine.pay_item.treatment.models import EventTreatment
     from italian_payroll_engine.provenance.source.models import SourceLocation
@@ -101,7 +102,8 @@ class _EventHandlerCtx:
     ``standby`` the CCNL standby rates and the worker's level;
     ``availability`` the intermittent availability rule and pay; ``presence``
     the rule of the work in a night of presence; ``leave``
-    the CCNL leave rules a leave taken is decided with; ``notice`` the
+    the CCNL leave rules a leave taken is decided with; ``fixed_term_leave``
+    the agreed employment dates for a term-specific leave bank; ``notice`` the
     CCNL notice the indemnity of a termination is computed with;
     ``polling_duty`` what a day of electoral duty is paid on;
     ``cassa_edile_share`` the share of a bilateral fund contribution the
@@ -135,6 +137,7 @@ class _EventHandlerCtx:
     presence: PresenceTerms | None = None
     ccnl_travel: TravelTerms | None = None
     leave: LeaveTerms | None = None
+    fixed_term_leave: TermLeaveDates | None = None
     notice: NoticeTerms | None = None
     polling_duty: PollingDutyTerms | None = None
     cassa_edile_share: Decimal = _ZERO

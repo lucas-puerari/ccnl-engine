@@ -767,11 +767,14 @@
         "section": "Art. 51 c. 1 f, h"
       },
       "discriminant": "fixed_term_bank",
-      "rule": "ccnl/sanita-aran:medical_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules.medical_visit_fixed_term_bank",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate and round the visit bank for eligible fixed terms, then carry usage into a permanent job in the same year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_medical_visits_text.py::test_fixed_term_visit_bank_rounds_up_and_carries_to_permanent",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_medical_visits_text.py::test_short_fixed_term_has_no_contractual_visit_bank"
+      ],
+      "remediation": "PDF pp. 74–75: require six agreed months; prorate and round visit hours. Include earlier SSN fixed-term usage when permanent hiring falls in the same year."
     },
     {
       "id": "military_recall_public_difference",
@@ -2305,11 +2308,13 @@
         "section": "Art. 62 c. 2"
       },
       "discriminant": "fixed_term_prorated",
-      "rule": "ccnl/sanita-aran:study_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.study_permits.right_to_study.fixed_term_bank",
       "calculation": "study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate the 150-hour bank for terms of six continuous months or longer by the portion of the contract falling in the year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_fixed_term_study_bank_uses_agreed_days_in_the_year"
+      ],
+      "remediation": "PDF p. 88: from six continuous months including extensions, apportion 150 hours by calendar-year overlap; report institutionally approved hours only."
     },
     {
       "id": "study_leave_part_time_student",

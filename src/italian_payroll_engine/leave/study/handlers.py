@@ -70,6 +70,13 @@ def _handle_study_permit(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> Even
     allowance = _allowance(event, ctx)
     ratio = None if ctx.leave is None else ctx.leave.part_time_ratio
     granted = allowance.hours_for(ratio)
+    source = allowance.provenance.location
+    path = f"{_PATH}.{event.kind}"
+    term = allowance.fixed_term_bank
+    if term is not None and ctx.fixed_term_leave is not None:
+        granted = term.limit(granted, ctx.fixed_term_leave, event.event_date)
+        source = term.provenance.location
+        path += ".fixed_term_bank"
     left = max(
         granted
         - (
@@ -105,7 +112,7 @@ def _handle_study_permit(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> Even
         capability=LEAVE,
         status=CalculationStatus.FINAL,
         reason_code=PAID_IN_MONTHLY_PAY,
-        rule=ctx.hourly.rule_of(f"{_PATH}.{event.kind}"),
+        rule=ctx.hourly.rule_of(path),
         rule_version=ctx.hourly.version,
         inputs={
             "kind": str(event.kind),
@@ -114,7 +121,7 @@ def _handle_study_permit(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> Even
             "hours_granted": granted,
             "years": Decimal(allowance.years),
         },
-        source=allowance.provenance.location,
+        source=source,
         amount=Decimal(0),
     )
     return EventEffect(decisions=[decision])
