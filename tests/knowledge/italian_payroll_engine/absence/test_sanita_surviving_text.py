@@ -20,6 +20,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
 
 
+pytestmark = pytest.mark.census("sanita-aran")
+
+
 def _run(
     *events: ArrearsEvent,
     roles: frozenset[str] = frozenset(),
@@ -47,7 +50,7 @@ def test_legacy_allowance_and_absorption(role: str, amount: str) -> None:
 
 
 def test_criminal_clearance_posts_declared_arrears() -> None:
-    """Art. 68 c. 8 p. 80: EUR 900 due less EUR 400 paid leaves EUR 500."""
+    """Art. 68 c. 8 PDF p. 81: EUR 900 due less EUR 400 paid leaves EUR 500."""
     result = _run(
         ArrearsEvent(
             date(2026, 3, 10), Decimal(500), reference_period=PeriodId(2026, 2)

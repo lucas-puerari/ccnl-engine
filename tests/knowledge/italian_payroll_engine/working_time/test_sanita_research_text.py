@@ -19,6 +19,8 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
 
+pytestmark = pytest.mark.census("sanita-aran")
+
 _COLLABORATOR = "COLLABORATORE_RICERCA_SANITARIA"
 _RESEARCHER = "RICERCATORE_SANITARIO"
 

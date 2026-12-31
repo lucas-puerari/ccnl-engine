@@ -7,6 +7,8 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+import pytest
+
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.events import MedicalVisitEvent, SicknessEpisode
 from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
@@ -14,6 +16,8 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
+
+pytestmark = pytest.mark.census("sanita-aran")
 
 _MARCH = date(2026, 3, 10)
 _FEBRUARY = date(2026, 2, 10)

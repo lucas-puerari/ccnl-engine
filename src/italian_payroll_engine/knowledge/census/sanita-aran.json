@@ -225,6 +225,36 @@
       "remediation": "Recheck art. 61-62 (PDF p. 89)."
     },
     {
+      "id": "base_salary_criminal_reinstatement",
+      "institute": "base_salary",
+      "variant": "criminal_reinstatement",
+      "source": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "section": "Art. 69 c. 4"
+      },
+      "discriminant": "criminal_reinstatement",
+      "rule": "ccnl/sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Reconstruct the normal pay over the reinstated period without presence or overtime supplements."
+    },
+    {
+      "id": "base_salary_criminal_suspension",
+      "institute": "base_salary",
+      "variant": "criminal_suspension",
+      "source": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "section": "Art. 68 c. 7"
+      },
+      "discriminant": "criminal_suspension",
+      "rule": "ccnl/sanita-aran:base_salary",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Keep half tabular salary plus stated RIA; the named suspension rule only supports a 30-day quota, not Sanità’s 26-day divisor."
+    },
+    {
       "id": "base_salary_daily_divisor",
       "institute": "base_salary",
       "variant": "daily_divisor",
@@ -395,6 +425,21 @@
       "remediation": "PDF p. 38: use entry pay and profile allowances without former personal elements."
     },
     {
+      "id": "base_salary_research_classification_transition",
+      "institute": "base_salary",
+      "variant": "research_classification_transition",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 16 c. 2"
+      },
+      "discriminant": "research_classification_transition",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "base_salary",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Map legacy researcher bands to their assigned function and preserve the collaborator’s pre-2024 acquired band separately."
+    },
+    {
       "id": "base_salary_research_profiles",
       "institute": "base_salary",
       "variant": "research_profiles",
@@ -498,6 +543,23 @@
       "remediation": "Recheck art. 84 c. 3 (PDF p. 122)."
     },
     {
+      "id": "disciplinary_suspension_criminal_balance",
+      "institute": "disciplinary_suspension",
+      "variant": "criminal_balance",
+      "source": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "section": "Art. 68 cc. 8-9"
+      },
+      "discriminant": "criminal_balance",
+      "rule": "ccnl/sanita-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_criminal_clearance_posts_declared_arrears"
+      ],
+      "remediation": "Declare arrears after deducting actual sanctions and excluding pay contingent on presence or overtime."
+    },
+    {
       "id": "disciplinary_suspension_eleven_days_to_six_months",
       "institute": "disciplinary_suspension",
       "variant": "eleven_days_to_six_months",
@@ -514,6 +576,21 @@
         "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-suspension-of-ten-days]"
       ],
       "remediation": "Recheck Art. 84 c. 8 (CCNL 2.11.2022, PDF p. 125): \"privazione della retribuzione\". The caller states the days as an AbsenceEvent of reason disciplinary_suspension."
+    },
+    {
+      "id": "disciplinary_suspension_paid_precautionary",
+      "institute": "disciplinary_suspension",
+      "variant": "paid_precautionary",
+      "source": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "section": "Art. 67 cc. 1-3"
+      },
+      "discriminant": "paid_precautionary",
+      "rule": "ccnl/sanita-aran:disciplinary_suspension",
+      "calculation": "disciplinary_suspension",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain pay during the inquiry and reconcile only the final unpaid sanction, crediting time already served."
     },
     {
       "id": "disciplinary_suspension_ten_days_unpaid",
@@ -633,6 +710,36 @@
       "remediation": "Convert certified hours to complete sickness days and apply the pay band without the hourly accessory deduction."
     },
     {
+      "id": "medical_leave_fixed_term_bank",
+      "institute": "medical_leave",
+      "variant": "fixed_term_bank",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 51 c. 1 f, h"
+      },
+      "discriminant": "fixed_term_bank",
+      "rule": "ccnl/sanita-aran:medical_leave",
+      "calculation": "medical_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Prorate and round the visit bank for eligible fixed terms, then carry usage into a permanent job in the same year."
+    },
+    {
+      "id": "military_recall_public_difference",
+      "institute": "military_recall",
+      "variant": "public_difference",
+      "source": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "section": "Art. 49 c. 2"
+      },
+      "discriminant": "public_difference",
+      "rule": "ccnl/sanita-aran:military_recall",
+      "calculation": "military_recall",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Pay only the employer difference outside the statutory case; the existing INPS recall option uses a different payer and basis."
+    },
+    {
       "id": "night_work_hourly",
       "institute": "night_work",
       "variant": "hourly",
@@ -742,6 +849,25 @@
       "remediation": "Recheck art. 47 c. 8 (PDF p. 70)."
     },
     {
+      "id": "overtime_research_assignment_eligibility",
+      "institute": "overtime",
+      "variant": "research_assignment_eligibility",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Arts. 5 c. 12 b and 13 c. 3"
+      },
+      "discriminant": "research_assignment_eligibility",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-base]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[researcher]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-medium]"
+      ],
+      "remediation": "Pay overtime only for basic research support assignments, including awarded differentials in the hourly base."
+    },
+    {
       "id": "overtime_sunday_rest_on_another_day",
       "institute": "overtime",
       "variant": "sunday_rest_on_another_day",
@@ -806,6 +932,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "PDF p. 74: three approved bereavement days within the stated window do not add to monthly salary."
+    },
+    {
+      "id": "paid_leave_exam_days",
+      "institute": "paid_leave",
+      "variant": "exam_days",
+      "source": {
+        "document_id": "ccnl-sanita-2019-2021",
+        "section": "Art. 50 c. 1 a"
+      },
+      "discriminant": "exam_days",
+      "rule": "ccnl/sanita-aran:paid_leave",
+      "calculation": "paid_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain ordinary pay for up to eight approved exam, selection or optional training days per year."
     },
     {
       "id": "paid_leave_fixed_term_six_months",
@@ -1073,6 +1214,23 @@
       "remediation": "PDF p. 106: locally determined accessory award for workers on the agency payroll."
     },
     {
+      "id": "performance_bonus_research_award",
+      "institute": "performance_bonus",
+      "variant": "research_award",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 17 c. 2 d"
+      },
+      "discriminant": "research_award",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "performance_bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_performance_posts_only_awarded_pay"
+      ],
+      "remediation": "Accept the institute’s awarded project amount; no national individual rate is specified."
+    },
+    {
       "id": "performance_bonus_revoked_assignment",
       "institute": "performance_bonus",
       "variant": "revoked_assignment",
@@ -1086,6 +1244,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "PDF p. 32: do not declare the locally assessed award in the year the assignment is revoked."
+    },
+    {
+      "id": "performance_bonus_top_rating_floor",
+      "institute": "performance_bonus",
+      "variant": "top_rating_floor",
+      "source": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "section": "Art. 82 c. 2"
+      },
+      "discriminant": "top_rating_floor",
+      "rule": "ccnl/sanita-aran:performance_bonus",
+      "calculation": "performance_bonus",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Check the local award against 30% of the mean positive rating award; no national mean is supplied."
     },
     {
       "id": "performance_bonus_veterinary_out_of_hours",
@@ -1222,6 +1395,23 @@
       "remediation": "PDF p. 33: declare 20% of the locally valued interim assignment for at most six months."
     },
     {
+      "id": "position_allowance_legacy_coordination",
+      "institute": "position_allowance",
+      "variant": "legacy_coordination",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 23 c. 5"
+      },
+      "discriminant": "legacy_coordination",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "position_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_legacy_allowance_and_absorption[coordination]"
+      ],
+      "remediation": "Keep the old coordination amount until medium or high function pay absorbs it."
+    },
+    {
       "id": "position_allowance_medium_high",
       "institute": "position_allowance",
       "variant": "medium_high",
@@ -1276,6 +1466,57 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_sanita_fixed_pay_text.py::test_a_part_timer_has_the_base_assignment_in_proportion"
       ],
       "remediation": "Recheck art. 22 c. 3 (PDF p. 31)."
+    },
+    {
+      "id": "position_allowance_research_assignment_guarantee",
+      "institute": "position_allowance",
+      "variant": "research_assignment_guarantee",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 5 cc. 7-9 and Art. 6 cc. 8-10"
+      },
+      "discriminant": "research_assignment_guarantee",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "position_allowance",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Carry forward the protected previous fixed amount when an eligible reassignment lowers the function minimum."
+    },
+    {
+      "id": "position_allowance_research_collaborator",
+      "institute": "position_allowance",
+      "variant": "research_collaborator",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 5 cc. 11-13"
+      },
+      "discriminant": "research_collaborator",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "position_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[collaborator]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[support-medium]"
+      ],
+      "remediation": "Pay the fixed assignment in 13 installments; declare the local variable part separately."
+    },
+    {
+      "id": "position_allowance_researcher",
+      "institute": "position_allowance",
+      "variant": "researcher",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 6 cc. 11-13"
+      },
+      "discriminant": "researcher",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "position_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[researcher]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[research-junior]"
+      ],
+      "remediation": "Replace the basic minimum with the selected research assignment; take any approved variable amount as input."
     },
     {
       "id": "professional_allowance_childcare_worker",
@@ -1621,6 +1862,23 @@
       "remediation": "PDF p. 63: declare the difference preserving previous profile pay while the worker is temporarily in a lower area."
     },
     {
+      "id": "seniority_research_collaborator_selective_differential",
+      "institute": "seniority",
+      "variant": "research_collaborator_selective_differential",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 4 c. 2"
+      },
+      "discriminant": "research_collaborator_selective_differential",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-base]"
+      ],
+      "remediation": "Pay each awarded differential at EUR 1,200 over 13 payments; never award one from seniority alone."
+    },
+    {
       "id": "seniority_selective_differential",
       "institute": "seniority",
       "variant": "selective_differential",
@@ -1668,6 +1926,23 @@
         "tests/mutation/italian_payroll_engine/working_time/test_sanita_time_supplements.py::test_the_indennita_are_fixed_amounts[shift]"
       ],
       "remediation": "No calculation gap for the tested €2.07 daily shift allowance; test eligibility exclusions, night-shift duplication and local increases separately."
+    },
+    {
+      "id": "shift_allowance_legacy_single_shift",
+      "institute": "shift_allowance",
+      "variant": "legacy_single_shift",
+      "source": {
+        "document_id": "ccnl-sanita-2022-2024-aran",
+        "section": "Art. 23 c. 5"
+      },
+      "discriminant": "legacy_single_shift",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
+      "calculation": "shift_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_legacy_allowance_and_absorption[single-shift]"
+      ],
+      "remediation": "Pay the certified single-shift legacy amount in 12 months unless absorbed by a medium or high function."
     },
     {
       "id": "sickness_comporto",
@@ -1919,6 +2194,36 @@
         "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_the_indemnity_of_the_notice[4-months]"
       ],
       "remediation": "Recheck art. 40 c. 5 (PDF p. 59). The same indemnity as a dismissal without notice: the caller states a dismissal with the notice not given."
+    },
+    {
+      "id": "termination_notice_research_probation",
+      "institute": "termination_notice",
+      "variant": "research_probation",
+      "source": {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "section": "Art. 8 c. 6"
+      },
+      "discriminant": "research_probation",
+      "rule": "ccnl/sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No notice is owed on exit at any point in the two-month research probation."
+    },
+    {
+      "id": "termination_notice_retirement_age",
+      "institute": "termination_notice",
+      "variant": "retirement_age",
+      "source": {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "section": "Art. 73 c. 2"
+      },
+      "discriminant": "retirement_age",
+      "rule": "ccnl/sanita-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "On automatic age-limit retirement, end the contract on the prescribed date with no notice indemnity."
     },
     {
       "id": "termination_notice_service_bands",
@@ -2290,311 +2595,6 @@
         "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_an_injury_keeps_the_whole_pay"
       ],
       "remediation": "Recheck art. 42 c. 1 (PDF p. 62). The 18 months of the comporto of the injury are not checked."
-    },
-    {
-      "id": "base_salary_research_classification_transition",
-      "institute": "base_salary",
-      "variant": "research_classification_transition",
-      "source": {
-        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
-        "section": "Art. 16 c. 2"
-      },
-      "discriminant": "research_classification_transition",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Map legacy researcher bands to their assigned function and preserve the collaborator’s pre-2024 acquired band separately."
-    },
-    {
-      "id": "overtime_research_assignment_eligibility",
-      "institute": "overtime",
-      "variant": "research_assignment_eligibility",
-      "source": {
-        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
-        "section": "Arts. 5 c. 12 b and 13 c. 3"
-      },
-      "discriminant": "research_assignment_eligibility",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
-      "calculation": "overtime",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-base]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[researcher]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-medium]"
-      ],
-      "remediation": "Pay overtime only for basic research support assignments, including awarded differentials in the hourly base."
-    },
-    {
-      "id": "performance_bonus_research_award",
-      "institute": "performance_bonus",
-      "variant": "research_award",
-      "source": {
-        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
-        "section": "Art. 17 c. 2 d"
-      },
-      "discriminant": "research_award",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
-      "calculation": "performance_bonus",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_performance_posts_only_awarded_pay"
-      ],
-      "remediation": "Accept the institute’s awarded project amount; no national individual rate is specified."
-    },
-    {
-      "id": "position_allowance_research_assignment_guarantee",
-      "institute": "position_allowance",
-      "variant": "research_assignment_guarantee",
-      "source": {
-        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
-        "section": "Art. 5 cc. 7-9 and Art. 6 cc. 8-10"
-      },
-      "discriminant": "research_assignment_guarantee",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
-      "calculation": "position_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Carry forward the protected previous fixed amount when an eligible reassignment lowers the function minimum."
-    },
-    {
-      "id": "position_allowance_research_collaborator",
-      "institute": "position_allowance",
-      "variant": "research_collaborator",
-      "source": {
-        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
-        "section": "Art. 5 cc. 11-13"
-      },
-      "discriminant": "research_collaborator",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
-      "calculation": "position_allowance",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[collaborator]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[support-medium]"
-      ],
-      "remediation": "Pay the fixed assignment in 13 installments; declare the local variable part separately."
-    },
-    {
-      "id": "position_allowance_researcher",
-      "institute": "position_allowance",
-      "variant": "researcher",
-      "source": {
-        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
-        "section": "Art. 6 cc. 11-13"
-      },
-      "discriminant": "researcher",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
-      "calculation": "position_allowance",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_tabular_and_basic_function_pay[researcher]",
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_assignment_replaces_basic_pay[research-junior]"
-      ],
-      "remediation": "Replace the basic minimum with the selected research assignment; take any approved variable amount as input."
-    },
-    {
-      "id": "seniority_research_collaborator_selective_differential",
-      "institute": "seniority",
-      "variant": "research_collaborator_selective_differential",
-      "source": {
-        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
-        "section": "Art. 4 c. 2"
-      },
-      "discriminant": "research_collaborator_selective_differential",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
-      "calculation": "seniority",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_research_text.py::test_research_overtime_dep_and_exclusions[support-base]"
-      ],
-      "remediation": "Pay each awarded differential at EUR 1,200 over 13 payments; never award one from seniority alone."
-    },
-    {
-      "id": "position_allowance_legacy_coordination",
-      "institute": "position_allowance",
-      "variant": "legacy_coordination",
-      "source": {
-        "document_id": "ccnl-sanita-2022-2024-aran",
-        "section": "Art. 23 c. 5"
-      },
-      "discriminant": "legacy_coordination",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
-      "calculation": "position_allowance",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_legacy_allowance_and_absorption[coordination]"
-      ],
-      "remediation": "Keep the old coordination amount until medium or high function pay absorbs it."
-    },
-    {
-      "id": "shift_allowance_legacy_single_shift",
-      "institute": "shift_allowance",
-      "variant": "legacy_single_shift",
-      "source": {
-        "document_id": "ccnl-sanita-2022-2024-aran",
-        "section": "Art. 23 c. 5"
-      },
-      "discriminant": "legacy_single_shift",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels",
-      "calculation": "shift_allowance",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_legacy_allowance_and_absorption[single-shift]"
-      ],
-      "remediation": "Pay the certified single-shift legacy amount in 12 months unless absorbed by a medium or high function."
-    },
-    {
-      "id": "base_salary_criminal_suspension",
-      "institute": "base_salary",
-      "variant": "criminal_suspension",
-      "source": {
-        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
-        "section": "Art. 68 c. 7"
-      },
-      "discriminant": "criminal_suspension",
-      "rule": "ccnl/sanita-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep half tabular salary plus stated RIA; the named suspension rule only supports a 30-day quota, not Sanità’s 26-day divisor."
-    },
-    {
-      "id": "disciplinary_suspension_criminal_balance",
-      "institute": "disciplinary_suspension",
-      "variant": "criminal_balance",
-      "source": {
-        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
-        "section": "Art. 68 cc. 8-9"
-      },
-      "discriminant": "criminal_balance",
-      "rule": "ccnl/sanita-aran:disciplinary_suspension",
-      "calculation": "disciplinary_suspension",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_criminal_clearance_posts_declared_arrears"
-      ],
-      "remediation": "Declare arrears after deducting actual sanctions and excluding pay contingent on presence or overtime."
-    },
-    {
-      "id": "base_salary_criminal_reinstatement",
-      "institute": "base_salary",
-      "variant": "criminal_reinstatement",
-      "source": {
-        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
-        "section": "Art. 69 c. 4"
-      },
-      "discriminant": "criminal_reinstatement",
-      "rule": "ccnl/sanita-aran:base_salary",
-      "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reconstruct the normal pay over the reinstated period without presence or overtime supplements."
-    },
-    {
-      "id": "military_recall_public_difference",
-      "institute": "military_recall",
-      "variant": "public_difference",
-      "source": {
-        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
-        "section": "Art. 49 c. 2"
-      },
-      "discriminant": "public_difference",
-      "rule": "ccnl/sanita-aran:military_recall",
-      "calculation": "military_recall",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay only the employer difference outside the statutory case; the existing INPS recall option uses a different payer and basis."
-    },
-    {
-      "id": "disciplinary_suspension_paid_precautionary",
-      "institute": "disciplinary_suspension",
-      "variant": "paid_precautionary",
-      "source": {
-        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
-        "section": "Art. 67 cc. 1-3"
-      },
-      "discriminant": "paid_precautionary",
-      "rule": "ccnl/sanita-aran:disciplinary_suspension",
-      "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain pay during the inquiry and reconcile only the final unpaid sanction, crediting time already served."
-    },
-    {
-      "id": "termination_notice_retirement_age",
-      "institute": "termination_notice",
-      "variant": "retirement_age",
-      "source": {
-        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
-        "section": "Art. 73 c. 2"
-      },
-      "discriminant": "retirement_age",
-      "rule": "ccnl/sanita-aran:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "On automatic age-limit retirement, end the contract on the prescribed date with no notice indemnity."
-    },
-    {
-      "id": "performance_bonus_top_rating_floor",
-      "institute": "performance_bonus",
-      "variant": "top_rating_floor",
-      "source": {
-        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
-        "section": "Art. 82 c. 2"
-      },
-      "discriminant": "top_rating_floor",
-      "rule": "ccnl/sanita-aran:performance_bonus",
-      "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check the local award against 30% of the mean positive rating award; no national mean is supplied."
-    },
-    {
-      "id": "paid_leave_exam_days",
-      "institute": "paid_leave",
-      "variant": "exam_days",
-      "source": {
-        "document_id": "ccnl-sanita-2019-2021",
-        "section": "Art. 50 c. 1 a"
-      },
-      "discriminant": "exam_days",
-      "rule": "ccnl/sanita-aran:paid_leave",
-      "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain ordinary pay for up to eight approved exam, selection or optional training days per year."
-    },
-    {
-      "id": "medical_leave_fixed_term_bank",
-      "institute": "medical_leave",
-      "variant": "fixed_term_bank",
-      "source": {
-        "document_id": "ccnl-sanita-2022-2024-aran",
-        "section": "Art. 51 c. 1 f, h"
-      },
-      "discriminant": "fixed_term_bank",
-      "rule": "ccnl/sanita-aran:medical_leave",
-      "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate and round the visit bank for eligible fixed terms, then carry usage into a permanent job in the same year."
-    },
-    {
-      "id": "termination_notice_research_probation",
-      "institute": "termination_notice",
-      "variant": "research_probation",
-      "source": {
-        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
-        "section": "Art. 8 c. 6"
-      },
-      "discriminant": "research_probation",
-      "rule": "ccnl/sanita-aran:termination_notice",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No notice is owed on exit at any point in the two-month research probation."
     }
   ]
 }

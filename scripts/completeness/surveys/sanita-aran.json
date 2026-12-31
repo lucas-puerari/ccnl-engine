@@ -1583,7 +1583,7 @@
       "variant": "criminal_suspension",
       "clause": "Art. 68 c. 7",
       "text": 3,
-      "page": 80,
+      "page": 81,
       "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti.",
       "requirement_ids": [
         "base_salary_criminal_suspension"
@@ -1594,7 +1594,7 @@
       "variant": "criminal_balance",
       "clause": "Art. 68 cc. 8-9",
       "text": 3,
-      "page": 80,
+      "page": 81,
       "quote": "a titolo di indennità verrà conguagliato con quanto dovuto al dipendente se fosse rimasto in servizio",
       "requirement_ids": [
         "disciplinary_suspension_criminal_balance"
@@ -1605,7 +1605,7 @@
       "variant": "criminal_reinstatement",
       "clause": "Art. 69 c. 4",
       "text": 3,
-      "page": 81,
+      "page": 82,
       "quote": "Il dipendente riammesso ha diritto a tutti gli assegni che sarebbero stati corrisposti nel periodo di licenziamento",
       "requirement_ids": [
         "base_salary_criminal_reinstatement"
@@ -1616,7 +1616,7 @@
       "variant": "public_difference",
       "clause": "Art. 49 c. 2",
       "text": 3,
-      "page": 52,
+      "page": 53,
       "quote": "l’ eventuale differenza fra lo stipendio in godimento e quello erogato dall’ amministrazione militare",
       "requirement_ids": [
         "military_recall_public_difference"
@@ -1627,7 +1627,7 @@
       "variant": "paid_precautionary",
       "clause": "Art. 67 cc. 1-3",
       "text": 3,
-      "page": 79,
+      "page": 80,
       "quote": "per un periodo di tempo non superiore a trenta giorni, con conservazione della retribuzione.",
       "requirement_ids": [
         "disciplinary_suspension_paid_precautionary"
@@ -1638,7 +1638,7 @@
       "variant": "retirement_age",
       "clause": "Art. 73 c. 2",
       "text": 3,
-      "page": 85,
+      "page": 86,
       "quote": "non è dovuto il preavviso",
       "requirement_ids": [
         "termination_notice_retirement_age"
@@ -1649,7 +1649,7 @@
       "variant": "top_rating_floor",
       "clause": "Art. 82 c. 2",
       "text": 3,
-      "page": 92,
+      "page": 93,
       "quote": "inferiore al 30% del valore medio pro-capite dei premi",
       "requirement_ids": [
         "performance_bonus_top_rating_floor"

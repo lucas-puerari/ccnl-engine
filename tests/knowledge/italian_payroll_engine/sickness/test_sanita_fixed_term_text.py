@@ -11,6 +11,8 @@ from italian_payroll_engine.events import SicknessEpisode
 from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
+pytestmark = pytest.mark.census("sanita-aran")
+
 
 @pytest.mark.parametrize(
     ("hire", "expiry", "payable", "integration"),
