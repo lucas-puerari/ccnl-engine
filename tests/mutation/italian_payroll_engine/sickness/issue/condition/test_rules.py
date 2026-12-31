@@ -68,7 +68,7 @@ def _fixtures(mode: str) -> tuple[SicknessTerms, SicknessEpisode]:
     after_date = mode in {"covered_by_probation", "crosses_probation"}
     until = (
         _LAST
-        if mode == "covered_by_probation"
+        if mode in {"covered_by_probation", "scope_off"}
         else date(2026, 3, 11)
         if after_date
         else None
@@ -183,6 +183,7 @@ def test_a_possible_extension_is_not_a_blocking_fact(
     )
     monkeypatch.setattr(rules, "probation_at", Mock(return_value=state))
     issues = rules.condition_issues(event, terms, (segment,))
+    assert all(issue.capability == "sickness" for issue in issues)
     assert (
         tuple(
             (issue.code, issue.fact, issue.status, issue.cause, issue.blocks)

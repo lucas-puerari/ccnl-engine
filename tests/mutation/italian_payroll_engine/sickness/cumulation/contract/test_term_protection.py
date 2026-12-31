@@ -153,6 +153,8 @@ def test_request_facts_if_the_length_or_end_is_unknown(
     terms = SicknessTerms(fixed_term=True, rules=rules)
     report = cumulation_report(t, (_EXPIRY, _NEXT))
     issues = fixed_term_issues(_EPISODE, report, terms)
-    assert [issue.code for issue in issues] == (
-        ["sickness_contract_months_unknown"] if missing else []
+    assert [(issue.code, issue.capability, issue.fact) for issue in issues] == (
+        [("sickness_contract_months_unknown", "sickness", "planned_months")]
+        if missing
+        else []
     )

@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import Mock
 
 import pytest
 
@@ -20,6 +21,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
 )
 from italian_payroll_engine.sickness.comporto.models import ComportoWindow
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 from italian_payroll_engine.sickness.indemnity.models import (
@@ -166,3 +168,60 @@ def test_calendar_months_of_one_sickness_not_of_a_relapse(
     assert alone(182, date(2026, 7, 9)).rate == _ZERO
     assert chained(180, date(2026, 7, 8)).rate == _ONE
     assert chained(181, date(2026, 7, 9)).rate == _ZERO
+    if window:
+        year = rules.year(relapse, SicknessHistory((first,)))
+        assert year is not None
+        assert year.offset == 30
+
+
+def test_a_later_month_tier_wins_on_the_first_day_it_holds() -> None:
+    """The second tier starts at day 31, although the first is still open."""
+    ccnl = _PER_EPISODE.model_copy(
+        update={
+            "tiers": (
+                SicknessTier(month_from=1, integration_rate=Decimal(".8")),
+                SicknessTier(month_from=2, integration_rate=_HALF),
+            ),
+        }
+    )
+    rules = SickPayRules(_INPS, inps_cover=True, ccnl=ccnl)
+    assert (rules.target_rate(30), rules.target_rate(31)) == (Decimal(".8"), _HALF)
+
+
+@pytest.mark.parametrize(
+    ("clause", "service", "waiting"),
+    [(True, True, _ONE), (True, False, _HALF), (False, True, _HALF)],
+)
+def test_service_cause_requires_both_the_clause_and_the_fact(
+    clause: bool, service: bool, waiting: Decimal
+) -> None:
+    """Only a covered service-related illness turns half pay into full pay."""
+    ccnl = _PER_EPISODE.model_copy(update={"service_cause_full_pay": clause})
+    rules = SickPayRules(_INPS, inps_cover=True, ccnl=ccnl)
+    episode = replace(_EPISODE, service_cause=service)
+    assert (
+        rules.treatment(episode, SicknessHistory())(1, episode.started_on).carenza_rate
+        == waiting
+    )
+
+
+def test_fixed_term_cumulation_receives_the_stated_dates_and_duration(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A six-month term uses 180 conventional days and the known June certificate."""
+    cumulation = _CUMULATED.cumulation
+    assert cumulation is not None
+    proportion = Mock(return_value=cumulation)
+    paid_period = Mock(return_value=cumulation)
+    monkeypatch.setattr(SicknessCumulation, "in_proportion", proportion)
+    monkeypatch.setattr(SicknessCumulation, "for_paid_period", paid_period)
+    worker = SicknessWorker(fixed_term=True, contract_months=6)
+    rules = SickPayRules(
+        _INPS, inps_cover=True, ccnl=_CUMULATED, worker=worker, fixed_term=True
+    )
+    episode = replace(_EPISODE, prior_worked_days=51, certified_until=date(2026, 6, 5))
+    assert rules.cumulative(episode, SicknessHistory()) is not None
+    proportion.assert_called_once_with(6)
+    paid_period.assert_called_once_with(
+        51, date(2026, 1, 1), date(2026, 6, 5), contract_days=180
+    )

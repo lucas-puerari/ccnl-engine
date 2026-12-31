@@ -61,6 +61,14 @@ def test_the_share_of_each_day(count: int, share: Decimal | None) -> None:
     assert _rule(None, None).certified_share(count, 180) is None
 
 
+def test_the_extension_starts_on_its_effective_date_and_scales_to_one_day() -> None:
+    """The eve adds nothing; 1% of 90 days floors to zero and is raised to one."""
+    rule = _rule()
+    assert rule.extra_days(0, date(2026, 12, 3)) == 0
+    assert rule.extra_days(0, _FROM) == 90
+    assert rule.scaled(Decimal(".01")).extra_days(0, _FROM) == 1
+
+
 def _asked(rule: DisabilityExtension | None, *, stated: bool | None) -> tuple[Any, ...]:
     episode = SimpleNamespace(intensive_support_disability_illness=stated)
     ccnl = SimpleNamespace(disability_extension=rule)

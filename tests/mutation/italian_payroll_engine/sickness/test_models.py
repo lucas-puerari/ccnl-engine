@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from copy import copy
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from decimal import Decimal
 
@@ -95,6 +96,10 @@ class TestEpisode:
             ({"prior_worked_days": -1}, "SicknessEpisode.prior_worked_days"),
             ({"prior_worked_days": 367}, "SicknessEpisode.prior_worked_days"),
             (
+                {"continuous_work_days_before": -1},
+                "SicknessEpisode.continuous_work_days_before",
+            ),
+            (
                 {"serious_illness_kind": "unspecified"},
                 "SicknessEpisode.serious_illness_kind",
             ),
@@ -174,7 +179,7 @@ class TestEpisode:
                 certified_until=_LAST,
                 same_episode_certified_on=_FIRST,
                 hospital_stays=((_FIRST, _MIDDLE), (_LAST, _LAST)),
-                convalescence=((date(2026, 2, 6), _LAST),),
+                convalescence=((date(2026, 2, 6), date(2026, 2, 6)),),
                 checked_until=_FIRST,
                 missed_check_on=_LAST,
                 excluded_comporto_days=(_FIRST, _LAST),
@@ -229,6 +234,39 @@ class TestEpisode:
         assert before.ended_on == date(2026, 2, 4)
         assert _A.before(date(2026, 2, 2)) is None
 
+    @pytest.mark.parametrize("keep_check", [True, False])
+    def test_cut_keeps_only_hospital_and_check_facts_known_by_that_day(
+        self, keep_check: bool
+    ) -> None:
+        """The cut includes the first day of a stay and a check on that day."""
+        checked = date(2026, 2, 3)
+        episode = replace(
+            _A,
+            hospital_stays=((_MIDDLE, _LAST),),
+            excluded_comporto_days=(_MIDDLE, _LAST),
+            checked_until=checked,
+            missed_check_on=_MIDDLE if keep_check else _LAST,
+        )
+        cut = episode.through(_MIDDLE)
+        assert (cut.ended_on, cut.certified_until) == (_MIDDLE, _LAST)
+        assert (cut.hospital_stays, cut.excluded_comporto_days) == (
+            ((_MIDDLE, _MIDDLE),),
+            (_MIDDLE,),
+        )
+        assert (cut.checked_until, cut.missed_check_on) == (
+            (checked, _MIDDLE) if keep_check else (None, None)
+        )
+
+    def test_long_stay_counts_the_admission_day(self) -> None:
+        """Three earlier inpatient days plus the new admission give four."""
+        admission = date(2026, 2, 9)
+        episode = replace(
+            _A, hospital_stays=((_FIRST, date(2026, 2, 4)), (admission, _LAST))
+        )
+        assert episode.long_stay_days(2, admission) == 4
+        assert episode.long_stay_days(2, _LAST) == 6
+        assert episode.long_stay_days(2, _MIDDLE) == 0
+
 
 class TestHistory:
     """Recorded episodes chain relapses and reject contradictions."""
@@ -245,27 +283,39 @@ class TestHistory:
         """The episode it continues must be recorded and earlier."""
         orphan = SicknessEpisode("b", date(2026, 3, 2), date(2026, 3, 4), "z")
         earlier = SicknessEpisode("b", date(2026, 1, 2), date(2026, 1, 4), "a")
-        for episode in (orphan, earlier):
-            with pytest.raises(InvalidInputError, match="no earlier run recorded"):
+        same_day = SicknessEpisode("b", _FIRST, _LAST, "a")
+        for episode in (orphan, earlier, same_day):
+            with pytest.raises(InvalidInputError) as raised:
                 SicknessHistory((_A,)).offset(episode)
+            assert (raised.value.field, raised.value.feature) == (
+                "SicknessEpisode.relapse_of",
+                "sickness",
+            )
 
     def test_check_rejects_a_moved_start_or_an_overlap(self) -> None:
         """The same id from another day, or another episode on its days."""
         history = SicknessHistory((_A,))
         moved = SicknessEpisode("a", date(2026, 2, 3), date(2026, 2, 11))
         overlap = SicknessEpisode("b", date(2026, 2, 10), date(2026, 2, 20))
-        with pytest.raises(InvalidInputError, match="was recorded from"):
-            history.check(moved)
-        with pytest.raises(InvalidInputError, match="overlaps"):
-            history.check(overlap)
+        for episode in (moved, overlap):
+            with pytest.raises(InvalidInputError) as raised:
+                history.check(episode)
+            assert (raised.value.field, raised.value.feature) == (
+                "SicknessEpisode.started_on",
+                "sickness",
+            )
         history.check(SicknessEpisode("a", date(2026, 2, 2), date(2026, 2, 20)))
 
     def test_check_rejects_days_already_paid(self) -> None:
         """Recorded through 11 February, the episode cannot pay 11 February."""
         history = SicknessHistory((_A,))
         longer = SicknessEpisode("a", date(2026, 2, 2), date(2026, 2, 20))
-        with pytest.raises(InvalidInputError, match="already paid through"):
+        with pytest.raises(InvalidInputError) as raised:
             history.check(longer, date(2026, 2, 11))
+        assert (raised.value.field, raised.value.feature) == (
+            "SicknessEpisode.ended_on",
+            "sickness",
+        )
         history.check(longer, date(2026, 2, 12))
 
     def test_with_episode_replaces_and_orders(self) -> None:
@@ -275,7 +325,16 @@ class TestHistory:
         history = SicknessHistory((_A,))
         assert history.with_episode(longer) == (longer,)
         assert history.with_episode(early) == (early, _A)
-        assert SicknessHistory((early, _A)).earlier(_A) == (early,)
+        same_day = SicknessEpisode("other", _FIRST, _LAST)
+        assert SicknessHistory((early, same_day, _A)).earlier(_A) == (early,)
+
+    def test_chain_days_count_only_later_descendants(self) -> None:
+        """The chain is 10 + 3 + 2; neither the same start nor an unrelated day adds."""
+        b = SicknessEpisode("b", date(2026, 3, 2), date(2026, 3, 4), "a")
+        c = SicknessEpisode("c", date(2026, 3, 20), date(2026, 3, 21), "b")
+        same = SicknessEpisode("same", _FIRST, _FIRST, "a")
+        other = SicknessEpisode("other", _AFTER, _AFTER)
+        assert SicknessHistory((c, other, same, b)).chain_days(_A) == 15
 
 
 def test_an_inps_base_of_another_type_is_rejected() -> None:

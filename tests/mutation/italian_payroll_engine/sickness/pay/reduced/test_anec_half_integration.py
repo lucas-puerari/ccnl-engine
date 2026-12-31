@@ -81,3 +81,20 @@ def test_a_full_day_and_the_rates_of_the_pay_keep_the_ordinary_rule() -> None:
         reduced_integration(_segment("1", "1"), _SICK, Decimal(100), Decimal(100))
         is None
     )
+
+
+@pytest.mark.parametrize(
+    ("insurer_rate", "worker_rate", "insurer", "expected"),
+    [(".4", ".6", "30", Decimal(25)), (".8", ".7", "80", None)],
+)
+def test_reduced_share_uses_the_stated_full_pay_target(
+    insurer_rate: str, worker_rate: str, insurer: str, expected: Decimal | None
+) -> None:
+    """Half of 80 less 30 is 25; an insurer at the target leaves no gap to share."""
+    sick = _SICK.model_copy(update={"full_pay_integration_rate": Decimal(".8")})
+    assert (
+        reduced_integration(
+            _segment(insurer_rate, worker_rate), sick, Decimal(100), Decimal(insurer)
+        )
+        == expected
+    )
