@@ -38,7 +38,7 @@ from typing import Any
 import pytest
 
 from italian_payroll_engine import PayrollRun, PeriodResult
-from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.events import LeaveTakenEvent, NoticeIndemnityEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
@@ -48,6 +48,7 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
     WorkPattern,
 )
+from italian_payroll_engine.leave.balance.models import LeaveBalance
 from italian_payroll_engine.leave.types import LeaveBucket
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
@@ -226,6 +227,26 @@ def test_the_ferie_of_the_month_of_the_hiring(day: int, twelfths: int) -> None:
     (ferie,) = (b.accrued for b in result.leave_balances)
 
     assert round(ferie * 12, 6) == twelfths
+
+
+def test_whole_days_of_old_leave_during_notice_reduce_cashout() -> None:
+    """Arts. 36 c. 1 and 53 c. 6, PDF pp. 55 and 80: approved leave counts in notice.
+
+    Five carried days plus 28/12 accrued days are worth 648.21 at 2298.21/26.
+    Taking two whole days leaves 5 + 28/12 - 2 days, worth 471.43 at exit.
+    """
+    notice = NoticeIndemnityEvent(date(2026, 1, 31))
+    leave = LeaveTakenEvent(date(2026, 3, 10), LeaveBucket.FERIE, Decimal(2))
+    carried = LeaveBalance(LeaveBucket.FERIE, 2025, Decimal(60), Decimal(0))
+    before, after = (
+        run(3, notice, *events, hired=date(2023, 1, 1), ended=_END, leave=(carried,))
+        for events in ((), (leave,))
+    )
+
+    assert paid(before, "leave_ferie_2026-03-regular") == Decimal("648.21")
+    assert paid(after, "leave_ferie_2026-03-regular") == Decimal("471.43")
+    (decision,) = (d for d in after.decisions if d.capability == "termination_notice")
+    assert (decision.reason_code, decision.amount) == ("notice_worked", Decimal(0))
 
 
 def test_the_ferie_left_at_the_end() -> None:

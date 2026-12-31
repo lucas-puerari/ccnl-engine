@@ -162,11 +162,13 @@
         "section": "Arts. 36 c. 1 and 53 c. 6"
       },
       "discriminant": "notice_schedule",
-      "rule": "ccnl/sanita-aran:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow approved whole-day legacy leave during notice, deducting it from the residual available for cashout."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_whole_days_of_old_leave_during_notice_reduce_cashout"
+      ],
+      "remediation": "PDF pp. 55 and 80: enter approved whole days of prior-year leave within notice; these consume the balance without extending notice."
     },
     {
       "id": "annual_leave_part_time_vertical",
