@@ -2096,7 +2096,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
-    "source_hash": "89936c584aaef8ff91b2c4241218d8b5b2bec27c543e074740beac8339b0e599",
+    "source_hash": "dea0dd94f69243fa5582132069bc20c1a40ee6e9d31d2d41ee000a9c3ff17411",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2466,22 +2466,30 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-trasporto-fune-anef-2022",
-            "title": "CCNL Trasporto a Fune (ANEF) 2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf"
+            "document_id": "funivie-anef-quota-ccnl-coordinato",
+            "title": "funivie-anef: CCNL-coordinato.txt",
+            "kind": "altro",
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
+            "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "27",
+          "section": "Art. 18(3)",
+          "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 26."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "Ordinary monthly pay divided by 26 for a day; divided by 173 for an hour on a normal 40-hour week.",
+        "note": "Local text: supplements/CCNL-coordinato.txt. Text SHA-256: 47e2030105f2e226800c7a53be166beef5b10cd6e55fc7c2cc7286db488d67c7."
       }
     },
     "leave_rules": {
@@ -3263,6 +3271,27 @@
         ],
         "findings": [
           "PDF page 24, art. 26: the clause gives the quota \"per il mese di novembre\", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
+            "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
+          }
+        ],
+        "findings": [
+          "art. 18 c. 3: monthly pay divided by 26 for the day."
         ],
         "outcome": "confirmed"
       }

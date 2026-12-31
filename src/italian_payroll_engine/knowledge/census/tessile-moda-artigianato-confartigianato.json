@@ -11,11 +11,11 @@
         "section": "Art. 37 - Determinazione della retribuzione oraria"
       },
       "discriminant": "daily_quota",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.absence_rules.unpaid_day",
       "calculation": "absence_deduction",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Review hourly share times missed scheduled hours independently of the 1/26 pay comparator. EUR 1,730 / 173 x 8 = EUR 80, versus EUR 66.54 at 1/26. Full-day posting stays gated."
+      "remediation": "Review Art. 37 independently before enabling the missed-hours rule. Level 1: EUR 1,454.41 times 8 over 173 = EUR 67.26, versus EUR 55.94 at 1/26. The Art. 46 team quota uses 156."
     },
     {
       "id": "apprenticeship_confirmed_net_cap",

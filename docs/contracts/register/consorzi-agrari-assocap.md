@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2023-12-12 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-01-01 |
 
 ## Storia dei controlli
@@ -77,6 +77,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -188,6 +189,11 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - Art. 35 (p. 34): the 'cassiere della sede centrale e delle sedi periferiche'. The job lists name a cassiere at levels 3 super and 3 (p. 18) and the cassiere/commesso di punto vendita at level 4 (p. 19). The block stays there.
     - At the levels Q, 1, 2, 4S, 5, 6 a run without the roles has a notice in place of a block. No amount changes.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 23 c. 13: the hourly pay is the pay of art. 33 letters a, b and c divided by 169; the function allowance is letter d and stays out. The text states no separate rule for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

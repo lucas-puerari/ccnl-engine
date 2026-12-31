@@ -53,7 +53,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-06-06 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-04-01 |
 
 ## Storia dei controlli
@@ -75,6 +75,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-16 | claude-opus-5-5 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-15: claude-opus-5-5"
     **Ambito:** Second review of the artigianato group: retribuzione tabellare and indennità speciale of the ten panificazione levels in the four tranches, monthly payments and scatti, against the signed CCNL of 6 June 2024.
@@ -163,6 +164,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     - Night overtime on a holiday had no rate and was refused: 55%.
     - 50% on a holiday matches: 30% and 20%.
     - The ordinary hours of a Sunday had no premium and were refused: 75% for the bread staff, 30% for the others, 55% at night.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 31: monthly pay divided by 173 for the hour. The text states no separate rule for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

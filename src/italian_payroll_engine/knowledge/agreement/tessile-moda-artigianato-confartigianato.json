@@ -688,6 +688,27 @@
         "findings": [
           "The 20.66 asked for the role 'quadro_occhialeria' beside the category: a quadro of level 6 stated by the category alone was not paid it. The role is replaced by the category."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+          }
+        ],
+        "findings": [
+          "art. 37: monthly pay divided by 173 for the hour, by 156 on the 36-hour week of the shift teams. The text states no separate rule for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -9887,7 +9908,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "cc05a1cc1d7bf52aa1cde75b21fd32aad9ba4f1d14f30ccb70afe2d4dad6869a",
+    "source_hash": "2f6e614535db38703f2e33efc05cd9c9160fa7fde974e30c9e614677b628c439",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11179,7 +11200,75 @@
           "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
         },
         "transformation": "Hourly share: monthly pay divided by 173, or 156 on the Art. 46 36-hour team schedule. A candidate absence deduction is the hourly share times missed scheduled hours. No general daily deduction quota is specified; retain the derived 1/26 comparator for other calculations pending review. The travel-only 1/25 and holiday shares do not establish an unpaid-day deduction."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 156,
+          "required_role": "team_36_hours",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "74",
+              "section": "Art. 37",
+              "quote": "la retribuzione oraria si ottiene dividendo la retribuzione mensile per 156."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Our reading: use the hourly quota of 156 only on the Art. 46 team schedule of 36 hours over six days (ocr2024/080.txt, p. 80).",
+            "note": "Local text: clause--sunday_holiday_ccnl_clause/ocr2024/074.txt. Text SHA-256: 227c03b6d36e90d2d4f22a80799c02135cdc048c6013c9dac270e0a00e633f66."
+          }
+        },
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+                "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+                "kind": "associazione",
+                "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+                "published_on": "2024-07-16",
+                "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+              },
+              "page": "74",
+              "section": "Art. 37 and Art. 46",
+              "quote": "si ottiene dividendo la retribuzione mensile per 173."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Our reading: deduct the hours missed at the general hourly quota of 173. The 36-hour team schedule under Art. 46 uses 156 instead.",
+            "note": "Local text: clause--sunday_holiday_ccnl_clause/ocr2024/074.txt."
+          },
+          "excluded_roles": [
+            "team_36_hours"
+          ]
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
