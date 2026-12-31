@@ -1,33 +1,24 @@
-"""Whole-day deductions read from the signed wage clauses, before publication."""
+"""Whole-day deductions read from the signed wage clauses."""
 
 from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine import Employment, PayrollEngine
+from italian_payroll_engine import Employment
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import Permanent, WorkerCategory
-from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
-from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
-if TYPE_CHECKING:
-    from italian_payroll_engine.absence.models import AbsenceRules
-    from italian_payroll_engine.agreement.facade import CCNL
-
-
-# These two clauses remain gated until independently read.
 _LATERIZI = "laterizi-industria-f021"
 _CEMENTO = "cemento-calce-gesso-industria"
 _DAY = date(2026, 3, 9)
@@ -36,6 +27,7 @@ _CHAIN = MonthlyPayChain(base=Decimal(2000), seniority=Decimal(0), allowances=()
 _OPERATOR = WorkerCategory.OPERAIO
 _CLERK = WorkerCategory.IMPIEGATO
 _HOURS = ("92.49", "462.43")  # 2,000 x 8 or 40 / 173
+_WEEK_38 = ("92.31", "461.53")  # 2,000 x 7.6 or 38 / 164.67
 _MONTH = ("90.91", "454.55")  # 2,000 x 8 or 40 / 176
 
 # EUR 2,000 monthly and, for the BCC articles, EUR 26,000 listed annual pay.
@@ -63,48 +55,17 @@ _CASES = (
     ("occhiali-occhialeria-industria", _CLERK, None, 40, _HOURS),  # Art. 44
     ("occhiali-occhialeria-industria", _OPERATOR, None, 40, _MONTH),  # Art. 75 b
     ("laterizi-industria-f021", _OPERATOR, None, 40, _MONTH),  # Art. 78 b
+    ("carta-cartone-assocarta", None, None, 40, _HOURS),  # Art. 99
+    ("marittimi-industria-armatoriale", None, None, 40, _HOURS),  # Art. 10
+    ("panificazione-assipan", None, None, 40, _HOURS),  # Artt. 31 bis and 50
+    ("consorzi-di-bonifica-snebi", None, None, 38, _WEEK_38),  # Art. 80
+    ("organizzazioni-allevatori-aia", None, None, 38, _WEEK_38),  # Art. 15
     # Art. 35(5): 2,000 / 167 x 38 / 5 per day.
     ("gas-acqua-utilitalia", None, None, 38, ("91.02", "455.09")),
     # Arts. 103 and 114: 26,000 / 12 x 0.9066 / 21.5 per day.
     ("bcc-credito-cooperativo", WorkerCategory.QUADRO, None, 37, ("91.36", "456.81")),
     ("bcc-credito-cooperativo", _CLERK, None, 37, ("91.36", "456.81")),
 )
-
-
-def _simulate_review(
-    ccnl: CCNL, rules: AbsenceRules, *, read_once: bool = False
-) -> CCNL:
-    """Exercise the post-review calculation without signing bundle data.
-
-    Returns:
-        The in-memory agreement with only the independent clause enabled.
-    """
-    work = ccnl.work_rules
-    assert work is not None
-    assert rules.unpaid_day
-    for clause in rules.unpaid_day:
-        read_twice = ccnl.meta.ccnl_id != _LATERIZI and not read_once
-        expected = ProvenanceStatus.VERIFIED if read_twice else ProvenanceStatus.DERIVED
-        assert clause.provenance.status is expected
-        extraction = clause.provenance.extraction
-        assert extraction is not None
-        assert extraction.verification_status == (
-            "verified" if read_twice else "unverified"
-        )
-    reviewed = tuple(
-        clause.model_copy(
-            update={
-                "provenance": clause.provenance.model_copy(
-                    update={"status": ProvenanceStatus.VERIFIED}
-                )
-            }
-        )
-        for clause in rules.unpaid_day
-    )
-    absence = rules.model_copy(update={"unpaid_day": reviewed})
-    return ccnl.model_copy(
-        update={"work_rules": work.model_copy(update={"absence_rules": absence})}
-    )
 
 
 @pytest.mark.parametrize(
@@ -127,11 +88,8 @@ def test_day_and_week(
     expected: tuple[str, str],
     days: int,
 ) -> None:
-    """Price missed hours or stated workdays; keep unsigned bundle rules gated."""
+    """Price missed hours or stated workdays by the clause of the agreement."""
     ccnl = with_sickness_variant(load_ccnl(slug), category, Permanent())
-    assert ccnl.work_rules is not None
-    assert ccnl.work_rules.absence_rules is not None
-    rules = ccnl.work_rules.absence_rules
     terms = HourlyTerms(
         ccnl=ccnl,
         chain=_CHAIN,
@@ -148,20 +106,7 @@ def test_day_and_week(
         contract_month_hours=Decimal(176),
         listed_annual_pay=Decimal(26000),
     )
-    read_once = slug == _LATERIZI
-    if read_once:
-        with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-            resolve_absence(event, terms)
-    used = _simulate_review(ccnl, rules, read_once=read_once)
-    quota = resolve_absence(event, replace(terms, ccnl=used))
-    assert quota.amount == Decimal(expected[days == 5])
-    if not read_once:
-        assert resolve_absence(event, terms).amount == quota.amount
-    assert used.work_rules is not None
-    assert used.work_rules.absence_rules is not None
-    assert (
-        used.work_rules.absence_rules.daily_divisor_method == rules.daily_divisor_method
-    )
+    assert resolve_absence(event, terms).amount == Decimal(expected[days == 5])
 
 
 @pytest.mark.parametrize(
@@ -196,37 +141,9 @@ def test_vetro_group_three_is_not_inferred(roles: frozenset[str] | None) -> None
     ccnl = with_sickness_variant(
         load_ccnl("vetro-meccanizzato-assovetro"), _OPERATOR, Permanent()
     )
-    assert ccnl.work_rules is not None
-    assert ccnl.work_rules.absence_rules is not None
-    used = _simulate_review(ccnl, ccnl.work_rules.absence_rules)
-    terms = HourlyTerms(ccnl=used, chain=_CHAIN, roles=roles)
+    terms = HourlyTerms(ccnl=ccnl, chain=_CHAIN, roles=roles)
     with pytest.raises(MissingRuleError, match="absence rule is not verified"):
         resolve_absence(AbsenceEvent(_DAY, Decimal(8), working_days=1), terms)
-
-
-class _ReviewedLaterizi(BundledKnowledgeRepository):
-    """A test-only copy of Art. 78 after hypothetical independent review."""
-
-    def load_ccnl(self, ccnl_id: str) -> CCNL:
-        """Load the agreement for the public payroll test.
-
-        Returns:
-            The agreement with its operaio clause enabled only in memory.
-        """
-        ccnl = super().load_ccnl(ccnl_id)
-        work = ccnl.work_rules
-        assert ccnl_id == _LATERIZI
-        assert work is not None
-        used = _simulate_review(ccnl, work.absence_rules_by_category[_OPERATOR])
-        assert used.work_rules is not None
-        category_rules = {_OPERATOR: used.work_rules.absence_rules}
-        return ccnl.model_copy(
-            update={
-                "work_rules": work.model_copy(
-                    update={"absence_rules_by_category": category_rules}
-                )
-            }
-        )
 
 
 @pytest.mark.census(_LATERIZI)
@@ -251,6 +168,5 @@ def test_laterizi_posts_only_the_unpaid_quota(days: int, expected: str) -> None:
         employment=worker,
         month=3,
         events=(event,),
-        engine=PayrollEngine(repository=_ReviewedLaterizi()),
     )
     assert result.unpaid_absence_deduction == Decimal(expected)

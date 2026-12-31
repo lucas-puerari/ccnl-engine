@@ -15,11 +15,11 @@
       "calculation": "src/italian_payroll_engine/absence/day/rules.py",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_gaps_text.py::test_ordinary_hour_and_unverified_day",
+        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_gaps_text.py::test_ordinary_hour_and_unpaid_day",
         "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-laterizi-industria-f021-operaio]",
         "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-laterizi-industria-f021-operaio]"
       ],
-      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold monthly pay times missed hours over contractual month hours. The hourly divisor 174 cancels the 174 numerator. Keep the comparison quota for insured absence."
+      "remediation": "Art. 78 b) read by a second model and posted: monthly pay times hours missed over the contractual hours of the month. Confirm it on a payslip."
     },
     {
       "id": "annual_leave_impiegati_cashout",

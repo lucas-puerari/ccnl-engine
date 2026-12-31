@@ -52,7 +52,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2026-02-10 |
-| **Ultimo controllo** | 2026-12-25 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-09-01 |
 
 ## Storia dei controlli
@@ -70,6 +70,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The minimi di stipendio (TEM + Elemento di Modernizzazione Contrattuale) of the 13 levels: the 1 July 2024 tranche against the table of the ipotesi of 28 July 2021, and the four tranches of the ipotesi of 10 February 2026 (1/4/2026, 1/1/2027, 1/1/2028, 1/9/2028) derived from its C1 increments and parameter scale; both texts as deposited at CNEL.
@@ -138,6 +139,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     - The absences of up to 3 days counted once: now twice from the fifth.
     - The half pay of the second six months topped up INPS: it is owed on the days INPS does not pay.
     - The sha256 of the renewal of 2021 in the review of 31 October 2026 was not that of the decoded PDF: corrected.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause used to withhold an unpaid day, read on the page text.
+
+    - Art. 99 of the consolidated text of 30 November 2016: for all workers, contractual effects included, the hourly amount is the monthly one over 173. The renewal of 28 July 2021 lists art. 99 among the articles replaced by a common one, whose text prints no divisor: keeping 173, and charging the hours missed, is our reading.
 
 ## Minimi con descrizione
 

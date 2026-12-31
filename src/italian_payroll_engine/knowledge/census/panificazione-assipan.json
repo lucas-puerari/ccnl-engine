@@ -11,11 +11,14 @@
         "section": "Art. 50"
       },
       "discriminant": "daily_quota",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.absence_rules",
-      "calculation": "absence_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No general full-day or industrial hourly deduction clause located. An eight-hour artisan day at EUR 1,730 would be EUR 80 if the hourly definition governs it; do not activate posting."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.absence_rules.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-panificazione-assipan]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-panificazione-assipan]"
+      ],
+      "remediation": "The hours missed are charged at the hourly divisor 173 of the agreement, a declared reading: no clause names the amount of a missed day. Confirm it on a payslip of an industrial bakery."
     },
     {
       "id": "annual_leave_accrual_more_than_15_days",

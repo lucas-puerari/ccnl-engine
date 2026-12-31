@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-07-11 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-07-01 |
 
 ## Storia dei controlli
@@ -73,6 +73,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-22 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -171,6 +172,11 @@ lavoratore non apprendista avente inquadramento corrispondente a quello al cui c
     - The quadri were paid the overtime of c. 7: c. 13 absorbs it in the yearly pay, and c. 14 gives the compensatory rest only for a Sunday or a holiday.
     - The Sunday and holiday bands named the levels 1 to 6, which the file calls I to VI: no level matched and every such event was refused. They now pay the 50% of the hourly quota of c. 11.
     - Overtime on a Sunday took the weekday 30%: c. 6 counts Sunday work as festive, 50%, and 60% at night.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause used to withhold an unpaid day, read on the page text.
+
+    - Art. 10 paragraph 8, shore staff: hourly pay is the monthly pay over 173, written for overtime. The divisor 26 appears only for holidays and leave not taken. The text sets no separate amount for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 
