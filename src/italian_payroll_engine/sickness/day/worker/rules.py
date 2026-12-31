@@ -9,11 +9,21 @@ from italian_payroll_engine.sickness.event.models import YearBandPay
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+    from italian_payroll_engine.sickness.day.models import SickPayRules
     from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 __all__ = ["part_lost", "rate_below_inps", "worker_rate"]
 
 _ZERO = Decimal(0)
+
+
+def training_waiting_rate(rules: SickPayRules, ordinary: Decimal) -> Decimal:
+    """Apply a first-year waiting rate independently of planned programme length."""
+    rate = rules.ccnl.first_training_year_waiting_rate
+    elapsed = rules.worker.training_months_elapsed
+    if rate is not None and elapsed is not None and elapsed < 12:
+        return min(ordinary, rate)
+    return ordinary
 
 
 def part_lost(sick: SicknessRules, *, hospital: bool, holiday: bool) -> bool:

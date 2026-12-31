@@ -79,6 +79,17 @@ def _days(days: int, share: Decimal) -> int:
     return max(int(days * share), 1)
 
 
+def proportional_limit(
+    cumulation: SicknessCumulation, worker: SicknessWorker, limit: int
+) -> int:
+    """Scale job protection only, leaving the rolling window and pay bands intact."""
+    if cumulation.vertical_comporto_proportion is None or not is_vertical(
+        worker.work_pattern, worker.week_days
+    ):
+        return limit
+    return _days(limit, _share(worker))
+
+
 def with_vertical_limits(
     cumulation: SicknessCumulation, worker: SicknessWorker
 ) -> SicknessCumulation:

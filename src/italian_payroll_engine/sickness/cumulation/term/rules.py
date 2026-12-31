@@ -33,6 +33,7 @@ from italian_payroll_engine.sickness.cumulation.exclusions.rules import (
     therapy_in_full,
 )
 from italian_payroll_engine.sickness.cumulation.limits import rules as lim
+from italian_payroll_engine.sickness.cumulation.vertical.rules import proportional_limit
 from italian_payroll_engine.sickness.history.models import relapse_chain
 from italian_payroll_engine.sickness.window.rules import months_after, window_start
 
@@ -212,6 +213,7 @@ def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -
         At most the cap of a fixed-term contract, or the comporto of the
         programme for an apprentice.
     """
+    limit = proportional_limit(cumulation, worker, limit)
     if worker.fixed_term:
         limit = min(limit, _fixed_term_cap(cumulation, worker) or limit)
     limits = cumulation.chain_limits

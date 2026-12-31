@@ -202,6 +202,7 @@ class SicknessCumulation(BaseModel):
     pay_count: PayCountRules | None = None
     short_doubled: ShortAbsenceDoubling | None = None
     vertical: VerticalLimits | None = None
+    vertical_comporto_proportion: RuleProvenance | None = None
     disability: DisabilityExtension | None = None
     term_bands: tuple[SicknessTermBand, ...] = ()
     disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)

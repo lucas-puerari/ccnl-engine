@@ -12,13 +12,16 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay, SicknessWorker
+from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.worker.rules import (
     part_lost,
     rate_below_inps,
+    training_waiting_rate,
     worker_rate,
 )
 from italian_payroll_engine.sickness.event.models import YearBandPay
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _ZERO = Decimal(0)
@@ -26,6 +29,15 @@ _HALF = Decimal("0.5")
 _INPS = Decimal("0.6666")
 _ONE = Decimal(1)
 _SHARE = Decimal("0.28")
+
+
+@pytest.mark.parametrize(("rate", "elapsed", "expected"), [(None, 11, _ONE), (_HALF, None, _ONE), (_HALF, 11, _HALF), (_HALF, 12, _ONE)])
+def test_first_training_year_waiting_rate(rate: Decimal | None, elapsed: int | None, expected: Decimal) -> None:
+    """The option uses training progress and preserves the ordinary fallback."""
+    ccnl = SicknessRules(carenza_integration_rate=_ONE, full_pay_integration_rate=_ONE, first_training_year_waiting_rate=rate)
+    worker = SicknessWorker(apprentice=True, programme_months=36, training_months_elapsed=elapsed)
+    rules = SickPayRules(load_sick_pay_rates(), True, ccnl, worker)
+    assert training_waiting_rate(rules, _ONE) == expected
 
 
 @pytest.mark.parametrize(

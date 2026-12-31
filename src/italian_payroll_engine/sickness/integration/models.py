@@ -210,6 +210,7 @@ class SicknessRules(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     carenza_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    first_training_year_waiting_rate: Decimal | None = Field(default=None, ge=0, le=1)
     full_pay_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     tiers: tuple[SicknessTier, ...] = Field(default=())
     day_bands: tuple[SicknessDayBand, ...] = Field(default=())

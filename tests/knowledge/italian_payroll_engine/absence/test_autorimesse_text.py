@@ -11,7 +11,7 @@ import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkInjuryEvent
-from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, WeeklyHours, WorkPattern, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 if TYPE_CHECKING:
@@ -112,3 +112,30 @@ def test_daily_and_hourly_absence() -> None:
         level_code="B2",
     )
     assert whole.unpaid_absence_deduction == Decimal("90.47")
+
+
+@pytest.mark.parametrize(("elapsed", "programme", "limit", "rate"), [(11, 36, 184, "0.50"), (12, 24, 92, "1")])
+def test_apprentice_waiting_and_programme_limit(elapsed: int, programme: int, limit: int, rate: str) -> None:
+    """The waiting share depends on training year, not contracted duration."""
+    result = commercio_run(
+        SicknessEpisode("s", date(2026, 3, 2), date(2026, 3, 4)),
+        ccnl_id=_AGREEMENT, level_code="B2", category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2025, 1, 1)),
+        contract_type=Apprentice(months_elapsed=elapsed, programme_months=programme),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["band_comporto_days"] == limit
+    assert f":worker={rate}" in str(decision.inputs["segments"])
+
+
+def test_vertical_comporto_keeps_the_ordinary_pay_band() -> None:
+    """At half time, day 183 is past protection, not the statutory allowance."""
+    result = commercio_run(
+        SicknessEpisode("s", date(2026, 1, 1), date(2026, 7, 2)),
+        ccnl_id=_AGREEMENT, level_code="B2", month=7, category=WorkerCategory.IMPIEGATO,
+        weekly_hours=WeeklyHours(Decimal(20)), full_time_weekly_hours=WeeklyHours(Decimal(40)),
+        work_pattern=WorkPattern(tuple(map(Decimal, (8, 8, 0, 4, 0, 0, 0)))),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["band_full_pay_days"] == 181
+    assert ":beyond_comporto:index=183:" in str(decision.inputs["segments"])
