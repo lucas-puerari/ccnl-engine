@@ -161,9 +161,8 @@ class CumulativeTreatment:
         excluded = self.cumulation.excluded_from_counts
         if excluded is not None and excluded.certified_hospital:
             return self._sick_days_from(first, day, for_pay=True)
-        return ext.pay_count(
-            self, day, self._within_window(earlier + count(first, day), day)
-        )
+        chained = self._within_window(earlier + count(first, day), day)
+        return ext.pay_count(self, day, chained)
 
     def _pay_window_days(self, day: date) -> int:
         """Count the sickness and any shared injury days for the pay band.
@@ -487,11 +486,8 @@ class CumulativeTreatment:
         """
         cumulation = self.cumulation
         by_day = cumulation.working_days or lim.pays_over_comporto(cumulation)
-        if (
-            by_day
-            or cumulation.reset_after_days is None
-            or cumulation.pay_count is not None
-        ):
+        restarts = cumulation.reset_after_days is not None
+        if by_day or not restarts or cumulation.pay_count is not None:
             first, last = self.episode.started_on, self.episode.ended_on
             days = (first + timedelta(days=n) for n in range((last - first).days + 1))
             return next(

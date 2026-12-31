@@ -72,6 +72,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-22 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | gpt-6-sol (ai) | flagged |
 | 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -151,6 +152,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
 
     - Art. 72, operai only: 1/175 of the monthly items times 174 over the contract hours of the month, for each hour not worked.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The hourly pay of the common part, used to withhold an unpaid day of who is not an operaio, read on the page text.
+
+    - Art. 42, common to all workers: the hour is the monthly pay divided by 175. The text states no separate rule for a missed day of the other workers: charging its hours is our reading.
 
 ## Minimi con descrizione
 
