@@ -971,11 +971,14 @@
         "section": "Art. 15"
       },
       "discriminant": "d2_d2s",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]"
+      ],
+      "remediation": "At the October change, assert D2s rises from €1,631.26 to €1,663.25 while D2 stays at €1,439.36."
     },
     {
       "id": "base_salary_disability_reassignment_ad_personam",
@@ -1031,11 +1034,14 @@
         "section": "Art. 27"
       },
       "discriminant": "feb_oct_2026",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]"
+      ],
+      "remediation": "Assert all sixteen monthly minima at both 2026 changes, including the four October increases."
     },
     {
       "id": "base_salary_fixed_term_overrun",
@@ -1331,11 +1337,18 @@
         "section": "Art. 27"
       },
       "discriminant": "renewal_tranches",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-08-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-12-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_c2s_renewal_increases"
+      ],
+      "remediation": "Check the former 3A renewal of €86, €36, €40 and €40 against successive monthly minima."
     },
     {
       "id": "base_salary_temporary_higher_grade_b_and_lower_grade_protection",
@@ -1376,11 +1389,15 @@
         "section": "Art. 27"
       },
       "discriminant": "year_2027_tranches",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-08-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-12-01]"
+      ],
+      "remediation": "Assert the January, August and December 2027 base salary on the payslip of every level."
     },
     {
       "id": "board_lodging_assoambiente",
