@@ -24,11 +24,15 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 _AGREEMENT = "lapidei-industria"
 _MARCH = date(2026, 3, 9)
 _EMPLOYMENT = EmploymentPeriod(date(2026, 1, 1), None)
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("lapidei-industria")
 
 
 def _training(end: date) -> Apprentice:
-    """Use the final months at the qualified grade C."""
+    """Set up the final months at the qualified grade C.
+
+    Returns:
+        The apprentice with the supplied training end date.
+    """
     return Apprentice(
         32,
         track="professionalizzante_c_as",
@@ -87,6 +91,26 @@ def test_injury(
     assert decision.inputs["indemnity"] == Decimal("52.58")
     assert decision.inputs["indemnity_advanced"] == "no"
     assert decision.inputs["integration"] == Decimal(top_up)
+
+
+def test_inail_advance_if_declared() -> None:
+    """Art. 74 p. 49: eligible employer advances EUR 52.58 through payroll.
+
+    Employer costs remain EUR 291.22 waiting plus EUR 38.98 top-up.
+    """
+    result = commercio_run(
+        WorkInjuryEvent(_MARCH, date(2026, 3, 13)),
+        ccnl_id=_AGREEMENT,
+        level_code="C",
+        month=3,
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"operai_inail_advance_confirmed"}),
+        employment_period=_EMPLOYMENT,
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    assert decision.inputs["indemnity_advanced"] == "yes"
+    assert decision.inputs["integration"] == Decimal("38.98")
+    assert decision.amount == Decimal("382.78")
 
 
 def test_hourly_absence() -> None:

@@ -3280,7 +3280,7 @@
     "effective_from": "2022-12-31",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
-    "source_hash": "3f76c3861c82d5b4e0165eb85f33ac58d8043783e44833ba0b12decba89ae4e1",
+    "source_hash": "b12d52e41b69d461a71383fe5542d0a54473fb6a1b00ad7e1c1a51309f067825",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4117,7 +4117,7 @@
             "section": "Artt. 73, 85 and 96",
             "quote": "per un periodo massimo di assenza dal lavoro di 12 mesi,"
           },
-          "transformation": "Ordinary recognized injury: pay the accident day and full waiting pay, interpreting the entire absence to include waiting days in favour of the worker. Top up INAIL to full actual global net pay for at most 12 calendar months. Existing INAIL extra-month rates enter the offset without cutting accrual. Insurer payment is direct unless the agreement and reimbursement conditions of Art. 74 can be proven; requested employer advances and reconciliation are separate. The 2025 renewal did not replace these articles.",
+          "transformation": "Ordinary recognized injury: pay the accident day and full waiting pay, interpreting the entire absence to include waiting days in favour of the worker. Top up INAIL to full actual global net pay for at most 12 calendar months. Existing INAIL extra-month rates enter the offset without cutting accrual. Insurer payment is direct unless the agreement and reimbursement conditions of Art. 74 can be proven; requested employer advances and reconciliation are separate. The 2025 renewal did not replace these articles. By default pay only the employer share; use the documented operai_inail_advance_confirmed role when eligible.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6.2-sol",
@@ -4222,6 +4222,48 @@
             }
           ]
         }
+      }
+    },
+    "injury_rules_by_role": {
+      "operai_inail_advance_confirmed": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "month_from": 12,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-lapidei-industria-2008",
+              "title": "CCNL Lapidei industria 17 aprile 2008, testo completo (FILLEA CGIL)",
+              "kind": "associazione",
+              "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/LAPIDEI/CCNL_LAPIDEI_INDUSTRIA_2008_TESTO_COMPLETO.pdf",
+              "published_on": "2008-04-17",
+              "sha256": "6f52943b02b4a1e2e6a487789f08da8b7a6d2f9dea5c94ef9dbe705a2dd49f67"
+            },
+            "page": "49",
+            "section": "Art. 74",
+            "quote": "di anticipo, il 100%"
+          },
+          "transformation": "The caller states the role operai_inail_advance_confirmed only when all operai have delegated payment, contributions are exempt and the formal insurer agreement guarantees reimbursement within 90 days after claim closure. Advance recognized INAIL in payroll without adding to employer top-up cost. Actual insurer award and recovery on refusal or direct duplicate payment remain separate.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:25:12.290924+00:00",
+            "effective_from": "2008-04-17",
+            "verification_status": "unverified"
+          }
+        },
+        "advanced": true,
+        "advanced_to_recovery": true
       }
     }
   },

@@ -2240,11 +2240,13 @@
         "section": "Art. 74"
       },
       "discriminant": "inail_advance_conditional",
-      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.injury_rules_by_role.operai_inail_advance_confirmed",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a confirmed Art. 74 scheme flag covering delegation by all operai, contribution exemption, finalized insurer agreement and 90-day reimbursement after claim closure. EUR 60 direct INAIL would move to payroll only when all conditions hold; preserve excess and recover refused advances separately."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_inail_advance_if_declared"
+      ],
+      "remediation": "Confirm the role is declared only when all operai have delegated payment, contributions are exempt and the formal insurer agreement guarantees reimbursement within 90 days after claim closure. At EUR 60 direct INAIL the advance shifts EUR 60 cash timing but adds zero employer cost. Accept and reconcile the final award and handle recovery of an unpaid advance separately."
     },
     {
       "id": "workplace_injury_intermedi_full_net_12_months",
