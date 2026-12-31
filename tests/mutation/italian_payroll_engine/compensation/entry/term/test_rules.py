@@ -48,4 +48,7 @@ def test_a_ccnl_without_the_clause_refuses_it() -> None:
             contract_type=FixedTerm(renewals=0, planned_months=12, entry_pay=True),
             employment_period=EmploymentPeriod(date(2026, 1, 1)),
         )
-    assert error.value.field == "FixedTerm.entry_pay"
+    assert (error.value.field, error.value.feature) == (
+        "FixedTerm.entry_pay",
+        "base_salary",
+    )

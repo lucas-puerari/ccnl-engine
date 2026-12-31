@@ -1,11 +1,14 @@
 """Direct checks of mutually exclusive daily allowance clauses."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.presence.models import DailyPresenceAllowance
 
@@ -57,3 +60,15 @@ def test_floor_at_one_is_valid() -> None:
     data = _base().model_dump()
     data.update(ferie_from=None, tabellare_divisors={}, duty_floor=Decimal(1))
     assert DailyPresenceAllowance.model_validate(data).duty_floor == Decimal(1)
+
+
+def test_a_daily_rate_uses_the_duty_divisor() -> None:
+    """The EUR 9 rate divided over three duties is EUR 3, not EUR 27."""
+    day = date(2026, 1, 1)
+    rate = TimeSeries(
+        periods=(ValidityPeriod(valid_from=day, valid_until=None, value=Decimal(9)),)
+    )
+    allowance = DailyPresenceAllowance(
+        code="duty", description="Duty", rate=rate, daily_divisor=3
+    )
+    assert allowance.daily_amount(day, Decimal(1000), None) == Decimal(3)

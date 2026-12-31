@@ -292,6 +292,19 @@ def test_a_sub_sector_has_its_own_stated_minimum_before() -> None:
     assert before("E1", "fibre") is None
 
 
+def test_unstated_sector_can_have_its_own_minimum_before() -> None:
+    """The default sector's EUR 1490 overrides the ordinary EUR 1520."""
+    plain = _renewal(date(2024, 7, 5), date(2024, 7, 1))
+    stated = RenewalAgreement.model_validate({
+        **plain.model_dump(),
+        "minimum_before": {"D1": Decimal(1520)},
+        "minimum_before_by_subsector": {"": {"D1": Decimal(1490)}},
+        "minimum_before_source": plain.source.model_dump(),
+    })
+    assert stated.stated_minimum_before("D1", None) == Decimal(1490)
+    assert stated.stated_minimum_before("D1", "abrasivi") == Decimal(1520)
+
+
 def test_a_minimum_before_of_a_sub_sector_alone_replaces_the_table() -> None:
     """The levels outside the sub-sector are unmeasured."""
     plain = _renewal(date(2024, 7, 5), date(2024, 7, 1))
