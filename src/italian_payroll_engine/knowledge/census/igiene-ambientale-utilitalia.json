@@ -667,45 +667,57 @@
       "institute": "apprenticeship",
       "variant": "grade_1b_2b",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 14 tabella"
       },
       "discriminant": "grade_1b_2b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/apprenticeship_grade_1b_2b asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]"
+      ],
+      "remediation": "Scale D2 and D1 to 80% for the first 15 training months and to 90% for the next 15."
     },
     {
       "id": "apprenticeship_grade_3b",
       "institute": "apprenticeship",
       "variant": "grade_3b",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 14 tabella"
       },
       "discriminant": "grade_3b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/apprenticeship_grade_3b asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]"
+      ],
+      "remediation": "Use the C2 scale of 75%, 85% and 90% over periods of 12, 12 and six months respectively."
     },
     {
       "id": "apprenticeship_grade_4b_q",
       "institute": "apprenticeship",
       "variant": "grade_4b_q",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 14 tabella"
       },
       "discriminant": "grade_4b_q",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/apprenticeship_grade_4b_q asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]"
+      ],
+      "remediation": "Prove the six destination grades on 85%, 90% and 95% of their own minimum during successive twelve-month periods."
     },
     {
       "id": "apprenticeship_net_pay_ceiling",
@@ -727,15 +739,25 @@
       "institute": "apprenticeship",
       "variant": "percent_by_grade_and_period",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 14 comma 5"
       },
       "discriminant": "percent_by_grade_and_period",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/apprenticeship_percent_by_grade_and_period asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]"
+      ],
+      "remediation": "Compare the three training scales at their transition months across the nine destination levels."
     },
     {
       "id": "apprenticeship_training_paid_hours",
@@ -808,9 +830,19 @@
       "discriminant": "apprentice_percentages",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]"
+      ],
+      "remediation": "Apply the Art. 14 percentage to the current destination-level minimum instead of paying a lower classification."
     },
     {
       "id": "base_salary_apprentice_training_hours",
@@ -971,11 +1003,14 @@
         "section": "Art. 15"
       },
       "discriminant": "d2_d2s",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]"
+      ],
+      "remediation": "At the October change, assert D2s rises from €1,631.26 to €1,663.25 while D2 stays at €1,439.36."
     },
     {
       "id": "base_salary_disability_reassignment_ad_personam",
@@ -1031,11 +1066,14 @@
         "section": "Art. 27"
       },
       "discriminant": "feb_oct_2026",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]"
+      ],
+      "remediation": "Assert all sixteen monthly minima at both 2026 changes, including the four October increases."
     },
     {
       "id": "base_salary_fixed_term_overrun",
@@ -1151,11 +1189,13 @@
         "section": "Art. 28"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.hourly_divisor",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_ordinary_hour"
+      ],
+      "remediation": "Divide the B2 monthly base by 169 and deduct €13.71 for one ordinary unpaid hour in July."
     },
     {
       "id": "base_salary_inflation_adjustment_july_2025",
@@ -1331,11 +1371,18 @@
         "section": "Art. 27"
       },
       "discriminant": "renewal_tranches",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-02-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2026-10-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-08-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-12-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_c2s_renewal_increases"
+      ],
+      "remediation": "Check the former 3A renewal of €86, €36, €40 and €40 against successive monthly minima."
     },
     {
       "id": "base_salary_temporary_higher_grade_b_and_lower_grade_protection",
@@ -1376,11 +1423,15 @@
         "section": "Art. 27"
       },
       "discriminant": "year_2027_tranches",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-01-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-08-01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_igiene_wage_tables_text.py::test_general_monthly_minima[2027-12-01]"
+      ],
+      "remediation": "Assert the January, August and December 2027 base salary on the payslip of every level."
     },
     {
       "id": "board_lodging_assoambiente",
@@ -1732,7 +1783,7 @@
       "institute": "daily_divisor",
       "variant": "hourly_times_39_over_6",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 28 comma 2"
       },
       "discriminant": "hourly_times_39_over_6",
@@ -1740,7 +1791,7 @@
       "calculation": "daily_divisor",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/daily_divisor_hourly_times_39_over_6 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "remediation": "Independently verify the derived Art. 28 daily quota so the engine can deduct €89.11 rather than reject a B2 day of absence."
     },
     {
       "id": "disciplinary_deductions_fine_up_to_four_hours",
@@ -2343,9 +2394,12 @@
       "discriminant": "fasda_october_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA]",
       "calculation": "health_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/health_contributions_fasda_october_2026 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_charges_a_twelfth_of_the_year[september]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_charges_a_twelfth_of_the_year[october]"
+      ],
+      "remediation": "Assert the first €5.50 monthly increase in October 2026 takes the employer accrual from €28.17 to €33.67."
     },
     {
       "id": "health_contributions_fasda_quarterly",
@@ -2358,9 +2412,11 @@
       "discriminant": "fasda_quarterly",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA]",
       "calculation": "health_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/health_contributions_fasda_quarterly asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_charges_a_twelfth_of_the_year[september]"
+      ],
+      "remediation": "Accrue the €84.50 quarterly employer obligation at €28.17 a month through September 2026."
     },
     {
       "id": "high_water_allowance_venice_negotiated",
@@ -2829,24 +2885,28 @@
       "discriminant": "holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_public_holiday_night_pay"
+      ],
+      "remediation": "Price four public holiday night hours separately at 175% of the hourly base, paying €89.00."
     },
     {
       "id": "night_work_normal_33_percent",
       "institute": "night_work",
       "variant": "normal_33_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 12"
       },
       "discriminant": "normal_33_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/night_work_normal_33_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_ordinary_night_premium"
+      ],
+      "remediation": "Price the ordinary night increment alone at 33%, not at the weekday night overtime rate."
     },
     {
       "id": "night_work_ordinary",
@@ -2859,9 +2919,11 @@
       "discriminant": "ordinary",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_ordinary_night_premium"
+      ],
+      "remediation": "Add €16.78 for four ordinary night hours whose basic pay is already in the monthly salary."
     },
     {
       "id": "night_work_shift_start_4_am_5_to_6",
@@ -3125,30 +3187,34 @@
       "institute": "overtime",
       "variant": "holiday_day_65_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "holiday_day_65_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_holiday_day_65_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[holiday-83.92]"
+      ],
+      "remediation": "Pay four daytime holiday overtime hours at 165% of the individual hourly base, €83.92."
     },
     {
       "id": "overtime_holiday_night_75_percent",
       "institute": "overtime",
       "variant": "holiday_night_75_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "holiday_night_75_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_holiday_night_75_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night_holiday-89.00]"
+      ],
+      "remediation": "Use the holiday night overtime rate of 175% and pay €89.00 for four hours."
     },
     {
       "id": "overtime_long_haul",
@@ -3185,60 +3251,68 @@
       "institute": "overtime",
       "variant": "weekday_above_150_33_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "weekday_above_150_33_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_weekday_above_150_33_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before3-169.10]"
+      ],
+      "remediation": "Pay €169.10 for ten weekday daytime overtime hours once 150 have already been exceeded."
     },
     {
       "id": "overtime_weekday_first_75_13_percent",
       "institute": "overtime",
       "variant": "weekday_first_75_13_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "weekday_first_75_13_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_weekday_first_75_13_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before0-143.68]"
+      ],
+      "remediation": "Pay €143.68 for ten weekday daytime overtime hours within the first 75 of the year."
     },
     {
       "id": "overtime_weekday_next_75_20_percent",
       "institute": "overtime",
       "variant": "weekday_next_75_20_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "weekday_next_75_20_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_weekday_next_75_20_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before4-152.58]"
+      ],
+      "remediation": "Pay €152.58 for ten weekday daytime overtime hours immediately after the first 75."
     },
     {
       "id": "overtime_weekday_night_50_percent",
       "institute": "overtime",
       "variant": "weekday_night_50_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "weekday_night_50_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_weekday_night_50_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night-76.29]"
+      ],
+      "remediation": "Pay €76.29 for four weekday night overtime hours, using the separate 50% enhancement."
     },
     {
       "id": "overtime_weekday_tiers",
@@ -5923,30 +5997,39 @@
       "institute": "supplementary_health",
       "variant": "fasda_8450_quarter_2023",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 65 B comma 6"
       },
       "discriminant": "fasda_8450_quarter_2023",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA]",
       "calculation": "supplementary_health",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_health_fasda_8450_quarter_2023 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_charges_a_twelfth_of_the_year[september]"
+      ],
+      "remediation": "Use four quarters of €84.50 as the annual FASDA base, with solidarity calculated on top."
     },
     {
       "id": "supplementary_health_fasda_eligible_membership",
       "institute": "supplementary_health",
       "variant": "fasda_eligible_membership",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 65 B comma 2"
       },
       "discriminant": "fasda_eligible_membership",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA]",
       "calculation": "supplementary_health",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_health_fasda_eligible_membership asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_leaves_out_short_terms_and_short_part_time[short-term]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_leaves_out_short_terms_and_short_part_time[twelve-months]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_leaves_out_short_terms_and_short_part_time[18-hours]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_leaves_out_short_terms_and_short_part_time[19-hours]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_probation_then_coverage",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_contribution_for_apprentices_and_unpaid_leave"
+      ],
+      "remediation": "Assert full FASDA eligibility at 19 weekly hours, on the 12-month term, after probation, and throughout apprenticeship or unpaid leave."
     },
     {
       "id": "supplementary_pension_employee_13_percent_grade_table",
@@ -6223,30 +6306,40 @@
       "institute": "termination_notice",
       "variant": "former_july_2016_30_60_90_120",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 69 comma 4"
       },
       "discriminant": "former_july_2016_30_60_90_120",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_former_july_2016_30_60_90_120 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+      ],
+      "remediation": "Price the retained employer regime at 30, 60, 90 and 120 days on former 4B global pay."
     },
     {
       "id": "termination_notice_global_pay_in_lieu",
       "institute": "termination_notice",
       "variant": "global_pay_in_lieu",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 70"
       },
       "discriminant": "global_pay_in_lieu",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances[*].indemnity_relevant",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_global_pay_in_lieu asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+      ],
+      "remediation": "Keep EDR in the global notice base but exclude the €50 integrativa under the Art. 27 clarification on page 92."
     },
     {
       "id": "termination_notice_level_6_to_q",
@@ -6259,9 +6352,12 @@
       "discriminant": "level_6_to_q",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_level_6_to_q asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+      ],
+      "remediation": "Price 90 days through ten years and 180 days above ten years for workers in the ordinary upper band."
     },
     {
       "id": "termination_notice_level_j_to_5",
@@ -6274,24 +6370,30 @@
       "discriminant": "level_j_to_5",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_level_j_to_5 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]"
+      ],
+      "remediation": "Check both ordinary J–5 dismissal bands against the January global indemnity, not just the notice length."
     },
     {
       "id": "termination_notice_lower_levels_30_60_days",
       "institute": "termination_notice",
       "variant": "lower_levels_30_60_days",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 69 comma 3"
       },
       "discriminant": "lower_levels_30_60_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_lower_levels_30_60_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]"
+      ],
+      "remediation": "Check the lower group at both 30 and 60 days using the former 4B January minimum and seniority."
     },
     {
       "id": "termination_notice_payment_in_lieu",
@@ -6304,9 +6406,18 @@
       "discriminant": "payment_in_lieu",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_payment_in_lieu asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[lower-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+      ],
+      "remediation": "Assert gross cash in lieu of notice in each ordinary and legacy dismissal band on the January payslip."
     },
     {
       "id": "termination_notice_prior_2016_utilitalia",
@@ -6319,9 +6430,14 @@
       "discriminant": "prior_2016_utilitalia",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_prior_2016_utilitalia asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-30]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-60]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[old-120]"
+      ],
+      "remediation": "For employers that retained the July 2016 regime, prove each of its four consecutive service brackets."
     },
     {
       "id": "termination_notice_probation",
@@ -6377,41 +6493,50 @@
         "section": "Art. 69"
       },
       "discriminant": "retirement_age",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 69); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for termination_notice_retirement_age. Notice eight calendar days at old-age pension eligibility"
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
+      "calculation": "src/italian_payroll_engine: termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ordinary_regime]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]"
+      ],
+      "remediation": "Pay eight calendar days of notice to a worker eligible for old-age retirement in either employer regime."
     },
     {
       "id": "termination_notice_retirement_eight_days",
       "institute": "termination_notice",
       "variant": "retirement_eight_days",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 69 comma 5"
       },
       "discriminant": "retirement_eight_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_retirement_eight_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ordinary_regime]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]"
+      ],
+      "remediation": "Verify the old-age retirement override pays €663.38 in January at C1 regardless of the employer regime."
     },
     {
       "id": "termination_notice_upper_levels_90_180_days",
       "institute": "termination_notice",
       "variant": "upper_levels_90_180_days",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 69 comma 3"
       },
       "discriminant": "upper_levels_90_180_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice.bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/termination_notice_upper_levels_90_180_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
+        "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
+      ],
+      "remediation": "Price the former 6B dismissal at both ordinary upper-group durations, including the two extra-month shares."
     },
     {
       "id": "termination_severance_disability_partial",
