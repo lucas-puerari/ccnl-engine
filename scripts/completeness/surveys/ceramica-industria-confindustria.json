@@ -184,10 +184,10 @@
     {
       "id": "base_salary",
       "variant": "unpaid_hour_deduction_1_over_173",
-      "clause": "CNEL 2014 p. 76",
+      "clause": "Art. 66",
       "text": 2,
-      "page": 76,
-      "quote": "verrà detratta una quota pari ad 1/173 della retribuzione mensile",
+      "page": 77,
+      "quote": "in ragione di 1/173 della retribuzione mensile per ogni ora non lavorata o comunque non retribuibile.",
       "requirement_ids": [
         "base_salary_unpaid_hour_deduction_1_over_173"
       ]
@@ -1158,17 +1158,6 @@
       "quote": "= per anzianità di servizio fino a 3 anni compiuti: alla retribuzione di fatto netta per i primi 3 mesi;",
       "requirement_ids": [
         "workplace_injury_integration_by_seniority"
-      ]
-    },
-    {
-      "id": "absence_deduction",
-      "variant": "ordinary_hours",
-      "clause": "Art. 66",
-      "text": 2,
-      "page": 77,
-      "quote": "in ragione di 1/173 della retribuzione mensile per ogni ora non lavorata o comunque non retribuibile.",
-      "requirement_ids": [
-        "absence_deduction_ordinary_hours"
       ]
     },
     {

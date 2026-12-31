@@ -3,23 +3,6 @@
   "ccnl_id": "ceramica-industria-confindustria",
   "requirements": [
     {
-      "id": "absence_deduction_ordinary_hours",
-      "institute": "absence_deduction",
-      "variant": "ordinary_hours",
-      "source": {
-        "document_id": "cnel-accordi-482",
-        "section": "Art. 66"
-      },
-      "discriminant": "ordinary_hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.absence_rules",
-      "calculation": "absence_deduction",
-      "state": "unverified",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_hourly_absence"
-      ],
-      "remediation": "Second-read the derived hourly method before full-day posting; identify any locally agreed deviation and its explicit deduction clause."
-    },
-    {
       "id": "annual_hours_bonus_discontinuous_2530_threshold",
       "institute": "annual_hours_bonus",
       "variant": "discontinuous_2530_threshold",
@@ -243,8 +226,10 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.absence_rules",
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has work_rules.absence_rules; verify exact text values and behavior, then collect a variant-specific pytest node from a fresh origin/main archive."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_hourly_absence"
+      ],
+      "remediation": "Second-read the derived hourly method before full-day posting; identify any locally agreed deviation and its explicit deduction clause."
     },
     {
       "id": "board_lodging_company_canteen_existing",
