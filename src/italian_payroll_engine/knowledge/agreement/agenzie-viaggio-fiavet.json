@@ -2826,7 +2826,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "cb9aed02333c9e9b91fb84516702fe5d55f9a758b8c25089ea622264325bb48d",
+    "source_hash": "3452a368a59c6a431982e9eaa01e9d6b46bafdcf219304c9da435ce982fe327c",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3345,30 +3345,42 @@
       }
     },
     "travel_allowance": {
-      "habitual_discount": "0.3333333333",
       "daily_share": {
         "rate": "0.15",
         "base": "pay",
         "divisor": "26",
         "abroad_rate": "0.20",
         "partial_from_hours": "6",
-        "partial_rate": "0.10"
+        "partial_rate": "0.10",
+        "habitual_rate": "0.10"
       },
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "cnel-109727",
-            "title": "CCNL Agenzie di viaggio FIAVET, testo definitivo 24 luglio 2019 (CNEL 109727)",
-            "kind": "cnel",
-            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/109727",
-            "sha256": "1b62f2f580ad1224285f10d899341f6dcf89b51914dd0b7eac5572dd9b2cca2b"
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
           },
-          "page": "72",
-          "section": "Art. 184 cc. 2-6",
-          "quote": "(2) In tal caso al personale compete oltre alle normali spettanze: a) il rimborso delle spese di viaggio effettivamente sostenute; b) il rimborso delle spese di vitto e di alloggio a piè di lista, quando la durata della trasferta obblighi il dipendente a sostenere tali spese; c) il rimborso di eventuali altre spese sostenute in stretta relazione all'espletamento della missione sempre che autorizzate e comprovate (postali, telefoniche e simili); d) un'indennità di trasferta pari al quindici per cento di un ventiseiesimo della retribuzione mensile per ogni giornata intera di assenza; per le assenze inferiori alle ventiquattro ore, ma superiori alle sei ore, spetterà il dieci per cento di un ventiseiesimo della retribuzione mensile. (3) Nei confronti del personale le cui mansioni comportino viaggi abituali, la misura dell'indennità di trasferta sarà in ogni caso pari al dieci per cento calcolato come sopra. (4) L'indennità di cui al punto d) non è cumulabile con eventuali trattamenti aziendali o individuali già in atto a tale titolo, riconoscendosi al lavoratore in servizio, alla data di entrata in vigore del presente Contratto, la facoltà di optare per iscritto, entro tre mesi, per il trattamento ritenuto più favorevole. (5) Può essere concordata aziendalmente una diaria fissa per gli accompagnatori, hostess e simili. (6) In caso di trasferta fuori del territorio nazionale, fermo restando il rimborso di cui ai precedenti punti a), b) e c) per quanto riguarda l'indennità prevista al punto d), la stessa resta stabilita nel venti per cento calcolato come sopra."
+          "page": "71-72",
+          "section": "Art. 184 cc. 2-6; Art. 185",
+          "quote": "la misura dell'indennità di trasferta sarà in ogni caso pari al dieci per cento calcolato come sopra. [Art. 185, p. 72] ad una indennità pari ad una mensilità della normale retribuzione (esclusi gli assegni familiari). [...] la indennità di cui al punto d) sarà ridotta al cinquanta per cento."
         },
-        "transformation": "d) 15% of a twenty-sixth of the monthly pay for each whole day away (rate 0.15, divisor 26, base the pay); a day under 24 hours but over 6 pays 10% (partial_from_hours 6, partial_rate 0.10), none at or below 6 hours; c. 3: habitual travel 10% 'in ogni caso', i.e. 0.15 reduced by a third (habitual_discount); c. 6: abroad 20% (abroad_rate). Not modelled: the optional company diaria for tour escorts (c. 5) and the option for better company treatments (c. 4), which are the caller's daily_amount. The TFR treatment is not stated: the event states it."
+        "transformation": "A whole domestic day takes 15% of monthly pay / 26. More than six and fewer than 24 hours takes 10%; habitual domestic trips also take 10%, not a discount on the partial rate. A whole non-habitual day abroad takes 20%. For overlapping abroad and habitual or partial travel, use a stated daily amount at 20% if over six hours (worker-favourable reading) until the rate can be configured. Company alternatives and TFR treatment are caller facts. Residence transfer pays one month for the head of household with dependants; otherwise half a month. Refunds under Arts. 184-185 are separate from these allowances.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:48:53Z",
+          "effective_from": "2019-07-24",
+          "verification_status": "unverified"
+        }
+      },
+      "relocation_months": {
+        "alone": "0.5",
+        "family": "1",
+        "superminimi": true
       }
     },
     "notice": {

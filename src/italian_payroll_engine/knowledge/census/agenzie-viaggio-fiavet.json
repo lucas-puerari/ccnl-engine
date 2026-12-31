@@ -1147,11 +1147,13 @@
         "section": "Articolo 185"
       },
       "discriminant": "family_head",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.relocation_months.family",
       "calculation": "src/italian_payroll_engine: relocation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one month wages plus travel, goods and up to six months lost rent for family head; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_residence_transfer_allowance[family]"
+      ],
+      "remediation": "Post one month of normal pay when the transferee heads a household with dependants; keep documented refunds separate."
     },
     {
       "id": "relocation_without_dependents",
@@ -1162,11 +1164,13 @@
         "section": "Articolo 185 comma 2"
       },
       "discriminant": "without_dependents",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.relocation_months.alone",
       "calculation": "src/italian_payroll_engine: relocation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement half-month relocation indemnity plus documented expenses; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_residence_transfer_allowance[alone]"
+      ],
+      "remediation": "Pay half a month for the transferee who does not meet the family condition; the right to refunds is unchanged."
     },
     {
       "id": "seniority_military_recall",
@@ -1646,11 +1650,13 @@
         "section": "Articolo 184 comma 2"
       },
       "discriminant": "domestic_full_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.rate",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[full]"
+      ],
+      "remediation": "A whole day on domestic assignment pays 15% of a twenty-sixth of monthly pay."
     },
     {
       "id": "travel_allowance_domestic_partial_day",
@@ -1661,11 +1667,14 @@
         "section": "Articolo 184 comma 2"
       },
       "discriminant": "domestic_partial_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.partial_rate",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[partial]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[six-hours]"
+      ],
+      "remediation": "Use the 10% daily share only when a domestic absence exceeds six hours and is shorter than a day."
     },
     {
       "id": "travel_allowance_habitual_traveller",
@@ -1676,11 +1685,14 @@
         "section": "Articolo 184 comma 3"
       },
       "discriminant": "habitual_traveller",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.habitual_discount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.habitual_rate",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.habitual_discount needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[habitual-full]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[habitual-partial]"
+      ],
+      "remediation": "Use a flat 10% daily share for habitual domestic travel, not a second reduction of the partial-day rate."
     },
     {
       "id": "travel_allowance_international",
@@ -1695,7 +1707,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.abroad_rate needs an exact collected scenario checking the signed text values and all variant conditions."
+      "remediation": "Full non-habitual days pay 20%; partial and habitual trips abroad still need a foreign-rate override instead of the domestic 10%."
     },
     {
       "id": "travel_reimbursement_mission_expenses",
@@ -1710,7 +1722,7 @@
       "calculation": "src/italian_payroll_engine: travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement actual travel, lodging and meal costs on work missions; collect exact test."
+      "remediation": "Support documented travel, necessary board and lodging, and authorized, proven mission costs as refunds separate from the diaria."
     },
     {
       "id": "travel_reimbursement_probation_out_of_province",
@@ -1740,7 +1752,7 @@
       "calculation": "src/italian_payroll_engine: travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement reimburse recall travel expenses; collect exact test."
+      "remediation": "Price actual documented early return and any second trip back to the holiday location separately from vacation pay."
     },
     {
       "id": "travel_reimbursement_transfer_return",
@@ -1755,7 +1767,7 @@
       "calculation": "src/italian_payroll_engine: travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement return trip if relocated employee dismissed and returns within six months; collect exact test."
+      "remediation": "Provide a separate documented return-cost refund when a dismissed transferee returns within six months, or later in force majeure."
     },
     {
       "id": "union_contributions_covelco",
