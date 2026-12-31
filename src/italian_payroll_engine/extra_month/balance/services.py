@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.employment.change.services import stretch_ratio
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
 from italian_payroll_engine.extra_month.leave_share.rules import (
     leave_share,
@@ -24,7 +25,6 @@ from italian_payroll_engine.extra_month.leave_share.rules import (
     with_leave_share,
 )
 from italian_payroll_engine.extra_month.liquidation.weight.rules import run_ratio
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.parental.services import own_days as _own
 from italian_payroll_engine.extra_month.qualification.services import (
     month_accrual_rule,

@@ -8,10 +8,10 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.days.rules import absence_days
 from italian_payroll_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
-    ExtraMonthAccrual,
     MonthAccrualRule,
 )
 from italian_payroll_engine.extra_month.schedule.models import (

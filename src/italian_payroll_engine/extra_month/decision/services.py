@@ -57,10 +57,8 @@ from italian_payroll_engine.run.models import (
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.capability.rule.services import Rule
-    from italian_payroll_engine.extra_month.models import (
-        ExtraMonthAccrual,
-        MonthAccrualRule,
-    )
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.models import MonthAccrualRule
     from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 

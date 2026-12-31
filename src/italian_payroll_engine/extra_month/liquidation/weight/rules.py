@@ -24,8 +24,8 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.employment.fact.inputs import WorkPattern
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.extra_month.leave_share.rules import LeaveShare
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
     from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 

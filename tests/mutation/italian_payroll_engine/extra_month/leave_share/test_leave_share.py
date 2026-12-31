@@ -21,13 +21,13 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.leave_share.rules import (
     LeaveShare,
     leave_share,
     maternity_share,
     with_leave_share,
 )
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,

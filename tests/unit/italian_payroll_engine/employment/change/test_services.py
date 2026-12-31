@@ -15,7 +15,7 @@ from italian_payroll_engine.employment.change.services import (
 )
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.employment.inputs import Employment, Permanent
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,

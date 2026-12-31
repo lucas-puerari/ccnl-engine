@@ -408,6 +408,9 @@ def test_a_whole_una_tantum_paid_within_its_period_ends_with_the_service() -> No
 def _crafted(
     period: EmploymentPeriod,
     subsector: str | None = None,
+    *,
+    roles: frozenset[str] | None = None,
+    required_role: str | None = None,
     **fields: Any,  # noqa: ANN401
 ) -> list[Decimal]:
     """Return what an una tantum of 12.00 for the year 2024 pays in March 2025.
@@ -416,13 +419,16 @@ def _crafted(
         The amounts of the arrears events.
     """
     installment = UnaTantumInstallment(
-        paid_in=date(2025, 3, 1), amounts={"A": Decimal(12)}
+        paid_in=date(2025, 3, 1),
+        amounts={"A": Decimal(12)},
+        required_role=required_role,
     )
     una = _una(installments=(installment,), **fields)
     parameters = _FIAIP.parameters.model_copy(update={"una_tantum": (una,)})
     request = SimpleNamespace(
         period_id=PeriodId(year=2025, month=3),
         employer=SimpleNamespace(subsector=subsector),
+        roles=roles,
         una_tantum_advance=None,
         payment_date=date(2025, 3, 27),
         level_code="A",
@@ -524,9 +530,28 @@ def test_an_una_tantum_of_some_sub_sectors(
     """Paid by the sub-sectors it names, or by every one it does not exclude."""
     period = EmploymentPeriod(date(2023, 1, 1))
 
-    amounts = _crafted(period, subsector, **fields)
+    amounts = _crafted(
+        period,
+        subsector,
+        subsectors=fields.get("subsectors", ()),
+        excluded_subsectors=fields.get("excluded_subsectors", ()),
+    )
 
     assert amounts == ([Decimal("12.00")] if paid else [])
+
+
+@pytest.mark.parametrize(
+    ("roles", "paid"),
+    [(None, False), (frozenset({"other"}), False), (frozenset({"eligible"}), True)],
+)
+def test_only_the_named_role_receives_the_installment(
+    roles: frozenset[str] | None, *, paid: bool
+) -> None:
+    """The eligible role earns all twelve months at one euro per month."""
+    period = EmploymentPeriod(date(2024, 1, 1))
+    assert _crafted(period, roles=roles, required_role="eligible") == (
+        [Decimal("12.00")] if paid else []
+    )
 
 
 def test_the_sub_sectors_are_named_or_excluded() -> None:

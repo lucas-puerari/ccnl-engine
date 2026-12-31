@@ -8,10 +8,10 @@ import pytest
 
 from italian_payroll_engine.compensation.models import AccrualComparison
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.models import (
     DEFAULT_ACCRUAL_RULE_ID,
     DEFAULT_MONTH_ACCRUAL_RULE,
-    ExtraMonthAccrual,
     MonthAccrualRule,
     partial_months,
 )

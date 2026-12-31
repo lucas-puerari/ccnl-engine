@@ -106,7 +106,7 @@ def _apply_extra_month_policy(
         fraction: Share of a monthly pay due, the rateo times the
             contractual fraction of the extra month; above one when the
             months were accrued at more hours than the run pays (see
-            :attr:`~italian_payroll_engine.extra_month.models.ExtraMonthAccrual.scale`).
+            :attr:`~italian_payroll_engine.extra_month.accrual.models.ExtraMonthAccrual.scale`).
 
     Returns:
         Adjusted

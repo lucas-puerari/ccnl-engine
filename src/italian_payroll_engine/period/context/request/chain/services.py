@@ -47,7 +47,7 @@ if TYPE_CHECKING:
         ApprenticeshipScaling,
         MonthlyPayChain,
     )
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.period.context.agreement.services import RunContract
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 

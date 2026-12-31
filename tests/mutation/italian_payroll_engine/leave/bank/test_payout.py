@@ -33,9 +33,9 @@ from italian_payroll_engine.leave.bank.services import (
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.models import LeaveRules
 from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
-from italian_payroll_engine.leave.services import _taken
 from italian_payroll_engine.leave.settlement.models import SettlementTerms
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.usage.services import _taken
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import PolicyContext

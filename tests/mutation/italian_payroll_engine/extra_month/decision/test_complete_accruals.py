@@ -17,15 +17,13 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.decision.services import (
     accrual_decisions,
     accrual_issue,
     accrual_rules,
 )
-from italian_payroll_engine.extra_month.models import (
-    ExtraMonthAccrual,
-    MonthAccrualRule,
-)
+from italian_payroll_engine.extra_month.models import MonthAccrualRule
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.services import run_schedule
 from italian_payroll_engine.period.services import bundled_repository
