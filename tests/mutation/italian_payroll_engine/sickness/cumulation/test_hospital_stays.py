@@ -8,13 +8,18 @@ days in full, then 80%.  Every count is read off the calendar by hand.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+from italian_payroll_engine.sickness.cumulation.extended.rules import pay_count
+from italian_payroll_engine.sickness.cumulation.pay_count.rules import (
+    PayCountBand,
+    PayCountRules,
+)
 from italian_payroll_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
@@ -80,6 +85,35 @@ def test_long_stays_are_paid_in_full(
 ) -> None:
     """A reduced day of a stay over 10 days is paid in full, 61 days at most."""
     assert _rate(stays, day) == rate
+
+
+@pytest.mark.parametrize("reset", [61, None])
+def test_extra_stay_days_respect_pay_restart(reset: int | None) -> None:
+    """An admission before the restart does not use the renewed pay bank."""
+    prior = SicknessEpisode(
+        "prior",
+        _START,
+        _START + timedelta(days=10),
+        hospital_stays=((_START, _START + timedelta(days=10)),),
+    )
+    day = prior.ended_on + timedelta(days=62)
+    current = SicknessEpisode("current", day, day + timedelta(days=4))
+    cumulation = _CUMULATION.model_copy(
+        update={
+            "reset_after_days": reset,
+            "hospital_stay": None,
+            "pay_count": PayCountRules(
+                hospital_more_than_days=10,
+                bands=(PayCountBand(seniority_months_from=0, max_days=61),),
+                total_max_days=61,
+            ),
+        }
+    )
+    treatment = CumulativeTreatment(_RULES, cumulation, current, (prior,), _WORKER)
+    raw_count = 1 if reset is not None else 12
+    assert pay_count(treatment, day, raw_count) == 1
+    assert treatment.chain_days(day) == 1
+    assert treatment.first_reduced() == current.ended_on + timedelta(days=1)
 
 
 def test_a_stay_outside_the_episode_is_rejected() -> None:

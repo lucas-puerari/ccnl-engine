@@ -146,7 +146,7 @@ def daily_share(
     """
     share = rules.ccnl.annual_daily_share
     minimum = rules.ccnl.daily_share_min_days
-    limit = _annual_limit(rules, day)
+    limit = _annual_limit(rules, day, episode.continuous_work_days_before)
     if share is None or minimum is None or limit is None or beyond_comporto:
         return _ZERO
     if (
@@ -158,7 +158,7 @@ def daily_share(
     return share if take(days.employer_share, day, limit) else _ZERO
 
 
-def _annual_limit(rules: SickPayRules, day: date) -> int | None:
+def _annual_limit(rules: SickPayRules, day: date, worked: int | None) -> int | None:
     """Return the days a year the share is paid on ``day``, if any.
 
     A fixed-term worker takes the share of ``fixed_term_daily_share`` from
@@ -172,7 +172,7 @@ def _annual_limit(rules: SickPayRules, day: date) -> int | None:
         return rules.ccnl.daily_share_annual_max_days
     fixed = rules.ccnl.fixed_term_daily_share
     hired = rules.worker.hired_on
-    if fixed is None or hired is None:
+    if fixed is None or hired is None or not fixed.has_work_streak(worked):
         return None
     if day < hired + timedelta(days=fixed.from_day - 1):
         return None

@@ -36,8 +36,12 @@ def daily_share_issues(
     rules = terms.rules
     if rules is None or rules.ccnl.annual_daily_share is None:
         return ()
-    if terms.fixed_term and rules.ccnl.fixed_term_daily_share is None:
-        return ()
+    fixed = rules.ccnl.fixed_term_daily_share
+    if terms.fixed_term:
+        if fixed is None:
+            return ()
+        if not fixed.has_work_streak(episode.continuous_work_days_before):
+            return _missing_work_streak(episode)
     if episode.inps_recognized is None:
         return (
             CalculationIssue(
@@ -68,6 +72,28 @@ def daily_share_issues(
             ),
         )
     return _continuity(pay, terms)
+
+
+def _missing_work_streak(episode: SicknessEpisode) -> tuple[CalculationIssue, ...]:
+    """Flag an unknown work streak on a potentially recognized episode.
+
+    Returns:
+        The missing-fact issue, or nothing if the streak or refusal is known.
+    """
+    if (
+        episode.continuous_work_days_before is not None
+        or episode.inps_recognized is False
+    ):
+        return ()
+    return (
+        CalculationIssue(
+            "sickness_continuous_work_unknown",
+            "State certified continuous work days with this employer before sickness.",
+            CalculationStatus.PROVISIONAL,
+            fact="continuous_work_days_before",
+            capability="sickness",
+        ),
+    )
 
 
 def _continuity(pay: EpisodePay, terms: SicknessTerms) -> tuple[CalculationIssue, ...]:
@@ -102,7 +128,7 @@ def share_recognition_issues(
     rules = terms.rules
     if (
         rules is None
-        or rules.ccnl.employer_share is None
+        or (rules.ccnl.employer_share is None and rules.indemnity_additions is None)
         or episode.inps_recognized is not None
         or all(s.kind is not SickDayKind.INDEMNIFIED for s in pay.segments)
     ):

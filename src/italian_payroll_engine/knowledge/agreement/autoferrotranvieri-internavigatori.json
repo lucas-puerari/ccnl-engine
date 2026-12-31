@@ -149,8 +149,56 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: a generally applicable signed notice table was not found. R.D. 148/1931 Annex A arts. 27 and 30 (FIT coordinated text of 23 October 2018, printed pp. 212–213) concern release of stable personnel and written resignation; the month in art. 30 is an acceptance deadline, not a bilateral notice table. The 1976 art. 70 (2013 compilation PDF pp. 25–26) is specific to ANAC. The 27 November 2000 agreement art. 4 limits Annex A to auxiliary mobility (same compilation PDF pp. 87 and 94–95). Signed 2015 and 2024–2025 agreements do not supply a general notice table; do not extend either special rule to all salary parameters.",
-        "capability": "termination_notice"
+        "text": "Termination notice is not calculated. Under R.D. 148/1931 Annex A art. 30, written resignation takes effect when the employer accepts it, normally within a month; a pending dismissible offence can suspend acceptance. Art. 70 of the 1976 agreement gives 15 calendar days for eligible manual staff in the narrow ANAC scope, not the general workforce. Auxiliary mobility and ANAC clerical notice remain separate.",
+        "capability": "termination_notice",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "rd-148-1931-annex-a-laghi",
+              "title": "R.D. 148/1931, Annex A, Laghi compilation",
+              "kind": "legge",
+              "url": "https://www.navigazionelaghi.it/wp-content/uploads/2023/02/CCNL_AUTOFERROTRANVIERI_0.pdf",
+              "sha256": "15c5f1541b6faa29048eb3f9e5d9f5beb6f2cf08853a273da77903120815422a",
+              "published_on": "1931-01-08"
+            },
+            "section": "Annex A, Art. 30",
+            "quote": "l’accettazione è deliberata entro un mese dalla presentazione",
+            "page": "180"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T11:54:29Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "A written resignation is effective upon company acceptance, ordinarily within a month; no national period is inferred. Pending disciplinary dismissal can suspend or prevent acceptance. No dismissal notice is inferred.",
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "autoferro-anac-1976",
+                  "title": "CCNL 23 luglio 1976, Title VIII",
+                  "kind": "associazione",
+                  "url": "https://www.contram.it/wp-content/uploads/2019/04/1___CCNL___23.07.1976-1-1.pdf",
+                  "sha256": "0b4f185c2af7247f7550f75a13a8ccb257e4d475d0c16cc2ae8a57271e408ef4",
+                  "published_on": "1976-07-23"
+                },
+                "section": "Art. 70",
+                "quote": "15 giorni di calendario decorrenti da qualsiasi giorno.",
+                "page": "77"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T11:54:29Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "A limited dismissal table for non-probationary manual workers within the Title VIII ANAC scope (PDF p. 70): under 26 employees or avventizi. Not a national table."
+            }
+          ]
+        }
       }
     ]
   },
@@ -11638,7 +11686,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "919e0d9d79b6a2749a3656a8c04b1db83c12813e65355d6351502ffbc25386ca",
+    "source_hash": "ac7fe2efc87b0c0fcda7b9832c90746d0171c10ae4822b84873276ba7a893e3a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13747,6 +13795,32 @@
           "verification_status": "unverified"
         },
         "transformation": "Add the published tabular salary columns A, C or E and the contingency with 1992 EDR column G for each classification."
+      }
+    },
+    "higher_duties": {
+      "exclude_replacements": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "rd-148-1931-annex-a-laghi",
+            "title": "R.D. 148/1931, Annex A, Laghi compilation",
+            "kind": "legge",
+            "url": "https://www.navigazionelaghi.it/wp-content/uploads/2023/02/CCNL_AUTOFERROTRANVIERI_0.pdf",
+            "sha256": "15c5f1541b6faa29048eb3f9e5d9f5beb6f2cf08853a273da77903120815422a",
+            "published_on": "1931-01-08"
+          },
+          "section": "Annex A, Art. 18",
+          "quote": "Durante la reggenza è dovuta un’indennità pari alla differenza tra la paga o stipendio inerente alla qua-\nlifica del grado superiore e la paga o stipendio effettivamente percepito dall’agente.",
+          "page": "176"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T11:54:29Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Apply the positive pay gap to the assignment days. The caller maps the grade to the current level and does not infer a promotion from the payroll run. Substitution of an absent worker is outside this allowance; any separate right to higher pay is outside this clause."
       }
     }
   },

@@ -24,6 +24,7 @@ from italian_payroll_engine.compensation.hourly.month.models import MonthHours
 from italian_payroll_engine.compensation.hourly.rate.models import (
     HourlyRate,
     PrintedHour,
+    RoleMinimum,
     SubsectorRise,
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
@@ -167,6 +168,7 @@ class HourlyPay(BaseModel):
             (:mod:`~italian_payroll_engine.compensation.intermittent.rules`).
         rates: Hourly rates selected by caller-stated role and level. These
             take precedence over category-based monthly pay divided by hours.
+        role_minimum: Component minimum of a role priced from a reference level.
         subsector_rise: Rise of ``rates`` in some sub-sectors, if any.
         percentages: Percentages of the hourly elements on the same hours.
         holiday_hours: Hours paid per holiday the caller states, apart from
@@ -209,6 +211,7 @@ class HourlyPay(BaseModel):
     month: MonthHours | None = None
     every_worker: bool = False
     rates: tuple[HourlyRate, ...] = ()
+    role_minimum: RoleMinimum | None = None
     subsector_rise: SubsectorRise | None = None
     percentages: tuple[HourlyPercentage, ...] = ()
     holiday_hours: Decimal | None = Field(default=None, gt=0)

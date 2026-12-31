@@ -1364,11 +1364,13 @@
         "section": "Art. 62"
       },
       "discriminant": "agricultural_oti_oncological_12_in_18",
-      "rule": "No Art. 62 agricultural_oti_oncological_12_in_18 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio.diagnosis_protection",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 62 agricultural_oti_oncological_12_in_18 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_oncology_keeps_the_job_not_the_pay[False]"
+      ],
+      "remediation": "Severe documented oncology extends only permanent agricultural-worker protection to 12 in 18 months. Existing employer pay and statute are separate."
     },
     {
       "id": "sickness_extra_legem_coverage",
@@ -1396,11 +1398,13 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_otd_30_days_45_paid",
-      "rule": "No Art. 62 florovivaisti_otd_30_days_45_paid value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_role.florovivaista.fixed_term_daily_share",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a certified 30-day continuous work qualifier to fixed_term_daily_share; hiring date alone cannot establish days worked."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_fixed_term_nursery_streak_and_annual_cap[29-0-0]"
+      ],
+      "remediation": "The 2022 clause is carried into the current rule. Verify the certified work streak separately from elapsed days; no historical wage table is backdated."
     },
     {
       "id": "sickness_florovivaisti_otd_after_30_days_45_days",
@@ -1411,11 +1415,13 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_otd_after_30_days_45_days",
-      "rule": "No Art. 62 florovivaisti_otd_after_30_days_45_days value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_role.florovivaista.fixed_term_daily_share",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a certified continuous work streak to the existing day-31 and 45-day annual options for recognized sickness."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_fixed_term_nursery_streak_and_annual_cap[30-43-40]"
+      ],
+      "remediation": "Require an INPS-recognized episode, day 31 of employment, and 30 certified continuous days actually worked. The existing 25% daily supplement is limited to 45 days of the calendar year."
     },
     {
       "id": "sickness_florovivaisti_oti_25_percent_90_days",
@@ -1432,7 +1438,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_recognized_sickness_reaches_back_to_day_one[12-True-80]"
       ],
-      "remediation": "Fixed-term nursery workers are left out: Art. 62 asks for 30 days of continuous work, a fact the run does not have. The page still needs the reading of a second model."
+      "remediation": "The 90-day limit is for permanent workers. The fixed-term Art. 62 entitlement is covered by its separate certified work-streak rows."
     },
     {
       "id": "sickness_florovivaisti_oti_oncological_12_in_18",
@@ -1443,11 +1449,13 @@
         "section": "Art. 62"
       },
       "discriminant": "florovivaisti_oti_oncological_12_in_18",
-      "rule": "No Art. 62 florovivaisti_oti_oncological_12_in_18 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_role.florovivaista.diagnosis_protection",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 62 florovivaisti_oti_oncological_12_in_18 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_oncology_keeps_the_job_not_the_pay[True]"
+      ],
+      "remediation": "Severe documented oncology extends only permanent nursery-worker protection to 12 in 18 months; the 90-day paid allowance remains unchanged."
     },
     {
       "id": "sickness_impiegati_comporto_12_in_18",

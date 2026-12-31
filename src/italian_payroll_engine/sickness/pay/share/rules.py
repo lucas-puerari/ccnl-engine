@@ -38,6 +38,8 @@ def share_integration(
         what the target of the day exceeds the indemnity by; ``None`` for a CCNL
         without an employer share.
     """
+    if rules.indemnity_additions is not None:
+        return money(base * segment.employer_rate)
     share = rules.ccnl.employer_share
     if share is None:
         return None

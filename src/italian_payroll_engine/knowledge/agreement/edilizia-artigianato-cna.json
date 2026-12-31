@@ -150,76 +150,8 @@
         "text": "STATED BY THE EMPLOYER: the hours of union bodies and of assembly of an operaio (Art. 91, PDF pp. 134-135: eight a month and ten a year), counted in PeriodFacts.ordinary_hours_worked. DECLARED READING: they so take the 4.95% too, while Art. 91 names the elements of Art. 25 point 3 and the 18.5% alone: 0.56 an hour, 4.45 on eight hours at level 3, for the worker; the damages withheld (Arts. 32, 60 and 88 F, pp. 61, 90 and 133; at most a tenth of the stipendio minimo a month for an impiegato, unless the parties agree otherwise or the employment ends) and an advance of the wage guarantee refused by INPS (Art. 12, p. 35), as a PersonalWithholding of kind EMPLOYER_ADVANCE; the EVR and the allowances of the local agreement (Art. 42, pp. 72-75), as second-level elements; the integration up to the pay of the province of the works (Art. 24 A, p. 48), as the ITS of that province. The resignation after a suspension of more than two weeks out of the wage guarantee (Art. 12, p. 35) has the notice indemnity with EmploymentPeriod.just_cause true; the run then charges the firm the NASpI contribution, which follows from the INPS rule on the resignations for just cause (L. 92/2012 art. 2 c. 31, INPS circ. 44/2013 par. 1), not from the CCNL. The contribution for the union representatives: Art. 91 B (pp. 135-137) and the accord of 23 November 2016 it recalls (Allegato G, pp. 180-185) set no amount, so the engine posts none; a firm that owes one states it with a BilateralFundEvent. 4.65 a year for each employee (7,500 and 1,500 lire) is the last amount found, point 5 of the accord of 21 July 1988 printed in the CCNL of 15 June 2000 (CNEL 4845) and still in that of 1 October 2004 (CNEL 656); Art. 91 B still orders the payment of 'gli importi di cui al punto 5) dell'Accordo medesimo' (p. 137), words left from the text of 2004, where they followed the accord of 1988; the accord now named before them has no such amounts. A holiday of the Church is not paid when the site has been suspended for more than two weeks, and the patron saint is paid once a year (Art. 20, pp. 41-42): the caller leaves it out of PeriodFacts.paid_holiday_days. The engine checks none of these limits."
       },
       {
-        "kind": "simplification",
-        "capability": "base_salary",
-        "text": "CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33: 'per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella'): no signed text after the one of 1 October 2004 prints those minimi. Employment.roles names them (custode, guardiano, portinaio, fattorino, usciere, inserviente) and the run is then not payable. The amounts shown are those of the level stated: at level 1 9.31 an hour in 2026, about 1.13 more than the 8.17 that the measure of 2004 (90% of the minimo, with the ex contingenza over 208 hours, both without the EDR) would give, about 235 a month on 208 hours; neither is a signed minimo of theirs. A custodian given as a plain level 1, without the role, is paid as level 1. The guardiano is one of them in the words of Art. 8 A, so the role that has the 8% of the night (Art. 22 n. 7) stops the run too.",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "minimi_letter_b_custodians",
-          "applies_when": {
-            "trigger": "run",
-            "worker_categories": [
-              "operaio"
-            ],
-            "roles": [
-              "custode",
-              "fattorino",
-              "guardiano",
-              "inserviente",
-              "portinaio",
-              "usciere"
-            ]
-          },
-          "remediation": "Find the minimi of the lettera b) in force in a signed text (allegato A of the CCNL, or a Cassa Edile table that cites it) and pay them to these roles.",
-          "status": "unsourced",
-          "searched": [
-            {
-              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94",
-              "title": "CCNL of 20 May 2025: Art. 8 A (PDF p. 33) sends to the lettera b) of the table; Allegato A (p. 156) prints one table alone."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212",
-              "sha256": "2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95",
-              "title": "Definitive text of 15 October 2025: the same, one table alone."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151275",
-              "sha256": "21151e293fff26d8f37af92507556700a49402f0eb307431b34deab87e74229c",
-              "title": "Renewal of 4 May 2022: the minimi by level, no lettera b)."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325",
-              "sha256": "390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf",
-              "title": "Renewal of 30 January 2020: the minimi, contingenza and EDR by level, no lettera b)."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/436",
-              "sha256": "3409a54142ba97f5d48b3e07c56c7accb34b737ffe2e20f243426668c6d5c826",
-              "title": "Renewal of 24 January 2014: no lettera b)."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/557",
-              "sha256": "b903ed6507a0f87c59eb89296ec012bd56589346bf1ede17131186d09583a20d",
-              "title": "Accord of 16 December 2010: no lettera b)."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/91",
-              "sha256": "8f43e1b6ec71025a97f049344a5ecd6ae4e24fec2363ad26958a923013319606",
-              "title": "Renewal of 23 July 2008: names the lettera b) for the sickness of these workers and prints no such table."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/986",
-              "sha256": "bc97117209fc2bfd329bc1495cd7732fd5a1ea898719dab8232fd4fe1c093682",
-              "title": "Accord of 5 July 2006: the minimi of 2006 and 2007 by level, no lettera b)."
-            },
-            {
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/656",
-              "sha256": "23376fa653cb048e50226ede92079d17cd9bc8417ba6bc809a0e4e7151d1dc5c",
-              "title": "CCNL of 1 October 2004, allegato A: the last text that prints the lettera b), with the minimi of 2004."
-            }
-          ]
-        }
+        "kind": "info",
+        "text": "CUSTODI, GUARDIANI, PORTINAI, FATTORINI, USCIERI, INSERVIENTI (Art. 8 A, PDF p. 33: 'per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella'): no signed text after the one of 1 October 2004 prints those minimi. Current national Annex A(b) minima NOT FOUND. Naples, Sassari and Brindisi print contingency at 90/80 percent of the ordinary rate; Lecce prints the bases swapped relative to the adopted matrix, and Latina prints 5.92. Those provincial variants are not applied by this national reading. Search evidence: CCNL of 20 May 2025: Art. 8 A (PDF p. 33) sends to the lettera b) of the table; Allegato A (p. 156) prints one table alone. (https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf, SHA-256 0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94); Definitive text of 15 October 2025: the same, one table alone. (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/224212, SHA-256 2f0ed6307013f33074f2febb7bebb48911882c1d026590cdf1384c0b8bf0ee95); Renewal of 4 May 2022: the minimi by level, no lettera b). (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/151275, SHA-256 21151e293fff26d8f37af92507556700a49402f0eb307431b34deab87e74229c); Renewal of 30 January 2020: the minimi, contingenza and EDR by level, no lettera b). (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/117325, SHA-256 390eb071f8ee545aece249e1dcb979c24ff2039d480fb120f51b0e9fc1c29baf); Renewal of 24 January 2014: no lettera b). (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/436, SHA-256 3409a54142ba97f5d48b3e07c56c7accb34b737ffe2e20f243426668c6d5c826); Accord of 16 December 2010: no lettera b). (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/557, SHA-256 b903ed6507a0f87c59eb89296ec012bd56589346bf1ede17131186d09583a20d); Renewal of 23 July 2008: names the lettera b) for the sickness of these workers and prints no such table. (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/91, SHA-256 8f43e1b6ec71025a97f049344a5ecd6ae4e24fec2363ad26958a923013319606); Accord of 5 July 2006: the minimi of 2006 and 2007 by level, no lettera b). (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/986, SHA-256 bc97117209fc2bfd329bc1495cd7732fd5a1ea898719dab8232fd4fe1c093682); CCNL of 1 October 2004, allegato A: the last text that prints the lettera b), with the minimi of 2004. (https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/656, SHA-256 23376fa653cb048e50226ede92079d17cd9bc8417ba6bc809a0e4e7151d1dc5c)"
       },
       {
         "kind": "info",
@@ -1213,7 +1145,7 @@
           "section": "Art. 25 point 1; Art. 14",
           "quote": "1) Minimi di paga base oraria. Si intendono i minimi di paga previsti dalla tabella allegata al presente contratto. [...] A. per gli operai di produzione: a 1/173 della contingenza mensile;"
         },
-        "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 21 and the 4.95% of Art. 7 cover them. The hour of 1/208 (Art. 14 B) is of the discontinuous workers on the minimi of the lettera b), whose runs are not payable (roles custode, guardiano, portinaio, fattorino, usciere, inserviente); a discontinuous worker on the minimi of the lettera a) is paid on 1/173 (Art. 14 C, p. 36), as here. The EDR is out of the 18.5% and of the 4.95%, which Art. 25 point 3 does not name. DECLARED READING: a Cassa Edile shows a payslip with the EDR in (Vicenza, March 2026): 1.91 a month more in the 18.5% and 0.51 in the 4.95%.",
+        "transformation": "The operai are paid by the hour: the monthly elements (minimo, ex contingenza, EDR) over the hourly divisor 173 times PeriodFacts.ordinary_hours_worked. The ferie and the riposi permits are not paid as days of the month: the 18.5% of Art. 21 and the 4.95% of Art. 7 cover them. The hour of 1/208 (Art. 14 B) is of the discontinuous workers on the minimi of the lettera b), priced separately by role_minimum; a discontinuous worker on the minimi of the lettera a) is paid on 1/173 (Art. 14 C, p. 36), as here. The EDR is out of the 18.5% and of the 4.95%, which Art. 25 point 3 does not name. DECLARED READING: a Cassa Edile shows a payslip with the EDR in (Vicenza, March 2026): 1.91 a month more in the 18.5% and 0.51 in the 4.95%.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -1519,6 +1451,101 @@
             "verified_at": "2026-12-26T14:25:57Z",
             "verification_status": "verified",
             "review_id": "2026-12-26-ai-edilizia-artigianato-cna-operai-occasional"
+          }
+        }
+      },
+      "role_minimum": {
+        "roles": [
+          "custode",
+          "fattorino",
+          "guardiano",
+          "inserviente",
+          "portinaio",
+          "usciere"
+        ],
+        "category": "operaio",
+        "reference_level": "1",
+        "reference_divisor": "173",
+        "divisor": "208",
+        "weekly_hours": "48",
+        "holiday_hours": "10",
+        "share": "0.90",
+        "lodged_share": "0.80",
+        "shared_allowances": [
+          "EDR",
+          "its"
+        ],
+        "undivided_allowances": [
+          "CONTINGENZA"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "33",
+            "section": "Art. 8 A",
+            "quote": "per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella;"
+          },
+          "transformation": "Declared reading: 48 weekly hours as a yearly average. Use the first-level base hourly minimum, EDR and territorial sector allowance at 90 percent without lodging and 80 percent with worker-occupied service lodging. These percentages are inferred from the provincial tables in caretakers-tables/text/1.txt through 7.txt, not printed in the national letter b) table. Current national Annex A(b) minima NOT FOUND. Naples, Sassari and Brindisi print contingency at 90/80 percent of the ordinary rate; Lecce prints the bases swapped relative to the adopted matrix, and Latina prints 5.92. Those provincial variants are not applied by this national reading.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T11:19:01Z",
+            "effective_from": "2025-05-01",
+            "verification_status": "unverified"
+          },
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "section": "Annex F, point 3",
+                "quote": "rispettivamente al 90% ed all’80% di quello dell’operaio comune.",
+                "page": "177"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T12:10:45Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "The APE annex corroborates the 90% and 80% order for discontinuous workers. It is not the letter b) wage table and does not determine the split among pay components. Keep the existing declared reading and provincial variants."
+            }
+          ]
+        },
+        "divisor_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+              "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+              "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+            },
+            "page": "36",
+            "section": "Art. 14 B",
+            "quote": "a 1/208 della contingenza mensile;"
+          },
+          "transformation": "Use the entire first-level monthly contingency over 208 for both lodging cases. Pesaro and Catanzaro, Crotone and Vibo Valentia print the same contingency in both rows.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T11:19:01Z",
+            "effective_from": "2025-05-01",
+            "verification_status": "unverified"
           }
         }
       }
@@ -6667,7 +6694,7 @@
     "effective_from": "2025-05-01",
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-    "source_hash": "6d41f88e83a75d134133f49f35b2d96430e30c6ce9c0757d07773517620359b3",
+    "source_hash": "46bece5d73dcafe5f5825fd50af6202f396edcc21e702854aee9f82da2d782a8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

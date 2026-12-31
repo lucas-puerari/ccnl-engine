@@ -8,7 +8,7 @@
 | **Codice CNEL** | B122 |
 | **Ultimo rinnovo** | 22 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 105 |
+| **Clausole con risposta** | 9 su 106 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -128,12 +128,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | pp. 48 | non ancora calcolata |
     | Straordinario | pp. 49 | calcolata, lettura da confermare |
 
-??? note "Domeniche e festività: 6 clausole, 5 calcolate"
+??? note "Domeniche e festività: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività (2 clausole) | p. 53 | calcolata |
     | Domeniche e festività | p. 63 | non ancora calcolata |
     | Domeniche e festività | pp. 49 | calcolata, lettura da confermare |
+    | Maggiorazione per festività | August former-holiday annual quota, PDF p. 53 | calcolata, lettura da confermare |
     | Maggiorazione per festività | p. 53 | calcolata, lettura da confermare |
     | Maggiorazione per festività | p. 58 | calcolata |
 

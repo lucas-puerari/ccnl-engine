@@ -8,7 +8,6 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import Employment, PayrollRun, PeriodFacts, PeriodInput
-from italian_payroll_engine.errors import OutOfScopeError
 from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
@@ -27,16 +26,25 @@ from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
         ("2", 0, None, "1309.54"),
         ("2", 17, None, "1309.54"),
         ("2", 18, None, "1462.13"),
-        ("3", 0, None, None),
+        ("3", 8, None, "1309.54"),
+        ("3", 9, None, "1462.13"),
         ("3", 0, "professional_first_period", "1309.54"),
         ("3", 12, "professional_second_period", "1462.13"),
     ],
-    ids=["2-0-1309.54", "2-17-1309.54", "2-18-1462.13", "3-0-None", "first", "second"],
+    ids=[
+        "2-0-1309.54",
+        "2-17-1309.54",
+        "2-18-1462.13",
+        "first-default",
+        "second-default",
+        "first",
+        "second",
+    ],
 )
 def test_only_the_single_period_has_a_sourced_pay_date(
-    level: str, months: int, track: str | None, gross: str | None
+    level: str, months: int, track: str | None, gross: str
 ) -> None:
-    """Level 2 has one stage; level 3 requires the stage stated by the employer."""
+    """Level 3 defaults to a nine-month boundary on an 18-month programme."""
     year, month = divmod(2026 * 12 + 6 - months, 12)
     hired = date(year, month + 1, 1)
     end_year, end_month = divmod(year * 12 + month + 18, 12)
@@ -51,6 +59,7 @@ def test_only_the_single_period_has_a_sourced_pay_date(
             contract_type=Apprentice(
                 months,
                 track=track,
+                programme_months=18,
                 training_ends_on=end,
                 hired_on_unemployment_benefit=False,
             ),
@@ -62,8 +71,4 @@ def test_only_the_single_period_has_a_sourced_pay_date(
         employer=EMPLOYER,
         facts=PeriodFacts(),
     )
-    if gross is None:
-        with pytest.raises(OutOfScopeError):
-            ENGINE.calculate_period(request)
-    else:
-        assert ENGINE.calculate_period(request).period_gross == Decimal(gross)
+    assert ENGINE.calculate_period(request).period_gross == Decimal(gross)

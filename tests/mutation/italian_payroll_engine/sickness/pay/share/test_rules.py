@@ -45,6 +45,7 @@ def _due(
             employer_share=None if share is None else Decimal(share), holiday=holiday
         ),
         holidays=frozenset({_HOLIDAY} if covered else ()),
+        indemnity_additions=None,
     )
     return share_integration(
         segment, cast("SickPayRules", rules), _DAY, Decimal(insurer)

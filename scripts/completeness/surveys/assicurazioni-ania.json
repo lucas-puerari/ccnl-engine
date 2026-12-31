@@ -36,6 +36,12 @@
       "sha256": "727940302d11c5ae4f54817580f0b0d12971b5d176d030bdfba7cbac3c5320bb",
       "version": "Tabelle ANIA e assistenza 13 maggio 2026 (FNA)",
       "signed_on": "2026-05-13"
+    },
+    {
+      "url": "https://www.fisac-cgil.it/wp-content/uploads/2013/03/CIA-HELVETIA-ASSICURAZIONI-2005.pdf",
+      "sha256": "0860050fc1c12cafaa7552b5f36b1a0e4e776196c39e7c10bbe796e29e94a99e",
+      "version": "Helvetia company agreement, 3 February 2005",
+      "signed_on": "2005-02-03"
     }
   ],
   "institutes": [
@@ -2160,6 +2166,17 @@
       "quote": "Per l'intera durata dei periodi suindicati sarà corrisposto un importo pari all'intera retribuzione.",
       "requirement_ids": [
         "workplace_injury_ordinary_full_pay"
+      ]
+    },
+    {
+      "id": "absence",
+      "variant": "unpaid_day_declared_thirtieth",
+      "clause": "Chapter XV, PDF p. 34",
+      "text": 6,
+      "page": 34,
+      "quote": "il valore su base mensile di 1/30 o il valore su base\nannua di 1/360.",
+      "requirement_ids": [
+        "absence_unpaid_day_declared_thirtieth"
       ]
     }
   ],

@@ -141,6 +141,7 @@ def test_the_closing_part_tops_up_what_it_deducts() -> None:
                 rate_of_integration=False,
             ),
             holidays=frozenset(),
+            indemnity_additions=None,
         ),
     )
     paid = _segment_pay(

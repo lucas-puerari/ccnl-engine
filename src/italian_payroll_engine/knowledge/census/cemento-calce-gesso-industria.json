@@ -3,6 +3,24 @@
   "ccnl_id": "cemento-calce-gesso-industria",
   "requirements": [
     {
+      "id": "absence_deduction_nonmanual_hourly_quota",
+      "institute": "absence_deduction",
+      "variant": "nonmanual_hourly_quota",
+      "source": {
+        "document_id": "ccnl-cemento-calce-gesso-2025",
+        "section": "Art. 42, PDF p. 132"
+      },
+      "discriminant": "nonmanual_hourly_quota",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.absence_rules.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-cemento-calce-gesso-industria-impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-cemento-calce-gesso-industria-impiegato]"
+      ],
+      "remediation": "Independently read the common hourly quota in Art. 42 before enabling it for scheduled missed hours outside the manual override."
+    },
+    {
       "id": "absence_deduction_operai_month_hours",
       "institute": "absence_deduction",
       "variant": "operai_month_hours",

@@ -1027,15 +1027,17 @@
       "institute": "piecework",
       "variant": "minimum_unlocated",
       "source": {
-        "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
-        "section": "Art. 18"
+        "document_id": "materiali-costruzione-lapidei-confapi-text-1",
+        "section": "Art. 29, text lines 2613-2644"
       },
       "discriminant": "minimum_unlocated",
-      "rule": "ccnl/materiali-costruzione-lapidei-confapi:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.piecework.minimum",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Locate the operative signed minimum percentage and wage base before pricing the reference. Each single percentage point of an EUR 80 shift base would add EUR 0.80; no percentage has been established."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_new_piecework_floors[materiali-costruzione-lapidei-confapi]"
+      ],
+      "remediation": "Declared worker-favourable carry-over from the stone predecessor: the current text mentions the minimum but does not state it. For the stone bundle only, pay 15% of the tabular wage for eligible hours, less the actual profit. Do not extend the rule to bricks, products or cement."
     },
     {
       "id": "probation_notice_exemption",

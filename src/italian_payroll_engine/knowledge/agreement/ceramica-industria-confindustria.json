@@ -3043,7 +3043,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "f5c811e691c0216acd770ddc6886a0caef8d6d407ed4605c904ab4e42e671544",
+    "source_hash": "0802546ce55c6b87d7ff9d43bb186478ebb73c546371a1569924da2aa0c3c5fe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4030,6 +4030,27 @@
             "verified_at": "2026-11-28T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-28-ai-ceramica-industria-confindustria-sunday-holidays"
+          }
+        },
+        "part_year_reading": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-accordi-482",
+              "title": "CCNL ceramica industria, testo definitivo depositato al CNEL (2014)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+              "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126"
+            },
+            "page": "53",
+            "section": "August former-holiday annual quota",
+            "quote": "Quanto sopra compete In ragione annua."
+          },
+          "transformation": "Pay the whole August quota when there is August pay. Annual frequency does not specify twelfths or a threshold for a partial month. By contrast, the holiday bonus and thirteenth on PDF p. 58 specify twelfths and a fraction over 15 days. Do not import those thresholds. On EUR 2256.54, full is EUR 104.35; borrowing a calendar-year rule would pay EUR 43.48 or 52.17 for a July hire with 15 or 16 July service days. Retain the non-blocking notice. Settlement outside the specified month is not established by this text.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T10:17:46Z",
+            "verification_status": "unverified"
           }
         }
       },

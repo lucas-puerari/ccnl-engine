@@ -40,6 +40,9 @@ from italian_payroll_engine.sickness.integration.contract.models import (
 from italian_payroll_engine.sickness.integration.contract.paid.models import (
     PaidPeriodProportion,
 )
+from italian_payroll_engine.sickness.integration.contract.rounded.models import (
+    RoundedTermPay,
+)
 from italian_payroll_engine.sickness.integration.proportion.models import (
     ContractProportion,
 )
@@ -182,6 +185,7 @@ class SicknessCumulation(BaseModel):
     excluded_from_counts: CountExclusions | None = None
     fixed_term_proportion: ContractProportion | None = None
     fixed_term_paid_period: PaidPeriodProportion | None = None
+    fixed_term_rounded_pay: RoundedTermPay | None = None
     fixed_term_whole: RuleProvenance | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     restart_after_well_months: int | None = Field(default=None, ge=1)
@@ -203,6 +207,7 @@ class SicknessCumulation(BaseModel):
     pay_count: PayCountRules | None = None
     short_doubled: ShortAbsenceDoubling | None = None
     vertical: VerticalLimits | None = None
+    vertical_comporto_proportion: RuleProvenance | None = None
     disability: DisabilityExtension | None = None
     term_bands: tuple[SicknessTermBand, ...] = ()
     disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)
@@ -221,6 +226,7 @@ class SicknessCumulation(BaseModel):
             or self.fixed_term_comporto_share is not None
             or self.fixed_term_proportion is not None
             or self.fixed_term_paid_period is not None
+            or self.fixed_term_rounded_pay is not None
             or self.fixed_term_whole is not None
         )
 

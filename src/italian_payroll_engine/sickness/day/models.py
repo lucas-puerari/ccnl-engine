@@ -40,6 +40,9 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.sickness.indemnity.models import InpsSickPayRates
+    from italian_payroll_engine.sickness.integration.band.models import (
+        IndemnityAdditions,
+    )
     from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
@@ -71,6 +74,8 @@ class SickPayRules:
         seasonal_direct: Whether INPS pays a seasonal worker directly
             (:mod:`~italian_payroll_engine.sickness.seasonal.rules`); ``None`` unknown.
         pay_share: Share of the monthly pay the CCNL treatment is measured on.
+        indemnity_additions: Selected employer additions in place of a pay target.
+        additions_recognised: Whether the insurer recognised this episode.
     """
 
     inps: InpsSickPayRates
@@ -82,12 +87,27 @@ class SickPayRules:
     inps_denied: bool = False
     seasonal_direct: bool | None = False
     pay_share: Decimal = Decimal(1)
+    indemnity_additions: IndemnityAdditions | None = None
+    additions_recognised: bool = False
 
     @property
     def paid_directly(self) -> bool:
         """Whether INPS pays every day of the fixed-term contract directly."""
         statute = self.inps.fixed_term
         return self.fixed_term and statute is not None and statute.paid_directly
+
+    def additive_rate(self, index: int, insurer_rate: Decimal) -> Decimal | None:
+        """Apply the selected additive rule.
+
+        Returns:
+            The covered day's total rate, or ``None`` for an ordinary target.
+        """
+        additions = self.indemnity_additions
+        if additions is None:
+            return None
+        if insurer_rate and self.additions_recognised:
+            return insurer_rate + additions.rate_at(index)
+        return insurer_rate
 
     def target_rate(self, index: int, started_on: date | None = None) -> Decimal:
         """Return the CCNL integration target of episode day ``index``.

@@ -97,10 +97,10 @@ class CumulativeTreatment:
     worker: SicknessWorker = field(default_factory=SicknessWorker)
 
     def band_on(self, day: date) -> SicknessSeniorityBand:
-        """Return the band of the seniority on ``day``, the first if unknown.
+        """Select the seniority band of ``day``.
 
         Returns:
-            The seniority band.
+            The band, using the first for unknown seniority.
         """
         seniority = self.worker.seniority
         months = 0 if seniority is None else seniority.months_at(day)
@@ -109,7 +109,8 @@ class CumulativeTreatment:
     @cached_property
     def band(self) -> SicknessSeniorityBand:
         """Seniority band on the first day of the episode."""
-        return term.calendar_band(self, self.band_on(self.episode.started_on))
+        band = term.calendar_band(self, self.band_on(self.episode.started_on))
+        return term.rounded_pay_band(self, band)
 
     @cached_property
     def chain(self) -> tuple[int, date]:
@@ -160,7 +161,8 @@ class CumulativeTreatment:
         excluded = self.cumulation.excluded_from_counts
         if excluded is not None and excluded.certified_hospital:
             return self._sick_days_from(first, day, for_pay=True)
-        return self._within_window(earlier + count(first, day), day)
+        chained = self._within_window(earlier + count(first, day), day)
+        return ext.pay_count(self, day, chained)
 
     def _pay_window_days(self, day: date) -> int:
         """Count the sickness and any shared injury days for the pay band.
@@ -484,7 +486,8 @@ class CumulativeTreatment:
         """
         cumulation = self.cumulation
         by_day = cumulation.working_days or lim.pays_over_comporto(cumulation)
-        if by_day or cumulation.reset_after_days is None:
+        restarts = cumulation.reset_after_days is not None
+        if by_day or not restarts or cumulation.pay_count is not None:
             first, last = self.episode.started_on, self.episode.ended_on
             days = (first + timedelta(days=n) for n in range((last - first).days + 1))
             return next(

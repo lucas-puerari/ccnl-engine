@@ -79,7 +79,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Art. 10: professional levels 4 and 5 regular pay and apprentice sickness waiting days are modelled. The 70% hospital benefit for a stay longer than 15 days and the legacy durations for levels 1 through 3 are not modelled. State actual training progression and completion when prior service counts.",
+        "text": "Art. 10 pay uses the declared 36-month cap and two 18-month stages at destinations 1 through 3. Levels 4 and 5 keep their ordinary tracks. The 70% benefit for a stay longer than 15 days remains unmodelled. State actual completion and eligible prior training.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -474,6 +474,87 @@
           "verification_status": "unverified"
         }
       }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_levels_one_to_three",
+      "destination_levels": [
+        "1",
+        "2",
+        "3"
+      ],
+      "ladder": [
+        "6",
+        "5",
+        "5S",
+        "4",
+        "3",
+        "3S",
+        "2",
+        "1"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 18,
+          "levels_below": 2
+        },
+        {
+          "months_from": 18,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 28,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "recapito-fise-ccnl-2010-2012",
+            "title": "CCNL Recapito corrispondenza privati FISE 2010-2012",
+            "kind": "associazione",
+            "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+            "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+          },
+          "section": "Art. 10",
+          "quote": "Al raggiungimento della metà del periodo considerato, l’apprendista sarà inquadrato al livello",
+          "page": "22"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:04:47Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Declared reading: use the general 36-month limit rather than the older 48, 60 and 72 months. Art. 10 steps occur at halfway, so 18 months at each of two and one grades below. The transitional Confindustria text is corroboration, not proof it binds FISE. State the actual shortened term or additional eligible service.",
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "confindustria-2012-apprenticeship",
+                "title": "Accordo interconfederale Confindustria 18 aprile 2012",
+                "kind": "associazione",
+                "url": "https://www.adlabor.it/normativa/accordi-sindacali-e-interconfederali/apprendistato-accordo-interconfederale-confindustria-18-aprile-2012/",
+                "sha256": "d4e3dd2ec31851827bc0e6789327f9f98944feef85847ad069ed2d5d274acde5",
+                "published_on": "2012-04-18"
+              },
+              "section": "Point 2, transitory duration",
+              "quote": "Laddove tali contratti prevedano un termine superiore ai tre anni"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T12:04:47Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Declared reading: use the general 36-month limit rather than the older 48, 60 and 72 months. Art. 10 steps occur at halfway, so 18 months at each of two and one grades below. The transitional Confindustria text is corroboration, not proof it binds FISE. State the actual shortened term or additional eligible service."
+          }
+        ]
+      },
+      "term_months": 36,
+      "midpoint_month_second": true
     }
   ],
   "levels": [
@@ -1924,7 +2005,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "456ba5f3ef19aa2e1b0a200daa40e128882ff6006b3d856b24c4dbed05a17e6d",
+    "source_hash": "235e5a7634e6e320f08762b7b6fd613f3194d2c0f032f32af21fb134b31b26d3",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2436,6 +2517,35 @@
             "note": "Local text: pay-tables-check/ccnl-recapito-2011-02-08.txt. Text SHA-256: 985c32233e852b618f06d2ebf0e53f303bd17854dd89ea5433cbf8e9e2a3e104."
           },
           "base_excluded": []
+        }
+      ],
+      "reasons": [
+        {
+          "reason": "sickness_unpaid_extension",
+          "suspends_accrual": true,
+          "approved_leave_months": 4,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "recapito-fise-2011-signed",
+                "title": "CCNL Recapito Privato FISE, 8 febbraio 2011",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+                "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+              },
+              "page": "46",
+              "section": "Art. 46, Norme comuni cc. 4 and 7",
+              "quote": "Su richiesta dell'interessato l'azienda concederà un periodo d'aspettativa non retribuita"
+            },
+            "transformation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 4 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use after ordinary protection for documented particularly serious illness or repeated lengthy inpatient stays. Do not select this option for the separate 24-month treatment in paragraphs 5 and 6.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:28:37Z",
+              "verification_status": "unverified"
+            }
+          }
         }
       ]
     },

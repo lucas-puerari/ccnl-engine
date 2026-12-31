@@ -1063,8 +1063,8 @@
       "institute": "seniority",
       "variant": "cohort_2002_2005",
       "source": {
-        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
-        "section": "Parte II, Art. 24"
+        "document_id": "scuole-private-laiche-aninsei-text-1",
+        "section": "Art. 24, salary by hire date, PDF p. 59"
       },
       "discriminant": "cohort_2002_2005",
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
@@ -1073,7 +1073,7 @@
       "scenarios": [
         "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on2-55.00-75.00]"
       ],
-      "remediation": "Signed PDF p. 53 actually prints €755,00 for 2025, while bundle pays €75 inferred from €55+€20; obtain signed correction or authoritative interpretation before claiming equality, and collect a scenario for the resolved figure. The collected test test_band_total[hired_on2-55.00-75.00] confirms the bundle amount, not the signed €755.00."
+      "remediation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
     },
     {
       "id": "seniority_cohort_2006_2009",
@@ -1237,11 +1237,13 @@
         "section": "Parte II, Art. 43"
       },
       "discriminant": "unpaid_extension",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track documented employee request for up to six unpaid months after 180 days; the period counts for no contractual purpose. No daily wage is due in this extension."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.absence_rules.reasons",
+      "calculation": "Approved, protected unpaid leave: stop pay and accrual separately from sickness.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_requested_unpaid_leave_text.py::test_approved_leave_stops_pay_and_accrual[scuole-private-laiche-aninsei]"
+      ],
+      "remediation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 6 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use after ordinary protection where the employee made a documented request. The extension is not a continued sick-pay event."
     },
     {
       "id": "solidarity_integration_lost_pay_half",

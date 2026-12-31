@@ -585,11 +585,13 @@
       "discriminant": "disability_oncology_60_extra",
       "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits"
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits",
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_oncology_shares_the_disability_bank[False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_oncology_shares_the_disability_bank[True]"
       ],
-      "remediation": "Add oncology to the same 60-day unpaid disability extension without stacking eligibility; suspension of contractual service credit is also open."
+      "remediation": "Either ground admits one 60-day unpaid extension, with no accumulation of extra months, permits or vacation beyond the statutory minimum. TFR and statutory vacation kept; separate career seniority dates are caller records."
     },
     {
       "id": "sickness_hospital_suspends_ferie",
@@ -692,11 +694,13 @@
         "section": "Art. 47"
       },
       "discriminant": "without_cassa_days_4_to_20",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 47",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.no_fund_additions",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Where no local fund exists, add 25% of wages excluding extra-month accrual from day 4 to 20 on days the insurer indemnifies."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_assipan_additions_text.py::test_an_indemnified_day_adds_ordinary_pay[day-20]"
+      ],
+      "remediation": "Declared reading: add a share of the ordinary gross contractual daily wage, excluding extra-month accrual, to the actual INPS indemnity. Do not treat it as a target or gross up the insurer payment. Apply only to recognised indemnified dates after waiting days, when the employer confirms that no territorial fund exists. Local fixed amounts and the employer nonmember of an established fund are different paths, not this option."
     },
     {
       "id": "sickness_without_cassa_from_day_21",
@@ -707,11 +711,13 @@
         "section": "Art. 47"
       },
       "discriminant": "without_cassa_from_day_21",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 47",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.no_fund_additions",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Same regional fund and INPS eligibility facts; day 21 additive share is EUR 30 on EUR 100 ordinary pay excluding extra-month accrual."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_assipan_additions_text.py::test_an_indemnified_day_adds_ordinary_pay[day-21]"
+      ],
+      "remediation": "Declared reading: add a share of the ordinary gross contractual daily wage, excluding extra-month accrual, to the actual INPS indemnity. Do not treat it as a target or gross up the insurer payment. Apply only to recognised indemnified dates after waiting days, when the employer confirms that no territorial fund exists. Local fixed amounts and the employer nonmember of an established fund are different paths, not this option."
     },
     {
       "id": "sunday_holiday_bread_75_percent",

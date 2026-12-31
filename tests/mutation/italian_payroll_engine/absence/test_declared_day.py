@@ -114,6 +114,25 @@ def test_selects_whole_days_without_promoting_provenance() -> None:
     assert _RULE.provenance is _DERIVED
 
 
+@pytest.mark.census("assicurazioni-ania")
+def test_separate_declared_thirtieth_keeps_the_ordinary_rule() -> None:
+    """The previous rejection becomes an EUR 80 deduction with a notice."""
+    work = load_ccnl("assicurazioni-ania").work_rules
+    assert work is not None
+    rules = work.absence_rules
+    assert rules is not None
+    assert rules.daily_divisor_method is DailyDivisorMethod.BY_26
+    assert rules.declared_day_provenance is not None
+    terms = _terms(rules)
+    quota = resolve_absence(_EVENT, terms)
+    assert quota.amount == Decimal(80)
+    assert declared_day_notices(_EVENT, terms) == (DECLARED_DAILY_QUOTA,)
+    assert _rule_cited(quota, terms) == (
+        f"{RULE_PATH}.declared_day_provenance",
+        rules.declared_day_provenance.location,
+    )
+
+
 def test_independent_clause_still_prices_the_day() -> None:
     """EUR 2,400 / 25 is EUR 96, not the declared EUR 80."""
     terms = _terms(_RULE.model_copy(update={"unpaid_day": (_CLAUSE,)}))

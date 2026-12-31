@@ -8,7 +8,7 @@
 | **Codice CNEL** | I022 |
 | **Ultimo rinnovo** | 11 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 20 su 167 |
+| **Clausole con risposta** | 20 su 168 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -161,12 +161,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | CCNL 1997 art. 3 | non ancora calcolata |
     | Scatti di anzianità | CCNL 2004 art. 2 | non ancora calcolata |
 
-??? note "Inquadramento e apprendistato: 7 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 7 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento (5 clausole) | All. 3 tabella impiegati/operai | non ancora calcolata |
     | Categoria di inquadramento | CCNL 2000 art. 2 | non ancora calcolata |
-    | Differenza retributiva per reggenza | R.D. 148/1931 allegato A art. 18 | non ancora calcolata |
+    | Differenza retributiva per reggenza | Allegato A, Art. 18, PDF p. 176 | calcolata, lettura da confermare |
 
 ??? note "Tredicesima, quattordicesima e premi: 8 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -300,11 +300,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per danni | Art. 34 lettera A | non ancora calcolata |
     | Trattenute sindacali | Art. 6 comma 5 | calcolata, lettura da confermare |
 
-??? note "Fine del rapporto e TFR: 5 clausole, 0 calcolate"
+??? note "Fine del rapporto e TFR: 6 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Allegato A art. 13 | non ancora calcolata |
-    | Preavviso (2 clausole) | Art. 70 | non ancora calcolata |
+    | Preavviso | Allegato A, Art. 30, PDF p. 180 | non ancora calcolata |
+    | Preavviso | Art. 70 | non ancora calcolata |
+    | Preavviso | Art. 70, PDF p. 77 | non ancora calcolata |
     | Trattamento di fine rapporto | Priamo punto 12 | non ancora calcolata |
     | Trattamento di fine rapporto | Priamo verbale 18 dicembre 2000 | non ancora calcolata |
 

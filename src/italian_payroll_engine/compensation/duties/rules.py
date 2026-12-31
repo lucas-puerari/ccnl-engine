@@ -102,13 +102,32 @@ def duties_on(request: PeriodCalculationRequest, day: date) -> HigherDuties | No
     return next((d for d in request.higher_duties if d.covers(day)), None)
 
 
-def clause_of(ccnl: CCNL) -> HigherDutiesPay | None:
-    """Return the clause of the CCNL on the difference.
+def _section_role(ccnl: CCNL, roles: frozenset[str] | None) -> str | None:
+    """Match the declared special-section roles.
 
     Returns:
-        ``work_rules.higher_duties``, ``None`` without it.
+        The unique matching role, if any.
     """
-    return None if ccnl.work_rules is None else ccnl.work_rules.higher_duties
+    work = ccnl.work_rules
+    matching = set(roles or ()) & work.higher_duties_by_role.keys() if work else set()
+    if len(matching) > 1:
+        _reject("multiple higher duties sections apply")
+    return next(iter(matching), None)
+
+
+def clause_of(
+    ccnl: CCNL, roles: frozenset[str] | None = None
+) -> HigherDutiesPay | None:
+    """Select the higher-duties rule.
+
+    Returns:
+        The special-section clause, otherwise the ordinary one when present.
+    """
+    work = ccnl.work_rules
+    if work is None:
+        return None
+    role = _section_role(ccnl, roles)
+    return work.higher_duties if role is None else work.higher_duties_by_role[role]
 
 
 def clause_in_scope(clause: HigherDutiesPay, request: PeriodCalculationRequest) -> bool:
@@ -146,7 +165,7 @@ def duties_rules(request: PeriodCalculationRequest, ccnl: CCNL) -> tuple[Rule, .
         The path of the clause with its provenance; ``()`` for a month
         without such duties.
     """
-    clause = clause_of(ccnl)
+    clause = clause_of(ccnl, request.roles)
     retention = (
         None if ccnl.work_rules is None else ccnl.work_rules.replacement_retention
     )
@@ -160,7 +179,9 @@ def duties_rules(request: PeriodCalculationRequest, ccnl: CCNL) -> tuple[Rule, .
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     rules: list[Rule] = []
     if clause is not None and _touched(request):
-        rules.append((f"{name}:work_rules.higher_duties", clause.provenance))
+        role = _section_role(ccnl, request.roles)
+        path = "higher_duties" if role is None else f"higher_duties_by_role.{role}"
+        rules.append((f"{name}:work_rules.{path}", clause.provenance))
     if retention is not None:
         previous = _retention_candidate(request, ccnl, _span(request)[1])
         levels = {level.code: level for level in ccnl.levels}
@@ -191,7 +212,7 @@ def _with_segments(
     if kind not in _PAYING or not _touched(request):
         return request
     first, last = _span(request)
-    clause = clause_of(ccnl)
+    clause = clause_of(ccnl, request.roles)
     days = {
         day
         for d in request.higher_duties
@@ -285,7 +306,7 @@ def with_duties(
     duties = duties_on(request, day)
     if duties is None:
         return _retained_difference(chain, request, ccnl, day, part_time=part_time)
-    clause = clause_of(ccnl)
+    clause = clause_of(ccnl, request.roles)
     if clause is None:
         _reject(
             "the data of this CCNL hold no clause that pays the difference from "
@@ -299,10 +320,13 @@ def with_duties(
     minimum = _eligible_minimum(duties, request, ccnl, clause, day)
     if minimum is None:
         return chain
+    ratio = (
+        hourly_ratio(request.weekly_hours, request.full_time_weekly_hours)
+        if part_time
+        else Decimal(1)
+    )
     if part_time:
-        minimum = money(
-            minimum * hourly_ratio(request.weekly_hours, request.full_time_weekly_hours)
-        )
+        minimum = money(minimum * ratio)
     if clause.difference_between_minimums:
         own = next(level for level in ccnl.levels if level.code == request.level_code)
         paid = _minimum_with_allowances(own, day, clause.minimum_allowances)
@@ -318,12 +342,14 @@ def with_duties(
                 for allowance, value in chain.allowances
                 if allowance.code not in clause.left_out and not allowance.in_kind
             ),
-            chain.base + chain.seniority,
+            chain.base if clause.exclude_seniority else chain.base + chain.seniority,
         )
-    if minimum <= paid:
+    extra = clause.premium_difference(request.level_code, duties.level_code)
+    difference = max(_ZERO, minimum - paid) + money(extra * ratio)
+    if difference == _ZERO:
         return chain
-    line = _line(minimum - paid, duties, clause)
-    return replace(chain, allowances=(*chain.allowances, (line, minimum - paid)))
+    line = _line(difference, duties, clause)
+    return replace(chain, allowances=(*chain.allowances, (line, difference)))
 
 
 def _retention_candidate(
@@ -414,6 +440,8 @@ def _eligible_minimum(
     if not clause_in_scope(clause, request):
         _reject("a special section of the agreement covers this worker")
     minimum = _higher_minimum(duties, request, ccnl, clause.minimum_allowances)
+    if clause.exclude_replacements and duties.replaces_absent is True:
+        return None
     return None if day < _paid_from(clause, duties) else minimum
 
 

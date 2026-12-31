@@ -89,11 +89,13 @@
         "section": "Art. 21"
       },
       "discriminant": "first_period",
-      "rule": "ccnl/cinema-audiovisivi-industria:apprentice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#apprenticeship",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Find the agreed period boundary before modeling the first pay period two levels below destinations 3 through 7S."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_cinema_professional_apprentice_text.py::test_only_the_single_period_has_a_sourced_pay_date[first-default]"
+      ],
+      "remediation": "Split the agreed duration in halves as a declared worker-favourable default. The current article prints two levels below followed by one but gives no boundary. The midpoint month of an odd duration goes to the second half. Keep the two stated schedules for a different contractual progression."
     },
     {
       "id": "apprentice_second_period",
@@ -104,11 +106,13 @@
         "section": "Art. 21"
       },
       "discriminant": "second_period",
-      "rule": "ccnl/cinema-audiovisivi-industria:apprentice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#apprenticeship",
       "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Find the agreed period boundary before modeling the second pay period one level below destinations 3 through 7S."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_cinema_professional_apprentice_text.py::test_only_the_single_period_has_a_sourced_pay_date[second-default]"
+      ],
+      "remediation": "Split the agreed duration in halves as a declared worker-favourable default. The current article prints two levels below followed by one but gives no boundary. The midpoint month of an odd duration goes to the second half. Keep the two stated schedules for a different contractual progression."
     },
     {
       "id": "base_salary_discontinuous_workers",

@@ -67,6 +67,9 @@ from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.working_time.types import OvertimeKind
+from tests.integration.italian_payroll_engine.default.event.builders import (
+    coop_sickness_cases,
+)
 from tests.integration.italian_payroll_engine.withholding.builders import paid_before
 from tests.knowledge.italian_payroll_engine.period.builders import CONCIA_D2
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
@@ -1504,13 +1507,7 @@ def sickness_cases[C](
                 "inps_recognized",
             ),
         ),
-        "EmployerProfile.extra_legem_fund_member": (
-            case(
-                _coop_fund_sickness(False),
-                _coop_fund_sickness(None),
-                "extra_legem_fund_member",
-            ),
-        ),
+        **coop_sickness_cases(case, _coop_fund_sickness),
         "SicknessEpisode.contractual_daily_wage_by_year": (
             case(
                 _florovivaisti_sickness(True, Decimal(80)),
