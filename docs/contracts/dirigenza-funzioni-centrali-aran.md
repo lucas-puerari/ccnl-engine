@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 28 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 7 su 107 |
+| **Clausole con risposta** | 9 su 109 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -161,11 +161,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta disciplinare | Art. 36 c. 6 | non ancora calcolata |
     | Trattenute sindacali | Art. 10 cc. 1-4 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 11 clausole, 2 calcolate"
+??? note "Fine del rapporto e TFR: 13 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati per reintegro | Art. 39 cc. 3-4 | non ancora calcolata |
     | Indennità sostitutiva della reintegra | Art. 41 cc. 1-3 | non ancora calcolata |
+    | Preavviso (2 clausole) | Art. 37(1)-(4) | calcolata |
     | Preavviso | Assenze per malattia c. 5 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 24 cc. 1-3 | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Art. 27 cc. 1-3 | calcolata, lettura da confermare |

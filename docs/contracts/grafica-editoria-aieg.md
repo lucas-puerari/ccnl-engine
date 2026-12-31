@@ -8,7 +8,7 @@
 | **Codice CNEL** | G011 |
 | **Ultimo rinnovo** | 19 dicembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 18 su 164 |
+| **Clausole con risposta** | 22 su 166 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -275,12 +275,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 20 | non ancora calcolata |
     | Trattenute sindacali | Art. 19 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 11 clausole, 1 calcolata"
+??? note "Fine del rapporto e TFR: 13 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Art. 26 e | non ancora calcolata |
-    | Preavviso | Parte seconda art. 11 | non ancora calcolata |
+    | Preavviso | Art. 26 e | calcolata |
+    | Preavviso | Parte seconda art. 11 | calcolata |
+    | Preavviso | Parte terza art. 13 | calcolata |
     | Preavviso | Parte terza art. 13 | non ancora calcolata |
+    | Preavviso | Trasferimento di azienda — Cessazione di attività | calcolata |
     | Preavviso | Trasferimento di azienda — Cessazione di attività | non ancora calcolata |
     | Trattamento di fine rapporto | Allegato 9 art. 15 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Allegato 9 art. 17 | non ancora calcolata |
