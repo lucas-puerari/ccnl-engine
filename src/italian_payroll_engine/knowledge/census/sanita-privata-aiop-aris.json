@@ -223,9 +223,11 @@
       "discriminant": "eadr_conglobated",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "EADR included in tabellari; collect direct inclusion test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_eadr_is_paid_inside_the_minimum"
+      ],
+      "remediation": "Pay EADR inside the July 2020 minimum, without adding a separate gross amount."
     },
     {
       "id": "base_salary_level_a",
@@ -255,9 +257,11 @@
       "discriminant": "level_a1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1506.44 for a full month at A1."
     },
     {
       "id": "base_salary_level_a2",
@@ -270,9 +274,11 @@
       "discriminant": "level_a2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1544.35 for a full month at A2."
     },
     {
       "id": "base_salary_level_a3",
@@ -285,9 +291,11 @@
       "discriminant": "level_a3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1566.67 for a full month at A3."
     },
     {
       "id": "base_salary_level_a4",
@@ -300,9 +308,11 @@
       "discriminant": "level_a4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1592.19 for a full month at A4."
     },
     {
       "id": "base_salary_level_b",
@@ -315,9 +325,11 @@
       "discriminant": "level_b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1579.86 for a full month at B."
     },
     {
       "id": "base_salary_level_b1",
@@ -330,9 +342,11 @@
       "discriminant": "level_b1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1624.54 for a full month at B1."
     },
     {
       "id": "base_salary_level_b2",
@@ -345,9 +359,11 @@
       "discriminant": "level_b2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1669.36 for a full month at B2."
     },
     {
       "id": "base_salary_level_b3",
@@ -360,9 +376,11 @@
       "discriminant": "level_b3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1697.76 for a full month at B3."
     },
     {
       "id": "base_salary_level_b4",
@@ -375,9 +393,11 @@
       "discriminant": "level_b4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1733.54 for a full month at B4."
     },
     {
       "id": "base_salary_level_c",
@@ -407,9 +427,11 @@
       "discriminant": "level_c1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1857.14 for a full month at C1."
     },
     {
       "id": "base_salary_level_c2",
@@ -422,9 +444,11 @@
       "discriminant": "level_c2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1921.25 for a full month at C2."
     },
     {
       "id": "base_salary_level_c3",
@@ -437,9 +461,11 @@
       "discriminant": "level_c3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1984.10 for a full month at C3."
     },
     {
       "id": "base_salary_level_c4",
@@ -452,9 +478,11 @@
       "discriminant": "level_c4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2076.38 for a full month at C4."
     },
     {
       "id": "base_salary_level_d",
@@ -484,9 +512,11 @@
       "discriminant": "level_d1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2022.94 for a full month at D1."
     },
     {
       "id": "base_salary_level_d2",
@@ -499,9 +529,11 @@
       "discriminant": "level_d2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2084.77 for a full month at D2."
     },
     {
       "id": "base_salary_level_d3",
@@ -514,9 +546,11 @@
       "discriminant": "level_d3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2147.12 for a full month at D3."
     },
     {
       "id": "base_salary_level_d4",
@@ -529,9 +563,11 @@
       "discriminant": "level_d4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2209.98 for a full month at D4."
     },
     {
       "id": "base_salary_level_ds",
@@ -561,9 +597,11 @@
       "discriminant": "level_ds1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2180.26 for a full month at DS1."
     },
     {
       "id": "base_salary_level_ds2",
@@ -576,9 +614,11 @@
       "discriminant": "level_ds2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2261.56 for a full month at DS2."
     },
     {
       "id": "base_salary_level_ds3",
@@ -591,9 +631,11 @@
       "discriminant": "level_ds3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2345.38 for a full month at DS3."
     },
     {
       "id": "base_salary_level_ds4",
@@ -606,9 +648,11 @@
       "discriminant": "level_ds4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2418.05 for a full month at DS4."
     },
     {
       "id": "base_salary_level_e",
@@ -621,9 +665,11 @@
       "discriminant": "level_e",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2410.22 for a full month at E."
     },
     {
       "id": "base_salary_level_e1",
@@ -636,9 +682,11 @@
       "discriminant": "level_e1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2936.33 for a full month at E1."
     },
     {
       "id": "base_salary_level_e2",
@@ -713,9 +761,38 @@
       "discriminant": "table_one_all_levels",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "28 figures checked against page 104, but only five specific levels have collected text-value tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E2]"
+      ],
+      "remediation": "Check all 28 annual scales against a full month of base salary at one thirteenth."
     },
     {
       "id": "board_lodging_meal_1_55",
