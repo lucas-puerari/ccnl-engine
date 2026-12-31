@@ -196,7 +196,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Art. 156 pp. 60-61: \"serie di otto scatti di anzianità\" applies to workers in service on 30 April 1990. Apply current rates to steps after 1 July 1993. For any earlier revalued steps, state the amount and count in SeniorityFact.earned based on the certified historical payroll and the transitional adjustment. The default counts all at current rates if no historical adjustment is stated (EUR 6.71 higher at level 4 for one step at EUR 26.34). Art. 173 c. 4 p. 67 counts up to 180 days of tuberculosis in service; the caller includes the eligible days in recognised seniority and excludes excess days."
       },
       "apprentice_level_amount": true,
       "apprentice_pct_scaled": true,
@@ -252,6 +253,10 @@
             "effective_from": "2019-07-24"
           }
         }
+      },
+      "in_service_cohort": {
+        "in_service_on": "1990-04-30",
+        "maximum_count": 8
       }
     },
     "employer_funds": [
@@ -5493,7 +5498,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "879320c50825a86736d16666a7242e532aea8e7780709057d4a4f1161ce1f6ad",
+    "source_hash": "8bdd2d5361f53375f29b0267055e8f7650e52fe61a6d6c1d4b43dc87b93414da",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -6664,6 +6669,33 @@
               "effective_from": "2019-07-24"
             }
           }
+        },
+        {
+          "reason": "compulsory_military_service",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "70-71",
+              "section": "Art. 182 cc. 1, 3, 5, 7",
+              "quote": "ai soli fini dell'applicazione del tasso di rivalutazione"
+            },
+            "transformation": "Under compulsory service suspend wages and new accrual, but revalue the certified existing TFR fund normally. Civil substitute variants use the same treatment; if the firm ceases, continued service under c. 5 is a separately attested fact.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:18:32",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
         }
       ]
     },
@@ -7330,7 +7362,7 @@
           "section": "Art. 59 c. 4, Arts. 189-190",
           "quote": "con un preavviso di trenta giorni decorrente dal medesimo termine. Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato."
         },
-        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 59 c. 4: a withdrawal at the end of apprenticeship takes 30 days from the end of training; the normal level notice is displaced for this case only. Art. 169 c. 4, p. 66 (\"esclusa l'indennità sostitutiva di preavviso\"): on certified expiry of protection, including any extension, with continued sickness preventing return, the employer states certified_comporto_expiry; no substitute notice is paid and TFR remains due.",
+        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 59 c. 4: a withdrawal at the end of apprenticeship takes 30 days from the end of training; the normal level notice is displaced for this case only. Art. 169 c. 4, p. 66 (\"esclusa l'indennità sostitutiva di preavviso\"): on certified expiry of protection, including any extension, with continued sickness preventing return, the employer states certified_comporto_expiry; no substitute notice is paid and TFR remains due. Art. 200 cc. 1-3 p. 76: \"Le predette anzianità sono cumulabili fino al limite di trentasei mesi.\" Use the certified, previously unused sum of documented titles for the dismissal band. Any certified historic TFR stock from the same credit is included in the opening fund. No fictitious salary is imputed to the current TFR quota for deemed months.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -7341,7 +7373,8 @@
       },
       "start_deferred_on_dismissal": true,
       "apprentice_end_days": 30,
-      "dismissal_without_notice_role": "certified_comporto_expiry"
+      "dismissal_without_notice_role": "certified_comporto_expiry",
+      "conventional_seniority_max_months": 36
     },
     "paid_training": {
       "apprentices_only": true,
@@ -7448,6 +7481,34 @@
             "extraction_timestamp": "2026-12-31T03:03:20Z",
             "verification_status": "unverified",
             "effective_from": "2024-07-26"
+          }
+        }
+      },
+      "military_recall": {
+        "inps_pays_directly": [
+          "impiegato"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "71",
+            "section": "Art. 183 cc. 2-3",
+            "quote": "Tale periodo va computato nella anzianità di servizio ai soli effetti degli scatti di anzianità e del preavviso."
+          },
+          "transformation": "Keep recall service for increments and notice but not holidays and extra months. Use the existing statutory recall treatment: INPS pays clerks (and quadri) directly, while employer advances blue-collar workers. As in the sibling tourism treatment, keep the statutory TFR base in favour of the worker rather than reducing it by the recall-day deduction.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:18:32",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
           }
         }
       }

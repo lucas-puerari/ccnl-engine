@@ -1236,11 +1236,13 @@
         "section": "Articolo 183"
       },
       "discriminant": "military_recall",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement credit military recall to seniority increments and notice; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.military_recall",
+      "calculation": "military_recall",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_recall_counts_for_notice_and_increments_not_extra_months"
+      ],
+      "remediation": "Keep certified recall days for increments and notice, not ferie or extra-month accrual; price any statutory indemnity through the existing payer."
     },
     {
       "id": "seniority_pre_1990_eight",
@@ -1251,11 +1253,15 @@
         "section": "Articolo 156"
       },
       "discriminant": "pre_1990_eight",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement eight increment legacy cohort with specific old-rate revaluation; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.seniority_increments.in_service_cohort",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_1990_cohort_keeps_eight_triennial_steps[hired0-264.40]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_1990_cohort_keeps_eight_triennial_steps[hired1-198.30]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_revalued_legacy_steps_follow_the_certified_payroll_amount"
+      ],
+      "remediation": "Apply the eight-step ceiling at the April 1990 cutoff and carry the certified historical revalued amount instead of repricing declared old steps."
     },
     {
       "id": "seniority_six_triennial",
@@ -1285,11 +1291,15 @@
         "section": "Articolo 200"
       },
       "discriminant": "war_veteran_credit",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement legacy protected cohorts receive up to 36 months deemed service for notice and TFR; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice.conventional_seniority_max_months",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_certified_conventional_service_increases_notice_up_to_36_months[None-1276.09]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_certified_conventional_service_increases_notice_up_to_36_months[36-1914.14]",
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_certified_conventional_service_increases_notice_up_to_36_months[48-1914.14]"
+      ],
+      "remediation": "Cap one-time certified war credit at 36 months for dismissal notice; preserve any related historic TFR in the certified opening stock."
     },
     {
       "id": "sickness_comporto_180",
@@ -1368,11 +1378,13 @@
         "section": "Articolo 173"
       },
       "discriminant": "tuberculosis_seniority",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement up to 180 days tuberculosis service credit; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.seniority_increments",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_tuberculosis_service_credit_preserves_the_next_increment"
+      ],
+      "remediation": "Count the clinician-certified tuberculosis period in recognised service up to 180 days, independently of any sickness cash entitlement."
     },
     {
       "id": "sickness_unpaid_extra_120",
@@ -1608,11 +1620,13 @@
         "section": "Articolo 182"
       },
       "discriminant": "military_service_revaluation",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement TFR revaluation during mandatory service; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_recognised_service_text.py::test_compulsory_service_preserves_tfr_revaluation_but_not_accrual"
+      ],
+      "remediation": "Suspend current TFR accrual for compulsory service but still revalue the employer’s opening TFR fund."
     },
     {
       "id": "termination_tfr_pre_1982",
