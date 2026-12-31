@@ -12,7 +12,9 @@ from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
+from italian_payroll_engine import PayrollRun
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
@@ -74,3 +76,53 @@ def test_eadr_is_paid_inside_the_minimum() -> None:
     result = commercio_run(ccnl_id=_CCNL, level_code="A1")
     assert amounts(result, "base_salary") == [Decimal("1506.44")]
     assert result.period_gross == Decimal("1506.44")
+
+
+@pytest.mark.parametrize(
+    ("hire_day", "expected"),
+    [(16, "1004.29"), (17, "878.76")],
+    ids=["16-days", "15-days"],
+)
+def test_thirteenth_hire_month_boundary(hire_day: int, expected: str) -> None:
+    """Art. 66 (p. 96), 'superiore a 15 giorni': eight or seven twelfths of A1."""
+    result = commercio_run(
+        ccnl_id=_CCNL,
+        level_code="A1",
+        month=12,
+        run=PayrollRun.thirteenth(2026, 12),
+        employment_period=EmploymentPeriod(date(2026, 5, hire_day)),
+    )
+    assert result.period_gross == Decimal(expected)
+
+
+def test_thirteenth_combines_tabellare_and_frozen_ria() -> None:
+    """Art. 66 (p. 96): 1,506.44 + 100 of RIA, not 35 of other personal pay."""
+    period = EmploymentPeriod(date(1990, 1, 1))
+    ria = IndividualElement(code="frozen_ria", monthly=Decimal(100), extra_months=True)
+    other = IndividualElement(
+        code="other_personal", monthly=Decimal(35), extra_months=False
+    )
+    result = commercio_run(
+        ccnl_id=_CCNL,
+        level_code="A1",
+        month=12,
+        run=PayrollRun.thirteenth(2026, 12),
+        employment_period=period,
+        individual_elements=(ria, other),
+    )
+    assert result.period_gross == Decimal("1606.44")
+
+
+def test_frozen_ria_is_the_held_amount_not_a_new_increment() -> None:
+    """Art. 56 (p. 88): 100 held at 31 Dec 1993, still 100 over the A1 minimum."""
+    period = EmploymentPeriod(date(1990, 1, 1))
+    fields: dict[str, object] = {
+        "ccnl_id": _CCNL,
+        "level_code": "A1",
+        "employment_period": period,
+    }
+    ria = IndividualElement(code="frozen_ria", monthly=Decimal(100), absorbable=False)
+    assert commercio_run(**fields).period_gross == Decimal("1506.44")
+    assert commercio_run(**fields, individual_elements=(ria,)).period_gross == Decimal(
+        "1606.44"
+    )

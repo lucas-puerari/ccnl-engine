@@ -2005,11 +2005,13 @@
         "section": "Art. 56"
       },
       "discriminant": "frozen_1993_ria",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/frozen_1993_ria from Art. 56 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_frozen_ria_is_the_held_amount_not_a_new_increment"
+      ],
+      "remediation": "Carry the worker-record balance from 31 December 1993 as a non-absorbable RIA element, without inferring an increment."
     },
     {
       "id": "shift_allowance_three_shift_4_50",
@@ -2430,9 +2432,12 @@
       "discriminant": "accrual_twelfths",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The >15-day rule matches contract and is present in bundle, but no test for this CCNL's partial-year 13th was collected."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_thirteenth_hire_month_boundary[16-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_thirteenth_hire_month_boundary[15-days]"
+      ],
+      "remediation": "Credit service fractions only above 15 days, using one twelfth for each counted month."
     },
     {
       "id": "thirteenth_month_annual_components",
@@ -2445,9 +2450,11 @@
       "discriminant": "annual_components",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.additional_months;levels[*].base_salary",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "13 payments confirmed by collected test, but no text-specific test proves art. 66 December 16 payout includes tabellare/13 and RIA only; add test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_thirteenth_combines_tabellare_and_frozen_ria"
+      ],
+      "remediation": "Price the December extra month at the contractual minimum plus the recorded RIA; keep unrelated personal pay out."
     },
     {
       "id": "travel_allowance_employer_training",
