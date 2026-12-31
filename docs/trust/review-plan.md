@@ -9,7 +9,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 736 | 3004 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| pubblica-amministrazione | 14 | 7 809 255 | 0 | 493 | 423 | 0 | `funzioni-centrali-aran` |
+| pubblica-amministrazione | 14 | 7 809 255 | 0 | 495 | 423 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1278 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
@@ -78,7 +78,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`istruzione-ricerca-aran`](../contracts/istruzione-ricerca-aran.md) | 1 254 737 | draft | 0 | 62 | 60 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-aran`](../contracts/universita-aran.md) | 1 254 737 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-tecnologi-aran`](../contracts/universita-tecnologi-aran.md) | 1 254 737 | draft | 0 | 9 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | draft | 0 | 56 | 77 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | draft | 0 | 58 | 77 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 12 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
 | [`forze-polizia-ordinamento-civile`](../contracts/forze-polizia-ordinamento-civile.md) | 133 775 | draft | 0 | 130 | 73 | parte firmataria o fonte ufficiale | nessuno | nessuno |

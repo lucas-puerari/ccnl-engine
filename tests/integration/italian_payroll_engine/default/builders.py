@@ -79,6 +79,7 @@ from italian_payroll_engine.period.repositories import BundledKnowledgeRepositor
 from tests.integration.italian_payroll_engine.default.event.builders import (
     absence_cases,
     child_sickness_cases,
+    exam_day_cases,
     monthly_supplementary_cases,
 )
 from tests.integration.italian_payroll_engine.default.fact.builders import (
@@ -1540,6 +1541,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     ),
     **absence_cases(_event_pair),
     **child_sickness_cases(_nurse_pair),
+    **exam_day_cases(_nurse_pair),
     **monthly_supplementary_cases(partial(_nurse_pair, part_time=True)),
     **fixed_term_cases(_employment_pair),
     **pension_cases(_employment_pair, _january, DefaultCase),

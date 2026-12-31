@@ -67,6 +67,7 @@ from italian_payroll_engine.variable_pay.commission.models import (
 )
 from italian_payroll_engine.variable_pay.crew.models import CrewCover
 from italian_payroll_engine.variable_pay.piecework.models import PieceworkRules
+from italian_payroll_engine.variable_pay.rating.models import RatingPremiumFloor
 from italian_payroll_engine.variable_pay.shift_average.models import ShiftAverage
 from italian_payroll_engine.working_time.availability.models import (
     IntermittentAvailability,
@@ -290,6 +291,7 @@ class CCNLWorkRules(BaseModel):
     monthly_tfr: RuleProvenance | None = None
     presence_work: PresenceWork | None = None
     piecework: PieceworkRules | None = None
+    rating_premium_floor: RatingPremiumFloor | None = None
     crew_cover: CrewCover | None = None
     regular_shift_premiums: RuleProvenance | None = None
     thirteenth_presence_allowances: RuleProvenance | None = None

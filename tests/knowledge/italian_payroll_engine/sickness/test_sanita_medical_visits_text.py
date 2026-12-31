@@ -11,8 +11,12 @@ import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.events import MedicalVisitEvent, SicknessEpisode
-from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from italian_payroll_engine.inputs import FixedTerm, WeeklyHours, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    gross_before_public_tfr,
+)
+from tests.knowledge.italian_payroll_engine.sanita_cases import run as sanita_run
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
@@ -110,4 +114,44 @@ def test_part_time_visit_limit() -> None:
     )
     assert "medical_visit_hours_exceeded" in {issue.code for issue in result.issues}
     assert _deduction(result) == 0
+    assert not result.closing_state.accrual.sickness_episodes
+
+
+def test_fixed_term_visit_bank_rounds_up_and_carries_to_permanent() -> None:
+    """Art. 51 c. 1 e, f, h, PDF pp. 74-75: 18 x 213/365 = 10.504, up to 11.
+
+    Three March hours after eight are paid whole: EUR 2,298.21. On a later
+    permanent hire, 11 prior hours leave seven of 18, not a fresh 18 hours.
+    """
+    leave = MedicalVisitEvent(_MARCH, hours=Decimal(3), used_hours=Decimal(8))
+    term = FixedTerm(term_ends_on=date(2026, 8, 1))
+    fixed = sanita_run(3, leave, hired=date(2026, 1, 1), fixed_term=term)
+    (decision,) = (
+        d for d in fixed.decisions if d.reason_code == "medical_visit_hourly"
+    )
+    assert decision.inputs["hours_limit"] == 11
+    assert gross_before_public_tfr(fixed) == Decimal("2298.21")
+
+    after = MedicalVisitEvent(
+        date(2026, 9, 10), hours=Decimal("7.1"), used_hours=Decimal(11)
+    )
+    permanent = sanita_run(9, after, hired=date(2026, 9, 1))
+    assert "medical_visit_hours_exceeded" in {issue.code for issue in permanent.issues}
+
+
+def test_short_fixed_term_has_no_contractual_visit_bank() -> None:
+    """Art. 51 c. 1 e, PDF pp. 74-75: a five-month term gives no visit bank.
+
+    March ordinary pay remains EUR 2,298.21, but the visit is blocked: missing
+    prior usage cannot turn zero entitlement into fully paid contractual leave.
+    """
+    term = FixedTerm(term_ends_on=date(2026, 5, 31))
+    result = sanita_run(
+        3,
+        MedicalVisitEvent(_MARCH, hours=Decimal(3)),
+        hired=date(2026, 1, 1),
+        fixed_term=term,
+    )
+    assert gross_before_public_tfr(result) == Decimal("2298.21")
+    assert "medical_visit_hours_exceeded" in {issue.code for issue in result.issues}
     assert not result.closing_state.accrual.sickness_episodes

@@ -8,7 +8,12 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.criminal.rules import named, price, suspension_share
+from italian_payroll_engine.absence.criminal.rules import (
+    named,
+    named_suspension_quota,
+    price,
+    suspension_share,
+)
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
@@ -187,3 +192,52 @@ def test_month_bounds_and_optional_seniority_rule() -> None:
     )
     priced, _, _ = price(event, terms)
     assert priced.hourly_rate == Decimal(600) / Decimal(8)
+
+
+def test_working_day_quota_prices_a_partial_month_and_caps_at_one() -> None:
+    """The signed divisor of 26 is applied to payable, not calendar days."""
+    terms = HourlyTerms(
+        ccnl=load_ccnl("sanita-aran"),
+        employed=(date(2026, 3, 1), date(2026, 3, 31)),
+    )
+    event = AbsenceEvent(date(2026, 3, 1), Decimal(80), end_date=date(2026, 3, 30))
+    assert named_suspension_quota(replace(event, working_days=25), terms) == (
+        Decimal(25) / 26,
+        30,
+    )
+    assert named_suspension_quota(replace(event, working_days=27), terms) == (
+        Decimal(1),
+        30,
+    )
+    whole = replace(event, end_date=date(2026, 3, 31))
+    assert named_suspension_quota(whole, terms) == (Decimal(1), 31)
+    assert named_suspension_quota(whole, replace(terms, employed=None)) == (
+        Decimal(0),
+        0,
+    )
+
+
+def test_partial_working_day_quota_needs_days_for_the_employed_month() -> None:
+    """A partial dated span cannot silently be treated as calendar days."""
+    terms = HourlyTerms(
+        ccnl=load_ccnl("sanita-aran"),
+        employed=(date(2026, 3, 1), date(2026, 3, 10)),
+    )
+    event = AbsenceEvent(date(2026, 3, 9), Decimal(12), end_date=date(2026, 3, 11))
+    for given in (event, replace(event, working_days=2)):
+        with pytest.raises(InvalidInputError, match="within each employed month"):
+            named_suspension_quota(given, terms)
+
+
+def test_working_day_quota_needs_a_daily_divisor() -> None:
+    """Opting in cannot manufacture a daily quota from an hourly method."""
+    contract = load_ccnl("sanita-aran")
+    assert contract.work_rules is not None
+    assert contract.work_rules.absence_rules is not None
+    absence = contract.work_rules.absence_rules.model_copy(
+        update={"daily_divisor_method": DailyDivisorMethod.BY_HOURLY}
+    )
+    work = contract.work_rules.model_copy(update={"absence_rules": absence})
+    terms = HourlyTerms(ccnl=contract.model_copy(update={"work_rules": work}))
+    with pytest.raises(InvalidInputError, match="no applicable daily quota"):
+        named_suspension_quota(AbsenceEvent(date(2026, 3, 9), Decimal(6)), terms)
