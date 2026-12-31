@@ -5834,7 +5834,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "74e281723b68973f1a1eba46196d7dc2b5f95df5352f97b65026252e2f2ba9fd",
+    "source_hash": "d4cb452fe6c471edec24150fa2ada7e104bd1471212e31005b1d4d9d6016f3b0",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8560,6 +8560,32 @@
     },
     "travel_allowance": {
       "tfr_base": "none",
+      "documented_refunds": {
+        "offsite_transport": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "133",
+            "section": "Art. 90 c. 2",
+            "quote": "compete il rimborso delle spese per i mezzi di trasporto"
+          },
+          "transformation": "Repay the approved transport receipts in full, separately from wages. Include taxi receipts only if previously authorized. The employer certifies temporary offsite eligibility under c. 1, any approved home departure and the exempt portion.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T08:59:40+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-03"
+          }
+        }
+      },
       "mission_expenses": {
         "special_daily": {
           "periods": [

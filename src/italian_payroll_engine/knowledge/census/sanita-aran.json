@@ -2696,11 +2696,13 @@
         "section": "Art. 90 c. 2"
       },
       "discriminant": "offsite_transport",
-      "rule": "ccnl/sanita-aran:travel_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.travel_allowance.documented_refunds.offsite_transport",
       "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reimburse authorized public transport or taxi receipts on temporary offsite service; mileage-only input does not cover these costs."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_travel_text.py::test_approved_offsite_transport_receipts"
+      ],
+      "remediation": "PDF p. 133: repay documented eligible fares and preauthorized taxis as separate actual expenses; declare the certified exempt amount."
     },
     {
       "id": "union_assembly_paid_hours",
@@ -2889,11 +2891,13 @@
         "section": "Art. 90 c. 3"
       },
       "discriminant": "offsite_return_travel",
-      "rule": "ccnl/sanita-aran:working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Count the trip from the usual site and back as working time for approved temporary offsite service."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_travel_text.py::test_offsite_round_trip_time_counts_once"
+      ],
+      "remediation": "PDF p. 133: include both legs from the usual site in work hours; report only approved excess as overtime, never travel already covered by salary."
     },
     {
       "id": "working_time_weekly",
