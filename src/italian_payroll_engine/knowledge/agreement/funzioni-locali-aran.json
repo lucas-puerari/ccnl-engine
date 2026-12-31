@@ -1354,6 +1354,358 @@
       {
         "kind": "info",
         "text": "INDENNITÀ DI COMPARTO: fixed monthly amount per area, paid for 12 months (Tabella C CCNL 23.2.2026): column 1 until 31.12.2025, column 4 from 1.1.2026, after the partial conglobamento of columns 2 and 3 in the tabellare (art. 60)."
+      },
+      {
+        "kind": "info",
+        "text": "Use the employer's restored classification and economic position as employment inputs. Do not copy previous RIA or other prior personal allowances into the new employment; classification approval is an employer fact.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "38",
+            "section": "Art. 26(3)",
+            "quote": "con esclusione della retribuzione individuale di anzianità e di ogni altro assegno personale"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:53:53Z",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2022-2024 Art. 47(1), PDF p. 63: Submit the local daily rate (maximum EUR 15) times actual qualifying police service days. For local hourly fractions, submit the approved fraction already valued.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "63",
+            "section": "Art. 47(1)",
+            "quote": "nel\nlimite massimo di 15,00 euro"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Submit the local daily rate (maximum EUR 15) times actual qualifying police service days. For local hourly fractions, submit the approved fraction already valued. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2022-2024 Art. 59(3-bis), PDF p. 83: Post the revised award from its local effective date, using at least EUR 2 per eligible day. Do not date a local revision from the fund table.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "83",
+            "section": "Art. 59(3-bis)",
+            "quote": "elevare tale valore minimo ad almeno 2 euro"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Post the revised award from its local effective date, using at least EUR 2 per eligible day. Do not date a local revision from the fund table. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS.",
+          "note": "The 2025-2027 Art. 38(4-5), PDF p. 52, repeats the funding direction from the 2027 fund. The local effective date and any retroactive balance are employer facts, not a second daily allowance."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2022-2024 Art. 59(2)(c), PDF p. 82: Post only the approved work-condition award for actual qualifying exposure; days without the exposure add nothing.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "82",
+            "section": "Art. 59(2)(c)",
+            "quote": "indennità condizioni di lavoro"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Post only the approved work-condition award for actual qualifying exposure; days without the exposure add nothing. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2019-2021 Art. 84-bis(1), PDF p. 105: Use the approved work-condition rate up to EUR 15 per eligible day, not EUR 15 on every scheduled day.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "105",
+            "section": "Art. 84-bis(1)",
+            "quote": "è rideterminato in Euro 15,00."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Use the approved work-condition rate up to EUR 15 per eligible day, not EUR 15 on every scheduled day. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2022-2024 Art. 59(2)(e), PDF p. 82: Pay the instalment from the formal responsibility award and its approved schedule; do not treat the pooled fund as pay.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "82",
+            "section": "Art. 59(2)(e)",
+            "quote": "indennità per specifiche responsabilità"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Pay the instalment from the formal responsibility award and its approved schedule; do not treat the pooled fund as pay. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2019-2021 Art. 84(1), PDF p. 103: Use the approved amount within EUR 3,000 a year for formally assigned responsibility without an EQ appointment.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "103",
+            "section": "Art. 84(1)",
+            "quote": "non\nsuperiore a € 3.000 annui lordi"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Use the approved amount within EUR 3,000 a year for formally assigned responsibility without an EQ appointment. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2019-2021 Art. 84(1), PDF p. 104: Use the approved upper-area award within EUR 4,000 a year; area membership is not itself an EQ appointment.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "104",
+            "section": "Art. 84(1)",
+            "quote": "massimo di € 4.000 per il personale inquadrato nell’Area dei Funzionari ed EQ"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Use the approved upper-area award within EUR 4,000 a year; area membership is not itself an EQ appointment. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2019-2021 Art. 97(2), PDF p. 116: Pay one twelfth of the approved Istruttore police function award, no more than EUR 3,000 a year and without a responsibility award for the same worker.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "116",
+            "section": "Art. 97(2)",
+            "quote": "fino a un massimo\ndi € 3.000 annui lordi da corrispondere per dodici mensilità"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Pay one twelfth of the approved Istruttore police function award, no more than EUR 3,000 a year and without a responsibility award for the same worker. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2019-2021 Art. 97(2), PDF p. 116: Pay one twelfth of the graded upper-area police award, up to EUR 4,000 annually, only where the worker has no EQ appointment.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "116",
+            "section": "Art. 97(2)",
+            "quote": "fino ad un\nmassimo di € 4.000 per il personale inquadrato nell’Area dei Funzionari"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:57:22Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Pay one twelfth of the graded upper-area police award, up to EUR 4,000 annually, only where the worker has no EQ appointment. Post the employer-approved gross via BonusEvent, subject to ordinary IRPEF and CPDEL but outside INADEL TFR and TFS."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2019-2021 Art. 51(2), PDF p. 63: Record the approved unpaid doctorate interval without importing outside scholarship pay. Declare the exceptional retained pay separately if applicable.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "63",
+            "section": "Art. 51(2)",
+            "quote": "in aspettativa per motivi di studio senza assegni"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:05:30Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Record the approved unpaid doctorate interval without importing outside scholarship pay. Declare the exceptional retained pay separately if applicable.",
+          "note": "The 2025-2027 successor repeats the wording in Art. 27(2), PDF p. 35. Declare absence accrual treatment under the applicable status; the ordinary clause does not fix a general accrual rule."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "CCNL 2019-2021 Art. 47(7), PDF p. 59: Split the authorised absence at the accepted interruption and submit sickness or service injury for the affected dates, without overlapping unpaid hours.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "59",
+            "section": "Art. 47(7)",
+            "quote": "si applicano le disposizioni contenute nell’art.\n48 (Malattia)"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:05:30Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Split the authorised absence at the accepted interruption and submit sickness or service injury for the affected dates, without overlapping unpaid hours."
+        }
+      },
+      {
+        "kind": "info",
+        "text": "Deduct only short-leave hours which the employer certifies remain unrecovered at the contractual deadline.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "52",
+            "section": "Art. 42(3)",
+            "quote": "in caso di mancato recupero, si determina\nla proporzionale decurtazione della retribuzione."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:17:32Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Treat approved short leave as paid while recovery is possible. At expiry of the following two months, post one AbsenceEvent of the certified unrecovered hours, without suspending accrual. The employer tracks the original approval, recovery and annual 36-hour cap. Do not book the original time off as unpaid or record the recovered time as overtime."
+        }
       }
     ]
   },
@@ -1363,7 +1715,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "481e29532ab738e96c7e4c26c09d96a119b1b48000142689fde303265a597f4a",
+    "source_hash": "d95444c94b49d8458490f61ea38473854dd978d17adbb4fe349354c79ed48313",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1583,6 +1935,79 @@
               "review_id": "2026-10-12-ai"
             },
             "transformation": "Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. On a base of 14.025355 euro an hour: about 2.10 more by day, 2.81 at night."
+          }
+        },
+        {
+          "code": "OT_SUPPLEMENTARE",
+          "description": "Part-time supplementary work",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-17",
+                "valid_until": "2026-02-24",
+                "value": "0.15",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+                      "title": "CCNL 2019-2021",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+                      "published_on": "2022-11-16",
+                      "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+                    },
+                    "page": "79",
+                    "section": "Art. 62(5)",
+                    "quote": "maggiorata di una percentuale pari al 15%."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T10:03:14Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2022-11-17"
+                  }
+                }
+              },
+              {
+                "valid_from": "2026-02-24",
+                "value": "0.15",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "hour_base": "gross_incl_allowances",
+          "rateo_base_excluded": [
+            "INDENNITA_COMPARTO"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+                "title": "CCNL 2022-2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23",
+                "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+              },
+              "page": "77",
+              "section": "Art. 55(5)",
+              "quote": "retribuzione oraria globale di fatto di cui all’art. 74, comma 2, lettera d) del CCNL\n16.11.2022, maggiorata di una percentuale pari al 15%."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:02:18Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-24"
+            },
+            "transformation": "The ordinary payroll takes the tabellare plus its thirteenth share and the separate compartment allowance without a further share on the latter. If actual pay also includes personal or variable earnings, state their certified global hourly amount via OvertimeEvent.hourly_rate. State the actual overtime kind for hours beyond full time."
           }
         }
       ],
@@ -1940,6 +2365,72 @@
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-locali-aran-time-supplements"
         }
+      },
+      "supplementary_excess": {
+        "share": "0.25",
+        "monthly": true,
+        "annual_when_stated": true,
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-11-17",
+              "valid_until": "2026-02-24",
+              "value": "0.25",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+                    "title": "CCNL 2019-2021",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+                    "published_on": "2022-11-16",
+                    "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+                  },
+                  "page": "79",
+                  "section": "Art. 62(6)",
+                  "quote": "è elevata al 25%."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T10:03:14Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-17"
+                }
+              }
+            },
+            {
+              "valid_from": "2026-02-24",
+              "value": "0.25",
+              "valid_until": null
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "77",
+            "section": "Art. 55(6)",
+            "quote": "è elevata al 25%."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T10:02:18Z",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "transformation": "State agreed monthly hours and earlier supplementary hours in that month. For a vertical schedule active only in some months, supply only agreed annual hours and the hours worked so far in that year. Art. 55(2), PDF pp. 76-77, chooses the threshold period; c. 6 raises only the hours above it. The split excludes hours beyond ordinary full time."
+        }
       }
     },
     "absence_rules": {
@@ -2003,6 +2494,34 @@
               "review_id": "2026-12-24-ai-funzioni-locali-aran-absence-base"
             },
             "transformation": "An AbsenceEvent of reason strike divides the pay of art. 74 c. 2 lett. c) (p. 95), which leaves the indennità di comparto to lett. d). The article is on strikes shorter than a day; a strike of a day takes the same pay over 26, our reading."
+          }
+        },
+        {
+          "reason": "documented_family_leave",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+                "title": "CCNL 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "63",
+              "section": "Art. 51(3)",
+              "quote": "un’aspettativa senza retribuzione e senza decorrenza dell’anzianità"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:05:30Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Use the documented family-leave reason to stop pay and accrual on the approved dates; the employer certifies any combination with earlier leave.",
+            "note": "The 2025-2027 successor repeats the rule in Art. 27(3), PDF p. 36. Approval, the lifetime cap and combination with leave taken on the same grounds are employer records."
           }
         }
       ],
@@ -2090,6 +2609,44 @@
               "effective_from": "2026-02-24"
             },
             "note": "Art. 30 c. 3 of 2025-2027 keeps the six-day entitlement; c. 18 replaces Art. 28 on 1 January 2027 and no longer sets a reduced new-hire tier. PDF pp. 39, 41."
+          }
+        },
+        {
+          "days": 4,
+          "annual_days": "22.4",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "20.8",
+              "valid_until": "2027-01-01"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "22.4"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23"
+              },
+              "page": "34",
+              "section": "Art. 22(3)",
+              "quote": "riproporzionamento delle giornate di ferie annue"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "verification_status": "unverified",
+              "extraction_timestamp": "2026-12-31T09:44:46+00:00",
+              "effective_from": "2026-02-24"
+            },
+            "transformation": "State the approved voluntary 36-hour four-day schedule. Since the clause does not name the comparison week, use four fifths of the five-day entitlement, which gives 22.4 days rather than 32 x 4/6 = 21.333 days (1.0667 days or EUR 82.86 at the March 2026 tabellare quota if eligible for cashout). The 2026 entry tier is 20.8 days rather than 20 (EUR 62.14 at that quota). Do not reduce monthly salary or round down the leave balance. Other daily permit and marriage rules are separate."
           }
         }
       ],
@@ -2197,7 +2754,63 @@
               }
             ]
           }
-        ]
+        ],
+        "episode_window_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-funzioni-locali-2022-2024",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "50",
+            "section": "Art. 36(1)",
+            "quote": "si\nsommano tutte le assenze per malattia intervenute nei tre anni precedenti l'ultimo\nepisodio morboso in corso."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "verification_status": "unverified",
+            "extraction_timestamp": "2026-12-31T09:31:19+00:00",
+            "effective_from": "2026-02-24"
+          },
+          "transformation": "The historical lookback is fixed at the start of the episode instead of moving daily as in the older note. Count the episode as it progresses. At the exact three-year anniversary, use the existing exclusive boundary in the worker’s favour: omitting one old day can keep EUR 39.46 in March 2026 at the 540-day boundary. Declare separate certified episodes; the fixed-term and vertical job-protection limits are separate rules."
+        },
+        "fixed_term_paid_period": {
+          "reference_days": 540,
+          "minimum_days": 30,
+          "maximum_days": 180,
+          "full_under_months": 2,
+          "initial_full_pay_floor": true,
+          "term_caps_protection": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-funzioni-locali-2022-2024",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23",
+                "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+              },
+              "page": "71",
+              "section": "Art. 52(1)(b)(1-4)",
+              "quote": "In ogni caso, nei primi due mesi di assenza è corrisposto il trattamento\n  economico in misura intera;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "verification_status": "unverified",
+              "extraction_timestamp": "2026-12-31T09:41:06+00:00",
+              "effective_from": "2026-02-24"
+            },
+            "transformation": "Scale ordinary 270/90/180 tiers to statutory payable days, not contract length; the first two calendar months are paid at 100% within the paid period, including for a longer certificate. A contractual 100 paid days would give 50 full days by ratio alone; for a January 11 start the floor keeps nine further days at 100%, worth up to EUR 71.01 more at the March daily quota before weekends. Job protection is no longer than the term or ordinary comporto. A later actual exit stops pay even if the certificate continues."
+          }
+        }
       },
       "provenance": {
         "status": "derived",
@@ -2824,6 +3437,368 @@
           }
         }
       ]
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "mission_expenses": {
+        "special_daily": {
+          "periods": [
+            {
+              "valid_from": "2022-11-17",
+              "valid_until": null,
+              "value": "25.82",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+                    "title": "CCNL Comparto Funzioni Locali 2019-2021",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_Comp-FL_2019-2021.pdf",
+                    "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d",
+                    "published_on": "2022-11-16"
+                  },
+                  "page": "69",
+                  "section": "Art. 57(5)",
+                  "quote": "giornalieri, in luogo dei rimborsi di cui al comma 1."
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T09:19:58+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-17"
+                },
+                "note": "State only entity-approved special days when facilities are unavailable. This is the exceptional flat payment, not a general diaria or a supplement to receipts."
+              }
+            }
+          ]
+        },
+        "meal_caps": [
+          {
+            "hours_from": "8",
+            "hours_until": "12",
+            "hours_until_inclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-11-17",
+                  "valid_until": "2026-10-29",
+                  "value": "22.26",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+                        "title": "CCNL Comparto Funzioni Locali 2019-2021",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_Comp-FL_2019-2021.pdf",
+                        "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d",
+                        "published_on": "2022-11-16"
+                      },
+                      "page": "68",
+                      "section": "Art. 57(1)(d)",
+                      "quote": "pasto nel limite di € 22,26;"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "gpt-6.2-sol",
+                      "extraction_timestamp": "2026-12-31T09:19:58+00:00",
+                      "verification_status": "unverified",
+                      "effective_from": "2022-11-17"
+                    },
+                    "note": "Enter the approved meal receipt, excluding any separately reimbursed lodging or transport. One meal for a mission of eight to twelve hours inclusive."
+                  }
+                },
+                {
+                  "valid_from": "2026-10-29",
+                  "valid_until": null,
+                  "value": "24.48",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "w-aranagenzia-it-wp-content-uploads-2026-10-ccnl-comparto-fl-25-27-firmato-2-pdf",
+                        "title": "CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+                        "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+                      },
+                      "page": "54",
+                      "section": "Art. 44(1)",
+                      "quote": "sono rispettivamente rideterminati in € 48,68 ed € 24,48."
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "gpt-6.2-sol",
+                      "extraction_timestamp": "2026-12-31T09:19:58+00:00",
+                      "verification_status": "unverified",
+                      "effective_from": "2026-10-29"
+                    },
+                    "note": "Enter the approved meal receipt, excluding any separately reimbursed lodging or transport. One meal for a mission of eight to twelve hours inclusive."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "hours_from": "12",
+            "hours_from_exclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-11-17",
+                  "valid_until": "2026-10-29",
+                  "value": "44.26",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+                        "title": "CCNL Comparto Funzioni Locali 2019-2021",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_Comp-FL_2019-2021.pdf",
+                        "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d",
+                        "published_on": "2022-11-16"
+                      },
+                      "page": "68",
+                      "section": "Art. 57(1)(c)",
+                      "quote": "complessivi € 44,26;"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "gpt-6.2-sol",
+                      "extraction_timestamp": "2026-12-31T09:19:58+00:00",
+                      "verification_status": "unverified",
+                      "effective_from": "2022-11-17"
+                    },
+                    "note": "Use the aggregate receipts for two eligible meals on a mission strictly longer than twelve hours. Lodging is separate."
+                  }
+                },
+                {
+                  "valid_from": "2026-10-29",
+                  "valid_until": null,
+                  "value": "48.68",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "w-aranagenzia-it-wp-content-uploads-2026-10-ccnl-comparto-fl-25-27-firmato-2-pdf",
+                        "title": "CCNL Comparto Funzioni Locali 2025-2027, 28 ottobre 2026",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+                        "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+                      },
+                      "page": "54",
+                      "section": "Art. 44(1)",
+                      "quote": "sono rispettivamente rideterminati in € 48,68 ed € 24,48."
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "gpt-6.2-sol",
+                      "extraction_timestamp": "2026-12-31T09:19:58+00:00",
+                      "verification_status": "unverified",
+                      "effective_from": "2026-10-29"
+                    },
+                    "note": "Use the aggregate receipts for two eligible meals on a mission strictly longer than twelve hours. Lodging is separate."
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "continuous_limit": {
+          "days": 240,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+                "title": "CCNL 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+                "published_on": "2022-11-16",
+                "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+              },
+              "page": "69",
+              "section": "Art. 57(8)",
+              "quote": "Il trattamento di trasferta cessa di essere corrisposto dopo i primi 240 giorni di\ntrasferta continuativa nella medesima località."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T10:15:16Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Count continuous calendar days at one location using mission_day for the first day of a declared block. Only the first 240 are eligible. The employer resets the counter when the qualifying stay ends; ordinary short events may omit the counter, but declared long missions cannot. Split lump-sum mileage at the boundary. Separately coded refunds such as recalled leave are not this mission."
+          }
+        }
+      },
+      "documented_refunds": {
+        "shared_assignment": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08",
+              "published_on": "2026-02-23"
+            },
+            "page": "28",
+            "section": "Art. 18(4)",
+            "quote": "il rimborso delle sole spese sostenute alle condizioni e nei limiti indicati"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:19:58+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "note": "The host authority pays only the approved costs within Art. 57 limits. Declare the amount and its exempt portion in the paying authority’s payroll, not twice."
+        },
+        "leave_recall": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08",
+              "published_on": "2026-02-23"
+            },
+            "page": "40",
+            "section": "Art. 28(13)",
+            "quote": "rimborso delle spese documentate"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:19:58+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "note": "Declare the two journeys and prepaid costs of leave actually lost on employer recall after approval and tax classification. In 2027 the same rule is in Art. 30(11), PDF p. 40."
+        },
+        "training_travel": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08",
+              "published_on": "2026-02-23"
+            },
+            "page": "53",
+            "section": "Art. 37(7)",
+            "quote": "rimborso delle spese di\nviaggio, ove ne sussistano i presupposti."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:19:58+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "note": "Enter actual approved travel costs for off-site training, not pay for training time. Art. 33(7) of the later agreement repeats the clause on PDF p. 45."
+        }
+      }
+    },
+    "standby_rules": {
+      "in_tfr_base": false,
+      "turn_rate": {
+        "periods": [
+          {
+            "valid_from": "2018-05-22",
+            "valid_until": null,
+            "value": "10.33",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-88270-funzioni-locali-2016-2018",
+                  "title": "CCNL Comparto Funzioni Locali 2016-2018, 21 maggio 2018",
+                  "kind": "amministrazione",
+                  "sha256": "59ed459512bf42300b74ae53612bfd8c439c7549d9c7d53db95c46246a687283",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88270"
+                },
+                "page": "33",
+                "section": "Art. 24(1,4-7)",
+                "quote": "Esso è remunerato con la somma di € 10,33 per 12 ore al\ngiorno."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "verification_status": "unverified",
+                "extraction_timestamp": "2026-12-31T09:24:16+00:00",
+                "effective_from": "2018-05-22"
+              },
+              "note": "PDF pp. 33-34: four hours minimum, 10% extra on short turns, double on public holidays or scheduled weekly rest. State standby time without the active intervention; classify call-out work separately. The six-turn roster limit, negotiated extensions and higher local rate are local award facts. For a higher approved rate, post its taxable difference separately without end-of-service accrual. Use both the 10% and the holiday doubling for a short holiday turn: six hours pay EUR 11.36, not EUR 10.33 (EUR 1.03 more). Source text: cnel/c88270/a.txt, text hash. The 2025-2027 agreement still refers to Art. 24 on PDF p. 14."
+            }
+          }
+        ]
+      },
+      "turn_hours": "12",
+      "minimum_turn_hours": "4",
+      "short_turn_premium": "0.10",
+      "holiday_turn_multiplier": "2",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-88270-funzioni-locali-2016-2018",
+            "title": "CCNL Comparto Funzioni Locali 2016-2018, 21 maggio 2018",
+            "kind": "amministrazione",
+            "sha256": "59ed459512bf42300b74ae53612bfd8c439c7549d9c7d53db95c46246a687283",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88270"
+          },
+          "page": "33",
+          "section": "Art. 24(1,4-7)",
+          "quote": "Esso è remunerato con la somma di € 10,33 per 12 ore al\ngiorno."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "verification_status": "unverified",
+          "extraction_timestamp": "2026-12-31T09:24:16+00:00",
+          "effective_from": "2018-05-22"
+        },
+        "note": "PDF pp. 33-34: four hours minimum, 10% extra on short turns, double on public holidays or scheduled weekly rest. State standby time without the active intervention; classify call-out work separately. The six-turn roster limit, negotiated extensions and higher local rate are local award facts. For a higher approved rate, post its taxable difference separately without end-of-service accrual. Use both the 10% and the holiday doubling for a short holiday turn: six hours pay EUR 11.36, not EUR 10.33 (EUR 1.03 more). Source text: cnel/c88270/a.txt, text hash. The 2025-2027 agreement still refers to Art. 24 on PDF p. 14."
+      }
+    },
+    "criminal_suspension": {
+      "table_share": "0.50",
+      "seniority_whole": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+            "title": "CCNL Comparto Funzioni Locali 2022-2024, 23 febbraio 2026",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+            "published_on": "2026-02-23",
+            "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+          },
+          "page": "67",
+          "section": "Art. 50(7)",
+          "quote": "pari al 50% dello stipendio, nonché gli assegni del nucleo familiare e la retribuzione\nindividuale di anzianità, ove spettanti."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "verification_status": "unverified",
+          "extraction_timestamp": "2026-12-31T09:34:18+00:00",
+          "effective_from": "2026-02-24"
+        },
+        "transformation": "Art. 50(1), PDF p. 66 removes ordinary pay, but the distinct payment in c. 7 remains. Halve tabellare, not the compartment allowance or the full RIA. State eligible family benefits separately. Use the contractual 26 divisor for part of a month and one monthly quota for its entirety. Do not treat this payment as the later compensating settlement under c. 8."
+      },
+      "use_working_day_quota": true
     }
   },
   "verification": {

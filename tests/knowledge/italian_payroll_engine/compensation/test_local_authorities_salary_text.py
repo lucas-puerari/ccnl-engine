@@ -10,6 +10,7 @@ and table C, pp. 49, 56: the residual allowance rises in July 2027.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -26,12 +27,23 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.inputs import (
+    EmploymentChange,
     EmploymentPeriod,
+    EmploymentSector,
+    IndividualElement,
     Permanent,
     WeeklyHours,
     WorkerCategory,
 )
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.builders_configuration import (
+    commercio_l4,
+    year,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
+    commercio_run,
+    gross_before_public_tfr,
+)
 
 pytestmark = pytest.mark.census("funzioni-locali-aran")
 
@@ -54,14 +66,16 @@ def test_2024_classification_monthly_tables() -> None:
 def test_three_annual_salary_tranches() -> None:
     """Table B lists each annual replacement, not a series of additions."""
     contract = load_ccnl(_AGREEMENT)
-    for year, annual in (
+    for calendar_year, annual in (
         (2025, ("20108.99", "20935.19", "23528.99", "25530.15")),
         (2026, ("20690.51", "21559.19", "24235.55", "26304.27")),
         (2027, ("21060.47", "21945.59", "24670.31", "26776.35")),
     ):
         for code, printed in zip(_LEVELS, annual, strict=True):
             expected = (Decimal(printed) / 12).quantize(Decimal("0.01"), ROUND_HALF_UP)
-            actual = contract.level_by_code(code).base_salary.value_at(date(year, 1, 1))
+            actual = contract.level_by_code(code).base_salary.value_at(
+                date(calendar_year, 1, 1)
+            )
             assert actual == expected
 
 
@@ -133,3 +147,72 @@ def test_fixed_pay_is_proportional_to_part_time() -> None:
     assert [
         i.amount for i in result.pay_items if i.kind == "fixed_allowance_earning"
     ] == [Decimal("16.03")]
+
+
+def test_promotion_uses_the_new_area_from_its_effective_date() -> None:
+    """Art. 13(3), p. 22: 21,559.19/12 before March; 24,235.55/12 after."""
+    employment = replace(
+        commercio_l4(),
+        ccnl_id=_AGREEMENT,
+        level_code="OPERATORI_ESPERTI",
+        sector=EmploymentSector.PUBLIC,
+        weekly_hours=WeeklyHours(Decimal(36)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+    )
+    plan = year(employment, changes=(EmploymentChange(date(2026, 3, 1), "ISTRUTTORI"),))
+    result = PayrollEngine.bundled().calculate_competence_year(plan)
+    actual = {
+        period.run.run_id: [
+            item.amount
+            for item in period.pay_items
+            if item.kind == "base_salary_earning"
+        ]
+        for period in result.period_results
+        if period.run is not None
+    }
+    assert actual["2026-02-regular"] == [Decimal("1796.60")]
+    assert actual["2026-03-regular"] == [Decimal("2019.63")]
+
+
+def test_promoted_worker_keeps_the_certified_residual_over_a_renewal() -> None:
+    """Art. 13(3), p. 22: 2,200 - 2,019.63 = 180.37; not reduced by renewal."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2027, 3),
+            payment_date=date(2027, 3, 27),
+            employment=Employment(
+                ccnl_id=_AGREEMENT,
+                level_code="ISTRUTTORI",
+                employment_period=EmploymentPeriod(date(2020, 1, 1)),
+                contract_type=Permanent(),
+                individual_elements=(
+                    IndividualElement("promotion_residual", Decimal("180.37")),
+                ),
+            ),
+            employer=EmployerProfile(Headcount(20)),
+            facts=PeriodFacts(),
+        )
+    )
+    assert amounts(result, "allowance_promotion_residual") == [Decimal("180.37")]
+    assert [i.amount for i in result.pay_items if i.kind == "base_salary_earning"] == [
+        Decimal("2055.86")
+    ]
+
+
+def test_reconstituted_employment_uses_the_retained_area_without_old_ria() -> None:
+    """Art. 26(3), p. 38: omit old 60 RIA and 40 personal pay; 2,051.69 remains."""
+    before = commercio_run(
+        ccnl_id=_AGREEMENT,
+        level_code="ISTRUTTORI",
+        individual_elements=(
+            IndividualElement("ria", Decimal(60)),
+            IndividualElement("retained_personal", Decimal(40)),
+        ),
+    )
+    after = commercio_run(
+        ccnl_id=_AGREEMENT,
+        level_code="ISTRUTTORI",
+        employment_period=EmploymentPeriod(date(2026, 3, 1)),
+    )
+    assert gross_before_public_tfr(before) == Decimal("2151.69")
+    assert gross_before_public_tfr(after) == Decimal("2051.69")
