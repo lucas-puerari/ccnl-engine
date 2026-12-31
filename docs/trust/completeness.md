@@ -102,7 +102,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [comunicazione-artigianato-confartigianato](../contracts/register/comunicazione-artigianato-confartigianato.md#prove) | ai_verified | 86/86 | 0 | 0 | 3 |
 | [vetro-meccanizzato-assovetro](../contracts/register/vetro-meccanizzato-assovetro.md#prove) | draft | 3/100 | 97 requisiti, 93 esame, 1 funzioni | 0 | 3 |
 | [impianti-sportivi-sport](../contracts/register/impianti-sportivi-sport.md#prove) | draft | 12/127 | 115 requisiti, 116 esame | 0 | 3 |
-| [ceramica-industria-confindustria](../contracts/register/ceramica-industria-confindustria.md#prove) | draft | 6/105 | 99 requisiti, 92 esame | 0 | 3 |
+| [ceramica-industria-confindustria](../contracts/register/ceramica-industria-confindustria.md#prove) | draft | 6/105 | 99 requisiti, 91 esame | 0 | 3 |
 | [ceramica-sanitaria-stoviglieria-confindustria](../contracts/register/ceramica-sanitaria-stoviglieria-confindustria.md#prove) | draft | 20/225 | 205 requisiti, 200 esame | 0 | 3 |
 | [marittimi-industria-armatoriale](../contracts/register/marittimi-industria-armatoriale.md#prove) | draft | 3/81 | 78 requisiti, 77 esame | 0 | 3 |
 | [industria-turistica-federturismo](../contracts/register/industria-turistica-federturismo.md#prove) | ai_verified | 186/186 | 0 | 0 | 3 |

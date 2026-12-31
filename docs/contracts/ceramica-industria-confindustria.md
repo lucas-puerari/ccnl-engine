@@ -191,10 +191,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributi alla previdenza complementare (2 clausole) | Parte IX | non ancora calcolata |
     | Fondo sanitario | Parte IX | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenute sindacali | pp. 44 | non ancora calcolata |
+    | Trattenute sindacali | pp. 44 | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 9 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

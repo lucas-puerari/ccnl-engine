@@ -58,7 +58,9 @@ def _decision(
         hired=date(2025 if apprentice else 2023, 1, 1),
         employment=worker,
         events=(episode,),
-        opening=replace(opening, accrual=replace(opening.accrual, sickness_episodes=earlier)),
+        opening=replace(
+            opening, accrual=replace(opening.accrual, sickness_episodes=earlier)
+        ),
     )
     (decision,) = [item for item in result.decisions if item.capability == "sickness"]
     return decision

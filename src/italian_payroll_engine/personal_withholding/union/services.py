@@ -93,13 +93,21 @@ type UnionDuesPostings = tuple[
 
 
 def _table(series: TimeSeries, day: date) -> Decimal:
-    """Return a dated table value, or zero when it is absent."""
+    """Look up the amount in a pay table.
+
+    Returns:
+        The dated table value, or zero when absent.
+    """
     period = series.period_at(day)
     return _ZERO if period is None or period.value is None else Decimal(period.value)
 
 
 def _reference_allowances(ctx: RunContext, dues: UnionDues, day: date) -> Decimal:
-    """Return the monthly amounts of the named allowances at the reference date."""
+    """Look up the allowances covered by the dues.
+
+    Returns:
+        Their combined monthly value at the reference date.
+    """
     return sum(
         (
             _table(allowance.monthly, day)
@@ -158,7 +166,11 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal | None:
 def _table_base(
     ctx: RunContext, dues: UnionDues, items: tuple[PayItem, ...], day: date
 ) -> Decimal:
-    """Return the paid salary and eligible allowances valued at the rule's date."""
+    """Build the base for a table-based dues rate.
+
+    Returns:
+        The paid salary and eligible allowances valued at the rule's date.
+    """
     salary = ctx.contract.level.base_salary
     now = _table(salary, day)
     paid = sum((i.amount for i in items if isinstance(i, BaseSalaryEarning)), _ZERO)
