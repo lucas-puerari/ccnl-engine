@@ -3436,11 +3436,13 @@
         "section": "Art. 31"
       },
       "discriminant": "compensated_sunday",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/compensated_sunday with article-specific conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sunday_holiday_text.py::test_ordinary_sunday_with_compensatory_rest_pays_the_table_premium"
+      ],
+      "remediation": "Select the sector’s ordinary Sunday premium when weekly rest moves to another day; do not pay it as festive work."
     },
     {
       "id": "sunday_holiday_november_fourth",
@@ -3451,11 +3453,13 @@
         "section": "Art. 30"
       },
       "discriminant": "november_fourth",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/november_fourth per Art. 30 including date and eligibility; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[all-saints-and-fourth-november]"
+      ],
+      "remediation": "Pay one daily quota for the November observance even when All Saints falls on the same Sunday."
     },
     {
       "id": "sunday_holiday_oil_compensatory_50",

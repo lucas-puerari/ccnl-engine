@@ -12,6 +12,8 @@ Saints and the 4 November fall, two quotas of 2184.22 / 26 = 84.01, 168.02;
 December 2026 has no holiday on a Sunday.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -20,7 +22,8 @@ import pytest
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.events import HolidayWorkEvent, HolidayWorkKind
+from italian_payroll_engine.inputs import EmploymentPeriod, Weekday
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.period.services import (
@@ -62,3 +65,32 @@ def test_a_holiday_on_sunday_pays_a_26th(
         for i in result.pay_items
         if i.item_id.startswith("sunday_holiday_")
     ] == paid
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_ordinary_sunday_with_compensatory_rest_pays_the_table_premium() -> None:
+    """Art. 31 pp. 84-87: 8 × (1566.16 + 522.32) / 173 × 10% = €9.66."""
+    result = calculate_period(
+        PeriodCalculationRequest(
+            employer=EmployerProfile(headcount=Headcount(50), subsector="carni"),
+            period_id=PeriodId(year=2026, month=3),
+            payment_date=date(2026, 3, 27),
+            ccnl_id="alimentari-federalimentare",
+            level_code="3",
+            category=WorkerCategory.OPERAIO,
+            opening_state=PeriodState.zero(),
+            employment_period=EmploymentPeriod(date(2025, 1, 1)),
+            weekly_rest_day=Weekday.TUESDAY,
+            events=(
+                HolidayWorkEvent(
+                    date(2026, 3, 8), hours=Decimal(8), kind=HolidayWorkKind.SUNDAY
+                ),
+            ),
+        ),
+        repo=bundled_repository(),
+        resolver=bundled_policies(),
+    )
+    assert isinstance(result, PeriodResult)
+    assert [item.amount for item in result.pay_items if "_evt" in item.item_id] == [
+        Decimal("9.66")
+    ]
