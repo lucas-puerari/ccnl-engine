@@ -219,9 +219,7 @@ def test_zero_holiday_top_up_is_not_a_covered_day(*, split_holiday: bool) -> Non
             adjustment=Decimal(-20),
         )
     assert amount == Decimal(30)
-    assert covered == (
-        frozenset({last}) if split_holiday else frozenset({first, last})
-    )
+    assert covered == (frozenset({last}) if split_holiday else frozenset({first, last}))
     assert limit.call_args.args[1] == first
     assert limit.call_args.kwargs == {"net_basis": True}
     if split_holiday:

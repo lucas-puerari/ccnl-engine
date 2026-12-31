@@ -27,6 +27,7 @@ from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.pay_item.facade import AbsenceIntegrationItem, MaternityItem
+from italian_payroll_engine.types import present
 from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
     context,
 )
@@ -104,8 +105,12 @@ def test_weather_posting(
     maximum: str, *, partial: bool, hourly: str, advance: str, site: str, amount: str
 ) -> None:
     """Two hours advanced at 90%; three on-site hours at the gross difference."""
-    result = handlers._handle_weather_stop(_EVENT, _context(maximum, partial=partial))
+    ctx = _context(maximum, partial=partial)
+    terms = present(present(ctx.insured).weather)
+    result = handlers._handle_weather_stop(_EVENT, ctx)
     insurer, employer = result.items
+    assert insurer.item_id == f"{ctx.evt_id}_inps"
+    assert employer.item_id == f"{ctx.evt_id}_site"
     assert isinstance(insurer, MaternityItem)
     assert isinstance(employer, AbsenceIntegrationItem)
     assert (insurer.amount, insurer.absence_days) == (_D(advance), _D(2))
@@ -129,6 +134,7 @@ def test_weather_posting(
         CalculationStatus.FINAL,
     )
     assert decision.amount == _D(amount)
+    assert decision.source == terms.rules.provenance.location
     assert dict(decision.inputs) == {
         "hours": _D(16),
         "pending_hours": _D(148),

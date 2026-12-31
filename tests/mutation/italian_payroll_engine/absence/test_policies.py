@@ -389,7 +389,7 @@ def test_derived_hourly_fallback_passes_the_event_context() -> None:
     ):
         rules = policies.applied_rules(event, terms)
         assert isinstance(rules, AbsenceRules)
-        assert rules.daily_hours.quantize(Decimal("0.01")) == Decimal("7.75")
+        assert present(rules.daily_hours).quantize(Decimal("0.01")) == Decimal("7.75")
         assert policies.pay_divided(event, terms, rules).rate == Decimal(10)
         verified.assert_called_once_with(terms, _DAY)
         assert [call.args[1:4] for call in hourly.call_args_list] == [

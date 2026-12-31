@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -91,8 +91,9 @@ def test_a_single_maternity_day_has_inclusive_bounds() -> None:
     first = _MARCH[0]
     leave = MaternityLeaveEvent(first, first)
     assert leave.within(*_MARCH) == (first, first)
+    changes: dict[str, Any] = {"maternity_base_pay": Decimal(1800)}
     with pytest.raises(InvalidInputError) as rejected:
-        replace(leave, **{"maternity_base_pay": Decimal(1800)})
+        replace(leave, **changes)
     assert (rejected.value.field, rejected.value.feature) == (
         "MaternityLeaveEvent.maternity_base_pay",
         "maternity_leave",
@@ -113,8 +114,9 @@ def test_a_single_maternity_day_has_inclusive_bounds() -> None:
 def test_paternity_rejection_identifies_the_fact(field: str, value: object) -> None:
     """Twenty-five days already used leave no room for another day."""
     leave = PaternityLeaveEvent((_MARCH[0],))
+    changes: dict[str, Any] = {field: value}
     with pytest.raises(InvalidInputError) as rejected:
-        replace(leave, **{field: value})
+        replace(leave, **changes)
     assert (rejected.value.field, rejected.value.feature) == (
         f"PaternityLeaveEvent.{field}",
         "paternity_leave",

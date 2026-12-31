@@ -25,6 +25,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.absence.insured.handlers import _decision
 from italian_payroll_engine.absence.insured.issue.rules import NOT_MODELLED
 from italian_payroll_engine.absence.insured.permit.allowance import handlers
 from italian_payroll_engine.absence.insured.permit.allowance.handlers import (
@@ -59,7 +60,6 @@ from tests.mutation.italian_payroll_engine.absence.insured.permit.test_handlers 
     NO_HOURLY_BASE,
     NoHourlyBase,
 )
-
 from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
     context,
 )
@@ -297,7 +297,7 @@ def test_hourly_marriage_preserves_posting_and_composes_tfr(
     )
     post = Mock(return_value=EventEffect(tfr_delta=Decimal(2)))
     hourly_pay = Mock(return_value=(Decimal(7), Decimal(420), Decimal(140)))
-    decide = Mock(wraps=handlers._decision)
+    decide = Mock(wraps=_decision)
     monkeypatch.setattr(handlers, "post_lines", post)
     monkeypatch.setattr(handlers, "hourly_marriage_pay", hourly_pay)
     monkeypatch.setattr(handlers, "_decision", decide)

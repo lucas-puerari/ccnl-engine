@@ -20,6 +20,7 @@ from italian_payroll_engine.absence.insured.days.rules import (
     deducted_days,
     month_of_leave,
 )
+from italian_payroll_engine.absence.insured.handlers import _decision
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.insured.violence import handlers
 from italian_payroll_engine.absence.insured.violence.handlers import (
@@ -238,7 +239,7 @@ def test_handler_keeps_cash_and_tfr_components_separate(
     base = Mock(return_value=LeaveBase(Decimal(150)))
     absent = Mock(return_value=Decimal(24))
     post = Mock(return_value=EventEffect(tfr_delta=Decimal(2)))
-    decide = Mock(wraps=handlers._decision)
+    decide = Mock(wraps=_decision)
     measure = Mock(wraps=handlers._measure)
     monkeypatch.setattr(handlers, "_measure", measure)
     monkeypatch.setattr(handlers, "leave_base", base)

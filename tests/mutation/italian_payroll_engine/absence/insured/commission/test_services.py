@@ -13,6 +13,10 @@ import pytest
 
 from italian_payroll_engine.absence.insured.commission import services
 from italian_payroll_engine.absence.insured.commission.services import _holds
+from italian_payroll_engine.absence.insured.maternity.base.rules import (
+    maternity_daily_base,
+)
+from italian_payroll_engine.absence.insured.maternity.rules import top_up_of_category
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import SicknessEpisode, WorkInjuryEvent
 from italian_payroll_engine.run.models import RunKind
@@ -22,7 +26,6 @@ from italian_payroll_engine.types import present
 from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_commission_minimum_away_text as text,
 )
-
 from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
     context,
 )
@@ -126,7 +129,7 @@ def test_a_computable_insurer_base_keeps_the_commissions(
 ) -> None:
     """The known monthly pay feeds both indemnities, not a fixed-pay fallback."""
     terms = present(context().insured)
-    base = Mock(wraps=services.maternity_daily_base)
+    base = Mock(wraps=maternity_daily_base)
     monkeypatch.setattr(services, "maternity_daily_base", base)
     eligible = (
         replace(text._MATERNITY, maternity_base_pay=text._BASE),
@@ -154,7 +157,7 @@ def test_maternity_days_start_after_the_last_top_up_day(
     event = replace(
         text._MATERNITY, started_on=first, ended_on=last, first_day_of_leave=since
     )
-    top_up = Mock(wraps=services.top_up_of_category)
+    top_up = Mock(wraps=top_up_of_category)
     monkeypatch.setattr(services, "top_up_of_category", top_up)
     days = tuple(services._maternity_days(event, selected))
     top_up.assert_called_once_with(selected.rules, terms.category, since, first)

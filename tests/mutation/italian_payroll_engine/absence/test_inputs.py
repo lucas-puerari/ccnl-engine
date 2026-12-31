@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -37,7 +38,7 @@ _SICK = SickLeaveEvent(_FIRST, Decimal(80))
         ("working_days", {"working_days": 2}),
     ],
 )
-def test_absence_rejects_bad_facts(field: str, changes: dict[str, object]) -> None:
+def test_absence_rejects_bad_facts(field: str, changes: dict[str, Any]) -> None:
     """The rejected value is identified by its public field and capability."""
     with pytest.raises(InvalidInputError) as rejected:
         replace(_ABSENCE, **changes)
@@ -57,8 +58,9 @@ def test_absence_rejects_bad_facts(field: str, changes: dict[str, object]) -> No
 )
 def test_child_history_rejects_bad_facts(field: str, value: object) -> None:
     """History cannot start after the event or contain negative paid days."""
+    changes: dict[str, Any] = {field: value}
     with pytest.raises(InvalidInputError) as rejected:
-        replace(_ABSENCE, **{field: value})
+        replace(_ABSENCE, **changes)
     assert (rejected.value.field, rejected.value.feature) == (
         f"AbsenceEvent.{field}",
         "absence",
@@ -90,8 +92,9 @@ def test_first_child_absence_can_be_on_the_birth_date() -> None:
 )
 def test_sick_leave_rejects_bad_facts(field: str, value: object) -> None:
     """An invalid caller override still names the field to correct."""
+    changes: dict[str, Any] = {field: value}
     with pytest.raises(InvalidInputError) as rejected:
-        replace(_SICK, **{field: value})
+        replace(_SICK, **changes)
     assert (rejected.value.field, rejected.value.feature) == (
         f"SickLeaveEvent.{field}",
         "sick_leave",
