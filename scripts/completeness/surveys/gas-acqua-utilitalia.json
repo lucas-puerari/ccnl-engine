@@ -1185,6 +1185,17 @@
       "requirement_ids": [
         "workplace_injury_clinical_retention"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "chain_hospital_exclusion",
+      "clause": "Art. 32(2-3)",
+      "text": 0,
+      "page": 113,
+      "quote": "non vengono computati nei 12 mesi continuativi.",
+      "requirement_ids": [
+        "sickness_chain_hospital_exclusion"
+      ]
     }
   ],
   "exclusions": [
