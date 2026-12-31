@@ -2360,9 +2360,12 @@
       "discriminant": "fasda_october_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA]",
       "calculation": "health_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/health_contributions_fasda_october_2026 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_charges_a_twelfth_of_the_year[september]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_charges_a_twelfth_of_the_year[october]"
+      ],
+      "remediation": "Assert the first €5.50 monthly increase in October 2026 takes the employer accrual from €28.17 to €33.67."
     },
     {
       "id": "health_contributions_fasda_quarterly",
@@ -2375,9 +2378,11 @@
       "discriminant": "fasda_quarterly",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA]",
       "calculation": "health_contributions",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/health_contributions_fasda_quarterly asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_charges_a_twelfth_of_the_year[september]"
+      ],
+      "remediation": "Accrue the €84.50 quarterly employer obligation at €28.17 a month through September 2026."
     },
     {
       "id": "high_water_allowance_venice_negotiated",
@@ -5958,30 +5963,39 @@
       "institute": "supplementary_health",
       "variant": "fasda_8450_quarter_2023",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 65 B comma 6"
       },
       "discriminant": "fasda_8450_quarter_2023",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA]",
       "calculation": "supplementary_health",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_health_fasda_8450_quarter_2023 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_charges_a_twelfth_of_the_year[september]"
+      ],
+      "remediation": "Use four quarters of €84.50 as the annual FASDA base, with solidarity calculated on top."
     },
     {
       "id": "supplementary_health_fasda_eligible_membership",
       "institute": "supplementary_health",
       "variant": "fasda_eligible_membership",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 65 B comma 2"
       },
       "discriminant": "fasda_eligible_membership",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA]",
       "calculation": "supplementary_health",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.health_funds[FASDA] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/supplementary_health_fasda_eligible_membership asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_leaves_out_short_terms_and_short_part_time[short-term]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_leaves_out_short_terms_and_short_part_time[twelve-months]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_leaves_out_short_terms_and_short_part_time[18-hours]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_fasda_leaves_out_short_terms_and_short_part_time[19-hours]",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_probation_then_coverage",
+        "tests/mutation/italian_payroll_engine/fund/health/test_services_igiene_ambientale.py::test_contribution_for_apprentices_and_unpaid_leave"
+      ],
+      "remediation": "Assert full FASDA eligibility at 19 weekly hours, on the 12-month term, after probation, and throughout apprenticeship or unpaid leave."
     },
     {
       "id": "supplementary_pension_employee_13_percent_grade_table",
