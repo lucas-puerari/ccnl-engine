@@ -368,17 +368,6 @@
       ]
     },
     {
-      "id": "gender_violence_leave",
-      "variant": "protected_3_months",
-      "clause": "Congedi per le donne vittime di violenza di genere",
-      "text": 1,
-      "page": 11,
-      "quote": "per un periodo massimo di tre mesi, così come previsto dalla citata norma di",
-      "requirement_ids": [
-        "gender_violence_leave_protected_3_months"
-      ]
-    },
-    {
       "id": "health_fund",
       "variant": "fixed_term_opt_in",
       "clause": "Articolo 161 comma 7",
@@ -435,22 +424,11 @@
     },
     {
       "id": "maternity",
-      "variant": "leave_inps_80",
-      "clause": "Articolo 174 comma 9",
-      "text": 0,
-      "page": 68,
-      "quote": "una indennità a carico dell'INPS pari all'80% della retribuzione",
-      "requirement_ids": [
-        "maternity_leave_inps_80"
-      ]
-    },
-    {
-      "id": "maternity",
       "variant": "net_100_five_months",
       "clause": "Articolo 175",
-      "text": 0,
-      "page": 68,
-      "quote": "raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta",
+      "text": 1,
+      "page": 40,
+      "quote": "cento per cento della retribuzione giornaliera netta",
       "requirement_ids": [
         "maternity_net_100_five_months"
       ]
@@ -464,17 +442,6 @@
       "quote": "Il periodo notturno comprende l’intervallo tra le ore 22:00 e le ore 6:00 del mattino.",
       "requirement_ids": [
         "night_work_night_interval"
-      ]
-    },
-    {
-      "id": "nursing_breaks",
-      "variant": "inps_paid",
-      "clause": "Articolo 177",
-      "text": 0,
-      "page": 69,
-      "quote": "Per detti riposi è dovuta dall'INPS un'indennità pari all'intero ammontare della retribuzione",
-      "requirement_ids": [
-        "nursing_breaks_inps_paid"
       ]
     },
     {
@@ -742,17 +709,6 @@
       ]
     },
     {
-      "id": "parental_leave",
-      "variant": "inps_30",
-      "clause": "Articolo 174 comma 9",
-      "text": 0,
-      "page": 68,
-      "quote": "una indennità pari al 30% della retribuzione",
-      "requirement_ids": [
-        "parental_leave_inps_30"
-      ]
-    },
-    {
       "id": "part_time_elastic",
       "variant": "annual_allowance",
       "clause": "Articolo 82 comma 2",
@@ -794,17 +750,6 @@
       "quote": "si applicano al",
       "requirement_ids": [
         "paternity_alternative_maternity_topup"
-      ]
-    },
-    {
-      "id": "paternity",
-      "variant": "obligatory_100",
-      "clause": "Articolo 174 comma 2 lettera c",
-      "text": 1,
-      "page": 34,
-      "quote": "tutto il periodo un'indennità giornaliera pari al 100% della",
-      "requirement_ids": [
-        "paternity_obligatory_100"
       ]
     },
     {

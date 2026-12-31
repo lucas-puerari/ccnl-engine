@@ -4526,7 +4526,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "893cb1af8322767da96d1825a82ab39a587ac5fb0d23f527213117e5bfc05086",
+    "source_hash": "37c62f2ba1992f245315d2e7fc37d4f5f24f88eb6976abe76b47274b42a19562",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -5652,6 +5652,61 @@
             "quote": "l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)."
           },
           "note": "Art. 168: “al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l’indennità per inabilità temporanea assoluta”. The 60% is solely employer waiting pay. Advance the full INAIL indemnity for permanent workers, conditional on INAIL authorization; no contractual top-up from the fourth day after injury. Refused advance recovery is not modelled."
+        }
+      },
+      "maternity": {
+        "integration_rate": "1",
+        "net_basis": true,
+        "integration_months": 5,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+              "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+              "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+            },
+            "page": "31, 37",
+            "section": "Art. 174 c. 2 b and Art. 175 c. 1",
+            "quote": "in modo da raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta"
+          },
+          "transformation": "Apply the five-month net top-up to compulsory maternity and alternative paternity (Art. 174 c. 2 b), including listed holidays in those calendar days (Art. 121, signed 2019 p. 50). The holiday clause states no separate quantum, so do not pay the same shortfall twice. Statutory insurer rates remain those of the law.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:03:20Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-26"
+          }
+        }
+      },
+      "gender_violence": {
+        "employer_days": 90,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+              "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+              "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+            },
+            "page": "9",
+            "section": "Congedi per le donne vittime di violenza di genere cc. 5-7",
+            "quote": "il periodo di congedo di cui al comma 2 del presente articolo sarà prorogato di ulteriori tre mesi, con diritto al pagamento di una indennità corrispondente all'ultima retribuzione"
+          },
+          "transformation": "On request, extend the statutory leave by 90 working days at the last fixed and ongoing remuneration, paid by the employer. Statutory leave counts for the contractual fourteenth, as well as holidays, thirteenth and TFR under c. 6.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:03:20Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-26"
+          }
         }
       }
     }

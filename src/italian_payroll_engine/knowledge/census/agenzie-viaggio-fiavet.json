@@ -522,11 +522,14 @@
         "section": "Congedi vittime violenza comma 7"
       },
       "discriminant": "employer_extra_3_months",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.gender_violence",
       "calculation": "src/italian_payroll_engine: gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement three extra paid employer-funded months subject to documented eligibility; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_extended_protection_leave_pays_and_preserves_accruals[split]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_extended_protection_leave_pays_and_preserves_accruals[employer]"
+      ],
+      "remediation": "On request, pay the additional protected leave on the last fixed and continuing wages, separately from the INPS share."
     },
     {
       "id": "gender_violence_leave_inps_100_and_accrual",
@@ -537,26 +540,13 @@
         "section": "Congedi vittime violenza commi 5-6"
       },
       "discriminant": "inps_100_and_accrual",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.gender_violence",
       "calculation": "src/italian_payroll_engine: gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement advance full fixed continuous earnings through INPS and accrue 13th, 14th, leave, TFR; collect exact test."
-    },
-    {
-      "id": "gender_violence_leave_protected_3_months",
-      "institute": "gender_violence_leave",
-      "variant": "protected_3_months",
-      "source": {
-        "document_id": "fiavet-2024-07-26",
-        "section": "Congedi per le donne vittime di violenza di genere"
-      },
-      "discriminant": "protected_3_months",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement three-month protected leave and corresponding statutory allowance; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_extended_protection_leave_pays_and_preserves_accruals[inps]"
+      ],
+      "remediation": "Preserve the contractual fourteenth payment and other accruals during protected leave; statutory indemnity is advanced."
     },
     {
       "id": "health_fund_fixed_term_opt_in",
@@ -640,41 +630,30 @@
         "section": "Articolo 121"
       },
       "discriminant": "holiday_integration",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.maternity",
       "calculation": "src/italian_payroll_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement integrate maternity statutory holiday allowance; collect exact test."
-    },
-    {
-      "id": "maternity_leave_inps_80",
-      "institute": "maternity",
-      "variant": "leave_inps_80",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 174 comma 9"
-      },
-      "discriminant": "leave_inps_80",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.capability_basis",
-      "calculation": "src/italian_payroll_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bundle capability basis does not encode 80% statutory INPS maternity indemnity; implement and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_maternity_top_up_covers_named_holidays_with_the_month"
+      ],
+      "remediation": "Cover holidays in compulsory maternity within the daily integration; do not pay the same shortfall separately."
     },
     {
       "id": "maternity_net_100_five_months",
       "institute": "maternity",
       "variant": "net_100_five_months",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 175"
       },
       "discriminant": "net_100_five_months",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.maternity",
       "calculation": "src/italian_payroll_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement top up five maternity months to 100% net including 13th; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_five_calendar_months_are_topped_up_for_maternity_or_alternative_paternity"
+      ],
+      "remediation": "Integrate compulsory maternity to 100% of daily net remuneration in the first five calendar months."
     },
     {
       "id": "night_work_night_interval",
@@ -690,21 +669,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement identify night-work hours; collect exact test."
-    },
-    {
-      "id": "nursing_breaks_inps_paid",
-      "institute": "nursing_breaks",
-      "variant": "inps_paid",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 177"
-      },
-      "discriminant": "inps_paid",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: nursing_breaks",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement advance reimbursed paid nursing breaks; collect exact test."
     },
     {
       "id": "overtime_holiday_40",
@@ -1082,21 +1046,6 @@
       "remediation": "Implement 32 additional paid training hours for safety delegates; collect exact test."
     },
     {
-      "id": "parental_leave_inps_30",
-      "institute": "parental_leave",
-      "variant": "inps_30",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 174 comma 9"
-      },
-      "discriminant": "inps_30",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement advance statutory parental indemnity subject to current law; collect exact test."
-    },
-    {
       "id": "part_time_elastic_annual_allowance",
       "institute": "part_time_elastic",
       "variant": "annual_allowance",
@@ -1150,26 +1099,13 @@
         "section": "Articolo 174 comma 2 lettera b"
       },
       "discriminant": "alternative paternity due to death, illness, abandonment or exclusive care",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.maternity",
       "calculation": "src/italian_payroll_engine: paternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply maternity treatment to alternative paternal leave; collect exact test."
-    },
-    {
-      "id": "paternity_obligatory_100",
-      "institute": "paternity",
-      "variant": "obligatory_100",
-      "source": {
-        "document_id": "fiavet-2024-07-26",
-        "section": "Articolo 174 comma 2 lettera c"
-      },
-      "discriminant": "10 working days or 20 for multiple birth",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Advance INPS-funded 100% wage for 10 or 20 days and verify by collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_five_calendar_months_are_topped_up_for_maternity_or_alternative_paternity"
+      ],
+      "remediation": "Apply the same five-month net top-up when alternative paternity replaces compulsory maternity."
     },
     {
       "id": "pension_fund_fonte",
