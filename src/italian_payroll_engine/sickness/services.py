@@ -55,6 +55,7 @@ from italian_payroll_engine.sickness.term.pattern.rules import with_days_off
 from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 from italian_payroll_engine.sickness.variant.rules import section_unstated
 from italian_payroll_engine.sickness.wage.rules import derived_wages
+from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.piecework.average.services import (
     piecework_by_day,
 )
@@ -133,7 +134,7 @@ def _quota(
         return None
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
         return DailyQuota(method, month_working_days(day, rest_day), rest_day=rest_day)
-    rules = None if ccnl.work_rules is None else ccnl.work_rules.absence_rules
+    rules = present(ccnl.work_rules).absence_rules
     weekly = weekly_divisor(ccnl, rules, day, level, weekly_hours, week_days)
     if weekly is not None:
         return DailyQuota(*weekly, rest_day=rest_day, week_assumed=week_days is None)

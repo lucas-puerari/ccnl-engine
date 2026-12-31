@@ -55,6 +55,14 @@ def _terms(ccnl: str = "informatica-pmi-unimatica") -> SicknessTerms:
 def test_an_illness_of_the_notice_has_the_normal_pay() -> None:
     """Whole and gross, with no count; the history stays for the INPS days."""
     terms = _terms()
+    assert terms.rules is not None
+    ordinary = terms.rules.ccnl.model_copy(
+        update={
+            "carenza_integration_rate": Decimal(".5"),
+            "full_pay_integration_rate": Decimal(".8"),
+        }
+    )
+    terms = replace(terms, rules=replace(terms.rules, ccnl=ordinary))
     found = episode_terms(terms, _NOTICE)
     assert found.rules is not None
     ccnl = found.rules.ccnl
@@ -149,7 +157,7 @@ def test_the_run_asks_for_the_fact() -> None:
     assert issue.capability == "sickness"
     assert issue.status is CalculationStatus.PROVISIONAL
     assert issue.cause is IssueCause.FACT
-    assert not issue.blocks
+    assert issue.blocks is False
     assert issue.message == (
         "sickness episode 'S1': the employment ends and the CCNL pays an illness "
         "that starts while the notice is worked at the normal pay less the INPS "

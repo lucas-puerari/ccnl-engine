@@ -1,5 +1,7 @@
 """INPS sick pay bands must be contiguous, ordered and bounded."""
 
+from __future__ import annotations
+
 from decimal import Decimal
 
 import pytest
@@ -44,10 +46,16 @@ class TestSickPayBandInvariants:
         rates = _rates(
             [
                 SickPayBand(day_from=4, day_to=20, rate=Decimal("0.50")),
-                SickPayBand(day_from=21, day_to=180, rate=Decimal("0.6667")),
+                SickPayBand(day_from=21, day_to=90, rate=Decimal("0.60")),
+                SickPayBand(day_from=91, day_to=180, rate=Decimal("0.6667")),
             ],
         )
-        assert len(rates.bands) == 2
+        assert tuple(rates.band_rate(day) for day in (20, 21, 90, 91)) == (
+            Decimal(".50"),
+            Decimal(".60"),
+            Decimal(".60"),
+            Decimal(".6667"),
+        )
 
     def test_inps_sick_pay_rates_without_bands_is_rejected(self) -> None:
         """A table with no indemnity band is incomplete."""

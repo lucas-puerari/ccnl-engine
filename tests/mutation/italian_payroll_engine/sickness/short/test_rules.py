@@ -20,6 +20,7 @@ from pydantic import ValidationError
 from italian_payroll_engine import EmployerProfile, Employment, Headcount
 from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -32,6 +33,7 @@ from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHist
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 from italian_payroll_engine.sickness.short.models import ShortSicknessDeductions
 from italian_payroll_engine.sickness.short.rules import (
+    _for_hours,
     applied_rules,
     doubled_days,
     short_notice,
@@ -147,6 +149,11 @@ def test_the_days_count_twice_from_the_twelfth_event() -> None:
     episodes = _earlier(12)
     last = episodes[-1].ended_on
     assert doubled_days(_SPEC, episodes, _START, last) == 2
+    thirteen = _earlier(13)
+    assert (
+        doubled_days(_SPEC, thirteen, thirteen[11].started_on, thirteen[12].ended_on)
+        == 4
+    )
     assert doubled_days(_SPEC, episodes, _START, last - timedelta(days=5)) == 0
     assert doubled_days(None, episodes, _START, last) == 0
     no_double = _SPEC.model_copy(update={"double_from_event": None})
@@ -155,9 +162,14 @@ def test_the_days_count_twice_from_the_twelfth_event() -> None:
 
 def test_the_notice_of_a_short_event() -> None:
     """Only a short event under deductions left unstated."""
-    notice = short_notice(_SPEC, _short(0))
+    notice = short_notice(_SPEC, _short(0, days=5))
     assert notice is not None
-    assert not notice.blocks
+    assert (notice.code, notice.status, notice.capability, notice.blocks) == (
+        "short_sickness_deductions_unstated",
+        CalculationStatus.PROVISIONAL,
+        "sickness",
+        False,
+    )
     assert short_notice(_SPEC, _short(0, days=6)) is None
     assert short_notice(None, _short(0)) is None
 
@@ -208,8 +220,14 @@ def test_the_option(
 def test_without_a_rule_the_option_is_not_read() -> None:
     """A CCNL without short deductions, or without sickness rules."""
     plain = _SICKNESS.model_copy(update={"short_absence_deductions": None})
-    assert applied_rules(plain, _ctx({})) == (plain, None)
-    assert applied_rules(None, _ctx({})) == (None, None)
+    unread = cast("RunContext", SimpleNamespace())
+    assert applied_rules(plain, unread) == (plain, None)
+    assert applied_rules(None, unread) == (None, None)
+
+
+def test_full_time_does_not_replace_the_deduction_rule() -> None:
+    """38 hours out of 38 are not a part-time reduction."""
+    assert _for_hours(_SPEC, _ctx(_APPLIED, 38, 38)) is _SPEC
 
 
 def test_a_proportional_rule_needs_the_hours() -> None:

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 from unittest.mock import Mock
@@ -45,7 +45,7 @@ def test_only_completed_visit_days_within_inclusive_dates() -> None:
         SicknessEpisode(str(i), day, day, medical_visit_hours=Decimal(hours))
         for i, (day, hours) in enumerate([
             (date(2026, 3, 9), "8"),
-            (_DAY, "2.5"),
+            (_DAY, "3.5"),
             (_NEXT, "8.5"),
             (date(2026, 3, 12), "7"),
         ])
@@ -53,7 +53,14 @@ def test_only_completed_visit_days_within_inclusive_dates() -> None:
     illness = SicknessEpisode("ill", date(2026, 3, 8), date(2026, 3, 8))
     records = [illness, *visits]
     assert split_visit_days(records, _DAY, _NEXT, None) == (records, 0)
-    assert split_visit_days(records, _DAY, _NEXT, Decimal(6)) == ([illness], 1)
+    assert split_visit_days(records, _DAY, _NEXT, Decimal(6)) == ([illness], 2)
+
+
+def test_a_near_complete_visit_day_is_not_rounded_up() -> None:
+    """5.99 hours contains one complete three-hour day, not two."""
+    visit = SicknessEpisode("almost", _DAY, _DAY, medical_visit_hours=Decimal("5.99"))
+    with localcontext(prec=3):
+        assert split_visit_days([visit], _DAY, _DAY, Decimal(3)) == ([], 1)
 
 
 def test_only_opted_in_appointments_reorder_and_reject_overlap() -> None:
