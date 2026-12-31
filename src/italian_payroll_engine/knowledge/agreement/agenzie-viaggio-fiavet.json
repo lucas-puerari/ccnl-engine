@@ -5220,7 +5220,6 @@
         "4",
         "5",
         "6S",
-        "6",
         "7"
       ],
       "reference_level": null,
@@ -5245,7 +5244,140 @@
           "months_until": null,
           "percentage": "0.95"
         }
-      ]
+      ],
+      "maximum_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "34",
+          "section": "Art. 68",
+          "quote": "2°, 3°, 4°, 5°, 6°s                                                36"
+        },
+        "transformation": "36 months for the five levels named by art. 68. The existing wage track also accepts levels 1 and 7 for compatibility; the duration table does not establish eligibility or a term for either.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "level_6",
+      "destination_levels": [
+        "6"
+      ],
+      "reference_level": null,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 24,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "34",
+          "section": "Art. 68",
+          "quote": "6°                                                                 24"
+        },
+        "transformation": "24 months for level 6; neither this nor the other ceilings automatically ends employment.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "reservations_operator",
+      "destination_levels": [
+        "3"
+      ],
+      "reference_level": null,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 48,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "34",
+          "section": "Art. 68",
+          "quote": "3° livello per la qualifica di addetto / operatore                   48"
+        },
+        "transformation": "48 months only for level 3 booking operators; select the named track for the documented qualification.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      },
+      "named_only": true
     }
   ],
   "coverage": {
@@ -5297,7 +5429,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "99d7665a130ce62c459cb595e85f459e51a0950192775c02375da1232aab0a0e",
+    "source_hash": "e0ff8c0cf32988552a5a46d5957fd2ead630e86ae2f23c95b921f903a462decc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -7717,5 +7849,128 @@
         ]
       }
     ]
-  }
+  },
+  "dual_apprenticeship": [
+    {
+      "name": "qualification_diploma",
+      "programme": "first_level",
+      "destination_levels": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6S",
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": ".50"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": ".50"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "work_rate": ".65"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "work_rate": ".70"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "35",
+          "section": "Art. 71 cc. 1, 4",
+          "quote": "La retribuzione degli apprendisti del 70% si applica nei casi in cui la cui durata massima del contratto di apprendistato sia superiore a 36 mesi."
+        },
+        "transformation": "Pay work outside the training plan at 50/50/65/70% of qualified pay; 70% applies only to a programme beyond 36 months. As under the FIPE mechanism, the statutory 10% for training at the employer uses full qualified pay; school time is unpaid. At March level 4, using the reduced rate for training would pay EUR 10.25 less at the 50% work rate, or EUR 3.08 less at 85%.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
+    },
+    {
+      "name": "higher_education",
+      "programme": "third_level",
+      "destination_levels": [
+        "QA",
+        "QB",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6S",
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": ".80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": ".85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "work_rate": ".90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "work_rate": ".95"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "35",
+          "section": "Art. 71 cc. 3-4; art. 64 c. 1",
+          "quote": "curriculare - quanto previsto per l'apprendistato professionalizzante all’articolo 64"
+        },
+        "transformation": "Pay work outside the higher education curriculum at the professionalising 80/85/90/95% rates. Quadri and level 1 require this programme. As under the FIPE mechanism, the statutory 10% for training at the employer uses full qualified pay; school time is unpaid. At March level 4, using the reduced rate for training would pay EUR 10.25 less at the 50% work rate, or EUR 3.08 less at 85%.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
+    }
+  ]
 }

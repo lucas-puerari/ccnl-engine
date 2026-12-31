@@ -1870,11 +1870,15 @@
         "section": "Articolo 68"
       },
       "discriminant": "apprentice_duration_levels",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement level-specific apprenticeship duration; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fiavet_dual_and_duration_text.py::test_professionalising_duration_and_final_training_month[standard]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fiavet_dual_and_duration_text.py::test_professionalising_duration_and_final_training_month[level-6]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fiavet_dual_and_duration_text.py::test_professionalising_duration_and_final_training_month[reservations]"
+      ],
+      "remediation": "Record the 36- and 24-month training limits and the named 48-month level 3 reservations path; the ceiling is not a dismissal date."
     },
     {
       "id": "worker_category_apprentice_higher_education",
@@ -1885,11 +1889,13 @@
         "section": "Articolo 71 comma 3"
       },
       "discriminant": "apprentice_higher_education",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professionalizing rate for higher education apprentice hours; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#dual_apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fiavet_dual_and_duration_text.py::test_only_employer_work_takes_the_contractual_rate[higher]"
+      ],
+      "remediation": "Pay higher education work hours at the professionalising scale, separately from curriculum hours."
     },
     {
       "id": "worker_category_apprentice_professionalizing",
@@ -1920,11 +1926,16 @@
         "section": "Articolo 71 comma 1"
       },
       "discriminant": "apprentice_qualification_diploma",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 50/50/65/70% qualifying apprentice pay for qualifying employer work hours; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#dual_apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fiavet_dual_and_duration_text.py::test_only_employer_work_takes_the_contractual_rate[first-year]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fiavet_dual_and_duration_text.py::test_only_employer_work_takes_the_contractual_rate[second-year]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fiavet_dual_and_duration_text.py::test_only_employer_work_takes_the_contractual_rate[third-year]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_fiavet_dual_and_duration_text.py::test_only_employer_work_takes_the_contractual_rate[fourth-year]"
+      ],
+      "remediation": "Weight work outside the plan at 50/50/65/70% by contract year; year four requires an eligible longer programme."
     },
     {
       "id": "worker_category_mixed_duties",
