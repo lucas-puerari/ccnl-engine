@@ -1,0 +1,105 @@
+"""Direct checks of hourly parental leave at the handler boundary."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
+
+import pytest
+
+from italian_payroll_engine.absence.insured.base.rules import LeaveBase
+from italian_payroll_engine.absence.insured.parental.hourly import handlers
+from italian_payroll_engine.absence.insured.parental.hourly.models import (
+    ParentalHourlyClause,
+)
+from italian_payroll_engine.absence.insured.rules import InsuredPay
+from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.decision.models import IssueCause
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.types import present
+from tests.mutation.italian_payroll_engine.absence.insured import test_terms_of_the_run
+from tests.mutation.italian_payroll_engine.absence.insured.parental.hourly.test_handlers import (  # noqa: E501
+    _leave,
+)
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+
+_SPAN = (date(2026, 3, 2), date(2026, 3, 3))
+
+
+@pytest.mark.parametrize("mode", ["national", "general", "outside"])
+def test_hourly_parental_passes_the_whole_dated_leave_to_pay(
+    mode: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two four-hour days at 80% of €100 per full day give €80 INPS."""
+    terms = insured_terms(
+        test_terms_of_the_run._context(ccnl_id="autorimesse-ic35", level_code="C4")
+    )
+    if mode == "national":
+        clause = ParentalHourlyClause(
+            day_hours=Decimal(8),
+            local_agreement_optional=True,
+            provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+        )
+        terms = replace(terms, employed=_SPAN, hourly_clause=clause)
+        rule = present(present(terms.rules).parental)
+    elif mode == "general":
+        terms = replace(terms, employed=_SPAN, rules=None, hourly_clause=None)
+        rule = None
+    else:
+        terms = replace(terms, employed=(date(2026, 4, 1), date(2026, 4, 30)))
+        rule = None
+    ctx = cast("_EventHandlerCtx", SimpleNamespace(insured=terms, hourly=None))
+    event = _leave(2, 3)
+    if mode == "outside":
+        with pytest.raises(InvalidInputError) as error:
+            handlers._handle_hourly_parental(event, ctx)
+        assert (error.value.feature, error.value.field) == (
+            "parental_leave",
+            "HourlyParentalLeaveEvent",
+        )
+        return
+    base = Mock(return_value=LeaveBase(Decimal(100)))
+    top_up = Mock(wraps=handlers.hourly_top_up)
+    decision = Mock(wraps=handlers._decision)
+    income = Mock(wraps=handlers.income_check)
+    monkeypatch.setattr(handlers, "leave_base", base)
+    monkeypatch.setattr(handlers, "hourly_top_up", top_up)
+    monkeypatch.setattr(handlers, "_decision", decision)
+    monkeypatch.setattr(handlers, "income_check", income)
+    monkeypatch.setattr(handlers, "_deduction", Mock(return_value=Decimal(100)))
+    monkeypatch.setattr(handlers, "post_lines", Mock(return_value=EventEffect()))
+
+    result = handlers._handle_hourly_parental(event, ctx)
+
+    assert (
+        base.call_args.kwargs["field"] == "HourlyParentalLeaveEvent.parental_base_pay"
+    )
+    assert income.call_args.args[1] == list(_SPAN)
+    assert top_up.call_args.args[2:] == (
+        _SPAN,
+        Decimal(100),
+        rule,
+        Decimal("0.30"),
+        terms.pay,
+    )
+    assert decision.call_args.args[3] == InsuredPay(
+        Decimal(8), Decimal(100), Decimal(80), 2
+    )
+    facts = {i.fact: i.cause for i in result.issues}
+    if mode == "national":
+        assert "local_hourly_agreement" not in facts
+        assert facts["topped_up_days_before"] is IssueCause.FACT
+    else:
+        assert facts["local_hourly_agreement"] is IssueCause.FACT
+        assert "topped_up_days_before" not in facts
