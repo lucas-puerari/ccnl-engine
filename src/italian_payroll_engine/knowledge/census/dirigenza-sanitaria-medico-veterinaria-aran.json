@@ -153,7 +153,7 @@
       "calculation": "src/italian_payroll_engine: annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 9 c. 16 (annual_leave_unpaid_sickness_exception) with 'di 18 mesi che non fa maturare le ferie', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Stop leave accrual only during unpaid extended sickness, while keeping it for the entire paid sickness and injury periods."
     },
     {
       "id": "backpay_acquitted_reinstated",
@@ -168,7 +168,7 @@
       "calculation": "src/italian_payroll_engine: backpay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 52 c. 5 (backpay_acquitted_reinstated) with 'Dalla data di riammissione di cui al comma 4, il dirigente ha diritto', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Reconstruct the monthly normal salary during reinstatement backpay and offset documented advances and other earnings only as permitted."
     },
     {
       "id": "base_salary_exhaustion_comprehensive",
@@ -268,7 +268,7 @@
       "calculation": "src/italian_payroll_engine: bilingual_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 82 c. 1 (bilingual_allowance_trentino_alto_adige) with 'nella stessa misura e con le stesse modalità previste per il personale', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Find the applicable autonomous-province bilingualism schedule and capture the assigned language qualification and amount."
     },
     {
       "id": "biological_rest_radiology_15_calendar_days",
@@ -283,7 +283,7 @@
       "calculation": "src/italian_payroll_engine: biological_rest",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 78 c. 5 (biological_rest_radiology_15_calendar_days) with 'un periodo di riposo biologico pari a 15', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Accrue the fifteen consecutive calendar days of biological rest in a separate exposure-based balance with the partial-month rule."
     },
     {
       "id": "complex_structure_allowance_director",
@@ -315,7 +315,7 @@
       "calculation": "src/italian_payroll_engine: consultancy",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 117.3 (consultancy_2019_95_percent) with 'attribuirne il 95% al dirigente', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Apply the historical ninety-five-percent consultancy rule to the contractually defined proceeds, not the gross patient invoice."
     },
     {
       "id": "disciplinary_fine_two_hundred_to_five_hundred",
@@ -330,7 +330,7 @@
       "calculation": "src/italian_payroll_engine: disciplinary_fine",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 49 c. 4 (disciplinary_fine_two_hundred_to_five_hundred) with 'multa da € 200', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Add a currency-denominated sanction range instead of using the unrelated cap based on hours or a fraction of daily pay."
     },
     {
       "id": "disciplinary_suspension_criminal_alimentary",
@@ -345,7 +345,7 @@
       "calculation": "src/italian_payroll_engine: disciplinary_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 51 c. 7 (disciplinary_suspension_criminal_alimentary) with 'un’indennità alimentare pari al 50% dello stipendio tabellare', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Define the suspended worker’s alimentary payment from half the specified salary base plus the components expressly retained."
     },
     {
       "id": "disciplinary_suspension_no_pay",
@@ -360,7 +360,7 @@
       "calculation": "src/italian_payroll_engine: disciplinary_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 49 cc. 5-8 (disciplinary_suspension_no_pay) with 'La sospensione dal servizio con privazione della retribuzione', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Apply the sanction-period pay loss for the distinct suspension bands without treating them as one event or as precautionary suspension."
     },
     {
       "id": "domestic_violence_leave_ninety_days",
@@ -378,7 +378,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-medico-veterinaria-aran-violence]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-sanitaria-medico-veterinaria-aran]"
       ],
-      "remediation": "Recheck Art. 36 c. 3 (congedi per le donne vittime di violenza), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 61)."
+      "remediation": "Use the protective violence-leave pay through the tested entitlement and reject time beyond that limit."
     },
     {
       "id": "emergency_room_allowance_twelve_hour_shift",
@@ -592,7 +592,7 @@
       "calculation": "src/italian_payroll_engine: intramural_proceeds",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 91 c. 7 lett. d (intramural_proceeds_diagnostics_cap) with 'non può essere superiore al 50 per cento della tariffa', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Calculate the diagnostic cap on the specified net proceeds before sharing the residual among the eligible clinicians."
     },
     {
       "id": "intramural_proceeds_team_locally_assigned",
@@ -607,7 +607,7 @@
       "calculation": "src/italian_payroll_engine: intramural_proceeds",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 90 c. 2 lett. f (intramural_proceeds_team_locally_assigned) with 'su indicazione dell’équipe stessa.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Capture the approved allocation of team proceeds as worker-level inputs and verify that the gross proceeds are not counted twice."
     },
     {
       "id": "judicial_police_2019_monthly",
@@ -758,7 +758,7 @@
       "calculation": "src/italian_payroll_engine: notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "remediation": "Verify the historical eight-month band and value payment in lieu using the 2019 hospital-remuneration reference."
     },
     {
       "id": "notice_2019_resignation_three_months",
@@ -773,7 +773,7 @@
       "calculation": "src/italian_payroll_engine: notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "remediation": "Add a historical resignation month proving the three-month duration and the older fixed and accessory pay basis."
     },
     {
       "id": "on_call_standby",
@@ -875,7 +875,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-sanitaria-medico-veterinaria-aran]"
       ],
-      "remediation": "Recheck 34.73 an hour, at night 40.07; the text does not define the festive day."
+      "remediation": "Use the festive overtime rate for the stated Sunday variant with weekly rest on another day; apply the higher rate at night."
     },
     {
       "id": "paid_consultation_ninety_five_percent",
@@ -890,7 +890,7 @@
       "calculation": "src/italian_payroll_engine: paid_consultation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 91 c. 3 (paid_consultation_ninety_five_percent) with 'il 95% al dirigente avente diritto', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Price the recognised consultation compensation at ninety-five percent of its eligible base and keep the balance out of worker pay."
     },
     {
       "id": "paid_leave_bereavement",
@@ -905,7 +905,7 @@
       "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 33 c. 1 (paid_leave_bereavement) with 'giorni tre per evento da fruire entro sette giorni lavorativi dal decesso', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Add a full-pay bereavement event with three days per qualifying death and the documented seven-working-day window."
     },
     {
       "id": "paid_leave_personal_hours",
@@ -920,7 +920,7 @@
       "calculation": "src/italian_payroll_engine: paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 34 c. 1 (paid_leave_personal_hours) with 'per 18 ore retribuite nell’anno solare per motivi personali o familiari', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Track the eighteen-hour paid personal and family allowance, its first-hour minimum and consumption on a complete workday."
     },
     {
       "id": "paid_leave_wedding",
@@ -955,7 +955,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-medico-veterinaria-aran-parental]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-sanitaria-medico-veterinaria-aran]"
       ],
-      "remediation": "Recheck Art. 41 c. 3 (congedi dei genitori), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 69)."
+      "remediation": "Retain the individual remuneration for the first thirty shared parental days and verify the amount at the next day."
     },
     {
       "id": "parental_leave_maternity_paternity",
@@ -973,7 +973,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-medico-veterinaria-aran-maternity]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-medico-veterinaria-aran-paternity]"
       ],
-      "remediation": "Recheck Art. 41 c. 2 (congedi dei genitori), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 69)."
+      "remediation": "Keep the individual remuneration and earned additional-month share on qualifying maternity or paternity days."
     },
     {
       "id": "part_time_2019_supplemental_15_percent",
@@ -988,7 +988,7 @@
       "calculation": "src/italian_payroll_engine: part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 112.5 (part_time_2019_supplemental_15_percent) with 'pari al 15 %', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Price eligible historical additional hours with fifteen percent over the global hourly wage below the applicable quota."
     },
     {
       "id": "part_time_2019_supplemental_25_percent",
@@ -1003,7 +1003,7 @@
       "calculation": "src/italian_payroll_engine: part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 112.6 (part_time_2019_supplemental_25_percent) with 'elevata al 25%', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Apply the higher historical premium only to hours above the contractual quota that still fit within ordinary full-time hours."
     },
     {
       "id": "pay_divisor_daily_26",
@@ -1052,7 +1052,7 @@
       "calculation": "src/italian_payroll_engine: performance_bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 70 cc. 6-7 (performance_bonus_highest_rated) with 'materie), non potrà comunque essere inferiore al 30%', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Price the award differential using the mean positive rating award and the nationally prescribed lower bound."
     },
     {
       "id": "performance_bonus_individual",
@@ -1067,7 +1067,7 @@
       "calculation": "src/italian_payroll_engine: performance_bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 70 c. 4 (performance_bonus_individual) with 'La retribuzione di risultato è attribuita, anche nel periodo di prova,', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Capture the allocated individual performance award after certified scoring rather than assuming a flat bonus for all managers."
     },
     {
       "id": "performance_bonus_regional_performance",
@@ -1082,7 +1082,7 @@
       "calculation": "src/italian_payroll_engine: performance_bonus",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 18 c. 3 (performance_bonus_regional_performance) with 'Tali risorse sono integralmente destinate ai premi collegati', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Separate the actual regional performance award from the fund allocation, which does not itself fix a worker amount."
     },
     {
       "id": "position_2019_fixed_base",
@@ -1165,7 +1165,7 @@
       "calculation": "src/italian_payroll_engine: position_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 14 c. 10 (position_pay_department_head) with 'è prevista una maggiorazione fra il 30% ed il 50%', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Require the departmental appointment and the awarded percentage between thirty and fifty before pricing the complex-role reference amount."
     },
     {
       "id": "position_pay_fixed_complex_chirurgical",
@@ -1520,7 +1520,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 85 c. 1 lett. b-c (sickness_fixed_term) with 'il trattamento economico non può comunque essere erogato oltre la cessazione', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Prorate the sickness bands to the compensated or remaining contract period and retain full pay for the article’s short-episode exception."
     },
     {
       "id": "sickness_lifesaving",
@@ -1535,7 +1535,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 39 c. 1 (sickness_lifesaving) with 'In tali giornate il dirigente ha diritto all’intero trattamento economico', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Keep certified lifesaving therapy and associated days out of the sick-pay bands while restoring the entire individual remuneration."
     },
     {
       "id": "sickness_ordinary_pay_bands",
@@ -1550,10 +1550,10 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[full-dirigenza-sanitaria-medico-veterinaria-aran]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[ninety-dirigenza-sanitaria-medico-veterinaria-aran]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[half-dirigenza-sanitaria-medico-veterinaria-aran]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[unpaid-dirigenza-sanitaria-medico-veterinaria-aran]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[dirigenza-sanitaria-medico-veterinaria-aran-full]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[dirigenza-sanitaria-medico-veterinaria-aran-ninety]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[dirigenza-sanitaria-medico-veterinaria-aran-half]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[dirigenza-sanitaria-medico-veterinaria-aran-unpaid]"
       ],
       "remediation": "Check the 100%, 90% and 50% replacement bands and zero cash after the first retention window."
     },
@@ -1653,7 +1653,7 @@
       "calculation": "src/italian_payroll_engine: substitution_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 25 c. 5 (substitution_pay_director) with 'pari al 50% del valore della retribuzione di', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Separate the fifty-percent substitution supplement from the substitute’s own regular appointment remuneration."
     },
     {
       "id": "sunday_holiday_holiday_hourly",
@@ -1685,7 +1685,7 @@
       "calculation": "src/italian_payroll_engine: supplemental_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 87 c. 5 (supplemental_work_part_time_15_percent) with 'maggiorata di una percentuale pari al 15%.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Price the first band on the individual global hourly wage and verify the agreed-hours quota before applying the fifteen-percent premium."
     },
     {
       "id": "supplemental_work_part_time_25_percent",
@@ -1700,7 +1700,7 @@
       "calculation": "src/italian_payroll_engine: supplemental_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 87 c. 6 (supplemental_work_part_time_25_percent) with 'la percentuale di maggiorazione di cui al precedente comma 5 è elevata', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Split an event crossing the applicable quota and price only excess supplementary hours at the twenty-five-percent premium."
     },
     {
       "id": "supplementary_indemnity_age_46_to_56",
@@ -1715,7 +1715,7 @@
       "calculation": "src/italian_payroll_engine: supplementary_indemnity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 54 c. 2 (supplementary_indemnity_age_46_to_56) with '7 mensilità in corrispondenza del 51esimo anno compiuto;', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Model the age-indexed increase of the supplementary indemnity, including the seven-month peak at the completed age specified."
     },
     {
       "id": "supplementary_indemnity_unlawful_dismissal",
@@ -1730,7 +1730,7 @@
       "calculation": "src/italian_payroll_engine: supplementary_indemnity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 54 c. 1 (supplementary_indemnity_unlawful_dismissal) with 'tra un minimo pari al corrispettivo del preavviso maturato', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Validate the indemnity delivered by the relevant decision against the notice-based minimum and contractual maximum."
     },
     {
       "id": "teaching_pay_inside_hours",
@@ -1745,7 +1745,7 @@
       "calculation": "src/italian_payroll_engine: teaching_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 45 c. 9 (teaching_pay_inside_hours) with 'nella misura oraria di 6 euro', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Distinguish hours of remunerated teaching within service time from ordinary training attendance and pay the EUR 6 rate."
     },
     {
       "id": "teaching_pay_outside_hours",
@@ -1760,7 +1760,7 @@
       "calculation": "src/italian_payroll_engine: teaching_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 45 c. 9 (teaching_pay_outside_hours) with 'un compenso orario € 25,82, lorde,', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Apply the EUR 25.82 national teaching rate to eligible hours performed outside the duty schedule."
     },
     {
       "id": "termination_notice_death_or_disability",
@@ -1846,7 +1846,7 @@
       "calculation": "src/italian_payroll_engine: termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 13 c. 1 (termination_tfr_new_salary_effect) with 'sulla tredicesima mensilità, sul trattamento ordinario di quiescenza, sul trattamento', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Check that the revised salary changes the public severance base from the effective tranche without booking a separate allowance."
     },
     {
       "id": "thirteenth_month_daily_accrual",
@@ -1896,7 +1896,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 58 c. 2 (travel_allowance_outside_office) with 'al dirigente compete il rimborso delle spese per i mezzi di trasporto pubblico', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Capture the permitted travel expenses for a qualifying assignment outside the duty station and the local reimbursement conditions."
     },
     {
       "id": "welfare_integrative_company",
@@ -1911,7 +1911,7 @@
       "calculation": "src/italian_payroll_engine: welfare_integrative",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 57 c. 1 (welfare_integrative_company) with 'la concessione di benefici di natura assistenziale e sociale', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Carry the locally granted welfare benefit as a fact; determine whether the article itself creates a nationally priced entitlement."
     },
     {
       "id": "workplace_injury_full_pay",
