@@ -24,7 +24,8 @@ from italian_payroll_engine.sickness.comporto.minimum.models import (
     MinimumBand,
 )
 from italian_payroll_engine.sickness.counting.rules import with_window_counting
-from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay, SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year.minimum.rules import last_period
 from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
@@ -110,6 +111,43 @@ def test_without_the_rule_the_comporto_ends() -> None:
         rules, treatment.episode, treatment.earlier, treatment.worker, lambda _: _ONE
     )
     assert _day(plain, 31)[0]
+
+
+@pytest.mark.parametrize(
+    ("months", "nth", "beyond", "mode", "rate"),
+    [
+        (119, 30, True, "both", _ONE),
+        (119, 31, True, "both", _HALF),
+        (120, 31, True, "both", _ONE),
+        (120, 180, True, "both", _HALF),
+        (120, 181, True, "both", None),
+        (120, 31, False, "both", None),
+        (120, 31, True, "no_minimum", None),
+        (120, 31, True, "no_window", None),
+    ],
+)
+def test_the_statutory_minimum_replaces_only_an_eligible_day(
+    months: int,
+    nth: int,
+    *,
+    beyond: bool,
+    mode: str,
+    rate: Decimal | None,
+) -> None:
+    """The statutory band supplies both rates only after a summed comporto."""
+    rules = _rules(window=True)
+    if mode == "no_minimum":
+        rules = rules.model_copy(update={"last_period_minimum": None})
+    elif mode == "no_window":
+        rules = rules.model_copy(update={"comporto_windows": ()})
+    old = CcnlDay(
+        beyond_comporto=beyond, rate=Decimal(".7"), carenza_rate=Decimal(".3")
+    )
+    found = last_period(rules, months, nth, old)
+    if rate is None:
+        assert found is old
+    else:
+        assert found == CcnlDay(beyond_comporto=False, rate=rate, carenza_rate=rate)
 
 
 def test_the_bands_start_at_zero_and_increase() -> None:
