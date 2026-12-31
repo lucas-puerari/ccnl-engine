@@ -3418,7 +3418,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
-    "source_hash": "7414edf1012ef3ce1cdd1849196e6e4a9ce7b149b1528e70620db50460f3a874",
+    "source_hash": "d14d58be872c59cec8f7f4a7fea29dc811c2043839d572e12527a5ee2d622f6c",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4770,9 +4770,9 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-16T10:00:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T17:00:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-minerarie-notice",
           "effective_from": "2004-07-06"

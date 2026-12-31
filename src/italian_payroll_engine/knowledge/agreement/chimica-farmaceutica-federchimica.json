@@ -16008,7 +16008,7 @@
     "effective_from": "2022-06-13",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
-    "source_hash": "e088c5d977aab237765c96f6420a02b307184fcfb45726ab81c94b538f12c4ab",
+    "source_hash": "b4007c5d39dd28cf3dc2b80a70ff9862ae1d3240a3272223691bce74e57dbf07",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -26866,9 +26866,9 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-16T09:00:00Z",
+              "extraction_timestamp": "2026-12-16T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-16T15:00:00Z",
+              "verified_at": "2026-12-16T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-16-ai-chimica-notice",
               "effective_from": "2019-01-01"
@@ -38626,9 +38626,9 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-16T09:00:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T15:00:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-chimica-notice",
           "effective_from": "2019-01-01"

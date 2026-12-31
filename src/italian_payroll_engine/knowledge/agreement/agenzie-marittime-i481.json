@@ -641,10 +641,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2024-09-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -1653,10 +1653,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-09-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-agenzie-marittime-i481-tables"
                   }
@@ -1710,7 +1710,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
-    "source_hash": "ce03e57c4141b8f18d996d7e5af11eb3f5cd78d9b0345797ed6584efeda08f31",
+    "source_hash": "8feee7682971cd6bcbf7c15e11727ac39b4c585f70297611eea74dd4c55b6a16",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

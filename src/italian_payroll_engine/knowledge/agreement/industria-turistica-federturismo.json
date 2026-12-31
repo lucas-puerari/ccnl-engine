@@ -11911,9 +11911,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-13T14:00:00Z",
+            "extraction_timestamp": "2026-12-13T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-13T14:00:00Z",
+            "verified_at": "2026-12-13T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-13-ai-federturismo-seasonal",
             "effective_from": "2016-11-14"
@@ -14419,7 +14419,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
-    "source_hash": "7d103e8cc3c895747f5b0fce4839b8c49937ea58ae5dc532c92653820c3ac3e4",
+    "source_hash": "0ab744be4246f67efecc4bff573885b01826d43f70fb389f15dc730d0517510a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

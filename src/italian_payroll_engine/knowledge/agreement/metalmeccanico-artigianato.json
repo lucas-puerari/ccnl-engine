@@ -1153,10 +1153,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -1183,10 +1183,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -1213,10 +1213,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -1266,10 +1266,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -2043,10 +2043,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -2073,10 +2073,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -2103,10 +2103,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -2156,10 +2156,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -2948,10 +2948,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -2978,10 +2978,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -3008,10 +3008,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -3061,10 +3061,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -3816,10 +3816,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -3846,10 +3846,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -3876,10 +3876,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -3929,10 +3929,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -4684,10 +4684,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -4714,10 +4714,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -4744,10 +4744,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -5066,10 +5066,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -5096,10 +5096,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -5126,10 +5126,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -5179,10 +5179,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -5934,10 +5934,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -5964,10 +5964,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -5994,10 +5994,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -6047,10 +6047,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -6809,10 +6809,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -6839,10 +6839,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -6869,10 +6869,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -6922,10 +6922,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-metalmeccanico-artigianato-double-read"
               }
@@ -8501,7 +8501,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.ebna.it/wp-content/uploads/2022/01/CCNL-artigianato-metalmeccanico-2021.pdf",
-    "source_hash": "cfa9443562dfa4ecca3439d04f7a663f92fcf1400fa3f24fa0141ae63498baa6",
+    "source_hash": "78677e663306a24f5f1bfc5c625129985c6676a404f8bfec8f6af4ffdd6c5f16",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -10591,7 +10591,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T00:40:00Z",
+            "extraction_timestamp": "2026-11-07T00:00:00Z",
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-22T20:00:12Z",
             "verification_status": "verified",
@@ -10655,7 +10655,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T00:40:00Z",
+            "extraction_timestamp": "2026-11-07T00:00:00Z",
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-22T20:00:12Z",
             "verification_status": "verified",
@@ -19479,9 +19479,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-gpt-metalmeccanico-artigianato-dual-apprenticeship"
         }
@@ -19563,9 +19563,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-gpt-metalmeccanico-artigianato-dual-apprenticeship"
         }

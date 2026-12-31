@@ -943,10 +943,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-13T22:00:00Z",
+          "extraction_timestamp": "2026-12-13T00:00:00Z",
           "effective_from": "2024-06-05",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-13T22:00:00Z",
+          "verified_at": "2026-12-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-parental-fourteenth"
         }
@@ -973,10 +973,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-13T22:30:00Z",
+          "extraction_timestamp": "2026-12-13T00:00:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-13T22:30:00Z",
+          "verified_at": "2026-12-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-ristorazione-collettiva-fourteenth-july"
         }
@@ -4354,7 +4354,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
-    "source_hash": "977bb3467f4492b0747a67870c9ef1a27dd8466778b7d94118e257e20c30f4fa",
+    "source_hash": "c31a9e5a1152fc5022b00af9a9c20f42efcfda3edd1fa246b384072fc0f5156e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4752,9 +4752,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-05T10:00:00Z",
+              "extraction_timestamp": "2026-11-05T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-05T10:00:00Z",
+              "verified_at": "2026-11-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-05-ai-week-divisor"
             }
@@ -5152,10 +5152,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-31T15:00:00Z",
+            "extraction_timestamp": "2026-10-31T00:00:00Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-31T15:00:00Z",
+            "verified_at": "2026-10-31T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-10-31-ai-leave-termination"
           },
@@ -5182,7 +5182,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-31T17:00:00Z",
+            "extraction_timestamp": "2026-10-31T00:00:00Z",
             "verification_status": "unverified",
             "effective_from": "2018-02-08"
           },
@@ -5217,7 +5217,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-31T17:00:00Z",
+              "extraction_timestamp": "2026-10-31T00:00:00Z",
               "verification_status": "unverified",
               "effective_from": "2018-02-08"
             },
@@ -5297,7 +5297,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-31T17:00:00Z",
+              "extraction_timestamp": "2026-10-31T00:00:00Z",
               "verification_status": "unverified",
               "effective_from": "2018-02-08"
             },

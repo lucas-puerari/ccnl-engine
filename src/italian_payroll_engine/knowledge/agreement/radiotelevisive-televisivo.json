@@ -953,10 +953,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         },
@@ -2702,7 +2702,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
-    "source_hash": "4cd731fb1abbc56ca6db0b53e503d90b4774254907d1ec94fc99247aedec8f2c"
+    "source_hash": "e502d9465923a3a211318d668f2841cdf1ffcbc8aac716532637c88f22f124f1"
   },
   "work_rules": {
     "notice": {

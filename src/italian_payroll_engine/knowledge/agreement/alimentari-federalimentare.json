@@ -504,10 +504,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T20:00:00Z",
+            "extraction_timestamp": "2026-11-05T00:00:00Z",
             "effective_from": "2023-12-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T20:00:00Z",
+            "verified_at": "2026-11-05T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-05-ai-contractual-funds"
           }
@@ -557,10 +557,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T20:00:00Z",
+            "extraction_timestamp": "2026-11-05T00:00:00Z",
             "effective_from": "2023-12-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T20:00:00Z",
+            "verified_at": "2026-11-05T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-05-ai-contractual-funds"
           }
@@ -601,10 +601,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T20:00:00Z",
+            "extraction_timestamp": "2026-11-05T00:00:00Z",
             "effective_from": "2023-12-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T20:00:00Z",
+            "verified_at": "2026-11-05T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-05-ai-contractual-funds"
           }
@@ -650,10 +650,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T20:00:00Z",
+            "extraction_timestamp": "2026-11-05T00:00:00Z",
             "effective_from": "2023-12-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T20:00:00Z",
+            "verified_at": "2026-11-05T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-05-ai-contractual-funds"
           }
@@ -700,9 +700,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-07T22:30:00Z",
+            "extraction_timestamp": "2026-11-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-07T22:30:00Z",
+            "verified_at": "2026-11-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-07-ai-alimentari-federalimentare-bilateralita-ridotta"
           }
@@ -4527,7 +4527,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "0dc42ee1ba8bf2f1345d3cf7b3b02c38676153d46725bba813d701d3d668ea19",
+    "source_hash": "f7b3152147c30709a81ffe00e6f79d75f538cb7291d7667886f6756dac82d252",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7907,10 +7907,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -7963,10 +7963,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8014,10 +8014,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8064,10 +8064,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8115,10 +8115,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8165,10 +8165,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8216,10 +8216,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8266,10 +8266,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8317,10 +8317,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8367,10 +8367,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8418,10 +8418,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8468,10 +8468,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8519,10 +8519,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8569,10 +8569,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8620,10 +8620,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8670,10 +8670,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8721,10 +8721,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8771,10 +8771,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8822,10 +8822,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8872,10 +8872,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8923,10 +8923,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -8970,10 +8970,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -9021,10 +9021,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -9072,10 +9072,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -9124,10 +9124,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-13T19:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2023-12-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T19:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-alimentari-federalimentare-recheck"
             }
@@ -9364,9 +9364,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-07T22:30:00Z",
+              "extraction_timestamp": "2026-11-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-07T22:30:00Z",
+              "verified_at": "2026-11-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-07-ai-alimentari-federalimentare-zootecnici-day-shifts"
             }
@@ -15694,7 +15694,7 @@
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "extraction_timestamp": "2026-11-07T00:00:00Z",
             "effective_from": null,
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-11-08T09:00:00Z",
@@ -16511,7 +16511,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       },

@@ -967,10 +967,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-13T22:00:00Z",
+          "extraction_timestamp": "2026-12-13T00:00:00Z",
           "effective_from": "2024-06-05",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-13T22:00:00Z",
+          "verified_at": "2026-12-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-parental-fourteenth"
         }
@@ -997,10 +997,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-13T22:30:00Z",
+          "extraction_timestamp": "2026-12-13T00:00:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-13T22:30:00Z",
+          "verified_at": "2026-12-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-13-gpt-pubblici-esercizi-fipe-angem-fourteenth-july"
         }
@@ -1040,7 +1040,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "verified_by": "claude-opus-5-6",
           "verified_at": "2026-12-22T21:31:31Z",
           "verification_status": "verified",
@@ -1102,9 +1102,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T10:00:00Z",
+            "extraction_timestamp": "2026-12-18T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T10:00:00Z",
+            "verified_at": "2026-12-18T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-seasonal-business"
           }
@@ -2346,7 +2346,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -2375,7 +2375,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -2404,7 +2404,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -2433,7 +2433,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -2462,7 +2462,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -2495,7 +2495,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -2524,7 +2524,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -2553,7 +2553,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -2582,7 +2582,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -2611,7 +2611,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -2831,7 +2831,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -2860,7 +2860,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -2889,7 +2889,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -2918,7 +2918,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -2947,7 +2947,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -2980,7 +2980,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -3009,7 +3009,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -3038,7 +3038,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -3067,7 +3067,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -3096,7 +3096,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -3316,7 +3316,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -3345,7 +3345,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -3374,7 +3374,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -3403,7 +3403,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -3432,7 +3432,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -3465,7 +3465,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -3494,7 +3494,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -3523,7 +3523,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -3552,7 +3552,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -3581,7 +3581,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -3801,7 +3801,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -3830,7 +3830,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -3859,7 +3859,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -3888,7 +3888,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -3917,7 +3917,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -3950,7 +3950,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -3979,7 +3979,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -4008,7 +4008,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -4037,7 +4037,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -4066,7 +4066,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -4286,7 +4286,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -4315,7 +4315,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -4344,7 +4344,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -4373,7 +4373,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -4402,7 +4402,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -4435,7 +4435,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -4464,7 +4464,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -4493,7 +4493,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -4522,7 +4522,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -4551,7 +4551,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -4771,7 +4771,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -4800,7 +4800,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -4829,7 +4829,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -4858,7 +4858,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -4887,7 +4887,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -4920,7 +4920,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -4949,7 +4949,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -4978,7 +4978,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5007,7 +5007,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5036,7 +5036,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -5256,7 +5256,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5285,7 +5285,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5314,7 +5314,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5343,7 +5343,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5372,7 +5372,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -5405,7 +5405,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5434,7 +5434,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5463,7 +5463,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5492,7 +5492,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5521,7 +5521,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -5741,7 +5741,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5770,7 +5770,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5799,7 +5799,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5828,7 +5828,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5857,7 +5857,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -5890,7 +5890,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5919,7 +5919,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5948,7 +5948,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5977,7 +5977,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -6006,7 +6006,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -6265,7 +6265,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -6294,7 +6294,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -6323,7 +6323,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -6352,7 +6352,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -6381,7 +6381,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -6414,7 +6414,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -6443,7 +6443,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -6472,7 +6472,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -6501,7 +6501,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -6530,7 +6530,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -6789,7 +6789,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -6818,7 +6818,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -6847,7 +6847,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -6876,7 +6876,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -6905,7 +6905,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -6938,7 +6938,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -6967,7 +6967,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -6996,7 +6996,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -7025,7 +7025,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -7054,7 +7054,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T10:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -7294,10 +7294,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T09:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T09:00:00Z",
+          "verified_at": "2026-12-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75"
         }
@@ -7357,10 +7357,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T09:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T09:00:00Z",
+          "verified_at": "2026-12-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75"
         }
@@ -7421,10 +7421,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T09:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "effective_from": "2018-02-08",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T09:00:00Z",
+          "verified_at": "2026-12-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-apprenticeship-arts-74-75"
         }
@@ -7437,7 +7437,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
-    "source_hash": "96b6ee87c063db2b59a12df38330464f63793294028b801c0937ce0db9016ef3",
+    "source_hash": "8534c907b31098eff366b874237ab12de297475a1195e1615fc2ce4534326122",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7855,10 +7855,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T09:00:00Z",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
               "effective_from": "2018-02-08",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T09:00:00Z",
+              "verified_at": "2026-12-18T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-multiperiod-schedule"
             }
@@ -7885,7 +7885,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "verified_by": "claude-opus-5-6",
           "verified_at": "2026-12-22T19:58:22Z",
           "verification_status": "verified",
@@ -7912,7 +7912,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T10:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "verified_by": "claude-opus-5-6",
           "verified_at": "2026-12-22T19:58:22Z",
           "verification_status": "verified",
@@ -8076,9 +8076,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-05T10:00:00Z",
+              "extraction_timestamp": "2026-11-05T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-05T10:00:00Z",
+              "verified_at": "2026-11-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-05-ai-week-divisor"
             }
@@ -8395,10 +8395,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-31T15:00:00Z",
+            "extraction_timestamp": "2026-10-31T00:00:00Z",
             "effective_from": "2018-02-08",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-31T15:00:00Z",
+            "verified_at": "2026-10-31T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-10-31-ai-leave-termination"
           },
@@ -8950,10 +8950,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-19T09:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "effective_from": "2024-06-05",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-19T09:00:00Z",
+          "verified_at": "2026-12-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-19-ai-pubblici-esercizi-fipe-angem-parental-statutory"
         }
@@ -9092,9 +9092,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T10:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T10:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pubblici-esercizi-balneari-diurni"
                   }
@@ -9279,9 +9279,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T10:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T10:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pubblici-esercizi-balneari-diurni"
                   }
@@ -9400,10 +9400,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T10:30:00Z",
+                "extraction_timestamp": "2026-12-18T00:00:00Z",
                 "effective_from": "2018-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T10:30:00Z",
+                "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-18-ai"
               }
@@ -9433,10 +9433,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T10:30:00Z",
+                "extraction_timestamp": "2026-12-18T00:00:00Z",
                 "effective_from": "2019-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T10:30:00Z",
+                "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-18-ai"
               }
@@ -9466,10 +9466,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T10:30:00Z",
+                "extraction_timestamp": "2026-12-18T00:00:00Z",
                 "effective_from": "2020-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T10:30:00Z",
+                "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-18-ai"
               }
@@ -9499,10 +9499,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T10:30:00Z",
+                "extraction_timestamp": "2026-12-18T00:00:00Z",
                 "effective_from": "2021-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T10:30:00Z",
+                "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-18-ai"
               }
@@ -9537,10 +9537,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T14:00:00Z",
+                "extraction_timestamp": "2026-12-18T00:00:00Z",
                 "effective_from": "2018-02-08",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T14:00:00Z",
+                "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-18-ai"
               }

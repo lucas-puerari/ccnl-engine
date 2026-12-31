@@ -331,7 +331,7 @@
       "extraction": {
         "method": "ai",
         "model": "claude-opus-5-5",
-        "extraction_timestamp": "2026-12-02T14:00:00Z",
+        "extraction_timestamp": "2026-12-02T00:00:00Z",
         "effective_from": "2024-07-22",
         "verification_status": "unverified"
       },
@@ -1547,7 +1547,7 @@
             "model": "gpt-6-sol",
             "extraction_timestamp": "2026-12-16T08:32:57Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-16T20:30:00Z",
+            "verified_at": "2026-12-16T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-16-ai-turismo-confesercenti-notice",
             "effective_from": "2024-07-22"
@@ -1593,10 +1593,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T14:00:00Z",
+              "extraction_timestamp": "2026-12-24T00:00:00Z",
               "effective_from": "2024-07-22",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T14:00:00Z",
+              "verified_at": "2026-12-24T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-turismo-confesercenti-aster"
             }
@@ -1679,10 +1679,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T14:00:00Z",
+            "extraction_timestamp": "2026-12-24T00:00:00Z",
             "effective_from": "2018-02-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T14:00:00Z",
+            "verified_at": "2026-12-24T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-turismo-confesercenti-aster"
           }
@@ -1754,10 +1754,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -1784,10 +1784,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -1814,10 +1814,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -1844,10 +1844,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -1874,10 +1874,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -1930,7 +1930,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -1959,7 +1959,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -1988,7 +1988,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -2017,7 +2017,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -2046,7 +2046,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -2079,7 +2079,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -2108,7 +2108,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -2137,7 +2137,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -2166,7 +2166,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -2195,7 +2195,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -2228,10 +2228,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -2260,10 +2260,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -2292,10 +2292,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -2324,10 +2324,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -2356,10 +2356,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -2392,7 +2392,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -2421,7 +2421,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -2450,7 +2450,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -2479,7 +2479,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -2508,7 +2508,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -2541,7 +2541,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -2570,7 +2570,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -2599,7 +2599,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -2628,7 +2628,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -2657,7 +2657,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -2690,7 +2690,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -2719,7 +2719,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -2748,7 +2748,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -2777,7 +2777,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -2806,7 +2806,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -3325,10 +3325,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -3355,10 +3355,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -3385,10 +3385,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -3415,10 +3415,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -3445,10 +3445,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -3501,7 +3501,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -3530,7 +3530,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -3559,7 +3559,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -3588,7 +3588,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -3617,7 +3617,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -3650,7 +3650,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -3679,7 +3679,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -3708,7 +3708,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -3737,7 +3737,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -3766,7 +3766,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -3799,10 +3799,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -3831,10 +3831,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -3863,10 +3863,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -3895,10 +3895,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -3927,10 +3927,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -3963,7 +3963,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -3992,7 +3992,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -4021,7 +4021,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -4050,7 +4050,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -4079,7 +4079,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -4112,7 +4112,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -4141,7 +4141,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -4170,7 +4170,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -4199,7 +4199,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -4228,7 +4228,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -4261,7 +4261,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -4290,7 +4290,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -4319,7 +4319,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -4348,7 +4348,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -4377,7 +4377,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -4896,10 +4896,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -4926,10 +4926,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -4956,10 +4956,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -4986,10 +4986,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -5016,10 +5016,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -5072,7 +5072,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5101,7 +5101,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5130,7 +5130,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5159,7 +5159,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5188,7 +5188,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -5221,7 +5221,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5250,7 +5250,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5279,7 +5279,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5308,7 +5308,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5337,7 +5337,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -5370,10 +5370,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -5402,10 +5402,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -5434,10 +5434,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -5466,10 +5466,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -5498,10 +5498,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -5534,7 +5534,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5563,7 +5563,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5592,7 +5592,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5621,7 +5621,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5650,7 +5650,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -5683,7 +5683,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5712,7 +5712,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5741,7 +5741,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5770,7 +5770,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5799,7 +5799,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -5832,7 +5832,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -5861,7 +5861,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -5890,7 +5890,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -5919,7 +5919,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -5948,7 +5948,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -6467,10 +6467,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -6497,10 +6497,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -6527,10 +6527,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -6557,10 +6557,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -6587,10 +6587,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -6643,7 +6643,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -6672,7 +6672,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -6701,7 +6701,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -6730,7 +6730,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -6759,7 +6759,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -6792,7 +6792,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -6821,7 +6821,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -6850,7 +6850,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -6879,7 +6879,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -6908,7 +6908,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -6941,10 +6941,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -6973,10 +6973,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -7005,10 +7005,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -7037,10 +7037,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -7069,10 +7069,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -7105,7 +7105,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -7134,7 +7134,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -7163,7 +7163,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -7192,7 +7192,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -7221,7 +7221,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -7254,7 +7254,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -7283,7 +7283,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -7312,7 +7312,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -7341,7 +7341,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -7370,7 +7370,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -7403,7 +7403,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -7432,7 +7432,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -7461,7 +7461,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -7490,7 +7490,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -7519,7 +7519,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -8038,10 +8038,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -8068,10 +8068,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -8098,10 +8098,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -8128,10 +8128,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -8158,10 +8158,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -8214,7 +8214,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -8243,7 +8243,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -8272,7 +8272,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -8301,7 +8301,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -8330,7 +8330,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -8363,7 +8363,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -8392,7 +8392,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -8421,7 +8421,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -8450,7 +8450,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -8479,7 +8479,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -8512,10 +8512,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -8544,10 +8544,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -8576,10 +8576,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -8608,10 +8608,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -8640,10 +8640,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -8676,7 +8676,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -8705,7 +8705,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -8734,7 +8734,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -8763,7 +8763,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -8792,7 +8792,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -8825,7 +8825,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -8854,7 +8854,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -8883,7 +8883,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -8912,7 +8912,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -8941,7 +8941,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -8974,7 +8974,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -9003,7 +9003,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -9032,7 +9032,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -9061,7 +9061,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -9090,7 +9090,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -9609,10 +9609,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -9639,10 +9639,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -9669,10 +9669,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -9699,10 +9699,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -9729,10 +9729,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -9785,7 +9785,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -9814,7 +9814,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -9843,7 +9843,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -9872,7 +9872,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -9901,7 +9901,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -9934,7 +9934,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -9963,7 +9963,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -9992,7 +9992,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -10021,7 +10021,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -10050,7 +10050,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -10083,10 +10083,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -10115,10 +10115,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -10147,10 +10147,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -10179,10 +10179,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -10211,10 +10211,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -10247,7 +10247,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -10276,7 +10276,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -10305,7 +10305,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -10334,7 +10334,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -10363,7 +10363,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -10396,7 +10396,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -10425,7 +10425,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -10454,7 +10454,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -10483,7 +10483,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -10512,7 +10512,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -10545,7 +10545,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -10574,7 +10574,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -10603,7 +10603,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -10632,7 +10632,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -10661,7 +10661,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -11180,10 +11180,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -11210,10 +11210,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -11240,10 +11240,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -11270,10 +11270,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -11300,10 +11300,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -11356,7 +11356,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -11385,7 +11385,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -11414,7 +11414,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -11443,7 +11443,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -11472,7 +11472,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -11505,7 +11505,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -11534,7 +11534,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -11563,7 +11563,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -11592,7 +11592,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -11621,7 +11621,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -11654,10 +11654,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -11686,10 +11686,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -11718,10 +11718,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -11750,10 +11750,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -11782,10 +11782,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -11818,7 +11818,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -11847,7 +11847,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -11876,7 +11876,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -11905,7 +11905,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -11934,7 +11934,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -11967,7 +11967,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -11996,7 +11996,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -12025,7 +12025,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -12054,7 +12054,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -12083,7 +12083,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -12116,7 +12116,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -12145,7 +12145,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -12174,7 +12174,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -12203,7 +12203,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -12232,7 +12232,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -12751,10 +12751,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -12781,10 +12781,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -12811,10 +12811,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -12841,10 +12841,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -12871,10 +12871,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -12927,7 +12927,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -12956,7 +12956,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -12985,7 +12985,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -13014,7 +13014,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -13043,7 +13043,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -13076,7 +13076,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -13105,7 +13105,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -13134,7 +13134,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -13163,7 +13163,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -13192,7 +13192,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -13225,10 +13225,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -13257,10 +13257,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -13289,10 +13289,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -13321,10 +13321,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -13353,10 +13353,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -13389,7 +13389,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -13418,7 +13418,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -13447,7 +13447,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -13476,7 +13476,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -13505,7 +13505,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -13538,7 +13538,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -13567,7 +13567,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -13596,7 +13596,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -13625,7 +13625,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -13654,7 +13654,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -13687,7 +13687,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -13716,7 +13716,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -13745,7 +13745,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -13774,7 +13774,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -13803,7 +13803,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -14322,10 +14322,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -14352,10 +14352,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -14382,10 +14382,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -14412,10 +14412,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -14442,10 +14442,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -14498,7 +14498,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -14527,7 +14527,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -14556,7 +14556,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -14585,7 +14585,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -14614,7 +14614,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -14647,7 +14647,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -14676,7 +14676,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -14705,7 +14705,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -14734,7 +14734,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -14763,7 +14763,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -14796,10 +14796,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -14828,10 +14828,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -14860,10 +14860,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -14892,10 +14892,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -14924,10 +14924,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -14960,7 +14960,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -14989,7 +14989,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -15018,7 +15018,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -15047,7 +15047,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -15076,7 +15076,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -15109,7 +15109,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -15138,7 +15138,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -15167,7 +15167,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -15196,7 +15196,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -15225,7 +15225,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -15258,7 +15258,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -15287,7 +15287,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -15316,7 +15316,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -15345,7 +15345,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -15374,7 +15374,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -15893,10 +15893,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -15923,10 +15923,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -15953,10 +15953,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -15983,10 +15983,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -16013,10 +16013,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-turismo-confesercenti-double-read"
               }
@@ -16069,7 +16069,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -16098,7 +16098,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -16127,7 +16127,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -16156,7 +16156,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -16185,7 +16185,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -16218,7 +16218,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -16247,7 +16247,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -16276,7 +16276,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -16305,7 +16305,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -16334,7 +16334,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -16367,10 +16367,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -16399,10 +16399,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2025-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -16431,10 +16431,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2026-09-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -16463,10 +16463,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -16495,10 +16495,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-13T23:00:00Z",
+                  "extraction_timestamp": "2026-11-13T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-13T23:00:00Z",
+                  "verified_at": "2026-11-13T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-13-ai-turismo-confesercenti-ristorazione-collettiva"
                 }
@@ -16531,7 +16531,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -16560,7 +16560,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -16589,7 +16589,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -16618,7 +16618,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -16647,7 +16647,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -16680,7 +16680,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -16709,7 +16709,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -16738,7 +16738,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -16767,7 +16767,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -16796,7 +16796,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -16829,7 +16829,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-06-01",
                   "verification_status": "unverified"
                 }
@@ -16858,7 +16858,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-06-01",
                   "verification_status": "unverified"
                 }
@@ -16887,7 +16887,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-06-01",
                   "verification_status": "unverified"
                 }
@@ -16916,7 +16916,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-06-01",
                   "verification_status": "unverified"
                 }
@@ -16945,7 +16945,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T11:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-12-01",
                   "verification_status": "unverified"
                 }
@@ -17444,7 +17444,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=257",
-    "source_hash": "aac6185ce0c8ed5c3d4dd865ccf4ef425ea24037228199deb193e05be4683f9c",
+    "source_hash": "75f3afe3e67bf6a1b3bfbe6b4cb7e92449f5aa78a6282ceead6f6b0f4eace87c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -18728,7 +18728,7 @@
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-16T08:32:57Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T20:30:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-turismo-confesercenti-notice",
           "effective_from": "2024-07-22"

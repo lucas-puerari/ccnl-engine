@@ -486,10 +486,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2024-06-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         },
@@ -666,10 +666,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -696,10 +696,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -726,10 +726,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -756,10 +756,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-contoterzismo-caiagromec-corrections"
               }
@@ -1025,10 +1025,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1055,10 +1055,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1085,10 +1085,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1115,10 +1115,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-contoterzismo-caiagromec-corrections"
               }
@@ -1384,10 +1384,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1414,10 +1414,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1444,10 +1444,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1474,10 +1474,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-contoterzismo-caiagromec-corrections"
               }
@@ -1743,10 +1743,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1773,10 +1773,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1803,10 +1803,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -1833,10 +1833,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -2102,10 +2102,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -2132,10 +2132,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -2162,10 +2162,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -2192,10 +2192,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-contoterzismo-caiagromec-corrections"
               }
@@ -2461,10 +2461,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -2491,10 +2491,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -2521,10 +2521,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-contoterzismo-caiagromec-double-read"
               }
@@ -2551,10 +2551,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-contoterzismo-caiagromec-corrections"
               }
@@ -2799,7 +2799,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "8a0f27d337a29d5adda7ebc26d0ccb6f094598faf24c37c299d660e2d93b0f06",
+    "source_hash": "a50bee4fd8ad65304cf19772cd0ae1eb3883195480c9b5c92631c69bb399f226",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3842,9 +3842,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T15:40:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T15:40:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-contoterzismo-notice"
         }

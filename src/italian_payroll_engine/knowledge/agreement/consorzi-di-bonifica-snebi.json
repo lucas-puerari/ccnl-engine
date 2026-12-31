@@ -1282,7 +1282,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       },
@@ -1370,10 +1370,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -1400,10 +1400,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -1456,9 +1456,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -1485,9 +1485,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -1526,10 +1526,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -1556,10 +1556,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -1612,9 +1612,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -1641,9 +1641,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -1682,10 +1682,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -1712,10 +1712,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -1768,9 +1768,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -1797,9 +1797,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -1838,10 +1838,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -1868,10 +1868,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -1924,9 +1924,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -1953,9 +1953,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -1994,10 +1994,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2073,9 +2073,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2102,9 +2102,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2143,10 +2143,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2222,9 +2222,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2251,9 +2251,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2292,10 +2292,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2322,10 +2322,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2378,9 +2378,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2407,9 +2407,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2448,10 +2448,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2478,10 +2478,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2534,9 +2534,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2563,9 +2563,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2604,10 +2604,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2634,10 +2634,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2690,9 +2690,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2719,9 +2719,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2760,10 +2760,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2839,9 +2839,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2868,9 +2868,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -2909,10 +2909,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2939,10 +2939,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -2995,9 +2995,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3024,9 +3024,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3065,10 +3065,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3095,10 +3095,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3151,9 +3151,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3180,9 +3180,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3221,10 +3221,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3251,10 +3251,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3307,9 +3307,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3336,9 +3336,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3377,10 +3377,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3407,10 +3407,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3463,9 +3463,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3492,9 +3492,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3533,10 +3533,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3563,10 +3563,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3619,9 +3619,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3648,9 +3648,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3689,10 +3689,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3719,10 +3719,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3775,9 +3775,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3804,9 +3804,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3845,10 +3845,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -3924,9 +3924,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3953,9 +3953,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -3994,10 +3994,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4024,10 +4024,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4080,9 +4080,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4109,9 +4109,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4150,10 +4150,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4180,10 +4180,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4236,9 +4236,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4265,9 +4265,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4306,10 +4306,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4336,10 +4336,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4432,9 +4432,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4461,9 +4461,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4502,10 +4502,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4621,9 +4621,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4650,9 +4650,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4691,10 +4691,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4721,10 +4721,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4777,9 +4777,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4806,9 +4806,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4847,10 +4847,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4877,10 +4877,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -4933,9 +4933,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -4962,9 +4962,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -5003,10 +5003,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -5033,10 +5033,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -5129,9 +5129,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -5158,9 +5158,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -5199,10 +5199,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -5229,10 +5229,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
               }
@@ -5325,9 +5325,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -5354,9 +5354,9 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-08T00:00:00Z",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-08T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-cohort"
                   }
@@ -5374,7 +5374,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
-    "source_hash": "83a0a040b19abf2e3c569f8145f258fb5a767183cf455f3f7e677adeecbae6de",
+    "source_hash": "8589d9a4e7ce62fe31e6fc29cc1f637e3893e77ac42cc19548f1d9c634c39862",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5415,11 +5415,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           }
@@ -5457,11 +5457,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           }
@@ -5499,11 +5499,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           }
@@ -5541,11 +5541,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           }
@@ -5568,11 +5568,11 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T18:00:00Z",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
           "effective_from": "2025-01-01",
           "verification_status": "verified",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-29T18:30:00Z",
+          "verified_at": "2026-11-29T00:00:00Z",
           "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
         },
         "transformation": "Art. 65: 'La retribuzione mensile [...] è costituita dal minimo di stipendio base e dagli aumenti periodici': minimo and scatti over the monthly ordinary hours, 38 a week (art. 47) x 52 / 12 = 164.67."
@@ -5609,11 +5609,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           }
@@ -5649,11 +5649,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           },
@@ -5690,11 +5690,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           }
@@ -5730,11 +5730,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           },
@@ -5771,11 +5771,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           },
@@ -5812,11 +5812,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T18:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2025-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-29T18:30:00Z",
+              "verified_at": "2026-11-29T00:00:00Z",
               "review_id": "2026-11-29-ai-consorzi-di-bonifica-snebi-time-supplements"
             }
           }
@@ -5941,7 +5941,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-04T13:00:00Z",
+          "extraction_timestamp": "2026-11-04T00:00:00Z",
           "effective_from": "2025-05-21",
           "verification_status": "unverified"
         }
@@ -6005,7 +6005,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T19:00:00Z",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
           "effective_from": "2025-01-01",
           "verification_status": "unverified"
         },
@@ -6533,9 +6533,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T14:50:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T14:50:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-snebi-notice"
         }

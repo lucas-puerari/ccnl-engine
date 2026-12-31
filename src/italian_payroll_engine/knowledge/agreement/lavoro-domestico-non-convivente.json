@@ -3056,7 +3056,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
-    "source_hash": "af9f2e34937427764e73daf27bd351d68f32f9c95c9c2b3d624546d8d3de7f4a",
+    "source_hash": "90fb392e8837b2a68928b1313bb01394bc13f07bba97bffcb1648a38e21d2228",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },
@@ -3139,10 +3139,10 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-13T15:00:00Z",
+              "extraction_timestamp": "2026-12-13T00:00:00Z",
               "effective_from": "2025-11-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T15:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-lavoro-domestico-non-convivente-recheck"
             }
@@ -3185,7 +3185,7 @@
               "effective_from": "2025-11-01",
               "model": "claude-opus-5-5",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-13T15:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-13-gpt-lavoro-domestico-non-convivente-recheck"
             }

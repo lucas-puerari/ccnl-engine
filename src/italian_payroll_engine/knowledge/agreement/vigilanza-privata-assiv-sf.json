@@ -117,10 +117,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -147,10 +147,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -177,10 +177,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -207,10 +207,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -237,10 +237,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -267,10 +267,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -297,10 +297,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -327,10 +327,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -357,10 +357,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -415,10 +415,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -445,10 +445,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -475,10 +475,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -505,10 +505,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -535,10 +535,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -565,10 +565,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -595,10 +595,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -625,10 +625,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -655,10 +655,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -713,10 +713,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -743,10 +743,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -773,10 +773,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -803,10 +803,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -833,10 +833,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -863,10 +863,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -893,10 +893,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -923,10 +923,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -953,10 +953,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1011,10 +1011,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1041,10 +1041,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1071,10 +1071,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1101,10 +1101,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1131,10 +1131,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1161,10 +1161,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1191,10 +1191,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1221,10 +1221,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1251,10 +1251,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1309,10 +1309,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1339,10 +1339,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1369,10 +1369,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1399,10 +1399,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1429,10 +1429,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1459,10 +1459,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1489,10 +1489,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1519,10 +1519,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1549,10 +1549,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-vigilanza-privata-assiv-sf-dates"
               }
@@ -1728,9 +1728,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-06T12:00:00Z",
+          "extraction_timestamp": "2026-11-06T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-06T12:00:00Z",
+          "verified_at": "2026-11-06T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-06-ai-hv17-identity",
           "effective_from": "2023-06-01"
@@ -1856,7 +1856,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
-    "source_hash": "38d19eb9b323775a96c46efc18d07af01b2dfb7eb385deb12339f03cf02f7abe",
+    "source_hash": "e08d2c737f352aacd7c76ee64ff1e08fdb3cb225fe189364686d24c5e832b659",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

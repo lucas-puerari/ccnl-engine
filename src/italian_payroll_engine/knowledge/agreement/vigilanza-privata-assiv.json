@@ -3340,6 +3340,27 @@
           "The reading of 24 December of the quattordicesima listed the recheck of two rules and had read one: its link is gone, and both were read here."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-31-deepseek-tfr-base",
+        "date": "2026-12-31",
+        "reviewer": "deepseek-v4.1-flash-free",
+        "reviewer_kind": "ai",
+        "scope": "Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule. The quotes were compared with the text by a script.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "sources": [
+          {
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          }
+        ],
+        "findings": [
+          "Closed list (\"si devono computare esclusivamente i seguenti elementi\"), overtime named as left out: overtime and premiums do not count."
+        ],
+        "outcome": "confirmed"
       }
     ],
     "owner": "maintainer",
@@ -3563,7 +3584,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2023-06-01",
           "verification_status": "unverified"
         }
@@ -4574,10 +4595,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4605,10 +4626,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4636,10 +4657,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4667,10 +4688,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4698,10 +4719,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4729,10 +4750,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4804,10 +4825,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4835,10 +4856,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4866,10 +4887,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4897,10 +4918,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4928,10 +4949,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -4959,10 +4980,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5034,10 +5055,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5065,10 +5086,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5096,10 +5117,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5127,10 +5148,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5158,10 +5179,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5189,10 +5210,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5256,10 +5277,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5287,10 +5308,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5318,10 +5339,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5349,10 +5370,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5380,10 +5401,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5411,10 +5432,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5478,10 +5499,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5509,10 +5530,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5540,10 +5561,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5571,10 +5592,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5602,10 +5623,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5633,10 +5654,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5700,10 +5721,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5731,10 +5752,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5762,10 +5783,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5793,10 +5814,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5824,10 +5845,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5855,10 +5876,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5922,10 +5943,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5953,10 +5974,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -5984,10 +6005,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -6015,10 +6036,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -6046,10 +6067,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -6077,10 +6098,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-vigilanza-privata-assiv-double-read"
               }
@@ -6311,7 +6332,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "3918408eaa5ef47085688d826c7286498a08c28376e82c82a3581180b2c57e1a",
+    "source_hash": "64b2271522ba6c8557ae28d6cfa82f3ea1aac10051f96e2790590bc3f6afd487",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6487,7 +6508,7 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-11-08T03:00:00Z",
+              "extraction_timestamp": "2026-11-07T00:00:00Z",
               "effective_from": null,
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-11-08T09:00:00Z",
@@ -7630,7 +7651,7 @@
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "extraction_timestamp": "2026-11-07T00:00:00Z",
             "effective_from": null,
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-11-08T09:00:00Z",
@@ -8012,9 +8033,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-18T17:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-18T17:00:00Z",
+          "verified_at": "2026-12-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-18-ai-assiv-notice"
         }

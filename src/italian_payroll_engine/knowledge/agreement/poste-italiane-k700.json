@@ -710,10 +710,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2024-07-23",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -1107,10 +1107,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-23",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1138,10 +1138,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1169,10 +1169,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1200,10 +1200,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1231,10 +1231,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1322,10 +1322,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-23",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1353,10 +1353,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1384,10 +1384,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1415,10 +1415,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1446,10 +1446,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1537,10 +1537,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-23",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1568,10 +1568,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1599,10 +1599,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1630,10 +1630,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1661,10 +1661,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1752,10 +1752,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-23",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1783,10 +1783,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1814,10 +1814,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1845,10 +1845,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1876,10 +1876,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1967,10 +1967,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-23",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -1998,10 +1998,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2029,10 +2029,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2060,10 +2060,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2091,10 +2091,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2182,10 +2182,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-23",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2213,10 +2213,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2244,10 +2244,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2275,10 +2275,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2306,10 +2306,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2463,10 +2463,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-23",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2494,10 +2494,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2525,10 +2525,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2556,10 +2556,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-09-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2587,10 +2587,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:55:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:55:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-poste-italiane-k700-annual-read"
               }
@@ -2722,7 +2722,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "2fea7165871934b4478e76470e3323b93670d573cfa4deab528e489d6546af05",
+    "source_hash": "7b0a6682479b24a1a70e61d28491a068e79aea92da8e3ba9e7ea531ce384cb01",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -204,7 +204,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2025-07-01",
           "verification_status": "unverified"
         }
@@ -6603,7 +6603,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
-    "source_hash": "bdfcee8b375c785586908686ea420f87a4e3647c871427979b4a842b85e5603a",
+    "source_hash": "b485da99ddb95249de97c727972f062171e24a7ef4de1b3d3e9f6ae3c1f68840",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7721,7 +7721,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T12:00:00Z",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
           "effective_from": "2023-01-01",
           "verification_status": "unverified"
         },
@@ -7986,7 +7986,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T13:00:00Z",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
           "effective_from": "2025-01-01",
           "verification_status": "unverified"
         },
@@ -8529,9 +8529,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T20:40:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T20:40:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-energia-petrolio-notice"
         }

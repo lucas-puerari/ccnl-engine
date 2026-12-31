@@ -1027,10 +1027,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T20:30:00Z",
+            "extraction_timestamp": "2026-11-05T00:00:00Z",
             "effective_from": "2021-07-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T20:30:00Z",
+            "verified_at": "2026-11-05T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-05-ai-contractual-funds"
           }
@@ -2409,10 +2409,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T19:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "effective_from": "2021-07-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T19:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-multiservizi-anip-hardship"
           }
@@ -2764,9 +2764,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -2804,9 +2804,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -2844,9 +2844,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -2884,9 +2884,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -2924,9 +2924,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3285,9 +3285,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3325,9 +3325,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3365,9 +3365,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3405,9 +3405,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3445,9 +3445,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3799,9 +3799,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3839,9 +3839,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3879,9 +3879,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3919,9 +3919,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -3959,9 +3959,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4319,9 +4319,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4359,9 +4359,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4399,9 +4399,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4439,9 +4439,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4479,9 +4479,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4832,9 +4832,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4872,9 +4872,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4912,9 +4912,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4952,9 +4952,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -4992,9 +4992,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5352,9 +5352,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5392,9 +5392,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5432,9 +5432,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5472,9 +5472,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5512,9 +5512,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5870,9 +5870,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5910,9 +5910,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5950,9 +5950,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -5990,9 +5990,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6030,9 +6030,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6389,9 +6389,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6429,9 +6429,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6469,9 +6469,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6509,9 +6509,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6549,9 +6549,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6908,9 +6908,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6948,9 +6948,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -6988,9 +6988,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -7028,9 +7028,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -7068,9 +7068,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -7468,9 +7468,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -7508,9 +7508,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -7548,9 +7548,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -7588,9 +7588,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -7628,9 +7628,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -8028,7 +8028,7 @@
     "effective_from": "2021-07-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292",
-    "source_hash": "62daa18860b418c07c858f2d73747ce53a058dfe38356a3cda9e90153f3469e0",
+    "source_hash": "53d47aa6a0d3196ded5edffa19715f2804df5b43659ecb304517c11591ae1d84",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -8299,9 +8299,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -8344,9 +8344,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T15:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T15:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-multiservizi-anip-completeness"
             }
@@ -8959,9 +8959,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-05T16:00:00Z",
+              "extraction_timestamp": "2026-11-05T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-05T16:00:00Z",
+              "verified_at": "2026-11-05T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-05-ai-leave-week-days",
               "effective_from": "2021-06-01"
@@ -8991,9 +8991,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T17:00:00Z",
+            "extraction_timestamp": "2026-11-05T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T17:00:00Z",
+            "verified_at": "2026-11-05T00:00:00Z",
             "verification_status": "verified",
             "effective_from": "2021-06-01",
             "review_id": "2026-11-05-ai-leave"
@@ -9029,9 +9029,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-05T17:00:00Z",
+              "extraction_timestamp": "2026-11-05T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-05T17:00:00Z",
+              "verified_at": "2026-11-05T00:00:00Z",
               "verification_status": "verified",
               "effective_from": "2021-06-01",
               "review_id": "2026-11-05-ai-leave"
@@ -9062,7 +9062,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T17:00:00Z",
+            "extraction_timestamp": "2026-11-05T00:00:00Z",
             "verification_status": "unverified",
             "effective_from": "2021-06-01"
           },
@@ -10001,9 +10001,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-13T23:59:00Z",
+          "extraction_timestamp": "2026-12-13T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-13T23:59:00Z",
+          "verified_at": "2026-12-13T00:00:00Z",
           "verification_status": "verified",
           "effective_from": "2011-05-31",
           "review_id": "2026-12-13-ai-multiservizi-anip-notice"
@@ -10037,10 +10037,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T16:00:00Z",
+                "extraction_timestamp": "2026-12-18T00:00:00Z",
                 "effective_from": "2021-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T16:00:00Z",
+                "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-18-ai"
               },

@@ -1026,10 +1026,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1057,10 +1057,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1088,10 +1088,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1120,9 +1120,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:30:00Z",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:30:00Z",
+          "verified_at": "2026-11-14T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
         }
@@ -1156,10 +1156,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1187,10 +1187,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1218,10 +1218,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1250,9 +1250,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:30:00Z",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:30:00Z",
+          "verified_at": "2026-11-14T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
         }
@@ -1286,10 +1286,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1317,10 +1317,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1348,10 +1348,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1380,9 +1380,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:30:00Z",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:30:00Z",
+          "verified_at": "2026-11-14T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
         }
@@ -1416,10 +1416,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1447,10 +1447,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1478,10 +1478,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1510,9 +1510,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:30:00Z",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:30:00Z",
+          "verified_at": "2026-11-14T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
         }
@@ -1546,10 +1546,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1577,10 +1577,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1608,10 +1608,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1640,9 +1640,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:30:00Z",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:30:00Z",
+          "verified_at": "2026-11-14T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
         }
@@ -1676,10 +1676,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1707,10 +1707,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1738,10 +1738,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:30:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:30:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
               }
@@ -1770,9 +1770,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-15T00:30:00Z",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-15T00:30:00Z",
+          "verified_at": "2026-11-14T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-15-ai-funzioni-centrali-agencies"
         }
@@ -1835,7 +1835,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "e6560610c231007c087046df085fba2e0f2633c2ae724ff957ac6803f456b6d9",
+    "source_hash": "727a1b9c0f68b8a5e86cad99870eb450a971ed2def1afc1535395da5ae54a1bb",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
