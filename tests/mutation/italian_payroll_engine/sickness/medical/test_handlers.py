@@ -94,9 +94,14 @@ def test_full_day_cannot_be_deducted_twice() -> None:
     episode = SicknessEpisode("overlap", _DAY, _DAY)
     check_medical_visit_overlap((day,))
     check_medical_visit_overlap((hourly, episode))
+    earlier_hour = MedicalVisitEvent(date(2026, 3, 1), hours=Decimal(2))
     for other in (day, hourly, unpaid, episode):
-        with pytest.raises(InvalidInputError):
-            check_medical_visit_overlap((day, other))
+        with pytest.raises(InvalidInputError) as raised:
+            check_medical_visit_overlap((earlier_hour, day, other))
+        assert (raised.value.code, raised.value.field) == (
+            "invalid_input",
+            "MedicalVisitEvent.event_date",
+        )
 
 
 def test_ineligible_level_and_agreement_dont_gain_visit_pay() -> None:
