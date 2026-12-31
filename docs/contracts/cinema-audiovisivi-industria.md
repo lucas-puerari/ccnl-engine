@@ -8,7 +8,7 @@
 | **Codice CNEL** | G111 |
 | **Ultimo rinnovo** | 23 luglio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 19 su 75 |
+| **Clausole con risposta** | 19 su 76 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -56,6 +56,16 @@ Uno scatto ogni 24 mesi, al massimo 5.
 La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
 ??? note "Per il livello 2: professional level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional first period"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | 2 livelli sotto |
+
+??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional second period"
     | Dal mese | Al mese | Paga |
     |---:|---:|---|
     | 0 | fine | un livello sotto |
@@ -132,11 +142,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 64 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 68 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 34 | calcolata |
     | Malattia (3 clausole) | Art. 35 | calcolata, lettura da confermare |
+    | Malattia | Art. 35, Nota a verbale | calcolata, lettura da confermare |
     | Malattia | Art. 35, nota a verbale | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 1 clausola, 0 calcolate"
