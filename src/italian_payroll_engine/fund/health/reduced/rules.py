@@ -10,7 +10,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.compensation.proration.hourly.rules import hourly_ratio
 from italian_payroll_engine.employment.full_time.rules import is_vertical
 from italian_payroll_engine.types import present
 

@@ -15,7 +15,7 @@ import pytest
 from italian_payroll_engine import Employment
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.hourly.models import HourlyPay
-from italian_payroll_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.proration.hourly.rules import (
     hourly_ratio,
     selected_hourly_rate,
 )

@@ -19,8 +19,8 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.month.room.rules import absent_days, suspended_days
 from italian_payroll_engine.compensation.proration.rules import SUNDAY
-from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import day_of
-from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days.rules import day_of
+from italian_payroll_engine.compensation.sunday_holiday.coincidence.rules import (
     PATRON,
     patron_holiday,
 )

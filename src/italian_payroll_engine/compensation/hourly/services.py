@@ -18,14 +18,16 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.agreement.validity.rules import rule_scope
 from italian_payroll_engine.compensation.fixed_term.rules import overtime_hours
 from italian_payroll_engine.compensation.hourly.absorption.rules import absorbed_hours
-from italian_payroll_engine.compensation.hourly.base import (
+from italian_payroll_engine.compensation.hourly.base.rules import (
     overtime_worked_hours,
     percentage_base,
     percentage_due,
     percentage_hourly_base,
 )
 from italian_payroll_engine.compensation.hourly.models import PercentageSettlement
-from italian_payroll_engine.compensation.hourly.postings import percentage_postings
+from italian_payroll_engine.compensation.hourly.postings.services import (
+    percentage_postings,
+)
 from italian_payroll_engine.compensation.hourly.supplementary.rules import (
     supplementary_hours,
 )

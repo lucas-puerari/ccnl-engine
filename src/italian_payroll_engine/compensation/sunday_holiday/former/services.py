@@ -18,12 +18,12 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.month.room.rules import absent_days
 from italian_payroll_engine.agreement.validity.rules import rule_scope
-from italian_payroll_engine.compensation.hourly.base import (
+from italian_payroll_engine.compensation.hourly.base.rules import (
     eligible,
     hourly_elements,
     percentage_base,
 )
-from italian_payroll_engine.compensation.sunday_holiday.posting import (
+from italian_payroll_engine.compensation.sunday_holiday.posting.services import (
     SundayHoliday,
     posted,
 )

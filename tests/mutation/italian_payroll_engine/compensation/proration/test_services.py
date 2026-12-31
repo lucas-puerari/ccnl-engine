@@ -13,7 +13,7 @@ from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.compensation.proration.hourly import (
+from italian_payroll_engine.compensation.proration.hourly.models import (
     HOURS_UNKNOWN,
     PAID_BY_THE_HOUR,
 )
