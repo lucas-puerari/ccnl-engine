@@ -10,7 +10,7 @@ from pydantic import ValidationError
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.termination.notice.band.models import NoticeBand
-from italian_payroll_engine.termination.notice.service.steps import (
+from italian_payroll_engine.termination.notice.service.steps.rules import (
     AnnualNoticeSteps,
     stepped_notice,
 )

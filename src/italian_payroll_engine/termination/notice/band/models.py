@@ -13,7 +13,9 @@ from italian_payroll_engine.employment.period.inputs import (
     DismissalGround,
     TerminationCause,
 )
-from italian_payroll_engine.termination.notice.service.steps import AnnualNoticeSteps
+from italian_payroll_engine.termination.notice.service.steps.rules import (
+    AnnualNoticeSteps,
+)
 from italian_payroll_engine.termination.notice.types import NoticeStart
 
 __all__ = ["NoticeBand"]

@@ -28,7 +28,7 @@ from italian_payroll_engine.termination.notice.protection.rules import (
     probation_period,
     probation_role_unknown,
 )
-from italian_payroll_engine.termination.notice.service.qualification import (
+from italian_payroll_engine.termination.notice.service.qualification.rules import (
     former_service_unknown,
 )
 from italian_payroll_engine.termination.notice.service.rules import service_band

@@ -16,7 +16,7 @@ from italian_payroll_engine.termination.notice.band.models import NoticeBand
 from italian_payroll_engine.termination.notice.rules import NoticePeriod
 from italian_payroll_engine.termination.notice.selection import schedule_issue
 from italian_payroll_engine.termination.notice.services import NoticeTerms
-from italian_payroll_engine.termination.notice.week.pay import (
+from italian_payroll_engine.termination.notice.week.pay.rules import (
     pay_basis,
     scheduled_hours,
 )

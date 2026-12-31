@@ -17,7 +17,7 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
 )
 from italian_payroll_engine.inputs import WorkerCategory as Category
-from italian_payroll_engine.termination.notice.service.qualification import (
+from italian_payroll_engine.termination.notice.service.qualification.rules import (
     former_service_unknown,
     former_share,
     weighted_service,

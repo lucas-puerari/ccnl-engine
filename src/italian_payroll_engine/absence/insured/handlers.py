@@ -32,7 +32,7 @@ from italian_payroll_engine.absence.insured.holiday.rules import (
 )
 from italian_payroll_engine.absence.insured.injury.comporto.rules import injury_comporto
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from italian_payroll_engine.absence.insured.injury.payer import injury_payer
+from italian_payroll_engine.absence.insured.injury.payer.rules import injury_payer
 from italian_payroll_engine.absence.insured.injury_hourly import with_hourly_injury
 from italian_payroll_engine.absence.insured.injury_integration import (
     injury_issues,

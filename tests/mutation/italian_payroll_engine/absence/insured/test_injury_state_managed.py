@@ -13,7 +13,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
-from italian_payroll_engine.absence.insured.injury.payer import injury_payer
+from italian_payroll_engine.absence.insured.injury.payer.rules import injury_payer
 from italian_payroll_engine.absence.insured.injury_pay import injury_pay
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.models import InjuryRules

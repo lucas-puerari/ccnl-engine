@@ -40,7 +40,7 @@ from italian_payroll_engine.termination.notice.selection import (
     _issue,
     schedule_issue,
 )
-from italian_payroll_engine.termination.notice.week.pay import pay_basis
+from italian_payroll_engine.termination.notice.week.pay.rules import pay_basis
 from italian_payroll_engine.termination.notice.worker import resignation_period
 from italian_payroll_engine.types import present
 

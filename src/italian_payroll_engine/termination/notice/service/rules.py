@@ -25,11 +25,11 @@ from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.inputs import SeniorityFact
 from italian_payroll_engine.termination.notice.rules import add_months
-from italian_payroll_engine.termination.notice.service.qualification import (
+from italian_payroll_engine.termination.notice.service.qualification.rules import (
     former_share,
     weighted_service,
 )
-from italian_payroll_engine.termination.notice.service.steps import stepped_notice
+from italian_payroll_engine.termination.notice.service.steps.rules import stepped_notice
 from italian_payroll_engine.termination.notice.training.rules import extended, extension
 
 if TYPE_CHECKING:

@@ -54,7 +54,7 @@ from italian_payroll_engine.termination.notice.selection import (
     _unstated,
     schedule_issue,
 )
-from italian_payroll_engine.termination.notice.week.pay import pay_basis
+from italian_payroll_engine.termination.notice.week.pay.rules import pay_basis
 from italian_payroll_engine.termination.notice.week.rules import week_issues
 from italian_payroll_engine.termination.notice.worker import resignation_period
 from italian_payroll_engine.types import present
