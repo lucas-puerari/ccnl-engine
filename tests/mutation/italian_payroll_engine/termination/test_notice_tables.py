@@ -290,12 +290,17 @@ def test_the_second_batch_of_tables(
     assert (band.months, band.days) == (months, days)
 
 
-@pytest.mark.parametrize("slug", ["funzioni-centrali-aran", "funzioni-locali-aran"])
-def test_the_public_resignation_halves_the_middle_band(slug: str) -> None:
+@pytest.mark.parametrize(
+    ("slug", "term"),
+    [("funzioni-centrali-aran", (1, 15, 1)), ("funzioni-locali-aran", (3, 0, 2))],
+)
+def test_the_public_resignation_halves_the_middle_band(
+    slug: str, term: tuple[int, int, int]
+) -> None:
     """Both public agreements: half the three-month term of the dismissal."""
     band = _notice(slug).band("OPERATORI", _R, 61)
     assert band is not None
-    assert (band.months, band.days, band.notice_divisor) == (3, 0, 2)
+    assert (band.months, band.days, band.notice_divisor) == term
 
 
 def test_the_logistica_operai_levels_take_no_impiegato_band() -> None:

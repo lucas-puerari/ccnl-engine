@@ -11,11 +11,13 @@
         "section": "Art. 41"
       },
       "discriminant": "lateness",
-      "rule": "ccnl/sanita-privata-aiop-aris:absence_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules",
       "calculation": "absence_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement absence_deduction/lateness from Art. 41 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_ordinary_lateness_loses_only_the_hours_missed"
+      ],
+      "remediation": "Deduct only ordinary late hours; do not enter exceptional delays beyond the worker’s control as unpaid hours."
     },
     {
       "id": "absence_deduction_unpaid_absence",
@@ -26,11 +28,15 @@
         "section": "Art. 58"
       },
       "discriminant": "unpaid_absence",
-      "rule": "ccnl/sanita-privata-aiop-aris:absence_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules",
       "calculation": "absence_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement absence_deduction/unpaid_absence from Art. 58 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_daily_or_hourly_quota[full-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_daily_or_hourly_quota[two-hours]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_38_hour_divisor"
+      ],
+      "remediation": "Price a whole unpaid day by 26 and shorter absences by the distinct 36- and 38-hour quotas."
     },
     {
       "id": "annual_leave_donated_days",
@@ -45,7 +51,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement annual_leave/donated_days from Art. 33 and collect a variant-specific pytest node."
+      "remediation": "No donor-to-recipient leave ledger shown; prove that a transfer debits the donor without paying or duplicating the days."
     },
     {
       "id": "annual_leave_donation_receiver_max_30",
@@ -60,7 +66,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement annual_leave/donation_receiver_max_30 from Art. 33 and collect a variant-specific pytest node."
+      "remediation": "Need a recipient-year cap and return of unused shares; test that the thirty-first day is not transferred under the default rule."
     },
     {
       "id": "annual_leave_interrupted_expense_reimbursement",
@@ -75,7 +81,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement annual_leave/interrupted_expense_reimbursement from Art. 32 and collect a variant-specific pytest node."
+      "remediation": "No recall reimbursement test; separate documented return travel and prepaid unused costs from the ordinary holiday pay."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -90,7 +96,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement annual_leave/part_time_vertical from Art. 22 and collect a variant-specific pytest node."
+      "remediation": "The annual-day table is present, but not a tested vertical-day ratio; establish accrual before enabling the existing weekly-pattern switch."
     },
     {
       "id": "annual_leave_suppressed_holidays_four_days",
@@ -158,7 +164,7 @@
       "calculation": "apprenticeship",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement apprenticeship/paid_training from Art. 23 and collect a variant-specific pytest node."
+      "remediation": "Prove no deduction for in-shift training on the apprentice's reduced salary; do not use the out-of-shift training cash event."
     },
     {
       "id": "apprenticeship_second_stage_90_percent",
@@ -192,7 +198,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement base_salary/components from Art. 50 and collect a variant-specific pytest node."
+      "remediation": "An integrated example has not reconciled grade pay, frozen RIA, personal sums, extras, thirteenth and deferred TFR separately."
     },
     {
       "id": "base_salary_daily_hourly_divisors",
@@ -223,9 +229,11 @@
       "discriminant": "eadr_conglobated",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "EADR included in tabellari; collect direct inclusion test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_eadr_is_paid_inside_the_minimum"
+      ],
+      "remediation": "Pay EADR inside the July 2020 minimum, without adding a separate gross amount."
     },
     {
       "id": "base_salary_level_a",
@@ -255,9 +263,11 @@
       "discriminant": "level_a1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1506.44 for a full month at A1."
     },
     {
       "id": "base_salary_level_a2",
@@ -270,9 +280,11 @@
       "discriminant": "level_a2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1544.35 for a full month at A2."
     },
     {
       "id": "base_salary_level_a3",
@@ -285,9 +297,11 @@
       "discriminant": "level_a3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1566.67 for a full month at A3."
     },
     {
       "id": "base_salary_level_a4",
@@ -300,9 +314,11 @@
       "discriminant": "level_a4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[A4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1592.19 for a full month at A4."
     },
     {
       "id": "base_salary_level_b",
@@ -315,9 +331,11 @@
       "discriminant": "level_b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1579.86 for a full month at B."
     },
     {
       "id": "base_salary_level_b1",
@@ -330,9 +348,11 @@
       "discriminant": "level_b1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1624.54 for a full month at B1."
     },
     {
       "id": "base_salary_level_b2",
@@ -345,9 +365,11 @@
       "discriminant": "level_b2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1669.36 for a full month at B2."
     },
     {
       "id": "base_salary_level_b3",
@@ -360,9 +382,11 @@
       "discriminant": "level_b3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1697.76 for a full month at B3."
     },
     {
       "id": "base_salary_level_b4",
@@ -375,9 +399,11 @@
       "discriminant": "level_b4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[B4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1733.54 for a full month at B4."
     },
     {
       "id": "base_salary_level_c",
@@ -407,9 +433,11 @@
       "discriminant": "level_c1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1857.14 for a full month at C1."
     },
     {
       "id": "base_salary_level_c2",
@@ -422,9 +450,11 @@
       "discriminant": "level_c2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1921.25 for a full month at C2."
     },
     {
       "id": "base_salary_level_c3",
@@ -437,9 +467,11 @@
       "discriminant": "level_c3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 1984.10 for a full month at C3."
     },
     {
       "id": "base_salary_level_c4",
@@ -452,9 +484,11 @@
       "discriminant": "level_c4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[C4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2076.38 for a full month at C4."
     },
     {
       "id": "base_salary_level_d",
@@ -484,9 +518,11 @@
       "discriminant": "level_d1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2022.94 for a full month at D1."
     },
     {
       "id": "base_salary_level_d2",
@@ -499,9 +535,11 @@
       "discriminant": "level_d2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2084.77 for a full month at D2."
     },
     {
       "id": "base_salary_level_d3",
@@ -514,9 +552,11 @@
       "discriminant": "level_d3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2147.12 for a full month at D3."
     },
     {
       "id": "base_salary_level_d4",
@@ -529,9 +569,11 @@
       "discriminant": "level_d4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[D4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2209.98 for a full month at D4."
     },
     {
       "id": "base_salary_level_ds",
@@ -561,9 +603,11 @@
       "discriminant": "level_ds1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2180.26 for a full month at DS1."
     },
     {
       "id": "base_salary_level_ds2",
@@ -576,9 +620,11 @@
       "discriminant": "level_ds2",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS2].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS2]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2261.56 for a full month at DS2."
     },
     {
       "id": "base_salary_level_ds3",
@@ -591,9 +637,11 @@
       "discriminant": "level_ds3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS3].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS3]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2345.38 for a full month at DS3."
     },
     {
       "id": "base_salary_level_ds4",
@@ -606,9 +654,11 @@
       "discriminant": "level_ds4",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[DS4].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS4]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2418.05 for a full month at DS4."
     },
     {
       "id": "base_salary_level_e",
@@ -621,9 +671,11 @@
       "discriminant": "level_e",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2410.22 for a full month at E."
     },
     {
       "id": "base_salary_level_e1",
@@ -636,9 +688,11 @@
       "discriminant": "level_e1",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[E1].base_salary",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the cited bundle values against the clause and collect an exact variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E1]"
+      ],
+      "remediation": "Pay the Table 1 column D minimum of EUR 2936.33 for a full month at E1."
     },
     {
       "id": "base_salary_level_e2",
@@ -670,7 +724,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement base_salary/lower_duties_incapacity from Art. 17 and collect a variant-specific pytest node."
+      "remediation": "Need a tested old-grade pay guarantee after a documented incapacity reassignment, without paying twice for the new grade."
     },
     {
       "id": "base_salary_promotion_superminimum_absorption",
@@ -685,7 +739,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement base_salary/promotion_superminimum_absorption from Art. 49 and collect a variant-specific pytest node."
+      "remediation": "No promotion test demonstrates that the pay rise absorbs a superminimum and higher-duty supplement only up to the rise."
     },
     {
       "id": "base_salary_research_collaborator_comparator",
@@ -698,9 +752,9 @@
       "discriminant": "research_collaborator_comparator",
       "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/research_collaborator_comparator from Allegato 5 art. 24 and collect a variant-specific pytest node."
+      "remediation": "Annex 5 Art. 24 p. 130: “La natura autonoma del rapporto”; a comparator for contractor fees, not an employee salary grade."
     },
     {
       "id": "base_salary_table_one_all_levels",
@@ -713,9 +767,38 @@
       "discriminant": "table_one_all_levels",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].base_salary.periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "28 figures checked against page 104, but only five specific levels have collected text-value tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[A4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[B4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[C4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[D4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[DS4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_tabellare_in_a_full_month[E2]"
+      ],
+      "remediation": "Check all 28 annual scales against a full month of base salary at one thirteenth."
     },
     {
       "id": "board_lodging_meal_1_55",
@@ -730,7 +813,7 @@
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement board_lodging/meal_1_55 from Art. 68 and collect a variant-specific pytest node."
+      "remediation": "Existing voucher-share model is not a flat meal deduction; add a headcount of meals consumed and charge €1.55 each from net."
     },
     {
       "id": "board_lodging_monthly_lodging_46_48",
@@ -745,7 +828,7 @@
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement board_lodging/monthly_lodging_46_48 from Art. 68 and collect a variant-specific pytest node."
+      "remediation": "The domestic lodging benefit pays instead of withholding; need a declared occupancy charge of €46.48 in the net-pay service."
     },
     {
       "id": "board_lodging_research_collaborator_canteen",
@@ -758,9 +841,9 @@
       "discriminant": "research_collaborator_canteen",
       "rule": "ccnl/sanita-privata-aiop-aris:board_lodging",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement board_lodging/research_collaborator_canteen from Allegato 5 art. 31 and collect a variant-specific pytest node."
+      "remediation": "Annex 5 Art. 31 p. 132: “I Collaboratori possono accedere al servizio mensa”; facility access extends to contractors, not this employee payroll."
     },
     {
       "id": "bonus_pdr_annual_presence_450",
@@ -775,7 +858,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/annual_presence_450 from Art. 65 and collect a variant-specific pytest node."
+      "remediation": "No national July award tied to the previous July-June attendance; do not substitute a company target bonus for the €450 starting award."
     },
     {
       "id": "bonus_pdr_company",
@@ -790,7 +873,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/company from Art. 7 and collect a variant-specific pytest node."
+      "remediation": "No local award formula in the national clause; establish which declared company agreement or amount is the payroll input."
     },
     {
       "id": "bonus_pdr_presence_adjustment_15_day",
@@ -805,7 +888,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/presence_adjustment_15_day from Art. 65 and collect a variant-specific pytest node."
+      "remediation": "Needs a bounded award adjustment using the €15 rate around 258 eligible days, including the upper boundary at 267."
     },
     {
       "id": "bonus_pdr_protected_absences",
@@ -820,7 +903,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/protected_absences from Art. 65 and collect a variant-specific pytest node."
+      "remediation": "Need the six-day reference and protected day counters for the award, without treating qualifying leave as lost attendance."
     },
     {
       "id": "coordination_allowance_fixed_129_11_thirteen",
@@ -831,11 +914,13 @@
         "section": "Art. 62"
       },
       "discriminant": "fixed_129_11_thirteen",
-      "rule": "ccnl/sanita-privata-aiop-aris:coordination_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement coordination_allowance/fixed_129_11_thirteen from Art. 62 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_fixed_coordination_in_march_and_thirteenth"
+      ],
+      "remediation": "Pay €129.11 in thirteen runs on assigned coordination; include only the protected legacy assignment in TFR."
     },
     {
       "id": "coordination_allowance_variable_up_to_129_11",
@@ -850,7 +935,7 @@
       "calculation": "coordination_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement coordination_allowance/variable_up_to_129_11 from Art. 62 and collect a variant-specific pytest node."
+      "remediation": "Fixed coordination is now paid; the separate agreed variable amount still needs an appointment fact and contract-specific ceiling check."
     },
     {
       "id": "death_benefit_balance_of_month",
@@ -865,7 +950,7 @@
       "calculation": "death_benefit",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement death_benefit/balance_of_month from Art. 75 and collect a variant-specific pytest node."
+      "remediation": "Notice does not replace the Art. 75 balance-to-month-end benefit; need a separate survivor line after partial-month wages."
     },
     {
       "id": "disciplinary_deduction_fine_suspension",
@@ -880,7 +965,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement disciplinary_deduction/fine_suspension from Art. 42 and collect a variant-specific pytest node."
+      "remediation": "The fine and suspension inputs exist separately; verify the four-hour and ten-day bounds without treating a net fine as lost earnings."
     },
     {
       "id": "fixed_term_post_expiry_premium",
@@ -895,7 +980,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_term/post_expiry_premium from Art. 24(E) and collect a variant-specific pytest node."
+      "remediation": "No verified paid continuation band after the original term; separate the first window and the higher subsequent premium."
     },
     {
       "id": "higher_duties_non_prevalent_hours",
@@ -910,7 +995,7 @@
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement higher_duties/non_prevalent_hours from Art. 16 and collect a variant-specific pytest node."
+      "remediation": "Need a partial-duty oracle that applies the hourly grade difference rather than moving the whole day to the higher grade."
     },
     {
       "id": "higher_duties_temporary",
@@ -942,7 +1027,7 @@
       "calculation": "home_care_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement home_care_allowance/a_b_initial_2_58 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need declared home visits by day and the initial-classification bracket; generic monthly attendance can overpay days without visits."
     },
     {
       "id": "home_care_allowance_b2_to_ds_5_16",
@@ -957,7 +1042,7 @@
       "calculation": "home_care_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement home_care_allowance/b2_to_ds_5_16 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need a qualifying home-service day or fraction count for the upper bracket, preserving cumulation with other allowances."
     },
     {
       "id": "hour_bank_deposit_premium",
@@ -968,11 +1053,14 @@
         "section": "Art. 21"
       },
       "discriminant": "deposit_premium",
-      "rule": "ccnl/sanita-privata-aiop-aris:hour_bank",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bank_share",
       "calculation": "hour_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hour_bank/deposit_premium from Art. 21 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_bank_pays_the_full_premium_at_deposit[overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_bank_pays_the_full_premium_at_deposit[supplementary]"
+      ],
+      "remediation": "Pay the entire premium in the deposit month while putting only the worked hours into the bank."
     },
     {
       "id": "hour_bank_unused_balance",
@@ -983,11 +1071,14 @@
         "section": "Art. 21"
       },
       "discriminant": "unused_balance",
-      "rule": "ccnl/sanita-privata-aiop-aris:hour_bank",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.banked_overtime",
       "calculation": "hour_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hour_bank/unused_balance from Art. 21 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_june_pays_last_years_unused_bank_at_current_base[5-expected0]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_june_pays_last_years_unused_bank_at_current_base[6-expected1]"
+      ],
+      "remediation": "In June pay last year’s untaken bank hours at the current base, without a second premium."
     },
     {
       "id": "maternity_mandatory_80_percent",
@@ -1002,7 +1093,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement maternity/mandatory_80_percent from Art. 34(3) and collect a variant-specific pytest node."
+      "remediation": "Establish whether the entire contractual wage requires a floor above INPS before adding or ruling out a maternity supplement."
     },
     {
       "id": "night_work_ordinary_2_74_hour",
@@ -1120,7 +1211,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement overtime/part_time_vertical from Art. 22 and collect a variant-specific pytest node."
+      "remediation": "Ordinary rates exist, but no vertical-only 50-hour cap or proof that overtime was on a scheduled workday."
     },
     {
       "id": "overtime_planned_multieweek_exemption",
@@ -1135,7 +1226,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement overtime/planned_multieweek_exemption from Art. 18 and collect a variant-specific pytest node."
+      "remediation": "Need a declared authorised averaging schedule so a longer planned week is not mistaken for cash overtime."
     },
     {
       "id": "overtime_telework_requested",
@@ -1146,11 +1237,13 @@
         "section": "Art. 28"
       },
       "discriminant": "telework_requested",
-      "rule": "ccnl/sanita-privata-aiop-aris:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/telework_requested from Art. 28 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_teleworker_requested_overtime_uses_the_ordinary_premium"
+      ],
+      "remediation": "Use the actual overtime bands for employer-requested extra work; Art. 28’s reference to Art. 60 cannot supply an overtime rate."
     },
     {
       "id": "paid_leave_bereavement_five_days",
@@ -1165,7 +1258,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/bereavement_five_days from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Test the five-calendar-day permission and when working the date of death shifts the start; preserve monthly pay and leave balances."
     },
     {
       "id": "paid_leave_disability_accruals",
@@ -1176,11 +1269,13 @@
         "section": "Art. 34(4)"
       },
       "discriminant": "disability_accruals",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/absence/insured/permit/handlers.py",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/disability_accruals from Art. 34(4) and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_disability_permits_keep_ferie_and_the_thirteenth_accrual"
+      ],
+      "remediation": "Keep the ordinary ferie and thirteenth accruals when statutory disability permits replace the days’ pay."
     },
     {
       "id": "paid_leave_marriage_15_days",
@@ -1195,7 +1290,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/marriage_15_days from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Need the 15 calendar days within 45 days of marriage tied to the applicable payer and employer wage protection."
     },
     {
       "id": "paid_leave_medical_exam",
@@ -1210,7 +1305,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/medical_exam from Art. 13 and collect a variant-specific pytest node."
+      "remediation": "Medical suitability checks during work need a paid permission when shifts prevent off-duty attendance; no dedicated month case."
     },
     {
       "id": "paid_leave_medical_visits_12_hours",
@@ -1225,7 +1320,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/medical_visits_12_hours from Art. 34(8) and collect a variant-specific pytest node."
+      "remediation": "Need the CUP qualification, two occasions and part-time ceiling before proving the paid medical-visit permission."
     },
     {
       "id": "paid_leave_personal_family_18_hours",
@@ -1240,7 +1335,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/personal_family_18_hours from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "A discretionary personal permission needs an approved hour count and an 18-hour annual guard, not an unpaid absence."
     },
     {
       "id": "paid_leave_radiology_15_days",
@@ -1255,7 +1350,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/radiology_15_days from Art. 61 and collect a variant-specific pytest node."
+      "remediation": "Radiation premium is separate; verify 15 consecutive paid calendar days without spending ordinary ferie."
     },
     {
       "id": "paid_leave_residence_permit_one_day",
@@ -1270,7 +1365,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/residence_permit_one_day from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Need a worker-specific authorised renewal appointment with travel time, limited to one working day rather than paid as mileage."
     },
     {
       "id": "paid_leave_safety_representative_hours",
@@ -1285,7 +1380,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/safety_representative_hours from Art. 45 and collect a variant-specific pytest node."
+      "remediation": "Validate the paid representative hours by site size; they are not the separate training hours."
     },
     {
       "id": "paid_leave_serious_family_illness_three_days",
@@ -1300,7 +1395,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/serious_family_illness_three_days from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Check whether the referral leaves any contractual difference from the statutory three days; remove the row only if exclusively statutory."
     },
     {
       "id": "paid_leave_study_exams",
@@ -1315,7 +1410,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/study_exams from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Need a stated qualifying exam day and unchanged gross; do not consume the shared course-training pool for exam-day permission."
     },
     {
       "id": "paid_leave_training_fund_12_hours",
@@ -1328,9 +1423,9 @@
       "discriminant": "training_fund_12_hours",
       "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/training_fund_12_hours from Art. 37 and collect a variant-specific pytest node."
+      "remediation": "Art. 37 p. 51 “12 ore annue per ciascun lavoratore”: contributions size a shared site training-time pool, not personal pay or individual cashable accrual."
     },
     {
       "id": "paid_leave_union_assembly_15_hours",
@@ -1345,7 +1440,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_assembly_15_hours from Art. 78 and collect a variant-specific pytest node."
+      "remediation": "Pay normal wages for approved assembly time; distinguish the ten-hour and five-hour convenor shares before testing the ceiling."
     },
     {
       "id": "paid_leave_union_leaders_12_hours_month",
@@ -1360,7 +1455,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_leaders_12_hours_month from Art. 79 and collect a variant-specific pytest node."
+      "remediation": "No scenario enforces a monthly, non-bankable permission per eligible union office holder."
     },
     {
       "id": "paid_leave_violence_protection_90_days",
@@ -1375,7 +1470,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/violence_protection_90_days from Art. 34(6) and collect a variant-specific pytest node."
+      "remediation": "Resolve the maternity cross-reference against the INPS benefit and preserve seniority, ferie and extra-month accruals."
     },
     {
       "id": "paid_training_mandatory_hours",
@@ -1386,11 +1481,13 @@
         "section": "Art. 37"
       },
       "discriminant": "mandatory_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_training",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.paid_training",
       "calculation": "paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_training/mandatory_hours from Art. 37 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_extra_training_hours_elected_in_cash"
+      ],
+      "remediation": "Pay one Art. 58 hourly quota for each employer-required hour elected in cash and not covered by the Fund."
     },
     {
       "id": "paid_training_rls_additional_hours",
@@ -1405,7 +1502,7 @@
       "calculation": "paid_training",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_training/rls_additional_hours from Art. 45 and collect a variant-specific pytest node."
+      "remediation": "No case separates representative training time from the separate paid representative-duty allotment."
     },
     {
       "id": "parental_leave_hourly_use",
@@ -1416,11 +1513,13 @@
         "section": "Art. 34(3)"
       },
       "discriminant": "hourly_use",
-      "rule": "ccnl/sanita-privata-aiop-aris:parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental_leave/hourly_use from Art. 34(3) and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_two_half_daily_parental_absences"
+      ],
+      "remediation": "Use each half of the stated prior-month average day and price two half-days as one INPS day."
     },
     {
       "id": "parental_leave_optional_30_percent",
@@ -1435,7 +1534,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement parental_leave/optional_30_percent from Art. 34(3) and collect a variant-specific pytest node."
+      "remediation": "The hourly case proves mode of use only; the daily case still needs the contractual wage base versus current INPS rate reconciled."
     },
     {
       "id": "part_time_elastic_variation",
@@ -1446,11 +1545,14 @@
         "section": "Art. 22"
       },
       "discriminant": "elastic_variation",
-      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/elastic_variation from Art. 22 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[placement]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[increase]"
+      ],
+      "remediation": "Pay 15% for the affected scheduled hours and 115% for hours added at the employer’s request; warn above 200 hours on increases."
     },
     {
       "id": "part_time_prorated_pay",
@@ -1461,11 +1563,13 @@
         "section": "Art. 22"
       },
       "discriminant": "prorated_pay",
-      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "rule": "src/italian_payroll_engine/employment/fact/inputs.py#WeeklyHours",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/prorated_pay from Art. 22 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_ordinary_half_time_salary"
+      ],
+      "remediation": "Apply the worked weekly fraction to the ordinary full-time salary."
     },
     {
       "id": "part_time_vertical_daily_allowances",
@@ -1476,11 +1580,13 @@
         "section": "Art. 22"
       },
       "discriminant": "vertical_daily_allowances",
-      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/vertical_daily_allowances from Art. 22 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_vertical_full_night_shift_gets_the_whole_premium"
+      ],
+      "remediation": "Pay shift-related amounts on the full declared shift; do not multiply them again by the vertical part-time ratio."
     },
     {
       "id": "personal_allowance_legacy_c_to_d_transitions",
@@ -1495,7 +1601,7 @@
       "calculation": "personal_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement personal_allowance/legacy_c_to_d_transitions from Tabella 2 and collect a variant-specific pytest node."
+      "remediation": "Prove the historic Table 2 carried amount by old and new positions; a simple present-level allowance would overpay new hires."
     },
     {
       "id": "personal_allowance_legacy_health_professions",
@@ -1510,7 +1616,7 @@
       "calculation": "personal_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement personal_allowance/legacy_health_professions from Art. 51 and collect a variant-specific pytest node."
+      "remediation": "Need documented service in the legacy cohort and recalculation by the destination grade on a later move."
     },
     {
       "id": "probation_pay_accrued_entitlements",
@@ -1525,7 +1631,7 @@
       "calculation": "probation_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement probation_pay/accrued_entitlements from Art. 14 and collect a variant-specific pytest node."
+      "remediation": "Ordinary monthly salary and notice exist; a probation-end case must also pay accrued ferie, thirteenth and TFR."
     },
     {
       "id": "professional_allowance_e1_coadjutor_5438_29",
@@ -1536,11 +1642,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e1_coadjutor_5438_29",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e1_coadjutor_5438_29 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[coadjutor]"
+      ],
+      "remediation": "Pay a qualifying E1 coadjutor €453.19 a month unless the classified hospital bracket applies."
     },
     {
       "id": "professional_allowance_e1_coadjutor_hospital_7194_24",
@@ -1551,11 +1659,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e1_coadjutor_hospital_7194_24",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e1_coadjutor_hospital_7194_24 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[hospital-coadjutor]"
+      ],
+      "remediation": "Use €599.52 per regular month for E1 coadjutors in the listed classified institutions."
     },
     {
       "id": "professional_allowance_e1_e2_office_5877_28",
@@ -1566,11 +1676,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e1_e2_office_5877_28",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e1_e2_office_5877_28 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[senior-office]"
+      ],
+      "remediation": "Price the qualifying E1/E2 office head or deputy director at €489.77 per regular month."
     },
     {
       "id": "professional_allowance_e2_director_4141_98",
@@ -1581,11 +1693,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e2_director_4141_98",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e2_director_4141_98 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[midsize-director]"
+      ],
+      "remediation": "Assign €345.17 monthly to an E2 administrative director of a 251 to 500 bed facility outside the higher bracket."
     },
     {
       "id": "professional_allowance_e2_director_6765_58",
@@ -1596,11 +1710,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e2_director_6765_58",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e2_director_6765_58 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[large-director]"
+      ],
+      "remediation": "Assign €563.80 monthly to an E2 director of a classified facility or a facility above 500 beds."
     },
     {
       "id": "professional_allowance_e2_scientific_director_7571_26",
@@ -1611,11 +1727,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e2_scientific_director_7571_26",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e2_scientific_director_7571_26 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-director]"
+      ],
+      "remediation": "Pay the E2 scientific director €630.94 in each ordinary month."
     },
     {
       "id": "professional_allowance_e_assistant_4018_03",
@@ -1626,11 +1744,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e_assistant_4018_03",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e_assistant_4018_03 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant]"
+      ],
+      "remediation": "Use the €334.84 monthly scientific assistant rate before five years of credited service."
     },
     {
       "id": "professional_allowance_e_assistant_senior_4901_17",
@@ -1641,11 +1761,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e_assistant_senior_4901_17",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e_assistant_senior_4901_17 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant-five-years]"
+      ],
+      "remediation": "Replace the assistant starting rate with €408.43 from five credited years."
     },
     {
       "id": "professional_allowance_e_e1_administrative_2003_85",
@@ -1656,11 +1778,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e_e1_administrative_2003_85",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e_e1_administrative_2003_85 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[admin-lead]"
+      ],
+      "remediation": "Pay €166.99 to the qualifying administrative lead at E or E1 before five years."
     },
     {
       "id": "professional_allowance_e_e1_administrative_senior_2871_50",
@@ -1671,11 +1795,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e_e1_administrative_senior_2871_50",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e_e1_administrative_senior_2871_50 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[admin-lead-five-years]"
+      ],
+      "remediation": "Move the qualifying administrative lead to €239.29 monthly at five credited years."
     },
     {
       "id": "professional_allowance_rehab_center_director_e1_5438_29",
@@ -1686,11 +1812,13 @@
         "section": "Allegato 6"
       },
       "discriminant": "rehab_center_director_e1_5438_29",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/rehab_center_director_e1_5438_29 from Allegato 6 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[rehab-director]"
+      ],
+      "remediation": "Add €453.19 in regular months for the E1 director of the full-service rehabilitation centre."
     },
     {
       "id": "risk_allowance_radiation_1239_50_year",
@@ -1722,7 +1850,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/apprentice_exclusion from Art. 23(14) and collect a variant-specific pytest node."
+      "remediation": "No post-training scenario removes training service from the contractual seniority counter without changing statutory balances."
     },
     {
       "id": "seniority_b1_impiegato_cuoco_five_years",
@@ -1737,7 +1865,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/b1_impiegato_cuoco_five_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need exact role and tenure basis for the B-to-B1 move of office order staff or cooks and a threshold-month payroll."
     },
     {
       "id": "seniority_b4_educator_five_years",
@@ -1752,7 +1880,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/b4_educator_five_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No tested B4 advance for a qualifying educator after five years in the stated position."
     },
     {
       "id": "seniority_c1_administrative_five_years",
@@ -1767,7 +1895,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/c1_administrative_five_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need a C1 advancement trigger for the eligible administrative profile, without advancing every C employee."
     },
     {
       "id": "seniority_c_educator_15_years",
@@ -1782,7 +1910,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/c_educator_15_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Verify which educator history counts toward C after 15 years and test both sides of the qualifying date."
     },
     {
       "id": "seniority_d1_educator_post_2018",
@@ -1797,7 +1925,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d1_educator_post_2018 from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No eligible-service calculation cuts off pre-2018 service for this educator route to D1."
     },
     {
       "id": "seniority_d1_legacy_pre_2005_weight",
@@ -1812,7 +1940,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d1_legacy_pre_2005_weight from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need the old AIOP/ARIS cohorts and weighted prior service before computing the D1 threshold."
     },
     {
       "id": "seniority_d1_reduced_15_years",
@@ -1827,7 +1955,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d1_reduced_15_years from Art. 48 and collect a variant-specific pytest node."
+      "remediation": "No tested D1 threshold at 15 years of matching qualification in the same entity or group."
     },
     {
       "id": "seniority_d2_d3_reduced_thresholds",
@@ -1842,7 +1970,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d2_d3_reduced_thresholds from Art. 48 and collect a variant-specific pytest node."
+      "remediation": "Need separate D2/D3 threshold scenarios at 20 and 25 credited years, not universal seniority increases."
     },
     {
       "id": "seniority_d2_professional_progression",
@@ -1857,7 +1985,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d2_professional_progression from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Match the Art. 52 D2 eligible professional routes to the Art. 48 thresholds before pricing the level change."
     },
     {
       "id": "seniority_d3_professional_progression",
@@ -1872,7 +2000,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d3_professional_progression from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Match the D3 professional routes separately from its experimental threshold and seniority cohorts."
     },
     {
       "id": "seniority_ds1_20_years",
@@ -1887,7 +2015,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/ds1_20_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No role-filtered DS-to-DS1 payment at 20 years of service in the specified grade lineage."
     },
     {
       "id": "seniority_ds2_25_years",
@@ -1902,7 +2030,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/ds2_25_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No collected DS2 threshold month at 25 qualifying years; show the prior DS1 pay beside it."
     },
     {
       "id": "seniority_ds3_30_years",
@@ -1917,7 +2045,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/ds3_30_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No DS3 test at 30 qualifying years; compare the DS2 amount immediately before the move."
     },
     {
       "id": "seniority_frozen_1993_ria",
@@ -1928,11 +2056,13 @@
         "section": "Art. 56"
       },
       "discriminant": "frozen_1993_ria",
-      "rule": "ccnl/sanita-privata-aiop-aris:seniority",
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seniority/frozen_1993_ria from Art. 56 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_frozen_ria_is_the_held_amount_not_a_new_increment"
+      ],
+      "remediation": "Carry the worker-record balance from 31 December 1993 as a non-absorbable RIA element, without inferring an increment."
     },
     {
       "id": "shift_allowance_three_shift_4_50",
@@ -1982,7 +2112,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle has ordinary 540 days and test covers 540 only, but not exceptional 600 on prolonged inpatient recurrence or unpaid 90 days thereafter; add these inputs and test."
+      "remediation": "Ordinary 540 is tested; need same-illness prolonged hospital recurrence for 600 and the optional unpaid protection to 690."
     },
     {
       "id": "sickness_first_365_days_full_pay",
@@ -2014,7 +2144,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sickness/lifesaving_full_pay from Art. 43 and collect a variant-specific pytest node."
+      "remediation": "Need therapy and qualifying after-effect dates outside comporto, paid at the full Art. 58 wage even beyond the ordinary limit."
     },
     {
       "id": "specific_allowance_administrative_87_79",
@@ -2025,11 +2155,13 @@
         "section": "Art. 63"
       },
       "discriminant": "administrative_87_79",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/administrative_87_79 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-office]"
+      ],
+      "remediation": "Pay €7.32 over 12 months to eligible D2/D4/DS4 administrative, systems or rehabilitation profiles."
     },
     {
       "id": "specific_allowance_c_nursing_516_45",
@@ -2040,11 +2172,13 @@
         "section": "Art. 63"
       },
       "discriminant": "c_nursing_516_45",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/c_nursing_516_45 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-c-care]"
+      ],
+      "remediation": "Pay €43.04 monthly in regular runs to the listed care profiles at C through C4."
     },
     {
       "id": "specific_allowance_d1_d4_legacy_midwife_1239_50",
@@ -2055,11 +2189,13 @@
         "section": "Art. 63"
       },
       "discriminant": "d1_d4_legacy_midwife_1239_50",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/d1_d4_legacy_midwife_1239_50 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[legacy-midwife]"
+      ],
+      "remediation": "Pay €103.29 a month at D1 to D4 after eight years for a midwife in the protected signing cohort."
     },
     {
       "id": "specific_allowance_d_nursing_428_66",
@@ -2070,11 +2206,13 @@
         "section": "Art. 63"
       },
       "discriminant": "d_nursing_428_66",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/d_nursing_428_66 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-d-care]"
+      ],
+      "remediation": "Pay €35.72 in regular runs for the listed nursing, health assistant and newer midwife profiles at D."
     },
     {
       "id": "specific_allowance_ds_nursing_428_66",
@@ -2085,11 +2223,13 @@
         "section": "Art. 63"
       },
       "discriminant": "ds_nursing_428_66",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/ds_nursing_428_66 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-ds-lead]"
+      ],
+      "remediation": "Add €35.72 per regular month for nursing and midwifery leadership at DS, DS1 or DS2."
     },
     {
       "id": "sunday_holiday_holiday_half_shift_8_91",
@@ -2138,7 +2278,7 @@
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Holiday premium computed, but test for holiday without rest returns provisional: implement payment of hourly wage when compensatory rest is not provided within four months and collect test."
+      "remediation": "Holiday premium exists, but delayed rest or hourly payment after four months needs a due-date and no-duplicate-payment case."
     },
     {
       "id": "sunday_holiday_sunday_shift",
@@ -2167,11 +2307,13 @@
         "section": "Art. 22"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/sanita-privata-aiop-aris:supplementary_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands",
       "calculation": "supplementary_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement supplementary_work/part_time from Art. 22 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[supplementary]"
+      ],
+      "remediation": "Pay declared supplemental hours at 115% of the Art. 58 hourly pay, with the 120-hour annual notice."
     },
     {
       "id": "suspension_pay_cautionary_half_salary",
@@ -2186,7 +2328,7 @@
       "calculation": "suspension_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement suspension_pay/cautionary_half_salary from Art. 42 and collect a variant-specific pytest node."
+      "remediation": "Need a cautionary suspension classification distinct from discipline, with stated award and a half-salary ceiling."
     },
     {
       "id": "telework_expenses_phone_costs",
@@ -2201,7 +2343,7 @@
       "calculation": "telework_expenses",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement telework_expenses/phone_costs from Art. 28 and collect a variant-specific pytest node."
+      "remediation": "Need the bill reimbursement path rather than paid hours; a dedicated employer line creates no worker repayment."
     },
     {
       "id": "termination_compensation_research_precedence_breach_30_days",
@@ -2214,9 +2356,9 @@
       "discriminant": "research_precedence_breach_30_days",
       "rule": "ccnl/sanita-privata-aiop-aris:termination_compensation",
       "calculation": "termination_compensation",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_compensation/research_precedence_breach_30_days from Allegato 5 art. 29 and collect a variant-specific pytest node."
+      "remediation": "Annex 5 Art. 29 p. 132: “una penale”; a client’s breach of a collaborator’s priority right, not an employee earning."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -2227,11 +2369,13 @@
         "section": "Art. 23(15)"
       },
       "discriminant": "apprentice_end",
-      "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.notice.apprentice_end_days",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/apprentice_end from Art. 23(15) and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_notice_at_withdrawal_from_completed_apprenticeship"
+      ],
+      "remediation": "Give 15 calendar days from training completion when either party withdraws, with pay in lieu for days not worked."
     },
     {
       "id": "termination_notice_fixed_term_prorated",
@@ -2242,11 +2386,14 @@
         "section": "Art. 72"
       },
       "discriminant": "fixed_term_prorated",
-      "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.notice.fixed_term_contract_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/fixed_term_prorated from Art. 72 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_fixed_term_notice_counts_contracted_days[four-blocks]",
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_fixed_term_notice_counts_contracted_days[over-one-year]"
+      ],
+      "remediation": "Use one day per 15 contracted days, with the cap of 30 for a term beyond one year."
     },
     {
       "id": "termination_notice_permanent_thirty_days",
@@ -2278,9 +2425,9 @@
       "discriminant": "research_collaborator_30_days",
       "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_notice/research_collaborator_30_days from Allegato 5 art. 23 and collect a variant-specific pytest node."
+      "remediation": "Annex 5 Art. 23 p. 130: “il recesso al Collaboratore”; the client’s early exit from a research engagement, not payroll notice."
     },
     {
       "id": "termination_tfr_included_pay_components",
@@ -2295,22 +2442,7 @@
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Test exercises radiation and on-call entering TFR only; all art. 73 components (bonus, coordination, professional, specific, notice) need implementation and tests."
-    },
-    {
-      "id": "termination_tfr_post_1982_statutory_and_base",
-      "institute": "termination_tfr",
-      "variant": "post_1982_statutory_and_base",
-      "source": {
-        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
-        "section": "Art. 73"
-      },
-      "discriminant": "post_1982_statutory_and_base",
-      "rule": "ccnl/sanita-privata-aiop-aris:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_tfr/post_1982_statutory_and_base from Art. 73 and collect a variant-specific pytest node."
+      "remediation": "Specific, professional, protected coordination and notice are priced, but the complete Art. 73 base including annual incentive is not tested."
     },
     {
       "id": "termination_tfr_pre_1982_impiegati",
@@ -2325,7 +2457,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/pre_1982_impiegati from Art. 73 and collect a variant-specific pytest node."
+      "remediation": "No pre-June-1982 historical service and pay base can be combined with modern TFR without a separate legacy component."
     },
     {
       "id": "termination_tfr_sickness_injury_accrual",
@@ -2340,7 +2472,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/sickness_injury_accrual from Art. 43 and collect a variant-specific pytest node."
+      "remediation": "Need full contract pay as the TFR reference during both sickness and injury, independently of pay actually received."
     },
     {
       "id": "thirteenth_month_accrual_twelfths",
@@ -2353,9 +2485,12 @@
       "discriminant": "accrual_twelfths",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The >15-day rule matches contract and is present in bundle, but no test for this CCNL's partial-year 13th was collected."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_thirteenth_hire_month_boundary[16-days]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_thirteenth_hire_month_boundary[15-days]"
+      ],
+      "remediation": "Credit service fractions only above 15 days, using one twelfth for each counted month."
     },
     {
       "id": "thirteenth_month_annual_components",
@@ -2368,9 +2503,11 @@
       "discriminant": "annual_components",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.additional_months;levels[*].base_salary",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "13 payments confirmed by collected test, but no text-specific test proves art. 66 December 16 payout includes tabellare/13 and RIA only; add test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_tabellari_text.py::test_thirteenth_combines_tabellare_and_frozen_ria"
+      ],
+      "remediation": "Price the December extra month at the contractual minimum plus the recorded RIA; keep unrelated personal pay out."
     },
     {
       "id": "travel_allowance_employer_training",
@@ -2385,7 +2522,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement travel_allowance/employer_training from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "No receipt reimbursement case for required training travel, meals and lodging distinct from the rehabilitation flat rates."
     },
     {
       "id": "travel_allowance_rehab_center_breakfast_2_19",
@@ -2400,7 +2537,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement travel_allowance/rehab_center_breakfast_2_19 from Allegato 6 and collect a variant-specific pytest node."
+      "remediation": "Travel quotas have meals and nights, but no separate breakfast quantity at €2.19 for an eligible mission."
     },
     {
       "id": "travel_allowance_rehab_center_car",
@@ -2415,7 +2552,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement travel_allowance/rehab_center_car from Allegato 6 and collect a variant-specific pytest node."
+      "remediation": "A declared money refund exists; no computation from authorised distance, one-fifth fuel price and tolls is wired to the agreement."
     },
     {
       "id": "travel_allowance_rehab_center_meals_lodging",
@@ -2428,9 +2565,13 @@
       "discriminant": "rehab_center_meals_lodging",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.quotas",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Meal 16.42 and overnight 32.84 match text p133, but no collected variant-specific test; breakfast 2.19 and mileage absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_rehab_mission_meal_and_overnight_quotas[two-meals]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_rehab_mission_meal_and_overnight_quotas[overnight]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_rehab_mission_meal_and_overnight_quotas[both]"
+      ],
+      "remediation": "Pay €16.42 per meal and €32.84 per night on a declared eligible rehabilitation-centre mission."
     },
     {
       "id": "union_dues_one_percent_twelve_months",
@@ -2447,7 +2588,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]"
       ],
-      "remediation": "Recheck work_rules.union_dues against art. 80 (p. 102: 1% of paga base and contingenza, 12 payments; the delegation takes effect the month after it is signed, which the caller states as union_dues_from)"
+      "remediation": "Art. 80 p. 102: confirm 1% of base and contingenza for twelve months, from the month after the member signs the delegation."
     },
     {
       "id": "unpaid_leave_unrecovered_hours_deduction",
@@ -2458,11 +2599,13 @@
         "section": "Art. 34(7)"
       },
       "discriminant": "unrecovered_hours_deduction",
-      "rule": "ccnl/sanita-privata-aiop-aris:unpaid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid_leave/unrecovered_hours_deduction from Art. 34(7) and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_only_unrecovered_permission_hours_are_deducted"
+      ],
+      "remediation": "Record only the hours left after the recovery window as unpaid; recovered permission creates no deduction."
     },
     {
       "id": "ward_allowance_infectious_health_5_16",
@@ -2477,7 +2620,7 @@
       "calculation": "ward_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement ward_allowance/infectious_health_5_16 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need infectious ward days by qualified medical worker, with no rate on days worked elsewhere."
     },
     {
       "id": "ward_allowance_infectious_support_1_03",
@@ -2492,7 +2635,7 @@
       "calculation": "ward_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement ward_allowance/infectious_support_1_03 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need separate support-profile infectious days, so OSS and auxiliary workers get the correct €1.03 rate."
     },
     {
       "id": "ward_allowance_intensive_operating_dialysis_4_13",
@@ -2507,7 +2650,7 @@
       "calculation": "ward_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement ward_allowance/intensive_operating_dialysis_4_13 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need daily qualified attendance in intensive, operating or dialysis units without counting the same day twice."
     },
     {
       "id": "worker_category_a3_legacy_profiles",
@@ -2522,7 +2665,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/a3_legacy_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "The A3 salary exists; a dated legacy profile-to-grade assignment still lacks a verified rule and month case."
     },
     {
       "id": "worker_category_category_a_profiles",
@@ -2537,7 +2680,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_a_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Prices exist for A, but the worker's auxiliary, cleaning or other listed profile is not mapped to A by payroll data."
     },
     {
       "id": "worker_category_category_b3_profiles",
@@ -2552,7 +2695,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_b3_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No payroll mapping for the B3 educator profile independent of the OSS service progression."
     },
     {
       "id": "worker_category_category_b_profiles",
@@ -2567,7 +2710,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_b_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need a verified B initial assignment keyed to the listed office, switchboard and comparable profiles."
     },
     {
       "id": "worker_category_category_c_profiles",
@@ -2582,7 +2725,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_c_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No general C profile-to-level selection test distinct from the single C-grade prices."
     },
     {
       "id": "worker_category_category_d_educator_l19",
@@ -2597,7 +2740,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_d_educator_l19 from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need an L-19 credential and educator-role grade selection without conflating a health educator qualification."
     },
     {
       "id": "worker_category_category_d_profiles",
@@ -2612,7 +2755,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_d_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "D salary is covered, but the qualifying clinical and technical job profiles do not select D automatically."
     },
     {
       "id": "worker_category_d2_coordinator_admin",
@@ -2627,7 +2770,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/d2_coordinator_admin from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No job and facility facts choose D2 for qualifying office or service heads; the Art. 63 allowance alone does not classify them."
     },
     {
       "id": "worker_category_d4_bed_count",
@@ -2642,7 +2785,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/d4_bed_count from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need establishment type and bed thresholds to choose the D4 office grade rather than just declare D4."
     },
     {
       "id": "worker_category_ds4_directors",
@@ -2657,7 +2800,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/ds4_directors from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "The DS4 price exists; actual nursing or rehabilitation director qualifications remain caller-classified."
     },
     {
       "id": "worker_category_ds_coordinator_after_24_months",
@@ -2672,7 +2815,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/ds_coordinator_after_24_months from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need 24 months in a qualifying coordination assignment for DS, separate from the monthly coordination allowance."
     },
     {
       "id": "worker_category_e2_directors",
@@ -2687,7 +2830,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/e2_directors from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "E2 rates exist, but the qualifying director/facility classification is unresolved as a grade-selection rule."
     },
     {
       "id": "worker_category_e_by_bed_count",
@@ -2702,7 +2845,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/e_by_bed_count from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No verified E assignment by institution type, bed count and managerial profile; the monthly minimum alone is priced."
     },
     {
       "id": "worker_category_operai_impiegati",
@@ -2717,7 +2860,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/operai_impiegati from Art. 46 and collect a variant-specific pytest node."
+      "remediation": "Cannot infer legal blue- or white-collar class merely from a pay grade that spans profiles; validate the applicable classification."
     },
     {
       "id": "worker_category_oss_b2_initial",
@@ -2732,7 +2875,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/oss_b2_initial from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No declared OSS qualification-to-B2 assignment test for the starting grade."
     },
     {
       "id": "worker_category_oss_b3_after_three_years",
@@ -2747,7 +2890,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/oss_b3_after_three_years from Art. 48 and collect a variant-specific pytest node."
+      "remediation": "Need the first-of-next-month B3 transition after three years as an OSS rather than an arbitrary B3 hire date."
     },
     {
       "id": "worker_category_rehab_center_director_e_e1",
@@ -2762,7 +2905,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/rehab_center_director_e_e1 from Allegato 6 and collect a variant-specific pytest node."
+      "remediation": "The E1 allowance is priced. Need separate centre service mix to select E or E1, with the E seniority bracket."
     },
     {
       "id": "working_hours_apprentice_training",
@@ -2777,7 +2920,7 @@
       "calculation": "working_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement working_hours/apprentice_training from Art. 23 and collect a variant-specific pytest node."
+      "remediation": "No time-classification case counts internal and external scheduled training as hours worked under this apprenticeship."
     },
     {
       "id": "working_hours_changing_time_uniform",
@@ -2792,7 +2935,7 @@
       "calculation": "working_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement working_hours/changing_time_uniform from Art. 18(10) and collect a variant-specific pytest node."
+      "remediation": "Need an eligible mandatory clothing-change fact and its 14 minutes inside recognised working time, not an automatic overtime premium."
     },
     {
       "id": "working_hours_level_groups",
@@ -2803,11 +2946,14 @@
         "section": "Art. 18"
       },
       "discriminant": "level_groups",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.normal_week",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "36h for A-DS3 except D4; D4 and other levels 38h, but bundle uses 156 uniformly. Implement 38h input/group and collect two tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_36_hours",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours"
+      ],
+      "remediation": "Use the level’s ordinary 36- or 38-hour week, including the D4 exception, when the caller has not stated a week."
     },
     {
       "id": "workplace_injury_first_365_days_full_pay",
@@ -2824,7 +2970,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_aiop_aris"
       ],
-      "remediation": "Recheck art. 43 at the next renewal"
+      "remediation": "On renewal, recheck whether full pay is still guaranteed in the first 365 days of recognised injury."
     },
     {
       "id": "workplace_injury_inail_advance_60_percent",
@@ -2841,7 +2987,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_aiop_aris_past_90_days"
       ],
-      "remediation": "Recheck art. 43 at the next renewal"
+      "remediation": "On renewal, confirm the separate 60% employer advance and the settlement against INAIL payment."
     }
   ]
 }

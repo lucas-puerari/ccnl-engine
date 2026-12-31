@@ -1417,6 +1417,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_C_CARE",
+          "description": "Qualifying category C care professions",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "43.04"
+              }
+            ]
+          },
+          "role": "specific_c_care",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizione C/C1/C2/C3/C4 - euro 516,45"
+            },
+            "transformation": "EUR 516.45 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1520,6 +1566,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_C_CARE",
+          "description": "Qualifying category C care professions",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "43.04"
+              }
+            ]
+          },
+          "role": "specific_c_care",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizione C/C1/C2/C3/C4 - euro 516,45"
+            },
+            "transformation": "EUR 516.45 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1623,6 +1715,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_C_CARE",
+          "description": "Qualifying category C care professions",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "43.04"
+              }
+            ]
+          },
+          "role": "specific_c_care",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizione C/C1/C2/C3/C4 - euro 516,45"
+            },
+            "transformation": "EUR 516.45 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1726,6 +1864,148 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ]
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "SPECIFIC_D_CARE",
+          "description": "Qualifying D nursing, health assistant or newer midwife profile",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "35.72"
+              }
+            ]
+          },
+          "role": "specific_d_care",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizione D - euro 428,66"
+            },
+            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1829,6 +2109,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_C_CARE",
+          "description": "Qualifying category C care professions",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "43.04"
+              }
+            ]
+          },
+          "role": "specific_c_care",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizione C/C1/C2/C3/C4 - euro 516,45"
+            },
+            "transformation": "EUR 516.45 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1932,6 +2258,149 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ]
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "SPECIFIC_LEGACY_MIDWIFE",
+          "description": "Midwife covered by the pre-2002/2005 signing cohort",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "specific_legacy_midwife",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizioni D1/D2/D3/D4 - euro 1.239,50"
+            },
+            "transformation": "EUR 1239.50 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_threshold": 96
         }
       ],
       "provenance": {
@@ -2035,6 +2504,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_C_CARE",
+          "description": "Qualifying category C care professions",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "43.04"
+              }
+            ]
+          },
+          "role": "specific_c_care",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizione C/C1/C2/C3/C4 - euro 516,45"
+            },
+            "transformation": "EUR 516.45 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2138,6 +2653,195 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ]
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "SPECIFIC_QUALIFIED_OFFICE",
+          "description": "Qualifying office or rehabilitation leadership and electronic systems analysts",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "7.32"
+              }
+            ]
+          },
+          "role": "specific_qualified_office",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizione D2 - euro 87,79"
+            },
+            "transformation": "EUR 87.79 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "SPECIFIC_LEGACY_MIDWIFE",
+          "description": "Midwife covered by the pre-2002/2005 signing cohort",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "specific_legacy_midwife",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizioni D1/D2/D3/D4 - euro 1.239,50"
+            },
+            "transformation": "EUR 1239.50 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_threshold": 96
         }
       ],
       "provenance": {
@@ -2241,6 +2945,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_DS_CARE_LEAD",
+          "description": "Qualifying DS nursing and midwifery leadership",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "35.72"
+              }
+            ]
+          },
+          "role": "specific_ds_care_lead",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizione DS - euro 428,66"
+            },
+            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2344,6 +3094,149 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ]
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "SPECIFIC_LEGACY_MIDWIFE",
+          "description": "Midwife covered by the pre-2002/2005 signing cohort",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "specific_legacy_midwife",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizioni D1/D2/D3/D4 - euro 1.239,50"
+            },
+            "transformation": "EUR 1239.50 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_threshold": 96
         }
       ],
       "provenance": {
@@ -2447,6 +3340,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_DS_CARE_LEAD",
+          "description": "Qualifying DS nursing and midwifery leadership",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "35.72"
+              }
+            ]
+          },
+          "role": "specific_ds_care_lead",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 63",
+              "quote": "Posizione DS1 - euro 428,66"
+            },
+            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2550,6 +3489,195 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION",
+          "description": "Assigned healthcare or social work coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "un'indennità di funzione in parte fissa nella misura mensile lorda di euro 129,11 per tredici mensilità;"
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "protected_healthcare_coordinator"
+          ]
+        },
+        {
+          "code": "HEALTHCARE_COORDINATION_PROTECTED",
+          "description": "Non-revocable legacy healthcare coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "protected_healthcare_coordinator",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "92",
+              "section": "Art. 62",
+              "quote": "non è soggetta a revoca da parte del datore di lavoro."
+            },
+            "transformation": "EUR 129.11 per month for 13 months.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "SPECIFIC_QUALIFIED_OFFICE",
+          "description": "Qualifying office or rehabilitation leadership and electronic systems analysts",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "7.32"
+              }
+            ]
+          },
+          "role": "specific_qualified_office",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 63",
+              "quote": "Posizione D4 - euro 87,79"
+            },
+            "transformation": "EUR 87.79 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "SPECIFIC_LEGACY_MIDWIFE",
+          "description": "Midwife covered by the pre-2002/2005 signing cohort",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "specific_legacy_midwife",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "93",
+              "section": "Art. 63",
+              "quote": "Posizioni D1/D2/D3/D4 - euro 1.239,50"
+            },
+            "transformation": "EUR 1239.50 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_threshold": 96
         }
       ],
       "provenance": {
@@ -2653,6 +3781,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_DS_CARE_LEAD",
+          "description": "Qualifying DS nursing and midwifery leadership",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "35.72"
+              }
+            ]
+          },
+          "role": "specific_ds_care_lead",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 63",
+              "quote": "Posizione DS2 - euro 428,66"
+            },
+            "transformation": "EUR 428.66 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2859,6 +4033,194 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "PROFESSIONAL_ASSISTANT",
+          "description": "Qualifying scientific assistant before five years",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "334.84"
+              }
+            ]
+          },
+          "role": "scientific_assistant",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 64",
+              "quote": "Posizione E - euro 4.018,03"
+            },
+            "transformation": "EUR 4018.03 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_until": 60
+        },
+        {
+          "code": "PROFESSIONAL_ASSISTANT_SENIOR",
+          "description": "Qualifying scientific assistant after five years",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "408.43"
+              }
+            ]
+          },
+          "role": "scientific_assistant",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 64",
+              "quote": "Posizione E - euro 4.901,17"
+            },
+            "transformation": "EUR 4901.17 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_threshold": 60
+        },
+        {
+          "code": "PROFESSIONAL_ADMIN",
+          "description": "Qualifying administrative director or office head before five years",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "166.99"
+              }
+            ]
+          },
+          "role": "qualifying_administrative_lead",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 64",
+              "quote": "Posizioni E/E1 - euro 2.003,85"
+            },
+            "transformation": "EUR 2003.85 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_until": 60
+        },
+        {
+          "code": "PROFESSIONAL_ADMIN_SENIOR",
+          "description": "Qualifying administrative director or office head after five years",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "239.29"
+              }
+            ]
+          },
+          "role": "qualifying_administrative_lead",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 64",
+              "quote": "Posizioni E/E1 - euro 2.871,50"
+            },
+            "transformation": "EUR 2871.50 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_threshold": 60
         }
       ],
       "provenance": {
@@ -2962,6 +4324,52 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "SPECIFIC_QUALIFIED_OFFICE",
+          "description": "Qualifying office or rehabilitation leadership and electronic systems analysts",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "7.32"
+              }
+            ]
+          },
+          "role": "specific_qualified_office",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 63",
+              "quote": "Posizione DS4 - euro 87,79"
+            },
+            "transformation": "EUR 87.79 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3065,6 +4473,287 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "PROFESSIONAL_COADJUTOR",
+          "description": "Scientific coadjutor",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "453.19"
+              }
+            ]
+          },
+          "role": "scientific_coadjutor",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "95",
+              "section": "Art. 64",
+              "quote": "euro 5.438,29"
+            },
+            "transformation": "EUR 5438.29 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "excluded_roles": [
+            "classified_hospital_coadjutor"
+          ]
+        },
+        {
+          "code": "PROFESSIONAL_HOSPITAL_COADJUTOR",
+          "description": "Scientific coadjutor of a qualifying classified hospital, IRCCS or presidium",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "599.52"
+              }
+            ]
+          },
+          "role": "classified_hospital_coadjutor",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "95",
+              "section": "Art. 64",
+              "quote": "Posizione E1 - euro 7.194,24"
+            },
+            "transformation": "EUR 7194.24 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "PROFESSIONAL_SENIOR_OFFICE",
+          "description": "Qualifying senior administrative office head or deputy director",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "489.77"
+              }
+            ]
+          },
+          "role": "qualifying_senior_office",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "95",
+              "section": "Art. 64",
+              "quote": "Posizioni E1/E2 - euro 5.877,28"
+            },
+            "transformation": "EUR 5877.28 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "PROFESSIONAL_ADMIN",
+          "description": "Qualifying administrative director or office head before five years",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "166.99"
+              }
+            ]
+          },
+          "role": "qualifying_administrative_lead",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 64",
+              "quote": "Posizioni E/E1 - euro 2.003,85"
+            },
+            "transformation": "EUR 2003.85 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_until": 60
+        },
+        {
+          "code": "PROFESSIONAL_ADMIN_SENIOR",
+          "description": "Qualifying administrative director or office head after five years",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "239.29"
+              }
+            ]
+          },
+          "role": "qualifying_administrative_lead",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "94",
+              "section": "Art. 64",
+              "quote": "Posizioni E/E1 - euro 2.871,50"
+            },
+            "transformation": "EUR 2871.50 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "service_months_threshold": 60
+        },
+        {
+          "code": "PROFESSIONAL_REHAB_DIRECTOR",
+          "description": "Director of a centre with inpatient, day and outpatient rehabilitation",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "453.19"
+              }
+            ]
+          },
+          "role": "full_service_rehab_director",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "134",
+              "section": "Allegato 6",
+              "quote": "Direttore di CdR con degenze a tempo pieno, diurna e ambulatoriale: posizione E1, con indennità professionale (art. 64) di euro 5.438,29."
+            },
+            "transformation": "EUR 5438.29 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3168,6 +4857,193 @@
             }
           },
           "apprenticeship_pct_relevant": false
+        },
+        {
+          "code": "PROFESSIONAL_SENIOR_OFFICE",
+          "description": "Qualifying senior administrative office head or deputy director",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "489.77"
+              }
+            ]
+          },
+          "role": "qualifying_senior_office",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "95",
+              "section": "Art. 64",
+              "quote": "Posizioni E1/E2 - euro 5.877,28"
+            },
+            "transformation": "EUR 5877.28 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "PROFESSIONAL_MIDSIZE_DIRECTOR",
+          "description": "Administrative director of a facility with 251 to 500 beds",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "345.17"
+              }
+            ]
+          },
+          "role": "midsize_administrative_director",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "95",
+              "section": "Art. 64",
+              "quote": "Posizione E2 - euro 4.141,98"
+            },
+            "transformation": "EUR 4141.98 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          },
+          "excluded_roles": [
+            "large_or_classified_administrative_director"
+          ]
+        },
+        {
+          "code": "PROFESSIONAL_LARGE_DIRECTOR",
+          "description": "Administrative director of a large or qualifying classified facility",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "563.80"
+              }
+            ]
+          },
+          "role": "large_or_classified_administrative_director",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "95",
+              "section": "Art. 64",
+              "quote": "Posizione E2 - euro 6.765,58"
+            },
+            "transformation": "EUR 6765.58 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "PROFESSIONAL_SCIENTIFIC_DIRECTOR",
+          "description": "Director in a qualifying scientific profession",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-07-01",
+                "valid_until": "2020-10-09",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "630.94"
+              }
+            ]
+          },
+          "role": "scientific_director",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "absence_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL personale non medico IRCCS e strutture sanitarie ospedaliere AIOP-ARIS, 8 ottobre 2020",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "published_on": "2020-10-08",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "95",
+              "section": "Art. 64",
+              "quote": "Posizione E2 - euro 7.571,26"
+            },
+            "transformation": "EUR 7571.26 per year divided by 12 and rounded to cents for the pay period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:54Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
         }
       ],
       "provenance": {
@@ -3384,6 +5260,34 @@
           "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the adoption of the pronta disponibilità and the profiles it covers are set by the enterprise after the consultation of art. 8 (a verbale even without agreement, art. 60, AIOP PDF pp. 126-127); the turns the employer states are paid at the art. 60 rates, the reading favourable to the worker who served them.",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "31",
+            "section": "Art. 23(15)",
+            "quote": "pari a 15 giorni di calendario, o con corresponsione della relativa indennità sostitutiva."
+          },
+          "transformation": "At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:36:35Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          }
+        }
       }
     ]
   },
@@ -3393,7 +5297,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "a1f22afea78a21873d7885de1cd7cf71c25cbc885a05f186450b1870ff0001fa",
+    "source_hash": "b34d3a142a3920767a772bb5e4c92d3c2f6696ddf3136abaddced8cbcca7e15c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3464,7 +5368,35 @@
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-sanita-privata-notice"
         }
-      }
+      },
+      "fixed_term_contract_notice": {
+        "contract_days": 15,
+        "maximum_days": 30,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "98",
+            "section": "Art. 72",
+            "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni contrattualmente stabilito e, comunque, non può superare i 30 giorni"
+          },
+          "transformation": "Use the current contracted term, not service so far. Where the final block is incomplete, round up on employer debt and down on worker debt. The 30-day cap cannot bite at one year or less.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:36:35Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          }
+        }
+      },
+      "apprentice_end_days": 15
     },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
@@ -3687,6 +5619,86 @@
               "extraction_timestamp": "2026-11-01T23:40:32Z",
               "verification_status": "unverified",
               "effective_from": "2020-10-08"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTIC_PLACEMENT",
+          "description": "Employer-requested placement change",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+                "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "25",
+              "section": "Art. 22",
+              "quote": "Qualora la variazione sia richiesta dal datore di lavoro, si compenserà la prestazione con una maggiorazione del 15% della retribuzione oraria globale dovuta di cui all'art. 58 per le giornate nelle quali si sia effettuata la prestazione lavorativa con variazione temporale."
+            },
+            "transformation": "Add 15% for the hours actually worked on the affected day; the ordinary wage is already paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:36:35Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTIC_INCREASE",
+          "description": "Employer-requested increase in hours",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+                "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "25",
+              "section": "Art. 22",
+              "quote": "Qualora la variazione sia richiesta dal datore di lavoro, si compenserà la prestazione con una maggiorazione del 15% della retribuzione oraria globale dovuta di cui all'art. 58 per le giornate nelle quali si sia effettuata la prestazione lavorativa con variazione temporale."
+            },
+            "transformation": "Pay added hours at their hourly base plus 15%; in a changed day, state originally scheduled hours separately as placement hours for the 15% only.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:36:35Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
             }
           }
         }
@@ -4142,6 +6154,57 @@
             "review_id": "2026-12-24-ai-sanita-privata-aiop-aris-contract-week"
           }
         }
+      },
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+            "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "23",
+          "section": "Art. 21",
+          "quote": "Le ore accantonate, per le quali deve essere immediatamente corrisposta la maggiorazione, sono indicate mensilmente in busta paga."
+        },
+        "transformation": "Pay the full premium on the declared deposit; bank the base hour, including eligible supplemental hours.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:36:35Z",
+          "verification_status": "unverified",
+          "effective_from": "2020-10-09"
+        }
+      },
+      "annual_limits": {
+        "elastic_hours": "200",
+        "supplementary_hours": "120",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "25",
+            "section": "Art. 22",
+            "quote": "nel limite di un monte ore annuo pari a 200 ore."
+          },
+          "transformation": "Use the 200-hour annual limit when evaluating an increase; place the combined elapsed variation history in the supplied counter. Use the 120-hour annual limit for supplementary hours from Art. 22, p. 24. Compliance notices never deny payment of hours worked.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:36:35Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          }
+        }
       }
     },
     "standby_rules": {
@@ -4250,6 +6313,35 @@
           "review_id": "2026-10-15-ai-leave-sickness"
         },
         "transformation": "30 working days on a six-day count plus 'quattro giornate di ferie' in place of the festività soppresse: 34 days a year."
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "pay_month": 6,
+        "carry_years": 1,
+        "in_tfr": false,
+        "year_end": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "23",
+            "section": "Art. 21",
+            "quote": "Le Strutture corrisponderanno, entro il 30 giugno di ciascun anno, gli importi dovuti a titolo di residui orari a credito (con la paga oraria vigente a tale data) riferiti all'anno precedente eventualmente non usufruiti."
+          },
+          "transformation": "Pay prior-year untaken hours in June at the June hourly rate, without repeating the premium. Article 73 does not include banked overtime in TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:36:35Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          }
+        }
       }
     },
     "sickness_rules": {
@@ -4486,6 +6578,32 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-sanita-privata-aiop-aris-work-injury-pay"
           }
+        }
+      }
+    },
+    "paid_training": {
+      "apprentices_only": false,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+            "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "52",
+          "section": "Art. 37",
+          "quote": "qualora la partecipazione del lavoratore sia obbligatoriamente richiesta dal datore di lavoro e non sia possibile ricorrere ai permessi del Fondo - saranno compensate, a discrezione del lavoratore, mediante il riconoscimento di corrispondenti quote della paga oraria di cui all'art. 58"
+        },
+        "transformation": "TrainingHoursEvent counts only hours not covered by the Fund that the worker elected to receive in pay. Pay one Art. 58 hourly quota per hour, without an overtime supplement; rest or reduction of time owed is accounted for in scheduling.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:36:35Z",
+          "verification_status": "unverified",
+          "effective_from": "2020-10-09"
         }
       }
     }
