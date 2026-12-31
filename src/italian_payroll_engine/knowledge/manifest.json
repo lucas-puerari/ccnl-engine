@@ -1717,7 +1717,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/panificazione-assipan",
       "ruleset_version": "2026.2",
-      "source_hash": "3ebf6a6e6557812655a3de311265d4c825421e9f1e2dee49e52d89dfabee3c26",
+      "source_hash": "6079bf273b69449c04142250c6ec6ec20c1c152b30951fe8862e6b39df9615a5",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/panificazione-assipan.json.gz"
@@ -4418,7 +4418,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "30d8815d00744f2e7992c55c5e19ed2a614e6713c94c837bcbdac32e744bea44",
+      "source_hash": "c61037242f26d9b66fe981a9fcb40c04756ed01b27090d567ecf3241f92f835a",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/panificazione-assipan.json.gz",

@@ -23,6 +23,8 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
+
 __all__ = ["DisabilityBand", "DisabilityExtension"]
 
 
@@ -54,6 +56,7 @@ class DisabilityExtension(BaseModel):
         protected_days: Absolute maximum of protected days when a certified
             episode, rather than a worker's status alone, qualifies.
         paid_days: Last day of employer integration within protected_days.
+        episode_kinds: Certified diagnoses that qualify for the same extension.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -63,6 +66,11 @@ class DisabilityExtension(BaseModel):
     rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     protected_days: int | None = Field(default=None, ge=1)
     paid_days: int | None = Field(default=None, ge=1)
+    episode_kinds: frozenset[SeriousIllnessKind] = frozenset()
+
+    def covers_episode(self, kind: SeriousIllnessKind | None) -> bool:
+        """Whether the diagnosis alone qualifies for the shared extension."""
+        return kind in self.episode_kinds
 
     @model_validator(mode="after")
     def _increasing(self) -> Self:

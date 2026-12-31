@@ -2306,7 +2306,7 @@
     "effective_from": "2023-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
-    "source_hash": "3ebf6a6e6557812655a3de311265d4c825421e9f1e2dee49e52d89dfabee3c26",
+    "source_hash": "6079bf273b69449c04142250c6ec6ec20c1c152b30951fe8862e6b39df9615a5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2781,7 +2781,7 @@
           "section": "Artt. 45-47",
           "quote": "sono aumentati di 60 giorni"
         },
-        "transformation": "Art. 46: 180 days in 12 months; retain the job for 60 more days without employer pay for certified disability. The oncological ground is open: existing independent extensions would stack when both grounds apply. The Art. 45 waiting rate is 100% in either duration band. The generic pay within the ordinary period remains provisional: Art. 47 distinguishes cassa existence from membership, and Art. 45 sets a different clerical entitlement conditional on mutual-insurance coverage."
+        "transformation": "Art. 46: 180 days in 12 months; retain the job for 60 more days without employer pay for certified disability. The configured diagnoses share the same 60 days; they do not add a second extension. The Art. 45 waiting rate is 100% in either duration band. The generic pay within the ordinary period remains provisional: Art. 47 distinguishes cassa existence from membership, and Art. 45 sets a different clerical entitlement conditional on mutual-insurance coverage."
       },
       "cumulation": {
         "window_years": 1,
@@ -2801,7 +2801,35 @@
               "extra_days": 60
             }
           ],
-          "rate": "0"
+          "rate": "0",
+          "episode_kinds": [
+            "oncological"
+          ]
+        },
+        "leave_past_comporto": {
+          "disability_days": true,
+          "disability_stops_extra_months": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-panificazione-assipan-2025-02-26",
+                "title": "CCNL della Panificazione 26 febbraio 2025",
+                "kind": "associazione",
+                "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+                "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+              },
+              "page": "59",
+              "section": "Art. 46",
+              "quote": "Durante il periodo ulteriore di conservazione del posto, non decorrerà retribuzione né si avrà decorrenza di anzianità per alcun istituto."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T10:45:13Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "recheck/source.txt: either certified disability or an oncological episode gives the same single 60-day unpaid bank. Do not accrue contractual leave beyond the statutory minimum, permits or extra months in the extension. Keep statutory vacation and TFR rights; the clause on seniority does not override them. No change to ordinary paid sickness."
+          }
         }
       }
     },

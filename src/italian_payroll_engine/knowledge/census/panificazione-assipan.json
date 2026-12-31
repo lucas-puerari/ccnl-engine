@@ -585,11 +585,13 @@
       "discriminant": "disability_oncology_60_extra",
       "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits"
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits",
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_oncology_shares_the_disability_bank[False]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_oncology_shares_the_disability_bank[True]"
       ],
-      "remediation": "Add oncology to the same 60-day unpaid disability extension without stacking eligibility; suspension of contractual service credit is also open."
+      "remediation": "Either ground admits one 60-day unpaid extension, with no accumulation of extra months, permits or vacation beyond the statutory minimum. TFR and statutory vacation kept; separate career seniority dates are caller records."
     },
     {
       "id": "sickness_hospital_suspends_ferie",

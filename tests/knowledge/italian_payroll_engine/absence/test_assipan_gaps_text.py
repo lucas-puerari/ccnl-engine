@@ -10,6 +10,7 @@ import pytest
 
 from italian_payroll_engine.events import SicknessEpisode
 from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
@@ -20,7 +21,7 @@ pytestmark = pytest.mark.census("panificazione-assipan")
 
 
 def _sickness(
-    first: date, last: date, *, disabled: bool = False
+    first: date, last: date, *, disabled: bool = False, oncology: bool = False
 ) -> CalculationDecision:
     """Calculate an industrial bakery sickness episode.
 
@@ -36,7 +37,7 @@ def _sickness(
             "category": WorkerCategory.OPERAIO,
             "roles": frozenset({"certified_disability"} if disabled else ()),
         },
-        events=(SicknessEpisode("s", first, last),),
+        events=(SicknessEpisode("s", first, last, serious_illness_kind=SeriousIllnessKind.ONCOLOGICAL if oncology else None),),
     )
     (decision,) = [item for item in result.decisions if item.capability == "sickness"]
     return decision
@@ -60,6 +61,17 @@ def test_ordinary_and_protected_sickness_limits() -> None:
     expired = _sickness(first, date(2026, 8, 31), disabled=True)
     assert expired.reason_code == "sickness_beyond_comporto"
     assert expired.amount == Decimal(0)
+
+
+@pytest.mark.parametrize("disabled", [False, True])
+def test_oncology_shares_the_disability_bank(disabled: bool) -> None:
+    """Day 240 is protected by either ground, but there is no second bank."""
+    first = date(2026, 1, 3)
+    last = _sickness(first, date(2026, 8, 30), disabled=disabled, oncology=True)
+    expired = _sickness(first, date(2026, 8, 31), disabled=disabled, oncology=True)
+    assert last.reason_code != "sickness_beyond_comporto"
+    assert expired.reason_code == "sickness_beyond_comporto"
+    assert last.amount == expired.amount == Decimal(0)
 
 
 def test_waiting_rate_for_short_and_long_illnesses() -> None:

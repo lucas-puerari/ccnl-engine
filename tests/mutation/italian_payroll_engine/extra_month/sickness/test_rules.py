@@ -19,6 +19,7 @@ from italian_payroll_engine.extra_month.qualification.services import non_accrui
 from italian_payroll_engine.extra_month.sickness.rules import late_sickness_days
 from italian_payroll_engine.inputs import SeniorityFact, SenioritySource, WorkPattern
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.types import present
 
 _DOMESTIC = load_ccnl("lavoro-domestico-convivente")
@@ -36,6 +37,17 @@ def _months(months: int) -> SeniorityFact:
 
 
 _NEW = SicknessWorker(seniority=_months(0))
+
+
+def test_extra_months_stop_only_in_shared_unpaid_bank() -> None:
+    """The extension does not accrue; neither absence alone nor day 241 qualifies."""
+    ccnl = load_ccnl("panificazione-assipan")
+    illness = _ill(_DAY, 242)
+    oncology = replace(illness, serious_illness_kind=SeriousIllnessKind.ONCOLOGICAL)
+    assert not late_sickness_days([illness], (), ccnl, _NEW)
+    expected = {_DAY + timedelta(days=n) for n in range(180, 240)}
+    assert late_sickness_days([oncology], (), ccnl, _NEW) == expected
+    assert late_sickness_days([oncology], (), ccnl, replace(_NEW, disabled=True)) == expected
 
 
 @pytest.mark.parametrize(

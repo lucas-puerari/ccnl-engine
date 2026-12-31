@@ -39,6 +39,7 @@ class LeavePastComporto(BaseModel):
 
     ferie_categories: frozenset[WorkerCategory] = frozenset()
     disability_days: bool = False
+    disability_stops_extra_months: bool = False
     permits: bool = False
     ferie_in_fifths: bool = False
     provenance: RuleProvenance
