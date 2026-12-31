@@ -87,6 +87,8 @@ class RuleProvenance(BaseModel):
         transformation: How the source text became the stored value (a
             formula, a unit change, a reconstruction), when not verbatim.
         note: Free-form context (e.g. a known simplification).
+        corroboration: Independent evidence added without changing the existing
+            source or its verification status.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -96,6 +98,7 @@ class RuleProvenance(BaseModel):
     extraction: ExtractionTrace | None = None
     transformation: str | None = None
     note: str | None = None
+    corroboration: tuple[RuleProvenance, ...] = ()
 
     @model_validator(mode="after")
     def _check_status(self) -> Self:

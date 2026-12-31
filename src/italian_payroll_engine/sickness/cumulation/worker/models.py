@@ -64,6 +64,7 @@ class SicknessWorker:
     probation_limit_on: date | None = None
     apprentice: bool = False
     programme_months: int | None = None
+    training_months_elapsed: int | None = None
     week_days: int | None = None
     holidays: NationalHolidays | None = None
     disabled: bool | None = None
@@ -161,6 +162,7 @@ def worker_facts(
         probation_until=None if period is None else period.probation_until,
         apprentice=contract.type == "apprentice",
         programme_months=getattr(contract, "programme_months", None),
+        training_months_elapsed=getattr(contract, "months_elapsed", None),
         week_days=worker.full_time_week_days,
         holidays=holidays,
         disabled=disabled_of(worker.roles),

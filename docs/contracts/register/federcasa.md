@@ -10,7 +10,7 @@
 | **Lavoratori** | 661 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 3 su 63 |
+| **Clausole con risposta** | 3 su 66 |
 
 [← Scheda del contratto](../federcasa.md)
 
@@ -186,7 +186,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Seniority: biennale cadence (Art. 73.1: 'al compimento di ogni biennio'), maximum 14 (Art. 73.2: 'un massimo di 14 aumenti periodici'). Art. 73.4: scatti maturated from 01/01/2018 reduced by 10%.
     
-    Apprenticeship: Art. 19 defers terms to accordo interconfederale 18/05/2016 and a CCNL-specific agreement within 6 months of signing. No public text of that agreement found.
+    Art. 19 adopts the 18 May 2016 agreement for first and third levels. The separate professional apprenticeship pay schedule remains missing.
     
     Headcount: not verified. No CNEL/ADAPT figure located for T611 Federcasa.
     

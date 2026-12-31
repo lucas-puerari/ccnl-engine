@@ -3,6 +3,23 @@
   "ccnl_id": "recapito-corrispondenza-fise",
   "requirements": [
     {
+      "id": "apprentice_pay_levels_one_to_three",
+      "institute": "apprentice_pay",
+      "variant": "levels_one_to_three",
+      "source": {
+        "document_id": "recapito-fise-2011-signed",
+        "section": "Art. 10"
+      },
+      "discriminant": "levels_one_to_three",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/recapito-corrispondenza-fise.json#apprenticeship",
+      "calculation": "apprentice_pay",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_second_search_apprentices.py::test_recapito_halfway"
+      ],
+      "remediation": "Declared reading: use the general 36-month limit rather than the older 48, 60 and 72 months. Art. 10 steps occur at halfway, so 18 months at each of two and one grades below. The transitional Confindustria text is corroboration, not proof it binds FISE. State the actual shortened term or additional eligible service."
+    },
+    {
       "id": "sickness_clerical_pay",
       "institute": "sickness",
       "variant": "clerical_pay",
@@ -58,9 +75,14 @@
         "document_id": "recapito-fise-2011-signed",
         "section": "Art. 46, Norme comuni cc. 4 and 7, p. 46"
       },
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track approved documented leave for serious illness or repeated lengthy stays: up to four additional months without employer pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_requested_unpaid_leave_text.py::test_approved_leave_stops_pay_and_accrual[recapito-corrispondenza-fise]"
+      ],
+      "remediation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 4 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use after ordinary protection for documented particularly serious illness or repeated lengthy inpatient stays. Do not select this option for the separate 24-month treatment in paragraphs 5 and 6.",
+      "discriminant": "requested_unpaid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/recapito-corrispondenza-fise.json#work_rules.absence_rules.reasons",
+      "calculation": "Approved, protected unpaid leave: stop pay and accrual separately from sickness."
     },
     {
       "id": "sickness_severe_on_request",

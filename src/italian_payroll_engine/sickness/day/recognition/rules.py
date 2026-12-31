@@ -36,6 +36,8 @@ def recognised_share(rules: SickPayRules, episode: SicknessEpisode) -> SickPayRu
         INPS does not recognise it, with a zero employer share when the
         CCNL has one.
     """
+    if rules.indemnity_additions is not None and episode.inps_recognized is True:
+        rules = replace(rules, additions_recognised=True)
     if episode.inps_recognized is False:
         rules = replace(rules, inps_denied=True)
     if rules.ccnl.employer_share is None or episode.inps_recognized is True:

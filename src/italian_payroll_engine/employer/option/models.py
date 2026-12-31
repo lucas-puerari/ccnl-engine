@@ -137,6 +137,10 @@ OIL_SECTOR_LUBRICANTS = "lubricants"
 INAIL_ADVANCE = "inail_advance"
 #: Choice of :data:`INAIL_ADVANCE`: the employer has authorisation.
 INAIL_ADVANCE_AUTHORISED = "authorised"
+#: Whether a regional sickness mutual fund has been established.
+SICKNESS_FUND = "regional_sickness_fund"
+#: No regional fund exists for this worker.
+SICKNESS_FUND_ABSENT = "unestablished"
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     ASSOCIATION_SHARE: frozenset({ASSOCIATION_SHARE_DUE, ASSOCIATION_SHARE_NOT_DUE}),
@@ -156,6 +160,7 @@ KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     OIL_SECTOR: frozenset({OIL_SECTOR_GPL, OIL_SECTOR_LUBRICANTS}),
     SEASONAL: frozenset({SEASONAL_ORDINARY, SEASONAL_SEASONAL}),
     INAIL_ADVANCE: frozenset({"not_authorised", INAIL_ADVANCE_AUTHORISED}),
+    SICKNESS_FUND: frozenset({"ordinary", SICKNESS_FUND_ABSENT}),
 })
 
 

@@ -3944,7 +3944,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "ca16dd5b72e4a48df9fe23493599eed39db050b84291debca8235f8cf5389ba5"
+    "source_hash": "446060ab26fe3267539435f0913c0c39960d157a8754d666320d159fbd8ef7c4"
   },
   "work_rules": {
     "insured_absence": {
@@ -5235,7 +5235,40 @@
           "model": "gpt-6.2-sol",
           "extraction_timestamp": "2026-12-31T07:59:07.189578+00:00",
           "verification_status": "unverified"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-673",
+                "title": "CCNL piccola e media industria lapidea 26 maggio 2004",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/673",
+                "sha256": "6758276e0e0352f1ec9c3f851449632d68b195c70cb51fb5a19cb026ec6adad8",
+                "published_on": "2004-05-26"
+              },
+              "section": "Art. 29, text lines 2613-2644",
+              "quote": "un guadagno che sia di almeno il 15% superiore al"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:59:59Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Declared worker-favourable carry-over from the stone predecessor: the current text mentions the minimum but does not state it. For the stone bundle only, pay 15% of the tabular wage for eligible hours, less the actual profit. Do not extend the rule to bricks, products or cement."
+          }
+        ]
+      },
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.15"
+          }
+        ]
       }
     },
     "subsector_rules": {

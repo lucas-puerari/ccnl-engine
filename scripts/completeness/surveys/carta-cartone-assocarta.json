@@ -18,6 +18,12 @@
       "sha256": "6568c6dfcab1f25d26ad8659399fbc6db25068588ad0649674dbbed38a37b26c",
       "version": "Ipotesi di rinnovo 10 febbraio 2026, deposito CNEL 246200",
       "signed_on": "2026-02-10"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+      "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+      "version": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+      "signed_on": "2016-11-30"
     }
   ],
   "institutes": [
@@ -277,10 +283,10 @@
     {
       "id": "base_salary",
       "variant": "parameter_scale_thirteen_levels",
-      "clause": "Text 0 page 93",
-      "text": 0,
-      "page": 93,
-      "quote": "L'incremento dei minimi concordato per il livello baricentro è determinato per gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+      "clause": "Art. 100, PDF p. 137",
+      "text": 3,
+      "page": 137,
+      "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
       "requirement_ids": [
         "base_salary_parameter_scale_thirteen_levels"
       ]
@@ -1795,10 +1801,10 @@
     {
       "id": "workplace_injury",
       "variant": "apprentice",
-      "clause": "CCNL 2021 p. 14",
-      "text": 0,
-      "page": 14,
-      "quote": "L'apprendista assente dal lavoro per infortunio sul lavoro o malattia professionale",
+      "clause": "Apprenticeship, PDF p. 41",
+      "text": 3,
+      "page": 41,
+      "quote": "100% della normale retribuzione giornaliera netta",
       "requirement_ids": [
         "workplace_injury_apprentice"
       ]
@@ -1806,10 +1812,10 @@
     {
       "id": "workplace_injury",
       "variant": "impiegati_net_topup",
-      "clause": "Text 0 page 90",
-      "text": 0,
-      "page": 90,
-      "quote": "dell'indennità erogata dall'INAIL fino a raggiungere il 100% della retribuzione normale netta",
+      "clause": "Art. 91, PDF p. 129",
+      "text": 3,
+      "page": 129,
+      "quote": "100% della retribuzione normale",
       "requirement_ids": [
         "workplace_injury_impiegati_net_topup"
       ]
@@ -1817,10 +1823,10 @@
     {
       "id": "workplace_injury",
       "variant": "operai_net_topup",
-      "clause": "Text 0 page 69",
-      "text": 0,
-      "page": 69,
-      "quote": "Tale criterio consente all'operaio, nei limiti sopra indicati, di percepire la normale retribuzione netta (escluso l'eventuale compenso per lavoro straordinario) che avrebbe conseguito effettuando il proprio normale orario di lavoro.",
+      "clause": "Art. 70(b), PDF p. 113",
+      "text": 3,
+      "page": 113,
+      "quote": "100% della normale retribuzione giornaliera netta (escluso",
       "requirement_ids": [
         "workplace_injury_operai_net_topup"
       ]

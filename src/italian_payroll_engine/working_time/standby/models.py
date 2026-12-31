@@ -1,5 +1,7 @@
 """The CCNL standby (reperibilità) rates and bands."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from typing import Self
@@ -89,6 +91,8 @@ class StandbyRules(BaseModel):
         turn_hours: Duration of a complete turn in hours.
         minimum_turn_hours: Minimum allowed shorter turn in hours.
         minimum_turn_pay: Minimum amount for any permitted turn.
+        holiday_turn_multiplier: Multiplier for a turn on a public holiday or
+            scheduled weekly rest day. ``None`` leaves that event unsupported.
         short_turn_premium: Extra share paid on shorter turns pro rata.
         short_turn_premium_from: First day of a turn the premium applies
             to; ``None`` for every turn (RSA AIOP art. 58: "maggiorata del
@@ -126,6 +130,7 @@ class StandbyRules(BaseModel):
     turn_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     minimum_turn_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     minimum_turn_pay: Decimal | None = Field(default=None, gt=Decimal(0))
+    holiday_turn_multiplier: Decimal | None = Field(default=None, ge=Decimal(1))
     short_turn_premium: Decimal = Field(default=Decimal(0), ge=Decimal(0))
     short_turn_premium_from: date | None = None
     night_rate: TimeSeries | None = None

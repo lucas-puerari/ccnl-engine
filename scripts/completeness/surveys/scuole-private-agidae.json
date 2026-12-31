@@ -1,7 +1,7 @@
 {
   "ccnl_id": "scuole-private-agidae",
   "perimeter_verified": false,
-  "perimeter_reason": "All 164 pages of the 2024 and 2022 signed texts read page by page; the signed 2026-2027 economic renewal is not available (the 2024 text defers the second-biennium amounts to a later agreement), so the perimeter is not certified.",
+  "perimeter_reason": "All 164 pages of the 2024 and 2022 signed texts read page by page; the signed 2026-2027 economic table is available as OCR (the 2024 text defers the second-biennium amounts to a later agreement), so the perimeter is not certified.",
   "texts": [
     {
       "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
@@ -14,6 +14,12 @@
       "sha256": "d0428e25efde1d1cb30e3afae683a15afa9da17c964dbb0f9f71b7bf1ce16da4",
       "version": "CCNL Scuola 2021-2023, firmato 8 febbraio 2022; Allegato 4 accordo 6 febbraio 2018",
       "signed_on": "2022-02-08"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+      "version": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+      "signed_on": "2026-05-19"
     }
   ],
   "institutes": [
@@ -163,10 +169,10 @@
     {
       "id": "base_salary",
       "variant": "six_levels_2026_2027",
-      "clause": "Art. 16; rinnovo economico 2026",
-      "text": 0,
-      "page": 8,
-      "quote": "Almeno due mesi prima della scadenza del 1° biennio economico, le Parti si incontreranno per stabilire",
+      "clause": "Economic table, PDF p. 1",
+      "text": 2,
+      "page": 1,
+      "quote": "2.205,27",
       "requirement_ids": [
         "base_salary_six_levels_2026_2027"
       ]

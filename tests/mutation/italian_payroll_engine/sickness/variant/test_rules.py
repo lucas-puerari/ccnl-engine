@@ -295,3 +295,17 @@ def test_the_injury_rules_of_the_level_come_before_those_of_the_category() -> No
     )
     ccnl = with_sickness_variant(both, WorkerCategory.IMPIEGATO, Permanent(), "OV1")
     assert _injury_rate(ccnl) == Decimal(1)
+
+
+def test_apprentice_injury_rule_precedes_the_category() -> None:
+    """The apprentice gets the separate clause, not the manual advance."""
+    ccnl = load_ccnl("carta-cartone-assocarta")
+    original = ccnl.work_rules
+    assert original is not None
+    varied = with_sickness_variant(ccnl, WorkerCategory.OPERAIO, Apprentice(0), "C1")
+    assert varied.work_rules is not None
+    insured = varied.work_rules.insured_absence
+    assert insured is not None
+    assert insured.injury is original.apprentice_injury_rules
+    assert insured.injury is not None
+    assert not insured.injury.advanced

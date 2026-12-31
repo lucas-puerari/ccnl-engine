@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 9 aprile 2026 |
 | **Scadenza** | 31 dicembre 2028 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 3 su 100 |
+| **Clausole con risposta** | 3 su 101 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -161,7 +161,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 16 clausole, 8 calcolate"
+??? note "Paga base: 17 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Minimo tabellare | Allegato 1, elemento aggiuntivo quadri [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
@@ -172,6 +172,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare (2 clausole) | Tabella A [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata, lettura da confermare |
     | Minimo tabellare | Tabella A, categoria F posizione 1, colonna 1/1/26 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata |
     | Minimo tabellare | Tabella A, nota [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Allegato 6 points 1.1 e 1.3, text lines 8055-8185 | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 31 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 31, punto 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 31, punto 22 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |

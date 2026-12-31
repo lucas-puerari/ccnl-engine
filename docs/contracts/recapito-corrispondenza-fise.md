@@ -8,7 +8,7 @@
 | **Codice CNEL** | K711 |
 | **Ultimo rinnovo** | 14 novembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 4 su 6 |
+| **Clausole con risposta** | 5 su 7 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -62,17 +62,28 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 0 | 18 | 2 livelli sotto |
     | 18 | fine | un livello sotto |
 
+??? note "Per i livelli 1, 2, 3: professional levels one to three"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 2 livelli sotto |
+    | 18 | fine | un livello sotto |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
+??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Retribuzione degli apprendisti | Art. 10 | calcolata, lettura da confermare |
+
+??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Malattia | Art. 46, Malattia c. 1, p. 45 | calcolata |
     | Malattia | Art. 46, Malattia c. 2, p. 45 | calcolata |
     | Malattia | Art. 46, Norme comuni c. 1, p. 46 | calcolata |
-    | Malattia | Art. 46, Norme comuni cc. 4 e 7, p. 46 | non ancora calcolata |
+    | Malattia | Art. 46, Norme comuni cc. 4 e 7, p. 46 | calcolata |
     | Malattia | Art. 46, Norme comuni cc. 5-6, p. 46 | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 1 clausola, 1 calcolata"

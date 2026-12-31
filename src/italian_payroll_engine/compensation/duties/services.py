@@ -46,7 +46,7 @@ def duties_issues(ctx: RunContext) -> tuple[CalculationIssue, ...]:
         periods added up, once the run reaches it; none before, nor on a
         CCNL that sets no such time.
     """
-    clause = clause_of(ctx.contract.ccnl)
+    clause = clause_of(ctx.contract.ccnl, ctx.request.roles)
     counted = tuple(
         d for d in ctx.request.higher_duties if d.replaces_absent is not True
     )

@@ -97,10 +97,10 @@ class CumulativeTreatment:
     worker: SicknessWorker = field(default_factory=SicknessWorker)
 
     def band_on(self, day: date) -> SicknessSeniorityBand:
-        """Return the band of the seniority on ``day``, the first if unknown.
+        """Select the seniority band of ``day``.
 
         Returns:
-            The seniority band.
+            The band, using the first for unknown seniority.
         """
         seniority = self.worker.seniority
         months = 0 if seniority is None else seniority.months_at(day)
@@ -109,7 +109,8 @@ class CumulativeTreatment:
     @cached_property
     def band(self) -> SicknessSeniorityBand:
         """Seniority band on the first day of the episode."""
-        return term.calendar_band(self, self.band_on(self.episode.started_on))
+        band = term.calendar_band(self, self.band_on(self.episode.started_on))
+        return term.rounded_pay_band(self, band)
 
     @cached_property
     def chain(self) -> tuple[int, date]:
@@ -160,7 +161,8 @@ class CumulativeTreatment:
         excluded = self.cumulation.excluded_from_counts
         if excluded is not None and excluded.certified_hospital:
             return self._sick_days_from(first, day, for_pay=True)
-        return self._within_window(earlier + count(first, day), day)
+        chained = self._within_window(earlier + count(first, day), day)
+        return ext.pay_count(self, day, chained)
 
     def _pay_window_days(self, day: date) -> int:
         """Count the sickness and any shared injury days for the pay band.
@@ -197,7 +199,7 @@ class CumulativeTreatment:
         return min(chained, self.window_days(day))
 
     def window_first(self, day: date) -> date:
-        """Return the first day of the window of the band that ends on ``day``.
+        """Return the lookback start for ``day`` or for the whole episode.
 
         Returns:
             The first day of the treatment chain for a comporto over the
@@ -206,6 +208,8 @@ class CumulativeTreatment:
         """
         if self.cumulation.comporto_over_chain:
             return lim.chain_window_first(self.chain[1], self.band, day)
+        if self.cumulation.episode_window_provenance is not None:
+            day = self.episode.started_on
         if (days := self.band.window_days) is not None:
             return day - timedelta(days=days - 1)
         months = self.band.window_months
@@ -409,9 +413,11 @@ class CumulativeTreatment:
     def _fixed_term_protection_end(self) -> date | None:
         """The contract end when it limits job protection."""
         rule = self.cumulation.fixed_term_paid_period
-        if not self.worker.fixed_term or rule is None or not rule.scale_by_contract:
+        if not self.worker.fixed_term or rule is None:
             return None
-        return self.worker.protection_ends_on()
+        if rule.scale_by_contract or rule.term_caps_protection:
+            return self.worker.protection_ends_on()
+        return None
 
     def paid_rate(self, day: date) -> Decimal:
         """Return the integration rate of ``day`` by the treatment chain.
@@ -480,7 +486,8 @@ class CumulativeTreatment:
         """
         cumulation = self.cumulation
         by_day = cumulation.working_days or lim.pays_over_comporto(cumulation)
-        if by_day or cumulation.reset_after_days is None:
+        restarts = cumulation.reset_after_days is not None
+        if by_day or not restarts or cumulation.pay_count is not None:
             first, last = self.episode.started_on, self.episode.ended_on
             days = (first + timedelta(days=n) for n in range((last - first).days + 1))
             return next(

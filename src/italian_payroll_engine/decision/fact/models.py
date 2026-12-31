@@ -145,6 +145,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "short_absence_exempt": "SicknessEpisode.short_absence_exempt",
     "during_notice": "SicknessEpisode.during_notice",
     "prior_worked_days": "SicknessEpisode.prior_worked_days",
+    "continuous_work_days_before": "SicknessEpisode.continuous_work_days_before",
     "agricultural_days": "SicknessEpisode.agricultural_days",
     "hospital_stays": "SicknessEpisode.hospital_stays",
     "has_dependants": "SicknessEpisode.has_dependants",

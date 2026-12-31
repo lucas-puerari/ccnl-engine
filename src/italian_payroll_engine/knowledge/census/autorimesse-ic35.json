@@ -1027,11 +1027,14 @@
         "section": "Art. 32"
       },
       "discriminant": "apprentice_first_year",
-      "rule": "ccnl/autorimesse-ic35:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.apprentice_sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add waiting pay by completed apprenticeship year and a three- or six-calendar-month cap selected by the contracted training duration."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_text.py::test_apprentice_waiting_and_programme_limit[11-36-184-0.50]",
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_text.py::test_apprentice_waiting_and_programme_limit[12-24-92-1]"
+      ],
+      "remediation": "Use elapsed training months for first-year waiting pay independently of the three/six-month protection cap selected on planned programme duration. Separate spells use the conventional day equivalents and ordinary rolling window."
     },
     {
       "id": "sickness_fixed_term_comporto",
@@ -1107,11 +1110,13 @@
         "section": "Art. 30"
       },
       "discriminant": "vertical_part_time_comporto",
-      "rule": "ccnl/autorimesse-ic35:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.cumulation.vertical_comporto_proportion",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Scale the ordinary calendar-month/rolling job-protection window to the contractual vertical work fraction without scaling statutory insurer pay."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_autorimesse_text.py::test_vertical_comporto_keeps_the_ordinary_pay_band"
+      ],
+      "remediation": "Scale the calendar job-protection ceiling to the contractual vertical work fraction, keeping the 36-month window, the ordinary pay bands and statutory insurer pay."
     },
     {
       "id": "sunday_holiday_abolished_holidays_four_days",

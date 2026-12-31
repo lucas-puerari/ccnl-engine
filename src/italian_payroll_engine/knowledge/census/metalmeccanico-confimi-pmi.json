@@ -2579,15 +2579,16 @@
         "section": "Art. 48"
       },
       "discriminant": "hospital_extra_61",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.hospital_stay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.changes.0.rules.cumulation.pay_count",
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_qualifying_stay[10-139.43]",
         "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_qualifying_stay[11-154.92]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_hospital_full_rate_cap"
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_hospital_full_rate_cap",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_hospital_bank_survives_discharge"
       ],
-      "remediation": "The stay threshold and cap are tested; the more favourable reading of 'in aggiunta' would also preserve ordinary full-pay days after discharge."
+      "remediation": "Independent reading: renewal-2021.txt, PDF p. 175 (printed p. 173); ordinary full-pay days are preserved. Confirm cap across multiple admissions."
     },
     {
       "id": "sickness_oncology_exam_hours",
@@ -2668,11 +2669,13 @@
         "section": "Art. 48"
       },
       "discriminant": "unpaid_leave_24_month",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 48 printed pp. 172, 174: require a documented request, track the once-per-three-year unpaid leave and allow the stated serious-illness exceptions."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.absence_rules.reasons",
+      "calculation": "Approved, protected unpaid leave: stop pay and accrual separately from sickness.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_requested_unpaid_leave_text.py::test_approved_leave_stops_pay_and_accrual[metalmeccanico-confimi-pmi]"
+      ],
+      "remediation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 24 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use it only after the ordinary or extended protection is exhausted, with the prior written request and current documentation. The employer confirms the once-per-three-year check. Fractionated life-saving therapies and the special disability extension are not automatically allocated."
     },
     {
       "id": "special_allowances_high_mountain_underground",

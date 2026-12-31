@@ -64,9 +64,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Paga base: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Minimo tabellare | Art. 16; rinnovo economico 2026 | calcolata, lettura da confermare |
     | Minimo tabellare (2 clausole) | Art. 30 | calcolata, lettura da confermare |
     | Minimo tabellare (2 clausole) | Art. 38 | calcolata, lettura da confermare |
+    | Minimo tabellare | Economic tabella, PDF p. 1 | calcolata, lettura da confermare |
     | Minimo tabellare | Norme transitorie | non ancora calcolata |
     | Retribuzione di secondo livello | Art. 13 | non ancora calcolata |
     | Retribuzione di secondo livello | artt. 13-16 | non ancora calcolata |

@@ -879,7 +879,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns E parameter 100; the existing C1 increment ratio is 100/153."
+          }
+        ]
       }
     },
     {
@@ -1054,7 +1079,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns D2 parameter 111; the existing C1 increment ratio is 111/153."
+          }
+        ]
       }
     },
     {
@@ -1229,7 +1279,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns D1 parameter 121; the existing C1 increment ratio is 121/153."
+          }
+        ]
       }
     },
     {
@@ -1404,7 +1479,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns C3 parameter 129; the existing C1 increment ratio is 129/153."
+          }
+        ]
       }
     },
     {
@@ -1579,7 +1679,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns C2 parameter 139; the existing C1 increment ratio is 139/153."
+          }
+        ]
       }
     },
     {
@@ -1754,7 +1879,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns C1 parameter 153; the existing C1 increment ratio is 153/153."
+          }
+        ]
       }
     },
     {
@@ -1929,7 +2079,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns C1S parameter 161; the existing C1 increment ratio is 161/153."
+          }
+        ]
       }
     },
     {
@@ -2104,7 +2279,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns B2 parameter 174; the existing C1 increment ratio is 174/153."
+          }
+        ]
       }
     },
     {
@@ -2279,7 +2479,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns B2S parameter 182; the existing C1 increment ratio is 182/153."
+          }
+        ]
       }
     },
     {
@@ -2454,7 +2679,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns B1 parameter 188; the existing C1 increment ratio is 188/153."
+          }
+        ]
       }
     },
     {
@@ -2629,7 +2879,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns A parameter 212; the existing C1 increment ratio is 212/153."
+          }
+        ]
       }
     },
     {
@@ -2805,7 +3080,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns AS parameter 249; the existing C1 increment ratio is 249/153."
+          }
+        ]
       }
     },
     {
@@ -2981,7 +3281,32 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
+              },
+              "section": "Art. 100",
+              "quote": "gli altri livelli utilizzando convenzionalmente la seguente scala parametrale.",
+              "page": "137"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:51:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "The table assigns Q parameter 250; the existing C1 increment ratio is 250/153."
+          }
+        ]
       }
     }
   ],
@@ -3079,7 +3404,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
-    "source_hash": "76ed76e4388fd585fd2c4e7a4d1237572306acdaf6ae3388ef55a847dd61cde7",
+    "source_hash": "7eadc6ba6a14d27c4a36be65bd3cf28fdc389a9f7459d1e4c4c6d07969c48de1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4082,7 +4407,32 @@
             "section": "Art. 91",
             "quote": "100% della retribuzione normale netta"
           },
-          "note": "Secondary IPSOA reproduction, not the signed instrument. Ordinary recognized injury: full waiting pay, then reach ordinary contribution-net pay; only the manual-worker clause provides an employer advance. Existing daily quota pending signed schedule and temporary-award provisions."
+          "note": "Secondary IPSOA reproduction, not the signed instrument. Ordinary recognized injury: full waiting pay, then reach ordinary contribution-net pay; only the manual-worker clause provides an employer advance. Existing daily quota pending signed schedule and temporary-award provisions.",
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-80715",
+                  "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                  "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                  "published_on": "2016-11-30"
+                },
+                "section": "Art. 91",
+                "quote": "100% della retribuzione normale",
+                "page": "129"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T11:51:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Full pay on the injury day and a top-up to normal net pay excluding overtime from the next day through job protection. No employer advance inferred. Individual temporary-award limits are not modelled separately."
+            }
+          ]
         }
       }
     },
@@ -4107,8 +4457,61 @@
             "section": "Art. 70(b)",
             "quote": "100% della normale retribuzione giornaliera netta"
           },
-          "note": "Secondary IPSOA reproduction, not the signed instrument. Ordinary recognized injury: full waiting pay, then reach ordinary contribution-net pay; only the manual-worker clause provides an employer advance. Existing daily quota pending signed schedule and temporary-award provisions."
+          "note": "Secondary IPSOA reproduction, not the signed instrument. Ordinary recognized injury: full waiting pay, then reach ordinary contribution-net pay; only the manual-worker clause provides an employer advance. Existing daily quota pending signed schedule and temporary-award provisions.",
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-80715",
+                  "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                  "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                  "published_on": "2016-11-30"
+                },
+                "section": "Art. 70(b)",
+                "quote": "100% della normale retribuzione giornaliera netta (escluso",
+                "page": "113"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T11:51:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Full pay on the injury day and a top-up to normal net pay excluding overtime from the next day through job protection. Include the employer advance. The ordinary daily quota is used; the explicit five- or six-day contractual-week basis and individual temporary-award limits are not modelled separately."
+            }
+          ]
         }
+      }
+    },
+    "apprentice_injury_rules": {
+      "carenza_rate": "1",
+      "integration_rate": "1",
+      "net_basis": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-80715",
+            "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+            "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+            "published_on": "2016-11-30"
+          },
+          "section": "Apprenticeship",
+          "quote": "100% della normale retribuzione giornaliera netta",
+          "page": "41"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T11:51:00Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Full pay on the injury day and a top-up to normal net pay excluding overtime from the next day through job protection. No employer advance inferred. The ordinary daily quota is used; the explicit five- or six-day contractual-week basis and individual temporary-award limits are not modelled separately."
       }
     }
   }

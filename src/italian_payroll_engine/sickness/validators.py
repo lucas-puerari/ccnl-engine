@@ -130,6 +130,13 @@ def validate_episode(episode: SicknessEpisode) -> None:
         maximum=366,
         optional=True,
     )
+    require_int(
+        episode.continuous_work_days_before,
+        f"{_OWNER}.continuous_work_days_before",
+        feature=_FEATURE,
+        minimum=0,
+        optional=True,
+    )
     for flag in (
         "serious_illness",
         "service_cause",

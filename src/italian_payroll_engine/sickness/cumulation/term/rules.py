@@ -33,6 +33,7 @@ from italian_payroll_engine.sickness.cumulation.exclusions.rules import (
     therapy_in_full,
 )
 from italian_payroll_engine.sickness.cumulation.limits import rules as lim
+from italian_payroll_engine.sickness.cumulation.vertical.rules import proportional_limit
 from italian_payroll_engine.sickness.history.models import relapse_chain
 from italian_payroll_engine.sickness.window.rules import months_after, window_start
 
@@ -137,6 +138,22 @@ def calendar_band(
     return band.by_calendar(illness[-1].started_on)
 
 
+def rounded_pay_band(
+    treatment: CumulativeTreatment, band: SicknessSeniorityBand
+) -> SicknessSeniorityBand:
+    """Apply rounded monthly pay banks to an eligible fixed term.
+
+    Returns:
+        The adjusted band, or the original band without a known eligible term.
+    """
+    rule, worker = treatment.cumulation.fixed_term_rounded_pay, treatment.worker
+    if worker.fixed_term and rule is not None:
+        months = rule.months(worker)
+        if months is not None:
+            return rule.band(band, months)
+    return band
+
+
 def disabled_limit(
     cumulation: SicknessCumulation, disabled: bool | None, limit: int
 ) -> int:
@@ -212,6 +229,7 @@ def capped(cumulation: SicknessCumulation, worker: SicknessWorker, limit: int) -
         At most the cap of a fixed-term contract, or the comporto of the
         programme for an apprentice.
     """
+    limit = proportional_limit(cumulation, worker, limit)
     if worker.fixed_term:
         limit = min(limit, _fixed_term_cap(cumulation, worker) or limit)
     limits = cumulation.chain_limits
@@ -231,6 +249,9 @@ def _fixed_term_cap(
         counts in working days, that part of its working days.
     """
     months, hired = worker.contract_months, worker.hired_on
+    rule = cumulation.fixed_term_paid_period
+    if rule is not None and rule.term_caps_protection:
+        return worker.contract_days()
     days = cumulation.fixed_term_cap(months)
     share = cumulation.fixed_term_comporto_share
     if share is None or months is None or hired is None or not cumulation.working_days:

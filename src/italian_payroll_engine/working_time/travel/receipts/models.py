@@ -30,6 +30,15 @@ class MonthlyMissionReceipts(BaseModel):
     provenance: RuleProvenance
 
 
+class MissionLimit(BaseModel):
+    """Maximum consecutive days paid at one mission location and its source."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    days: int = Field(ge=1)
+    provenance: RuleProvenance
+
+
 class MissionExpenses(BaseModel):
     """Caps on daily meal receipts and a daily amount when facilities are absent.
 
@@ -42,3 +51,4 @@ class MissionExpenses(BaseModel):
 
     meal_caps: tuple[TravelAllowanceBand, ...] = ()
     special_daily: TimeSeries
+    continuous_limit: MissionLimit | None = None

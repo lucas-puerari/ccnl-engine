@@ -79,8 +79,12 @@ def _turn_pay(
     """
     duration = rules.turn_hours
     minimum = rules.minimum_turn_hours
+    holiday = rules.holiday_turn_multiplier
+    permitted = {StandbyKind.HOURS}
+    if holiday is not None:
+        permitted.add(StandbyKind.HOLIDAY_HOURS)
     if (
-        event.kind is not StandbyKind.HOURS
+        event.kind not in permitted
         or event.calls
         or duration is None
         or minimum is None
@@ -99,6 +103,8 @@ def _turn_pay(
     turn_rate = present(rules.turn_rate)
     with rule_scope(ruleset=ruleset, feature=_FEATURE):
         complete_rate = turn_rate.value_at(event.event_date)
+    if event.kind is StandbyKind.HOLIDAY_HOURS:
+        complete_rate *= present(holiday)
     rate = complete_rate / duration
     since = rules.short_turn_premium_from
     short = event.quantity < duration and (since is None or event.event_date >= since)

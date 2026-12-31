@@ -58,7 +58,7 @@ def test_boundaries_include_the_first_paid_replacement_day(
 def test_a_special_section_takes_the_general_rule_away(
     clause: HigherDutiesPay,
 ) -> None:
-    """The sugar section is refused; a waiting day of a replacement pays zero."""
+    """The general clause cannot be used directly for a special section."""
     duty = HigherDuties("5", _START, None, True)
     ordinary = HigherDuties("5", _START)
     general = _request(ccnl_id=_CCNL.meta.ccnl_id, level_code="6")
@@ -100,3 +100,17 @@ def test_a_clause_with_no_term_never_reaches_a_passage(clause: HigherDutiesPay) 
     assert _passage(priced, (year,), date(2026, 12, 31)) is None
     named = {"4": PassageTerm(months=1, within_months=3)}
     assert _by_destination(named, (year,), date(2026, 12, 31)) is None
+
+
+def test_scoped_premium_difference(clause: HigherDutiesPay) -> None:
+    """Select a single section and compare only explicitly listed rates."""
+    sugar = clause_of(_CCNL, frozenset({"sugar_industry"}))
+    assert sugar is not None
+    assert sugar is not clause
+    assert sugar.premium_difference("6", "5") == Decimal("3.09")
+    assert sugar.premium_difference("5", "6") == 0
+    assert sugar.premium_difference("missing", "5") == 0
+    assert sugar.premium_difference("5", "missing") == 0
+    assert clause_of(_CCNL, frozenset({"unknown"})) is clause
+    with pytest.raises(InvalidInputError, match="multiple higher duties sections"):
+        clause_of(_CCNL, frozenset({"sugar_industry", "oil_industry"}))

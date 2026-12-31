@@ -2176,7 +2176,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "48dbe888b4f63f60dee7f36ee568c6e9df3233c5665d239e0189f2e8ed7a9b21",
+    "source_hash": "6fa5c3e4d17c9fef7196dbb57d8682ae6e3e2019b7f0f7cf494f980d68d0873a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2907,6 +2907,36 @@
             },
             "transformation": "Our reading: deduct the scheduled hours missed at the general hourly quota. The separate explicit Art. 24 Ter in Part II does not govern this artisan agreement.",
             "note": "Local text: clause--inps_sector_rates/sources/ocr/page-042.txt."
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "reason": "sickness_unpaid_extension",
+          "suspends_accrual": true,
+          "approved_leave_months": 3,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+                "title": "CCNL Area Alimentazione-Panificazione artigianato del 6 giugno 2024, testo firmato (UILA UIL)",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "published_on": "2024-06-06",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "60",
+              "section": "Parte I, Art. 46",
+              "quote": "su richiesta scritta del lavoratore un periodo di aspettativa non superiore a 3 mesi, senza"
+            },
+            "transformation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 3 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use only for certified serious illness when the employer grants the written request. No automatic extension based on diagnosis.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:28:37Z",
+              "verification_status": "unverified"
+            }
           }
         }
       ]

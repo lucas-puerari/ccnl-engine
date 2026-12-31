@@ -407,6 +407,27 @@
           "Art. 72, operai only: 1/175 of the monthly items times 174 over the contract hours of the month, for each hour not worked."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day-common",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The hourly pay of the common part, used to withhold an unpaid day of who is not an operaio, read on the page text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+            "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+          }
+        ],
+        "findings": [
+          "Art. 42, common to all workers: the hour is the monthly pay divided by 175. The text states no separate rule for a missed day of the other workers: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3917,7 +3938,7 @@
     "effective_from": "2024-12-31",
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
-    "source_hash": "ef50cdfd6d83b3c8bfbb2ddf537a86f53e4ee1a8fa04330f99fef32897525317",
+    "source_hash": "5c56570b8e95596aae161697b5bc80d89d4f12f5eb679592f73365545b125d22",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4896,7 +4917,39 @@
           "effective_from": "2025-05-08"
         },
         "transformation": "The listed monthly elements divided by 175, multiplied by 174 over the full contractual hours of the month, yield the hour withheld. An eight-hour day uses eight such quotas. The ratio 174/175 is explicit and by_month_hours alone would omit it. The general by_26 operational filler stays gated; no unrelated insured quota is changed. No whole-day method for non-operai established by this clause."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 175,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cemento-calce-gesso-2025",
+                "title": "CCNL Cemento, Calce e Gesso, industria, 8 maggio 2025 (stampa gennaio 2026)",
+                "kind": "associazione",
+                "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+              },
+              "page": "132",
+              "section": "Art. 42, printed p. 116",
+              "quote": "contingenza) per 175."
+            },
+            "transformation": "Outside the specific manual-worker rule in Art. 72, price scheduled unpaid hours under the common hourly quota for continuous workers. Derived only; do not activate declared reading. The manual override and other daily comparators are unchanged.",
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-31T10:12:01Z",
+              "verification_status": "verified",
+              "effective_from": "2025-05-08",
+              "model": "gpt-6.2-sol",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T11:30:22+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day-common"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",

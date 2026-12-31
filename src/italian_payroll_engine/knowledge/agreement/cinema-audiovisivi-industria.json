@@ -855,7 +855,8 @@
           "effective_from": "2025-07-23",
           "verification_status": "unverified"
         }
-      }
+      },
+      "named_only": true
     },
     {
       "type": "under_classification",
@@ -900,6 +901,59 @@
           "effective_from": "2025-07-23",
           "verification_status": "unverified"
         }
+      },
+      "named_only": true
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_by_halves",
+      "destination_levels": [
+        "3",
+        "4",
+        "4S",
+        "5",
+        "5S",
+        "6",
+        "6S",
+        "7",
+        "7S"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "half": 1,
+          "levels_below": 2
+        },
+        {
+          "months_from": 0,
+          "months_until": null,
+          "half": 2,
+          "levels_below": 1
+        }
+      ],
+      "midpoint_month_second": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cinema-audiovisivi-industria-src-2fa6b989",
+            "title": "CCNL Cineaudiovisivo 23 luglio 2025, testo definitivo",
+            "kind": "associazione",
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          },
+          "section": "Art. 21",
+          "quote": "- nel secondo periodo di apprendistato professionalizzante, un livello di inquadramento sotto",
+          "page": "21"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:04:47Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Split the agreed duration in halves as a declared worker-favourable default. The current article prints two levels below followed by one but gives no boundary. The midpoint month of an odd duration goes to the second half. Keep the two stated schedules for a different contractual progression."
       }
     }
   ],
@@ -2869,7 +2923,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
-    "source_hash": "26f64943ee3550d6460a86db89c0cf392fe0b47ceff5cfc5afdb832a90165d6c",
+    "source_hash": "4b03ab5bb8bc4e6462f535cce45b9f33e92dcd5060a935ac0cd6230501df08f8",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },

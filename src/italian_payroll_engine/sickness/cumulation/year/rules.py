@@ -35,6 +35,7 @@ from italian_payroll_engine.sickness.cumulation.year.history.rules import histor
 from italian_payroll_engine.sickness.cumulation.year.minimum.rules import last_period
 from italian_payroll_engine.sickness.cumulation.year.serious.rules import (
     certified_limit,
+    protect_diagnosis,
     serious_rate,
 )
 from italian_payroll_engine.sickness.cumulation.year.vertical.rules import (
@@ -392,7 +393,9 @@ class YearTreatment:
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
             employer_unpaid=certified is not None and not certified,
         )
-        last = last_period(self.rules, self._months, index, treatment)
+        last = protect_diagnosis(
+            self, day, last_period(self.rules, self._months, index, treatment)
+        )
         if self.rules.excluded_treatment_days and day in (
             self.episode.excluded_comporto_days or ()
         ):

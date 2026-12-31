@@ -2106,7 +2106,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "ee1cd38a53c0d7b4cd60019b675851f9c08c18bd38fc0e64c497ce124fa3f0d3",
+    "source_hash": "7b54f75530423f23f6933c93a88b194799276b04e7e69ad65a0f92779022e477",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3231,6 +3231,57 @@
         "daily_share_annual_max_days": 90,
         "daily_share_reference_month": 2,
         "permanent_only": true,
+        "fixed_term_daily_share": {
+          "from_day": 31,
+          "annual_max_days": 45,
+          "continuous_work_days": 30,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+                "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf"
+              },
+              "page": "116",
+              "section": "Art. 62, Operai florovivaisti",
+              "quote": "che non abbiano raggiunto presso la stessa azienda 30 giornate di lavo-\nro continuative."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T10:55:41Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2024.txt: retain the ordinary nursery rate and recognition rules; fixed-term payroll needs a certified 30-day work streak in the same firm independently of the 31st day from hiring. Limit the supplement to 45 days of the calendar year, the worker-favourable reading of an unspecified year. This does not change injury."
+          }
+        },
+        "diagnosis_protection": {
+          "diagnosis": "oncological",
+          "permanent_only": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+                "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf"
+              },
+              "page": "115",
+              "section": "Art. 62, Operai florovivaisti",
+              "quote": "In caso di grave e documentata malattia oncologica il periodo\nmassimo sarà di 12 mesi nell’arco di 18 mesi."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T10:55:41Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2024.txt: on certified serious oncology for a permanent worker, extend protection to 12 months in the last 18 without enlarging the paid bank. The stated diagnosis attests the qualifying seriousness and certification."
+          },
+          "protected_months": 12,
+          "lookback_months": 18
+        },
         "comporto_windows": [
           {
             "seniority_months_from": 0,
@@ -3252,7 +3303,7 @@
             "section": "Art. 62, Operai florovivaisti",
             "quote": "per un periodo massimo di 90 giorni in un anno, all’erogazione\nda parte del datore di lavoro, di una indennità giornaliera, nella misura\ndel 25%"
           },
-          "transformation": "For declared permanent nursery workers, add 25% of the stated national plus supplementary daily table wage in force on 1 February, from the first day of a recognized illness lasting more than three days; cap at 90 days per calendar year. Use the calendar year in the worker's favour where 'in un anno' does not specify the window. Ordinary job protection is 180 days in 12 months. Article 12(c), PDF p. 43, names both articles 62 and 63 and preserves local arrangements: treat declared applicable cassa coverage as payment outside payroll. The fixed-term actual work streak and certified oncology window are not modelled.",
+          "transformation": "For declared permanent nursery workers, add 25% of the stated national plus supplementary daily table wage in force on 1 February, from the first day of a recognized illness lasting more than three days; cap at 90 days per calendar year. Use the calendar year in the worker's favour where 'in un anno' does not specify the window. Ordinary job protection is 180 days in 12 months. Article 12(c), PDF p. 43, names both articles 62 and 63 and preserves local arrangements: treat declared applicable cassa coverage as payment outside payroll. Separate options configure the fixed-term work streak and the certified oncology window.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6.2-sol",
@@ -3270,6 +3321,32 @@
         "inps_regime": "agricoltura",
         "reference_wage_base": true,
         "extra_legem_fund": true,
+        "diagnosis_protection": {
+          "diagnosis": "oncological",
+          "permanent_only": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+                "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf"
+              },
+              "page": "114",
+              "section": "Art. 62, Operai agricoli",
+              "quote": "In caso di grave e documentata malattia oncologica il periodo massimo\nsarà di 12 mesi nell’arco di 18 mesi."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T10:55:41Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2024.txt: permanent agricultural workers have 12 months of diagnosis-specific job protection in the last 18. Stated oncology attests the severe documented condition. Keep the existing Art. 63 pay rule and statutory indemnity; additional protection does not extend employer pay."
+          },
+          "protected_months": 12,
+          "lookback_months": 18
+        },
         "comporto_windows": [
           {
             "seniority_months_from": 0,

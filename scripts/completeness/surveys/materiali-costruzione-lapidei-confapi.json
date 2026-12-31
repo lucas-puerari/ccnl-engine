@@ -6,6 +6,12 @@
       "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f",
       "version": "CCNL testo definitivo 9 settembre 2025",
       "signed_on": "2025-09-09"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/673",
+      "sha256": "6758276e0e0352f1ec9c3f851449632d68b195c70cb51fb5a19cb026ec6adad8",
+      "version": "CCNL piccola e media industria lapidea 26 maggio 2004",
+      "signed_on": "2004-05-26"
     }
   ],
   "institutes": [
@@ -727,10 +733,10 @@
     {
       "id": "piecework",
       "variant": "minimum_unlocated",
-      "clause": "Art. 18",
-      "text": 0,
-      "page": 81,
-      "quote": "la percentuale minima di cottimo",
+      "clause": "Art. 29, text lines 2613-2644",
+      "text": 1,
+      "page": null,
+      "quote": "un guadagno che sia di almeno il 15% superiore al",
       "requirement_ids": [
         "piecework_minimum_unlocated"
       ]

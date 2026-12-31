@@ -147,7 +147,7 @@ from italian_payroll_engine.variable_pay.reinstatement.handlers import (
 from italian_payroll_engine.variable_pay.reinstatement.inputs import (
     ReinstatementBackpayEvent,
 )
-from italian_payroll_engine.variable_pay.travel.handlers import _handle_travel_allowance
+from italian_payroll_engine.variable_pay.travel.mission.handlers import _handle_mission
 from italian_payroll_engine.working_time.availability.handlers import (
     _handle_availability,
 )
@@ -181,7 +181,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     BonusEvent: handle_rating_bonus,
     WelfareEvent: _handle_welfare,
     FringeEvent: _handle_fringe,
-    TravelAllowanceEvent: _handle_travel_allowance,
+    TravelAllowanceEvent: _handle_mission,
     ArrearsEvent: _handle_arrears,
     ReinstatementBackpayEvent: _handle_reinstatement,
     BilateralFundEvent: _handle_bilateral_fund,

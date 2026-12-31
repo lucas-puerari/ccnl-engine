@@ -90,7 +90,7 @@
       },
       {
         "kind": "info",
-        "text": "Apprenticeship: Art. 19 defers terms to accordo interconfederale 18/05/2016 and a CCNL-specific agreement within 6 months of signing. No public text of that agreement found."
+        "text": "Art. 19 adopts the 18 May 2016 agreement for first and third levels. The separate professional apprenticeship pay schedule remains missing."
       },
       {
         "kind": "info",
@@ -2476,7 +2476,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
-    "source_hash": "30293b896afdd77b69c22559999ef172d90a8c96ebc8ead58635bf5ee3bfe4d7",
+    "source_hash": "905402306e7776e092ed8bd252aef1d91ba9a8013a19ff95d08be457c13e411d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3201,5 +3201,140 @@
         }
       }
     }
-  }
+  },
+  "dual_apprenticeship": [
+    {
+      "name": "first_level",
+      "programme": "first_level",
+      "destination_levels": [
+        "Q1",
+        "Q2",
+        "As",
+        "A1",
+        "A2",
+        "A3",
+        "Bs",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "Ds",
+        "D1",
+        "D2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": "0.45"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": "0.55"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "work_rate": "0.65"
+        },
+        {
+          "months_from": 36,
+          "months_until": 48,
+          "work_rate": "0.70"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "work",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "confindustria-2016-dual",
+            "title": "Accordo interconfederale Confindustria 18 maggio 2016",
+            "kind": "associazione",
+            "url": "https://www.ildiariodellavoro.it/wp-content/plugins/download-attachments/includes/download.php?id=61217",
+            "sha256": "a45ecc44ab12db77b6b10db296b66dbbb124a51c4cadee274a386c27e2bdf08d",
+            "published_on": "2016-05-18"
+          },
+          "section": "Point 3, Art. 43",
+          "quote": "non inferiore al 45% della retribuzione di riferimento spettante per",
+          "page": "2"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:04:47Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Apply the four year-specific minima to work hours at the agreed reference level. Employer training is paid at 10% of the applicable rate; external training is unpaid."
+      }
+    },
+    {
+      "name": "third_level",
+      "programme": "third_level",
+      "destination_levels": [
+        "Ds",
+        "C3",
+        "C2",
+        "C1",
+        "B3",
+        "B2",
+        "B1",
+        "Bs",
+        "A3",
+        "A2",
+        "A1",
+        "As",
+        "Q2",
+        "Q1"
+      ],
+      "periods": [
+        {
+          "programme_months_up_to": 12,
+          "work_rate": "1",
+          "levels_below": 1
+        },
+        {
+          "programme_months_over": 12,
+          "half": 1,
+          "work_rate": "1",
+          "levels_below": 2
+        },
+        {
+          "programme_months_over": 12,
+          "half": 2,
+          "work_rate": "1",
+          "levels_below": 1
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "work",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "confindustria-2016-dual",
+            "title": "Accordo interconfederale Confindustria 18 maggio 2016",
+            "kind": "associazione",
+            "url": "https://www.ildiariodellavoro.it/wp-content/plugins/download-attachments/includes/download.php?id=61217",
+            "sha256": "a45ecc44ab12db77b6b10db296b66dbbb124a51c4cadee274a386c27e2bdf08d",
+            "published_on": "2016-05-18"
+          },
+          "section": "Point 4, Art. 45",
+          "quote": "per la prima metà del periodo di apprendistato: due livelli sotto quello di",
+          "page": "3"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:04:47Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "One lower level on programmes up to one year; otherwise two then one at halfway. Employer training is paid at 10% of the applicable rate; external training is unpaid. Do not invent missing grades at the bottom of a ladder."
+      }
+    }
+  ]
 }

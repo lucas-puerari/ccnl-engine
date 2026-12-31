@@ -111,11 +111,13 @@
         "section": "Art. 46"
       },
       "discriminant": "serious_illness_unpaid_leave",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.sickness_rules",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Represent approved unpaid leave on written request, capped at three months with no contractual accrual. An approved extra day pays EUR 0 but keeps the job."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.absence_rules.reasons",
+      "calculation": "Approved, protected unpaid leave: stop pay and accrual separately from sickness.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_requested_unpaid_leave_text.py::test_approved_leave_stops_pay_and_accrual[panificazione-artigianato-confartigianato]"
+      ],
+      "remediation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 3 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use only for certified serious illness when the employer grants the written request. No automatic extension based on diagnosis."
     },
     {
       "id": "workplace_injury_clinical_retention",

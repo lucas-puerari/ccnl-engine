@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
@@ -39,13 +38,14 @@ def test_injury_waiting_and_gross_target() -> None:
 
 
 def test_hourly_quota_and_day() -> None:
-    """Standard hour EUR 2330.47/175 = EUR 13.32; special Art. 72 ratio is gated."""
+    """Standard hour EUR 2330.47/175 = EUR 13.32; a clerk's day is 8 of them."""
     day = date(2026, 3, 10)
     assert _run(AbsenceEvent(day, Decimal(1))).unpaid_absence_deduction == Decimal(
         "13.32"
     )
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        _run(AbsenceEvent(day, Decimal(8), working_days=1))
+    # The month over 175 for the hours missed: EUR 2330.47 x 8/175 = EUR 106.54.
+    whole = _run(AbsenceEvent(day, Decimal(8), working_days=1))
+    assert whole.unpaid_absence_deduction == Decimal("106.54")
 
 
 def test_apprentice_until_end_of_inail() -> None:

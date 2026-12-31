@@ -4441,7 +4441,7 @@
     "effective_from": "2025-12-09",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
-    "source_hash": "112e76426e6b535ea1afe983675ecd789eec88e1219d06fc7a54ca2a6baa6b64",
+    "source_hash": "b9e671328645d374fc3526fa10d224b5ee9265ed01c42c605ba1062359a5fb3b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5091,12 +5091,33 @@
           "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         },
-        "note": "The December 2025 renewal retains the net pay provision, restated on p. 111 of the consolidated text. Full from the first day for six calendar months, half for another six, with the 36-month window. A single illness uses exact calendar months; separate spells use the existing day-count convention pending independent review. The separate operaio annual provision, statutory refusal and specific apprentice/fixed-term/vertical limits remain open."
+        "note": "The December 2025 renewal retains the net pay provision, restated on p. 111 of the consolidated text. Full from the first day for six calendar months, half for another six, with the 36-month window. A single illness uses exact calendar months; separate spells use the existing day-count convention pending independent review. The separate operaio annual provision, statutory refusal and fixed-term limits remain open. The apprentice and vertical rules are configured separately."
       },
       "net_basis": true,
       "cumulation": {
         "window_years": 3,
         "reduced_integration_rate": "0.50",
+        "vertical_comporto_proportion": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "testo-2025-2027.pdf",
+              "title": "Contratto collettivo nazionale di lavoro ANIASA 2025–2027",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+              "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+            },
+            "page": "63",
+            "section": "Art. 30",
+            "quote": "In caso di part-time verticale il periodo di comporto di cui all’articolo 60 del vigente CCNL verrà\nproporzionalmente ridotto."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T10:49:31Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2025.txt, printed p. 61: multiply the calendar comporto by weekly hours over full-time hours and the share of scheduled months, if stated. Keep the 36-month lookback, ordinary pay bands and statutory indemnity unchanged. Count whole days of the reduced protection period."
+        },
         "bands": [
           {
             "seniority_months_from": 0,
@@ -5131,6 +5152,57 @@
             "note": "Treat certified qualifying dates, including qualifying transplant stays, as excluded from both counters. No blanket exclusion for an ordinary hospital stay. The excluded date retains the rate at the paused count."
           }
         }
+      }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "1",
+      "first_training_year_waiting_rate": "0.50",
+      "full_pay_integration_rate": "1",
+      "cumulation": {
+        "window_years": 3,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 183,
+            "full_pay_months": 6,
+            "comporto_days": 183,
+            "comporto_months": 6,
+            "window_months": 36
+          }
+        ],
+        "term_bands": [
+          {
+            "term_months_until": 24,
+            "seniority_months_from": 0,
+            "full_pay_days": 91,
+            "full_pay_months": 3,
+            "comporto_days": 91,
+            "comporto_months": 3,
+            "window_months": 36
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "testo-2025-2027.pdf",
+            "title": "Contratto collettivo nazionale di lavoro ANIASA 2025–2027",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf",
+            "sha256": "af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d"
+          },
+          "page": "67",
+          "section": "Art. 32",
+          "quote": "lavoro nei primi 3 giorni sarà pari al 50 % della retribuzione spettante. Il periodo di comporto sarà\ndella durata di tre mesi per rapporti fino a due anni e di sei mesi per rapporti di durata superiore."
+        },
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-31T10:49:31Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "clause--ccnl_tiers_per_relapse_chain/ccnl-2025.txt, printed p. 65: use reported elapsed training months, not total programme length, for the first-year waiting reduction. Separately use planned programme months to choose three or six calendar months of protection paid at 100%, net of any statutory indemnity on the gross target. Retain the general rolling window for separated episodes, using conventional day equivalents there."
       }
     },
     "insured_absence": {

@@ -29,6 +29,7 @@ from italian_payroll_engine.sickness.cumulation.vertical.models import (
 )
 from italian_payroll_engine.sickness.cumulation.vertical.rules import (
     counts_agreed_days,
+    proportional_limit,
     with_vertical_limits,
 )
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
@@ -68,6 +69,23 @@ def _worker(
         contract_months=term,
         hours_share=Decimal(share),
         work_pattern=WorkPattern(hours, months=months),
+    )
+
+
+def test_proportional_calendar_comporto() -> None:
+    """Option off or horizontal leaves the calendar ceiling unchanged."""
+    enabled = _CUMULATION.model_copy(
+        update={
+            "vertical_comporto_proportion": _CUMULATION.vertical.provenance
+            if _CUMULATION.vertical
+            else None
+        }
+    )
+    assert proportional_limit(_CUMULATION, _worker(), 365) == 365
+    assert proportional_limit(enabled, _worker(5), 365) == 365
+    assert proportional_limit(enabled, _worker(3), 365) == 219
+    assert (
+        proportional_limit(enabled, _worker(5, months=frozenset({1, 2, 3})), 365) == 54
     )
 
 

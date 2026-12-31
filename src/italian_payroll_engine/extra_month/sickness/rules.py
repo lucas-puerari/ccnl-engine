@@ -45,10 +45,12 @@ def late_sickness_days(
     work = None if ccnl is None else ccnl.work_rules
     rules = None if work is None else work.sickness_rules
     cumulation = None if rules is None else rules.cumulation
-    if (
-        rules is None
-        or cumulation is None
-        or not cumulation.extra_months_within_comporto
+    if rules is None or cumulation is None:
+        return frozenset()
+    leave = cumulation.leave_past_comporto
+    if not cumulation.extra_months_within_comporto and not (
+        leave is not None and leave.disability_stops_extra_months
     ):
         return frozenset()
-    return days_past_comporto(events, recorded, rules, cumulation, worker).every
+    past = days_past_comporto(events, recorded, rules, cumulation, worker)
+    return past.every if cumulation.extra_months_within_comporto else past.disability
