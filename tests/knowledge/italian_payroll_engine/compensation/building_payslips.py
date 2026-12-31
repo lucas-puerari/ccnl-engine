@@ -42,7 +42,7 @@ if TYPE_CHECKING:
         ContributionExemption,
     )
     from italian_payroll_engine.events import WorkEvent
-    from italian_payroll_engine.inputs import PersonalWithholding
+    from italian_payroll_engine.inputs import PersonalWithholding, ServiceLodging
 
 __all__ = ["building_payslip"]
 
@@ -73,6 +73,7 @@ def building_payslip(
     withholdings: tuple[PersonalWithholding, ...] = (),
     reduction: bool | None = None,
     exemption: ContributionExemption | None = None,
+    lodging: ServiceLodging | None = None,
 ) -> PeriodResult:
     """Return the payslip of ``worker``: CCNL, level, category, then any role.
 
@@ -111,6 +112,7 @@ def building_payslip(
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 roles=frozenset(roles),
+                service_lodging=lodging,
                 personal_withholdings=withholdings,
                 contribution_exemption=exemption,
                 union_dues_from=None if dues is None else hired,

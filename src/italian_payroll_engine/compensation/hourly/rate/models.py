@@ -7,9 +7,10 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["HourlyRate", "PrintedHour", "SubsectorRise"]
+__all__ = ["HourlyRate", "PrintedHour", "RoleMinimum", "SubsectorRise"]
 
 _ZERO = Decimal(0)
 _ONE = Decimal(1)
@@ -27,6 +28,30 @@ class HourlyRate(BaseModel):
     role: str
     level: str
     rate: TimeSeries
+
+
+class RoleMinimum(BaseModel):
+    """Use a reference level's hourly base and selected allowances by housing.
+
+    Monthly allowances named separately use the role divisor without a share.
+    Other allowances of the worker keep their original monthly amounts.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    roles: frozenset[str] = Field(min_length=1)
+    category: WorkerCategory
+    reference_level: str
+    reference_divisor: Decimal = Field(gt=0)
+    divisor: Decimal = Field(gt=0)
+    weekly_hours: Decimal = Field(gt=0)
+    holiday_hours: Decimal = Field(gt=0)
+    share: Decimal = Field(gt=0, le=1)
+    lodged_share: Decimal = Field(gt=0, le=1)
+    shared_allowances: frozenset[str]
+    undivided_allowances: frozenset[str]
+    provenance: RuleProvenance
+    divisor_provenance: RuleProvenance
 
 
 class SubsectorRise(BaseModel):

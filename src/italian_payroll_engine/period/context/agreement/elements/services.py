@@ -19,6 +19,7 @@ from italian_payroll_engine.compensation.accrual_rule.rules import (
 from italian_payroll_engine.compensation.elastic_allowance.rules import (
     with_elastic_allowance,
 )
+from italian_payroll_engine.compensation.hourly.rate.role import with_role_minimum
 from italian_payroll_engine.compensation.individual.rules import (
     with_individual_elements,
 )
@@ -140,8 +141,9 @@ def with_pay_elements(
         ),
         employer.territorial_shares,
     )
+    ccnl = with_role_minimum(territorial.ccnl, request, category)
     ccnl = with_individual_elements(
-        territorial.ccnl,
+        ccnl,
         level_code,
         request.individual_elements,
         competence,

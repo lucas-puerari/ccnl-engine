@@ -101,7 +101,7 @@ def test_the_overtime(worker: str, kind: OvertimeKind, pay: str) -> None:
     [
         (_OPERAIO, "25.18"),
         ("3 operaio notturno_continuativo", "14.39"),
-        ("3 operaio guardiano", "7.19"),
+        ("3 operaio guardiano", "5.23"),  # (5.7085 + 2.4643) x 8 x 8%
         (_CLERK, "34.10"),
     ],
     ids=["28%", "16%_night_only_jobs", "8%_guard", "34%_impiegato"],

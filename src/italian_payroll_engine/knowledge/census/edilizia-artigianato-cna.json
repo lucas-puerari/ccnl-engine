@@ -460,18 +460,19 @@
         "section": "Artt. 8 A e 14 B"
       },
       "discriminant": "letter_b_custodians",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/edilizia-artigianato-cna.json#coverage.notes",
-      "calculation": "The run of a custodian is not payable.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay.role_minimum",
+      "calculation": "First-level hourly base, EDR and territorial sector allowance at 90% without lodging and 80% with lodging, plus the full first-level monthly contingency over 208 in both cases.",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[custode]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[fattorino]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[guardiano]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[inserviente]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[portinaio]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[usciere]"
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[custode]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[fattorino]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[guardiano]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[inserviente]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[portinaio]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[usciere]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_resident_custodian_has_the_same_contingency"
       ],
-      "remediation": "DECLARED RESIDUAL edilizia-artigianato-cna/minimi_letter_b_custodians: the clause is applied by a blocker, not by an amount. Current national Annex A letter B minima NOT FOUND. Seven provincial tables are available in caretakers-tables/text/1.txt through 7.txt. Napoli, Sassari and Brindisi match 90% and 80% of the whole first-level hour up to rounding; Latina, CZ-KR-VV, Lecce and Pesaro do not. In Pesaro these percentages scale base pay and the territorial allowance, but both contingency amounts are 1/208 of monthly contingency. The territorial allowance model cannot replace national base and contingency for these roles. Keep the refusal rather than substitute the ordinary level, a national multiplier or a historical amount."
+      "remediation": "DECLARED READING: the provincial tables supply the shares; Art. 14 B supplies the contingency divisor. Current national Annex A(b) minima NOT FOUND. Naples, Sassari and Brindisi print contingency at 90/80% of the ordinary rate; Lecce prints the bases swapped relative to the adopted matrix, and Latina prints 5.92. Those provincial variants are not applied by this national reading."
     },
     {
       "id": "base_salary_levels_1_7_2026_2027",
