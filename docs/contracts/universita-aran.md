@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 141 su 143 |
+| **Clausole con risposta** | 144 su 144 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -44,7 +44,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 113 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 16 c. 3 | calcolata |
     | Minimo tabellare | Art. 18 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
-    | Minimo tabellare | Art. 2 cc. 1, 3 | non ancora calcolata |
+    | Minimo tabellare | Art. 2 cc. 1, 3 | non cambia la busta paga |
     | Minimo tabellare | Art. 68 | calcolata |
     | Minimo tabellare | Art. 78 c. 7 | calcolata |
     | Minimo tabellare | Art. 8 | calcolata |
@@ -89,7 +89,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 20 c. 9 | calcolata |
     | Tredicesima | Art. 8 | calcolata |
 
-??? note "Orario, straordinari e turni: 13 clausole, 8 calcolate"
+??? note "Orario, straordinari e turni: 14 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di turno | Art. 120 c. 2 c | calcolata |
@@ -102,6 +102,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 14 c. 3 | non cambia la busta paga |
     | Straordinario | Art. 21 c. 14 | non cambia la busta paga |
     | Straordinario | Art. 22 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
+    | Straordinario | Art. 23 cc. 2-3 e Tabella B4 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
     | Straordinario | Art. 25 c. 3 f | calcolata |
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
@@ -172,7 +173,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di responsabilità | Art. 117 c. 1 | calcolata |
     | Indennità di responsabilità | Art. 91 cc. 2-4 | calcolata |
     | Indennità di rischio radiologico | Art. 92 | calcolata |
-    | Indennità fissa contrattuale | Art. 2 cc. 2, 3 | non ancora calcolata |
+    | Indennità fissa contrattuale | Art. 2 cc. 2, 3 | non cambia la busta paga |
     | Indennità lavoratori somministrati | Art. 106 c. 4 | calcolata |
     | Retribuzione di posizione | Art. 75 cc. 5-6 | calcolata |
     | Retribuzione di posizione | Art. 76 cc. 1-2 | calcolata |

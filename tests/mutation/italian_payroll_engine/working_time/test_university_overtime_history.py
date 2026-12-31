@@ -15,6 +15,7 @@ from italian_payroll_engine.working_time.overtime.policies import (
     resolve_overtime_rate,
 )
 
+pytestmark = pytest.mark.census("universita-aran")
 _AGREEMENT = load_ccnl("universita-aran")
 
 

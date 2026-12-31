@@ -86,7 +86,8 @@ def test_cel_retained_supplement_is_not_absorbed_again() -> None:
         "universita-aran", "CEL", WorkerCategory.IMPIEGATO, elements=(supplement,)
     )
     assert [
-        item.amount for item in result.pay_items
+        item.amount
+        for item in result.pay_items
         if "cel_university_supplement" in item.item_id
     ] == [Decimal("12.29")]
 
