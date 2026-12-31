@@ -1834,7 +1834,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "dd9f9f2b8c00167039e3e9baf6c3cd3906c9308364a77dc5ed90938277ae0429",
+    "source_hash": "260f3f3b3e44a0749ed4a0fb67f51c396f603b27768c9732b9b0ad07acc4de9d",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2588,7 +2588,72 @@
           }
         }
       ],
-      "hourly_base_yearly_payments": 13
+      "hourly_base_yearly_payments": 13,
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2018-02-13",
+              "valid_until": null,
+              "value": "36"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-c84769",
+              "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+              "kind": "amministrazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+              "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+              "published_on": "2018-02-12"
+            },
+            "page": "24",
+            "section": "Art. 17(1)",
+            "quote": "L’orario ordinario di lavoro è di 36 ore settimanali"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:27:38.939747+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2018-02-13"
+          },
+          "transformation": "Use the 36-hour ordinary full-time schedule if no alternative is stated."
+        }
+      },
+      "week_divisors": [
+        {
+          "weekly_hours": "35",
+          "divisor": "151",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c209278",
+                "title": "CCNL Comparto Funzioni Centrali 2022-2024",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/209278",
+                "sha256": "7115a9eb2d432a906e9df8e5fcb275dae415cfe4edcebe9ac40ea0a494eff924",
+                "published_on": "2025-01-27"
+              },
+              "page": "46",
+              "section": "Art. 29(3)",
+              "quote": "il valore del divisore è fissato in 151."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:27:38.940136+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-01-28"
+            },
+            "transformation": "Select only on a stated full-time 35-hour schedule under c84769 art. 18(1), p. 26, with no change to monthly pay."
+          }
+        }
+      ]
     },
     "absence_rules": {
       "daily_divisor_method": "by_30",
@@ -3156,6 +3221,45 @@
           }
         }
       ]
+    },
+    "standby_rules": {
+      "in_tfr_base": false,
+      "turn_hours": "12",
+      "minimum_turn_hours": "4",
+      "turn_rate": {
+        "periods": [
+          {
+            "valid_from": "2018-02-13",
+            "valid_until": null,
+            "value": "10.00"
+          }
+        ]
+      },
+      "short_turn_premium": "0.10",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-c84769",
+            "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+            "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+            "published_on": "2018-02-12"
+          },
+          "page": "28",
+          "section": "Art. 20(6)",
+          "quote": "Per un turno di reperibilità di 12 ore è corrisposta una indennità di Euro 10,00."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:27:38.940409+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2018-02-13"
+        },
+        "transformation": "Short turns of at least four hours pay 10.00 times hours / 12 times 1.10. State standby hours only; active service is separate. This temporary duty allowance is not fixed public TFR pay."
+      }
     }
   },
   "verification": {

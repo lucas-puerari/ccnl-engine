@@ -842,11 +842,13 @@
         "section": "Art. 29(3)"
       },
       "discriminant": "reduced_151",
-      "rule": "ccnl/funzioni-centrali-aran:hourly_divisor (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/week_divisors",
       "calculation": "hourly_divisor",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Only 156 standard divisor exists; reduced-week 35 hours/151 divisor missing; add conditional rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_night_pay_uses_the_full_time_week_divisor[reduced]"
+      ],
+      "remediation": "Select divisor 151 only for the contractual 35-hour full-time schedule stated by the employer."
     },
     {
       "id": "hourly_divisor_standard_156",
@@ -859,9 +861,11 @@
       "discriminant": "standard_156",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/hourly_divisor/periods",
       "calculation": "hourly_divisor",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "156 is present and read by hourly calculation; no exact CCNL-specific divisor assertion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_night_pay_uses_the_full_time_week_divisor[ordinary]"
+      ],
+      "remediation": "Check that the 36-hour employee receives the derived hour from monthly pay divided by 156."
     },
     {
       "id": "maternity_full_pay",
@@ -1149,11 +1153,13 @@
         "section": "Art. 20(6)"
       },
       "discriminant": "shorter_shift",
-      "rule": "ccnl/funzioni-centrali-aran:on_call (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/standby_rules/short_turn_premium",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate proportionately plus 10% for shorter >=4h shifts. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_standby_pays_only_available_hours[short]"
+      ],
+      "remediation": "Check the minimum four-hour turn at EUR 10 pro rata with the contractual 10% uplift."
     },
     {
       "id": "on_call_twelve_hours",
@@ -1164,11 +1170,13 @@
         "section": "Art. 20(6)"
       },
       "discriminant": "twelve_hours",
-      "rule": "ccnl/funzioni-centrali-aran:on_call (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/standby_rules/turn_rate",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay €10 for 12-hour availability shift with no overlap worked hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_standby_pays_only_available_hours[full]"
+      ],
+      "remediation": "Pay EUR 10 for twelve available hours and keep active service out of the standby event."
     },
     {
       "id": "overtime_agile_excluded",
@@ -2552,11 +2560,13 @@
         "section": "Art. 18(1)"
       },
       "discriminant": "reduced_35",
-      "rule": "ccnl/funzioni-centrali-aran:working_time (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/week_divisors",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Only 156 standard divisor exists; reduced-week 35 hours/151 divisor missing; add conditional rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_night_pay_uses_the_full_time_week_divisor[reduced]"
+      ],
+      "remediation": "Preserve full monthly pay when the local rotation agreement reduces the normal working week to 35 hours."
     },
     {
       "id": "working_time_weekly_36",
@@ -2567,11 +2577,13 @@
         "section": "Art. 17(1)"
       },
       "discriminant": "weekly_36",
-      "rule": "ccnl/funzioni-centrali-aran:working_time (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/normal_week",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "156 divisor implies standard 36-hour week but weekly hours are not explicit; add 36-hour rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_normal_work_week_has_36_hours"
+      ],
+      "remediation": "Use the explicit 36-hour default for a worker with no alternative schedule."
     },
     {
       "id": "workplace_injury_distinct_comporto",
