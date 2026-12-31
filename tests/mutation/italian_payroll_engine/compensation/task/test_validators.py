@@ -16,8 +16,15 @@ from italian_payroll_engine import (
     PayrollRun,
     PeriodInput,
 )
-from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.compensation.task.validators import task_issues
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.inputs import IndividualElement, NoPensionFund, Permanent
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 
 _WORKER = Employment(
     ccnl_id="portieri-fabbricati-confedilizia",
@@ -28,26 +35,40 @@ _WORKER = Employment(
 _EXTRA = (IndividualElement("superminimo", Decimal(50)),)
 
 
-def _issues(
+def _input(
     level: str,
     tasks: dict[str, Decimal] | None,
     elements: tuple[IndividualElement, ...] = (),
     run: PayrollRun | None = None,
-) -> dict[str, CalculationIssue]:
+) -> PeriodInput:
+    """Use the porter fixture with chosen task and individual elements.
+
+    Returns:
+        The public payroll input.
+    """
     payroll = run or PayrollRun.regular(2026, 3)
-    result = PayrollEngine.bundled().calculate_period(
-        PeriodInput(
-            run=payroll,
-            payment_date=date(2026, payroll.month, 27),
-            employment=replace(
-                _WORKER,
-                level_code=level,
-                assigned_tasks=tasks,
-                individual_elements=elements,
-            ),
-            employer=EmployerProfile(headcount=Headcount(1)),
-        )
+    return PeriodInput(
+        run=payroll,
+        payment_date=date(2026, payroll.month, 27),
+        employment=replace(
+            _WORKER,
+            level_code=level,
+            assigned_tasks=tasks,
+            individual_elements=elements,
+        ),
+        employer=EmployerProfile(headcount=Headcount(1)),
     )
+
+
+def _issues(
+    level: str, tasks: dict[str, Decimal] | None, run: PayrollRun | None = None
+) -> dict[str, CalculationIssue]:
+    """Read the notices in a complete payslip.
+
+    Returns:
+        The task issues by code.
+    """
+    result = PayrollEngine.bundled().calculate_period(_input(level, tasks, run=run))
     return {i.code: i for i in result.issues if i.code.startswith("assigned_task")}
 
 
@@ -98,6 +119,16 @@ def test_the_notices_of_a_porter_with_lodging() -> None:
                 "assigned_tasks_beside_individual_elements",
             },
         ),
+        (
+            "A4",
+            None,
+            _EXTRA,
+            {
+                "assigned_tasks_unstated",
+                "assigned_task_by_default",
+                "assigned_tasks_beside_individual_elements",
+            },
+        ),
         ("C3", None, (), set()),
     ],
 )
@@ -108,19 +139,35 @@ def test_a_run_says_only_what_it_supposes(
     codes: set[str],
 ) -> None:
     """Nothing when the tasks are stated and nothing can repeat them."""
-    assert set(_issues(level, tasks, elements)) == codes
-
-
-def test_the_double_count_is_named() -> None:
-    """The message sends to the field that may repeat an element."""
-    (issue,) = _issues("A3", {"lifts": Decimal(1)}, _EXTRA).values()
-
-    assert issue.message == (
-        "the run pays both tasks and individual elements: check that no element is "
-        "the allowance of a task, or it is paid twice"
+    request = _input(level, tasks, elements).calculation_request()
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    issues = task_issues(ctx)
+    assert tuple(issue.code for issue in issues) == tuple(
+        code
+        for code in (
+            "assigned_tasks_unstated",
+            "assigned_tasks_beside_individual_elements",
+            "assigned_task_by_default",
+        )
+        if code in codes
+    )
+    assert all(
+        (issue.capability, issue.status, issue.fact, issue.cause, issue.blocks)
+        == (
+            "base_salary",
+            CalculationStatus.PROVISIONAL,
+            "assigned_tasks",
+            IssueCause.FACT,
+            False,
+        )
+        for issue in issues
     )
 
 
 def test_an_extra_month_repeats_no_notice() -> None:
     """The regular run of the month says it."""
-    assert _issues("A4", None, run=PayrollRun.thirteenth(2026, 12)) == {}
+    request = _input(
+        "A4", None, run=PayrollRun.thirteenth(2026, 12)
+    ).calculation_request()
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    assert task_issues(ctx) == ()

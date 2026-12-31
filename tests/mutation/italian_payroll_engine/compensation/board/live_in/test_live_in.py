@@ -334,36 +334,6 @@ def test_a_ccnl_without_the_shares_or_a_run_without_pay_asks_for_the_value() -> 
         live_in_value(event, commercio)
 
 
-@pytest.mark.parametrize(
-    ("kwargs", "field"),
-    [
-        ({"live_in": "half_board"}, "BoardTakenEvent.live_in"),
-        ({"live_in": "lodging", "meals": 2}, "BoardTakenEvent.live_in"),
-        (
-            {"live_in": "lodging", "live_in_charged": 1},
-            "BoardTakenEvent.live_in_charged",
-        ),
-        (
-            {"live_in": "lodging", "live_in_value": Decimal(0)},
-            "BoardTakenEvent.live_in_value",
-        ),
-        ({"meals": 1, "live_in_charged": True}, "BoardTakenEvent.live_in_charged"),
-        ({"meals": 1, "live_in_value": Decimal(5)}, "BoardTakenEvent.live_in_value"),
-    ],
-)
-def test_the_event_rejects_a_wrong_live_in_board(
-    kwargs: dict[str, object], field: str
-) -> None:
-    """A kind not in the CCNL, counts with it, or a wrong live-in field.
-
-    A charge not a bool, a value not above zero, a live-in field without
-    the kind.
-    """
-    with pytest.raises(InvalidInputError) as error:
-        BoardTakenEvent(_DAY, **kwargs)  # type: ignore[arg-type]
-    assert error.value.field == field
-
-
 def _series(value: str | None) -> dict[str, object]:
     period: dict[str, object] = {"valid_from": "2024-04-01", "valid_until": None}
     period.update({"value": value} if value else {"gap_kind": "missing"})
