@@ -15,6 +15,11 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.sickness.day.condition.rules import day_conditions
 from italian_payroll_engine.sickness.day.rules import SickDayKind
 from italian_payroll_engine.sickness.owed.rules import kept_share, owed_treatment
@@ -26,6 +31,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.sickness.day.models import SickPayRules
     from italian_payroll_engine.sickness.day.rules import SickDaySegment
     from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.pay.handlers import EpisodePay
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = ["ccnl_rate", "treatment_pay"]
@@ -84,6 +90,57 @@ def _beyond_rate(
     return day.rate * kept_share(episode, rules.ccnl.owed, index, first)
 
 
+def normal_waiting_pay(
+    segment: SickDaySegment,
+    episode: SicknessEpisode,
+    rules: SickPayRules,
+    terms: SicknessTerms,
+) -> bool:
+    """Select the waiting-day wage comparator by the certified length.
+
+    Returns:
+        Whether the waiting quota excludes extra worked-pay elements.
+    """
+    cutoff = rules.ccnl.normal_waiting_until_days
+    if cutoff is None or segment.kind is not SickDayKind.CARENZA:
+        return False
+    last = episode.certified_until or episode.ended_on
+    length = (last - episode.started_on).days + 1 + terms.history.offset(episode)
+    return length <= cutoff
+
+
+def waiting_global_issues(
+    episode: SicknessEpisode, terms: SicknessTerms, pay: EpisodePay | None
+) -> tuple[CalculationIssue, ...]:
+    """Report a global waiting comparator using only known pay components.
+
+    Returns:
+        A notice when a waiting supplement may need more wage evidence.
+    """
+    rules = terms.rules
+    if rules is None or rules.ccnl.normal_waiting_until_days is None or pay is None:
+        return ()
+    if not pay.carenza or episode.waiting_monthly_global_addition is not None:
+        return ()
+    waiting = next(
+        segment for segment in pay.segments if segment.kind is SickDayKind.CARENZA
+    )
+    if normal_waiting_pay(waiting, episode, rules, terms):
+        return ()
+    return (
+        CalculationIssue(
+            code="sickness_global_waiting_wage_unknown",
+            message="The waiting days use known global-wage components. State any "
+            "additional monthly equivalent in waiting_monthly_global_addition, "
+            "or zero when there is none.",
+            status=CalculationStatus.PROVISIONAL,
+            fact="waiting_monthly_global_addition",
+            capability="sickness",
+            cause=IssueCause.FACT,
+        ),
+    )
+
+
 def treatment_pay(
     segment: SickDaySegment,
     episode: SicknessEpisode,
@@ -108,11 +165,19 @@ def treatment_pay(
         unrounded, ``base`` at the employer's own rate when INPS denies the
         illness; zero without an agreed share or average piecework.
     """
+    if normal_waiting_pay(segment, episode, rules, terms):
+        return _ZERO
     profit = profit_between(terms.piecework, segment.first, segment.last)
-    if not terms.agreed_share and not profit:
+    agreed = terms.agreed_share
+    if (
+        rules.ccnl.normal_waiting_until_days is not None
+        and segment.kind is SickDayKind.CARENZA
+    ):
+        agreed += episode.waiting_monthly_global_addition or _ZERO
+    if not agreed and not profit:
         return _ZERO
     rate = ccnl_rate(segment, episode, rules, terms)
     denied = episode.inps_recognized is False
     own = base * (segment.worker_rate if denied else rate)
-    beyond = terms.agreed_share * month_share + profit
+    beyond = agreed * month_share + profit
     return own + beyond * _beyond_rate(segment, episode, rules, terms, rate)

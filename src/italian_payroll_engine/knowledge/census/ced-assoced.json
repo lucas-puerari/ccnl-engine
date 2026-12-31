@@ -1006,11 +1006,13 @@
         "section": "Accordo apprendistato 2012, art. 17 (pp. 191-192)"
       },
       "discriminant": "apprentice_hospital",
-      "rule": "ccnl/ced-assoced:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ced-assoced.json#work_rules.apprentice_sickness_rules.inpatient_treatment",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Use ordinary Art. 145 net bands on inpatient days only without consuming the apprentice’s 12 outpatient days; current inpatient target is full gross."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ced_apprentice_sickness_text.py::test_inpatient_pay_uses_the_ordinary_net_band"
+      ],
+      "remediation": "An inpatient day uses the ordinary Art. 145 net bands (75% on days 4–20, 100% from day 21), with ordinary insurer offset and no make-up for statutory reductions. The outpatient 12-day bank is unchanged; hospitalisation is exempt from carenza event reductions. Holidays retain their separate contractual target."
     },
     {
       "id": "sickness_apprentice_outpatient",

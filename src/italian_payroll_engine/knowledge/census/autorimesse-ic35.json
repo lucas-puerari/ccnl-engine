@@ -1045,11 +1045,13 @@
         "section": "Art. 29"
       },
       "discriminant": "fixed_term_comporto",
-      "rule": "ccnl/autorimesse-ic35:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.cumulation.fixed_term_protection_provenance",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Distinguish Art. 29 job protection through the lesser of twelve months or contract term from the occupational pay guarantee and insurer entitlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autorimesse_treatments_text.py::test_autorimesse_fixed_term_expiry"
+      ],
+      "remediation": "Cap contractual job protection at the actual or planned fixed-term expiry, without changing ordinary pay band lengths or the INPS calculation. The ordinary 12-month cap still applies. State the term expiry or planned length if the cap cannot be determined."
     },
     {
       "id": "sickness_operai_first_180",
@@ -1060,11 +1062,13 @@
         "section": "Art. 60"
       },
       "discriminant": "operai_first_180",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules.max_duration_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autorimesse-ic35.json#work_rules.sickness_rules_by_category.operaio.cumulation.calendar_full_pay",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add a parallel operaio calendar-year full-pay guarantee conditional on recognition, selecting it over the common tier when higher."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autorimesse_treatments_text.py::test_autorimesse_better_treatment"
+      ],
+      "remediation": "Within job protection choose the higher of the ordinary contract band and 100% net for the first 180 recognised sickness days of each calendar year. Use the existing insurer recognition fact; unknown or denied recognition leaves the common treatment in place. Count calendar days of recognised spells; ordinary proportional quotas pay only applicable days and the separate insurer rates are unchanged."
     },
     {
       "id": "sickness_rolling_comporto",

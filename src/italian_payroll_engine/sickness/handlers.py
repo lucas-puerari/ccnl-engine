@@ -58,8 +58,12 @@ from italian_payroll_engine.sickness.issue.handlers import (
 )
 from italian_payroll_engine.sickness.notice.rules import episode_terms
 from italian_payroll_engine.sickness.owed.rules import kept_share
+from italian_payroll_engine.sickness.pay.agreed.rules import waiting_global_issues
 from italian_payroll_engine.sickness.pay.guarantee.rules import within_wage_guarantee
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay, episode_pay
+from italian_payroll_engine.sickness.pay.reference.historical import (
+    historical_pay_issues,
+)
 from italian_payroll_engine.sickness.pay.site_allowance.hospital.rules import (
     hospital_daily_allowance,
 )
@@ -285,6 +289,8 @@ def _handle_sickness_episode(
             *issues,
             *quota_week_issues(terms.quota, "sickness"),
             *episode_window_notices(event, pay, terms),
+            *historical_pay_issues(event, terms),
+            *waiting_global_issues(event, terms, pay),
         ],
         sickness_episode=None if event.thermal_cure else event.through(span[1]),
     )

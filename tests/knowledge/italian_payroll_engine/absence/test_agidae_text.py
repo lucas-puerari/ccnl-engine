@@ -18,6 +18,7 @@ from italian_payroll_engine.events import (
 )
 from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+from tests.knowledge.italian_payroll_engine.turismo_cases import amount
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
@@ -71,6 +72,26 @@ def test_net_sickness_target() -> None:
     assert sick.inputs["inps_indemnity"] == Decimal("65.77")
     assert sick.inputs["carenza_pay"] == Decimal("210.15")
     assert sick.inputs["employer_integration"] == Decimal("67.22")
+
+
+def test_sickness_previous_month_comparator() -> None:
+    """The EUR 70.05 deduction is independent of the prior net comparator."""
+    day = date(2026, 3, 2)
+    for original, expected in ((None, "70.05"), (Decimal(1300), "55.41")):
+        event = SicknessEpisode(
+            "single", day, day, prior_normal_net_monthly_pay=original
+        )
+        result = commercio_run(
+            event,
+            ccnl_id=_AGREEMENT,
+            level_code="L4",
+            category=WorkerCategory.IMPIEGATO,
+        )
+        assert amount(result, "_abs") == Decimal("70.05")
+        assert amount(result, "_crnz") == Decimal(expected)
+        assert any(
+            issue.code == "sickness_historical_wage_unknown" for issue in result.issues
+        ) == (original is None)
 
 
 def test_sickness_pay_cap_accumulates_separate_episodes() -> None:

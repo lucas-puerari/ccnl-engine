@@ -45,6 +45,10 @@ from italian_payroll_engine.sickness.pay.month.rules import (
     segment_adjustments,
     within_month,
 )
+from italian_payroll_engine.sickness.pay.reference.historical import (
+    comparator_amount,
+    historical_gross,
+)
 from italian_payroll_engine.sickness.pay.segment.rules import (
     _PAID_KINDS,
     _segment_pay,
@@ -197,11 +201,12 @@ def episode_pay(
         if terms.paid_by_the_hour
         else sum(ordinary, _ZERO) + sum(adjustments, _ZERO)
     )
+    historical = historical_gross(episode, terms)
     parts = zip(segments, units, bases, ordinary, adjustments, strict=True)
     for segment, unit, usual, base, adjustment in parts:
         paid = _segment_pay(
             segment,
-            base,
+            comparator_amount(base, historical, unit / quota.divisor),
             (recognised, terms),
             excluded=excluded or not (unit or base or adjustment),
             inps_base=inps_base,

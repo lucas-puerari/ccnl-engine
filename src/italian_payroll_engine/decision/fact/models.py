@@ -24,6 +24,10 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "daily_pay_before": "WeatherStopEvent.daily_pay_before",
     "insurer_ferie": "OpeningBalances.insurer_ferie",
     "insurer_net_daily_pay": "WorkInjuryEvent.insurer_net_daily_pay",
+    "prior_normal_net_monthly_pay": "SicknessEpisode.prior_normal_net_monthly_pay",
+    "waiting_monthly_global_addition": (
+        "SicknessEpisode.waiting_monthly_global_addition"
+    ),
     "insurer_ratei": "ImportedRatei.insurer_ratei",
     "agreement_signed_on": "BonusEvent.agreement_signed_on",
     "allocation_pct": "Dependent.allocation_pct",

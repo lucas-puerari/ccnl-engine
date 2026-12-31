@@ -1,14 +1,4 @@
-"""CCNL sick pay counted over the sickness of several episodes.
-
-Count the economic progression on the treatment chain when ``reset_after_days``
-links episodes, otherwise on the dates in the window. The band sets full pay,
-then steps or a reduced rate. Job protection is a separate rolling count.
-An agreement may also reduce pay for short events by their rank in the year.
-
-The band is the one of the first day of the episode; what the days before
-:attr:`SicknessWorker.known_from` could change is reported by
-:mod:`~italian_payroll_engine.sickness.cumulation.results`.
-"""
+"""Count contractual sick pay over linked episodes and job protection separately."""
 
 from __future__ import annotations
 
@@ -18,6 +8,9 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.sickness.cumulation.calendar_full_pay import (
+    calendar_pay_rate,
+)
 from italian_payroll_engine.sickness.cumulation.events import rules as events
 from italian_payroll_engine.sickness.cumulation.exclusions.rules import excluded_days
 from italian_payroll_engine.sickness.cumulation.extended import rules as ext
@@ -391,7 +384,13 @@ class CumulativeTreatment:
         rate = self.paid_rate(day)
         count, limit = self.comporto_count(day), self.comporto_limit()
         extra = self.band.extra_rate(count)
-        rate = rate if extra is None else extra
+        rate = calendar_pay_rate(
+            self.cumulation.calendar_full_pay,
+            self.episode,
+            self.earlier,
+            day,
+            rate if extra is None else extra,
+        )
         extension = ext.continuous_extension(self, day, limit) if count > limit else 0
         if limit < count <= limit + extension and not ext.pay_excluded(self, day):
             rate = self.cumulation.reduced_integration_rate
@@ -413,9 +412,11 @@ class CumulativeTreatment:
     def _fixed_term_protection_end(self) -> date | None:
         """The contract end when it limits job protection."""
         rule = self.cumulation.fixed_term_paid_period
-        if not self.worker.fixed_term or rule is None:
+        if not self.worker.fixed_term:
             return None
-        if rule.scale_by_contract or rule.term_caps_protection:
+        if self.cumulation.fixed_term_protection_provenance is not None or (
+            rule is not None and (rule.scale_by_contract or rule.term_caps_protection)
+        ):
             return self.worker.protection_ends_on()
         return None
 

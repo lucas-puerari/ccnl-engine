@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.criminal.rules import REASON
 from italian_payroll_engine.absence.inputs import AbsenceEvent
+from italian_payroll_engine.absence.named.vacation import without_hospital_vacation
 from italian_payroll_engine.absence.paid.models import paid_share
 from italian_payroll_engine.absence.policies import (
     FEATURE,
@@ -131,8 +132,10 @@ def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEven
     Returns:
         The events, ``suspends_accrual`` filled where the caller left it out.
     """
+    work = ccnl.work_rules
+    rules = None if work is None else work.absence_rules
     named: list[WorkEvent] = []
-    for event in events:
+    for event in without_hospital_vacation(tuple(events), rules):
         if (
             isinstance(event, AbsenceEvent)
             and event.reason == REASON

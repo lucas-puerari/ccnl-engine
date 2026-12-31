@@ -26,6 +26,7 @@ from italian_payroll_engine.sickness.comporto.models import (
 )
 from italian_payroll_engine.sickness.event.models import EventPay, YearBandPay
 from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
+from italian_payroll_engine.sickness.hospital.inpatient import InpatientTreatment
 from italian_payroll_engine.sickness.integration.band.models import (
     IndemnityAdditions,
     SicknessDayBand,
@@ -247,6 +248,10 @@ class SicknessRules(BaseModel):
     comporto_calendar_year: bool = False
     integration_year_days: int | None = Field(default=None, ge=1)
     integration_year_hospital_exempt: bool = False
+    inpatient_treatment: InpatientTreatment | None = None
+    prior_net_pay_provenance: RuleProvenance | None = None
+    normal_waiting_until_days: int | None = Field(default=None, ge=1)
+    normal_waiting_provenance: RuleProvenance | None = None
     comporto_windows: tuple[ComportoWindow, ...] = ()
     diagnosis_protection: DiagnosisProtection | None = None
     vertical_window_proportional: bool = False

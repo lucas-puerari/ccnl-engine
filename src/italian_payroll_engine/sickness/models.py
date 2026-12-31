@@ -109,6 +109,10 @@ class SicknessEpisode:
             the month before the illness, or of the last daily contributions
             for a lavoratore dello spettacolo; ``None`` when not stated.
             A relapse without one takes that of the episode it continues.
+        waiting_monthly_global_addition: Monthly equivalent of eligible gross
+            pay not already reflected in normal pay or contractual averages.
+        prior_normal_net_monthly_pay: Normal pay of the month before the illness,
+            net of employee contributions, for a contractual historical target.
         inps_recognized: Whether INPS recognized this illness.  ``False``:
             INPS pays no indemnity and the employer pays its own part of the
             CCNL treatment only; ``None`` keeps the INPS indemnity, and an
@@ -210,6 +214,8 @@ class SicknessEpisode:
     in_wage_guarantee: bool | None = None
     medical_visit_hours: Decimal | None = None
     continuous_work_days_before: int | None = None
+    prior_normal_net_monthly_pay: Decimal | None = None
+    waiting_monthly_global_addition: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)

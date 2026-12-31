@@ -47,6 +47,18 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
     "SicknessEpisode.checked_until": absence_is_fact(
         "no earlier check: a missed one takes the pay from the first day"
     ),
+    "SicknessEpisode.waiting_monthly_global_addition": requires_fact(
+        "sickness",
+        "event.waiting_monthly_global_addition",
+        FactEnforcement.REPORTED,
+        "With no stated eligible additions, use the known components of global pay.",
+    ),
+    "SicknessEpisode.prior_normal_net_monthly_pay": requires_fact(
+        "sickness",
+        "event.prior_normal_net_monthly_pay",
+        FactEnforcement.REPORTED,
+        "Use the current normal wage if the historical net comparator is missing.",
+    ),
     "SicknessEpisode.wage_guarantee_net": absence_is_fact(
         "no cassa integrazione reduces the hours of the sick days"
     ),

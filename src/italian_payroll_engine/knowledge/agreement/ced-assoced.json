@@ -2856,7 +2856,7 @@
     "effective_from": "2025-09-01",
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
-    "source_hash": "17760ce89f188cb8593b30c6d9aec9cce0889aa09f3cce01cf1c92f4539876c1",
+    "source_hash": "c5ce67e114a3e0ce4ce26ba1f6843534b6a9bbcc87792a0a6aeec3469cf1a732",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3878,7 +3878,44 @@
         "includes_patron_saint": true
       },
       "integration_year_days": 12,
-      "integration_year_hospital_exempt": true
+      "integration_year_hospital_exempt": true,
+      "inpatient_treatment": {
+        "bands": [
+          {
+            "day_from": 4,
+            "day_until": 21,
+            "integration_rate": "0.75"
+          },
+          {
+            "day_from": 21,
+            "day_until": null,
+            "integration_rate": "1"
+          }
+        ],
+        "follows_indemnity": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ced-assoced-apprenticeship-2012",
+              "title": "CCNL CED, ICT, professioni digitali e STP, stesura 9 marzo 2022: accordo sull'apprendistato professionalizzante del 26 aprile 2012",
+              "kind": "associazione",
+              "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+              "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+            },
+            "page": "96, 192",
+            "section": "Apprenticeship Art. 17 and Art. 145",
+            "quote": "In caso di ricovero ospedaliero il trattamento economico per l’apprendista sarà equiparato a quello\nordinario per i dipendenti da CED."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:32:24+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "An inpatient day uses the ordinary Art. 145 net bands (75% on days 4–20, 100% from day 21), with ordinary insurer offset and no make-up for statutory reductions. The outpatient 12-day bank is unchanged; hospitalisation is exempt from carenza event reductions. Holidays retain their separate contractual target."
+        }
+      }
     },
     "insured_absence": {
       "maternity": {
