@@ -1,9 +1,5 @@
 {
-  "any": {
-    "istituzioni-servizi-socio-assistenziali-anaste": [
-      "employer_cost"
-    ]
-  },
+  "any": {},
   "provider output": {
     "istituzioni-servizi-socio-assistenziali-anaste": [
       "base_salary",

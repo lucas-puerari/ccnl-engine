@@ -1,4 +1,12 @@
 {
+  "anaste-december-cost": {
+    "ccnl": "istituzioni-servizi-socio-assistenziali-anaste",
+    "cycles": ["ordinary month", "extra month"],
+    "relationship": "permanent, full time",
+    "variables": [],
+    "thresholds": ["headcount 6-15", "October 2026 minimum"],
+    "outputs": ["gross", "employer_contributions", "tfr", "employer_cost"]
+  },
   "industria-year": {
     "ccnl": "metalmeccanico-federmeccanica",
     "cycles": ["ordinary month", "extra month", "conguaglio"],

@@ -100,6 +100,12 @@ from tests.knowledge.italian_payroll_engine.period.sector.oracles import (
     TURISMO_YEAR,
     SectorYear,
 )
+from tests.knowledge.italian_payroll_engine.period.sector.test_anaste_cost import (
+    CCNL as ANASTE,
+)
+from tests.knowledge.italian_payroll_engine.period.sector.test_anaste_cost import (
+    SCENARIO as ANASTE_SCENARIO,
+)
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 pytestmark = pytest.mark.legal_scenario
@@ -891,8 +897,10 @@ def test_the_scenarios_are_described_for_the_validation_matrix() -> None:
     described = json.loads(path.read_text(encoding="utf-8"))
 
     assert {name: d["ccnl"] for name, d in described.items()} == {
-        name: s.ccnl for name, s in SCENARIOS.items()
+        ANASTE_SCENARIO: ANASTE,
+        **{name: s.ccnl for name, s in SCENARIOS.items()},
     }
-    for name, d in described.items():
-        assert ("termination" in d["cycles"]) == SCENARIOS[name].terminated
-        assert ("overtime" in d["variables"]) == SCENARIOS[name].overtime
+    for name, scenario in SCENARIOS.items():
+        d = described[name]
+        assert ("termination" in d["cycles"]) == scenario.terminated
+        assert ("overtime" in d["variables"]) == scenario.overtime
