@@ -3043,7 +3043,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "f641db65776d4f0c66135e9c6b61f37dee9f64e411615012d1717e9312c4046e",
+    "source_hash": "b2caf816727a0d295f3fea315c78eac0694763331cc4b30f63e33671d043c419",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3838,6 +3838,7 @@
             "comporto_days": 243,
             "full_pay_months": 3,
             "comporto_months": 8,
+            "treatment_months": 6,
             "window_months": 36,
             "steps": [
               {
@@ -3853,6 +3854,7 @@
             "comporto_days": 304,
             "full_pay_months": 4,
             "comporto_months": 10,
+            "treatment_months": 7,
             "window_months": 36,
             "steps": [
               {
@@ -3893,7 +3895,8 @@
           "section": "Art. 37",
           "quote": "al 66% peri 3 mesi successivi e al 50% per gli ultimi 2"
         },
-        "transformation": "Ordinary net bands: 3/3/2, 4/3/3 and 7/0/5 months at 100%, 66% and 50%; whole calendar limits on a single illness and equivalent counted days over 36 months. Retain the declared conventional insured quota 1/26. Hospital extends the half-pay period up to 60 days without restarting pay. Exact calendar mid-band and two months of actual return to work remain open.",
+        "transformation": "Ordinary net bands: 3/3/2, 4/3/3 and 7/0/5 months at 100%, 66% and 50%; whole calendar limits on a single illness and equivalent counted days over 36 months. Retain the declared conventional insured quota 1/26. Hospital extends the half-pay period up to 60 days without restarting pay. Two months of actual return to work remain open.",
+        "note": "2026-12-31T09:02:33Z, signed CNEL Art. 37 p. 55 reread in survey/pages/3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126/55.txt. For one illness the intermediate rate now ends after six or seven calendar months, not at a fixed day count. Multiple spells still use conventional elapsed days. No automatic 7 plus 4 month requested unpaid extension or special CIG/notice treatment is assumed.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
