@@ -19,7 +19,11 @@ _REASON = "sickness_unpaid_extension"
 
 
 def _leave(end: date | None, due: bool | None = None) -> AbsenceEvent:
-    """Use a month end whose calendar anniversary clips to a shorter month."""
+    """Start at a month end whose anniversary falls in a shorter month.
+
+    Returns:
+        The approved leave with the supplied last day and pay fact.
+    """
     return AbsenceEvent(
         date(2026, 1, 31), Decimal(8), end_date=end, reason=_REASON, no_pay_due=due
     )
@@ -49,7 +53,8 @@ def test_approved_unpaid_leave_cannot_state_paid_status() -> None:
 def test_approved_leave_rule_must_suspend_accrual() -> None:
     """A shared-pay or accruing rule cannot define this type of leave."""
     rules = load_ccnl(_CCNL).work_rules
-    assert rules is not None and rules.absence_rules is not None
+    assert rules is not None
+    assert rules.absence_rules is not None
     clause = next(r for r in rules.absence_rules.reasons if r.reason == _REASON)
     with pytest.raises(
         ValidationError, match="approved unpaid leave must suspend accrual"

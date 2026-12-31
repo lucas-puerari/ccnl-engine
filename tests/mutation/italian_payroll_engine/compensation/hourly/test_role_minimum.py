@@ -5,14 +5,16 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.hourly.rate.role import with_role_minimum
 from italian_payroll_engine.inputs import LodgingHeating, ServiceLodging, WorkerCategory
-from italian_payroll_engine.period.requests import PeriodCalculationRequest
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _DAY = date(2026, 3, 1)
 _AGREEMENT = "edilizia-artigianato-cna"
@@ -22,9 +24,13 @@ _OPER = WorkerCategory.OPERAIO
 def _request(
     roles: frozenset[str], lodging: ServiceLodging | None = None
 ) -> PeriodCalculationRequest:
-    """Supply only the input facts the rule reads."""
+    """Supply only the input facts the rule reads.
+
+    Returns:
+        The request stub with a working level, roles and lodging.
+    """
     return cast(
-        PeriodCalculationRequest,
+        "PeriodCalculationRequest",
         SimpleNamespace(
             level_code="2",
             held_roles=roles,

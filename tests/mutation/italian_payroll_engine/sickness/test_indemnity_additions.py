@@ -10,21 +10,25 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 from italian_payroll_engine.sickness.day.models import SickPayRules
-from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.day.rules import (
+    SickDayKind,
+    SickDaySegment,
+    _Day,
+    _integrated_day,
+)
 from italian_payroll_engine.sickness.fund.rules import no_fund_additions
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.pay.share.rules import share_integration
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
 
 _CCNL = load_ccnl("panificazione-assipan")
-assert _CCNL.work_rules is not None
-_RULES = _CCNL.work_rules.sickness_rules
-assert _RULES is not None
-_ADDITIONS = _RULES.no_fund_additions
-assert _ADDITIONS is not None
+_RULES = present(present(_CCNL.work_rules).sickness_rules)
+_ADDITIONS = present(_RULES.no_fund_additions)
 
 
 @pytest.mark.parametrize(
@@ -79,6 +83,32 @@ def test_only_an_actually_indemnified_day_gets_the_addition(
         additions_recognised=recognised,
     )
     assert rules.additive_rate(4, Decimal(rate)) == Decimal(expected)
+
+
+@pytest.mark.parametrize("selected", [False, True])
+def test_day_uses_the_selected_method(selected: bool) -> None:
+    """The additive path discards target rates and does not restore lost INPS pay."""
+    zero = Decimal(0)
+    statutory = Decimal(".20")
+    day = _Day(SickDayKind.INDEMNIFIED, statutory, statutory)
+    rules = SickPayRules(
+        load_sick_pay_rates(),
+        True,
+        _RULES,
+        indemnity_additions=_ADDITIONS if selected else None,
+        additions_recognised=True,
+    )
+    actual = _integrated_day(
+        day,
+        rules,
+        CcnlDay(False, Decimal(1), zero),
+        4,
+        paid=True,
+        lost=Decimal(".30"),
+        stay=zero,
+    )
+    assert actual.inps_rate == statutory
+    assert actual.worker_rate == (Decimal(".45") if selected else Decimal(".70"))
 
 
 def test_the_insurer_amount_is_not_subtracted_from_the_addition() -> None:

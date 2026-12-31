@@ -22,7 +22,11 @@ _FIRST = "edilizia-artigianato-cna 1 operaio"
 
 
 def _components(result: PeriodResult) -> tuple[Decimal, Decimal, Decimal]:
-    """Return the three national hourly elements posted for the period."""
+    """Check that the former refusal no longer applies.
+
+    Returns:
+        The three national hourly elements posted for the period.
+    """
     assert all(b.detail != _ID for b in result.assurance.blockers)
     items = {
         i.item_id.replace("2026-03-regular", ""): i.amount for i in result.pay_items

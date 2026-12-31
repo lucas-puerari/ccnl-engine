@@ -87,6 +87,9 @@ def tfr_goes_on(ccnl: CCNL | None, event: object) -> bool:
 def _approved_leave(event: AbsenceEvent, months: int) -> AbsenceEvent:
     """Set full unpaid treatment for an approved leave within its calendar cap.
 
+    Returns:
+        The approved event marked as entirely unpaid.
+
     Raises:
         InvalidInputError: When the dates or the stated pay contradict the leave.
     """
@@ -101,14 +104,32 @@ def _approved_leave(event: AbsenceEvent, months: int) -> AbsenceEvent:
     return replace(event, no_pay_due=True)
 
 
+def _suspended_leave(event: AbsenceEvent, clause: AbsenceReason) -> AbsenceEvent:
+    """Apply the clause governing a named suspension.
+
+    Returns:
+        The event with accrual suspended and any required unpaid treatment.
+
+    Raises:
+        InvalidInputError: When the caller states that the absence accrues.
+    """
+    if event.suspends_accrual is False:
+        path = "AbsenceEvent.suspends_accrual"
+        msg = (
+            f"{path} is False for the leave {event.reason!r}, which the CCNL "
+            "keeps out of the seniority: leave it out or state True"
+        )
+        raise InvalidInputError(msg, field=path, feature="absence")
+    months = clause.approved_leave_months
+    leave = event if months is None else _approved_leave(event, months)
+    return replace(leave, suspends_accrual=True)
+
+
 def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEvent, ...]:
     """Return ``events`` with the leaves the CCNL names suspending the accrual.
 
     Returns:
         The events, ``suspends_accrual`` filled where the caller left it out.
-
-    Raises:
-        InvalidInputError: When the caller says such a leave accrues.
     """
     named: list[WorkEvent] = []
     for event in events:
@@ -132,17 +153,7 @@ def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEven
         if clause is None or not isinstance(event, AbsenceEvent):
             named.append(event)
             continue
-        if event.suspends_accrual is False:
-            path = "AbsenceEvent.suspends_accrual"
-            msg = (
-                f"{path} is False for the leave {event.reason!r}, which the CCNL "
-                "keeps out of the seniority: leave it out or state True"
-            )
-            raise InvalidInputError(msg, field=path, feature="absence")
-        months = clause.approved_leave_months
-        if months is not None:
-            event = _approved_leave(event, months)
-        named.append(replace(event, suspends_accrual=True))
+        named.append(_suspended_leave(event, clause))
     return tuple(named)
 
 

@@ -10,17 +10,21 @@ from italian_payroll_engine.territorial.element.rules import shared
 if TYPE_CHECKING:
     from decimal import Decimal
 
-    from italian_payroll_engine.compensation.hourly.rate.models import RoleMinimum
-    from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.compensation.hourly.rate.models import RoleMinimum
     from italian_payroll_engine.compensation.models import Allowance, Level
+    from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 
 def _reference_allowance(
     allowance: Allowance, rule: RoleMinimum, share: Decimal
 ) -> Allowance:
-    """Return the reference allowance at the role's hourly rate."""
+    """Use the component's scaling method.
+
+    Returns:
+        The reference allowance at the role's hourly rate.
+    """
     if allowance.code in rule.undivided_allowances:
         return allowance
     monthly = shared(allowance.monthly, share * rule.divisor / rule.reference_divisor)
@@ -37,7 +41,11 @@ def _reference_allowance(
 def _role_level(
     level: Level, reference: Level, rule: RoleMinimum, share: Decimal
 ) -> Level:
-    """Return the working level with the selected reference components."""
+    """Price the working level for the chosen role.
+
+    Returns:
+        The level with the selected reference components.
+    """
     codes = rule.shared_allowances | rule.undivided_allowances
     own = tuple(a for a in level.fixed_allowances if a.code not in codes)
     derived = tuple(
@@ -54,7 +62,11 @@ def _role_level(
 def with_role_minimum(
     ccnl: CCNL, request: PeriodCalculationRequest, category: WorkerCategory | None
 ) -> CCNL:
-    """Return the worker's schedule and component rates after territorial pricing."""
+    """Apply the role minimum after territorial pricing.
+
+    Returns:
+        The contract with the selected rates and schedule, unchanged otherwise.
+    """
     spec = ccnl.parameters.hourly_pay
     rule = None if spec is None else spec.role_minimum
     if rule is None or rule.category != category or not rule.roles & request.held_roles:

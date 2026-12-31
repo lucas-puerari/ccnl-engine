@@ -196,16 +196,33 @@ def _classify(
         return replace(indemnified, ccnl_rate=_ZERO)
     follows = part_lost(rules.ccnl, hospital=hospital, holiday=day in rules.holidays)
     lost = band - rate if paid and follows else _ZERO
+    return _integrated_day(
+        indemnified, rules, ccnl, index, paid=paid, lost=lost, stay=stay
+    )
+
+
+def _integrated_day(
+    day: _Day,
+    rules: SickPayRules,
+    ccnl: CcnlDay,
+    index: int,
+    *,
+    paid: bool,
+    lost: Decimal,
+    stay: Decimal,
+) -> _Day:
+    """Apply the selected integration without changing the statutory rate.
+
+    Returns:
+        The day with an addition or with the existing target-based integration.
+    """
+    rate = day.inps_rate
     additive = rules.additive_rate(index, rate)
-    if additive is None:
-        worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay)
-        own = rate_below_inps(ccnl, worker, rate + lost)
-        indemnified = replace(
-            indemnified, worker_rate=worker - lost, lost=lost, ccnl_rate=own
-        )
-    else:
-        indemnified = replace(indemnified, worker_rate=additive, daily_share=_ZERO)
-    return indemnified
+    if additive is not None:
+        return replace(day, worker_rate=additive, daily_share=_ZERO)
+    worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay)
+    own = rate_below_inps(ccnl, worker, rate + lost)
+    return replace(day, worker_rate=worker - lost, lost=lost, ccnl_rate=own)
 
 
 def _job_state(day: _Day, rules: SickPayRules, index: int, length: int) -> JobState:
