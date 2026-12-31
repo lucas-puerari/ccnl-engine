@@ -4,7 +4,7 @@ Level 5: minimo 1,676.02, contingenza 523.35, EDR 10.33, 2,209.70.
 Art. 65: hired 15 April 2000, dismissed 14 October 2026 not for
 disciplinary reasons, five whole months since the April award: 2,209.70 x
 5 / 12 = 920.71.  Art. 43: 1/25 of the monthly pay for 4 November with the
-November pay, also to a worker hired on 10 November: 88.39.
+November pay: 88.39 if in service on the fourth, zero if hired later.
 """
 
 from __future__ import annotations
@@ -78,10 +78,13 @@ def test_a_dismissal_pays_the_twelfths_of_the_premio(
 
 
 def test_the_fourth_of_november_is_paid_with_november() -> None:
-    """Hired after the first Sunday of November: 1/25 of 2,209.70 all the same."""
-    result = _run(11, EmploymentPeriod(date(2026, 11, 10), None), RunKind.REGULAR)
+    """Hired on the fourth: 1/25 of 2,209.70; hired on the tenth: nothing."""
+    result = _run(11, EmploymentPeriod(date(2026, 11, 4), None), RunKind.REGULAR)
     (decision,) = [d for d in result.decisions if d.capability == "sunday_holiday"]
 
     assert decision.reason_code == "ex_november_fourth"
     assert decision.amount == Decimal("88.39")
     assert decision.inputs["hourly_divisor"] == Decimal(25)
+
+    late = _run(11, EmploymentPeriod(date(2026, 11, 10), None), RunKind.REGULAR)
+    assert not any(d.capability == "sunday_holiday" for d in late.decisions)
