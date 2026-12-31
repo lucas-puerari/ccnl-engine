@@ -77,7 +77,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Gas e Acqua — Utilitalia/Proxigas/Anfida/Assogas](gas-acqua-utilitalia.md) | 55.914 | maggio&nbsp;2025 | 6 su 105 | 📝&nbsp;Bozza |
 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | 55.327 | maggio&nbsp;2023 | 119 su 119 | 🤖&nbsp;AI |
 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)](vigilanza-privata-assiv-sf.md) | 55.327 | maggio&nbsp;2023 | 24 su 101 | 📝&nbsp;Bozza |
-| [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | 53.767 | febbraio&nbsp;2025 | 18 su 186 | 📝&nbsp;Bozza |
+| [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | 53.767 | febbraio&nbsp;2025 | 23 su 191 | 📝&nbsp;Bozza |
 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | 52.092 | luglio&nbsp;2024 | 32 su 279 | 📝&nbsp;Bozza |
 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | 50.006 | febbraio&nbsp;2026 | 94 su 94 | 🤖&nbsp;AI |
 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | 46.026 | giugno&nbsp;2025 | 15 su 104 | 📝&nbsp;Bozza |

@@ -78,6 +78,21 @@
       "remediation": "Credit prior-category service toward leave entitlement and notice on qualification change."
     },
     {
+      "id": "apprenticeship_confirmed_net_cap",
+      "institute": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "source": {
+        "document_id": "uniontessile-renewal-2016",
+        "section": "Art. 31"
+      },
+      "discriminant": "confirmed_net_cap",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.net_cap_after_training",
+      "calculation": "apprenticeship",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply the same-final-level and similar-company-seniority contribution net cap after qualification. The bundle has no apprenticeship tracks; the public run rejects the apprentice before the cap can execute. Encode the signed apprenticeship progression and verify completion, or accept an independently evidenced completed-apprenticeship fact. On EUR 2,000 with 5.84% versus 9.19% contributions, gross falls to EUR 1,928.84."
+    },
+    {
       "id": "apprenticeship_three_stage_pay",
       "institute": "apprenticeship",
       "variant": "three_stage_pay",
@@ -767,11 +782,12 @@
         "section": "Protocollo 1 par. 6(d)"
       },
       "discriminant": "home_workers_two_percent",
-      "rule": "ccnl/tessile-pmi-uniontessile:expense_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.home_work",
       "calculation": "expense_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reimburse machinery/premises/energy/accessories at 2% of earnings; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_home_work_shares"
+      ]
     },
     {
       "id": "flexible_hours_premium_17_20_percent",
@@ -1011,7 +1027,7 @@
       "calculation": "night_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply internal-worker night/holiday premium to indispensable 22-06/home holiday hours; test."
+      "remediation": "Apply internal-worker supplements only to indispensable night or holiday work inside an eligible handover window. Need dated hours and applicable inside-worker premium selector. At EUR 10 per hour and a verified 44% inside-worker band, one qualifying hour adds EUR 4.40."
     },
     {
       "id": "overtime_discontinuous_operai",
@@ -1202,11 +1218,12 @@
         "section": "Protocollo 1 par. 6(a)"
       },
       "discriminant": "home_workers_22_percent",
-      "rule": "ccnl/tessile-pmi-uniontessile:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.home_work",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 22% of full pay as substitute for annual leave, thirteenth and public holidays; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_home_work_shares"
+      ]
     },
     {
       "id": "paid_leave_student_exam_days",
@@ -1738,6 +1755,21 @@
       "remediation": "Calculate employee and employer pension contributions on each of 13 ERN installments; test."
     },
     {
+      "id": "piecework_home_worker_same_purpose_absorption",
+      "institute": "piecework",
+      "variant": "home_worker_same_purpose_absorption",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Protocollo 1, paragraph 6"
+      },
+      "discriminant": "home_worker_same_purpose_absorption",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.home_work",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Supply existing same-purpose home-pay percentages and absorb only up to the contractual amounts. On EUR 100 with an existing EUR 18 indirect substitute, only EUR 4 additional is due, not EUR 22."
+    },
+    {
       "id": "piecework_home_workers_tariff",
       "institute": "piecework",
       "variant": "home_workers_tariff",
@@ -1750,7 +1782,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Calculate home-worker full piecework tariff from equivalent internal wages, piecework premium, accessories and measured time; test."
+      "remediation": "The engine takes locally agreed full-tariff earnings. To compute the tariff, supply equivalent internal wage elements, measured standard minutes and daily accessory /480, then apply territorial changes. A EUR 12/hour equivalent for 20 measured minutes gives EUR 4 per piece plus documented accessories."
     },
     {
       "id": "piecework_minimum_guarantee",
@@ -1765,7 +1797,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model individually negotiated piecework tariffs and documented minimum-earnings protection; test."
+      "remediation": "Art. 8 B-C p. 112 establishes a floor for a shortfall outside worker control; Art. 8 G pp. 113-114 separately compares the prior four months after at least 15 days outside tariff settling. Need documented trigger and historical rate; EUR 1/hour shortfall over 120 eligible hours means EUR 120."
     },
     {
       "id": "piecework_operai_incentive_tariffs",
@@ -1780,7 +1812,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement operai piecework earnings and premium from actual unit tariffs and minimum guaranteed pay; test."
+      "remediation": "Art. 8 A-D: caller can supply actual unit earnings, but mandatory paced-line and normal output eligibility and converted wage basis need sourced selection. At EUR 100 eligible base the documented ordinary conversion illustrates EUR 4.13, not a universal supplement."
     },
     {
       "id": "piecework_post_1996_conversion",
@@ -1795,7 +1827,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reconcile post-1996 piecework percentage against final conversion tables and earlier asserted 7.5%; implement correct rates and test."
+      "remediation": "Annex 5 pp. 291-293: 3.14% is an intermediate conversion, not the payable rate. Table 2.2 corroborated in cnel-610.txt uses 4.13% after indirect accrual is loaded; retained fourteenth-month terms can change it. Require a readable applicable table and payroll selection of the converted base and retained fourteenth regime; EUR 100 x 4.13% = EUR 4.13 rather than EUR 3.14 or EUR 7.50."
     },
     {
       "id": "production_bonus_giocattoli_legacy_lire_table",
@@ -2133,11 +2165,12 @@
         "section": "Protocollo 1 par. 6(b)"
       },
       "discriminant": "home_workers_half_percent",
-      "rule": "ccnl/tessile-pmi-uniontessile:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.home_work",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay additional 0.50% of aggregate earnings for incapacity periods; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_home_work_shares"
+      ]
     },
     {
       "id": "sickness_impiegati_four_months",
@@ -2636,11 +2669,12 @@
         "section": "Protocollo 1 par. 6(c)"
       },
       "discriminant": "home_workers_7_4_percent",
-      "rule": "ccnl/tessile-pmi-uniontessile:termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.home_work",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 7.4% substitute TFR on full home-worker earnings; test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_home_work_shares"
+      ]
     },
     {
       "id": "termination_tfr_intermedi_legacy",
@@ -2838,6 +2872,21 @@
       "remediation": "Implement paid 36-hour individual schedule for six-day operation and preserve monthly salary; test."
     },
     {
+      "id": "workplace_injury_conditional_advance",
+      "institute": "workplace_injury",
+      "variant": "conditional_advance",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 63"
+      },
+      "discriminant": "conditional_advance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Require a worker request, noncontributory award and assured refund no later than 90 days after closure, then post an INAIL advance separately. EUR 60 award means EUR 60 timing and EUR 0 wage cost."
+    },
+    {
       "id": "workplace_injury_inail_topup",
       "institute": "workplace_injury",
       "variant": "inail_topup",
@@ -2846,11 +2895,42 @@
         "section": "Art. 63"
       },
       "discriminant": "inail_topup",
-      "rule": "ccnl/tessile-pmi-uniontessile:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_confirmed_injury_waiting_and_net_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury_recognition_and_clinical_retention",
+      "institute": "workplace_injury",
+      "variant": "recognition_and_clinical_retention",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 63"
+      },
+      "discriminant": "recognition_and_clinical_retention",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Integrate INAIL benefit to 100% of net normal pay from first absence day through clinical recovery."
+      "remediation": "Track recognition and notice, definitive clinical certificate, actual insurer award and qualifying relapse from an earlier employer. A denied EUR 100 net target less EUR 60 assumed INAIL must not trigger the EUR 40 contractual top-up."
+    },
+    {
+      "id": "workplace_injury_variable_pay_comparator",
+      "institute": "workplace_injury",
+      "variant": "variable_pay_comparator",
+      "source": {
+        "document_id": "cnel-101877-tessile-pmi",
+        "section": "Art. 63, Chiarimento a verbale"
+      },
+      "discriminant": "variable_pay_comparator",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add preplanned night/shift premium and current-month piecework average if at least ten worked days, otherwise preceding four weeks or two fortnights. EUR 10 extra in the normal net comparator adds EUR 10 to the net top-up when INAIL is unchanged."
     }
   ]
 }

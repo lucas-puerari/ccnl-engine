@@ -103,7 +103,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 66 | K321 | [CCNL Gas e Acqua — Utilitalia/Proxigas/Anfida/Assogas](gas-acqua-utilitalia.md) | gas e acqua | 55.914 | 2025 | ✅ | — | 60 / 15 / 0 / 0 | 6 su 105 | 📝 |
 | 67 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | vigilanza-privata | 55.327 | 2023 | ✅ | — | 67 / 2 / 0 / 0 | 119 su 119 | 🤖 |
 | 68 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)](vigilanza-privata-assiv-sf.md) | vigilanza privata — servizi fiduciari (SF) | 55.327 | 2023 | ✅ | — | 66 / 0 / 0 / 0 | 24 su 101 | 📝 |
-| 69 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | 53.767 | 2025 | ✅ | — | 62 / 0 / 0 / 0 | 18 su 186 | 📝 |
+| 69 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | 53.767 | 2025 | ✅ | — | 63 / 0 / 0 / 0 | 23 su 191 | 📝 |
 | 70 | H058 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi | 52.092 | 2024 | ✅ | — | 63 / 7 / 0 / 0 | 32 su 279 | 📝 |
 | 71 | B018 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | chimica | 50.006 | 2026 | ⚠️ | base_salary | 89 / 4 / 0 / 0 | 94 su 94 | 🤖 |
 | 72 | I810 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | trasporto aereo | 46.026 | 2025 | ✅ | — | 67 / 39 / 0 / 0 | 15 su 104 | 📝 |

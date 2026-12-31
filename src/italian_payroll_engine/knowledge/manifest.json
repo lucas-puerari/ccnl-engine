@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "e042e0d9917cff3f66c33c56b43feefd7f67b0486affb856dd3a3f7f506f619c",
+      "source_hash": "9e7e894a6958502b26a7aaabdd236e5ca52d9af2c7d9b21468abe940818e6862",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
@@ -4898,7 +4898,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "edda083f2c64b2f1a928109792c5f2696f21dda88930dc94a012b90cf440a266",
+      "source_hash": "38510a41c384183a77299b7408b392ccb44f6a936224ab165958f883acff540a",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/tessile-pmi-uniontessile.json.gz",

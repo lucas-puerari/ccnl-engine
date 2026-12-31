@@ -10,7 +10,7 @@
 | **Lavoratori** | 53.767 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 18 su 186 |
+| **Clausole con risposta** | 23 su 191 |
 
 [← Scheda del contratto](../tessile-pmi-uniontessile.md)
 
@@ -42,7 +42,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🧑 A mano | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 62 verified / 0 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 63 verified / 0 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento

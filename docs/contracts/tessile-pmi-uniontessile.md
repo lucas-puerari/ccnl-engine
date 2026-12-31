@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 18 febbraio 2025 |
 | **Scadenza** | 31 marzo 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 18 su 186 |
+| **Clausole con risposta** | 23 su 191 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -115,7 +115,7 @@ Uno scatto ogni 24 mesi, al massimo 4.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 47 clausole, 9 calcolate"
+??? note "Paga base: 48 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Divisore orario (4 clausole) | Art. 48 | non ancora calcolata |
@@ -159,6 +159,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione a cottimo | Art. 8 operai | non ancora calcolata |
     | Retribuzione a cottimo | Arts. 6-8 operai | non ancora calcolata |
     | Retribuzione a cottimo | Protocollo 1 parr. 1-5 | non ancora calcolata |
+    | Retribuzione a cottimo | Protocollo 1, paragraph 6 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 10 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -173,10 +174,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 50 pelli e cuoio | calcolata |
     | Scatti di anzianità | Art. 50 tessile-abbigliamento-moda | calcolata |
 
-??? note "Inquadramento e apprendistato: 1 clausola, 0 calcolate"
+??? note "Inquadramento e apprendistato: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato | Art. 31 | non ancora calcolata |
+    | Apprendistato (2 clausole) | Art. 31 | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -212,7 +213,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 2 intermedi | non ancora calcolata |
     | Domeniche e festività | Art. 3 impiegati e quadri | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 30 clausole, 0 calcolate"
+??? note "Ferie, permessi e congedi: 30 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Ferie | Art. 12 operai | non ancora calcolata |
@@ -232,14 +233,16 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti (2 clausole) | Art. 59 | non ancora calcolata |
     | Permessi retribuiti | Art. 67 | non ancora calcolata |
     | Permessi retribuiti | Art. 68 | non ancora calcolata |
-    | Permessi retribuiti | Protocollo 1 par. 6(a) | non ancora calcolata |
+    | Permessi retribuiti | Protocollo 1 par. 6(a) | calcolata |
     | Permessi retribuiti | Protocollo 12 | non ancora calcolata |
     | Permessi retribuiti per formazione | Protocollo 13 art. 10 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 17 clausole, 7 calcolate"
+??? note "Malattia e infortunio: 20 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 63 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 63 | calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 63 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 63, Chiarimento a verbale | non ancora calcolata |
     | Malattia | Art. 14 operai | calcolata |
     | Malattia | Art. 30 | non ancora calcolata |
     | Malattia | Art. 31 | non ancora calcolata |
@@ -249,7 +252,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia (4 clausole) | Art. 64 | calcolata, lettura da confermare |
     | Malattia | Art. 64 | non ancora calcolata |
     | Malattia | Art. 7 impiegati | non ancora calcolata |
-    | Malattia | Protocollo 1 par. 6(b) | non ancora calcolata |
+    | Malattia | Protocollo 1 par. 6(b) | calcolata |
     | Malattia | Protocollo 8 pp. 274-276 | non ancora calcolata |
     | Malattia | Protocollo 8 pp. 276-277 | non ancora calcolata |
 
@@ -266,7 +269,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 58 | calcolata |
     | Contributo spese scolastiche figli | Art. 68 | non ancora calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 16 clausole, 1 calcolata"
+??? note "Indennità, trasferte e rimborsi: 16 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di cassa | Art. 6 impiegati | non ancora calcolata |
@@ -283,7 +286,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di mansione | Tessuto non tessuto indennità di mansione | non ancora calcolata |
     | Indennità di trasferta | Art. 52 | non ancora calcolata |
     | Indennità di trasferta | Arts. 53-55 | non ancora calcolata |
-    | Rimborso spese | Protocollo 1 par. 6(d) | non ancora calcolata |
+    | Rimborso spese | Protocollo 1 par. 6(d) | calcolata |
     | Vitto e alloggio | Art. 66 | non ancora calcolata |
 
 ??? note "Part-time e contratti a termine: 2 clausole, 0 calcolate"
@@ -314,7 +317,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenute per danni aziendali | Art. 58 | non ancora calcolata |
     | Trattenute sindacali | Art. 28 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 9 clausole, 4 calcolate"
+??? note "Fine del rapporto e TFR: 9 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 12 impiegati | calcolata |
@@ -325,7 +328,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 17 operai | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 80 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 9 intermedi | non ancora calcolata |
-    | Trattamento di fine rapporto | Protocollo 1 par. 6(c) | non ancora calcolata |
+    | Trattamento di fine rapporto | Protocollo 1 par. 6(c) | calcolata |
 
 ## Per saperne di più
 

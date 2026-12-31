@@ -1641,6 +1641,37 @@
           }
         }
       }
+    },
+    "home_work": {
+      "role": "home_worker",
+      "indirect_share": "0.22",
+      "tfr_share": "0.074",
+      "expenses_share": "0.02",
+      "incapacity_share": "0.005",
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-101877-tessile-pmi",
+            "title": "CCNL Tessile-abbigliamento-moda PMI, testo definitivo 7 ottobre 2013 (CNEL 101877)",
+            "kind": "associazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+            "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+          },
+          "page": "256-257",
+          "section": "Protocollo 1, paragraph 6",
+          "quote": "una indennità nella misura dello 0,50%"
+        },
+        "transformation": "Apply the 22% indirect-pay substitute, 0.50% flat incapacity payment, 7.4% TFR substitute and 2% expense reimbursement to supplied full-tariff earnings. The 2016, 2020 and 2025 renewals do not replace this protocol. Territorial tariff construction, absorption of existing same-purpose shares and inside-worker night/holiday premiums remain separate.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verified_by": "gpt-6.2-sol",
+          "verified_at": "2026-12-31T00:00:00Z",
+          "verification_status": "verified"
+        }
+      }
     }
   },
   "apprenticeship": [],
@@ -8296,7 +8327,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
-    "source_hash": "e042e0d9917cff3f66c33c56b43feefd7f67b0486affb856dd3a3f7f506f619c"
+    "source_hash": "9e7e894a6958502b26a7aaabdd236e5ca52d9af2c7d9b21468abe940818e6862"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -9259,6 +9290,35 @@
             "verified_at": "2026-12-11T20:11:11Z",
             "verification_status": "verified",
             "review_id": "2026-12-11-ai-uniontessile-paternity-day"
+          }
+        }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "verified",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-101877-tessile-pmi",
+              "title": "CCNL Tessile-abbigliamento-moda PMI, testo definitivo 7 ottobre 2013 (CNEL 101877)",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/101877",
+              "sha256": "008b8a6ab4d4cc2601aa44ec63d57e53b3dea43a43696de6f9254c20e53fac8f"
+            },
+            "page": "89",
+            "section": "Art. 63 - Infortunio sul lavoro e malattie professionali",
+            "quote": "fino a raggiungere il 100% della"
+          },
+          "transformation": "Price a reported, recognized injury through clinical recovery. Worker-favourable reading: first day of absence includes waiting days even without an INAIL offset. No unconditional INAIL advance: request, contribution treatment and refund within 90 days must all be established. Pending facts for recognition, actual INAIL and variable-pay comparator remain open. The 2025 renewal changes non-work sickness, not this injury clause.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verified_by": "gpt-6.2-sol",
+            "verified_at": "2026-12-31T00:00:00Z",
+            "verification_status": "verified"
           }
         }
       }
