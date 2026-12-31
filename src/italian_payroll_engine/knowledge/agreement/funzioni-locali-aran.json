@@ -1362,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "9700be46b329fbc6faedb62be0b63ee46683205590d332ff695debb8cccd143d",
+    "source_hash": "6eb60d4b05fc378356550c6a1ed600454987fff17467ffc092d40ef2686cc54e",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2209,6 +2209,11 @@
           {
             "day_from": 4,
             "rate": "1"
+          },
+          {
+            "month_from": 18,
+            "rate": "1",
+            "open_point": "Review the granted grave-case injury extension before finalising employer pay after month 18."
           },
           {
             "month_from": 36,

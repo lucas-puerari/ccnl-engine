@@ -119,10 +119,17 @@ def test_health_manager_injury(
 @pytest.mark.parametrize("ccnl", [_SANITARIA, _MEDICA])
 def test_health_manager_injury_outer_cap(ccnl: str) -> None:
     """Art. 40 c. 1: the additional 18 months are the outer limit."""
-    insured = load_ccnl(ccnl).work_rules.insured_absence
+    work_rules = load_ccnl(ccnl).work_rules
+    assert work_rules is not None
+    insured = work_rules.insured_absence
     assert insured is not None
     assert insured.injury is not None
-    full, stopped = insured.injury.integration_bands
+    full, extended, stopped = insured.injury.integration_bands
     start = date(2023, 3, 2)
     assert (full.starts_on(start), full.rate) == (date(2023, 3, 6), Decimal(1))
+    assert (extended.starts_on(start), extended.rate) == (
+        date(2024, 9, 3),
+        Decimal(1),
+    )
+    assert extended.open_point is not None
     assert (stopped.starts_on(start), stopped.rate) == (date(2026, 3, 3), Decimal(0))

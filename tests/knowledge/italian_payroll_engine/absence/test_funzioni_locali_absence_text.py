@@ -123,13 +123,23 @@ def test_injury_waiting_days_and_first_inail_day(
 
 def test_injury_absolute_limit_after_extended_protection() -> None:
     """Art. 29(1), (4), p. 41: zero employer top-up beyond the outer cap."""
-    insured = load_ccnl("funzioni-locali-aran").work_rules.insured_absence
+    work_rules = load_ccnl("funzioni-locali-aran").work_rules
+    assert work_rules is not None
+    insured = work_rules.insured_absence
     assert insured is not None
     assert insured.injury is not None
-    full, stopped = insured.injury.integration_bands
+    full, extended, stopped = insured.injury.integration_bands
     start = date(2023, 3, 6)
     assert (full.starts_on(start), full.rate) == (date(2023, 3, 10), Decimal(1))
-    assert (stopped.starts_on(start) - timedelta(days=1), stopped.rate) == (
-        date(2026, 3, 6),
-        Decimal(0),
+    assert (extended.starts_on(start), extended.rate) == (
+        date(2024, 9, 7),
+        Decimal(1),
     )
+    assert (stopped.starts_on(start), stopped.rate) == (date(2026, 3, 7), Decimal(0))
+
+
+@pytest.mark.parametrize(("last", "review"), [(2, False), (3, True)])
+def test_injury_extension_needs_review(last: int, review: bool) -> None:
+    """The extension becomes provisional on the first day after month 18."""
+    result = _run(WorkInjuryEvent(date(2024, 9, 2), date(2026, 3, last)))
+    assert any(issue.code == "injury_top_up_open" for issue in result.issues) is review
