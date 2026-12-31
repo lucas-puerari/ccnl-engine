@@ -52,9 +52,10 @@ from italian_payroll_engine.termination.notice.selection import (
     NOTICE,
     _issue,
     _unstated,
+    schedule_issue,
 )
+from italian_payroll_engine.termination.notice.week.pay import pay_basis
 from italian_payroll_engine.termination.notice.week.rules import week_issues
-from italian_payroll_engine.termination.notice.workdays import period_months
 from italian_payroll_engine.termination.notice.worker import resignation_period
 from italian_payroll_engine.types import present
 
@@ -226,22 +227,26 @@ def _owed_notice(
         return found
     period, months = found
     rules, band = present(terms.rules), period.band
-    unworked = period.unworked_days(ended)
-    pays = period_months(period, terms.week_days)
+    missing = schedule_issue(band, terms)
+    if missing is not None:
+        return missing
+    pays, unworked, total = pay_basis(period, terms, ended)
     monthly = terms.monthly_with_ratei
     inputs |= {
         "months_of_service": str(months),
         "notice_first_day": period.first_day.isoformat(),
         "notice_last_day": period.last_day.isoformat(),
         "notice_days": str(period.days),
-        "unworked_days": str(unworked),
+        "unworked_days": str(period.unworked_days(ended)),
         "indemnity_months": pays,
         "monthly_pay": monthly,
     }
+    if band.scheduled_hours:
+        inputs["unworked_hours"] = unworked
     if not unworked:
         effect = EventEffect(decisions=[decided(terms, "notice_worked", _ZERO, inputs)])
     else:
-        amount = money(monthly * pays * unworked / Decimal(period.counted))
+        amount = money(monthly * pays * unworked / total)
         effect = post(amount, terms, inputs, ctx, (), tfr=rules.in_tfr_base(band))
         effect.issues = protected_reading(terms, amount)
     effect.issues = [*effect.issues, *week_issues(band, terms)]

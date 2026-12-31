@@ -272,6 +272,23 @@ def _band(
     return band, months
 
 
+def schedule_issue(band: NoticeBand, terms: NoticeTerms) -> EventEffect | None:
+    """Ask for actual daily hours before pricing a contractual weekly notice.
+
+    Returns:
+        The missing-fact issue when needed, otherwise ``None``.
+    """
+    pattern = terms.work_pattern
+    if band.scheduled_hours and (pattern is None or pattern.weekday_hours is None):
+        return _issue(
+            "notice_work_pattern_unknown",
+            "the notice requires the scheduled hours of each weekday "
+            "(Employment.work_pattern.weekday_hours), which are not stated",
+            fact="work_pattern",
+        )
+    return None
+
+
 def _employer_period(
     event: NoticeIndemnityEvent,
     terms: NoticeTerms,
