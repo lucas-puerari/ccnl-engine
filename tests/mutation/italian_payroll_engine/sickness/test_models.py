@@ -249,27 +249,39 @@ class TestHistory:
         """The episode it continues must be recorded and earlier."""
         orphan = SicknessEpisode("b", date(2026, 3, 2), date(2026, 3, 4), "z")
         earlier = SicknessEpisode("b", date(2026, 1, 2), date(2026, 1, 4), "a")
-        for episode in (orphan, earlier):
-            with pytest.raises(InvalidInputError, match="no earlier run recorded"):
+        same_day = SicknessEpisode("b", _FIRST, _LAST, "a")
+        for episode in (orphan, earlier, same_day):
+            with pytest.raises(InvalidInputError) as raised:
                 SicknessHistory((_A,)).offset(episode)
+            assert (raised.value.field, raised.value.feature) == (
+                "SicknessEpisode.relapse_of",
+                "sickness",
+            )
 
     def test_check_rejects_a_moved_start_or_an_overlap(self) -> None:
         """The same id from another day, or another episode on its days."""
         history = SicknessHistory((_A,))
         moved = SicknessEpisode("a", date(2026, 2, 3), date(2026, 2, 11))
         overlap = SicknessEpisode("b", date(2026, 2, 10), date(2026, 2, 20))
-        with pytest.raises(InvalidInputError, match="was recorded from"):
-            history.check(moved)
-        with pytest.raises(InvalidInputError, match="overlaps"):
-            history.check(overlap)
+        for episode in (moved, overlap):
+            with pytest.raises(InvalidInputError) as raised:
+                history.check(episode)
+            assert (raised.value.field, raised.value.feature) == (
+                "SicknessEpisode.started_on",
+                "sickness",
+            )
         history.check(SicknessEpisode("a", date(2026, 2, 2), date(2026, 2, 20)))
 
     def test_check_rejects_days_already_paid(self) -> None:
         """Recorded through 11 February, the episode cannot pay 11 February."""
         history = SicknessHistory((_A,))
         longer = SicknessEpisode("a", date(2026, 2, 2), date(2026, 2, 20))
-        with pytest.raises(InvalidInputError, match="already paid through"):
+        with pytest.raises(InvalidInputError) as raised:
             history.check(longer, date(2026, 2, 11))
+        assert (raised.value.field, raised.value.feature) == (
+            "SicknessEpisode.ended_on",
+            "sickness",
+        )
         history.check(longer, date(2026, 2, 12))
 
     def test_with_episode_replaces_and_orders(self) -> None:
@@ -279,7 +291,16 @@ class TestHistory:
         history = SicknessHistory((_A,))
         assert history.with_episode(longer) == (longer,)
         assert history.with_episode(early) == (early, _A)
-        assert SicknessHistory((early, _A)).earlier(_A) == (early,)
+        same_day = SicknessEpisode("other", _FIRST, _LAST)
+        assert SicknessHistory((early, same_day, _A)).earlier(_A) == (early,)
+
+    def test_chain_days_count_only_later_descendants(self) -> None:
+        """The chain is 10 + 3 + 2; neither the same start nor an unrelated day adds."""
+        b = SicknessEpisode("b", date(2026, 3, 2), date(2026, 3, 4), "a")
+        c = SicknessEpisode("c", date(2026, 3, 20), date(2026, 3, 21), "b")
+        same = SicknessEpisode("same", _FIRST, _FIRST, "a")
+        other = SicknessEpisode("other", _AFTER, _AFTER)
+        assert SicknessHistory((c, other, same, b)).chain_days(_A) == 15
 
 
 def test_an_inps_base_of_another_type_is_rejected() -> None:
