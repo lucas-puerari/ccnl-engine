@@ -67,7 +67,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215.950 | 2025 | ⏳ | base_salary (dal 01/07/2027) | 429 / 3 / 0 / 0 | 157 su 157 | 🤖 |
 | 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | 2024 | ✅ | — | 290 / 10 / 0 / 0 | 40 su 331 | 📝 |
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
-| 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 14 su 166 | 📝 |
+| 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 16 su 168 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178.173 | 2025 | ⚠️ | base_salary | 117 / 17 / 0 / 0 | 208 su 208 | 🤖 |
 | 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161.320 | 2025 | ✅ | — | 134 / 0 / 0 / 0 | 155 su 155 | 🤖 |
 | 36 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | 157.917 | 2024 | ✅ | — | 297 / 1 / 0 / 0 | 232 su 232 | 🤖 |
@@ -145,13 +145,13 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 108 | F032 | [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | industria del cemento calce e gesso | 9.963 | 2025 | ✅ | — | 68 / 31 / 0 / 0 | 12 su 167 | 📝 |
 | 109 | H341 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | ortofrutticoli ed agrumari import-export | 9.160 | 2024 | ✅ | — | 66 / 0 / 0 / 0 | 15 su 137 | 📝 |
 | 110 | IC91 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | autoscuole e consulenza automobilistica | 8.548 | 2026 | ✅ | — | 70 / 9 / 0 / 0 | 84 su 84 | 🤖 |
-| 111 | S125 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | Pubblica Amministrazione | 8.222 | 2026 | ✅ | termination_notice | 2 / 11 / 0 / 0 | 9 su 142 | 📝 |
+| 111 | S125 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | Pubblica Amministrazione | 8.222 | 2026 | ✅ | termination_notice | 2 / 11 / 0 / 0 | 11 su 148 | 📝 |
 | 112 | S325 | [CCNL Area Dirigenza Istruzione e Ricerca 2022-2024 — ARAN](dirigenza-istruzione-ricerca-aran.md) | Pubblica Amministrazione | 8.126 | 2026 | ✅ | termination_notice | 0 / 17 / 0 / 0 | 6 su 40 | 📝 |
 | 113 | G111 | [CCNL Industrie Cineaudiovisive (ANICA)](cinema-audiovisivi-industria.md) | Cinema e audiovisivo | 8.038 | 2025 | ✅ | — | 87 / 3 / 0 / 0 | 19 su 74 | 📝 |
 | 114 | T511 | [CCNL Gruppo ANAS](anas.md) | anas spa - personale non dirigente | 6.753 | 2025 | ✅ | — | 41 / 18 / 0 / 0 | 4 su 108 | 📝 |
 | 115 | G211 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | cinema | 6.427 | 2025 | ✅ | — | 74 / 6 / 0 / 0 | 10 su 71 | 📝 |
 | 116 | I911 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | Trasporto a fune | 6.364 | 2025 | ✅ | — | 43 / 12 / 0 / 0 | 8 su 102 | 📝 |
-| 117 | S025 | [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | Pubblica Amministrazione | 6.169 | 2025 | ✅ | termination_notice | 6 / 16 / 0 / 0 | 7 su 107 | 📝 |
+| 117 | S025 | [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | Pubblica Amministrazione | 6.169 | 2025 | ✅ | termination_notice | 6 / 16 / 0 / 0 | 9 su 109 | 📝 |
 | 118 | H124 | [CCNL Dipendenti delle Farmacie Municipalizzate (ASSOFARM)](farmacie-municipalizzate-assofarm.md) | Farmacie municipalizzate e partecipate da enti locali | 5.401 | 2022 | ✅ | — | 86 / 13 / 0 / 0 | 2 su 36 | 📝 |
 | 119 | V925 | [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | Organizzazioni sindacali nazionali e territoriali | 5.272 | 2023 | ✅ | — | 24 / 13 / 0 / 0 | 2 su 91 | 📝 |
 | 120 | I481 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | Agenzie marittime e aeree | 5.018 | 2024 | ✅ | — | 13 / 32 / 0 / 0 | 8 su 90 | 📝 |
