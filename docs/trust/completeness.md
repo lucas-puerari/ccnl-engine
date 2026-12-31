@@ -114,7 +114,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [formazione-professionale](../contracts/register/formazione-professionale.md#prove) | draft | 14/124 | 110 requisiti, 109 esame | 0 | 3 |
 | [laterizi-industria-f021](../contracts/register/laterizi-industria-f021.md#prove) | draft | 27/116 | 89 requisiti, 86 esame | 0 | 3 |
 | [alimentaristi-cooperative-e016](../contracts/register/alimentaristi-cooperative-e016.md#prove) | draft | 9/163 | 154 requisiti, 148 esame | 0 | 3 |
-| [orafi-argentieri-industria-federorafi](../contracts/register/orafi-argentieri-industria-federorafi.md#prove) | draft | 12/99 | 87 requisiti, 88 esame | 0 | 3 |
+| [orafi-argentieri-industria-federorafi](../contracts/register/orafi-argentieri-industria-federorafi.md#prove) | draft | 12/100 | 88 requisiti, 83 esame | 0 | 3 |
 | [autostrade-trafori](../contracts/register/autostrade-trafori.md#prove) | draft | 6/76 | 70 requisiti, 71 esame, 1 limiti, 1 funzioni | 0 | 3 |
 | [lavanderie-industriali-assosistema](../contracts/register/lavanderie-industriali-assosistema.md#prove) | draft | 12/179 | 167 requisiti, 168 esame | 0 | 3 |
 | [metalmeccanica-cooperative](../contracts/register/metalmeccanica-cooperative.md#prove) | draft | 24/225 | 201 requisiti, 202 esame | 0 | 3 |

@@ -3,6 +3,23 @@
   "ccnl_id": "orafi-argentieri-industria-federorafi",
   "requirements": [
     {
+      "id": "absence_deduction_part_one_hours",
+      "institute": "absence_deduction",
+      "variant": "part_one_hours",
+      "source": {
+        "document_id": "orafi-2017",
+        "section": "Parte I artt. 3-4"
+      },
+      "discriminant": "part_one_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_hourly_quota_and_day_gate"
+      ],
+      "remediation": "Confirm Part I application to a whole unpaid day and find an independent II/III day rule. The by_26 fallback must not become a general posted deduction from the Sunday holiday clause."
+    },
+    {
       "id": "absence_late_arrival_quarters",
       "institute": "absence",
       "variant": "late_arrival_quarters",
@@ -454,11 +471,13 @@
         "section": "Allegato 3 clause 4"
       },
       "discriminant": "full_piecework_tariff",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.home_work",
       "calculation": "src/italian_payroll_engine: home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home_work/full_piecework_tariff clause-specific inputs and a collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_home_work_flat_shares"
+      ],
+      "remediation": "Store locally approved full tariff components and measured operation times if payroll must validate rather than accept tariff pay."
     },
     {
       "id": "home_work_holiday_22_and_tfr_7_4",
@@ -469,11 +488,13 @@
         "section": "Allegato 3 clause 5"
       },
       "discriminant": "holiday_22_and_tfr_7_4",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#parameters.home_work",
       "calculation": "src/italian_payroll_engine: home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home_work/holiday_22_and_tfr_7_4 clause-specific inputs and a collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_home_work_flat_shares"
+      ],
+      "remediation": "Recognize the locally selected timing (every pay period versus holidays/Christmas) if payroll is instructed to defer the 22% payment; current treatment pays it on each run."
     },
     {
       "id": "idle_time_interruptions_over_60",
@@ -775,11 +796,13 @@
         "section": "Parte I art. 2"
       },
       "discriminant": "conversion_to_time",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.piecework.guarantees",
       "calculation": "src/italian_payroll_engine: piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/conversion_to_time clause-specific inputs and a collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_piecework_conversion"
+      ],
+      "remediation": "Caller verifies unchanged conditions and individual production and supplies the hourly profit; automate only when those conversion facts are tracked."
     },
     {
       "id": "piecework_minimum_percentage",
@@ -790,11 +813,13 @@
         "section": "Parte I art. 2"
       },
       "discriminant": "minimum_percentage",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.piecework",
       "calculation": "src/italian_payroll_engine: piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/minimum_percentage clause-specific inputs and a collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_piecework_floor"
+      ],
+      "remediation": "Verify agreement membership of Part I workers and whether the 5S category inherits the category-5 floor. Caller confirms absence of worker fault and no timely tariff-change exception."
     },
     {
       "id": "seniority_apprentice_no_increments",
@@ -1507,11 +1532,13 @@
         "section": "Art. 34"
       },
       "discriminant": "integration_and_first_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.insured_absence.injury",
       "calculation": "src/italian_payroll_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/integration_and_first_day clause-specific inputs and a collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_injury_waiting_and_net_target"
+      ],
+      "remediation": "Add company-site injury routing for the INAIL advance separately from outside-site accidents, then reconcile actual insurer remittance; preserve clinical retention separately from pay limits."
     }
   ]
 }
