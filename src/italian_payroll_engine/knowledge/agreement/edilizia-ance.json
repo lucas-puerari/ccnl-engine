@@ -158,17 +158,14 @@
             "worker_categories": [
               "operaio"
             ],
-            "effective_from": "2026-01-01"
+            "effective_from": "2026-01-01",
+            "effective_until": "2027-01-01"
           },
           "totals": [
             "employer_cost"
           ],
-          "remediation": "When the decree for 2026 is out, model the cut: its rate on the employer contributions other than IVS less the 0.30% for continuing training (not the base the hiring exemptions cut), for full-time operai on 40 hours of a firm the INPS admitted (an employer input), and the same cut on the Cassa Edile contributions.",
-          "status": "awaiting_publication",
-          "awaited": {
-            "publication": "The decree of the Ministero del Lavoro with the Ministero dell'Economia setting the riduzione contributiva edile for 2026 (D.L. 244/1995 art. 29 c. 2), and the INPS circular that applies it",
-            "expected_by": "2027-03-31"
-          }
+          "remediation": "The 2026 INPS cut is applied for admitted employers. The Cassa Edile refund is separate and is not on the payslip. The 2027 rate is not in the bundle; the run gives a notice and takes no cut.",
+          "status": "resolved"
         }
       },
       {
@@ -3445,7 +3442,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "093ac178e622df5c857f643ca7f6828547b17b60958603989183430473142b16",
+    "source_hash": "b7bea2c9d7a2d512357c98ec47e19b75dfe617edae2c1a8f1256132d9065e859",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

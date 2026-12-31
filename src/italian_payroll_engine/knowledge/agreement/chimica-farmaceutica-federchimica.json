@@ -294,7 +294,7 @@
               "fourteenth"
             ]
           },
-          "remediation": "Implement the fourteenth month for Lubrificanti/GPL only, then verify its source and payment date.",
+          "remediation": "The engine pays a fourteenth month for the lubricants and LPG subsector only.",
           "status": "resolved"
         }
       },
@@ -15994,7 +15994,7 @@
     "effective_from": "2022-06-13",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
-    "source_hash": "d7a9a9b39eca9d98287e6793e0d0c9b36d8206e298f626813c1a565449fc46c8",
+    "source_hash": "31577f4bdce61e4eb6db321d50b7c4cb4ec81fbc9dfc72d7337075e9693ffcc0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -163,7 +163,7 @@
       },
       {
         "kind": "simplification",
-        "text": "PART-TIME SUPPLEMENTARY HOURS: work up to 40 weekly hours earns an all-inclusive 10% on the overtime-premium pay elements until supplementary hours exceed 50% of agreed annual part-time hours; the excess earns 20% (CCNL 5 February 2021, PDF p. 58). The rate past the yearly share is paid when the event states the supplementary hours worked earlier in the year and the agreed annual hours (OvertimeEvent.supplementary_hours_before, agreed_annual_hours); without them the base rate is paid and the run carries this limitation. The elastic clauses of the same section (PDF p. 57: 10% for a rearranged placement of hours, 15% for an increase in duration up to 25% of the normal annual part-time hours) and the conditions of supplementary work are not modelled.",
+        "text": "Supplementary hours up to 40 a week carry 10%, rising to 20% above half of the agreed annual part-time hours. State prior supplementary hours and agreed annual hours to apply the higher rate. Elastic clauses are modelled separately: 10% for moving hours and 15% for adding hours.",
         "capability": "overtime",
         "monetary_impact": "yes",
         "limitation": {
@@ -4562,7 +4562,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
-    "source_hash": "e75c443aeff7d0e38783a6919117a54406dcf174b287ff2adca3387ca0316f51",
+    "source_hash": "039ca84c9037013dddda13bf003e803028e2983add0e65e6cb2a7d9b56202727",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },

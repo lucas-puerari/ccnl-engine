@@ -489,8 +489,13 @@ def test_autostrade_warns_about_the_section_one_default() -> None:
     assert "EmployerProfile.subsector" in notice.message
     assert "those of sezione 1" in notice.message
     assert unstated.period_gross == ordinary.period_gross == alternate.period_gross
-    assert unstated.period_net == ordinary.period_net
-    assert unstated.period_employer_cost == ordinary.period_employer_cost
+    assert unstated.period_gross == Decimal("2579.22")
+    assert unstated.period_net == ordinary.period_net == Decimal("2008.49")
+    assert (
+        unstated.period_employer_cost
+        == ordinary.period_employer_cost
+        == Decimal("3564.08")
+    )
     assert unstated.blockers == ordinary.blockers
     assert _limited(alternate)
     assert all(
