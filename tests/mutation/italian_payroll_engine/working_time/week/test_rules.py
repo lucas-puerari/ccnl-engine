@@ -12,7 +12,7 @@ from pydantic import ValidationError
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.inputs import WeeklyHours
 from italian_payroll_engine.working_time.models import TimeSupplements
-from italian_payroll_engine.working_time.week.divisor import WeekDivisor
+from italian_payroll_engine.working_time.week.divisor.rules import WeekDivisor
 from italian_payroll_engine.working_time.week.rules import with_week_divisor
 
 if TYPE_CHECKING:

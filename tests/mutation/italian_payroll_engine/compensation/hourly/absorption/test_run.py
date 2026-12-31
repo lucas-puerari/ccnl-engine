@@ -11,7 +11,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.events import ShiftWorkEvent
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.types import ShiftKind
 from tests.knowledge.italian_payroll_engine.compensation.building_payslips import (
     building_payslip,
 )

@@ -15,7 +15,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.facade import OvertimeEvent
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.types import OvertimeKind
 from tests.mutation.italian_payroll_engine.working_time.overtime.test_policies import (
     _run,
 )

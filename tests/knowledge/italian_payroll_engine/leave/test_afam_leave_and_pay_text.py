@@ -11,19 +11,25 @@ Funzionari 0-2 EUR 23,515.01 from 2026. Table D6 p. 31:
 Assistenti EUR 126.98 before the 2027 increase.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
+from italian_payroll_engine.inputs import EmploymentPeriod, LeaveBalance, WeeklyHours
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.period.results import PeriodResult
+from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("afam-aran")
 
@@ -132,6 +138,25 @@ def test_afam_specialists_receive_the_corresponding_technical_salary(
     """Arts. 162-164, pp. 192-194: 2026 D2 annual pay divided by twelve."""
     result = _run(roles=frozenset({role}), level_code=level)
     assert amounts(result, "base_salary") == [Decimal(expected)]
+
+
+def test_progression_keeps_unused_paid_leave() -> None:
+    """January 2024 Art. 160(2), p. 193: eight prior days less one leaves seven."""
+    previous = LeaveBalance(LeaveBucket.FERIE, 2025, Decimal(8 * 12), Decimal(0))
+    result = commercio_run(
+        LeaveTakenEvent(date(2026, 3, 5), LeaveBucket.FERIE, Decimal(1)),
+        ccnl_id="afam-aran",
+        level_code="FUNZIONARIO",
+        full_time_week_days=5,
+        opening=fresh_tax_year(2026, leave_balances=(previous,)),
+    )
+    (retained,) = (
+        balance
+        for balance in result.leave_balances
+        if balance.bucket == LeaveBucket.FERIE and balance.year == 2025
+    )
+    assert retained.residual == Decimal(7)
+    assert result.unpaid_absence_deduction == 0
 
 
 def test_assistant_cia_and_half_time_pay() -> None:

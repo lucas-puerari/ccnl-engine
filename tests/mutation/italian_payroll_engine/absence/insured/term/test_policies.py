@@ -26,7 +26,7 @@ from tests.knowledge.italian_payroll_engine.employment.agri_builders import (
 )
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 
 D = Decimal
 _LONG_AGO = date(2025, 9, 1)

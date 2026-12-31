@@ -45,7 +45,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.types import present
-from italian_payroll_engine.working_time.hourly.components import SENIORITY
+from italian_payroll_engine.working_time.hourly.components.rules import SENIORITY
 
 if TYPE_CHECKING:
     from collections.abc import Mapping

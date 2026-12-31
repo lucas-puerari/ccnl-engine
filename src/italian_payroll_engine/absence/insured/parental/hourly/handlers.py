@@ -31,7 +31,7 @@ from italian_payroll_engine.absence.insured.parental.handlers import (
     _cohort_issue,
     _stated,
 )
-from italian_payroll_engine.absence.insured.parental.hourly.agreement import (
+from italian_payroll_engine.absence.insured.parental.hourly.agreement.validators import (  # noqa: E501
     agreement_issue,
 )
 from italian_payroll_engine.absence.insured.parental.hourly.rules import (
@@ -39,7 +39,9 @@ from italian_payroll_engine.absence.insured.parental.hourly.rules import (
     hourly_top_up,
     hours_indemnity,
 )
-from italian_payroll_engine.absence.insured.parental.income import income_check
+from italian_payroll_engine.absence.insured.parental.income.rules import (
+    income_check,
+)
 from italian_payroll_engine.absence.insured.posting.services import post_lines
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.absence.payer.rules import day_cover

@@ -1868,7 +1868,7 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_apprentice.py::test_apprentice_month_uses_the_80_and_90_bands[impianti-sportivi-sport]"
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_apprentice.py::test_apprentice_month_uses_the_80_and_90_bands[impianti-sportivi-sport]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 105"
     },

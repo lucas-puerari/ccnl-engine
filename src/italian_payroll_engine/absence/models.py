@@ -8,7 +8,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.absence.paid.models import AbsenceReason
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 

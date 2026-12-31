@@ -186,7 +186,9 @@ class EmployerProfile:
             1124/1965): the run accrues the premium on its contribution
             base.  :attr:`InailCoverage.NOT_APPLICABLE` states that the
             employer owes no premium on the worker: none is accrued and the
-            employer cost is complete without it.  ``None`` means not
+            employer cost is complete without it. :attr:`InailCoverage.STATE_MANAGED`
+            identifies State management, which has no payroll premium and no
+            daily INAIL indemnity for temporary injury. ``None`` means not
             stated: the rate the sector sets by law for the worker's
             category applies (the operai agricoli); without one no premium
             is accrued and the run has a ``missing_fact`` ``inail_rate``

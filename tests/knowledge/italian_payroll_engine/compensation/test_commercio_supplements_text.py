@@ -45,7 +45,9 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WeeklyHours,
 )
-from italian_payroll_engine.working_time.overtime.hourly import HOURLY_RATE_DERIVED
+from italian_payroll_engine.working_time.overtime.hourly.rules import (
+    HOURLY_RATE_DERIVED,
+)
 
 _WORK = load_ccnl("commercio-confcommercio").work_rules
 _SUPPLEMENTS = None if _WORK is None else _WORK.time_supplements

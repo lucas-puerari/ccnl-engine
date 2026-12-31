@@ -36,12 +36,12 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 from italian_payroll_engine.working_time.inputs import (
     NightShiftEvent,
     ShiftKind,
     ShiftWorkEvent,
 )
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision

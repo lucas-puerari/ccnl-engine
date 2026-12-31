@@ -32,7 +32,9 @@ if TYPE_CHECKING:
         HourlyParentalLeaveEvent,
     )
     from italian_payroll_engine.absence.insured.parental.models import ParentalRates
-    from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+    from italian_payroll_engine.absence.insured.parental.top_up.rules import (
+        ParentalTopUp,
+    )
     from italian_payroll_engine.absence.insured.rules import MonthPay
 
 __all__ = ["HourlyDays", "allocate_hours", "hourly_top_up", "hours_indemnity"]

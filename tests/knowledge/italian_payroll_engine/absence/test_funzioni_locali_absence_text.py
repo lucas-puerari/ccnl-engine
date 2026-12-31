@@ -20,7 +20,8 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
@@ -35,7 +36,7 @@ pytestmark = pytest.mark.census("funzioni-locali-aran")
 _DAY = date(2026, 3, 2)
 
 
-def _run(*events: AbsenceEvent) -> PeriodResult:
+def _run(*events: AbsenceEvent | WorkInjuryEvent) -> PeriodResult:
     return commercio_run(
         *events,
         ccnl_id="funzioni-locali-aran",
@@ -92,3 +93,53 @@ def test_a_strike_leaves_the_comparto_allowance(
 ) -> None:
     """2,019.63 / 26 is 77.68 a day, / 156 is 12.9464 for each hour of a short one."""
     assert _off(hours, days, "strike") == Decimal(off)
+
+
+@pytest.mark.parametrize(
+    ("last", "deduction", "replacement"),
+    [
+        (2, "0", "0"),
+        (3, "78.91", "78.91"),
+        (5, "236.73", "236.73"),
+        (6, "315.64", "258.65"),
+    ],
+)
+def test_injury_waiting_days_and_first_inail_day(
+    last: int, deduction: str, replacement: str
+) -> None:
+    """2022-24 Art. 29(1), p. 41: 2051.69 / 26 per day, waiting days in full.
+
+    On March 6 the insurer owes 2051.69 / 26 x 13/12 x 60% = 56.99.
+    The employer pays 236.73 + (78.91 - 56.99) = 258.65.
+    """
+    result = _run(WorkInjuryEvent(_DAY, date(2026, 3, last)))
+    debits = sum(i.amount for i in result.pay_items if i.kind == "absence_deduction")
+    employer_pay = sum(
+        i.amount for i in result.pay_items if i.kind == "absence_integration_item"
+    )
+    assert debits == Decimal(deduction)
+    assert employer_pay == Decimal(replacement)
+
+
+def test_injury_absolute_limit_after_extended_protection() -> None:
+    """Art. 29(1), (4), p. 41: zero employer top-up beyond the outer cap."""
+    work_rules = load_ccnl("funzioni-locali-aran").work_rules
+    assert work_rules is not None
+    insured = work_rules.insured_absence
+    assert insured is not None
+    assert insured.injury is not None
+    full, extended, stopped = insured.injury.integration_bands
+    start = date(2023, 3, 6)
+    assert (full.starts_on(start), full.rate) == (date(2023, 3, 10), Decimal(1))
+    assert (extended.starts_on(start), extended.rate) == (
+        date(2024, 9, 7),
+        Decimal(1),
+    )
+    assert (stopped.starts_on(start), stopped.rate) == (date(2026, 3, 7), Decimal(0))
+
+
+@pytest.mark.parametrize(("last", "review"), [(2, False), (3, True)])
+def test_injury_extension_needs_review(last: int, review: bool) -> None:
+    """The extension becomes provisional on the first day after month 18."""
+    result = _run(WorkInjuryEvent(date(2024, 9, 2), date(2026, 3, last)))
+    assert any(issue.code == "injury_top_up_open" for issue in result.issues) is review

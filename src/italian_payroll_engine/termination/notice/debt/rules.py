@@ -35,8 +35,12 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.termination.notice.protection.rules import (
     halved_housed_notice,
 )
-from italian_payroll_engine.termination.notice.selection import NOTICE, _issue
-from italian_payroll_engine.termination.notice.workdays import period_months
+from italian_payroll_engine.termination.notice.selection import (
+    NOTICE,
+    _issue,
+    schedule_issue,
+)
+from italian_payroll_engine.termination.notice.week.pay.rules import pay_basis
 from italian_payroll_engine.termination.notice.worker import resignation_period
 from italian_payroll_engine.types import present
 
@@ -74,19 +78,18 @@ def _decision(
 
 def _owed(
     terms: NoticeTerms, period: NoticePeriod, ended: date
-) -> tuple[Decimal, Decimal, Decimal]:
-    """Return what the unworked days of ``period`` are worth.
+) -> tuple[Decimal, Decimal, Decimal, Decimal]:
+    """Return what the unworked portion of ``period`` is worth.
 
     Returns:
         The amount, the monthly pay it is measured on and the monthly pays
-        of the whole notice.
+        of the whole notice, and the units of notice left.
     """
     alone = present(terms.rules).worker_debt_without_ratei  # a period has rules
     monthly = terms.monthly if alone else terms.monthly_with_ratei
-    pays = period_months(period, terms.week_days)
-    unworked = period.unworked_days(ended)
-    amount = money(monthly * pays * unworked / Decimal(period.counted))
-    return amount, monthly, pays
+    pays, unworked, total = pay_basis(period, terms, ended)
+    amount = money(monthly * pays * unworked / total if unworked else Decimal(0))
+    return amount, monthly, pays, unworked
 
 
 def _housed_issue(
@@ -106,7 +109,7 @@ def _housed_issue(
     if rules is None:
         return []
     halved = present(resignation_period(event, replace(terms, rules=rules)))
-    other, _, _ = _owed(terms, halved, ended)
+    other, _, _, _ = _owed(terms, halved, ended)
     return [
         CalculationIssue(
             code="notice_housed_resignation_reading",
@@ -143,8 +146,8 @@ def _suspension_issues(
     other = present(resignation_period(event, read))
     if other.unworked_days(ended) <= period.unworked_days(ended):
         return []
-    amount, _, _ = _owed(terms, period, ended)
-    more, _, _ = _owed(terms, other, ended)
+    amount, _, _, _ = _owed(terms, period, ended)
+    more, _, _, _ = _owed(terms, other, ended)
     return [
         CalculationIssue(
             code="notice_resignation_suspension_reading",
@@ -180,7 +183,7 @@ def _debt_effect(
         decision of the amount the run withholds from the net pay when it
         does, with the notice of :func:`_housed_issue`.
     """
-    unworked = period.unworked_days(ended)
+    amount, monthly, pays, unworked = _owed(terms, period, ended)
     if not unworked:
         return EventEffect(
             decisions=[
@@ -189,19 +192,21 @@ def _debt_effect(
                 )
             ]
         )
-    amount, monthly, pays = _owed(terms, period, ended)
+    if period.band.scheduled_hours:
+        inputs["unworked_hours"] = unworked
+    days = period.unworked_days(ended)
     stated = event.withheld_from_worker
     if stated is None:
         return _issue(
             "notice_owed_by_worker",
             "a resignation without just cause and notice: the worker owes "
-            f"{amount} for {unworked} unworked days (art. 2118 c.c.); state "
+            f"{amount} for {days} unworked days (art. 2118 c.c.); state "
             "NoticeIndemnityEvent.withheld_from_worker, or ended_by_employer when "
             "the employer ended the notice early by its own choice",
             fact="withheld_from_worker",
         )
     inputs |= {
-        "unworked_days": str(unworked),
+        "unworked_days": str(days),
         "indemnity_months": pays,
         "monthly_pay": monthly,
         "owed_by_worker": amount,
@@ -239,6 +244,9 @@ def worker_debt_effect(
         The effect of the days not worked (:func:`_debt_effect`), with the
         notice of :func:`_suspension_issues`.
     """
+    missing = schedule_issue(period.band, terms)
+    if missing is not None:
+        return missing
     effect = _debt_effect(event, terms, inputs, period, ended)
     reading = _suspension_issues(event, terms, period, ended)
     return replace(effect, issues=[*effect.issues, *reading])

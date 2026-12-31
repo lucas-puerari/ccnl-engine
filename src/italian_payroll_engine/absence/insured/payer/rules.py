@@ -6,7 +6,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.insured.injury_integration import tops_up
+from italian_payroll_engine.absence.insured.injury.integration.rules import tops_up
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:

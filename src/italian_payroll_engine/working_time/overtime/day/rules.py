@@ -39,7 +39,7 @@ from enum import StrEnum
 from itertools import takewhile
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind, ShiftKind
+from italian_payroll_engine.working_time.types import OvertimeKind, ShiftKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.employment.rest_day.inputs import Weekday

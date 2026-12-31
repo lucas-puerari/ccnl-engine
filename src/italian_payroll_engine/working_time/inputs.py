@@ -12,12 +12,12 @@ from italian_payroll_engine.validators import (
     require_date,
     require_decimal,
 )
-from italian_payroll_engine.working_time.event_kinds import (
+from italian_payroll_engine.working_time.supplement.validators import check_supplement
+from italian_payroll_engine.working_time.types import (
     HolidayWorkKind,
     OvertimeKind,
     ShiftKind,
 )
-from italian_payroll_engine.working_time.supplement.checks import check_supplement
 
 if TYPE_CHECKING:
     from datetime import date

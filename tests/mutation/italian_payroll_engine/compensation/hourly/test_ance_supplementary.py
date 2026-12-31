@@ -31,7 +31,7 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkerCategory,
 )
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.types import OvertimeKind
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )

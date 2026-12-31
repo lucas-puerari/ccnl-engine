@@ -18,7 +18,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import Employment
-from italian_payroll_engine.absence.insured.injury_integration import tops_up
+from italian_payroll_engine.absence.insured.injury.integration.rules import tops_up
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import WorkInjuryEvent
 from italian_payroll_engine.inputs import (

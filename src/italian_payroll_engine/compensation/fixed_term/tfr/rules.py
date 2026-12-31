@@ -7,13 +7,13 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.validators import reject
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
 from italian_payroll_engine.working_time.inputs import (
     HolidayWorkEvent,
     NightShiftEvent,
     OvertimeEvent,
     ShiftWorkEvent,
 )
+from italian_payroll_engine.working_time.types import ShiftKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

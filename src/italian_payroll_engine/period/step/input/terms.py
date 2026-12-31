@@ -22,7 +22,7 @@ from italian_payroll_engine.sickness.services import sickness_terms
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
 from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 from italian_payroll_engine.working_time.availability.handlers import AvailabilityTerms
-from italian_payroll_engine.working_time.hourly.components import (
+from italian_payroll_engine.working_time.hourly.components.rules import (
     cash_pay,
     components,
     superminimi,

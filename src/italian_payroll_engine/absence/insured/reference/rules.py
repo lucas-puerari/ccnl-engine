@@ -24,7 +24,7 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
     from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 __all__ = ["WAGE_UNKNOWN", "on_february_wage", "paid_by_fund"]

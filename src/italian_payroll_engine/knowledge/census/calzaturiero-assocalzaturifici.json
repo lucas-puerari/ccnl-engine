@@ -1498,9 +1498,11 @@
       "discriminant": "apprentice end 15 days; Le parti convengono, altresì, che al termine del periodo formativo è riconosciuta la possibilità di recedere dal contratto, dando un preavviso di 15 gg.",
       "rule": "No executable bundle value for apprentice_end_15_days (Le parti convengono, altresì, che al termine del periodo formativo è riconosciuta la possibilità di recedere dal contratto, dando un preavviso di 15 gg.)",
       "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 23 Recesso apprentice_end_15_days in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_apprenticeship_end_notice"
+      ],
+      "remediation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
     },
     {
       "id": "termination_notice_fixed_term_resignation",
@@ -1526,11 +1528,13 @@
         "section": "Art. 110"
       },
       "discriminant": "impiegati by level tenure; I termini di preavviso, nel caso di licenziamento da parte dell’azienda sono stabiliti come segue, per impiegato che abbia superato il periodo di prova:",
-      "rule": "No executable bundle value for impiegati_by_level_tenure (I termini di preavviso, nel caso di licenziamento da parte dell’azienda sono stabiliti come segue, per impiegato che abbia superato il periodo di prova:)",
+      "rule": "Art. 110 dismissal only; monthly bands by level and completed service to five and ten years; former operaio service at 25 percent.",
       "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 110 impiegati_by_level_tenure in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_weighted_service_dismissal[clerk]"
+      ],
+      "remediation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
     },
     {
       "id": "termination_notice_intermedi_level5_6_by_tenure",
@@ -1543,9 +1547,11 @@
       "discriminant": "intermedi level5 6 by tenure; I termini di preavviso sono stabiliti come segue, per l’intermedio che abbia superato il periodo di prova:",
       "rule": "No executable bundle value for intermedi_level5_6_by_tenure (I termini di preavviso sono stabiliti come segue, per l’intermedio che abbia superato il periodo di prova:)",
       "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 99 intermedi_level5_6_by_tenure in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_weighted_service_dismissal[intermediate]"
+      ],
+      "remediation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
     },
     {
       "id": "termination_notice_operai_two_weeks",
@@ -1558,9 +1564,12 @@
       "discriminant": "operai two weeks; mediante preavviso di due settimane lavorative secondo l’orario contrattuale in atto.",
       "rule": "No executable bundle value for operai_two_weeks (mediante preavviso di due settimane lavorative secondo l’orario contrattuale in atto.)",
       "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 89 operai_two_weeks in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_missing_contract_hours[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_footwear_notice_text.py::test_missing_contract_hours[resignation]"
+      ],
+      "remediation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
     },
     {
       "id": "termination_tfr_advance_one_time",

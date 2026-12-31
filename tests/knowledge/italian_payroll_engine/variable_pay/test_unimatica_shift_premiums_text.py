@@ -59,7 +59,7 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
 )
 from italian_payroll_engine.run.models import PayrollRun
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.types import ShiftKind
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import (
     IMPIEGATO,
     OPERAIO,

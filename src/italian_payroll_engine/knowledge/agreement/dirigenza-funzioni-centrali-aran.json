@@ -721,7 +721,7 @@
       {
         "kind": "missing",
         "capability": "termination_notice",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. The CCNL of 28 October 2025, 16 November 2023 and 9 March 2020 print no term. Art. 37 of the signed CCNL of Area VI of 1 August 2006 (agencies and public bodies, https://www.aranagenzia.it/wp-content/uploads/2024/09/AreaVI_060700_Firma.CCNL-quadriennio_01_08_2006.pdf, PDF p. 42) sets 8 months up to two years and 15 days more for each further year, half a year or more counting as one, up to 12 months; a resignation a quarter; from the 1st or the 16th. For the ministries (Area I) the same article is known only from the ARAN collection of January 2017 (PDF p. 62), not from the signed CCNL of 21 April 2006, and the levels do not tell the two areas apart."
+        "text": "Regular notice is encoded only for stated area_i or area_vi employers. The ENAC clause was not found and remains unpriced."
       }
     ]
   },
@@ -731,7 +731,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
-    "source_hash": "878562f8eac4ecab60b79b6e10a3ecfe3edbbec3d84b65c40ddf5712921b3980",
+    "source_hash": "e284309ac5b94bd89a6b19ca3351d8dcba320c358c5d5e3e05349b3a6275c03b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1149,6 +1149,28 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "inail_by_employer": true,
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-area-fc-2016-2018",
+              "title": "CCNL 2016-2018",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/CCNL-Area-Funzioni-Centrali-triennio-2016-2018.pdf",
+              "sha256": "928617eae62d0ee94750de302940a6e7759c34401f5f6989cbe4ed1db52378ef",
+              "published_on": "2020-03-09"
+            },
+            "page": "28",
+            "section": "Art. 21 cc. 1-2, 5",
+            "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 19, comma 10, lett. a)"
+          },
+          "transformation": "Full monthly pay until certified clinical recovery, with separate sickness history. Evaluable result pay is outside this rule. Waiting days are paid in full. An ordinary INAIL indemnity offsets the contractual pay; State management has no daily indemnity under DM 10 October 1985 Art. 2."
+        }
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",
@@ -1401,6 +1423,123 @@
           }
         }
       ]
+    },
+    "subsector_rules": {
+      "area_i": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "SECONDA_FASCIA",
+                "PRIMA_FASCIA",
+                "DIRIGENTE_SANITARIO"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 8,
+              "annual_steps": {
+                "after_months": 24,
+                "days_per_year": 15,
+                "rounding_months": 6,
+                "cap_months": 4
+              }
+            },
+            {
+              "levels": [
+                "SECONDA_FASCIA",
+                "PRIMA_FASCIA",
+                "DIRIGENTE_SANITARIO"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 8,
+              "annual_steps": {
+                "after_months": 24,
+                "days_per_year": 15,
+                "rounding_months": 6,
+                "cap_months": 4
+              },
+              "notice_divisor": 4
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-raccolta-area-i",
+                "title": "ARAN Area I systematic collection",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Area-I-_Raccolta-sistematica_Gennaio-2017.pdf",
+                "sha256": "fef8a5549daeb9364f52d43d8bf296ce971b687d42a5f4aea9bf925668d67d81"
+              },
+              "page": "62",
+              "section": "Art. 37(1)-(4)",
+              "quote": "8 mesi per dirigenti con anzianità di servizio fino a 2 anni; […] ulteriori 15 giorni per ogni successivo anno di anzianità fino a un massimo di altri 4 mesi di preavviso […] In caso di dimissioni del dirigente i termini di cui al comma 1 sono ridotti ad un quarto. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
+            },
+            "transformation": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term. Read for the stated legacy area only under the savings clause in Art. 1(12), 2025 renewal, PDF p. 7."
+          }
+        }
+      },
+      "area_vi": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "SECONDA_FASCIA",
+                "PRIMA_FASCIA"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 8,
+              "annual_steps": {
+                "after_months": 24,
+                "days_per_year": 15,
+                "rounding_months": 6,
+                "cap_months": 4
+              }
+            },
+            {
+              "levels": [
+                "SECONDA_FASCIA",
+                "PRIMA_FASCIA"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 8,
+              "annual_steps": {
+                "after_months": 24,
+                "days_per_year": 15,
+                "rounding_months": 6,
+                "cap_months": 4
+              },
+              "notice_divisor": 4
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dirigenza-area-vi-2006",
+                "title": "Signed Area VI agreement of 1 August 2006",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/AreaVI_060700_Firma.CCNL-quadriennio_01_08_2006.pdf",
+                "sha256": "95cb68aabf6e7d899dda42a447817fb0bd74281e54f89b3e25f8dd06c69661bc"
+              },
+              "page": "42",
+              "section": "Art. 37(1)-(4)",
+              "quote": "8 mesi per dirigenti con anzianità di servizio fino a 2 anni; […] ulteriori 15 giorni per ogni successivo anno di anzianità fino a un massimo di altri 4 mesi di preavviso […] In caso di dimissioni del dirigente i termini di cui al comma 1 sono ridotti ad un quarto. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
+            },
+            "transformation": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term. Read for the stated legacy area only under the savings clause in Art. 1(12), 2025 renewal, PDF p. 7."
+          }
+        }
+      },
+      "enac": {}
     }
   },
   "verification": {

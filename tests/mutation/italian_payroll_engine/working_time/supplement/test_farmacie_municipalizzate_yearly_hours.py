@@ -33,8 +33,8 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.period.facts.inputs import PeriodFacts
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
 from italian_payroll_engine.working_time.inputs import HolidayWorkEvent
+from italian_payroll_engine.working_time.types import HolidayWorkKind
 
 _HIRED = date(2024, 1, 1)
 

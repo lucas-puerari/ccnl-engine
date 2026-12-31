@@ -7,19 +7,31 @@ Art. 15 p. 15: full salary until clinical recovery after a work injury.
 band EUR 231.28 in 2026, EUR 239.88 in 2027, twelve payments.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from italian_payroll_engine.inputs import EmploymentPeriod, IndividualElement
-from italian_payroll_engine.period.results import PeriodResult
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    IndividualElement,
+    TerminationCause,
+)
 from italian_payroll_engine.run.models import PayrollRun
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
+    gross_before_public_tfr,
 )
+from tests.knowledge.italian_payroll_engine.termination.builders import decision
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("afam-aran")
 
@@ -103,6 +115,26 @@ def test_probation_exit() -> None:
         month=3,
     )
     assert amounts(result, "extra_month") == [Decimal("380.96")]
+
+
+def test_teacher_probation_exit_keeps_salary_and_thirteenth_without_notice() -> None:
+    """AFAM 2010 Art. 10(4),(6), p. 7: final salary and three accrued twelfths."""
+    end = date(2026, 3, 31)
+    result = commercio_run(
+        NoticeIndemnityEvent(end, withheld_from_worker=True),
+        ccnl_id="afam-aran",
+        level_code="DOCENTE_PRIMA_FASCIA",
+        employment_period=EmploymentPeriod(
+            date(2025, 9, 1),
+            end,
+            ended_by=TerminationCause.RESIGNATION,
+            just_cause=False,
+            probation_until=date(2026, 8, 31),
+        ),
+    )
+    assert decision(result, "notice_not_owed_in_probation").amount == Decimal(0)
+    assert amounts(result, "extra_month") == [Decimal("630.85")]
+    assert gross_before_public_tfr(result) == Decimal("3385.54")
 
 
 def test_injury() -> None:

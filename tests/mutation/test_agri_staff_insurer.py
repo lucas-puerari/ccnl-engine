@@ -5,7 +5,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.insured.insurer.models import (
     InsurerBand,
     check_bands,

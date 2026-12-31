@@ -34,7 +34,7 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.types import OvertimeKind
 from tests.knowledge.italian_payroll_engine.anaste_cases import CCNL, anaste_run
 from tests.knowledge.italian_payroll_engine.employment.builders import amounts
 from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota

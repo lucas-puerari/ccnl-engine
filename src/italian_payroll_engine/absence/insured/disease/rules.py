@@ -18,7 +18,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 
 __all__ = ["DISEASE_UNSTATED", "disease_notice", "paid_span"]
 

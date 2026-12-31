@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.apprenticeship.models import (

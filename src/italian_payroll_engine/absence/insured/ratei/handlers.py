@@ -21,7 +21,7 @@ from italian_payroll_engine.absence.insured.inail.earnings.rules import (
     daily_ratei,
     monthly_daily,
 )
-from italian_payroll_engine.absence.insured.injury_integration import tops_up
+from italian_payroll_engine.absence.insured.injury.integration.rules import tops_up
 from italian_payroll_engine.absence.insured.posting.services import post_lines
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.pay_item.rounding.policies import money

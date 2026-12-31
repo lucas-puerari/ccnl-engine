@@ -8,7 +8,7 @@
 | **Codice CNEL** | A181 |
 | **Ultimo rinnovo** | 4 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | da leggere |
+| **Clausole con risposta** | 1 su 1 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -83,7 +83,12 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 ## Cosa prevede il contratto
 
-Il testo non è ancora stato letto clausola per clausola.
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Fine del rapporto e TFR: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Preavviso | Arts. 27, 34-36 | calcolata |
 
 ## Per saperne di più
 

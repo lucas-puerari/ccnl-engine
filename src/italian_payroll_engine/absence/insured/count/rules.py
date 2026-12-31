@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
-    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
 
 #: Code of the notice of a leave that may be the later part of another event.
 FIRST_DAY_ASSUMED = "maternity_first_day_assumed"

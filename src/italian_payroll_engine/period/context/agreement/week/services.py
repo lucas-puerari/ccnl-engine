@@ -6,7 +6,9 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.working_time.flat_pay.rules import flat_pay_divisor
 from italian_payroll_engine.working_time.overtime.role.rules import with_role_overtime
-from italian_payroll_engine.working_time.overtime.supplementary import with_daily_share
+from italian_payroll_engine.working_time.overtime.supplementary.rules import (
+    with_daily_share,
+)
 from italian_payroll_engine.working_time.rota.rules import with_rota
 from italian_payroll_engine.working_time.week.role.rules import with_role_week
 from italian_payroll_engine.working_time.week.rules import (
