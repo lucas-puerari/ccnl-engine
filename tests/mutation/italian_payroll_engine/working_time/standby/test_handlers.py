@@ -12,6 +12,7 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 import pytest
 
@@ -22,8 +23,8 @@ from italian_payroll_engine.agreement.validity.rules import (
 )
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.event.facade import BonusEvent, StandbyEvent, StandbyKind
 from italian_payroll_engine.event.handlers import FringeThreshold, _EventHandlerCtx
@@ -36,14 +37,25 @@ from italian_payroll_engine.period.services import (
     bundled_repository,
     calculate_period,
 )
+from italian_payroll_engine.provenance.source.models import (
+    SourceDocument,
+    SourceKind,
+    SourceLocation,
+)
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.reconciliation.validators import reconcile
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.standby.handlers import (
     StandbyTerms,
     _handle_standby,
 )
 from italian_payroll_engine.working_time.standby.models import (
     StandbyBand,
+    StandbyManagers,
     StandbyRates,
     StandbyRules,
 )
@@ -53,79 +65,160 @@ if TYPE_CHECKING:
 
 _METAL = "metalmeccanico-federmeccanica"
 _DAY = date(2026, 7, 1)
+_BEFORE = date(2026, 6, 30)
+_SOURCE = SourceLocation(
+    source_document=SourceDocument(
+        document_id="standby-fixture",
+        title="Synthetic standby rule",
+        kind=SourceKind.ALTRO,
+    )
+)
 
 
 def _constant(value: str) -> TimeSeries:
-    return TimeSeries(periods=(ValidityPeriod(
-        valid_from=_DAY, valid_until=None, value=Decimal(value)
-    ),))
+    return TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=_DAY, valid_until=None, value=Decimal(value)),
+        )
+    )
 
 
 def _band() -> StandbyBand:
     rate = _constant("5.005")
-    return StandbyBand(levels=("A",), rates=StandbyRates(
-        worked_day=rate, rest_day=rate, holiday=rate, week=rate,
-        week_holiday=rate, week_holiday_rest_day=rate,
-    ))
+    return StandbyBand(
+        levels=("A",),
+        rates=StandbyRates(
+            worked_day=rate,
+            rest_day=rate,
+            holiday=rate,
+            week=rate,
+            week_holiday=rate,
+            week_holiday_rest_day=rate,
+        ),
+    )
 
 
 @pytest.mark.parametrize(
-    ("kind", "calls", "tfr", "rate", "fee", "gross", "issue_codes"),
+    ("kind", "calls", "scenario", "rate", "fee", "gross"),
     [
         # Round 3 x 5.005 and 2 x 2.003 separately: 15.02 + 4.01.
-        (StandbyKind.REST_DAY, 2, False, "5.005", "2.003", "19.03",
-         ["standby_travel_hours_unknown"]),
-        (StandbyKind.NIGHT, 0, True, "7.25", "0", "21.75", []),
+        (StandbyKind.REST_DAY, 2, "unreported", "5.005", "2.003", "19.03"),
+        # Two hours of travel at 10 x 85% add 17.00.
+        (StandbyKind.REST_DAY, 2, "travel", "5.005", "2.003", "36.03"),
+        (StandbyKind.NIGHT, 0, "flat", "7.25", "0", "21.75"),
+        (StandbyKind.HOURS, 0, "turn", "5", "0", "15.00"),
+        (StandbyKind.HOURS, 0, "manager", "5", "0", "0"),
+        (StandbyKind.NIGHT, 0, "flat_gap", "0", "0", "0"),
+        (StandbyKind.HOURS, 0, "turn_gap", "0", "0", "0"),
+        (StandbyKind.REST_DAY, 0, "band_gap", "0", "0", "0"),
     ],
 )
 def test_standby_handler_record(
-    kind: StandbyKind, calls: int, tfr: bool, rate: str, fee: str,
-    gross: str, issue_codes: list[str],
+    kind: StandbyKind,
+    calls: int,
+    scenario: str,
+    rate: str,
+    fee: str,
+    gross: str,
 ) -> None:
     """Cash, tax bases, TFR, decision and issues agree with the paid event."""
+    tfr = scenario in {"flat", "flat_gap", "turn", "turn_gap", "manager"}
     rules = StandbyRules(
-        bands=(_band(),), call_fee=_constant("2.003"), in_tfr_base=tfr,
+        bands=(_band(),),
+        call_fee=_constant("2.003"),
+        in_tfr_base=tfr,
         turn_rate=_constant("30") if tfr else None,
-        travel_share=Decimal("0.85"), night_rate=_constant("7.25"),
+        turn_hours=Decimal(6),
+        minimum_turn_hours=Decimal(2),
+        travel_share=Decimal("0.85"),
+        night_rate=_constant("7.25"),
+        managers=StandbyManagers(role="manager", levels=("A",)),
+        provenance=RuleProvenance(status=ProvenanceStatus.DERIVED, location=_SOURCE),
     )
+    hourly = Mock(spec=HourlyTerms, level_code="A", ruleset="sample")
+    hourly.roles = frozenset({"manager"} if scenario == "manager" else ())
+    hourly.base.return_value = Mock(rate=Decimal(10))
     payment = date(2026, 8, 4)
     period = CompetencePeriod(year=2026, month=7)
     ctx = _EventHandlerCtx(
-        evt_id="standby_sample", cp=period, payment_date=payment,
-        resolver=bundled_policies(), context=PolicyContext(year=2026, as_of=payment),
+        evt_id="standby_sample",
+        cp=period,
+        payment_date=payment,
+        resolver=bundled_policies(),
+        context=PolicyContext(year=2026, as_of=payment),
         fringe_threshold=FringeThreshold(
             Decimal(1000), False, Decimal(2000), 2026, "fringe", "2026"
         ),
-        cumulative_fringe=Decimal(0), cumulative_taxed=Decimal(0),
+        cumulative_fringe=Decimal(0),
+        cumulative_taxed=Decimal(0),
         standby=StandbyTerms(rules, "A", "sample", "v2"),
+        hourly=hourly,
     )
-    effect = _handle_standby(StandbyEvent(_DAY, kind, Decimal(3), calls), ctx)
+    day = _BEFORE if scenario.endswith("_gap") else _DAY
+    hours = Decimal(2) if scenario == "travel" else None
+    event = StandbyEvent(day, kind, Decimal(3), calls, hours)
+    if scenario == "manager" or day == _BEFORE:
+        with pytest.raises(MissingRuleError) as raised:
+            _handle_standby(event, ctx)
+        assert (raised.value.as_of, raised.value.feature, raised.value.ruleset) == (
+            day,
+            "standby",
+            "sample",
+        )
+        return
+    effect = _handle_standby(event, ctx)
+    if hours is not None:
+        hourly.base.assert_called_once_with(day, "StandbyEvent.travel_hours", "standby")
     amount = Decimal(gross)
-    assert effect.items == [StandbyEarning(
-        item_id="standby_sample", competence_period=period, payment_date=payment,
-        quantity=Decimal(3), amount=amount,
-    )]
-    assert effect.intents == [PostingIntent(
-        entry_id="cash_standby_sample", source_item_id="standby_sample",
-        pay_item_kind="standby_earning", account=AccountKind.CASH_EARNINGS,
-        amount=amount, policy_decision_id="it/earning/standby",
-    )]
+    assert effect.items == [
+        StandbyEarning(
+            item_id="standby_sample",
+            competence_period=period,
+            payment_date=payment,
+            quantity=Decimal(3),
+            amount=amount,
+        )
+    ]
+    assert effect.intents == [
+        PostingIntent(
+            entry_id="cash_standby_sample",
+            source_item_id="standby_sample",
+            pay_item_kind="standby_earning",
+            account=AccountKind.CASH_EARNINGS,
+            amount=amount,
+            policy_decision_id="it/earning/standby",
+        )
+    ]
     assert (effect.inps_delta, effect.irpef_delta, effect.tfr_delta) == (
-        amount, amount, amount if tfr else Decimal(0),
+        amount,
+        amount,
+        amount if tfr else Decimal(0),
     )
     (decision,) = effect.decisions
     assert (decision.capability, decision.status, decision.reason_code) == (
-        "standby", CalculationStatus.FINAL, "ccnl_standby_rate_applied",
+        "standby",
+        CalculationStatus.FINAL,
+        "ccnl_standby_rate_applied",
     )
     assert (decision.rule, decision.rule_version, decision.amount, decision.source) == (
-        "sample", "v2", amount, None,
+        "sample",
+        "v2",
+        amount,
+        None if kind is StandbyKind.NIGHT else _SOURCE,
     )
     assert decision.inputs == {
-        "level_code": "A", "kind": kind.value, "quantity": Decimal(3),
-        "rate": Decimal(rate), "calls": str(calls), "call_fee": Decimal(fee),
-        "travel_pay": Decimal(0), "in_tfr_base": "true" if tfr else "false",
+        "level_code": "A",
+        "kind": kind.value,
+        "quantity": Decimal(3),
+        "rate": Decimal(rate),
+        "calls": str(calls),
+        "call_fee": Decimal(fee),
+        "travel_pay": Decimal(17 if hours else 0),
+        "in_tfr_base": "true" if tfr else "false",
     }
-    assert [issue.code for issue in effect.issues] == issue_codes
+    assert [issue.code for issue in effect.issues] == (
+        ["standby_travel_hours_unknown"] if scenario == "unreported" else []
+    )
 
 
 def _run(

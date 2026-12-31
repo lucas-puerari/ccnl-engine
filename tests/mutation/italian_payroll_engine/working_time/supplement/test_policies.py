@@ -26,6 +26,7 @@ from italian_payroll_engine.working_time.supplement.models import (
 )
 from italian_payroll_engine.working_time.supplement.policies import (
     HOURS_NOT_POSTED,
+    _check_max_hours,
     resolve_supplement,
     supplement_decision,
     supplement_issue,
@@ -125,12 +126,6 @@ def test_a_band_of_another_level_does_not_apply() -> None:
         resolve_supplement(NightShiftEvent(_DAY, hours=_HOURS), terms)
 
 
-def test_a_shift_needs_its_kind() -> None:
-    """A shift event of no kind has no band to choose."""
-    with pytest.raises(InvalidInputError, match=r"ShiftWorkEvent\.kind is not stated"):
-        resolve_supplement(ShiftWorkEvent(_DAY, hours=_HOURS), _terms())
-
-
 def test_work_of_each_event() -> None:
     """Night, the holiday kind, the shift kind."""
     assert work_of(NightShiftEvent(_DAY, hours=_HOURS)) is SupplementWork.NIGHT
@@ -183,6 +178,8 @@ def test_sunday_decision_identifies_the_rule_and_each_factor() -> None:
         "work_rules.time_supplements.hourly_base_method"
     )
     assert decision.inputs["hours_paid_apart"] == "no"
+    assert "per_shift" not in decision.inputs
+    assert "shift_divisor" not in decision.inputs
     assert "in_periodic_shift" not in decision.inputs
     assert decision.source == pay.band.provenance.location
     assert decision.source is not None
@@ -249,11 +246,13 @@ def test_missing_shift_kind_reports_the_fact_and_capability() -> None:
     error = caught.value
     assert error.field == "ShiftWorkEvent.kind"
     assert error.feature == "shift_work"
-    assert "ShiftWorkEvent.kind is not stated" in str(error)
+    assert str(error) == (
+        "ShiftWorkEvent.supplement_amount on 2026-03-15 is not stated and "
+        "ShiftWorkEvent.kind is not stated"
+    )
     assert error.remediation == (
         "Pass ShiftWorkEvent.kind, or ShiftWorkEvent.supplement_amount."
     )
-    assert "ShiftWorkEvent.supplement_amount on 2026-03-15" in str(error)
 
 
 def test_missing_band_reports_the_event_field_and_date() -> None:
@@ -281,18 +280,21 @@ def test_missing_shift_fact_names_the_input_not_the_amount() -> None:
     error = caught.value
     assert error.field == "HolidayWorkEvent.in_periodic_shift"
     assert error.feature == "holiday_work"
-    assert "whether the worker is a turnista is not stated" in str(error)
-    assert "HolidayWorkEvent.supplement_amount on 2026-03-15" in str(error)
+    assert str(error) == (
+        "HolidayWorkEvent.supplement_amount on 2026-03-15 is not stated and "
+        "whether the worker is a turnista is not stated"
+    )
     assert error.remediation == (
         "Pass HolidayWorkEvent.in_periodic_shift, or "
         "HolidayWorkEvent.supplement_amount."
     )
 
 
-def test_excluded_sunday_band_with_hours_already_paid_has_no_issue() -> None:
-    """A shift worker gets zero of the restricted 30%, not a second hour."""
+@pytest.mark.parametrize("paid_apart", [False, True, None])
+def test_excluded_sunday_band_issue_depends_on_hours(paid_apart: bool | None) -> None:
+    """An excluded shift worker gets no premium; unsettled hours still need an issue."""
     band = next(b for b in _bands() if b.code == "TDS_DOMENICA").model_copy(
-        update={"excludes_periodic_shift": True, "hours_paid_apart": False}
+        update={"excludes_periodic_shift": True, "hours_paid_apart": paid_apart}
     )
     event = HolidayWorkEvent(
         _DAY, hours=_HOURS, kind=HolidayWorkKind.SUNDAY, in_periodic_shift=True
@@ -301,11 +303,21 @@ def test_excluded_sunday_band_with_hours_already_paid_has_no_issue() -> None:
     pay = resolve_supplement(event, terms)
     decision = supplement_decision(event, pay, terms)
 
-    assert pay.amount == Decimal("0.00")
-    assert decision.status is CalculationStatus.FINAL
+    assert pay.rate == pay.amount == Decimal(0)
     assert decision.inputs["in_periodic_shift"] == "yes"
-    assert decision.inputs["hours_paid_apart"] == "no"
-    assert supplement_issue(event, pay) is None
+    issue = supplement_issue(event, pay)
+    if paid_apart is False:
+        assert decision.status is CalculationStatus.FINAL
+        assert decision.inputs["hours_paid_apart"] == "no"
+        assert issue is None
+    else:
+        assert decision.status is CalculationStatus.PROVISIONAL
+        assert issue is not None
+        assert (issue.code, issue.capability, issue.cause) == (
+            HOURS_NOT_POSTED,
+            "holiday_work",
+            IssueCause.RULE,
+        )
 
 
 def test_excluded_band_pays_the_turnista_its_own_rate() -> None:
@@ -324,6 +336,83 @@ def test_excluded_band_pays_the_turnista_its_own_rate() -> None:
     assert resolve_supplement(event, _terms(_with_bands((band,)))).amount == Decimal(
         "44.00"
     )
+
+
+@pytest.mark.parametrize(
+    ("style", "amount", "rate", "units"),
+    [
+        ("turn", "50.40", "0.30", 2),
+        ("day", "19.38", "0.30", 0),
+        ("service", "24", "0.30", 8),
+        ("hour_without_hours", "0", "0.30", 0),
+    ],
+)
+def test_resolve_supplement_units(
+    style: str, amount: str, rate: str, units: int
+) -> None:
+    """Pay two turns, one daily quota, or eight service hours at the correct rate."""
+    band = next(b for b in _bands() if b.code == "TDS_DOMENICA")
+    kwargs = {
+        "turn": {"per_shift": True, "shift_divisor": 20},
+        "day": {"per_day": True},
+        "service": {"service": "named"},
+        "hour_without_hours": {},
+    }[style]
+    plain = band.model_copy(update={"code": "plain"})
+    band = band.model_copy(update=kwargs)
+    terms = _terms(_with_bands((plain, band) if style == "service" else (band,)))
+    event = HolidayWorkEvent(
+        _DAY,
+        kind=HolidayWorkKind.SUNDAY,
+        shifts=2 if style != "service" else None,
+        hours=_HOURS if style == "service" else None,
+        service="named" if style == "service" else None,
+    )
+    pay = resolve_supplement(event, terms)
+    assert (pay.band, pay.amount, pay.rate, pay.hours) == (
+        band,
+        Decimal(amount),
+        Decimal(rate),
+        Decimal(units),
+    )
+    if style == "turn":
+        inputs = supplement_decision(event, pay, terms).inputs
+        assert (inputs["per_shift"], inputs["shift_divisor"]) == ("true", Decimal(20))
+
+
+def test_resolve_supplement_passes_hourly_error_context() -> None:
+    """The missing base names the correct caller field, feature and day."""
+    with pytest.raises(MissingRuleError) as raised:
+        resolve_supplement(NightShiftEvent(_DAY, hours=_HOURS), _terms(chain=None))
+    error = raised.value
+    assert (error.as_of, error.feature) == (_DAY, "night_work")
+    assert "NightShiftEvent.supplement_amount" in error.detail
+    assert error.remediation == (
+        "Pass NightShiftEvent.supplement_amount: the engine does not derive it here."
+    )
+
+
+@pytest.mark.parametrize(("hours", "limit"), [(None, 8), (9, None), (8, 8), (9, 8)])
+def test_max_hours(hours: int | None, limit: int | None) -> None:
+    """Only a stated duration above a stated cap is rejected."""
+    event = NightShiftEvent(
+        _DAY, hours=None if hours is None else Decimal(hours), shifts=1
+    )
+    band = next(b for b in _bands() if b.code == "TDS_NOTTURNO").model_copy(
+        update={"max_hours": None if limit is None else Decimal(limit)}
+    )
+    if hours == 9 and limit == 8:
+        with pytest.raises(InvalidInputError) as raised:
+            _check_max_hours(event, band, "night_work")
+        with pytest.raises(InvalidInputError) as resolved:
+            resolve_supplement(event, _terms(_with_bands((band,))))
+        for error in (raised.value, resolved.value):
+            assert (error.field, error.feature) == (
+                "NightShiftEvent.hours",
+                "night_work",
+            )
+    else:
+        assert _check_max_hours(event, band, "night_work") is None
 
 
 def test_unrestricted_night_band_does_not_request_shift_status() -> None:
