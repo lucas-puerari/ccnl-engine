@@ -35,6 +35,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.leave.reduction.services import unused_reduction
 from italian_payroll_engine.leave.settlement.decision.services import (
     settlement_decision as _decision,
 )
@@ -49,6 +50,7 @@ from italian_payroll_engine.leave.settlement.unsettled.rules import (
     bucket_issues,
     whole_issues,
 )
+from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.ledger.models import AccountKind, LedgerEntry
 from italian_payroll_engine.pay_item.facade import LeaveSettlementItem, PayItem
 from italian_payroll_engine.pay_item.rounding.policies import money
@@ -61,7 +63,6 @@ from italian_payroll_engine.pay_item.services import (
 if TYPE_CHECKING:
     from italian_payroll_engine.leave.balance.models import LeaveAccount
     from italian_payroll_engine.leave.models import LeaveRules
-    from italian_payroll_engine.leave.types import LeaveBucket
 
 __all__ = ["LEAVE_HISTORY_UNKNOWN", "settle_leave"]
 
@@ -79,6 +80,8 @@ def _residuals(account: LeaveAccount) -> dict[LeaveBucket, Decimal]:
     """
     residuals: dict[LeaveBucket, Decimal] = {}
     for balance in account.unsettled():
+        if balance.bucket is LeaveBucket.WORKING_TIME_REDUCTION:
+            continue
         residuals[balance.bucket] = (
             residuals.get(balance.bucket, _ZERO) + balance.residual_twelfths
         )
@@ -271,8 +274,11 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     inputs: dict[str, Decimal | str] = {
         f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
     }
-    conditional = _cashout_not_declared(account, terms, inputs)
-    return conditional if conditional is not None else _settle_leave(account, terms)
+    settled = _cashout_not_declared(account, terms, inputs)
+    if settled is None:
+        settled = _settle_leave(account, terms)
+    unused = unused_reduction(account)
+    return replace(settled, issues=settled.issues + unused) if unused else settled
 
 
 def _settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:

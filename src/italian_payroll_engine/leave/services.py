@@ -65,6 +65,7 @@ from italian_payroll_engine.leave.hours.services import (
 from italian_payroll_engine.leave.hours.unstated.rules import hours_notice
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.qualification.rules import operaio_service_notice
+from italian_payroll_engine.leave.reduction.services import accrue_reduction
 from italian_payroll_engine.leave.run.models import RunLeave
 from italian_payroll_engine.leave.settlement.models import (
     PERMIT_DEADLINE,
@@ -330,6 +331,11 @@ def run_leave(
             roles=ctx.request.roles,
         )
         account = accrue_banked(account, rules, ctx.request.events, bands)
+        if rules.banked_reduction is not None:
+            account, election = accrue_reduction(
+                account, rules.banked_reduction, ctx.request
+            )
+            notices += election
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:
         account = accrue_weeks(account, rules.flexibility, ctx.request.events, month)

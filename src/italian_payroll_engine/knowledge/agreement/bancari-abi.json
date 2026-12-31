@@ -2522,6 +2522,97 @@
           },
           "transformation": "Post one euro only when the employer names the fund for this eligible head in the due regular run. Naming certifies the representation mandate, exhausted prior funding and an eligible further project not funded or fundable with priority from public resources, plus the operative due date and headcount. Do not retain the code in ordinary months."
         }
+      },
+      {
+        "code": "quadro_health",
+        "description": "Certified annual health fund payment, art. 71",
+        "levels": [
+          "QD3",
+          "QD4"
+        ],
+        "employer": {
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "361.52"
+              }
+            ]
+          }
+        },
+        "on_statement": true,
+        "solidarity_rate": "0.10",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "page": "185",
+            "section": "Art. 71 cc. 1, 3-5",
+            "quote": "fissata in € 361,52 per ciascun interessato in servizio e",
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+              "published_on": "2025-07-14"
+            }
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T07:44:22+01:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "Post the EUR 361.52 annual amount only when the firm certifies an actual covered health fund payment for QD3 or QD4 in the due regular run. Article 71 concerns an annual assistance budget, not necessarily a fund remittance; former ACRI firms are excluded and equivalent company arrangements are not cumulative. Do not retain the code on later runs. The 10% solidarity contribution is a statutory employer cost, not wage or TFR. Solidarity follows art. 12 L. 153/1969 as amended by D.Lgs. 314/1997 and art. 9-bis D.L. 103/1991 converted by L. 166/1991."
+        }
+      },
+      {
+        "code": "casdic_long_term_care",
+        "description": "Annual CASDIC long-term care contribution, art. 72",
+        "employer": {
+          "annual": {
+            "periods": [
+              {
+                "valid_from": "2023-07-01",
+                "valid_until": null,
+                "value": "100"
+              }
+            ]
+          }
+        },
+        "charged_in_month": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "1"
+            }
+          ]
+        },
+        "default_paid": true,
+        "solidarity_rate": "0.10",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "page": "186",
+            "section": "Art. 72 c. 2",
+            "quote": "a € 100 pro capite a carico dell'impresa, da versare",
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+              "published_on": "2025-07-14"
+            }
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T07:44:22+01:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "Post the EUR 100 annual employer CASDIC long-term care contribution in January. Apply the 10% INPS solidarity contribution to the employer share, as on other health fund contributions; neither amount enters pay or TFR. Separate agreements for entry after January or a different payment calendar are not inferred. Solidarity follows art. 12 L. 153/1969 as amended by D.Lgs. 314/1997 and art. 9-bis D.L. 103/1991 converted by L. 166/1991."
+        }
       }
     ]
   },
@@ -3479,7 +3570,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -3489,21 +3580,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": true
+          "tfr_relevant": true,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         }
       ],
       "category": "quadro",
@@ -4479,7 +4570,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -4489,21 +4580,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": true
+          "tfr_relevant": true,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         }
       ],
       "category": "quadro",
@@ -6579,7 +6670,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -6589,21 +6680,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": true
+          "tfr_relevant": true,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         }
       ],
       "category": "quadro",
@@ -8679,7 +8770,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -8689,21 +8780,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": true
+          "tfr_relevant": true,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         }
       ],
       "category": "quadro",
@@ -10779,7 +10870,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -10789,21 +10880,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         }
       ],
       "category": "impiegato",
@@ -12879,7 +12970,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -12889,21 +12980,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         }
       ],
       "category": "impiegato",
@@ -14979,7 +15070,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -14989,21 +15080,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         }
       ],
       "category": "impiegato",
@@ -17079,7 +17170,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -17089,21 +17180,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         }
       ],
       "category": "impiegato",
@@ -18019,7 +18110,7 @@
           },
           "replaced_by": "second_level_premium",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -18029,21 +18120,21 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65",
-              "section": "Art. 31 declaration, signed PDF p. 65",
-              "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva, a favore delle lavoratrici/lavoratori dipendenti da aziende prive di contrattazione di secondo livello e che non percepiscono altri trattamenti economici collettivi oltre a quanto spettante per contratto collettivo nazionale di categoria."
+              "page": "65, 211",
+              "section": "Art. 31 declaration and art. 84 c. 5",
+              "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "EUR 258 annually is spread in twelve monthly instalments of EUR 21.50. Employer second_level_premium=False certifies both absence of second-level bargaining and of other collective pay; otherwise do not grant. The text does not specify a payment month.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T20:32:57+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T20:32:57+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-equalisation"
+              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "verification_status": "unverified"
             }
           },
-          "tfr_relevant": false
+          "tfr_relevant": false,
+          "excluded_roles": [
+            "negative_performance_appraisal"
+          ]
         },
         {
           "code": "CASH_A_BUSY",
@@ -21424,6 +21515,66 @@
       },
       "hire_year": {
         "annual_days": "20"
+      },
+      "banked_reduction": {
+        "annual_hours": "23",
+        "excluded_weeks": [
+          "36"
+        ],
+        "mandatory_from": 2012,
+        "mandatory_through": 2026,
+        "mandatory_hours": "15.5",
+        "weekly_role": "weekly_working_time_reduction",
+        "bank_role": "banked_working_time_reduction",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "page": "255-256",
+            "section": "Art. 108 cc. 2, 4, 9; art. 38 c. 16(d), signed PDF pp. 99, 255-256",
+            "quote": "differenza (23 ore annuali).",
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+              "published_on": "2025-07-14"
+            }
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T07:31:45+01:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "Credit 23 annual hours, except 15.5 during 2012-2026 when the weekly election is unavailable. Use the specific calendar-year entitlement in art. 108 c. 9; art. 35 c. 5 separately dates fund financing through 31 March 2026 unless extended. Credit monthly twelfths by calendar service, including paid absences, weighted by the ordinary part-time hours in each stretch. Exclude 36-hour weeks and quadri; callers state classification passages by period. Separate this rest balance from additional work: art. 114 c. 10 does not provide cashout of these hours."
+        },
+        "schedules": {
+          "day_shift_allowance_schedule_37_hours": {
+            "annual_hours": "11",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "page": "260",
+                "section": "Art. 110 c. 3",
+                "quote": "una riduzione di orario di 11 ore che viene riversata in",
+                "source_document": {
+                  "document_id": "cnel-221747",
+                  "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                  "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+                  "published_on": "2025-07-14"
+                }
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T07:32:59+01:00",
+                "verification_status": "unverified"
+              },
+              "transformation": "The employer certifies the 37-hour extra-standard day-shift allowance schedule through Employment.roles. Read the special 11-hour bank as replacing the ordinary art. 108 election, prorated in the same manner; a 36-hour week does not qualify."
+            }
+          }
+        }
       }
     },
     "leave_rules_by_category": {
@@ -24954,6 +25105,32 @@
             "review_id": "2026-12-28-gpt-6-sol-marriage"
           }
         }
+      },
+      "gender_violence": {
+        "employer_months": 1,
+        "employer_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "page": "166",
+            "section": "Art. 63",
+            "quote": "2015, n. 80, è elevato a 4 mesi.",
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+              "published_on": "2025-07-14"
+            }
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T07:34:58+01:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "Art. 63 expressly raises the statutory leave to four months, overriding the three months in Appendix 13. The text does not assign the cost. Read the additional calendar month as paid by the employer at 100% of ordinary pay, with accruals preserved. The statutory INPS limit remains 90 working-day equivalents; hourly days count by halves."
+        }
       }
     },
     "probation_exit": {
@@ -25278,6 +25455,66 @@
           },
           "cashout_overtime": true,
           "cashout_role": "bank_cashout_long_absence"
+        },
+        "banked_reduction": {
+          "annual_hours": "23",
+          "excluded_weeks": [
+            "36"
+          ],
+          "mandatory_from": 2012,
+          "mandatory_through": 2026,
+          "mandatory_hours": "15.5",
+          "weekly_role": "weekly_working_time_reduction",
+          "bank_role": "banked_working_time_reduction",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "page": "255-256",
+              "section": "Art. 108 cc. 2, 4, 9; art. 38 c. 16(d), signed PDF pp. 99, 255-256",
+              "quote": "differenza (23 ore annuali).",
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+                "published_on": "2025-07-14"
+              }
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T07:31:45+01:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Credit 23 annual hours, except 15.5 during 2012-2026 when the weekly election is unavailable. Use the specific calendar-year entitlement in art. 108 c. 9; art. 35 c. 5 separately dates fund financing through 31 March 2026 unless extended. Credit monthly twelfths by calendar service, including paid absences, weighted by the ordinary part-time hours in each stretch. Exclude 36-hour weeks and quadri; callers state classification passages by period. Separate this rest balance from additional work: art. 114 c. 10 does not provide cashout of these hours."
+          },
+          "schedules": {
+            "day_shift_allowance_schedule_37_hours": {
+              "annual_hours": "11",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "page": "260",
+                  "section": "Art. 110 c. 3",
+                  "quote": "una riduzione di orario di 11 ore che viene riversata in",
+                  "source_document": {
+                    "document_id": "cnel-221747",
+                    "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                    "kind": "cnel",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                    "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
+                    "published_on": "2025-07-14"
+                  }
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-31T07:32:59+01:00",
+                  "verification_status": "unverified"
+                },
+                "transformation": "The employer certifies the 37-hour extra-standard day-shift allowance schedule through Employment.roles. Read the special 11-hour bank as replacing the ordinary art. 108 election, prorated in the same manner; a 36-hour week does not qualify."
+              }
+            }
+          }
         }
       }
     },

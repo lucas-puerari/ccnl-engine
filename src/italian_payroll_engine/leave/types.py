@@ -27,6 +27,8 @@ class LeaveBucket(StrEnum):
         BANCA_ORE: Overtime hours the worker banked to rest them, counted in
             hours, when the CCNL gives them an account and a deadline of
             their own (Autoscuole art. 16 cc. 8 and 14).
+        WORKING_TIME_REDUCTION: Banked reductions of working time, not
+            overtime and not eligible for cash settlement.
     """
 
     FERIE = "ferie"
@@ -36,6 +38,7 @@ class LeaveBucket(StrEnum):
     GIORNATE_PERMESSO = "giornate_permesso"
     PATRONO = "patrono"
     BANCA_ORE = "banca_ore"
+    WORKING_TIME_REDUCTION = "working_time_reduction"
 
     @property
     def unit(self) -> str:

@@ -33,6 +33,23 @@
       "remediation": "Art. 1 c. 7, signed PDF p. 8: \"continuerà ad applicarsi la disciplina dello\". The employer must select the ABI agreement for transferred NPL or UTP staff to whom it still applies. The engine does not classify transfers or select the applicable agreement."
     },
     {
+      "id": "allowance_part_time_underground_threshold",
+      "institute": "allowance",
+      "variant": "part_time_underground_threshold",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 38 c. 14, signed PDF p. 98"
+      },
+      "discriminant": "part_time_underground_threshold",
+      "rule": "src/italian_payroll_engine/compensation/allowance/models.py#Allowance",
+      "calculation": "Confirm that average daily underground work over the week exceeds half the normal daily hours of a full-time worker at the same grade.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_qualifying_part_time_underground_service"
+      ],
+      "remediation": "Confirm that average daily underground work over the week exceeds half the normal daily hours of a full-time worker at the same grade. State role sottosuolo only once qualified; the payroll prorates EUR 45.99, but does not infer threshold eligibility."
+    },
+    {
       "id": "annual_leave_areas",
       "institute": "annual_leave",
       "variant": "areas",
@@ -167,6 +184,23 @@
       "remediation": "Art. 60 c. 12: the case tests one whole month at 3A1; a leaver who took more ferie than accrued is not tested."
     },
     {
+      "id": "apprenticeship_training_extension",
+      "institute": "apprenticeship",
+      "variant": "training_extension",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 36 c. 3, signed PDF p. 86"
+      },
+      "discriminant": "training_extension",
+      "rule": "src/italian_payroll_engine/apprenticeship/completion/rules.py#training_end",
+      "calculation": "A qualifying suspension over 30 days can extend training only at the employer’s discretion and after communication.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_communicated_apprenticeship_extension_keeps_the_training_rate"
+      ],
+      "remediation": "A qualifying suspension over 30 days can extend training only at the employer’s discretion and after communication. State Apprentice.training_ends_on, including the approved extension; do not extend automatically."
+    },
+    {
       "id": "base_salary_1999_nonabsorbable_personal",
       "institute": "base_salary",
       "variant": "legacy_1999_nonabsorbable_personal",
@@ -297,6 +331,21 @@
       "remediation": "The firm must certify duty-related proceedings under Art. 47(2-3); the test does not check eligibility or an unrelated dismissal."
     },
     {
+      "id": "base_salary_entry_pay_foc_2019",
+      "institute": "base_salary",
+      "variant": "entry_pay_foc_2019",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 50 transition cc. 1-3 and Annex 2 p. 293, signed PDF p. 126"
+      },
+      "discriminant": "entry_pay_foc_2019",
+      "rule": "",
+      "calculation": "Residual entry minimum EUR 2,373.39 at the annex date plus EUR 225.91 for thirteen months; EUR 90.62 until the 18th effective month for qualifying apprentices.",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Residual entry minimum EUR 2,373.39 at the annex date plus EUR 225.91 for thirteen months; EUR 90.62 until the 18th effective month for qualifying apprentices. Cohort in service on 19 December 2019, while the entry period remains. Integration counts for TFR and employer supplementary pension, not other institutes. No historical base or dated expiry implemented; do not infer extinction or add the supplement to a current minimum."
+    },
+    {
       "id": "base_salary_higher_level_substitution",
       "institute": "base_salary",
       "variant": "higher_level_substitution",
@@ -363,6 +412,38 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 100 legacy 2A3-integration_2019-75-False]"
       ],
       "remediation": "Art. 100 c. 3: IndividualElement monthly=75, absorbable=False preserves the employer-recorded difference; it is not guessed from a missing old table."
+    },
+    {
+      "id": "base_salary_legacy_2a3_2015_preserved_rules",
+      "institute": "base_salary",
+      "variant": "legacy_2a3_2015_preserved_rules",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 100 transition c. 5, signed PDF p. 244"
+      },
+      "discriminant": "legacy_2a3_2015_preserved_rules",
+      "rule": "",
+      "calculation": "The 31 December 2019 former 2A3 cohort keeps art.",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "The 31 December 2019 former 2A3 cohort keeps art. 35 c. 16, art. 97 c. 1 and annexes 6 and 7 of the 2015 agreement. Those predecessor provisions are NOT FOUND in the supplied texts. Do not substitute current notice or mission tables for them."
+    },
+    {
+      "id": "base_salary_monthly_payment_date",
+      "institute": "base_salary",
+      "variant": "monthly_payment_date",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 50 c. 3, signed PDF p. 125"
+      },
+      "discriminant": "monthly_payment_date",
+      "rule": "src/italian_payroll_engine/period/requests.py#PeriodCalculationRequest",
+      "calculation": "Caller dates the monthly run on the 27th using payment_date.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_the_monthly_payday_is_the_stated_cash_date"
+      ],
+      "remediation": "Caller dates the monthly run on the 27th using payment_date. The engine honours the cash date, but does not schedule or enforce paydays."
     },
     {
       "id": "base_salary_multiperiod_exit_balance",
@@ -726,6 +807,23 @@
       "remediation": "Art. 56(1): EUR 420 BonusEvent is paid; the firm must not send superseded bonuses."
     },
     {
+      "id": "bonus_quadro_time_commitment",
+      "institute": "bonus",
+      "variant": "quadro_time_commitment",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 96 cc. 3-4, signed PDF p. 230"
+      },
+      "discriminant": "quadro_time_commitment",
+      "rule": "src/italian_payroll_engine/variable_pay/inputs.py#BonusEvent",
+      "calculation": "Employer decides the discretionary annual payment and supplies the gross award as a BonusEvent.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_quadro_time_commitment_award_is_employer_stated"
+      ],
+      "remediation": "Employer decides the discretionary annual payment and supplies the gross award as a BonusEvent. No automatic entitlement or statutory bonus relief inferred."
+    },
+    {
       "id": "career_duty_rotation",
       "institute": "working_conditions",
       "variant": "duty_rotation",
@@ -1015,16 +1113,17 @@
       "variant": "no_second_level",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 31 declaration, signed PDF p. 65"
+        "section": "Art. 31 declaration and art. 84 c. 5, signed PDF pp. 65 and 211"
       },
       "discriminant": "no_second_level",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#levels[*].fixed_allowances[ABI_GUARANTEE]",
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_equalisation_text.py::test_annual_guarantee_without_collective_pay"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_equalisation_text.py::test_annual_guarantee_without_collective_pay",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_equalisation_text.py::test_negative_appraisal_withholds_the_guarantee"
       ],
-      "remediation": "Art. 31, p. 65: “258,00 euro annui” is paid as twelve EUR 21.50 instalments when the employer certifies no collective pay."
+      "remediation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5."
     },
     {
       "id": "equalisation_element_post_expiry",
@@ -1047,14 +1146,16 @@
       "variant": "violence_four_months",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Appendix 13, signed p. 410"
+        "section": "Art. 63, signed PDF p. 166"
       },
       "discriminant": "violence_four_months",
-      "rule": "not_applicable",
-      "calculation": "No fourth paid month under the signed agreement.",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Appendix 13, p. 410: \"della durata massima di tre mesi\"; a fourth month is not granted by the signed CCNL."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.gender_violence",
+      "calculation": "One employer-paid calendar month after statutory gender-violence leave.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_abi_violence_accrual_text.py::test_fourth_month_is_paid_by_the_employer_only"
+      ],
+      "remediation": "Art. 63 expressly raises the statutory leave to four months, overriding the three months in Appendix 13. The text does not assign the cost. Read the additional calendar month as paid by the employer at 100% of ordinary pay, with accruals preserved. The statutory INPS limit remains 90 working-day equivalents; hourly days count by halves."
     },
     {
       "id": "family_leave_violence_hourly",
@@ -1069,9 +1170,10 @@
       "calculation": "GenderViolenceLeaveEvent.hours pays a share of the statutory indemnity; employer certifies protected leave",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_abi_violence_accrual_text.py::test_hourly_protected_leave_pays_half_a_statutory_day"
+        "tests/knowledge/italian_payroll_engine/absence/test_abi_violence_accrual_text.py::test_hourly_protected_leave_pays_half_a_statutory_day",
+        "tests/knowledge/italian_payroll_engine/absence/test_abi_violence_accrual_text.py::test_hourly_fourth_month_is_paid_by_the_employer_only"
       ],
-      "remediation": "Appendix 13: half-day indemnity EUR 49.03 tested; accumulation to the three-month maximum and notice of five days remain untested."
+      "remediation": "Appendix 13 provides hourly use. Art. 63 p. 166 extends the total leave to four months; the INPS cap is unchanged. Five-day notice is an employer fact."
     },
     {
       "id": "foc_employer_grants",
@@ -1109,14 +1211,18 @@
       "variant": "qd3_qd4",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 71 cc. 1, 3-4, signed PDF p. 185"
+        "section": "Art. 71 cc. 1, 3-5, signed PDF p. 185"
       },
       "discriminant": "qd3_qd4",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.25",
-      "calculation": "health_fund",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 71 p. 185: '€ 361,52 per ciascun interessato in servizio'; employer assistance expenditure, not cash salary or TFR."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#parameters.health_funds",
+      "calculation": "Contractual employer contribution plus statutory INPS solidarity.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_health_and_care_text.py::test_confirmed_quadro_health_fund_posts_only_employer_cost[QD3]",
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_health_and_care_text.py::test_confirmed_quadro_health_fund_posts_only_employer_cost[QD4]",
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_health_and_care_text.py::test_confirmed_quadro_health_fund_posts_only_employer_cost[3A1]"
+      ],
+      "remediation": "Post the EUR 361.52 annual amount only when the firm certifies an actual covered health fund payment for QD3 or QD4 in the due regular run. Article 71 concerns an annual assistance budget, not necessarily a fund remittance; former ACRI firms are excluded and equivalent company arrangements are not cumulative. Do not retain the code on later runs. The 10% solidarity contribution is a statutory employer cost, not wage or TFR."
     },
     {
       "id": "holiday_pay_sunday_coincidence",
@@ -1188,19 +1294,60 @@
       "remediation": "Art. 108(7), p. 256: a one-hour fraction preserves EUR 2,742.34 monthly at 3A1; a half-hour is refused (EUR 6.69)."
     },
     {
+      "id": "leave_banked_weekly_reduction",
+      "institute": "leave",
+      "variant": "banked_weekly_reduction",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 108 cc. 2, 4, 9; art. 38 c. 16(d), signed PDF pp. 99, 255-256"
+      },
+      "discriminant": "banked_weekly_reduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.banked_reduction",
+      "calculation": "Working-time reduction bank, separate from the art. 108 c. 7 paid day and the overtime bank.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_reduction_bank[2026-None-weekly_working_time_reduction-15.5-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_reduction_bank[2026-18.5--7.75-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_reduction_bank[2027-None-banked_working_time_reduction-23-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_reduction_bank[2027-None-weekly_working_time_reduction-0-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_reduction_bank[2027-None--23-True]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_reduction_rest_is_not_paid_at_exit"
+      ],
+      "remediation": "Credit 23 annual hours, except 15.5 during 2012-2026 when the weekly election is unavailable. Use the specific calendar-year entitlement in art. 108 c. 9; art. 35 c. 5 separately dates fund financing through 31 March 2026 unless extended. Credit monthly twelfths by calendar service, including paid absences, weighted by the ordinary part-time hours in each stretch. Exclude 36-hour weeks and quadri; callers state classification passages by period. Separate this rest balance from additional work: art. 114 c. 10 does not provide cashout of these hours."
+    },
+    {
+      "id": "leave_day_shift_schedule_reduction",
+      "institute": "leave",
+      "variant": "day_shift_schedule_reduction",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 110 c. 3, signed PDF p. 260"
+      },
+      "discriminant": "day_shift_schedule_reduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.banked_reduction.schedules",
+      "calculation": "Eleven annual hours of rest in the working-time reduction bank.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_day_shift_schedule_banks_eleven_hours_instead"
+      ],
+      "remediation": "The employer certifies the 37-hour extra-standard day-shift allowance schedule through Employment.roles. Read the special 11-hour bank as replacing the ordinary art. 108 election, prorated in the same manner; a 36-hour week does not qualify."
+    },
+    {
       "id": "leave_dsa_child_hours",
       "institute": "leave",
       "variant": "dsa_child_hours",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Appendix 4, art. 5, signed pp. 358-359"
+        "section": "Art. 64 c. 9 p. 169; Appendix 4 art. 5 pp. 358-359"
       },
       "discriminant": "dsa_child_hours",
-      "rule": "not_applicable",
-      "calculation": "Only scheduling of employer-granted DSA leave, not a national monetary entitlement.",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Appendix 4, p. 358: \"le imprese sono invitate a valutare\"; p. 359 allows hourly use only if granted, with no national wage entitlement."
+      "rule": "ccnl/bancari-abi:leave",
+      "calculation": "Approved hourly learning-disorder leave retains ordinary pay.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_abi_paid_protections_text.py::test_approved_paid_absence_retains_the_whole_month[certified_learning_disorder]"
+      ],
+      "remediation": "Employer determines whether to grant the Appendix 4 permit. Once granted during the school year, the leave is paid under art. 64 c. 9."
     },
     {
       "id": "leave_ex_holidays",
@@ -1258,6 +1405,23 @@
       "remediation": "The firm verifies actual hospital days and the three-day Art. 64(7) maximum; the test checks one paid day only."
     },
     {
+      "id": "leave_ferie_whole_month_absence",
+      "institute": "leave",
+      "variant": "ferie_whole_month_absence",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 60 c. 13, signed PDF p. 155"
+      },
+      "discriminant": "ferie_whole_month_absence",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "A fully absent calendar month marked suspends_accrual loses one ferie twelfth.",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_a_full_unpaid_month_loses_ferie_and_thirteenth_accrual"
+      ],
+      "remediation": "A fully absent calendar month marked suspends_accrual loses one ferie twelfth. The ordinary whole-service-month rule can also remove a month for a shorter suspension; accumulation of complete absence months straddling payroll months is not modelled by this test."
+    },
+    {
       "id": "leave_foc_contribution",
       "institute": "leave",
       "variant": "foc_contribution",
@@ -1266,11 +1430,15 @@
         "section": "Art. 35 cc. 5-6, signed PDF p. 70"
       },
       "discriminant": "foc_contribution",
-      "rule": "ccnl/bancari-abi:leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.leave_rules.banked_reduction",
       "calculation": "leave",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 35(5-6), p. 70: through 31 March 2026 waive 7 hours 30 minutes from area annual time reduction or one ex-festivity day for quadri. No signed extension located."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_reduction_bank[2026-None-weekly_working_time_reduction-15.5-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_banked_reduction_text.py::test_reduction_bank[2026-18.5--7.75-False]",
+        "tests/knowledge/italian_payroll_engine/leave/test_abi_ex_holidays_text.py::test_a_quadro_loses_the_first_qualifying_day_through_2026"
+      ],
+      "remediation": "The professional-area bank loses 7.5 hours for 2012-2026 under art. 108 c. 9; the quadro loses one qualifying abolished holiday under art. 61 c. 5. Art. 35 c. 5 separately dates fund financing to 31 March 2026 unless extended."
     },
     {
       "id": "leave_gender_violence_four_months",
@@ -1278,14 +1446,16 @@
       "variant": "gender_violence_four_months",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Appendix 13, signed p. 410"
+        "section": "Art. 63, signed PDF p. 166"
       },
       "discriminant": "gender_violence_four_months",
-      "rule": "not_applicable",
-      "calculation": "No fourth paid month under the signed agreement.",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Appendix 13, p. 410: \"della durata massima di tre mesi\"; art. 63 is a declaration, not a fourth paid month."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.insured_absence.gender_violence",
+      "calculation": "One employer-paid calendar month after statutory gender-violence leave.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_abi_violence_accrual_text.py::test_fourth_month_is_paid_by_the_employer_only"
+      ],
+      "remediation": "Art. 63 expressly raises the statutory leave to four months, overriding the three months in Appendix 13. The text does not assign the cost. Read the additional calendar month as paid by the employer at 100% of ordinary pay, with accruals preserved. The statutory INPS limit remains 90 working-day equivalents; hourly days count by halves."
     },
     {
       "id": "leave_learning_disorder",
@@ -1371,6 +1541,23 @@
       "remediation": "Art. 65(6-8), pp. 170-171: \"limiti individuali di fruizione definiti negli accordi aziendali e di gruppo\"; \"non possono in nessun caso dar luogo a monetizzazione alcuna\"."
     },
     {
+      "id": "leave_unpaid_addiction_rehabilitation",
+      "institute": "leave",
+      "variant": "unpaid_addiction_rehabilitation",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 66 c. 14, signed PDF p. 174"
+      },
+      "discriminant": "unpaid_addiction_rehabilitation",
+      "rule": "src/italian_payroll_engine/absence/inputs.py#AbsenceEvent",
+      "calculation": "Employer approves rehabilitation leave and certifies its length, capped at three years outside the engine.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_a_full_unpaid_month_loses_ferie_and_thirteenth_accrual"
+      ],
+      "remediation": "Employer approves rehabilitation leave and certifies its length, capped at three years outside the engine. A full month stated as unpaid with suspended accrual pays zero."
+    },
+    {
       "id": "legal_costs_work_related_advance",
       "institute": "legal_costs",
       "variant": "work_related_advance",
@@ -1424,11 +1611,13 @@
         "section": "Art. 72 c. 2, signed PDF p. 186"
       },
       "discriminant": "all",
-      "rule": "ccnl/bancari-abi:long_term_care",
-      "calculation": "long_term_care",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 72(2), p. 186: '€ 100 pro capite a carico dell'impresa, da versare entro il mese di gennaio': insurer premium, not worker pay."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#parameters.health_funds",
+      "calculation": "Contractual employer contribution plus statutory INPS solidarity.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_health_and_care_text.py::test_long_term_care_posts_in_january"
+      ],
+      "remediation": "Post the EUR 100 annual employer CASDIC long-term care contribution in January. Apply the 10% INPS solidarity contribution to the employer share, as on other health fund contributions; neither amount enters pay or TFR. Separate agreements for entry after January or a different payment calendar are not inferred."
     },
     {
       "id": "maternity_full_pay",
@@ -1719,13 +1908,15 @@
         "section": "Art. 114 c. 16, signed PDF p. 271"
       },
       "discriminant": "next_month_payment",
-      "rule": "",
-      "calculation": "PayrollRun.adjustment with work-month competence and next-month payment date; no mixed competence in one run",
-      "state": "absent",
+      "rule": "src/italian_payroll_engine/run/models.py#PayrollRun.adjustment",
+      "calculation": "PayrollRun.adjustment with work-month competence and next-month payment date",
+      "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_january_overtime_uses_january_pay_after_february_promotion"
+        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_january_overtime_uses_january_pay_after_february_promotion",
+        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[12-2026]",
+        "tests/mutation/italian_payroll_engine/working_time/overtime/test_abi_next_month.py::test_december_overtime_uses_december_competence_in_january[13-2027]"
       ],
-      "remediation": "Art. 114 c. 16, signed PDF p. 271: \"nel mese successivo a quello di effettuazione della prestazione\". A separate adjustment run can price payable overtime using the work month's terms and preserve the contribution year and cash tax year. The caller schedules payment, supplies the historical employment facts and submits the event once. Mixed competence in one regular run and UniEmens variable reporting are not implemented. See test_abi_next_month.py for the separate-run calculation and year boundary."
+      "remediation": "In a separate adjustment, use the historical employment terms and the overtime work month as competence. The caller schedules the next-month cash date and submits the hours once; mixed competence in one run and UniEmens variable reporting are not implemented."
     },
     {
       "id": "overtime_night_55",
@@ -2370,11 +2561,13 @@
         "section": "Art. 94 transitory rule, signed PDF p. 228"
       },
       "discriminant": "qd3_pre_2008_legacy",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#coverage.notes.23",
-      "calculation": "role_allowance",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Art. 94 p. 228: 'resta in vigore la previsione relativa all’assegno ex intesa 11 luglio 1999'; 2005 art. 76(3) is absent; caller states vested amount."
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
+      "calculation": "Preserved individual quadro pay element.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_caller_supplied_legacy_elements_are_pay[QD3-preserved_quadro_allowance-60.00-780.00]"
+      ],
+      "remediation": "Arts. 93 and 94 transition, pp. 226 and 228: for QD2 to QD3 promotions through 31 December 2007, the employer supplies the preserved monthly amount as an IndividualElement. The 2005 predecessor formula is NOT FOUND."
     },
     {
       "id": "role_allowance_qd3_promotion",
@@ -2743,6 +2936,24 @@
       "remediation": "Art. 94 p. 227: QD3 ceiling 7 x EUR 109.61, tested at 26 years; QD1/2 and promotions not tested. The 8/7 maxima are stated for later hires. The 1994/1995 cohort keeps the cap from its own prior agreement; the current text does not quantify that cap."
     },
     {
+      "id": "seniority_monthly_allowance_table",
+      "institute": "seniority",
+      "variant": "monthly_allowance_table",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Annex 2, signed PDF p. 297"
+      },
+      "discriminant": "monthly_allowance_table",
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
+      "calculation": "Pay a certified monthly seniority allowance as an IndividualElement with extra_months.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_caller_supplied_legacy_elements_are_pay[3A2-monthly_seniority_allowance-23.71-308.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_caller_supplied_legacy_elements_are_pay[1e2A-monthly_seniority_allowance-22.35-290.55]"
+      ],
+      "remediation": "Pay a certified monthly seniority allowance as an IndividualElement with extra_months. Annex 2 prints EUR 23.71 for 3A2 and 3A3 and EUR 22.35 for the unified area, 13 payments. Staff already receiving the allowance on 31 December 2019 retain the 2015 table, NOT FOUND; do not infer cohort eligibility or substitute the new table."
+    },
+    {
       "id": "seniority_part_time_full_service",
       "institute": "seniority",
       "variant": "part_time_full_service",
@@ -2758,6 +2969,23 @@
         "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_part_time_service_counts_in_full_but_the_increment_is_prorated"
       ],
       "remediation": "Art. 38 c. 2(c) p. 94: four years of 18.5h/week earns EUR 24.77; leave, sickness and notice tenure not tested."
+    },
+    {
+      "id": "seniority_residual_step_integration",
+      "institute": "seniority",
+      "variant": "residual_step_integration",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 100 transition c. 4, signed PDF p. 244"
+      },
+      "discriminant": "residual_step_integration",
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
+      "calculation": "Pay the residual seniority integration as an IndividualElement.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_caller_supplied_legacy_elements_are_pay[1e2A-residual_seniority_integration-15.00-195.00]"
+      ],
+      "remediation": "Pay the residual seniority integration as an IndividualElement. The employer supplies the preserved difference and takes it off at the next seniority step; generic minimum absorption is not the seniority trigger. Do not assume the cohort has expired."
     },
     {
       "id": "seniority_transition_credit",
@@ -2996,7 +3224,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_abi_comporto_text.py::test_ordinary_six_months_of_full_pay"
       ],
-      "remediation": "Art. 66 c. 1: the first seniority band is tested; the bands above five years have to be read again. The top-up applies only once probation has been passed."
+      "remediation": "The first ordinary seniority band is tested here. The top-up applies only once probation has been passed."
     },
     {
       "id": "sickness_serious_illness_recovery_time",
@@ -3180,6 +3408,21 @@
         "tests/knowledge/italian_payroll_engine/fund/test_abi_generational_bridge_text.py::test_approved_half_time_generational_bridge_enters_gross"
       ],
       "remediation": "BonusEvent.amount=342.79 at 3A1 half-time: employer verifies FOC approval, pension cutoff and 36-month maximum before sending the event."
+    },
+    {
+      "id": "solidarity_fund_ordinary_income_support",
+      "institute": "solidarity_fund",
+      "variant": "ordinary_income_support",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Annex 10 art. 10 c. 2, signed PDF p. 326"
+      },
+      "discriminant": "ordinary_income_support",
+      "rule": "",
+      "calculation": "60% of lost gross with printed starting caps EUR 1,140, 1,314 and 1,660, indexed yearly and subject to the more favourable wage-guarantee treatment.",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "60% of lost gross with printed starting caps EUR 1,140, 1,314 and 1,660, indexed yearly and subject to the more favourable wage-guarantee treatment. Renewal art. 6 p. 17 corroborates. Current indexed values and an ABI payment or advance path are not sourced or implemented; contribution rows are not benefits."
     },
     {
       "id": "study_leave_annual_20_hours",
@@ -3385,6 +3628,23 @@
       "remediation": "Art. 88(4-5), p. 217: a notice event on EmploymentPeriod.just_cause resignation requires certification of the pension conditions. Pay four months through ten actual years, six after, plus justified dismissal notice, or retirement notice alone. The extra award is separate-taxed at the TFR rate, out of TFR and INPS."
     },
     {
+      "id": "termination_damage_setoff",
+      "institute": "termination",
+      "variant": "damage_setoff",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 89 c. 1, signed PDF p. 218"
+      },
+      "discriminant": "damage_setoff",
+      "rule": "src/italian_payroll_engine/personal_withholding/inputs.py#PersonalWithholding",
+      "calculation": "Caller certifies material damage from an employer dismissal for just cause and the legally agreed set-off.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_agreed_damage_setoff_reduces_the_final_net_only"
+      ],
+      "remediation": "Caller certifies material damage from an employer dismissal for just cause and the legally agreed set-off. A PersonalWithholding of kind employer_advance, due on the final pay date, deducts the stated amount from net without changing wages; no automatic damage adjudication."
+    },
+    {
       "id": "termination_notice_acri_1994_three_months",
       "institute": "termination_notice",
       "variant": "acri_1994_three_months",
@@ -3586,7 +3846,7 @@
       "variant": "maternity_resignation_month_end",
       "source": {
         "document_id": "cnel-221747",
-        "section": "Art. 88 c. 3, signed PDF p. 218"
+        "section": "Art. 88 c. 3, signed PDF p. 217"
       },
       "discriminant": "maternity_resignation_month_end",
       "rule": "src/italian_payroll_engine/knowledge/agreement/bancari-abi.json#work_rules.notice.protected_resignation_month_end",
@@ -3595,7 +3855,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/termination/test_abi_rows_text.py::test_certified_protected_resignation_pays_to_month_end"
       ],
-      "remediation": "Art. 88(3), p. 218: certified protected resignation pays the salary remaining to the calendar month end."
+      "remediation": "Art. 88(3), p. 217: certified protected resignation pays the salary remaining to the calendar month end."
     },
     {
       "id": "termination_notice_paid_job_search",
@@ -3797,9 +4057,10 @@
       "calculation": "thirteenth_month",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_a_full_year_has_a_thirteenth_at_christmas"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_tables_and_hours_text.py::test_a_full_year_has_a_thirteenth_at_christmas",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_a_full_unpaid_month_loses_ferie_and_thirteenth_accrual"
       ],
-      "remediation": "Art. 51: tested on a full year; the 10 euro of Prosolidar withheld in the thirteenth is an open row."
+      "remediation": "Art. 51 c. 3 p. 129: a fully unpaid month stated as non-accruing loses one twelfth. Prosolidar is covered by its separate annual withholding row."
     },
     {
       "id": "thirteenth_month_probation",
@@ -4088,6 +4349,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 100(1,5), pp. 243-244: \"a far tempo dal 1°gennaio 2020, di unificare la 1a e la 2a area professionale\"; first-area classification last possible 31 December 2019. Only former 2a area level 3 retains old annex 7."
+    },
+    {
+      "id": "travel_third_work_period_expense",
+      "institute": "travel",
+      "variant": "third_work_period_expense",
+      "source": {
+        "document_id": "cnel-221747",
+        "section": "Art. 117 c. 1, signed PDF p. 276"
+      },
+      "discriminant": "third_work_period_expense",
+      "rule": "",
+      "calculation": "Refund actual tram expenses for a third daily work period authorised for special services.",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Refund actual tram expenses for a third daily work period authorised for special services. The existing mission-expense mechanism is not evidence that local commuting qualifies for its tax treatment or that the third stretch is known. No calculation without the documented fare and applicable treatment."
     },
     {
       "id": "underground_allowance_annex_amount",

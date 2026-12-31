@@ -22,6 +22,7 @@ from italian_payroll_engine.leave.deadline.models import PermitDeadline  # noqa:
 from italian_payroll_engine.leave.flexibility.models import FlexibilityPermits  # noqa: TC001
 from italian_payroll_engine.leave.hours.models import PeriodHours  # noqa: TC001
 from italian_payroll_engine.leave.permit.models import PermitRules  # noqa: TC001
+from italian_payroll_engine.leave.reduction.models import BankedReduction  # noqa: TC001
 from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination  # noqa: TC001
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance  # noqa: TC001
@@ -180,6 +181,7 @@ class LeaveRules(BaseModel):
     rota_annual_days: tuple[RotaLeave, ...] = ()
     flexibility: FlexibilityPermits | None = None
     banked_overtime: OvertimeBank | None = None
+    banked_reduction: BankedReduction | None = None
     period_hours: PeriodHours | None = None
     vertical_week_prorated: bool = False
     vertical_week_provenance: RuleProvenance | None = None
@@ -227,6 +229,8 @@ class LeaveRules(BaseModel):
         ferie = {LeaveBucket.FERIE} if self.ferie_accrual is not None else set()
         flex = {LeaveBucket.FLESSIBILITA} if self.flexibility is not None else set()
         bank = set() if self.banked_overtime is None else {self.banked_overtime.bucket}
+        if self.banked_reduction is not None:
+            bank.add(LeaveBucket.WORKING_TIME_REDUCTION)
         return frozenset(ferie | flex | bank | {p.bucket for p in self.permits})
 
     def annual_days(

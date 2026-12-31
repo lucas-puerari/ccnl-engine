@@ -527,10 +527,10 @@
     {
       "id": "equalisation_element",
       "variant": "no_second_level",
-      "clause": "Art. 31 dichiarazione delle Parti",
+      "clause": "Art. 31 declaration and art. 84 c. 5",
       "text": 5,
-      "page": 65,
-      "quote": "in 258,00 euro annui la misura dell'elemento di garanzia retributiva",
+      "page": 211,
+      "quote": "zia retributiva, non vengono erogati in caso di giudizio di",
       "requirement_ids": [
         "equalisation_element_no_second_level"
       ]
@@ -549,10 +549,10 @@
     {
       "id": "family_leave",
       "variant": "violence_four_months",
-      "clause": "PDF page 394",
-      "text": 2,
-      "page": 394,
-      "quote": "è elevato a 4 mesi.",
+      "clause": "Art. 63",
+      "text": 5,
+      "page": 166,
+      "quote": "2015, n. 80, è elevato a 4 mesi.",
       "requirement_ids": [
         "family_leave_violence_four_months"
       ]
@@ -593,10 +593,10 @@
     {
       "id": "health_fund",
       "variant": "qd3_qd4",
-      "clause": "Art. 71",
-      "text": 0,
-      "page": 107,
-      "quote": "è fissata in € 361,52 per ciascun\n              interessato in servizio",
+      "clause": "Art. 71 cc. 1, 3-5",
+      "text": 5,
+      "page": 185,
+      "quote": "fissata in € 361,52 per ciascun interessato in servizio e",
       "requirement_ids": [
         "health_fund_qd3_qd4"
       ]
@@ -637,10 +637,10 @@
     {
       "id": "leave",
       "variant": "dsa_child_hours",
-      "clause": "Appendice 4 accordo 31 marzo 2015",
-      "text": 0,
-      "page": 202,
-      "quote": "la stessa ne consentirà la fruizione anche ad ore, nel massimo di 5 giorni l’anno",
+      "clause": "Art. 64 c. 9; Appendix 4 art. 5",
+      "text": 5,
+      "page": 169,
+      "quote": "ai sensi di quanto previsto all'appendice n. 4, sono retri-\nbuiti.",
       "requirement_ids": [
         "leave_dsa_child_hours"
       ]
@@ -693,9 +693,9 @@
       "id": "leave",
       "variant": "gender_violence_four_months",
       "clause": "Art. 63",
-      "text": 0,
-      "page": 97,
-      "quote": "il congedo di cui all’articolo 24, comma 1, del d.lgs. 15 giugno\n              2015, n. 80, è elevato a 4 mesi.",
+      "text": 5,
+      "page": 166,
+      "quote": "2015, n. 80, è elevato a 4 mesi.",
       "requirement_ids": [
         "leave_gender_violence_four_months"
       ]
@@ -791,10 +791,10 @@
     {
       "id": "long_term_care",
       "variant": "all",
-      "clause": "Art. 72",
-      "text": 0,
-      "page": 108,
-      "quote": "a € 100 pro capite a carico dell’im-\n              presa, da versare entro il mese di gennaio di ogni anno",
+      "clause": "Art. 72 c. 2",
+      "text": 5,
+      "page": 186,
+      "quote": "a € 100 pro capite a carico dell'impresa, da versare",
       "requirement_ids": [
         "long_term_care_all"
       ]
@@ -2047,8 +2047,8 @@
       "variant": "maternity_resignation_month_end",
       "clause": "Art. 88 c. 3",
       "text": 5,
-      "page": 218,
-      "quote": "spetta - previa presentazione di idonea certificazione medica - il trattamento economico fino al termine del mese in corso",
+      "page": 217,
+      "quote": "termine del mese in corso.",
       "requirement_ids": [
         "termination_notice_maternity_resignation_month_end"
       ]
@@ -3030,6 +3030,171 @@
       "quote": "L'eventuale recupero di detti significativi",
       "requirement_ids": [
         "wage_bridge_inflation_reconciliation"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "banked_weekly_reduction",
+      "clause": "Art. 108 cc. 2, 4, 9; art. 38 c. 16(d)",
+      "text": 5,
+      "page": 255,
+      "quote": "differenza (23 ore annuali).",
+      "requirement_ids": [
+        "leave_banked_weekly_reduction"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "day_shift_schedule_reduction",
+      "clause": "Art. 110 c. 3",
+      "text": 5,
+      "page": 260,
+      "quote": "una riduzione di orario di 11 ore che viene riversata in",
+      "requirement_ids": [
+        "leave_day_shift_schedule_reduction"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "monthly_allowance_table",
+      "clause": "Annex 2",
+      "text": 5,
+      "page": 297,
+      "quote": "3a Area professionale 2° e 3° livello retributivo 23,71",
+      "requirement_ids": [
+        "seniority_monthly_allowance_table"
+      ]
+    },
+    {
+      "id": "seniority",
+      "variant": "residual_step_integration",
+      "clause": "Art. 100 transition c. 4",
+      "text": 5,
+      "page": 244,
+      "quote": "assorbito a seguito della maturazione del successivo",
+      "requirement_ids": [
+        "seniority_residual_step_integration"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "legacy_2a3_2015_preserved_rules",
+      "clause": "Art. 100 transition c. 5",
+      "text": 5,
+      "page": 244,
+      "quote": "seguenti previsioni del ccnl del 31 marzo 2015: art. 35,",
+      "requirement_ids": [
+        "base_salary_legacy_2a3_2015_preserved_rules"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "ferie_whole_month_absence",
+      "clause": "Art. 60 c. 13",
+      "text": 5,
+      "page": 155,
+      "quote": "sono i mesi interi di assenza.",
+      "requirement_ids": [
+        "leave_ferie_whole_month_absence"
+      ]
+    },
+    {
+      "id": "leave",
+      "variant": "unpaid_addiction_rehabilitation",
+      "clause": "Art. 66 c. 14",
+      "text": 5,
+      "page": 174,
+      "quote": "riodo non superiore a tre anni, finalizzata a favorirne la",
+      "requirement_ids": [
+        "leave_unpaid_addiction_rehabilitation"
+      ]
+    },
+    {
+      "id": "allowance",
+      "variant": "part_time_underground_threshold",
+      "clause": "Art. 38 c. 14",
+      "text": 5,
+      "page": 98,
+      "quote": "giornaliero di una lavoratrice/lavoratore a tempo pieno",
+      "requirement_ids": [
+        "allowance_part_time_underground_threshold"
+      ]
+    },
+    {
+      "id": "solidarity_fund",
+      "variant": "ordinary_income_support",
+      "clause": "Annex 10 art. 10 c. 2",
+      "text": 5,
+      "page": 326,
+      "quote": "sostegno del reddito calcolato nella misura del 60% della",
+      "requirement_ids": [
+        "solidarity_fund_ordinary_income_support"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "entry_pay_foc_2019",
+      "clause": "Art. 50 transition cc. 1-3 and Annex 2 p. 293",
+      "text": 5,
+      "page": 126,
+      "quote": "euro 90,62 lordi mensili, fino al 18° mese di servizio",
+      "requirement_ids": [
+        "base_salary_entry_pay_foc_2019"
+      ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "training_extension",
+      "clause": "Art. 36 c. 3",
+      "text": 5,
+      "page": 86,
+      "quote": "e comunque superiore a 30 giorni, l'impresa",
+      "requirement_ids": [
+        "apprenticeship_training_extension"
+      ]
+    },
+    {
+      "id": "termination",
+      "variant": "damage_setoff",
+      "clause": "Art. 89 c. 1",
+      "text": 5,
+      "page": 218,
+      "quote": "è possibile operare la compensazione ai sensi",
+      "requirement_ids": [
+        "termination_damage_setoff"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "monthly_payment_date",
+      "clause": "Art. 50 c. 3",
+      "text": 5,
+      "page": 125,
+      "quote": "Le competenze mensili vengono erogate il 27 di",
+      "requirement_ids": [
+        "base_salary_monthly_payment_date"
+      ]
+    },
+    {
+      "id": "travel",
+      "variant": "third_work_period_expense",
+      "clause": "Art. 117 c. 1",
+      "text": 5,
+      "page": 276,
+      "quote": "nel quale caso spetta il rimborso delle spese tranviarie",
+      "requirement_ids": [
+        "travel_third_work_period_expense"
+      ]
+    },
+    {
+      "id": "bonus",
+      "variant": "quadro_time_commitment",
+      "clause": "Art. 96 cc. 3-4",
+      "text": 5,
+      "page": 230,
+      "quote": "al quadro direttivo un'apposita erogazione a fronte di un",
+      "requirement_ids": [
+        "bonus_quadro_time_commitment"
       ]
     }
   ],
