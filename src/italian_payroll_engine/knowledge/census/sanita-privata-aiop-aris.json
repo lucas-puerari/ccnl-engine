@@ -991,11 +991,13 @@
         "section": "Art. 16"
       },
       "discriminant": "non_prevalent_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:higher_duties",
+      "rule": "ccnl/sanita-privata-aiop-aris:monthly_duty_hours",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a partial-duty oracle that applies the hourly grade difference rather than moving the whole day to the higher grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_aiop_duty_hours_text.py::test_exceptional_hours_pay_the_difference_not_the_full_hour"
+      ],
+      "remediation": "Independently verify the cash pay comparator and monthly divisor."
     },
     {
       "id": "higher_duties_temporary",
@@ -2098,6 +2100,23 @@
         "tests/mutation/italian_payroll_engine/compensation/presence/test_healthcare_rotation_days.py::test_twenty_service_days[roles2-expected2]"
       ],
       "remediation": "2.06 x 20 days=41.20."
+    },
+    {
+      "id": "sickness_certified_therapy_days",
+      "institute": "sickness",
+      "variant": "certified_therapy_days",
+      "source": {
+        "document_id": "ccnl-case-di-cura-private-2020-10-08",
+        "section": "Art. 41"
+      },
+      "discriminant": "certified severe illness stay, treatment or side-effect dates",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_protected_sickness_pay_text.py::test_sanita_certified_stay"
+      ],
+      "remediation": "Certified hospital or day-hospital, life-saving treatment and side-effect absence dates are supplied as excluded_comporto_days. Pay those dates in full within or beyond job-protection limits. Exclude them from job protection, not the ordinary 365-day pay count. The prolonged hospital relapse and unpaid leave extension remain separate."
     },
     {
       "id": "sickness_comporto_540_600",

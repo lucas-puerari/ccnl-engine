@@ -119,6 +119,33 @@
       },
       {
         "kind": "info",
+        "capability": "base_salary",
+        "text": "CAPOSQUADRA ROUNDING (declared reading): calculate 10% on the Art. 24 point 3 remuneration elements in monthly terms, taking any hourly ITS at its existing rate times the divisor. Round the monthly supplement to cents and carry its hourly equivalent without a separate cent rounding until pricing the paid hours. Do not recalculate it on the already rounded hourly minimum and contingenza. The classification gives a percentage of the elements, not a separately tabulated hourly rate. The ANCE Ragusa March 2026 table and cost notes show the ordinary wage and its divisor but give no separate caposquadra rate. Like other untabulated monthly elements, the supplement does not take the hourly rounding of the tabulated minimum, contingenza and EDR.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-edilizia-industria-2025-coordinato",
+              "title": "CCNL 21 febbraio 2025 per i dipendenti delle imprese edili e affini, testo coordinato (ANCE)",
+              "kind": "associazione",
+              "url": "https://ance.it/wp-content/uploads/allegati/TESTO_COORDINATO_CCNL_2025.pdf",
+              "published_on": "2026-04-01",
+              "sha256": "22363708bbe4eec342bc220466f25fdb58a62564d52349e5f8addc05ffd55f08"
+            },
+            "page": "68",
+            "section": "Classificazione, Caposquadra",
+            "quote": "una maggiorazione del 10% da computarsi sugli elementi della retribuzione di cui al punto\n3) dell’art. 24 (compreso l’utile minimo contrattuale di cottimo qualora lavori a cottimo)."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:50:04Z",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      {
+        "kind": "info",
         "capability": "holiday_work",
         "text": "HOLIDAYS (Art. 17 point 3): eight hours of the Art. 24 point 3 elements for each holiday the caller states (PeriodFacts.paid_holiday_days), on a Sunday too, with the 4.95% and the 18.5% on them; horizontal part time scales the hours by the agreed weekly hours. The 4 November is not one of them: the run of November pays its eight hours by itself (9.6 at D1 and D2), out of the 4.95%, of the 18.5% and of the Cassa Edile contributions (work_rules.sunday_holidays.former_days_by_hour); its hours are minimo and contingenza, so they are in the TFR base as those of the other holidays, also to a sick or injured operaio. On a day of another suspension it is not paid: our reading, as Art. 17 keeps the pay in a suspension for the holidays of point 3 alone and says nothing of this one (91.20 euro at level 3). The 9.6 hours of the discontinuous workers (Art. 17: 'pari a 9,6 ore') are paid to the levels D1 and D2 (holiday_hours_by_level, hourly divisor 208); the 9.6 hours of a discontinuous worker paid on the row a) of a level, whose extra 1.6 hours the caller adds to the hours of the month, and the placement of the holidays in a vertical or mixed part-time week are stated by the caller through the paid holiday days (general criterion of 2026-12-06: rare cases through the closest existing input)."
       },
@@ -3443,7 +3470,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "0df6646c653b815e47c55eda4ca1f65fc6b2e91e410fd1d112e8fe39900efb1e",
+    "source_hash": "a0944d16f96ba2aa21a39c142ce3d841a3e36d741936c1df71e9f54d90e86572",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

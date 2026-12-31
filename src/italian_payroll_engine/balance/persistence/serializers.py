@@ -8,9 +8,9 @@ through:
 
 .. code-block:: json
 
-    {"schema_version": 15,
-     "producer": {"origin": "engine", "engine_version": "0.6.0",
-                  "bundle_version": "2026.3+16bc14980819"},
+    {"schema_version": 30,
+     "producer": {"origin": "engine", "engine_version": "0.1.0",
+                  "bundle_version": "2026.3+94570a26348a"},
      "migrations": [],
      "state": {"$type": "PeriodState", "...": "..."}}
 
@@ -77,7 +77,7 @@ def stored_state_from_json(text: str) -> StoredState:
     with that producer.  A state of an earlier schema is migrated to the
     current one, and the migration is appended to its migrations under this
     engine's version.  A text that is not such JSON, of a schema newer than
-    this engine or older than the first one persisted, whose producer or
+    this engine or older than the first release's schema, whose producer or
     migrations are malformed, or that names a type outside the persisted
     state raises :class:`~italian_payroll_engine.errors.InvalidInputError`: recompute
     the runs, or import the balances with

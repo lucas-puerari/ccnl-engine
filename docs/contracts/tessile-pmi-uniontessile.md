@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 18 febbraio 2025 |
 | **Scadenza** | 31 marzo 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 23 su 191 |
+| **Clausole con risposta** | 24 su 191 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -174,10 +174,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 50 pelli e cuoio | calcolata |
     | Scatti di anzianità | Art. 50 tessile-abbigliamento-moda | calcolata |
 
-??? note "Inquadramento e apprendistato: 2 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato (2 clausole) | Art. 31 | non ancora calcolata |
+    | Apprendistato | Art. 31 | calcolata |
+    | Apprendistato | Art. 31 | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 8 ottobre 2020 |
 | **Scadenza** | 31 dicembre 2018 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 95 su 184 |
+| **Clausole con risposta** | 96 su 185 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -101,7 +101,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità (11 clausole) | Art. 52 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |
     | Scatti di anzianità | Art. 56 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
-??? note "Inquadramento e apprendistato: 24 clausole, 4 calcolate"
+??? note "Inquadramento e apprendistato: 24 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato | Art. 23 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |
@@ -113,7 +113,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Formazione retribuita | Art. 37 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Formazione retribuita | Art. 45 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |
     | Mansioni superiori | Art. 15 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
-    | Mansioni superiori | Art. 16 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |
+    | Mansioni superiori | Art. 16 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 6 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -163,10 +163,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 78 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |
     | Permessi retribuiti | Art. 79 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro (2 clausole) | Art. 43 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
+    | Malattia | Art. 41 | calcolata, lettura da confermare |
     | Malattia | Art. 43 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata |
     | Malattia | Art. 43 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata, lettura da confermare |
     | Malattia | Art. 43 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |

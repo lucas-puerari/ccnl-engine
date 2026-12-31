@@ -1,10 +1,11 @@
-"""Direct cases for a rest-only working-time reduction bank."""
+"""Direct cases for the working-time reduction bank."""
 
 from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import Mock, patch
 
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.inputs import EmploymentPeriod, WeeklyHours
@@ -15,9 +16,9 @@ from italian_payroll_engine.leave.reduction.models import (
 )
 from italian_payroll_engine.leave.reduction.services import (
     accrue_reduction,
+    reduction_cashout_notice,
     reduction_rate,
     reduction_share,
-    unused_reduction,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -63,11 +64,23 @@ def test_annual_election_and_mandatory_period() -> None:
         banked = replace(ordinary, roles=frozenset({"bank_rest"}))
         assert reduction_rate(rule, banked) == (Decimal(24), ())
         elected = replace(ordinary, roles=frozenset({"weekly_rest"}))
-        assert accrue_reduction(LeaveAccount(), rule, elected) == (LeaveAccount(), ())
-    account, issues = accrue_reduction(LeaveAccount(), rule, request)
+        assert accrue_reduction(LeaveAccount(), rule, Mock(request=elected)) == (
+            LeaveAccount(),
+            (),
+        )
+    account, issues = accrue_reduction(LeaveAccount(), rule, Mock(request=request))
     assert not issues
     balance = account.balance(LeaveBucket.WORKING_TIME_REDUCTION, 2026)
     assert balance.accrued_twelfths == 18
+    selective = rule.model_copy(update={"skip_wholly_unpaid_month": True})
+    ctx = Mock(request=request)
+    with patch(
+        "italian_payroll_engine.leave.reduction.services.month_absences",
+        return_value=Mock(share=Decimal(1)),
+    ) as absences:
+        assert accrue_reduction(LeaveAccount(), selective, ctx) == (LeaveAccount(), ())
+        absences.return_value.share = Decimal("0.2")
+        assert accrue_reduction(LeaveAccount(), selective, ctx) == (account, issues)
 
 
 def test_service_and_part_time_share() -> None:
@@ -89,17 +102,13 @@ def test_service_and_part_time_share() -> None:
 
 
 def test_the_unused_hours_are_declared_at_exit() -> None:
-    """62 twelfths of an hour are 5.17 hours; other balances say nothing."""
-    ferie = LeaveAccount().credited(LeaveBucket.FERIE, 2026, Decimal(24), exact=True)
-    assert unused_reduction(ferie) == ()
-    account = ferie.credited(
-        LeaveBucket.WORKING_TIME_REDUCTION, 2026, Decimal(62), exact=True
-    )
-    (notice,) = unused_reduction(account)
-    assert notice.code == "working_time_reduction_not_paid"
+    """62 twelfths are 5.17 paid hours; zero leaves no notice."""
+    assert reduction_cashout_notice(Decimal(0)) == ()
+    (notice,) = reduction_cashout_notice(Decimal(62))
+    assert notice.code == "working_time_reduction_cashout_reading"
     assert notice.message == (
-        "5.17 hours of working-time reduction are not rested and not paid: the "
-        "agreement pays at the end of the employment only the additional work "
-        "not recovered"
+        "5.17 unused working-time reduction hours paid at ordinary hourly pay on "
+        "exit: our reading of the agreement, which does not expressly "
+        "settle this balance"
     )
     assert not notice.blocks

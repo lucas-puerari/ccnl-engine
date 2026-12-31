@@ -14,6 +14,7 @@ from italian_payroll_engine.variable_pay.piecework.inputs import FEATURE
 if TYPE_CHECKING:
     from datetime import date
 
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
     from italian_payroll_engine.variable_pay.piecework.models import PieceworkRules
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
@@ -83,6 +84,25 @@ def piecework_rules(event: PieceworkEvent, terms: HourlyTerms) -> PieceworkRules
     return rules
 
 
+def piecework_monthly_base(
+    rules: PieceworkRules, chain: MonthlyPayChain, level_code: str | None
+) -> Decimal:
+    """Build the monthly basis of the piecework floor.
+
+    Returns:
+        The tabular minimum plus named allowances, less the level deduction.
+    """
+    included = sum(
+        (
+            amount
+            for allowance, amount in chain.allowances
+            if allowance.code in rules.base_allowances
+        ),
+        _ZERO,
+    )
+    return rules.base_of(chain.base + included, level_code)
+
+
 def piecework_floor(
     event: PieceworkEvent, rules: PieceworkRules, terms: HourlyTerms
 ) -> PieceworkFloor:
@@ -112,7 +132,7 @@ def piecework_floor(
     with rule_scope(ruleset=terms.ruleset, feature=FEATURE):
         share = None if series is None else series.value_at(day)
         divisor = terms.ccnl.parameters.hourly_divisor.value_at(day)
-    minimo = rules.base_of(terms.chain.base, terms.level_code) / divisor
+    minimo = piecework_monthly_base(rules, terms.chain, terms.level_code) / divisor
     least = event.hours * minimo * (share or _ZERO)
     guaranteed = None
     if guarantee is not None:
@@ -141,5 +161,5 @@ def piecework_in_premiums(terms: HourlyTerms, day: date) -> Decimal:
     if series is None:
         return _ZERO
     with rule_scope(ruleset=terms.ruleset, feature=FEATURE):
-        base = rules.base_of(terms.chain.base, terms.level_code)
+        base = piecework_monthly_base(rules, terms.chain, terms.level_code)
         return base * series.value_at(day)

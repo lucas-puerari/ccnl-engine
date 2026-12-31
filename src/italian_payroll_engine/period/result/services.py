@@ -45,6 +45,9 @@ from italian_payroll_engine.contribution.minimum_base.notice.services import (
     minimum_base_issues,
 )
 from italian_payroll_engine.contribution.naspi.services import naspi_issue
+from italian_payroll_engine.contribution.occupational_fund.services import (
+    occupational_fund,
+)
 from italian_payroll_engine.contribution.rate.rules import category_rate_issue
 from italian_payroll_engine.decision.models import CalculationIssue
 from italian_payroll_engine.decision.rules import with_open_facts
@@ -274,7 +277,7 @@ def _result(
         + missing_source_issues(sources)
     )
     limitations, issues = run_limitations(ctx, report, events.totals, issues)
-    fund = ctx.contract.ccnl.parameters.occupational_fund
+    fund = occupational_fund(ctx)
     payment_year = ctx.request.payment_date.year
     tax = amounts.tax_computation
     return PeriodResult(

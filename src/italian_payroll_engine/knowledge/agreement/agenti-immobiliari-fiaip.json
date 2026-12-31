@@ -2626,7 +2626,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf",
     "source_type": "contracting_party",
-    "source_hash": "25676f23e019cd549502cbec5034f015539f65a1697242c2a5f30dc386622169"
+    "source_hash": "160dec4030dfc8476c69775af79e11211a5a40592706f07bccce76c898b82b2f"
   },
   "work_rules": {
     "sickness_rules": {
@@ -3626,6 +3626,50 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-agenti-immobiliari-fiaip-time-supplements"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "net_basis": true,
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "0.9"
+          },
+          {
+            "day_from": 20,
+            "rate": "1"
+          }
+        ],
+        "apprentice_bands": [
+          {
+            "day_from": 1,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ebnaip-it",
+              "title": "https://www.ebnaip.it/",
+              "kind": "altro",
+              "url": "https://www.ebnaip.it/",
+              "published_on": "2025-05-19"
+            },
+            "page": "85-86",
+            "section": "Arts. 139-141",
+            "quote": "90% (novanta per cento), per i giorni dal 5° al 20°;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-05-19"
+          },
+          "transformation": "The injury is day 1, so day 5 is the first indemnified day after the three waiting days. Target 90% through day 20 and 100% thereafter of ordinary net pay. No supplement for apprentices or refused benefits. Allocation between multiple part-time employers is not represented. The separate holiday target is not included."
         }
       }
     }

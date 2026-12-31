@@ -104,6 +104,8 @@ class SicknessRules(BaseModel):
             comporto of ``comporto_windows`` (ABI Art. 66 c. 3), if any.
         carenza_by_event: Lower carenza from the n-th event of the year.
         event_pay: The whole pay by the event, or by the sick day, of the year.
+        full_pay_certified_events: Pay the full target for a certified hospital
+            or serious illness event despite the ordinary waiting and pay bands.
         full_from_first_day_over: An illness longer than this many days pays
             every day in full, overriding the short-illness bands and carenza.
         full_from_first_day_until: Last day the retroactive full pay covers.
@@ -238,6 +240,7 @@ class SicknessRules(BaseModel):
     last_period_minimum: LastPeriodMinimum | None = None
     carenza_by_event: CarenzaByEvent | None = None
     event_pay: EventPay | YearBandPay | None = None
+    full_pay_certified_events: bool = False
     full_from_first_day_over: int | None = Field(default=None, ge=1)
     full_from_first_day_until: int | None = Field(default=None, ge=1)
     disabled_comporto_days: int | None = Field(default=None, ge=1)

@@ -11,7 +11,7 @@ from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.fund.health.event.rules import UNNAMED_FUND
 from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
-from italian_payroll_engine.fund.health.services import contractual_funds
+from italian_payroll_engine.fund.health.services import _covers, contractual_funds
 from italian_payroll_engine.inputs import NoPensionFund
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.models import (
@@ -151,6 +151,15 @@ def _context(
         else (),
     )
     return build_context(request, repo, bundled_policies())
+
+
+def test_regular_only_fund_cannot_post_on_an_earlier_adjustment() -> None:
+    """An annual regular-only contribution cannot be triggered by an adjustment."""
+    annual = BASE.model_copy(update={"regular_only": True})
+    adjustment = _context(run=PayrollRun.adjustment(2026, 6))
+    assert _covers(adjustment, BASE)
+    assert not _covers(adjustment, annual)
+    assert _covers(_context(), annual)
 
 
 def _check_records(

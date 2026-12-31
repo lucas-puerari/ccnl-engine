@@ -16,8 +16,10 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
+from italian_payroll_engine.leave.deadline.models import PermitDeadline
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.settlement.models import SettlementTerms
+from italian_payroll_engine.leave.settlement.rules import reduction_cashout_due
 from italian_payroll_engine.leave.settlement.services import settle_leave
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
@@ -59,6 +61,29 @@ def _terms(basis: LeaveTermination, *, eligible: bool | None = None) -> Settleme
         resolver=load_policy_resolver(),
         context=PolicyContext(year=2026, as_of=date(2026, 10, 1)),
         leave_cashout_eligible=eligible,
+    )
+
+
+def test_reduction_cashout_requires_an_exit_clause() -> None:
+    """The separate bank is not due without a rule or at ordinary permit expiry."""
+    basis = _basis()
+    terms = _terms(basis)
+    clause = basis.model_copy(update={"reduction_cashout": basis.provenance})
+    enabled = _terms(clause)
+    assert reduction_cashout_due(enabled)
+    assert not reduction_cashout_due(terms)
+    bank = LeaveAccount().credited(
+        LeaveBucket.WORKING_TIME_REDUCTION, 2026, Decimal(12), exact=True
+    )
+    assert settle_leave(bank, _terms(basis, eligible=True)).items == ()
+    deadline = PermitDeadline(carry_until_month=2, buckets=(LeaveBucket.EX_FESTIVITA,))
+    assert not reduction_cashout_due(replace(enabled, deadline=deadline))
+    assert not reduction_cashout_due(
+        replace(enabled, leave=replace(enabled.leave, rules=None))
+    )
+    no_basis = _rules().model_copy(update={"termination": None})
+    assert not reduction_cashout_due(
+        replace(enabled, leave=replace(enabled.leave, rules=no_basis))
     )
 
 

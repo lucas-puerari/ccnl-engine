@@ -1796,7 +1796,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "3714248c13d173730ba4a25544e52c3e4bddb6afae9241c4bbdf79ca2964942e",
+    "source_hash": "c23c5b9b87b7fc7803b4832e7d15c64faff7dc10549ec782a60e25c40f523fad",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2276,7 +2276,40 @@
           "verification_status": "unverified",
           "effective_from": "2023-11-14"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "recapito-corrispondenza-fise-quota-ccnl-recapito-2011-02-08",
+                "title": "recapito-corrispondenza-fise: ccnl-recapito-2011-02-08.txt",
+                "kind": "altro",
+                "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+                "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+              },
+              "page": "41",
+              "section": "Arts. 38 and 39",
+              "quote": "Agli operai vanno detratte dalla retribuzione globale mensile tante quote orarie quante sono le ore d'assenza per malattia e infortunio - salvo quanto previsto all'art. 46 - nonché per le ore non prestate per qualsiasi motivo per le quali non competa alcun trattamento economico."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Art. 39 expressly deducts one hourly share of global monthly pay for each unworked hour for operai. Art. 38 divides monthly pay by 173 and multiplies that rate by normal daily hours.",
+            "note": "Local text: pay-tables-check/ccnl-recapito-2011-02-08.txt. Text SHA-256: 985c32233e852b618f06d2ebf0e53f303bd17854dd89ea5433cbf8e9e2a3e104."
+          },
+          "base_excluded": []
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -2907,6 +2940,27 @@
           "Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.",
           "MATCH: paid by 10 July."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+            "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+          }
+        ],
+        "findings": [
+          "arts. 38 and 39: the hours not worked and not paid are withheld from the global monthly pay at one hundred and seventy-third each. Art. 39 names the operai; art. 38 gives the same amount for everybody."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

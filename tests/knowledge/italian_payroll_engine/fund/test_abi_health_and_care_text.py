@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
@@ -18,7 +18,13 @@ if TYPE_CHECKING:
 pytestmark = pytest.mark.census("bancari-abi")
 
 
-def _run(level: str, month: int, funds: frozenset[str] | None) -> PeriodResult:
+def _run(
+    level: str,
+    month: int,
+    funds: frozenset[str] | None,
+    *,
+    run: PayrollRun | None = None,
+) -> PeriodResult:
     """Use the stated employer remittance or ordinary January terms.
 
     Returns:
@@ -31,6 +37,7 @@ def _run(level: str, month: int, funds: frozenset[str] | None) -> PeriodResult:
         if level.startswith("QD")
         else WorkerCategory.IMPIEGATO,
         month=month,
+        run=run,
         employer=EmployerProfile(headcount=Headcount(20), contractual_funds=funds),
         employment_period=EmploymentPeriod(date(2025, 1, 1)),
     )
@@ -57,6 +64,25 @@ def test_confirmed_quadro_health_fund_posts_only_employer_cost(level: str) -> No
     )
     assert covered.period_gross == plain.period_gross
     assert covered.period_net == plain.period_net
+
+
+def test_leaving_quadro_health_enabled_does_not_repeat_the_annual_cost() -> None:
+    """The EUR 397.67 March cost cannot post in adjustments or other months."""
+    funds = frozenset({"quadro_health"})
+    for month in (4, 12):
+        stated = _run("QD4", month, funds)
+        assert (
+            stated.period_employer_cost
+            == _run("QD4", month, frozenset()).period_employer_cost
+        )
+        assert not any(
+            item.item_id.startswith("quadro_health_") for item in stated.pay_items
+        )
+
+    adjustment = _run("QD4", 3, funds, run=PayrollRun.adjustment(2026, 3))
+    assert not any(
+        item.item_id.startswith("quadro_health_") for item in adjustment.pay_items
+    )
 
 
 def test_long_term_care_posts_in_january() -> None:

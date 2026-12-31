@@ -50,7 +50,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 1. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2023-11-14 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-06-01 |
 
 ## Storia dei controlli
@@ -67,6 +67,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 1. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | gpt-6-sol (ai) | confirmed |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-07: gpt-6-sol"
     **Ambito:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
@@ -127,6 +128,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 1. Vedi le [note di questo co
     - MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.
     - Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.
     - MATCH: paid by 10 July.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - arts. 38 and 39: the hours not worked and not paid are withheld from the global monthly pay at one hundred and seventy-third each. Art. 39 names the operai; art. 38 gives the same amount for everybody.
 
 ## Minimi con descrizione
 

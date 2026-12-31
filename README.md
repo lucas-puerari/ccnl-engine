@@ -110,6 +110,8 @@ Contributions: [how to contribute](https://github.com/lucas-puerari/italian-payr
 ## Limits
 
 - Not legal or tax advice, a payroll provider or a filing service.
+- Saved states remain readable from the first release (`v0.1.0`, schema 30)
+  onward. For earlier schemas, recalculate the payroll or import opening balances.
 - Few totals are compared with an independent payroll yet: see
   [what is verified](https://lucas-puerari.github.io/italian-payroll-engine/docs/trust/what-is-verified/)
   and the [validation matrix](https://lucas-puerari.github.io/italian-payroll-engine/docs/trust/validation-matrix/).

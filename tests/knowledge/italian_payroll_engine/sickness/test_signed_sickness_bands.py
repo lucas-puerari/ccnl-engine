@@ -126,6 +126,31 @@ def test_unsic_waiting_event_cap(count: int, amount: str) -> None:
 
 
 @pytest.mark.census("ooss-unsic-confsal")
+@pytest.mark.parametrize("certification", ["hospital", "serious"])
+def test_unsic_certified_fifth_event(certification: str) -> None:
+    """Art. 51 II: the fifth event pays 72.38 after monthly rounding.
+
+    Base 1,863.44 and seniority 18.63, each prorated over 26: the first
+    four days are 286.68 + 2.87; five are 358.35 + 3.58. The difference
+    is 72.38, instead of zero without the certified exception.
+    """
+    earlier = tuple(
+        SicknessEpisode(str(day), day, day, short_absence_exempt=False)
+        for day in (date(2026, 3, n) for n in (2, 4, 6, 9))
+    )
+    start = date(2026, 3, 11)
+    protected = SicknessEpisode(
+        "protected",
+        start,
+        start,
+        hospital_stays=((start, start),) if certification == "hospital" else (),
+        serious_illness=certification == "serious",
+        inps_recognized=True,
+    )
+    assert _decision(_UNSIC, *earlier, protected).amount == Decimal("72.38")
+
+
+@pytest.mark.census("ooss-unsic-confsal")
 def test_unsic_apprentice_first_day() -> None:
     """The apprentice also receives their full daily quota of 66.73."""
     assert _decision(_UNSIC, _spell(3, 1), apprentice=True).amount == Decimal("66.73")

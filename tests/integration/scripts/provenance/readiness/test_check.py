@@ -123,7 +123,7 @@ def test_the_bundle_meets_its_baseline() -> None:
     pay = frozenset({"base_salary", "gross", "employer_cost"})
     assert readiness_errors() == []
     assert load_baseline() == {
-        "any": dict.fromkeys(typed, frozenset({"employer_cost"})),
+        "any": {},
         "provider output": dict.fromkeys(typed, pay),
     }
 

@@ -828,11 +828,13 @@
         "section": "Art. 47 c"
       },
       "discriminant": "holiday_christmas_18_percent",
-      "rule": "ccnl/grafica-editoria-aieg:home_work (no clause-specific bundle value or wired engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#parameters.home_work.indirect_share",
       "calculation": "home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 18% home-worker holiday, festival and Christmas compensation. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[grafica-editoria-aieg]"
+      ],
+      "remediation": "Pays 18 percent of covered tariff earnings. Independent source review pending."
     },
     {
       "id": "home_work_notice_tfr_6_percent",
@@ -843,11 +845,13 @@
         "section": "Art. 47 d"
       },
       "discriminant": "notice_tfr_6_percent",
-      "rule": "ccnl/grafica-editoria-aieg:home_work (no clause-specific bundle value or wired engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#parameters.home_work.tfr_share",
       "calculation": "home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 6% home-worker notice and TFR replacement compensation. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[grafica-editoria-aieg]"
+      ],
+      "remediation": "The combined 6 percent is held in the home-work reserve; the source does not specify a split. Independent review of the reserve and resulting settlement pending."
     },
     {
       "id": "home_work_piecework_floor_7_percent",
@@ -858,11 +862,13 @@
         "section": "Art. 47 e"
       },
       "discriminant": "piecework_floor_7_percent",
-      "rule": "ccnl/grafica-editoria-aieg:home_work (no clause-specific bundle value or wired engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#parameters.home_work.minimum_gain",
       "calculation": "home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Guarantee 107% of equivalent inside-worker pay for home piecework. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_grafica_tariff_floor"
+      ],
+      "remediation": "The floor uses the bundled ordinary monthly pay. Comparable supplements outside that base are not computed. Independent source review pending."
     },
     {
       "id": "interruption_pay_impiegati_unreduced",

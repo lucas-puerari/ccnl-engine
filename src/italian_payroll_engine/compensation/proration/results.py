@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.capability.rule.services import Rule
+    from italian_payroll_engine.compensation.allowance.models import Allowance
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
     from italian_payroll_engine.compensation.proration.rules import MonthProration
@@ -58,6 +59,7 @@ class RunProration:
             this run posts it.
         hourly: Hours of a worker paid by the hour, which replace the
             days of ``span``; ``None`` for a worker paid by the month.
+        duty_pay: Premium for actual hours at a higher level on monthly pay.
         idle: The run would post the monthly pay of a month the vertical
             part time of the worker does not work: it posts nothing.
         paid_until: Day the pay of an exit during the probation runs to,
@@ -77,6 +79,7 @@ class RunProration:
     paid_until: date | None = None
     notice: CalculationIssue | None = None
     schedule_covered: bool = False
+    duty_pay: tuple[Allowance, Decimal] | None = None
 
     @property
     def posts_pay(self) -> bool:

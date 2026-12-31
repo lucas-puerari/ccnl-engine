@@ -11,11 +11,11 @@
         "section": "Art. 199"
       },
       "discriminant": "unjustified",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ced-assoced.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ced-assoced.json#work_rules.absence_rules.unpaid_day",
       "calculation": "absence_deduction",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Deduct 1/26 of monthly actual salary for each unjustified absence, late hours separately; test. Add an exact ced-assoced calculation test for this clause and its stated values/boundaries; collect its pytest node ID before promotion."
+      "remediation": "Independently verify the Art. 199 hand sum and the 1/26 of monthly actual remuneration per unjustified day before posting. Art. 200 addresses lateness separately."
     },
     {
       "id": "annual_leave_apprentice_first_level",

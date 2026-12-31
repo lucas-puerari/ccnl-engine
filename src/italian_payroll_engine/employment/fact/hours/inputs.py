@@ -51,9 +51,9 @@ class ContributableHours:
         at_levels: Hours of ``value`` worked on the duties of a higher level,
             one entry per level, for a worker a CCNL pays by the hour
             (Edilizia ANCE Art. 3: "la retribuzione propria delle nuove
-            mansioni durante il periodo per il quale vi resta adibito"); the
-            others are paid at the level of the employment.  Empty states
-            none.  Read only in ``PeriodFacts.ordinary_hours_worked``.
+            mansioni durante il periodo per il quale vi resta adibito"), or
+            hours earning an exceptional duty premium on top of monthly pay.
+            Empty states none. Read only in ``PeriodFacts.ordinary_hours_worked``.
 
     Raises:
         InvalidInputError: When ``value`` is not a finite Decimal or is

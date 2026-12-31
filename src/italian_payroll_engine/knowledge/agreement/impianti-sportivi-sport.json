@@ -2168,7 +2168,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "published_at": "2026-09-11",
-    "source_hash": "e9b14a5f6447855332bc07dd83ecd3149b7f272db290ac5390a1e4d6e3adc0c7",
+    "source_hash": "4458ad2106cce0532842764133c5c9664f12dc81ccdef915102efb1a1d82a70f",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2669,22 +2669,30 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-cusi-sport-2024",
-            "title": "CCNL Impianti e Attività Sportive 2024–2026 (CUSI)",
+            "document_id": "impianti-sportivi-sport-quota-full",
+            "title": "impianti-sportivi-sport: full.txt",
             "kind": "altro",
-            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf"
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
           },
-          "section": "Art. 119 — divisore giornaliero 26."
+          "page": "90",
+          "section": "Art. 119 and declaration on the record",
+          "quote": "La quota giornaliera della retribuzione, sia normale che di fatto, si ottiene, in tutti casi, dividendo l'importo mensile per il divisore convenzionale 26, fatto salvo quanto previsto dall'art. 106."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-11T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "Use monthly pay divided by 26. The declaration expressly makes the divisor the same for withholdings and for paying working days.",
+        "note": "Local text: clause--pre_2015_fourteenth_missing/sources/full.txt. Text SHA-256: 39d5034a28d65e952a512c1e3b6b3a7881855c1e08c8c7cee30fee6fa68aa7de."
       }
     },
     "leave_rules": {
@@ -3865,6 +3873,27 @@
         "findings": [
           "The overtime by day, and at night in regular shifts, stopped the run when the caller did not state the hours of the week before it: the 15% of the hours from the 41st to the 48th is the first tier of the overtime, as in the CCNLs with the same clause. The 20% past the 48th hour keeps its threshold."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf",
+            "sha256": "aa156c97c7ab6cb27632cec71025d6bedb6fb7bc015799881379c1c9abff4bca"
+          }
+        ],
+        "findings": [
+          "art. 119: divisor 26 in all cases, and the note says it holds for the days withheld as for the days paid."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
