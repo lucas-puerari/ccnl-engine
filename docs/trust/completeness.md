@@ -98,17 +98,17 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [metalmeccanico-confimi-pmi](../contracts/register/metalmeccanico-confimi-pmi.md#prove) | draft | 9/275 | 266 requisiti, 269 esame | 0 | 3 |
 | [autorimesse-ic35](../contracts/register/autorimesse-ic35.md#prove) | draft | 11/99 | 88 requisiti, 89 esame | 0 | 3 |
 | [alimentari-pmi-unionalimentari](../contracts/register/alimentari-pmi-unionalimentari.md#prove) | draft | 6/131 | 125 requisiti, 125 esame | 0 | 3 |
-| [pelli-cuoio-industria-assopellettieri](../contracts/register/pelli-cuoio-industria-assopellettieri.md#prove) | draft | 28/181 | 153 requisiti, 155 esame | 0 | 4 |
+| [pelli-cuoio-industria-assopellettieri](../contracts/register/pelli-cuoio-industria-assopellettieri.md#prove) | draft | 28/181 | 153 requisiti, 148 esame | 0 | 4 |
 | [comunicazione-artigianato-confartigianato](../contracts/register/comunicazione-artigianato-confartigianato.md#prove) | ai_verified | 86/86 | 0 | 0 | 3 |
-| [vetro-meccanizzato-assovetro](../contracts/register/vetro-meccanizzato-assovetro.md#prove) | draft | 3/96 | 93 requisiti, 96 esame, 1 funzioni | 0 | 3 |
+| [vetro-meccanizzato-assovetro](../contracts/register/vetro-meccanizzato-assovetro.md#prove) | draft | 3/99 | 96 requisiti, 93 esame, 1 funzioni | 0 | 3 |
 | [impianti-sportivi-sport](../contracts/register/impianti-sportivi-sport.md#prove) | draft | 12/127 | 115 requisiti, 116 esame | 0 | 3 |
-| [ceramica-industria-confindustria](../contracts/register/ceramica-industria-confindustria.md#prove) | draft | 6/103 | 97 requisiti, 97 esame | 0 | 3 |
-| [ceramica-sanitaria-stoviglieria-confindustria](../contracts/register/ceramica-sanitaria-stoviglieria-confindustria.md#prove) | draft | 21/225 | 204 requisiti, 205 esame | 0 | 3 |
+| [ceramica-industria-confindustria](../contracts/register/ceramica-industria-confindustria.md#prove) | draft | 6/105 | 99 requisiti, 92 esame | 0 | 3 |
+| [ceramica-sanitaria-stoviglieria-confindustria](../contracts/register/ceramica-sanitaria-stoviglieria-confindustria.md#prove) | draft | 20/225 | 205 requisiti, 200 esame | 0 | 3 |
 | [marittimi-industria-armatoriale](../contracts/register/marittimi-industria-armatoriale.md#prove) | draft | 3/81 | 78 requisiti, 78 esame | 0 | 3 |
 | [industria-turistica-federturismo](../contracts/register/industria-turistica-federturismo.md#prove) | ai_verified | 186/186 | 0 | 0 | 3 |
-| [lapidei-industria](../contracts/register/lapidei-industria.md#prove) | draft | 22/149 | 127 requisiti, 129 esame, 1 funzioni | 0 | 3 |
+| [lapidei-industria](../contracts/register/lapidei-industria.md#prove) | draft | 22/150 | 128 requisiti, 121 esame, 1 funzioni | 0 | 3 |
 | [informatica-pmi-unimatica](../contracts/register/informatica-pmi-unimatica.md#prove) | ai_verified | 96/96 | 0 | 0 | 3 |
-| [occhiali-occhialeria-industria](../contracts/register/occhiali-occhialeria-industria.md#prove) | draft | 9/59 | 50 requisiti, 51 esame | 0 | 3 |
+| [occhiali-occhialeria-industria](../contracts/register/occhiali-occhialeria-industria.md#prove) | draft | 9/61 | 52 requisiti, 48 esame | 0 | 3 |
 | [ced-assoced](../contracts/register/ced-assoced.md#prove) | draft | 19/100 | 81 requisiti, 81 esame | 0 | 3 |
 | [concia-unic](../contracts/register/concia-unic.md#prove) | draft | 9/147 | 138 requisiti, 138 esame | 0 | 3 |
 | [formazione-professionale](../contracts/register/formazione-professionale.md#prove) | draft | 14/124 | 110 requisiti, 111 esame | 0 | 3 |

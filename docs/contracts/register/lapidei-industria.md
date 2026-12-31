@@ -10,7 +10,7 @@
 | **Lavoratori** | 22.667 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 22 su 149 |
+| **Clausole con risposta** | 22 su 150 |
 
 [← Scheda del contratto](../lapidei-industria.md)
 

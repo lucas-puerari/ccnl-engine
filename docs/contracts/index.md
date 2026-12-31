@@ -93,15 +93,15 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | 31.744 | maggio&nbsp;2025 | 6 su 131 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori addetti alle industrie delle pelli e dei succedanei della pelle (Assopellettieri)](pelli-cuoio-industria-assopellettieri.md) | 29.482 | - | 28 su 181 | 📝&nbsp;Bozza |
 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | 28.659 | novembre&nbsp;2024 | 86 su 86 | 🤖&nbsp;AI |
-| [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | 28.035 | aprile&nbsp;2026 | 3 su 96 | 📝&nbsp;Bozza |
+| [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | 28.035 | aprile&nbsp;2026 | 3 su 99 | 📝&nbsp;Bozza |
 | [CCNL Impianti e Attività Sportive Profit e No-profit](impianti-sportivi-sport.md) | 27.029 | gennaio&nbsp;2024 | 12 su 127 | 📝&nbsp;Bozza |
-| [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | 26.969 | luglio&nbsp;2024 | 6 su 103 | 📝&nbsp;Bozza |
-| [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | 26.969 | luglio&nbsp;2024 | 21 su 225 | 📝&nbsp;Bozza |
+| [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | 26.969 | luglio&nbsp;2024 | 6 su 105 | 📝&nbsp;Bozza |
+| [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | 26.969 | luglio&nbsp;2024 | 20 su 225 | 📝&nbsp;Bozza |
 | [CCNL Marittimi — Industria Armatoriale (CONFITARMA)](marittimi-industria-armatoriale.md) | 26.670 | luglio&nbsp;2024 | 3 su 81 | 📝&nbsp;Bozza |
 | [CCNL Industria Turistica (Federturismo Confindustria)](industria-turistica-federturismo.md) | 26.127 | dicembre&nbsp;2024 | 186 su 186 | 🤖&nbsp;AI |
-| [CCNL Lapidei — Industria (Confindustria Marmomacchine/ANEPLA)](lapidei-industria.md) | 22.667 | luglio&nbsp;2025 | 22 su 149 | 📝&nbsp;Bozza |
+| [CCNL Lapidei — Industria (Confindustria Marmomacchine/ANEPLA)](lapidei-industria.md) | 22.667 | luglio&nbsp;2025 | 22 su 150 | 📝&nbsp;Bozza |
 | [CCNL Comunicazione, Informatica e Servizi Innovativi PMI — Settore Informatico](informatica-pmi-unimatica.md) | 21.147 | aprile&nbsp;2025 | 96 su 96 | 🤖&nbsp;AI |
-| [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | 20.640 | gennaio&nbsp;2026 | 9 su 59 | 📝&nbsp;Bozza |
+| [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | 20.640 | gennaio&nbsp;2026 | 9 su 61 | 📝&nbsp;Bozza |
 | [CCNL CED, ICT, Professioni Digitali e STP (Assoced-UGL)](ced-assoced.md) | 19.712 | luglio&nbsp;2025 | 19 su 100 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | 19.318 | marzo&nbsp;2024 | 9 su 147 | 📝&nbsp;Bozza |
 | [CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)](formazione-professionale.md) | 18.203 | marzo&nbsp;2024 | 14 su 124 | 📝&nbsp;Bozza |
