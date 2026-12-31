@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 8 su 42 |
+| **Clausole con risposta** | 8 su 43 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -51,9 +51,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione di risultato | Art. 43 c. 1 CCNL 8/7/2019 | non ancora calcolata |
     | Tredicesima | Artt. 7, 11, 15 c. 1 | calcolata, lettura da confermare |
 
-??? note "Ferie, permessi e congedi: 12 clausole, 4 calcolate"
+??? note "Ferie, permessi e congedi: 13 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Assenze dal lavoro | Comparto Funzioni Centrali, Art. 29(4) (per analogia) | calcolata, lettura da confermare |
     | Congedo per violenza domestica | Art. 15 c. 3 CCNL 7/8/2024 | calcolata |
     | Ferie | Art. 3 c. 2 | calcolata, lettura da confermare |
     | Ferie | Art. 3 c. 3 | non ancora calcolata |

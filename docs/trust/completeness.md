@@ -18,11 +18,11 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 |---|---|---|---|---|---|
 | [commercio-confcommercio](../contracts/register/commercio-confcommercio.md#prove) | ai_verified | 130/130 | 0 | 0 | 4 |
 | [metalmeccanico-federmeccanica](../contracts/register/metalmeccanico-federmeccanica.md#prove) | ai_verified | 104/104 | 0 | 0 | 3 |
-| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 91/104 | 13 requisiti, 13 esame | 0 | 3 |
-| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 144/144 | 18 esame | 0 | 3 |
-| [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 180/193 | 13 requisiti, 14 esame | 0 | 3 |
-| [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 146/148 | 2 requisiti, 3 esame | 0 | 3 |
-| [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 136/137 | 1 requisiti, 1 esame | 0 | 3 |
+| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 91/105 | 14 requisiti, 14 esame | 0 | 3 |
+| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 144/145 | 1 requisiti, 19 esame | 0 | 3 |
+| [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 180/194 | 14 requisiti, 15 esame | 0 | 3 |
+| [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 146/149 | 3 requisiti, 4 esame | 0 | 3 |
+| [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 136/138 | 2 requisiti, 2 esame | 0 | 3 |
 | [lavoro-domestico-convivente](../contracts/register/lavoro-domestico-convivente.md#prove) | ai_verified | 69/69 | 0 | 0 | 5 |
 | [lavoro-domestico-convivente-orario-ridotto](../contracts/register/lavoro-domestico-convivente-orario-ridotto.md#prove) | ai_verified | 68/68 | 0 | 0 | 4 |
 | [lavoro-domestico-non-convivente](../contracts/register/lavoro-domestico-non-convivente.md#prove) | ai_verified | 69/69 | 0 | 0 | 5 |
@@ -55,7 +55,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#prove) | draft | 96/184 | 88 requisiti, 88 esame | 0 | 3 |
 | [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#prove) | draft | 6/14 | 8 requisiti, 9 esame | 0 | 3 |
 | [uneba-uneba](../contracts/register/uneba-uneba.md#prove) | ai_verified | 192/192 | 0 | 0 | 3 |
-| [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 16/64 | 48 requisiti, 49 esame, 1 funzioni | 0 | 3 |
+| [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 16/65 | 49 requisiti, 50 esame, 1 funzioni | 0 | 3 |
 | [dirigenza-sanitaria-area-sanita-aran](../contracts/register/dirigenza-sanitaria-area-sanita-aran.md#prove) | draft | 63/101 | 38 requisiti, 40 esame | 0 | 3 |
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/register/dirigenza-sanitaria-medico-veterinaria-aran.md#prove) | draft | 84/117 | 33 requisiti, 35 esame | 0 | 3 |
 | [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 22/174 | 152 requisiti, 152 esame | 0 | 3 |
@@ -127,12 +127,12 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [ortofrutticoli-agrumari](../contracts/register/ortofrutticoli-agrumari.md#prove) | draft | 15/137 | 122 requisiti, 120 esame | 0 | 3 |
 | [autoscuole-unasca](../contracts/register/autoscuole-unasca.md#prove) | ai_verified | 84/84 | 0 | 0 | 3 |
 | [dirigenza-funzioni-locali-aran](../contracts/register/dirigenza-funzioni-locali-aran.md#prove) | draft | 11/148 | 137 requisiti, 132 esame, 1 funzioni | 0 | 3 |
-| [dirigenza-istruzione-ricerca-aran](../contracts/register/dirigenza-istruzione-ricerca-aran.md#prove) | draft | 8/42 | 34 requisiti, 35 esame, 1 funzioni | 0 | 3 |
+| [dirigenza-istruzione-ricerca-aran](../contracts/register/dirigenza-istruzione-ricerca-aran.md#prove) | draft | 8/43 | 35 requisiti, 36 esame, 1 funzioni | 0 | 3 |
 | [cinema-audiovisivi-industria](../contracts/register/cinema-audiovisivi-industria.md#prove) | draft | 19/75 | 56 requisiti, 55 esame | 0 | 3 |
 | [anas](../contracts/register/anas.md#prove) | draft | 4/108 | 104 requisiti, 104 esame | 0 | 3 |
 | [esercizi-cinematografici-anec](../contracts/register/esercizi-cinematografici-anec.md#prove) | draft | 10/71 | 61 requisiti, 62 esame | 0 | 3 |
 | [funivie-anef](../contracts/register/funivie-anef.md#prove) | draft | 8/102 | 94 requisiti, 93 esame | 0 | 3 |
-| [dirigenza-funzioni-centrali-aran](../contracts/register/dirigenza-funzioni-centrali-aran.md#prove) | draft | 11/111 | 100 requisiti, 102 esame, 1 funzioni | 0 | 3 |
+| [dirigenza-funzioni-centrali-aran](../contracts/register/dirigenza-funzioni-centrali-aran.md#prove) | draft | 11/112 | 101 requisiti, 103 esame, 1 funzioni | 0 | 3 |
 | [farmacie-municipalizzate-assofarm](../contracts/register/farmacie-municipalizzate-assofarm.md#prove) | draft | 2/36 | 34 requisiti, 35 esame | 0 | 3 |
 | [ooss-unsic-confsal](../contracts/register/ooss-unsic-confsal.md#prove) | draft | 2/91 | 89 requisiti, 81 esame | 0 | 3 |
 | [agenzie-marittime-i481](../contracts/register/agenzie-marittime-i481.md#prove) | draft | 8/90 | 82 requisiti, 81 esame | 0 | 3 |

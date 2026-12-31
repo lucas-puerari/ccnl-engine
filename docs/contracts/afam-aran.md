@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 91 su 104 |
+| **Clausole con risposta** | 91 su 105 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -72,7 +72,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 14(3) (PDF p. 25) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
     | Straordinario | Art. 37 | calcolata |
 
-??? note "Ferie, permessi e congedi: 30 clausole, 19 calcolate"
+??? note "Ferie, permessi e congedi: 31 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anno sabbatico retribuito | Art. 29 | non cambia la busta paga |
@@ -84,6 +84,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Aspettativa non retribuita | Art. 37(2) (PDF p. 28) | calcolata |
     | Aspettativa non retribuita | Art. 43 (PDF p. 31) | calcolata |
     | Aspettativa non retribuita | Art. 5 c. 1 | calcolata |
+    | Assenze dal lavoro | Comparto Funzioni Centrali, Art. 29(4) (per analogia) | calcolata, lettura da confermare |
     | Congedo per vittime di violenza | Art. 17(1),(3)-(5),(9) | calcolata |
     | Ferie | Art. 10(6) (PDF p. 7) | non ancora calcolata |
     | Ferie | Art. 160 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
