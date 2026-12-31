@@ -63,33 +63,44 @@ def test_rejects_hours_out_of_the_day(
 
 def test_rejects_a_day_that_is_not_a_date() -> None:
     """The month is read from the days."""
-    with pytest.raises(InvalidInputError, match=r"WeatherStopDay\.day"):
+    with pytest.raises(InvalidInputError) as rejected:
         WeatherStopDay("2026-03-03", Decimal(8))  # type: ignore[arg-type]
+    assert (rejected.value.field, rejected.value.feature) == (
+        "WeatherStopDay.day",
+        FEATURE,
+    )
 
 
 @pytest.mark.parametrize(
-    ("days", "reason"),
+    ("days", "field"),
     [
-        ((), "at least a day"),
-        ((_NEXT, _DAY), "in order"),
-        ((_DAY, _DAY), "each once"),
-        ((_DAY, WeatherStopDay(date(2026, 4, 1), Decimal(8))), "of one month"),
-        ((_DAY, WeatherStopDay(date(2027, 3, 1), Decimal(8))), "of one month"),
+        ((), "days"),
+        ((_NEXT, _DAY), "days"),
+        ((_DAY, _DAY), "days"),
+        ((_DAY, WeatherStopDay(date(2026, 4, 1), Decimal(8))), "days"),
+        ((_DAY, WeatherStopDay(date(2027, 3, 1), Decimal(8))), "days"),
+        ({_DAY}, "days"),
+        ((_DAY, date(2026, 3, 5)), "days[1]"),
     ],
 )
-def test_rejects_days_that_are_not_those_of_a_month(
-    days: tuple[WeatherStopDay, ...], reason: str
-) -> None:
-    """One event holds the stops of one month."""
-    with pytest.raises(InvalidInputError, match=reason) as error:
-        WeatherStopEvent(days)
-    assert error.value.field == "WeatherStopEvent.days"
+def test_rejects_days_that_are_not_those_of_a_month(days: object, field: str) -> None:
+    """One event holds the stops of one month; a bad element names its index."""
+    with pytest.raises(InvalidInputError) as error:
+        WeatherStopEvent(days)  # type: ignore[arg-type]
+    assert (error.value.field, error.value.feature) == (
+        f"WeatherStopEvent.{field}",
+        FEATURE,
+    )
 
 
 def test_rejects_pending_hours_below_zero() -> None:
     """Hours of earlier months are a count."""
-    with pytest.raises(InvalidInputError, match="pending_hours"):
+    with pytest.raises(InvalidInputError) as rejected:
         WeatherStopEvent((_DAY,), Decimal(-1))
+    assert (rejected.value.field, rejected.value.feature) == (
+        "WeatherStopEvent.pending_hours",
+        FEATURE,
+    )
 
 
 def test_a_run_holds_one_event() -> None:
@@ -102,21 +113,24 @@ def test_a_run_holds_one_event() -> None:
 
 
 @pytest.mark.parametrize(
-    ("facts", "reason"),
+    ("facts", "field"),
     [
-        ({"days_in_year": -1}, r"WeatherStopEvent\.days_in_year"),
-        ({"days_in_year": "3"}, r"WeatherStopEvent\.days_in_year"),
-        ({"other_cause": 1}, r"WeatherStopEvent\.other_cause"),
-        ({"daily_pay_before": 50}, r"WeatherStopEvent\.daily_pay_before"),
-        ({"daily_pay_before": Decimal(0)}, r"WeatherStopEvent\.daily_pay_before"),
+        ({"days_in_year": -1}, "days_in_year"),
+        ({"days_in_year": "3"}, "days_in_year"),
+        ({"other_cause": 1}, "other_cause"),
+        ({"daily_pay_before": 50}, "daily_pay_before"),
+        ({"daily_pay_before": Decimal(0)}, "daily_pay_before"),
     ],
     ids=["below-zero", "text", "number", "no-decimal", "no-pay"],
 )
-def test_rejects_the_facts_of_a_farm(facts: dict[str, Any], reason: str) -> None:
+def test_rejects_the_facts_of_a_farm(facts: dict[str, Any], field: str) -> None:
     """A whole number from zero and a bool; the days may be not stated."""
-    with pytest.raises(InvalidInputError, match=reason) as error:
+    with pytest.raises(InvalidInputError) as error:
         WeatherStopEvent((_DAY,), **facts)
-    assert error.value.feature == "weather_stop"
+    assert (error.value.field, error.value.feature) == (
+        f"WeatherStopEvent.{field}",
+        FEATURE,
+    )
 
 
 def test_the_facts_of_a_farm_not_stated() -> None:

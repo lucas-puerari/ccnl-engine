@@ -14,7 +14,6 @@ from italian_payroll_engine.absence.insured.injury.comporto.rules import injury_
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
-from italian_payroll_engine.types import present
 from italian_payroll_engine.sickness.counting.rules import with_window_counting
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
@@ -24,6 +23,7 @@ from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.types import present
 
 
 @pytest.mark.parametrize(

@@ -15,6 +15,7 @@ from italian_payroll_engine.absence.insured.inputs import (
     PaternityLeaveEvent,
 )
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -175,6 +176,17 @@ def test_the_wages_of_the_years_are_amounts(wages: object) -> None:
     assert info.value.field is not None
     assert info.value.field.startswith("WorkInjuryEvent.contractual_wage_by_year")
     assert info.value.feature == "workplace_injury"
-    stated = {2026: Decimal("52.59")}
-    event = WorkInjuryEvent(first, last, contractual_wage_by_year=stated)
+
+
+def test_wage_year_lower_bound_and_diagnosis_normalization() -> None:
+    """The input accepts the first calendar year and normalizes a diagnosis code."""
+    first, last = _MARCH
+    stated = {1: Decimal("52.59"), 2026: Decimal("52.60")}
+    event = WorkInjuryEvent(
+        first,
+        last,
+        contractual_wage_by_year=stated,
+        serious_illness_kind="oncological",  # type: ignore[arg-type]
+    )
     assert event.contractual_wage_by_year == stated
+    assert event.serious_illness_kind is SeriousIllnessKind.ONCOLOGICAL
