@@ -28,7 +28,9 @@ from italian_payroll_engine.sickness.integration.band.models import (
 from italian_payroll_engine.sickness.integration.condition.models import (
     ShortAbsenceReduction,
 )
-from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.sickness.models import SicknessEpisode
 

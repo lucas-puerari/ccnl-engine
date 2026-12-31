@@ -12,7 +12,7 @@ from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.sickness.agricultural import rules as agricultural
-from italian_payroll_engine.sickness.day.annual import InpsDays, take
+from italian_payroll_engine.sickness.day.annual.rules import InpsDays, take
 from italian_payroll_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:

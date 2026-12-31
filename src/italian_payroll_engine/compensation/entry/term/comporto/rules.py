@@ -11,7 +11,7 @@ from italian_payroll_engine.errors import MissingRequiredFactError
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
-    from italian_payroll_engine.sickness.integration.cumulation import (
+    from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
     from italian_payroll_engine.sickness.integration.models import SicknessRules

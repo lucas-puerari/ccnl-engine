@@ -32,7 +32,7 @@ from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.fund.solidarity.coverage import covered_fund
 from italian_payroll_engine.fund.solidarity.services import owed_rates
 from italian_payroll_engine.run.models import RunKind
-from italian_payroll_engine.sickness.cumulation.worker import worker_of
+from italian_payroll_engine.sickness.cumulation.worker.models import worker_of
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.event.rules import on_event_base
 from italian_payroll_engine.sickness.fund.rules import fund_rules

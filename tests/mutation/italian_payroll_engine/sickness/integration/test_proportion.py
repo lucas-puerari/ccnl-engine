@@ -13,7 +13,7 @@ import pytest
 from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.sickness.integration.cumulation import (
+    from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
 

@@ -24,7 +24,7 @@ from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.event.facade import HolidayWorkEvent
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.sickness.day.models import SickPayRules
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.working_time.inputs import HolidayWorkKind

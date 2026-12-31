@@ -9,7 +9,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.sickness.day.annual import JobState
+from italian_payroll_engine.sickness.day.annual.rules import JobState
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.day.models import SickPayRules

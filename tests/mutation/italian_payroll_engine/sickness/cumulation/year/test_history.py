@@ -14,7 +14,7 @@ import pytest
 
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.sickness.comporto.models import ComportoWindow
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.cumulation.year.history.rules import history_reach
 from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 from italian_payroll_engine.sickness.integration.condition.models import CarenzaByEvent

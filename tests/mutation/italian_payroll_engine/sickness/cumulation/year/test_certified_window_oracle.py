@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.sickness.comporto.disability import (
+from italian_payroll_engine.sickness.comporto.disability.models import (
     DisabilityBand,
     DisabilityExtension,
 )

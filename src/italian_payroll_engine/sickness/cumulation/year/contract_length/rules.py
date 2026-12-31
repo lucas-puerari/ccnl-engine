@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
     from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
     from italian_payroll_engine.sickness.integration.models import SicknessRules
 

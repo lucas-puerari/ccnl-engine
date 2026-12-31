@@ -1190,7 +1190,7 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/pay/test_calzaturiero_short.py::test_certified_disability_extends_both_comporto_limits"
+        "tests/mutation/italian_payroll_engine/sickness/day/episode_extension/test_calzaturiero_short.py::test_certified_disability_extends_both_comporto_limits"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
