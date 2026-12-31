@@ -15,8 +15,8 @@ from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 from italian_payroll_engine.sickness.handlers import _span
 from italian_payroll_engine.sickness.medical import pay
-from italian_payroll_engine.sickness.medical.counting import split_visit_days
 from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
+from italian_payroll_engine.sickness.medical.rules import split_visit_days
 from italian_payroll_engine.sickness.medical.validators import (
     check_medical_visit_overlap,
 )

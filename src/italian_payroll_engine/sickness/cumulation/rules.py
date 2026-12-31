@@ -43,7 +43,7 @@ from italian_payroll_engine.sickness.cumulation.worker.models import (
     ShortAbsence,
     SicknessWorker,
 )
-from italian_payroll_engine.sickness.medical.counting import split_visit_days
+from italian_payroll_engine.sickness.medical.rules import split_visit_days
 from italian_payroll_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:

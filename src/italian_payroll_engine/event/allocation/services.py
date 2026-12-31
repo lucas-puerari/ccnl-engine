@@ -45,7 +45,7 @@ from italian_payroll_engine.ledger.models import LedgerEntry
 from italian_payroll_engine.ledger.posting.services import post as _post
 from italian_payroll_engine.pay_item.facade import PayItem
 from italian_payroll_engine.pay_item.services import _ZERO
-from italian_payroll_engine.sickness.medical.pay import counts_appointments
+from italian_payroll_engine.sickness.medical.services import counts_appointments
 from italian_payroll_engine.sickness.medical.validators import (
     check_medical_visit_overlap,
 )

@@ -13,7 +13,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.sickness.handlers import _handle_sickness_episode
-from italian_payroll_engine.sickness.medical.pay import (
+from italian_payroll_engine.sickness.medical.services import (
     counts_appointments,
     hourly_visit_effect,
 )
