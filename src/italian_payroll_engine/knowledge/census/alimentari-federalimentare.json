@@ -836,11 +836,11 @@
         "section": "Art. 6"
       },
       "discriminant": "negotiated",
-      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 6 p. 29: «potranno essere presentate ulteriori richieste»; bargaining permission creates no national pay entitlement.",
       "calculation": "company_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model company-negotiated economic clauses as external inputs where applicable; add a scenario."
+      "remediation": "Treat improvements under Art. 6 as separately negotiated additions, not as a second national supplement."
     },
     {
       "id": "damage_deduction_oil_max_10pct",
@@ -2835,11 +2835,11 @@
         "section": "Art. 21 ter"
       },
       "discriminant": "negotiated_indemnity",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 21 ter p. 61: «Gli accordi di secondo livello, o in loro assenza i contratti individuali, stabiliscono» the optional indemnity; there is no national entitlement.",
       "calculation": "remote_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement remote_work/negotiated_indemnity, accounting for applicable employee and company-level conditions; collect a variant-specific test."
+      "remediation": "Keep any smart-working allowance in the applicable local or individual agreement because Art. 21 ter sets no national rate."
     },
     {
       "id": "salary_increment_iar_levels_2027",
