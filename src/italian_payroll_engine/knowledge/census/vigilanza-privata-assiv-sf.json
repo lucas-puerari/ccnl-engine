@@ -1449,15 +1449,19 @@
       "institute": "union_dues",
       "variant": "authorized_one_percent",
       "source": {
-        "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
-        "section": "General art. 22; SF art. 33"
+        "document_id": "cnel-accordo-vigilanza-30-05-2023-full",
+        "section": "Contributi Associativi Sindacali (replacement of Art. 22)"
       },
       "discriminant": "authorized_one_percent",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode the quoted union dues authorized one percent clause in the SF bundle and an engine calculation path; add a collected SF-specific test. A source quotation/provenance alone is not executable."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.union_dues",
+      "calculation": "union_dues",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_signed_delegation_uses_january_floor[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_signed_delegation_uses_january_floor[monthly]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_signed_delegation_uses_january_floor[thirteenth]"
+      ],
+      "remediation": "Validate the minimum against an explicitly supplied delegation amount; support any later union-specific change only on authorized instruction."
     },
     {
       "id": "worker_category_apprentice",
@@ -1558,11 +1562,14 @@
         "section": "General art. 127; SF art. 33"
       },
       "discriminant": "full_net_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.absence_rules",
-      "calculation": "src/italian_payroll_engine: workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vigilanza-privata-assiv-sf.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify injury rule and offset of INAIL indemnity with exact SF test."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_injury_waiting_and_advance[five-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_injury_waiting_and_advance[six-days]"
+      ],
+      "remediation": "Verify the worker-favourable SF cross-reference and full ordinary advance. Capture actual INAIL excess, worker refund, denied status, and clinical recovery separately."
     }
   ]
 }

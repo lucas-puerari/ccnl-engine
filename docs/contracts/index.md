@@ -11,9 +11,9 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 |---|---:|---|---:|---|
 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | 2.353.179 | marzo&nbsp;2024 | 130 su 130 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | 1.584.560 | novembre&nbsp;2025 | 104 su 104 | 🤖&nbsp;AI |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | 1.254.737 | luglio&nbsp;2026 | 81 su 82 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 141 su 141 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 172 su 172 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | 1.254.737 | luglio&nbsp;2026 | 91 su 104 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 144 su 144 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 180 su 193 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | 1.254.737 | luglio&nbsp;2026 | 146 su 148 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | 1.254.737 | luglio&nbsp;2026 | 136 su 137 | 📝&nbsp;Bozza |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | 804.464 | ottobre&nbsp;2025 | 69 su 69 | 🤖&nbsp;AI |
@@ -90,7 +90,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Istituzioni Formative Private (Scuole Private Religiose) — AGIDAE](scuole-private-agidae.md) | 35.484 | maggio&nbsp;2026 | 12 su 98 | 📝&nbsp;Bozza |
 | [CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)](metalmeccanico-confimi-pmi.md) | 34.141 | agosto&nbsp;2026 | 9 su 275 | 📝&nbsp;Bozza |
 | [CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)](autorimesse-ic35.md) | 33.077 | dicembre&nbsp;2025 | 11 su 99 | 📝&nbsp;Bozza |
-| [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | 31.744 | maggio&nbsp;2025 | 6 su 131 | 📝&nbsp;Bozza |
+| [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | 31.744 | maggio&nbsp;2025 | 6 su 133 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori addetti alle industrie delle pelli e dei succedanei della pelle (Assopellettieri)](pelli-cuoio-industria-assopellettieri.md) | 29.482 | - | 28 su 181 | 📝&nbsp;Bozza |
 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | 28.659 | novembre&nbsp;2024 | 86 su 86 | 🤖&nbsp;AI |
 | [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | 28.035 | aprile&nbsp;2026 | 3 su 96 | 📝&nbsp;Bozza |

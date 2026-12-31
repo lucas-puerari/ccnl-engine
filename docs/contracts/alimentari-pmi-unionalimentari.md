@@ -8,7 +8,7 @@
 | **Codice CNEL** | E018 |
 | **Ultimo rinnovo** | 28 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 131 |
+| **Clausole con risposta** | 6 su 133 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -138,7 +138,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | art. 29, vini liquori | calcolata, lettura da confermare |
     | Domeniche e festività | art. 31 | calcolata, lettura da confermare |
 
-??? note "Ferie, permessi e congedi: 19 clausole, 1 calcolata"
+??? note "Ferie, permessi e congedi: 20 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Ferie | art. 14, ferie | non ancora calcolata |
@@ -160,12 +160,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | art. 5, assemblea | non ancora calcolata |
     | Permessi sindacali retribuiti | art. 5, permessi per cariche sindacali | non ancora calcolata |
     | Permessi sindacali retribuiti | art. 62.5 | non ancora calcolata |
+    | Trattenuta per assenze non retribuite | art. 45 b | calcolata, lettura da confermare |
 
-??? note "Malattia e infortunio: 11 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | art. 14, infortunio | non ancora calcolata |
-    | Infortunio sul lavoro | art. 37 | non ancora calcolata |
+    | Infortunio sul lavoro | art. 36, panificazione industriale | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | art. 37 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | art. 68 | non ancora calcolata |
     | Malattia | art. 10, non-discrimination | non ancora calcolata |
     | Malattia | art. 14, malattia | non ancora calcolata |

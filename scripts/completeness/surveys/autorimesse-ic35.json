@@ -21,7 +21,7 @@
       "clause": "Art. 69",
       "text": 0,
       "page": 115,
-      "quote": "tanti ventiseiesimi quante sono state le giornate di assenza",
+      "quote": "Dalla retribuzione globale mensile (comprensiva di tutti gli elementi) vanno detratti\ntanti ventiseiesimi quante sono state le giornate di assenza per malattia ed infortunio",
       "requirement_ids": [
         "absence_rules_unpaid_deduction"
       ]
@@ -736,7 +736,7 @@
       "clause": "Art. 60",
       "text": 0,
       "page": 110,
-      "quote": "il 50% per gli ulteriori 6 mesi",
+      "quote": "A tutti i dipendenti viene riconosciuto il 100% per i primi 6 mesi della retribuzione\nglobale netta e il 50% per gli ulteriori 6 mesi della retribuzione globale netta",
       "requirement_ids": [
         "sickness_all_workers_after_six_months"
       ]
@@ -791,7 +791,7 @@
       "clause": "Art. 60",
       "text": 0,
       "page": 108,
-      "quote": "il calcolo del periodo di comporto è sospeso",
+      "quote": "il calcolo\ndel periodo di comporto è sospeso, anche ai fini del trattamento economico",
       "requirement_ids": [
         "sickness_serious_illness_comporto_pause"
       ]
@@ -1099,7 +1099,7 @@
       "clause": "Art. 60",
       "text": 0,
       "page": 110,
-      "quote": "fino a raggiungere il",
+      "quote": "l’azienda integra, a Partire dal primo giorno e fino alla guarigione clinica, l’indennità\nper inabilità temporanea erogata dall’INAIL ai sensi di legge fino a raggiungere il\n100% della retribuzione globale.",
       "requirement_ids": [
         "workplace_injury_inail_topup"
       ]

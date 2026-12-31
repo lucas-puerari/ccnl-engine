@@ -4438,7 +4438,7 @@
     "effective_from": "2025-12-09",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
-    "source_hash": "fb4214176bac741e0a4ebfb4387d734353b9bef0069d7a699fca4708cd163587",
+    "source_hash": "8c6eff5470d96e3779c6f1d8ac4573f16555bee08e809648eccbdc835a5ff28f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5018,19 +5018,22 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "autorimesse-ic35",
-            "title": "CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/noleggio---autorimesse"
+            "document_id": "ccnl-aniasa-2022-12-15",
+            "title": "CCNL 15 dicembre 2022 (stesura)",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL-AUTONOLEGGIO-ANIASA_2022-2024.pdf",
+            "sha256": "fafa013d5843ab750bb1f6e0ccad3b3c60e560ada3a07e576793f68e4d40196e"
           },
-          "section": "Divisore giornaliero 26 (settore terziario/trasporti)"
+          "section": "Arts. 69 and 40",
+          "page": "115; 86-87",
+          "quote": "Dalla retribuzione globale mensile (comprensiva di tutti gli elementi) vanno detratti\ntanti ventiseiesimi quante sono state le giornate di assenza per malattia ed infortunio"
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-12-15"
-        }
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "note": "Monthly global salary divided by 26 per unpaid working day. Art. 40 hourly schedule is 173 (40h), 182 (drivers) and 191 (night guards), already selected by the normal weekly profile. Signed December 2025 renewal did not replace these articles; Art. 69 is restated on p. 116 of the consolidated text. Retain the derived posting gate."
       }
     },
     "leave_rules": {
@@ -5063,32 +5066,66 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "autorimesse-ic35",
-            "title": "CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/noleggio---autorimesse"
+            "document_id": "ccnl-aniasa-2022-12-15",
+            "title": "CCNL 15 dicembre 2022 (stesura)",
+            "kind": "associazione",
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL-AUTONOLEGGIO-ANIASA_2022-2024.pdf",
+            "sha256": "fafa013d5843ab750bb1f6e0ccad3b3c60e560ada3a07e576793f68e4d40196e"
           },
-          "section": "Malattia — integrazione al 100%; max 180 giorni"
+          "section": "Art. 60, treatment for all employees",
+          "page": "110",
+          "quote": "A tutti i dipendenti viene riconosciuto il 100% per i primi 6 mesi della retribuzione\nglobale netta e il 50% per gli ulteriori 6 mesi della retribuzione globale netta"
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-12-15"
-        }
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "note": "The December 2025 renewal retains the net pay provision, restated on p. 111 of the consolidated text. Full from the first day for six calendar months, half for another six, with the 36-month window. A single illness uses exact calendar months; separate spells use the existing day-count convention pending independent review. The separate operaio annual provision, statutory refusal and specific apprentice/fixed-term/vertical limits remain open."
       },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 36,
-          "comporto_days": 365
+      "net_basis": true,
+      "cumulation": {
+        "window_years": 3,
+        "reduced_integration_rate": "0.50",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 183,
+            "comporto_days": 365,
+            "window_months": 36,
+            "full_pay_months": 6,
+            "comporto_months": 12
+          }
+        ],
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-aniasa-2022-12-15",
+                "title": "CCNL 15 dicembre 2022 (stesura)",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL-AUTONOLEGGIO-ANIASA_2022-2024.pdf",
+                "sha256": "fafa013d5843ab750bb1f6e0ccad3b3c60e560ada3a07e576793f68e4d40196e"
+              },
+              "section": "Art. 60, serious conditions",
+              "page": "108",
+              "quote": "il calcolo\ndel periodo di comporto è sospeso, anche ai fini del trattamento economico"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "Treat certified qualifying dates, including qualifying transplant stays, as excluded from both counters. No blanket exclusion for an ordinary hospital stay. The excluded date retains the rate at the paused count."
+          }
         }
-      ]
+      }
     },
     "insured_absence": {
       "parental": {
@@ -5121,6 +5158,31 @@
             "review_id": "2026-11-28-ai-autorimesse-ic35-travel-parental",
             "effective_from": null
           }
+        }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-aniasa-2022-12-15",
+              "title": "CCNL 15 dicembre 2022 (stesura)",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL-AUTONOLEGGIO-ANIASA_2022-2024.pdf",
+              "sha256": "fafa013d5843ab750bb1f6e0ccad3b3c60e560ada3a07e576793f68e4d40196e"
+            },
+            "section": "Art. 60, Infortunio sul lavoro",
+            "page": "110",
+            "quote": "l’azienda integra, a Partire dal primo giorno e fino alla guarigione clinica, l’indennità\nper inabilità temporanea erogata dall’INAIL ai sensi di legge fino a raggiungere il\n100% della retribuzione globale."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "note": "The December 2025 renewal retains this article, restated on p. 111 of the consolidated text. Full gross pay from the first absence, including waiting days; no advance specified. Caller supplies the recognized end of temporary incapacity; retention lasts until clinical recovery separately from sickness."
         }
       }
     },

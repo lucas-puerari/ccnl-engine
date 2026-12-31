@@ -137,15 +137,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 80 | non ancora calcolata |
     | Trattenuta per assenze non retribuite | Art. 69 | calcolata, lettura da confermare |
 
-??? note "Malattia e infortunio: 8 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 60 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 60 | calcolata, lettura da confermare |
     | Malattia | Art. 29 | non ancora calcolata |
     | Malattia | Art. 30 | non ancora calcolata |
     | Malattia | Art. 32 | non ancora calcolata |
-    | Malattia (3 clausole) | Art. 60 | calcolata, lettura da confermare |
-    | Malattia | Art. 60 | non ancora calcolata |
+    | Malattia (4 clausole) | Art. 60 | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

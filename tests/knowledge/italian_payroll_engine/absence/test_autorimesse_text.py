@@ -1,0 +1,86 @@
+"""ANIASA arts. 40, 60 and 69, retained in the 2025 renewal."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkInjuryEvent
+from italian_payroll_engine.inputs import WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.decision.models import CalculationDecision
+
+_AGREEMENT = "autorimesse-ic35"
+pytestmark = pytest.mark.census("autorimesse-ic35")
+
+
+def _july_sickness(*excluded: date) -> CalculationDecision:
+    """Calculate an illness starting on January 1.
+
+    Returns:
+        The sickness decision on July 1.
+    """
+    result = commercio_run(
+        SicknessEpisode(
+            "s",
+            date(2026, 1, 1),
+            date(2026, 7, 1),
+            hospital_stays=(),
+            excluded_comporto_days=excluded,
+        ),
+        ccnl_id=_AGREEMENT,
+        level_code="B2",
+        month=7,
+        category=WorkerCategory.IMPIEGATO,
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    return decision
+
+
+def test_injury_waiting_and_top_up() -> None:
+    """2352.15/26 x 3 = 271.40 waiting; 90.47 less 63.45 = 27.02."""
+    result = commercio_run(
+        WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 13)),
+        ccnl_id=_AGREEMENT,
+        level_code="B2",
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    # INAIL: 2352.15/173 x 40/6 x 14/12 x 60% = 63.45.
+    assert decision.inputs["carenza"] == Decimal("271.40")
+    assert decision.inputs["indemnity"] == Decimal("63.45")
+    assert decision.inputs["indemnity_advanced"] == "no"
+    assert decision.inputs["integration"] == Decimal("27.02")
+
+
+def test_second_six_months() -> None:
+    """July 1 follows six full calendar months: 2352.15/26 x 50% = 45.24."""
+    july = _july_sickness()
+    assert july.inputs["band_full_pay_days"] == Decimal(181)
+    assert july.inputs["band_comporto_days"] == Decimal(365)
+    assert july.amount == Decimal("45.24")
+
+
+def test_qualifying_stay_pauses_pay_count() -> None:
+    """One certified exclusion keeps July 1 at full pay, 2352.15/26 = 90.47."""
+    assert _july_sickness(date(2026, 6, 30)).amount == Decimal("90.47")
+
+
+def test_daily_and_hourly_absence() -> None:
+    """Art. 40: 2352.15/173 = 13.60; art. 69 /26 is still gated."""
+    day = date(2026, 3, 10)
+    result = commercio_run(
+        AbsenceEvent(day, Decimal(1)), ccnl_id=_AGREEMENT, level_code="B2"
+    )
+    assert result.unpaid_absence_deduction == Decimal("13.60")
+    with pytest.raises(MissingRuleError, match="status derived"):
+        commercio_run(
+            AbsenceEvent(day, Decimal(8), working_days=1),
+            ccnl_id=_AGREEMENT,
+            level_code="B2",
+        )

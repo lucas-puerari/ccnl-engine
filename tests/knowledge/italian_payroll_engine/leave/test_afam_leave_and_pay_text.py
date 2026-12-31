@@ -87,6 +87,7 @@ def test_five_day_leave_for_every_afam_profile(
         (date(2026, 1, 1), 6, 30),
         (date(2022, 1, 1), 6, 32),
         (date(2022, 1, 1), 5, 28),
+        (date(2026, 1, 1), 5, 26),
     ],
 )
 def test_seniority_and_workweek_set_five_or_six_day_leave(
