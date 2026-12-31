@@ -572,7 +572,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits"
       ],
-      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+      "remediation": "Recheck the 180 days in 12 months and the exclusion of probation and notice from job protection."
     },
     {
       "id": "sickness_disability_oncology_60_extra",
@@ -589,7 +589,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits"
       ],
-      "remediation": "Certified disability now extends protection 60 days without employer pay. Add oncological eligibility to the same extension without stacking the two triggers, and stop contractual seniority for the additional days without stopping statutory rights. One extra qualifying day gives EUR 0 employer pay and zero contractual service credit."
+      "remediation": "Add oncology to the same 60-day unpaid disability extension without stacking eligibility; suspension of contractual service credit is also open."
     },
     {
       "id": "sickness_hospital_suspends_ferie",
@@ -604,7 +604,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Suspend overlapping approved vacation when certified sickness involves hospitalization. Restore one vacation day per qualifying overlap, worth EUR 100 at EUR 100 daily pay, not an additional cash payment."
+      "remediation": "Restore overlapping vacation for documented hospital stays; separately handle the prognosis and vacation-length conditions of Art. 45 ter."
     },
     {
       "id": "sickness_impiegati_over_10_years",
@@ -619,7 +619,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Select the calendar-month tier only for an impiegato without mutual-insurer coverage and strictly beyond ten years. Full for two months, half for four; month three on EUR 100 daily pay is EUR 50."
+      "remediation": "Use two calendar months full and four half only for a clerk beyond ten years without mutual-insurer economic coverage."
     },
     {
       "id": "sickness_impiegati_upto_10_years",
@@ -634,7 +634,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Select the calendar-month tier only for an impiegato without mutual-insurer coverage. Full for one month, half for two; month two on EUR 100 daily pay is EUR 50."
+      "remediation": "For a clerk with at most ten completed years and no mutual-insurer economic coverage, select one full calendar month then two at half."
     },
     {
       "id": "sickness_regional_cassa_nonmember_100_percent",
@@ -649,7 +649,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Distinguish no local fund, local fund with membership, and local fund without membership. With local fund and nonmembership, EUR 100 target less EUR 60 indemnity leaves EUR 40 employer top-up; with membership the fund pays, subject to eligibility."
+      "remediation": "Identify regions with a fund before applying the 100% direct target to nonmembers or assigning the member’s supplement outside payroll."
     },
     {
       "id": "sickness_requested_unpaid_extension",
@@ -664,7 +664,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply a separately approved unpaid period on documented request for permanent workers, up to 4 or 6 months by bakery type. An extra day protects the job and pays EUR 0."
+      "remediation": "Track timely documented requests by permanent staff and preserve the job without pay for up to four artisan or six industrial months."
     },
     {
       "id": "sickness_waiting_days_100_percent",
@@ -681,7 +681,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_waiting_rate_for_short_and_long_illnesses"
       ],
-      "remediation": "100% rate is already present and tested; select normal pay through five days, global as-if-worked pay above five days, and allow the mutual fund as payer. For EUR 100 normal versus EUR 110 global per day, waiting pay is EUR 300 or EUR 330."
+      "remediation": "The common 100% rate is tested; distinguish normal pay through day five from global pay above five and allow the applicable fund as payer."
     },
     {
       "id": "sickness_without_cassa_days_4_to_20",
@@ -696,7 +696,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add a regional fund existence fact distinct from employer membership and an additive employer share triggered by INPS entitlement. On EUR 100 ordinary pay excluding extra-month accrual, employer owes EUR 25 plus any INPS paid separately."
+      "remediation": "Where no local fund exists, add 25% of wages excluding extra-month accrual from day 4 to 20 on days the insurer indemnifies."
     },
     {
       "id": "sickness_without_cassa_from_day_21",

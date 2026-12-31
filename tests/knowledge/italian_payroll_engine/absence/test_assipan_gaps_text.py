@@ -54,6 +54,9 @@ def test_ordinary_and_protected_sickness_limits() -> None:
     # Both pay only the employer share of day 180: 2,000.35/26 x (1 - 0.6666).
     assert ordinary.inputs["employer_integration"] == Decimal("25.65")
     assert protected.amount == ordinary.amount
+    last_protected = _sickness(first, date(2026, 8, 30), disabled=True)
+    assert last_protected.reason_code != "sickness_beyond_comporto"
+    assert last_protected.amount == Decimal(0)
     expired = _sickness(first, date(2026, 8, 31), disabled=True)
     assert expired.reason_code == "sickness_beyond_comporto"
     assert expired.amount == Decimal(0)
