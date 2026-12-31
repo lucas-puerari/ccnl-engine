@@ -113,7 +113,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: Apprenticeship not modelled. Art. 3 defines three periods (0-12 months 2 levels below, 12-24 months 1 level below, 24-36 months destination pay) with a special 18-month track for L6 and destination pay in period 3. The engine supports ApprenticeshipUnderClassification with levels_below periods, but L6's shorter duration and period-3 destination-pay override require per-destination customisation not yet extracted from source. Deferred pending dedicated source review.",
+        "text": "SIMPLIFICATION: Art. 8 professional apprenticeship models the Lapidei pay level; it does not retain the separate classification when pay is already at destination. The contribution-net ceiling is modeled at destination pay and after conversion, not against a separate lower classification. Include recognized prior apprenticeship in months_elapsed and state the actual shortened training_ends_on, if applicable. Dual apprenticeship is not modeled.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -648,6 +648,30 @@
         }
       ]
     },
+    "apprentice_net_cap": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
+          "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
+          "kind": "associazione",
+          "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+          "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+        },
+        "page": "34",
+        "section": "Art. 8, Apprendistato professionalizzante",
+        "quote": "potrà superare, per tutto il periodo agevolato, la retribuzione netta del lavoratore non apprendista di analogo livello."
+      },
+      "transformation": "Cap contribution-net pay at the same-level non-apprentice amount during apprenticeship and throughout post-training contribution relief.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T00:00:00Z",
+        "effective_from": "2025-09-09",
+        "verification_status": "unverified"
+      }
+    },
+    "net_cap_after_training": true,
     "seniority_increments": {
       "cadence_months": 24,
       "maximum_count": 5,
@@ -750,6 +774,38 @@
           "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
           "effective_from": "2019-04-01"
         }
+      },
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2019-04-01",
+            "valid_until": null,
+            "value": "0.00",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
+                  "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                  "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+                },
+                "page": "34",
+                "section": "Art. 8, Apprendistato professionalizzante",
+                "quote": "Al termine del periodo di apprendistato, al lavoratore che abbia conseguito la qualificazione, l'anzianità di servizio maturata durante il periodo stesso sarà considerata utile ai fini della maturazione degli aumenti periodici di anzianità nella categoria conseguita."
+              },
+              "transformation": "No increment during the training: the increments matured are paid from the qualification.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-31T07:05:40Z",
+                "effective_from": "2019-04-01",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
       }
     },
     "accrual_rule": {
@@ -3771,7 +3827,115 @@
       }
     }
   ],
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_standard",
+      "destination_levels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "stated_by_contract": true,
+      "training_months": 36,
+      "suspension_extension_over_days": 45,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
+            "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "30,31,32,34,35",
+          "section": "Art. 8, Apprendistato professionalizzante, Lapidei",
+          "quote": "a 12 mesi: fino a due livelli sotto quello di destinazione finale con retribuzione corrispondente a quella minima contrattuale del livello iniziale di inquadramento;"
+        },
+        "transformation": "For Lapidei levels 1 to 5 use the stated entry level within two levels of destination, then one below at month 12, then destination pay at month 24; qualify after 36 months. Art. 8 adds the full length of a qualifying absence over 45 days, recognizes documented prior apprenticeship in the same duties with gaps of at most one year, applies Art. 51 sickness by category, credits training service for increments at qualification, and sets 15 days of notice from the end of training.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-09-09",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_level_six",
+      "destination_levels": [
+        "6"
+      ],
+      "stated_by_contract": true,
+      "training_months": 18,
+      "suspension_extension_over_days": 45,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 6,
+          "levels_below": 2
+        },
+        {
+          "months_from": 6,
+          "months_until": 12,
+          "levels_below": 0,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
+            "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
+            "kind": "associazione",
+            "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+            "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+          },
+          "page": "30,31,35",
+          "section": "Art. 8, Apprendistato professionalizzante, Lapidei, level 6",
+          "quote": "eccezione per la Categoria 6ª, la cui retribuzione sarà quella prevista per il livello di destinazione finale (categoria 6ª);"
+        },
+        "transformation": "Use three six-month periods. Level 6 already pays the destination minimum in period two; period three keeps that minimum. Extend training by the full length of a qualifying absence over 45 days.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-09-09",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/materiali-costruzione-lapidei-confapi",
     "version": "2026.2",
@@ -3780,7 +3944,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "50b087d2684f46b4cdf42874706bff2c1ff6196ac14b991d40a0ac62da59fc2f"
+    "source_hash": "8f3f21282195bd9274848a4e595eed594fd999f225390b09121977c00cecb8db"
   },
   "work_rules": {
     "insured_absence": {
@@ -4628,6 +4792,7 @@
       "daily_divisor_method": "by_26"
     },
     "notice": {
+      "apprentice_end_days": 15,
       "bands": [
         {
           "levels": [

@@ -222,7 +222,7 @@ Nessun limite ancora valido registrato per questo contratto.
 ### Senza effetto sugli importi
 
 !!! note ""
-    SIMPLIFICATION: Apprenticeship not modelled. Art. 3 defines three periods (0-12 months 2 levels below, 12-24 months 1 level below, 24-36 months destination pay) with a special 18-month track for L6 and destination pay in period 3. The engine supports ApprenticeshipUnderClassification with levels_below periods, but L6's shorter duration and period-3 destination-pay override require per-destination customisation not yet extracted from source. Deferred pending dedicated source review.
+    SIMPLIFICATION: Art. 8 professional apprenticeship models the Lapidei pay level; it does not retain the separate classification when pay is already at destination. The contribution-net ceiling is modeled at destination pay and after conversion, not against a separate lower classification. Include recognized prior apprenticeship in months_elapsed and state the actual shortened training_ends_on, if applicable. Dual apprenticeship is not modeled.
 
 ### Di tutto il motore
 

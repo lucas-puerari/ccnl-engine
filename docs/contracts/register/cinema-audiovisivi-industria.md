@@ -10,7 +10,7 @@
 | **Lavoratori** | 8.038 |
 | **Versione delle regole** | `2025.1` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 19 su 74 |
+| **Clausole con risposta** | 19 su 75 |
 
 [← Scheda del contratto](../cinema-audiovisivi-industria.md)
 
@@ -180,7 +180,7 @@ Nessun limite ancora valido registrato per questo contratto.
 ### Senza effetto sugli importi
 
 !!! note ""
-    SIMPLIFICATION: Apprenticeship provisions not modeled (primary CCNL text not publicly available). Field left empty.
+    SIMPLIFICATION: Art. 21 pays destination level 2 at level 1 throughout training; state the actual training end, accounting for recognized prior training. Destinations 3 through 7S still refuse: the text gives two pay stages but not their boundary. No separate end-of-training notice duration is stated in Art. 21.
 
 ### Di tutto il motore
 

@@ -998,10 +998,10 @@
     {
       "id": "worker_category",
       "variant": "apprentice",
-      "clause": "Art. 58",
+      "clause": "Art. 58, inquadramento nella medesima qualifica professionale",
       "text": 1,
       "page": 136,
-      "quote": "inferiore di più di due posizioni organizzativellivelli",
+      "quote": "riferiti alla medesima qualifica professionale rispetto a",
       "requirement_ids": [
         "worker_category_apprentice"
       ]

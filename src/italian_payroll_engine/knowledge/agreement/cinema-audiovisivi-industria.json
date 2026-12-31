@@ -65,7 +65,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: Apprenticeship provisions not modeled (primary CCNL text not publicly available). Field left empty.",
+        "text": "SIMPLIFICATION: Art. 21 pays destination level 2 at level 1 throughout training; state the actual training end, accounting for recognized prior training. Destinations 3 through 7S still refuse: the text gives two pay stages but not their boundary. No separate end-of-training notice duration is stated in Art. 21.",
         "monetary_impact": "no"
       },
       {
@@ -475,6 +475,7 @@
       ]
     },
     "seniority_increments": {
+      "apprentice_level_amount": true,
       "cadence_months": 24,
       "maximum_count": 5,
       "amount_by_level": {
@@ -751,7 +752,45 @@
       }
     }
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_level_two",
+      "destination_levels": [
+        "2"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cinema-audiovisivi-industria-src-2fa6b989",
+            "title": "CCNL Cineaudiovisivo 23 luglio 2025, testo definitivo",
+            "kind": "associazione",
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          },
+          "page": "19,21,24,27,28",
+          "section": "Art. 21, Inquadramento e retribuzione; Arts. 30 and 35",
+          "quote": "Il periodo di apprendistato professionalizzante è da esplicarsi"
+        },
+        "transformation": "For destination 2, pay the level 1 classification for the entire stated training term. Prior training with the same activities and gaps no longer than one year counts if documented. Apply the level's ordinary biennial increment and the Art. 35 sickness rule to apprentices outside probation. Training length and actual end follow the hiring terms within statutory limits; there is no separate Art. 21 notice duration.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-07-23",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "levels": [
     {
       "code": "1",
@@ -2718,7 +2757,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
-    "source_hash": "8046aecadd9a3dc39e7bc7a2d443b0a8f9dbbec20935cb187117f4bdd5c1d240",
+    "source_hash": "974590bba683f5b9982b202d12106570ef2b7e7bbf54718b599faf1f0a020aed",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -4620,6 +4659,7 @@
       }
     },
     "sickness_rules": {
+      "after_probation": "apprentices",
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
       "net_basis": true,

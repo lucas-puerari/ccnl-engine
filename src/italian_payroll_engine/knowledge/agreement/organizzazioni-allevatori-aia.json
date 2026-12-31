@@ -78,7 +78,7 @@
       },
       {
         "kind": "info",
-        "text": "Apprenticeship: Annex 4 (profili formativi) referenced but not publicly parsed. layer_2 = out_of_scope."
+        "text": "SIMPLIFICATION: Art. 9 defines national professional apprenticeship pay for Area 2 levels 3, 4A, 4B and 5. Annex 4 describes training profiles. The ordinary notice bands do not govern apprentices; this pay track does not determine apprenticeship notice. State the actual training end where shortened."
       },
       {
         "kind": "info",
@@ -523,6 +523,7 @@
       ]
     },
     "seniority_increments": {
+      "apprentice_level_amount": true,
       "cadence_months": 24,
       "maximum_count": 10,
       "amount_by_level": {
@@ -746,7 +747,151 @@
       }
     ]
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_level_three",
+      "destination_levels": [
+        "2/3"
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "organizzazioni-allevatori-aia-src-0d989626",
+            "title": "CCNL Organizzazioni degli Allevatori 2023-2026",
+            "kind": "associazione",
+            "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+            "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+          },
+          "page": "14,15,23",
+          "section": "Art. 9, Durata; Inquadramento e retribuzione",
+          "quote": "3       12 mesi 12 mesi 12 mesi            36 mesi"
+        },
+        "transformation": "Pay two levels below, one below and the destination, each for 12 months. Count the distinct Area 2 salary grades in table order. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-12-12",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_level_four",
+      "destination_levels": [
+        "2/4A",
+        "2/4B"
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 8,
+          "levels_below": 2
+        },
+        {
+          "months_from": 8,
+          "months_until": 16,
+          "levels_below": 1
+        },
+        {
+          "months_from": 16,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "organizzazioni-allevatori-aia-src-0d989626",
+            "title": "CCNL Organizzazioni degli Allevatori 2023-2026",
+            "kind": "associazione",
+            "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+            "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+          },
+          "page": "14,15,23",
+          "section": "Art. 9, Durata; Inquadramento e retribuzione",
+          "quote": "8 mesi     8 mesi     8 mesi      24 mesi"
+        },
+        "transformation": "Pay two levels below, one below and the destination, each for eight months. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-12-12",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_level_five",
+      "destination_levels": [
+        "2/5"
+      ],
+      "training_months": 20,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 1
+        },
+        {
+          "months_from": 10,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "organizzazioni-allevatori-aia-src-0d989626",
+            "title": "CCNL Organizzazioni degli Allevatori 2023-2026",
+            "kind": "associazione",
+            "url": "https://www.aia.it/download/ccnl/?wpdmdl=1787",
+            "sha256": "0d98962630c8e46ecb1c07a8e7f727c2d145e653d9430c1e78960cf914fdc528"
+          },
+          "page": "14,15,23",
+          "section": "Art. 9, Durata; Inquadramento e retribuzione",
+          "quote": "5                  10 mesi 10 mesi         20 mesi"
+        },
+        "transformation": "The table leaves the first period blank. Pay one level below for ten months, then the destination for ten months. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-12-12",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "levels": [
     {
       "code": "1/2",
@@ -2412,7 +2557,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "8ccd6b5998b2a645ff567f12454011d9c6d6e11270f6a9ef37f414e1b1bc1169",
+    "source_hash": "fe1f3065e634066a7dde7111d8cda9d5082a25c5eb6e5937c7504b6b9307186f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

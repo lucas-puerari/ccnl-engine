@@ -79,7 +79,7 @@
       },
       {
         "kind": "info",
-        "text": "Apprenticeship: Art. 16 delegates rules to Annex E, not publicly available. layer_2 = out_of_scope."
+        "text": "SIMPLIFICATION: Art. 16 and Annex E support professional apprenticeship regular pay for destinations 5 and 4S through 3S. Level 4 still refuses pending reconciliation of the overlapping Art. 6 pay rules. State recognized prior service and the actual training end where shortened. The monthly track does not calculate the deferred former provident-fund substitute and national production bonus."
       },
       {
         "kind": "info",
@@ -117,7 +117,7 @@
       },
       {
         "kind": "info",
-        "text": "SICKNESS (Art. 36 cc. 4-6, CCNL 2024-2027, PDF pp. 35-36, https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf, sha256 592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea): the table of c. 4 sets the comporto (6 to 15 months) and the months at full and half pay by years of service; 'I periodi massimi di trattamento [...] si riferiscono alle assenze per una o più malattie verificatesi in un periodo di tempo pari al triplo di quello fissato per la conservazione del posto'. Modelled as sickness_rules.cumulation with a window of three times the comporto for each band. The text does not say how the comporto itself sums distinct illnesses: the engine counts it over the same window, which reaches the comporto only after three comporti of sickness in it. The apprentices' 6 months of the apprenticeship agreement and the TBC and oncological rules are not modelled."
+        "text": "SICKNESS (Art. 36 cc. 4-6, CCNL 2024-2027, PDF pp. 35-36, https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf, sha256 592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea): the table of c. 4 sets the comporto (6 to 15 months) and the months at full and half pay by years of service; 'I periodi massimi di trattamento [...] si riferiscono alle assenze per una o più malattie verificatesi in un periodo di tempo pari al triplo di quello fissato per la conservazione del posto'. Modelled as sickness_rules.cumulation with a window of three times the comporto for each band. The text does not say how the comporto itself sums distinct illnesses: the engine counts it over the same window, which reaches the comporto only after three comporti of sickness in it. Annex E sets a separate six-month apprentice treatment. The TBC and oncological rules are not modelled."
       }
     ]
   },
@@ -655,6 +655,7 @@
       ]
     },
     "seniority_increments": {
+      "apprenticeship_credit_share": "0",
       "cadence_months": 24,
       "maximum_count": 5,
       "amount_by_level": {
@@ -757,6 +758,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": null,
+            "value": "0.00",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "consorzi-agrari-ccnl-2024-2027",
+                  "title": "CCNL per i dipendenti dei Consorzi Agrari 2024-2027",
+                  "kind": "associazione",
+                  "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+                  "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+                },
+                "page": "50",
+                "section": "Allegato E, art. 3 c. 3",
+                "quote": "il relativo periodo verrà computato nell'anzianità di servizio utile a tutti gli effetti contrattuali ad eccezione degli aumenti periodici di anzianità."
+              },
+              "transformation": "The training does not count for the increments, so none matures during it.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-31T07:05:40Z",
+                "effective_from": "2025-01-01",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
       }
     },
     "accrual_rule": {
@@ -849,7 +882,108 @@
       }
     ]
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_level_five",
+      "destination_levels": [
+        "5"
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "excluded_elements": [
+        "IND_CASSA"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 0,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "0.95"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "consorzi-agrari-ccnl-2024-2027",
+            "title": "CCNL per i dipendenti dei Consorzi Agrari 2024-2027",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          },
+          "page": "49,50,51",
+          "section": "Allegato E, artt. 1-3, 6, 8",
+          "quote": "inquadramento definitivo ridotta del 10% per i primi 12 mesi e del 5% per i successivi 12 mesi."
+        },
+        "transformation": "Level 5 pays 90% then 95% of the destination package, base and contingenza for regular pay. Annex E also lists the deferred substitute and national production bonus and excludes the performance bonus. Same-profile documented prior apprenticeships shorten the remaining training. A continuous suspension over 30 days extends it by its full length. Ordinary notice runs from its end; training service counts except for seniority increments.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_levels_four_super_to_three_super",
+      "destination_levels": [
+        "4S",
+        "3",
+        "3S"
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "excluded_elements": [
+        "IND_CASSA"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 1,
+          "levels_below": 2,
+          "half": 1
+        },
+        {
+          "months_from": 1,
+          "months_until": null,
+          "levels_below": 1,
+          "half": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "consorzi-agrari-ccnl-2024-2027",
+            "title": "CCNL per i dipendenti dei Consorzi Agrari 2024-2027",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          },
+          "page": "50,51",
+          "section": "Allegato E, artt. 1-3, 6, 8",
+          "quote": "per i lavoratori inquadrati due livelli sotto quello della destina-"
+        },
+        "transformation": "For destinations 4S through 3S, entry is below level 2. Pay the base and contingenza two levels below in the first half and one level below in the second half of a term of at most 36 months. State the term, and the actual end if earlier than 36 months.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "levels": [
     {
       "code": "Q",
@@ -2706,7 +2840,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "35095458e9cf45582dff2ab9ae211074f2003f61497fbf6e754521ae073e4273",
+    "source_hash": "f9d979be77b77ee9d58f943b4f094d997714bd8103956660d76c604465e1681d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3362,6 +3496,42 @@
         }
       }
     },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "net_basis": true,
+      "after_probation": "apprentices",
+      "max_duration_days": 180,
+      "day_bands": [
+        {
+          "day_from": 91,
+          "integration_rate": "0.50"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "consorzi-agrari-ccnl-2024-2027",
+            "title": "CCNL per i dipendenti dei Consorzi Agrari 2024-2027",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          },
+          "page": "51",
+          "section": "Allegato E, Art. 8, Trattamento di malattia e infortunio",
+          "quote": "retribuzione netta per tre mesi;"
+        },
+        "transformation": "Outside probation, pay full net for three months and 50% for the following three, absorbing the insurer share. Count calendar days in the episode and its relapses, using 30 days per month while no separate cumulation window is stated in Annex E.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
@@ -3474,6 +3644,7 @@
       "net_basis": true
     },
     "notice": {
+      "apprentice_end_by_level": true,
       "bands": [
         {
           "levels": [

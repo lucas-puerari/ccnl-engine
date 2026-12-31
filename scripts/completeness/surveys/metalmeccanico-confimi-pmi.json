@@ -201,10 +201,10 @@
     {
       "id": "base_salary",
       "variant": "apprentice_periods",
-      "clause": "Art. 9 - Apprendistato",
+      "clause": "Art. 9 - Inquadramento e retribuzione, tabella dei tre periodi",
       "text": 0,
       "page": 74,
-      "quote": "La retribuzione oraria viene determinata sulla base del divisore 173.",
+      "quote": "La durata dei singoli periodi è quella prevista dalla tabella di seguito riportata",
       "requirement_ids": [
         "base_salary_apprentice_periods"
       ]

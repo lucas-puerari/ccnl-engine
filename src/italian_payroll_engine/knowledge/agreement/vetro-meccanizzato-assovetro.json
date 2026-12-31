@@ -18032,6 +18032,7 @@
       ]
     },
     "seniority_increments": {
+      "apprentice_level_amount": true,
       "cadence_months": 24,
       "maximum_count": 5,
       "provenance": {
@@ -19499,7 +19500,185 @@
       }
     }
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_two_positions_available",
+      "destination_levels": [
+        "E2",
+        "E3",
+        "D",
+        "D2",
+        "D3",
+        "C",
+        "C2",
+        "B",
+        "B2",
+        "A",
+        "A2",
+        "TR_3",
+        "TR_4",
+        "TR_5",
+        "TR_5A",
+        "TR_6",
+        "TR_6A",
+        "TR_7",
+        "TR_8",
+        "TR_8A",
+        "SO_3",
+        "SO_4",
+        "SO_5",
+        "SO_6",
+        "SO_7",
+        "SO_8",
+        "SO_8A",
+        "SO_9",
+        "SO_9A",
+        "LD_H",
+        "LD_G",
+        "LD_F",
+        "LD_E",
+        "LD_D",
+        "LD_C",
+        "LD_B",
+        "LD_A"
+      ],
+      "stated_by_contract": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 1,
+          "levels_below": 2,
+          "half": 1
+        },
+        {
+          "months_from": 1,
+          "months_until": null,
+          "levels_below": 1,
+          "half": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b132-135749",
+            "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          "page": "109,110,111,120,135,136,137",
+          "section": "Art. 58, Apprendistato professionalizzante; Arts. 35 and 52",
+          "quote": "La durata massima dell’apprendistato professionalizzante và da un minimo di 6 mesi fino a 3 anni."
+        },
+        "transformation": "Use the contractual level, up to two positions lower, and advance one position at half of the stated term only when initially two below. Pay the minimum and contractual elements of that position. Use ordinary sickness and the Art. 35 service increment of the position. Apply 15 days of notice from the training end. Prior same-duty employment requires at least twice as much training time, with training hours adjusted in the plan. The caller states the actual end, including any permitted agreed extension.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2023-03-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_one_position_available",
+      "destination_levels": [
+        "E",
+        "TR_2",
+        "SO_2",
+        "LD_I"
+      ],
+      "stated_by_contract": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 1,
+          "levels_below": 1,
+          "half": 1
+        },
+        {
+          "months_from": 1,
+          "months_until": null,
+          "levels_below": 1,
+          "half": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b132-135749",
+            "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          "page": "136,137",
+          "section": "Art. 58, Apprendistato professionalizzante",
+          "quote": "l'inquadramento alla posizione organizzativa/livello immediaramente superiore a quella/o di inquadramento iniziale."
+        },
+        "transformation": "Where the sector table has only one lower position, cap the stated offset at one and do not move it at halfway.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2023-03-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_bottom_position",
+      "destination_levels": [
+        "F",
+        "TR_1",
+        "SO_1",
+        "LD_L"
+      ],
+      "stated_by_contract": true,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 1,
+          "levels_below": 0,
+          "half": 1
+        },
+        {
+          "months_from": 1,
+          "months_until": null,
+          "levels_below": 0,
+          "half": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b132-135749",
+            "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          "page": "136,137",
+          "section": "Art. 58, Apprendistato professionalizzante",
+          "quote": "riferiti alla medesima qualifica professionale rispetto a quelle/i della qualifica professionale da acquisire."
+        },
+        "transformation": "The classification cannot fall below the lowest position of the applicable sector table. Keep that position for both halves.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2023-03-01",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "coverage": {
     "notes": [
       {
@@ -19526,7 +19705,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP: not modelled. Under-classification type confirmed (first half: 2 levels below; second half: 1 level below). Total duration not verified from post-2026 source.",
+        "text": "SIMPLIFICATION: Art. 58 professional apprenticeship uses the contract-stated entry offset and training length. The caller verifies the positions belong to the same professional qualification, states the actual training end (including any agreed suspension extension), and accounts for relevant prior employment in the training plan. Pay changes at the monthly boundary; no within-month split at halfway.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -20043,7 +20222,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "3bf0b0461dbe335df8da422ddfc09de8b61cf6562f560069600856a1bfd701df"
+    "source_hash": "82693990e069213d4acee8605b38f2683511b5a124aa4735851b5e34edd315cc"
   },
   "work_rules": {
     "parental_hourly": {
@@ -21837,6 +22016,7 @@
       }
     },
     "notice": {
+      "apprentice_end_days": 15,
       "bands": [
         {
           "levels": [
