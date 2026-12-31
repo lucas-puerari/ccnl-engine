@@ -148,6 +148,51 @@
       }
     }
   },
+  "safeguard_scale": {
+    "as_of": "2006-12-31",
+    "brackets": [
+      {
+        "up_to": "26000",
+        "rate": "0.23"
+      },
+      {
+        "up_to": "33500",
+        "rate": "0.33"
+      },
+      {
+        "up_to": "100000",
+        "rate": "0.39"
+      },
+      {
+        "up_to": null,
+        "rate": "0.43"
+      }
+    ],
+    "provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "old-tuir-art13-2006",
+          "title": "D.P.R. 917/1986, art. 13 in force on 31 December 2006",
+          "kind": "dpr",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2006-12-31",
+          "sha256": "819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff"
+        },
+        "section": "art. 13 c. 1 lett. a)-c), unpaginated",
+        "quote": "a) fino a 26.000 euro, 23 per cento; b) oltre 26.000 euro e fino a 33.500 euro, 33 per cento; c) oltre 33.500 euro, 39 per cento"
+      },
+      "transformation": "Compare gross progressive IRPEF on the same reference income before deductions. Use the 31 December 2006 scale only if its tax is lower. Above EUR 100,000, use 43% (39% plus 4% solidarity contribution), our prudent reading for the employer.",
+      "note": "Scale source: .private/research/topics/tuir-2027/old-art13-2006.html, unpaginated, art. 13 c. 1. Safeguard basis: L. 296/2006 art. 1 c. 9; primary text not found locally. The primary text for the solidarity contribution and contemporary returns were not found locally.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T08:22:30.320818+00:00",
+        "effective_from": "2026-01-01",
+        "effective_until": "2026-12-31",
+        "verification_status": "unverified"
+      }
+    }
+  },
   "ruleset": {
     "id": "tax/2026/tfr-settlement",
     "version": "2026.2",
@@ -156,6 +201,6 @@
     "published_at": "2026-10-19",
     "source": "D.P.R. 917/1986 (TUIR) artt. 17 c. 1 lett. a and 19 c. 1; c.c. art. 2120 c. 1; L. 244/2007 art. 2 c. 514 and D.M. 20 March 2008",
     "source_type": "official_primary",
-    "source_hash": "7be1113a70971639a56b8ab66ccddff54e1cf8669e2693ea65c132fdad9c2bac"
+    "source_hash": "eae663fc88600cbe4e9ce63165973526e5e5038fc0fe1859384c2fc6de65f7b9"
   }
 }

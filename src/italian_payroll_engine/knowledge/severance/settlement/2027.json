@@ -127,11 +127,55 @@
         "quote": "ridotta di un importo pari a: a) 70 euro se il reddito di riferimento non supera 7.500 euro; b) 50 euro, aumentato del prodotto fra 20 euro e l’importo corrispondente al rapporto tra 28.000 euro, diminuito del reddito di riferimento, e 20.500 euro, se l’ammontare del reddito di riferimento e' superiore a 7.500 euro ma non a 28.000 euro; c) 50 euro, se il reddito di riferimento e' superiore a 28.000 euro ma non a 30.000 euro. La detrazione spetta per la parte corrispondente al rapporto tra l’importo di 30.000 euro, diminuito del reddito di riferimento, e l’importo di 2.000 euro."
       },
       "transformation": "full 70 up to lower 7,500; floor 50 plus span 20 times (middle 28,000 - R) / 20,500 up to 28,000; floor 50 times (upper 30,000 - R) / 2,000 up to 30,000; the shares taken to four decimals (c. 2); R the reference income of art. 19 TUIR (c. 3). The deduction lowers the separate tax of the TFR, after the fixed-term deduction, down to zero at most.",
-      "note": "Art. 21 c. 8 D.Lgs. 117/2026 retains the withholding reduction and implementing decree. The figures are carried from the quoted D.M. 20 March 2008 in the 2026 settlement record; continued applicability of that decree needs independent confirmation.",
+      "note": "Art. 21 c. 8 D.Lgs. 117/2026 keeps the withholding reduction and calls for a decree to set its criteria. The figures are carried from the D.M. 20 March 2008 in the 2026 settlement record; continued applicability of that decree needs independent confirmation.",
       "extraction": {
         "method": "ai",
         "model": "gpt-6.2-sol",
         "extraction_timestamp": "2026-12-31T08:11:18.311974+00:00",
+        "effective_from": "2027-01-01",
+        "effective_until": "2027-12-31",
+        "verification_status": "unverified"
+      }
+    }
+  },
+  "safeguard_scale": {
+    "as_of": "2006-12-31",
+    "brackets": [
+      {
+        "up_to": "26000",
+        "rate": "0.23"
+      },
+      {
+        "up_to": "33500",
+        "rate": "0.33"
+      },
+      {
+        "up_to": "100000",
+        "rate": "0.39"
+      },
+      {
+        "up_to": null,
+        "rate": "0.43"
+      }
+    ],
+    "provenance": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "dlgs-117-2026-art21",
+          "title": "D.Lgs. 19 giugno 2026, n. 117, testo unico delle imposte sui redditi",
+          "kind": "dlgs",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117~art21!vig=2027-01-01"
+        },
+        "section": "art. 21 c. 11, unpaginated",
+        "quote": "si applicano, se più favorevoli, le aliquote e gli scaglioni di reddito vigenti al 31 dicembre 2006."
+      },
+      "transformation": "Compare gross progressive IRPEF on the same reference income before deductions. Use the 31 December 2006 scale only if its tax is lower. Above EUR 100,000, use 43% (39% plus 4% solidarity contribution), our prudent reading for the employer.",
+      "note": "Safeguard source: .private/research/topics/tuir-2027/articles.json, art. 21. Scale source: .private/research/topics/tuir-2027/old-art13-2006.html, unpaginated, art. 13 c. 1 (SHA-256 819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff). The primary text for the solidarity contribution and contemporary returns were not found locally.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T08:22:30.320818+00:00",
         "effective_from": "2027-01-01",
         "effective_until": "2027-12-31",
         "verification_status": "unverified"
@@ -147,6 +191,6 @@
     "source": "D.Lgs. 117/2026 artt. 19 and 21; art. 2120 c.c.; D.M. 20 March 2008",
     "source_type": "official_primary",
     "provisional": true,
-    "source_hash": "db70bbeda2b9f847e3366eef5ab8a45ebfcad58bc3ca8084558fc3cd627e8e76"
+    "source_hash": "a37b503cda4afe48781e5fc6f5c8586ff7e74bae447f82ae66b2cbdc85c71e8a"
   }
 }
