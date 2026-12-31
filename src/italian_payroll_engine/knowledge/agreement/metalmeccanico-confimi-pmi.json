@@ -2773,7 +2773,7 @@
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "be0ed97d1b9d94524d72c506fa8eb2a1349246f27b65275b67e6061e7328ad73",
+    "source_hash": "40b09ef4fa51fb9b2c22752df1c8d5f92c496593ed90c407d2dd148f516afee2",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3865,10 +3865,6 @@
                   "0.50"
                 ]
               },
-              "hospital_stay": {
-                "more_than_days": 10,
-                "max_full_days": 61
-              },
               "prolonged": {
                 "bands": [
                   {
@@ -3904,6 +3900,38 @@
                   }
                 ],
                 "rate": "0.80"
+              },
+              "pay_count": {
+                "hospital_more_than_days": 10,
+                "bands": [
+                  {
+                    "seniority_months_from": 0,
+                    "max_days": 61
+                  }
+                ],
+                "total_max_days": 61,
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-confimi-meccanica-2021",
+                      "title": "CCNL Metalmeccanica Confimi, testo 2021",
+                      "kind": "associazione",
+                      "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                      "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+                    },
+                    "page": "175",
+                    "section": "Art. 48, printed p. 173",
+                    "quote": "retribuiti con l’intera retribuzione globale in aggiunta al trattamento economico"
+                  },
+                  "transformation": "Treat the first 61 days in qualifying stays in the economic chain as additional full-pay days, leaving them in job protection and reserving the ordinary full-pay bank after discharge. On two days at the junior November wage this can pay EUR 154.92 instead of EUR 123.94. The cap is read across the chain; the text does not expressly distinguish multiple admissions.",
+                  "extraction": {
+                    "method": "manual",
+                    "extraction_timestamp": "2026-12-31T10:06:53Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2025-10-28"
+                  }
+                }
               }
             },
             "provenance": {
@@ -3926,7 +3954,7 @@
                 "verification_status": "unverified",
                 "effective_from": "2025-10-28"
               },
-              "transformation": "Read in clause--overtime_shift_column/sources/renewal-2021.txt, printed pp. 72, 127 and 170-174. Art. 9 refers non-probationary apprentices to Art. 48. Art. 23 uses the comparable net CIG or solidarity pay during reduced hours. Art. 48 reaches the corresponding net pay, including full waiting days unless the short-event reductions apply, with insurer offset. For the ambiguous month-36 and month-72 buckets retain the more favourable next tier (EUR 20 more per EUR 100 gross day until the later full-pay limit). Hospital days are paid full up to 61 when the stay exceeds ten continuous days; postponing the ordinary full-rate limit remains open. Count protection in a rolling three-year window; onset anchoring and requested unpaid leave are not priced.",
+              "transformation": "Read in clause--overtime_shift_column/sources/renewal-2021.txt, printed pp. 72, 127 and 170-174. Art. 9 refers non-probationary apprentices to Art. 48. Art. 23 uses the comparable net CIG or solidarity pay during reduced hours. Art. 48 reaches the corresponding net pay, including full waiting days unless the short-event reductions apply, with insurer offset. For the ambiguous month-36 and month-72 buckets retain the more favourable next tier (EUR 20 more per EUR 100 gross day until the later full-pay limit). Hospital days are paid full up to 61 when the stay exceeds ten continuous days; the separate pay count reserves the ordinary full-rate days after discharge. Count protection in a rolling three-year window; onset anchoring and requested unpaid leave are not priced.",
               "note": "Signed renewal hypothesis of 6 August 2026, survey/pages/535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6/18.txt, PDF p. 18, Art. 48: 'ulteriori 30 giorni di conservazione del posto' and '80% della retribuzione globale'. From 2027 a certified disability adds 30, 45 or 60 protected days at the 80% target. The two higher bands start at 36 and 72 completed months in the worker's favour, allowing 15 additional days, or EUR 1,200 before offsets on 15 payable days at EUR 100 gross/day."
             }
           }

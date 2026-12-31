@@ -63,9 +63,17 @@ def _excluded(treatment: CumulativeTreatment, day: date) -> frozenset[date]:
     if rules is None:
         return frozenset()
     episodes = (*treatment.earlier, treatment.episode)
-    window = (treatment.window_first(day), day)
+    window = (_pay_count_start(treatment, day), day)
     months = _months(treatment, treatment.episode.started_on)
     return excluded_pay_days(rules, episodes, window, months)
+
+
+def _pay_count_start(treatment: CumulativeTreatment, day: date) -> date:
+    """Start at the chain's restart or the rolling window, whichever is later."""
+    first = treatment.window_first(day)
+    if treatment.cumulation.reset_after_days is None:
+        return first
+    return max(first, treatment.chain[1])
 
 
 def pay_count(treatment: CumulativeTreatment, day: date, count: int) -> int:
@@ -79,7 +87,9 @@ def pay_count(treatment: CumulativeTreatment, day: date, count: int) -> int:
     if rules is None:
         return count
     episodes = (*treatment.earlier, treatment.episode)
-    doubled = doubled_short_days(rules, episodes, (treatment.window_first(day), day))
+    doubled = doubled_short_days(
+        rules, episodes, (_pay_count_start(treatment, day), day)
+    )
     return count + doubled - len(_excluded(treatment, day))
 
 

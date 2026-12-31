@@ -98,13 +98,27 @@ def test_hospital_full_rate_cap() -> None:
     result = _november(
         SicknessEpisode(
             "s",
-            _NOV_2 - timedelta(days=165),
+            _NOV_2 - timedelta(days=182),
             _NOV_3,
             hospital_stays=((_NOV_2 - timedelta(days=60), _NOV_3),),
         )
     )
     (decision,) = [d for d in result.decisions if d.capability == "sickness"]
     assert decision.inputs["employer_integration"] == Decimal("139.43")
+
+
+def test_hospital_bank_survives_discharge() -> None:
+    """Two post-discharge days use the reserved full-pay bank, not 80%."""
+    result = _november(
+        SicknessEpisode(
+            "s",
+            _NOV_2 - timedelta(days=122),
+            _NOV_3,
+            hospital_stays=((_NOV_2 - timedelta(days=11), _NOV_2 - timedelta(days=1)),),
+        )
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["employer_integration"] == Decimal("154.92")
 
 
 def test_cig_net_guarantee() -> None:
