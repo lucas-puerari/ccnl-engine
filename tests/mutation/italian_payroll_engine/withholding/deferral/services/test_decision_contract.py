@@ -24,6 +24,8 @@ from italian_payroll_engine.irpef.declaration.inputs import (
     PriorYearTaxFacts,
     ShortfallDeferralRequest,
 )
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.remittance.models import POST_CONGUAGLIO_WITHHOLDING
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.inputs import PeriodInput
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
@@ -48,7 +50,10 @@ pytestmark = pytest.mark.legal_scenario
 
 
 def _context(
-    *, final: bool = False, deferred: tuple[DeferredShortfall, ...] = ()
+    *,
+    final: bool = False,
+    deferred: tuple[DeferredShortfall, ...] = (),
+    version: str | None = None,
 ) -> RunContext:
     """Set up a 2026 December conguaglio with a written December request.
 
@@ -73,20 +78,28 @@ def _context(
                 )
             ),
             contract=SimpleNamespace(
-                year_rules=SimpleNamespace(year=2026, ruleset=None)
+                year_rules=SimpleNamespace(
+                    year=2026,
+                    ruleset=None
+                    if version is None
+                    else SimpleNamespace(version=version),
+                )
             ),
         ),
     )
 
 
-def test_written_request_defers_only_irpef_and_reports_the_other_debts() -> None:
+@pytest.mark.parametrize("version", [None, "2026.3"])
+def test_written_request_defers_only_irpef_and_reports_the_other_debts(
+    version: str | None,
+) -> None:
     """Art. 23(3) DPR 600/1973 defers 300 EUR IRPEF, not 20 EUR surtax.
 
     December 2026 starts on the first; March 2027 is the first month of
     recovery, at 0.50 percent monthly. The 20 EUR surtax and 7 EUR credit
     recovery remain an issue, payable by 15 January absent another remedy.
     """
-    ctx = _context()
+    ctx = _context(version=version)
     shortfall = WithholdingShortfall(
         irpef=Decimal(300), surtax=Decimal(20), credit_recovery=Decimal(7)
     )
@@ -111,7 +124,7 @@ def test_written_request_defers_only_irpef_and_reports_the_other_debts() -> None
                 status=CalculationStatus.FINAL,
                 reason_code="shortfall_deferred",
                 rule=law.rule,
-                rule_version="2026",
+                rule_version=version or "2026",
                 inputs={
                     "signed_on": "2026-12-10",
                     "irpef_shortfall": Decimal(300),
@@ -217,7 +230,28 @@ def test_stale_debt_does_not_consume_the_pay_for_the_current_deferral() -> None:
     assert tuple(issue.code for issue in result.issues) == (
         "deferred_shortfall_unrecovered",
     )
-    assert "50 IRPEF" in result.issues[0].message
+    unpaid, withheld = result.decisions
+    assert unpaid.status == CalculationStatus.PROVISIONAL
+    assert unpaid.inputs == {"origin_tax_year": "2024"}
+    assert result.issues[0].capability == "shortfall_deferral"
+    assert withheld.inputs == {
+        "origin_tax_year": "2025",
+        "residual_before": Decimal(300),
+        "principal": Decimal(300),
+        "interest": Decimal("4.50"),
+        "months": Decimal(3),
+        "monthly_rate": Decimal("0.005"),
+    }
+    policy = ctx.resolver.resolve("employee_withholding_item", ctx.policy_context)
+    assert policy is not None
+    for item, entry in zip(result.items, result.entries, strict=True):
+        assert item.quantity == Decimal(1)
+        assert (entry.pay_item_id, entry.account, entry.policy_decision_id) == (
+            item.item_id,
+            AccountKind.ORDINARY_TAX,
+            policy.policy_id,
+        )
+        assert entry.remittance_code == POST_CONGUAGLIO_WITHHOLDING
 
 
 def test_refund_of_open_deferral_reports_the_remedy() -> None:
