@@ -18,6 +18,8 @@ from italian_payroll_engine.absence.insured.parental.hourly.models import (
 )
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
@@ -25,6 +27,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 from italian_payroll_engine.types import present
 from tests.mutation.italian_payroll_engine.absence.insured import test_terms_of_the_run
 from tests.mutation.italian_payroll_engine.absence.insured.parental.hourly.test_handlers import (  # noqa: E501
@@ -35,6 +38,22 @@ if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
 
 _SPAN = (date(2026, 3, 2), date(2026, 3, 3))
+
+
+def test_day_hours_rejects_a_period_below_the_national_minimum() -> None:
+    """Four hours fail a five-hour minimum with the parental field and feature."""
+    terms = insured_terms(test_terms_of_the_run._context())
+    clause = ParentalHourlyClause(
+        day_hours=Decimal(8),
+        minimum_daily_hours=Decimal(5),
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+    )
+    with pytest.raises(InvalidInputError) as error:
+        handlers._day_hours(_leave(2), replace(terms, hourly_clause=clause))
+    assert (error.value.feature, error.value.field) == (
+        "parental_leave",
+        "HourlyParentalLeaveEvent.hours",
+    )
 
 
 @pytest.mark.parametrize("mode", ["national", "general", "outside"])
@@ -103,3 +122,27 @@ def test_hourly_parental_passes_the_whole_dated_leave_to_pay(
     else:
         assert facts["local_hourly_agreement"] is IssueCause.FACT
         assert "topped_up_days_before" not in facts
+
+
+def test_hourly_parental_deduction_converts_the_hourly_quota_to_a_day() -> None:
+    """€1,600 / 160 times 8 gives €80 daily; four of eight hours cost €40."""
+    terms = insured_terms(test_terms_of_the_run._context())
+    pay = replace(
+        present(terms.pay),
+        chain=MonthlyPayChain(Decimal(1600), Decimal(0), ()),
+        quota=DailyQuota(
+            DailyDivisorMethod.BY_HOURLY, Decimal(160), daily_hours=Decimal(8)
+        ),
+    )
+    terms = replace(
+        terms,
+        pay=pay,
+        hourly_clause=ParentalHourlyClause(
+            daily_quota_hours=True,
+            provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
+        ),
+    )
+    ctx = cast("_EventHandlerCtx", SimpleNamespace(insured=terms))
+    day = _SPAN[0]
+
+    assert handlers._deduction(_leave(2), (day, day), terms, ctx) == Decimal(40)

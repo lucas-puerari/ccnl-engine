@@ -16,7 +16,13 @@ from italian_payroll_engine.absence.insured.parental.models import (
     EnhancedCohort,
     ParentalRates,
 )
-from italian_payroll_engine.absence.insured.parental.rules import allocate, indemnity
+from italian_payroll_engine.absence.insured.parental.rules import (
+    ParentalDays,
+    _Counters,
+    _take_block,
+    allocate,
+    indemnity,
+)
 from italian_payroll_engine.errors import InvalidInputError
 
 _RATES = load_insured_absence_rates().parental
@@ -56,6 +62,24 @@ def test_february_is_one_month_its_last_day_three_days_of_counter() -> None:
     assert rates[:27] == [_HIGH] * 27
     assert rates[27] == _HIGH
     assert rates[28:] == [_LOW, _LOW]
+
+
+@pytest.mark.parametrize(("used", "split"), [(60, False), (61, True)])
+def test_a_short_calendar_month_splits_only_when_both_rates_are_used(
+    used: int, *, split: bool
+) -> None:
+    """February takes 30 units; its last day takes three at the boundary."""
+    february = [date(2026, 2, day) for day in range(1, 29)]
+    leave = _leave(february[0], february[-1], ParentalLeaveTaken(used, used, 0))
+    counters = _Counters(leave, _RATES)
+    result = ParentalDays()
+
+    _take_block(february, True, counters, result)
+
+    assert result.rates == dict.fromkeys(february, _HIGH)
+    assert result.split == (set(february) if split else set())
+    assert counters.own == 90
+    assert counters.shared == int(split)
 
 
 def test_a_piece_shorter_than_a_month_counts_its_days() -> None:

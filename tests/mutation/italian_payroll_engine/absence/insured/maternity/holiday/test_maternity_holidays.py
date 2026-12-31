@@ -108,8 +108,13 @@ def test_existing_integration_is_credited_before_holiday_top_up() -> None:
 
 
 @pytest.mark.census("studi-professionali-confprofessioni")
-def test_studi_paternity_holiday_offsets_the_full_inps_share() -> None:
-    """1 May: 3000/26 = 115.38, minus INPS 3000/30 = 100: 15.38."""
+@pytest.mark.parametrize(
+    ("daily", "indemnity", "top_up"), [(100, 200, "15.38"), (120, 240, "0")]
+)
+def test_studi_paternity_holiday_offsets_the_full_inps_share(
+    daily: int, indemnity: int, top_up: str
+) -> None:
+    """1 May: €115.38 minus €100 gives €15.38; €120 leaves no top-up."""
     rules = load_ccnl("studi-professionali-confprofessioni").work_rules
     assert rules is not None
     assert rules.insured_absence is not None
@@ -127,12 +132,12 @@ def test_studi_paternity_holiday_offsets_the_full_inps_share() -> None:
         (may_day, monday),
         pay,
         load_insured_absence_rates().paternity,
-        Decimal(100),
+        Decimal(daily),
         maternity.paternity_holiday,
         load_national_holidays().between(may_day, monday),
     )
-    assert result.indemnity == Decimal(200)
-    assert result.integration == Decimal("15.38")
+    assert result.indemnity == Decimal(indemnity)
+    assert result.integration == Decimal(top_up)
 
 
 def test_no_paternity_top_up_outside_the_leave_days() -> None:
@@ -156,6 +161,8 @@ def test_no_paternity_top_up_outside_the_leave_days() -> None:
         maternity.paternity_holiday,
         load_national_holidays().between(date(2026, 5, 1), date(2026, 5, 4)),
     )
+    assert result.indemnity == Decimal(100)
+    assert isinstance(result.integration, Decimal)
     assert result.integration == Decimal(0)
 
 

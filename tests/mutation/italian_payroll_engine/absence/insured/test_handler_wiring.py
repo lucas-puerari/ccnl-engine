@@ -15,6 +15,7 @@ from italian_payroll_engine.absence.insured import handlers
 from italian_payroll_engine.absence.insured.base.rules import LeaveBase
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
+from italian_payroll_engine.absence.insured.permit import handlers as permit_handlers
 from italian_payroll_engine.absence.insured.rest import handlers as rest_handlers
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.absence.insured.services import insured_terms
@@ -23,6 +24,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.events import (
+    DisabilityPermitEvent,
     LeaveHours,
     MaternityLeaveEvent,
     NursingRestEvent,
@@ -235,3 +237,44 @@ def test_nursing_rest_records_hours_and_only_its_in_month_days(
         Decimal(3), Decimal(30), Decimal(30), 2
     )
     assert result.decisions[0].amount == Decimal(30)
+
+
+def test_disability_permit_keeps_daily_units_separate_from_hourly_pay(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """One €100 daily quota and two €10 hours are repaid in full."""
+    terms = insured_terms(test_terms_of_the_run._context())
+    pay = replace(
+        present(terms.pay),
+        chain=MonthlyPayChain(Decimal(2600), Decimal(0), ()),
+        quota=DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+    )
+    ctx = cast(
+        "_EventHandlerCtx",
+        SimpleNamespace(insured=replace(terms, pay=pay), hourly=None),
+    )
+    event = DisabilityPermitEvent(
+        (date(2026, 11, 2),), hours=(LeaveHours(date(2026, 11, 3), Decimal(2)),)
+    )
+    decision = Mock(wraps=permit_handlers._decision)
+    monkeypatch.setattr(permit_handlers, "_decision", decision)
+    monkeypatch.setattr(permit_handlers, "hours_pay", Mock(return_value=Decimal(20)))
+    monkeypatch.setattr(permit_handlers, "post_lines", Mock(return_value=EventEffect()))
+
+    result = permit_handlers._handle_disability_permit(event, ctx)
+
+    assert decision.call_args.args[3] == InsuredPay(
+        Decimal(1), Decimal(120), Decimal(120), 1
+    )
+    assert result.decisions[0].amount == Decimal(120)
+
+
+def test_span_without_insured_terms_rejects_the_event() -> None:
+    """An event cannot pay on a run without any insured terms."""
+    day = date(2026, 11, 2)
+    with pytest.raises(InvalidInputError) as error:
+        handlers._span(MaternityLeaveEvent(day, day), None, "maternity_leave")
+    assert (error.value.feature, error.value.field) == (
+        "maternity_leave",
+        "MaternityLeaveEvent",
+    )

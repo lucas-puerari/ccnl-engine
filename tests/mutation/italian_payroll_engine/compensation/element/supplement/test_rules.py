@@ -153,9 +153,7 @@ def test_without_an_hourly_element_the_divisor_is_not_read() -> None:
     assert priced[1][1] == Decimal("150.00")
 
 
-@pytest.mark.parametrize(
-    ("code", "expected"), [("its", "173"), ("unrelated", "0")]
-)
+@pytest.mark.parametrize(("code", "expected"), [("its", "173"), ("unrelated", "0")])
 def test_only_a_counted_hourly_element_selects_monthly_hours(
     code: str, expected: str
 ) -> None:
