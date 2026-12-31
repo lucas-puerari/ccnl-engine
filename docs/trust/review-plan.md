@@ -8,9 +8,9 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 697 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 7 956 610 | 0 | 709 | 2989 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 382 | 424 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1265 | 4861 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1265 | 4864 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
@@ -26,7 +26,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`commercio-confcommercio`](../contracts/commercio-confcommercio.md) (riferimento) | 2 353 179 | ai_verified | 0 | 13 | 105 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
 | [`pubblici-esercizi-fipe-angem`](../contracts/pubblici-esercizi-fipe-angem.md) | 592 364 | ai_verified | 0 | 0 | 80 | parte firmataria o fonte ufficiale | maintainer | 2027-06-01 |
 | [`pubblici-esercizi-fipe-angem-ristorazione-collettiva`](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | 592 364 | ai_verified | 0 | 5 | 72 | parte firmataria o fonte ufficiale | maintainer | 2027-06-01 |
-| [`agenzie-viaggio-fiavet`](../contracts/agenzie-viaggio-fiavet.md) | 562 729 | draft | 0 | 9 | 64 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`agenzie-viaggio-fiavet`](../contracts/agenzie-viaggio-fiavet.md) | 562 729 | draft | 0 | 21 | 72 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`turismo-federalberghi`](../contracts/turismo-federalberghi.md) | 562 729 | ai_verified | 0 | 2 | 85 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`turismo-federalberghi-alberghi-minori`](../contracts/turismo-federalberghi-alberghi-minori.md) | 562 729 | ai_verified | 0 | 2 | 75 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`cooperative-sociali`](../contracts/cooperative-sociali.md) | 370 134 | ai_verified | 0 | 59 | 80 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
@@ -98,7 +98,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`metalmeccanico-confapi`](../contracts/metalmeccanico-confapi.md) | 383 068 | ai_verified | 0 | 15 | 106 | parte firmataria o fonte ufficiale | maintainer | 2027-05-01 |
 | [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 215 950 | ai_verified | 0 | 3 | 429 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 210 296 | draft | 0 | 10 | 290 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
-| [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | ai_verified | 0 | 0 | 134 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
+| [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | ai_verified | 0 | 0 | 137 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | ai_verified | 0 | 1 | 297 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | draft | 0 | 40 | 29 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | draft | 0 | 41 | 140 | aggregatore | nessuno | nessuno |
