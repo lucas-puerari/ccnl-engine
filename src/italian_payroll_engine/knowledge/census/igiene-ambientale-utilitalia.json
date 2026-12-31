@@ -667,45 +667,57 @@
       "institute": "apprenticeship",
       "variant": "grade_1b_2b",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 14 tabella"
       },
       "discriminant": "grade_1b_2b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/apprenticeship_grade_1b_2b asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]"
+      ],
+      "remediation": "Scale D2 and D1 to 80% for the first 15 training months and to 90% for the next 15."
     },
     {
       "id": "apprenticeship_grade_3b",
       "institute": "apprenticeship",
       "variant": "grade_3b",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 14 tabella"
       },
       "discriminant": "grade_3b",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/apprenticeship_grade_3b asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]"
+      ],
+      "remediation": "Use the C2 scale of 75%, 85% and 90% over periods of 12, 12 and six months respectively."
     },
     {
       "id": "apprenticeship_grade_4b_q",
       "institute": "apprenticeship",
       "variant": "grade_4b_q",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 14 tabella"
       },
       "discriminant": "grade_4b_q",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/apprenticeship_grade_4b_q asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]"
+      ],
+      "remediation": "Prove the six destination grades on 85%, 90% and 95% of their own minimum during successive twelve-month periods."
     },
     {
       "id": "apprenticeship_net_pay_ceiling",
@@ -727,15 +739,25 @@
       "institute": "apprenticeship",
       "variant": "percent_by_grade_and_period",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 14 comma 5"
       },
       "discriminant": "percent_by_grade_and_period",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods",
       "calculation": "apprenticeship",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#apprenticeship[*].periods is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/apprenticeship_percent_by_grade_and_period asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]"
+      ],
+      "remediation": "Compare the three training scales at their transition months across the nine destination levels."
     },
     {
       "id": "apprenticeship_training_paid_hours",
@@ -808,9 +830,19 @@
       "discriminant": "apprentice_percentages",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[D1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[C1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[B1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[A1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_scaling.py::test_igiene_pay_within_each_training_period[Q]"
+      ],
+      "remediation": "Apply the Art. 14 percentage to the current destination-level minimum instead of paying a lower classification."
     },
     {
       "id": "base_salary_apprentice_training_hours",
