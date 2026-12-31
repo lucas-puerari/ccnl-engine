@@ -67,7 +67,7 @@ class OvertimeEvent:
         in_periodic_shift: Whether the worker is a turnista, which chooses
             the yearly exempt quota; ``None`` when not stated.
         supplementary_hours_before: Part-time supplementary hours worked
-            earlier in the year, where the rate rises past a yearly share.
+            earlier in the period of the CCNL limit (year or month).
         agreed_annual_hours: Annual part-time hours, which set that share.
         multiweek_hours_before: Hours of the multi-week schedule worked
             earlier in its period (at most 12 months), for rising premiums.
@@ -77,6 +77,7 @@ class OvertimeEvent:
         weekly_supplementary_hours_before: The week's, or overtime counted alike.
         annual_overtime_hours_before: The same of every kind, for a yearly
             limit (ANCE art. 19: 250 hours); ``None`` checks no limit.
+        agreed_monthly_hours: Agreed part-time hours for a monthly share.
         third_shift_week: Whether a worker who rotates is on the third shift that
             week, where a CCNL has another hour (Area comunicazione art. 60: the
             month over 156); ``None`` pays the hour of the other weeks, with a notice.
@@ -100,6 +101,7 @@ class OvertimeEvent:
     daily_hours_before: Decimal | None = None
     weekly_supplementary_hours_before: Decimal | None = None
     third_shift_week: bool | None = None
+    agreed_monthly_hours: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "overtime"
@@ -124,6 +126,7 @@ class OvertimeEvent:
             "exempt_quota_hours_before",
             "supplementary_hours_before",
             "agreed_annual_hours",
+            "agreed_monthly_hours",
             "multiweek_hours_before",
             "yearly_overtime_hours_before",
             "annual_overtime_hours_before",

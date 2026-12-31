@@ -97,6 +97,33 @@ def test_the_share_is_bounded() -> None:
     assert whole.no_overnight_discount == 1
 
 
+@pytest.mark.parametrize(
+    ("abroad", "overrides", "hours", "expected"),
+    [
+        (True, True, 7, 20),
+        (True, True, 24, 20),
+        (True, True, 6, 0),
+        (True, False, 7, 10),
+        (False, True, 7, 10),
+    ],
+)
+def test_foreign_override_preserves_the_duration_threshold(
+    abroad: bool, overrides: bool, hours: int, expected: int
+) -> None:
+    """The option displaces both preferential inputs only on eligible foreign days."""
+    share = TravelDailyShare(
+        rate=Decimal("0.15"),
+        base="pay",
+        abroad_rate=Decimal("0.20"),
+        abroad_rate_overrides=overrides,
+        habitual_rate=Decimal("0.10"),
+        partial_from_hours=Decimal(6),
+        partial_rate=Decimal("0.10"),
+    )
+    trip = _trip(abroad=abroad, habitual_travel=True, hours_away=Decimal(hours))
+    assert share_amount(trip, share, Decimal(2600)) == Decimal(expected)
+
+
 _FIAVET = TravelDailyShare(
     rate=Decimal("0.15"),
     base="pay",

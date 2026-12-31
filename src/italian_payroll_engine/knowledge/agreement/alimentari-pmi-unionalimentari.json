@@ -6369,7 +6369,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
-    "source_hash": "95eddbaf9c4dbfc9b9d0d93404053923ce1b71757cdfc7752499cd20422f2497",
+    "source_hash": "80bdf07f8eed175c9c6b75a989b16ad55e87044951bbb3a75f825b1ee33b03d4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16252,7 +16252,35 @@
           },
           "note": "Each hour not worked under the contractual schedule is deducted; no independent daily cap."
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+                "title": "CCNL 2024-2028, coordinato e firmato 18 marzo 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+                "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+              },
+              "section": "Art. 45 b)",
+              "page": "142",
+              "quote": "dell’orario contrattuale saranno calcolate dividendo per 173 la retribuzione mensile e da"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:57:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Withhold each scheduled missed hour at monthly pay over 173, retaining the existing exclusions."
+          },
+          "divisor": "173"
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",

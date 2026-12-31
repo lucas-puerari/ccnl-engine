@@ -10,7 +10,7 @@
 | **Lavoratori** | 55.914 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 10 su 108 |
+| **Clausole con risposta** | 10 su 109 |
 
 [← Scheda del contratto](../gas-acqua-utilitalia.md)
 

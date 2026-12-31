@@ -197,7 +197,10 @@ from italian_payroll_engine.variable_pay.inputs import (
     WelfareEvent,
 )
 from italian_payroll_engine.variable_pay.piecework.inputs import PieceworkEvent
-from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+from italian_payroll_engine.variable_pay.travel.inputs import (
+    DocumentedRefund,
+    TravelAllowanceEvent,
+)
 from italian_payroll_engine.withholding.assistance.inputs import (
     Form730Kind,
     Form730Line,
@@ -353,6 +356,15 @@ _EVENTS: dict[type, WorkEvent] = {
         WorkInjuryEvent(_DAY, date(2026, 4, 20)),
     )
 }
+
+#: A trip whose documented expense is repaid.
+_REFUND = TravelAllowanceEvent(
+    _DAY,
+    1,
+    True,
+    "none",
+    documented_refund=DocumentedRefund("board", Decimal(30), Decimal(25)),
+)
 
 #: One contract of each contract type.
 _CONTRACTS: dict[type, Contract] = {
@@ -640,6 +652,7 @@ def _public_employee() -> PeriodInput:
 def _requests() -> list[Request]:
     return [
         _period_input(Permanent(), tuple(_EVENTS.values())),
+        _period_input(Permanent(), (_REFUND,)),
         *(_period_input(contract, ()) for contract in _CONTRACTS.values()),
         _public_employee(),
         _competence_year(PeriodState.zero()),

@@ -11,6 +11,7 @@ from italian_payroll_engine.territorial.province.validators import check_provinc
 from italian_payroll_engine.validators import (
     require_bool,
     require_choice,
+    require_code,
     require_date,
     require_decimal,
     require_int,
@@ -19,7 +20,7 @@ from italian_payroll_engine.validators import (
 if TYPE_CHECKING:
     from datetime import date
 
-__all__ = ["TravelAllowanceEvent"]
+__all__ = ["DocumentedRefund", "TravelAllowanceEvent"]
 
 _ZERO = Decimal(0)
 _TRAVEL_SPANS = (
@@ -27,6 +28,7 @@ _TRAVEL_SPANS = (
     ("mission_hours", None),
     ("distance_km", None),
     ("documented_expenses", None),
+    ("eligible_meal_expenses", None),
     ("travel_hours", Decimal(24)),
     ("travel_hours_at_work", Decimal(24)),
     ("worked_hours", Decimal(24)),
@@ -39,6 +41,7 @@ _TRAVEL_FLAGS = (
     "relocation",
     "not_travelled",
     "harsh_site",
+    "special_mission",
 )
 _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
@@ -75,6 +78,80 @@ def _check_mileage(event: TravelAllowanceEvent) -> None:
         msg = "state the mileage refund separately from a daily allowance"
         raise InvalidInputError(
             msg, field=f"{name}.daily_amount", feature="travel_allowance"
+        )
+
+
+@dataclass(frozen=True, slots=True)
+class DocumentedRefund:
+    """An approved actual expense, separate from a flat allowance.
+
+    Attributes:
+        code: The refund clause the employer checked and approved.
+        amount: Total documented cost approved for repayment.
+        exempt_amount: Part the caller establishes is exempt, after checking
+            the tax and documentation conditions of the actual expense.
+    """
+
+    code: str
+    amount: Decimal
+    exempt_amount: Decimal
+
+    def __post_init__(self) -> None:  # noqa: D105
+        feature = "travel_allowance"
+        require_code(self.code, "DocumentedRefund.code", feature=feature)
+        require_decimal(
+            self.amount, "DocumentedRefund.amount", positive=True, feature=feature
+        )
+        require_decimal(
+            self.exempt_amount,
+            "DocumentedRefund.exempt_amount",
+            minimum=_ZERO,
+            maximum=self.amount,
+            feature=feature,
+        )
+
+
+def _check_documented_refund(event: TravelAllowanceEvent) -> None:
+    """Validate the documented expense on an otherwise separate event.
+
+    Raises:
+        InvalidInputError: When the input is not a documented refund or when
+            the event combines it with another travel payment.
+    """
+    refund = event.documented_refund
+    if refund is None:
+        return
+    if not isinstance(refund, DocumentedRefund) or any((
+        event.daily_amount is not None,
+        event.mileage_reimbursement is not None,
+        event.relocation,
+        event.not_travelled,
+    )):
+        msg = "state a DocumentedRefund separately from other travel payments"
+        raise InvalidInputError(
+            msg,
+            field="TravelAllowanceEvent.documented_refund",
+            feature="travel_allowance",
+        )
+
+
+def _check_mission_payment(event: TravelAllowanceEvent) -> None:
+    """Reject incompatible payment modes for the same mission event.
+
+    Raises:
+        InvalidInputError: When the caller states competing payment modes.
+    """
+    modes = (
+        event.special_mission,
+        event.eligible_meal_expenses is not None,
+        event.daily_amount is not None
+        or event.mileage_reimbursement is not None
+        or event.documented_refund is not None,
+    )
+    if sum(modes) > 1:
+        msg = "state a special mission, meal receipts or a separate payment, not both"
+        raise InvalidInputError(
+            msg, field="TravelAllowanceEvent", feature="travel_allowance"
         )
 
 
@@ -156,8 +233,14 @@ class TravelAllowanceEvent:
             22); ``None`` when not stated, which such a CCNL rejects.
         rest_day_part: Whether the mission starts before 18.00 or ends after
             13.00 on a non-working day (Energia art. 42: one more quota).
+        documented_refund: The approved actual expense on a separate event;
+            ``None`` for a daily allowance or a mileage payment.
         documented_expenses: Documented board and lodging of each day, of
             which a CCNL pays a share (Tabacco art. 36: 20%).
+        eligible_meal_expenses: Approved documented meal cost per day, excluding
+            lodging and meeting any traceability requirements for exemption.
+        special_mission: An approved mission earning a flat allowance instead
+            of expense reimbursements because meal or lodging facilities are absent.
         travel_hours: Hours of travel outside the working hours of the day
             (Laterizi art. 89 lett. a: 35% of the hourly pay).
         travel_hours_at_work: Hours of travel of the day within the working
@@ -238,6 +321,9 @@ class TravelAllowanceEvent:
     trip_pay: Decimal | None = None
     host_province: str | None = None
     destination_population: int | None = None
+    documented_refund: DocumentedRefund | None = None
+    eligible_meal_expenses: Decimal | None = None
+    special_mission: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -255,6 +341,7 @@ class TravelAllowanceEvent:
             optional=True,
         )
         _check_mileage(self)
+        _check_documented_refund(self)
         require_decimal(
             self.trip_pay,
             f"{name}.trip_pay",
@@ -308,6 +395,7 @@ class TravelAllowanceEvent:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)
         for flag in (*_TRAVEL_FLAGS, "mission_over_month", "mission_over_two_months"):
             require_bool(getattr(self, flag), f"{name}.{flag}", feature=feature)
+        _check_mission_payment(self)
         require_choice(
             self.meals_lodging, _MEALS_LODGING, f"{name}.meals_lodging", feature=feature
         )

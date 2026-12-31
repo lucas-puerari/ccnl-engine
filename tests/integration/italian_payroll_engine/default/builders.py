@@ -16,6 +16,7 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from datetime import date
 from decimal import Decimal
+from functools import partial
 from typing import TYPE_CHECKING, Any, cast
 
 from italian_payroll_engine import (
@@ -78,6 +79,7 @@ from italian_payroll_engine.period.repositories import BundledKnowledgeRepositor
 from tests.integration.italian_payroll_engine.default.event.builders import (
     absence_cases,
     child_sickness_cases,
+    monthly_supplementary_cases,
 )
 from tests.integration.italian_payroll_engine.default.fact.builders import (
     employer_cases,
@@ -446,7 +448,11 @@ def _employment_pair(
 
 
 def _nurse_pair(
-    true: WorkEvent, default: WorkEvent, names: str | None = None
+    true: WorkEvent,
+    default: WorkEvent,
+    names: str | None = None,
+    *,
+    part_time: bool = False,
 ) -> DefaultCase:
     """Return the January runs of a nurse, whose ente pays the leaves itself.
 
@@ -459,6 +465,10 @@ def _nurse_pair(
         level_code="PROFESSIONISTI",
         category=WorkerCategory.IMPIEGATO,
         roles=frozenset({"infermiere"}),
+        weekly_hours=WeeklyHours(Decimal(18)) if part_time else CONCIA_D2.weekly_hours,
+        full_time_weekly_hours=(
+            WeeklyHours(Decimal(36)) if part_time else CONCIA_D2.full_time_weekly_hours
+        ),
     )
     return DefaultCase(
         _january(nurse, events=(true,)), _january(nurse, events=(default,)), names
@@ -1530,6 +1540,7 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     ),
     **absence_cases(_event_pair),
     **child_sickness_cases(_nurse_pair),
+    **monthly_supplementary_cases(partial(_nurse_pair, part_time=True)),
     **fixed_term_cases(_employment_pair),
     **pension_cases(_employment_pair, _january, DefaultCase),
     **employer_cases(_january, DefaultCase),

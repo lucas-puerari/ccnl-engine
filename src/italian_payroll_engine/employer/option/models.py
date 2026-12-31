@@ -33,6 +33,8 @@ __all__ = [
     "GUARANTEE_CASH",
     "GUARANTEE_NOT_DUE",
     "GUARANTEE_WELFARE",
+    "INAIL_ADVANCE",
+    "INAIL_ADVANCE_AUTHORISED",
     "INTEGRATIVE",
     "INTEGRATIVE_AGREEMENT",
     "INTEGRATIVE_LEAVE",
@@ -131,6 +133,10 @@ OIL_SECTOR = "oil_sector"
 OIL_SECTOR_GPL = "gpl"
 #: Choice of :data:`OIL_SECTOR`: a firm of the lubricants.
 OIL_SECTOR_LUBRICANTS = "lubricants"
+#: Whether INAIL has authorised the contractual employer advance.
+INAIL_ADVANCE = "inail_advance"
+#: Choice of :data:`INAIL_ADVANCE`: the employer has authorisation.
+INAIL_ADVANCE_AUTHORISED = "authorised"
 #: The options the engine applies, with the choices it knows for each.
 KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     ASSOCIATION_SHARE: frozenset({ASSOCIATION_SHARE_DUE, ASSOCIATION_SHARE_NOT_DUE}),
@@ -149,6 +155,7 @@ KNOWN_OPTIONS: Mapping[str, frozenset[str]] = MappingProxyType({
     }),
     OIL_SECTOR: frozenset({OIL_SECTOR_GPL, OIL_SECTOR_LUBRICANTS}),
     SEASONAL: frozenset({SEASONAL_ORDINARY, SEASONAL_SEASONAL}),
+    INAIL_ADVANCE: frozenset({"not_authorised", INAIL_ADVANCE_AUTHORISED}),
 })
 
 

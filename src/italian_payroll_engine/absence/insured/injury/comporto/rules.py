@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.injury.models import InjuryIntegrationBand
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.sickness.history.models import INJURY_RECORD_PREFIX
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
@@ -62,12 +63,12 @@ def injury_comporto(
     kind = event.serious_illness_kind
     diagnosis = kind if kind in rules.comporto_extensions else None
     episode = SicknessEpisode(
-        f"work-injury:{start.isoformat()}",
+        f"{INJURY_RECORD_PREFIX}{start.isoformat()}",
         start,
         span[1],
         serious_illness_kind=diagnosis,
     )
-    aggregate = bool(sick.ccnl.comporto_windows)
+    aggregate = sick.ccnl.comporto_calendar_year or bool(sick.ccnl.comporto_windows)
     if aggregate:
         sickness.history.check(episode, span[0])
     recorded = episode if aggregate else None

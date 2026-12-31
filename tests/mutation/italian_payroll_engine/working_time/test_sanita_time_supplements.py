@@ -77,3 +77,7 @@ def test_the_rateo_of_further_payments() -> None:
     assert rateo(parts, twelfth, part_time=False) == (("rateo", Decimal(100)),)
     assert rateo(parts, sixth, part_time=True) == (("rateo", Decimal(200)),)
     assert rateo(parts, TimeSupplements(), part_time=False) == ()
+    with_monthly_only = (*parts, ("monthly_only", Decimal(120)))
+    assert rateo(
+        with_monthly_only, twelfth, part_time=True, excluded=("monthly_only",)
+    ) == (("rateo", Decimal(100)),)

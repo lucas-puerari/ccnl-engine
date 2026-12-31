@@ -14,6 +14,8 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.sickness.counting.rules import with_window_counting
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
+from italian_payroll_engine.sickness.day.previous.rules import used_before
+from italian_payroll_engine.sickness.day.rules import _walk
 from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
@@ -71,6 +73,50 @@ def test_common_comporto_band_end(
         None,
         (),
     )
+
+
+def test_calendar_year_pool_records_injury_without_changing_injury_pay() -> None:
+    """A yearly pool also accepts an injury when no integration bands exist."""
+    work = load_ccnl("agenzie-viaggio-fiavet").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    assert work.insured_absence is not None
+    injury = work.insured_absence.injury
+    assert injury is not None
+    start = date(2026, 3, 10)
+    sickness = SickPayRules(load_sick_pay_rates(), False, work.sickness_rules)
+    event = WorkInjuryEvent(start, start)
+    rules, recorded, issues = injury_comporto(
+        injury, event, (start, start), SicknessTerms(rules=sickness), 3
+    )
+    assert rules == injury
+    assert not issues
+    assert recorded == SicknessEpisode("work-injury:2026-03-10", start, start)
+
+
+def test_retention_only_injury_does_not_consume_the_inps_sickness_pool() -> None:
+    """The replay counts the five sick days but not the five injury days."""
+    work = load_ccnl("agenzie-viaggio-fiavet").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    assert work.insured_absence is not None
+    since = date(2026, 3, 10)
+    sickness = SickPayRules(load_sick_pay_rates(), True, work.sickness_rules)
+    injury = WorkInjuryEvent(since, date(2026, 3, 14))
+    _, record, _ = injury_comporto(
+        work.insured_absence.injury,
+        injury,
+        (since, injury.ended_on),
+        SicknessTerms(rules=sickness),
+        3,
+    )
+    assert record is not None
+    earlier = SicknessEpisode("earlier", date(2026, 3, 2), date(2026, 3, 6))
+    current = SicknessEpisode("current", date(2026, 3, 16), date(2026, 3, 20))
+    used = used_before(
+        current, current.started_on, SicknessHistory((earlier, record)), sickness, _walk
+    )
+    assert used.used == {2026: 5}
 
 
 def test_no_comporto_table_does_not_replace_injury_pay() -> None:

@@ -196,7 +196,8 @@
           "extraction_timestamp": "2026-09-07T15:03:36",
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
-        }
+        },
+        "transformation": "Art. 156 pp. 60-61: \"serie di otto scatti di anzianità\" applies to workers in service on 30 April 1990. Apply current rates to steps after 1 July 1993. For any earlier revalued steps, state the amount and count in SeniorityFact.earned based on the certified historical payroll and the transitional adjustment. The default counts all at current rates if no historical adjustment is stated (EUR 6.71 higher at level 4 for one step at EUR 26.34). Art. 173 c. 4 p. 67 counts up to 180 days of tuberculosis in service; the caller includes the eligible days in recognised seniority and excludes excess days."
       },
       "apprentice_level_amount": true,
       "apprentice_pct_scaled": true,
@@ -252,6 +253,10 @@
             "effective_from": "2019-07-24"
           }
         }
+      },
+      "in_service_cohort": {
+        "in_service_on": "1990-04-30",
+        "maximum_count": 8
       }
     },
     "employer_funds": [
@@ -1124,6 +1129,66 @@
             "extraction_timestamp": "2026-12-31T03:12:22Z",
             "verification_status": "unverified",
             "effective_from": "2024-07-26"
+          }
+        }
+      },
+      "seasonal_business": {
+        "choices": [
+          "ordinary",
+          "seasonal"
+        ],
+        "default": "ordinary",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "48",
+            "section": "Art. 117 heading",
+            "quote": "Riposi compensativi lavoratori stagionali in aziende di stagione"
+          },
+          "transformation": "Require a seasonal fixed term and a stated seasonal business before accepting rested overtime.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:06:47",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
+      },
+      "inail_advance": {
+        "choices": [
+          "not_authorised",
+          "authorised"
+        ],
+        "default": "not_authorised",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-fiavet-2019",
+              "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "65",
+            "section": "Art. 168 c. 5",
+            "quote": "la pratica attuazione di quanto previsto dal presente articolo è soggetta all’autorizzazione dell’INAIL"
+          },
+          "transformation": "The employer confirms authorisation before advancing the permanent worker’s benefit. Without confirmation it remains payable by the insurer, not on the payslip.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:15:29",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
           }
         }
       }
@@ -5220,7 +5285,6 @@
         "4",
         "5",
         "6S",
-        "6",
         "7"
       ],
       "reference_level": null,
@@ -5245,7 +5309,140 @@
           "months_until": null,
           "percentage": "0.95"
         }
-      ]
+      ],
+      "maximum_months": 36,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "34",
+          "section": "Art. 68",
+          "quote": "2°, 3°, 4°, 5°, 6°s                                                36"
+        },
+        "transformation": "36 months for the five levels named by art. 68. The existing wage track also accepts levels 1 and 7 for compatibility; the duration table does not establish eligibility or a term for either.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "level_6",
+      "destination_levels": [
+        "6"
+      ],
+      "reference_level": null,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 24,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "34",
+          "section": "Art. 68",
+          "quote": "6°                                                                 24"
+        },
+        "transformation": "24 months for level 6; neither this nor the other ceilings automatically ends employment.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
+    },
+    {
+      "type": "percentage",
+      "name": "reservations_operator",
+      "destination_levels": [
+        "3"
+      ],
+      "reference_level": null,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "percentage": "0.95"
+        }
+      ],
+      "maximum_months": 48,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "34",
+          "section": "Art. 68",
+          "quote": "3° livello per la qualifica di addetto / operatore                   48"
+        },
+        "transformation": "48 months only for level 3 booking operators; select the named track for the documented qualification.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      },
+      "named_only": true
     }
   ],
   "coverage": {
@@ -5288,6 +5485,62 @@
       {
         "kind": "info",
         "text": "TRATTAMENTO INTEGRATIVO SPECIALE (L. 199/2025 art. 1 cc. 18-21): for the work of 1 January - 30 September 2026 of a worker who asked for it (PriorYearTaxFacts.special_supplement_requested) with 2025 employment income up to 40,000 EUR, in an employer of food service, tourism or thermal establishments (EmployerProfile.activity), the engine pays 15% of the gross pay of the night hours and of the holiday overtime (AdE circ. 26/E/2023 par. 2: 'calcolata sulla retribuzione lorda'), outside income, as a credit the employer recovers in F24 (capability special_supplement)."
+      },
+      {
+        "kind": "source",
+        "text": "Art. 149 c. 1, signed 24 July 2019 p. 58: \"gli eventuali trattamenti salariali aggiuntivi regionali o provinciali\" continue as territorial SecondLevelElement inputs. The national text does not state provincial rates."
+      },
+      {
+        "kind": "source",
+        "text": "EBNT approval is required. Standard 60% of monthly base plus contingency for up to three months unless the committee approves an exception; at least 20% of the INPS unemployment benefit when integrating that benefit. Submit the approved total under BonusEvent.kind bilateral_income_support with the applicable contribution treatment; settlement or offset against future firm contributions is a separate accounting operation. Do not accrue TFR or wage ratei on this third-party funding.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "92",
+            "section": "Income support annex points 12-16",
+            "quote": "L’EBNT provvederà all’erogazione dell’indennità di sostegno al reddito ai datori di lavoro"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:22:22",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
+      },
+      {
+        "kind": "source",
+        "text": "Targets EUR 296 QA/QB, 251 levels 1-3, 222 levels 4-5, 178 levels 6S-7. The employer attests achieved objectives, local due date, qualified worker on payroll the previous month for at least six months, effective days in reference year, part-time share, later absorbable additions and any hardship exception in the local text. Post the approved cash via BonusEvent with no TFR; apply productivity tax only where independently eligible. Reserve any different welfare form for the signed local agreement.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+              "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a",
+              "document_id": "fiavet-2024-07-26",
+              "title": "Ipotesi di accordo firmata 26 luglio 2024, deposito CNEL",
+              "kind": "cnel"
+            },
+            "page": "13",
+            "section": "Art. 13 cc. 1-9",
+            "quote": "L'erogazione del premio sarà connessa al raggiungimento degli obiettivi che saranno definiti con accordo integrativo, aziendale o regionale."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:22:22",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-26"
+          }
+        }
       }
     ]
   },
@@ -5297,7 +5550,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "f9f63b680423fb5f0a520154b03f9f6a55f71c1434f067678eae2e8f686d8d80",
+    "source_hash": "08938a4b92d0cde8f648e40f6c83b17d979abe84228f8d9efc499a2f3deb4636",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -5817,6 +6070,54 @@
             "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
           }
         }
+      },
+      "overtime_bank_share": "0",
+      "overtime_bank_seasonal_only": true,
+      "overtime_bank_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "48",
+          "section": "Art. 117 cc. 1-2, 5",
+          "quote": "al godimento di riposi compensativi di pari durata alla scadenza del contratto a termine"
+        },
+        "transformation": "A seasonal fixed term at a seasonal employer may rest overtime instead of receiving cash. The employer states the actual extended end, incorporating qualifying unused permits and compensatory leave. On written opt-out at hire, submit unbanked paid hours.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T05:06:47",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      },
+      "rest_extension_26ths": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "48",
+          "section": "Art. 117 cc. 3-4",
+          "quote": "alla liquidazione di tanti ventiseiesimi di un dodicesimo delle gratifiche e delle ferie suddette"
+        },
+        "transformation": "Use the higher of 26ths of the rateo and the ordinary cumulated count, for 13th, 14th and holidays. Treat the TFR as outside this method only, retaining the statutory TFR base of the extended period. Two October days preserve EUR 10.77 in each twelfth over the ordinary fractional-month result.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T05:06:47",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
       }
     },
     "absence_rules": {
@@ -5956,6 +6257,495 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-31T03:32:01Z",
               "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
+            }
+          }
+        },
+        {
+          "reason": "anti_violence_assembly",
+          "shares": [
+            {
+              "valid_from": "2024-07-26",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_anti_violence_assembly"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+                "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a",
+                "document_id": "fiavet-2024-07-26",
+                "title": "Ipotesi di accordo firmata 26 luglio 2024, deposito CNEL",
+                "kind": "cnel"
+              },
+              "page": "10",
+              "section": "Art. 8",
+              "quote": "Si prevede un'ora di assemblea retribuita annua sul tema della violenza e molestie, aggiuntiva al monte orario previsto"
+            },
+            "transformation": "Pay the approved additional anti-violence assembly hour, separate from the ordinary ten-hour pool. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2024-07-26"
+            }
+          }
+        },
+        {
+          "reason": "union_assembly",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_union_assembly"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "25",
+              "section": "Art. 49 c. 3",
+              "quote": "I lavoratori hanno anche diritto a partecipare alle assemblee durante l'orario di lavoro fino a dieci ore all'anno normalmente retribuite."
+            },
+            "transformation": "Preserve hourly pay for approved assembly time: ten hours annually, at most three per meeting in units over 15. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "dismissal_job_search",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_dismissal_job_search"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "73",
+              "section": "Art. 189 c. 2",
+              "quote": "un permesso straordinario di due ore giornaliere per le pratiche relative alla ricerca di altra occupazione"
+            },
+            "transformation": "Pay two approved job-search hours per day during worked dismissal notice. Read the unqualified permit as paid: EUR 19.08 more per day at March level 4. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "union_rsu",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_union_rsu"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "95",
+              "section": "RSU annex art. 7 bis",
+              "quote": "i componenti delle R.S.U. hanno diritto, per l'espletamento del loro mandato, a permessi retribuiti"
+            },
+            "transformation": "Pay approved RSU mandate hours; art. 45 grants one annual hour per employee up to 200, otherwise eight hours per month. Caller confirms eligible delegate. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "union_committee",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_union_committee"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "24",
+              "section": "Art. 45 c. 2",
+              "quote": "Per le imprese di viaggi e turismo i permessi o congedi retribuiti vanno concessi, indipendentemente dal numero dei dipendenti occupati nell'azienda, nella misura massima di settanta ore per anno."
+            },
+            "transformation": "Pay approved union committee leave up to 70 hours per year regardless of agency size; the RSU allowance is cumulative. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "union_rsa",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_union_rsa"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "25",
+              "section": "Art. 46 cc. 1, 4",
+              "quote": "i permessi saranno di un'ora all'anno per ciascun dipendente"
+            },
+            "transformation": "Pay approved RSA hours where no RSU exists: one annual hour per employee up to 200, otherwise eight hours monthly for eligible delegates. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative_functions",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_safety_representative_functions"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "107",
+              "section": "Safety annex point 9",
+              "quote": "Tempo di lavoro retribuito per i componenti della rappresentanza dei lavoratori per la sicurezza"
+            },
+            "transformation": "Pay eligible representative duties as work time after notice and recording; the statutory duties listed in points 4 bis and 6 bis do not use their quotas. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative_over_15",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_safety_representative_over_15"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "104",
+              "section": "Safety annex point 4 bis",
+              "quote": "- 30 ore annue nelle aziende o unità produttive da 16 a 30 dipendenti;"
+            },
+            "transformation": "Pay approved RLS hours: annual 30 (16-30 staff) or 40 (over 30); prorate seasonal opening with floors of nine and twelve hours. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative_up_to_15",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_safety_representative_up_to_15"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "105-106",
+              "section": "Safety annex point 6 bis",
+              "quote": "- 12 ore annue in aziende fino a 5 dipendenti;"
+            },
+            "transformation": "Pay approved RLS hours: annual 12/16/24 for 1-5/6-10/11-15 staff; prorate seasonal opening with respective floors of four, five and seven hours. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative_training",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_safety_representative_training"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "108",
+              "section": "Safety annex point 10",
+              "quote": "la formazione non può comportare oneri economici a carico del rappresentante della sicurezza e si svolge mediante permessi retribuiti aggiuntivi"
+            },
+            "transformation": "Keep pay for the separate 32-hour safety representative course; these are not hours from the mandate allowance. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "post_comporto_leave",
+          "suspends_accrual": true,
+          "retains_seniority": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "66",
+              "section": "Art. 170 cc. 1-3",
+              "quote": "senza retribuzione e senza diritto a maturazione di alcun istituto contrattuale"
+            },
+            "transformation": "Suspend wages and accrual on an approved one-time certified extension up to 120 days; count service separately if employment resumes. Employer attests the qualified absence and its duration; use the resumed reason only when continued employment preserves service under Art. 170 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:02:58",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "post_comporto_leave_resumed",
+          "suspends_accrual": true,
+          "retains_seniority": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "66",
+              "section": "Art. 170 cc. 1-3",
+              "quote": "senza retribuzione e senza diritto a maturazione di alcun istituto contrattuale"
+            },
+            "transformation": "Suspend wages and accrual on an approved one-time certified extension up to 120 days; count service separately if employment resumes. Employer attests the qualified absence and its duration; use the resumed reason only when continued employment preserves service under Art. 170 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:02:58",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "oncological_post_comporto_leave",
+          "suspends_accrual": true,
+          "retains_seniority": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "66",
+              "section": "Art. 171 cc. 1-2",
+              "quote": "il periodo di aspettativa generica di cui all’art. 170 sarà prorogato anche se eccedente i 120 giorni"
+            },
+            "transformation": "Keep the same unpaid treatment for certified oncology days beyond 120; use the further days stated in the timely medical certificate. Employer attests the qualified absence and its duration; use the resumed reason only when continued employment preserves service under Art. 170 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:02:58",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "oncological_post_comporto_leave_resumed",
+          "suspends_accrual": true,
+          "retains_seniority": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "66",
+              "section": "Art. 171 cc. 1-2",
+              "quote": "il periodo di aspettativa generica di cui all’art. 170 sarà prorogato anche se eccedente i 120 giorni"
+            },
+            "transformation": "Keep the same unpaid treatment for certified oncology days beyond 120; use the further days stated in the timely medical certificate. Employer attests the qualified absence and its duration; use the resumed reason only when continued employment preserves service under Art. 170 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:02:58",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "compulsory_military_service",
+          "suspends_accrual": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "70-71",
+              "section": "Art. 182 cc. 1, 3, 5, 7",
+              "quote": "ai soli fini dell'applicazione del tasso di rivalutazione"
+            },
+            "transformation": "Under compulsory service suspend wages and new accrual, but revalue the certified existing TFR fund normally. Civil substitute variants use the same treatment; if the firm ceases, continued service under c. 5 is a separately attested fact.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:18:32",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
             }
           }
         }
@@ -6282,7 +7072,8 @@
         "abroad_rate": "0.20",
         "partial_from_hours": "6",
         "partial_rate": "0.10",
-        "habitual_rate": "0.10"
+        "habitual_rate": "0.10",
+        "abroad_rate_overrides": true
       },
       "provenance": {
         "status": "derived",
@@ -6298,7 +7089,7 @@
           "section": "Art. 184 cc. 2-6; Art. 185",
           "quote": "la misura dell'indennità di trasferta sarà in ogni caso pari al dieci per cento calcolato come sopra. [Art. 185, p. 72] ad una indennità pari ad una mensilità della normale retribuzione (esclusi gli assegni familiari). [...] la indennità di cui al punto d) sarà ridotta al cinquanta per cento."
         },
-        "transformation": "A whole domestic day takes 15% of monthly pay / 26. More than six and fewer than 24 hours takes 10%; habitual domestic trips also take 10%, not a discount on the partial rate. A whole non-habitual day abroad takes 20%. For overlapping abroad and habitual or partial travel, use a stated daily amount at 20% if over six hours (worker-favourable reading) until the rate can be configured. Company alternatives and TFR treatment are caller facts. Residence transfer pays one month for the head of household with dependants; otherwise half a month. Refunds under Arts. 184-185 are separate from these allowances.",
+        "transformation": "A whole domestic day takes 15% of monthly pay / 26. More than six and fewer than 24 hours takes 10%; habitual domestic trips also take 10%, not a discount on the partial rate. Art. 184 c. 6 p. 71: \"la stessa resta stabilita nel venti per cento\" overrides the domestic habitual or partial rate above six hours. This worker-favourable reading adds EUR 6.31 per overlapping day at March 2026 level 4 (EUR 12.62 instead of EUR 6.31). Company alternatives and TFR treatment are caller facts. Residence transfer pays one month for the head of household with dependants; otherwise half a month. Refunds under Arts. 184-185 are separate from these allowances.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -6311,6 +7102,123 @@
         "alone": "0.5",
         "family": "1",
         "superminimi": true
+      },
+      "documented_refunds": {
+        "mission_expenses": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "71",
+            "section": "Articolo 184 comma 2",
+            "quote": "il rimborso delle spese di viaggio effettivamente sostenute"
+          },
+          "transformation": "Repay actual fares, necessary board and lodging, and authorized proven incidentals separately from the diaria. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        },
+        "probation_out_of_province": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "45",
+            "section": "Articolo 105 comma 8",
+            "quote": "il datore di lavoro dovrà rimborsare l'importo del viaggio di andata e ritorno"
+          },
+          "transformation": "Repay both legs to the place of origin when the worker was hired outside the province and dismissed in or at the end of probation. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        },
+        "recalled_from_leave": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "51",
+            "section": "Articolo 125 comma 13",
+            "quote": "al rimborso delle spese sostenute sia per l'anticipato rientro"
+          },
+          "transformation": "Repay the cost of the early return from annual leave and the second trip back to the holiday location when taken. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        },
+        "transfer_return": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "72",
+            "section": "Articolo 186",
+            "quote": "al rimborso delle spese per il ritorno suo e della sua famiglia nel luogo di provenienza"
+          },
+          "transformation": "Repay the transferee and family’s return costs after dismissal within six months, or later when force majeure prevented the return. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        },
+        "telework_communication": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "89",
+            "section": "Allegato accordo interconfederale telelavoro, art. 6",
+            "quote": "il datore di lavoro provvede alla compensazione o copertura dei costi direttamente derivanti dal lavoro"
+          },
+          "transformation": "Repay approved direct communication costs of regular telework; use the actual work-related portion agreed with the employer. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
       }
     },
     "notice": {
@@ -6506,7 +7414,7 @@
           "section": "Art. 59 c. 4, Arts. 189-190",
           "quote": "con un preavviso di trenta giorni decorrente dal medesimo termine. Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato."
         },
-        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 59 c. 4: a withdrawal at the end of apprenticeship takes 30 days from the end of training; the normal level notice is displaced for this case only.",
+        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 59 c. 4: a withdrawal at the end of apprenticeship takes 30 days from the end of training; the normal level notice is displaced for this case only. Art. 169 c. 4, p. 66 (\"esclusa l'indennità sostitutiva di preavviso\"): on certified expiry of protection, including any extension, with continued sickness preventing return, the employer states certified_comporto_expiry; no substitute notice is paid and TFR remains due. Art. 200 cc. 1-3 p. 76: \"Le predette anzianità sono cumulabili fino al limite di trentasei mesi.\" Use the certified, previously unused sum of documented titles for the dismissal band. Any certified historic TFR stock from the same credit is included in the opening fund. No fictitious salary is imputed to the current TFR quota for deemed months.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -6516,7 +7424,9 @@
         }
       },
       "start_deferred_on_dismissal": true,
-      "apprentice_end_days": 30
+      "apprentice_end_days": 30,
+      "dismissal_without_notice_role": "certified_comporto_expiry",
+      "conventional_seniority_max_months": 36
     },
     "paid_training": {
       "apprentices_only": true,
@@ -6566,8 +7476,10 @@
             "page": "65",
             "quote": "l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)."
           },
-          "note": "Art. 168: “al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l’indennità per inabilità temporanea assoluta”. The 60% is solely employer waiting pay. Advance the full INAIL indemnity for permanent workers, conditional on INAIL authorization; no contractual top-up from the fourth day after injury. Refused advance recovery is not modelled."
-        }
+          "note": "Art. 168: “al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l’indennità per inabilità temporanea assoluta”. The 60% is solely employer waiting pay. Advance the full INAIL indemnity for permanent workers, conditional on INAIL authorization; no contractual top-up from the fourth day after injury. A refused advance is recovered using EmployerAdvance personal withholding with whole_at_end, at the employer-stated instalment amount (Art. 168 cc. 3-4). Art. 169 cc. 1-3 p. 66: \"i relativi periodi di assenza sono cumulabili\" in the 180-day calendar-year pool. Record the work injury for the sickness count but do not change its independent waiting pay or INAIL treatment. The fixed-term contract still ends on its own date."
+        },
+        "shared_comporto": true,
+        "requires_advance_authorisation": true
       },
       "maternity": {
         "integration_rate": "1",
@@ -6621,6 +7533,34 @@
             "extraction_timestamp": "2026-12-31T03:03:20Z",
             "verification_status": "unverified",
             "effective_from": "2024-07-26"
+          }
+        }
+      },
+      "military_recall": {
+        "inps_pays_directly": [
+          "impiegato"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "71",
+            "section": "Art. 183 cc. 2-3",
+            "quote": "Tale periodo va computato nella anzianità di servizio ai soli effetti degli scatti di anzianità e del preavviso."
+          },
+          "transformation": "Keep recall service for increments and notice but not holidays and extra months. Use the existing statutory recall treatment: INPS pays clerks (and quadri) directly, while employer advances blue-collar workers. As in the sibling tourism treatment, keep the statutory TFR base in favour of the worker rather than reducing it by the recall-day deduction.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:18:32",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
           }
         }
       }
@@ -6690,6 +7630,29 @@
             "effective_from": "2019-07-24"
           }
         }
+      }
+    },
+    "monthly_extra_months": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+          "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+          "kind": "associazione",
+          "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+          "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+        },
+        "page": "12",
+        "section": "Art. 16",
+        "quote": "la corresponsione con cadenza mensile degli elementi salariali differiti"
+      },
+      "transformation": "Submit MonthlyRateiEvent only under a valid territorial agreement. Do not settle the TFR monthly. For an agreement that bundles actual overtime, declare only hours in excess of the paid quota as new overtime, not a flat replacement of the employer obligation.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T05:06:47",
+        "verification_status": "unverified",
+        "effective_from": "2019-07-24"
       }
     }
   },
@@ -7367,5 +8330,128 @@
         ]
       }
     ]
-  }
+  },
+  "dual_apprenticeship": [
+    {
+      "name": "qualification_diploma",
+      "programme": "first_level",
+      "destination_levels": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6S",
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": ".50"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": ".50"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "work_rate": ".65"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "work_rate": ".70"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "35",
+          "section": "Art. 71 cc. 1, 4",
+          "quote": "La retribuzione degli apprendisti del 70% si applica nei casi in cui la cui durata massima del contratto di apprendistato sia superiore a 36 mesi."
+        },
+        "transformation": "Pay work outside the training plan at 50/50/65/70% of qualified pay; 70% applies only to a programme beyond 36 months. As under the FIPE mechanism, the statutory 10% for training at the employer uses full qualified pay; school time is unpaid. At March level 4, using the reduced rate for training would pay EUR 10.25 less at the 50% work rate, or EUR 3.08 less at 85%.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
+    },
+    {
+      "name": "higher_education",
+      "programme": "third_level",
+      "destination_levels": [
+        "QA",
+        "QB",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6S",
+        "6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": ".80"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": ".85"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "work_rate": ".90"
+        },
+        {
+          "months_from": 36,
+          "months_until": null,
+          "work_rate": ".95"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "reference",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "35",
+          "section": "Art. 71 cc. 3-4; art. 64 c. 1",
+          "quote": "curriculare - quanto previsto per l'apprendistato professionalizzante all’articolo 64"
+        },
+        "transformation": "Pay work outside the higher education curriculum at the professionalising 80/85/90/95% rates. Quadri and level 1 require this programme. As under the FIPE mechanism, the statutory 10% for training at the employer uses full qualified pay; school time is unpaid. At March level 4, using the reduced rate for training would pay EUR 10.25 less at the 50% work rate, or EUR 3.08 less at 85%.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:54:23",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
+    }
+  ]
 }

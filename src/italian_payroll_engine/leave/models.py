@@ -99,7 +99,7 @@ class WeekDaysLeave(BaseModel):
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    days: int = Field(ge=5, le=6)
+    days: int = Field(ge=4, le=6)
     annual_days: Decimal = Field(gt=_ZERO)
     entitlement_tiers: tuple[LeaveEntitlementTier, ...] = ()
     ferie_divisor: Decimal | None = Field(default=None, gt=_ZERO)
@@ -158,6 +158,7 @@ class LeaveRules(BaseModel):
     ``OvertimeEvent.banked``.  ``period_hours`` pays the days at the hours of
     the months they matured in. ``vertical_week_prorated`` scales ferie days
     by worked weekdays of a stated pattern, never by horizontal hours.
+    ``vertical_week_provenance`` identifies the source of this proration.
     ``ferie_week_days`` is the contractual week used to place the stated
     days of a leave event on either side of an hours change.
     ``first_year_disabled_minimum`` holds the first- and second-semester
@@ -181,6 +182,7 @@ class LeaveRules(BaseModel):
     banked_overtime: OvertimeBank | None = None
     period_hours: PeriodHours | None = None
     vertical_week_prorated: bool = False
+    vertical_week_provenance: RuleProvenance | None = None
     ferie_week_days: int | None = Field(default=None, ge=5, le=6)
     first_year_disabled_minimum: tuple[Decimal, Decimal] | None = None
     hire_year: HireYearLeave | None = None

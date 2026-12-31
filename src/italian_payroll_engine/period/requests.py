@@ -104,7 +104,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             ``ordinary_hours_worked`` for ``hourly_pay`` and Prevedi, by month in
             ``earlier_ordinary_hours``; ``paid_holiday_days`` the paid holidays.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``;
-            ``full_time_week_days`` its days, 5 or 6; ``rota`` a guard's rota.
+            ``full_time_week_days`` its days, 4 to 6; ``rota`` a guard's rota.
         qualifying_shifts: Worker in a rotation of 15 ``weekly_shifts``, if known.
         legacy_pay_element: Whether it keeps an element of a past day, if known.
         work_pattern: Vertical or mixed part time: weekday hours summing to

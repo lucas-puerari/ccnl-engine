@@ -354,6 +354,7 @@ def _check_ccnls(built: report.Report) -> None:
     """129 CCNLs have a survey; the census of 41 files is closed."""
     assert sorted(row.ccnl_id for row in built.complete) == [
         "acconciatura-estetica-confartigianato",
+        "agenzie-viaggio-fiavet",
         "autoscuole-unasca",
         "aziende-termali-federterme",
         "chimica-farmaceutica-federchimica",
@@ -539,7 +540,7 @@ def _check_page(built: report.Report) -> None:
     page = render(built)
     rows = [line for line in page.splitlines() if line.startswith("| [")]
 
-    assert f"**Completi: 40/{len(built.rows)} CCNL**" in page
+    assert f"**Completi: 41/{len(built.rows)} CCNL**" in page
     assert "completi salvo residui dichiarati: 2." in page
     assert [line.split("]", 1)[0][3:] for line in rows] == [
         row.ccnl_id for row in built.rows

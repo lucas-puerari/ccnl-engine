@@ -45,6 +45,22 @@
         "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
         "pages": [],
         "published_on": "2022-11-02"
+      },
+      {
+        "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+        "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+        "kind": "amministrazione",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+        "published_on": "2024-02-21",
+        "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+      },
+      {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+        "kind": "amministrazione",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+        "published_on": "2018-05-21",
+        "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
       }
     ],
     "extraction": {
@@ -3857,6 +3873,50 @@
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
           "accessory_pay": true
+        },
+        {
+          "code": "IND_LEGACY_COORDINATION",
+          "description": "Legacy coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "legacy_coordination",
+          "excluded_roles": [
+            "incarico_medio",
+            "incarico_elevato"
+          ],
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "34",
+              "section": "Art. 23 c. 5",
+              "quote": "nella misura annua lorda di euro 1.678,48 per tredici mensilità;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:43:59Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
+            },
+            "transformation": "Pay the surviving monthly amount only if the employer certifies the old entitlement, including any relevant non-cumulation. Compartment medium/high assignments absorb the amount under 2019-2021 Art. 32 and 2022-2024 Art. 23."
+          }
         }
       ],
       "provenance": {
@@ -5041,6 +5101,684 @@
           "effective_from": "2020-01-01"
         }
       }
+    },
+    {
+      "code": "COLLABORATORE_RICERCA_SANITARIA",
+      "order": 6,
+      "description": "Collaboratore professionale di ricerca sanitaria",
+      "category": "impiegato",
+      "ladder": "health_research",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-01-01",
+            "valid_until": null,
+            "value": "2076.58",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "107",
+                "section": "Tabella 2b",
+                "quote": "COLLABORATORE PROFESSIONALE DI RICERCA SANITARIA 24.918,93"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:25:04Z",
+                "verification_status": "unverified",
+                "effective_from": "2024-01-01"
+              },
+              "transformation": "Divide the annual scale by 12. The thirteenth is additional. The classification is effective 1 January 2024 under research section Art. 3 c. 4 (physical p. 6)."
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Complessità base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "76.92"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "12",
+              "section": "Art. 5 c. 11",
+              "quote": "Complessità base 1.000 ---"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element. The institute may increase the basic assignment by up to EUR 300 per year."
+          },
+          "excluded_roles": [
+            "research_support_medium",
+            "research_support_high",
+            "research_support_lead"
+          ]
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Complessità media",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "307.69"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "12",
+              "section": "Art. 5 c. 11",
+              "quote": "Complessità media 4.000 9.500"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element."
+          },
+          "role": "research_support_medium"
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Complessità elevata",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "730.85"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "12",
+              "section": "Art. 5 c. 11",
+              "quote": "Complessità elevata 9.501 13.500"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element."
+          },
+          "role": "research_support_high"
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Responsabile di funzione",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "769.23"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "12",
+              "section": "Art. 5 c. 11",
+              "quote": "Responsabile di funzione 10.000 20.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element."
+          },
+          "role": "research_support_lead"
+        },
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "2025-2027 collective agreement advance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "12.46"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "20.77"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "7",
+              "section": "Art. 2 c. 6",
+              "quote": "continua ad essere corrisposta nelle misure e con le modalità previste"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
+            },
+            "transformation": "Apply the shared April and July 2025 advance percentages of 0.6% and 1% to this profile’s Table 2b monthly tabular salary. Thirteen installments."
+          }
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO",
+          "description": "Indennità di rischio radiologico (Art. 109 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "rischio_radiologico",
+          "excluded_roles": [
+            "tecnico_radiologia"
+          ],
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "28",
+              "section": "Art. 19 c. 1 g",
+              "quote": "fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Keep the compartment Art. 109 amount of EUR 103.29 for 12 months for certified permanent exposure. The other compartment professional allowances do not apply."
+          },
+          "accessory_pay": true
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2022-2024-aran",
+            "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "published_on": "2025-10-27",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          },
+          "page": "107",
+          "section": "Tabella 2b",
+          "quote": "COLLABORATORE PROFESSIONALE DI RICERCA SANITARIA 24.918,93"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:25:04Z",
+          "verification_status": "unverified",
+          "effective_from": "2024-01-01"
+        },
+        "transformation": "Divide the annual scale by 12. The thirteenth is additional. The classification is effective 1 January 2024 under research section Art. 3 c. 4 (physical p. 6)."
+      }
+    },
+    {
+      "code": "RICERCATORE_SANITARIO",
+      "order": 7,
+      "description": "Ricercatore sanitario",
+      "category": "impiegato",
+      "ladder": "health_research",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2024-01-01",
+            "valid_until": null,
+            "value": "2228.70",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-sanita-2022-2024-aran",
+                  "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                  "kind": "amministrazione",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                  "published_on": "2025-10-27",
+                  "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+                },
+                "page": "107",
+                "section": "Tabella 2b",
+                "quote": "RICERCATORE SANITARIO 26.744,35"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:25:04Z",
+                "verification_status": "unverified",
+                "effective_from": "2024-01-01"
+              },
+              "transformation": "Divide the annual scale by 12. The thirteenth is additional. The classification is effective 1 January 2024 under research section Art. 3 c. 4 (physical p. 6)."
+            }
+          }
+        ]
+      },
+      "fixed_allowances": [
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Base",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "92.31"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "17",
+              "section": "Art. 6 c. 11",
+              "quote": "Base 1.200 4.600"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element."
+          },
+          "excluded_roles": [
+            "research_junior",
+            "research_middle",
+            "research_senior",
+            "research_lead"
+          ]
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Junior",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "353.92"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "17",
+              "section": "Art. 6 c. 11",
+              "quote": "Junior 4.601 12.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element."
+          },
+          "role": "research_junior"
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Middle",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "653.85"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "17",
+              "section": "Art. 6 c. 11",
+              "quote": "Middle 8.500 16.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element."
+          },
+          "role": "research_middle"
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Senior",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "769.23"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "17",
+              "section": "Art. 6 c. 11",
+              "quote": "Senior 10.000 20.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element."
+          },
+          "role": "research_senior"
+        },
+        {
+          "code": "IND_FUNZIONE",
+          "description": "Research function allowance: Responsabile di ricerca",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "923.08"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "17",
+              "section": "Art. 6 c. 11",
+              "quote": "Responsabile di ricerca 12.000 28.000"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Pay the fixed part in 13 installments. State the assigned variable part separately as an individual element."
+          },
+          "role": "research_lead"
+        },
+        {
+          "code": "ANTICIPAZIONE_2025_2027",
+          "description": "2025-2027 collective agreement advance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": "2025-04-01",
+                "gap_kind": "not_applicable"
+              },
+              {
+                "valid_from": "2025-04-01",
+                "valid_until": "2025-07-01",
+                "value": "13.37"
+              },
+              {
+                "valid_from": "2025-07-01",
+                "valid_until": null,
+                "value": "22.29"
+              }
+            ]
+          },
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "7",
+              "section": "Art. 2 c. 6",
+              "quote": "continua ad essere corrisposta nelle misure e con le modalità previste"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2025-04-01"
+            },
+            "transformation": "Apply the shared April and July 2025 advance percentages of 0.6% and 1% to this profile’s Table 2b monthly tabular salary. Thirteen installments."
+          }
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO",
+          "description": "Indennità di rischio radiologico (Art. 109 c. 1 CCNL 2.11.2022)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "103.29"
+              }
+            ]
+          },
+          "role": "rischio_radiologico",
+          "excluded_roles": [
+            "tecnico_radiologia"
+          ],
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "28",
+              "section": "Art. 19 c. 1 g",
+              "quote": "fatti salvi gli artt. 109 (indennità di rischio radiologico) e 110 (Riposo biologico)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Keep the compartment Art. 109 amount of EUR 103.29 for 12 months for certified permanent exposure. The other compartment professional allowances do not apply."
+          },
+          "accessory_pay": true
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2022-2024-aran",
+            "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "published_on": "2025-10-27",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          },
+          "page": "107",
+          "section": "Tabella 2b",
+          "quote": "RICERCATORE SANITARIO 26.744,35"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:25:04Z",
+          "verification_status": "unverified",
+          "effective_from": "2024-01-01"
+        },
+        "transformation": "Divide the annual scale by 12. The thirteenth is additional. The classification is effective 1 January 2024 under research section Art. 3 c. 4 (physical p. 6)."
+      }
     }
   ],
   "apprenticeship": [],
@@ -5096,7 +5834,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "56f79c8e3f6eaa959a53feb3f24cfd9876f53d8e743f0d774080a8aaea816cfe",
+    "source_hash": "74e281723b68973f1a1eba46196d7dc2b5f95df5352f97b65026252e2f2ba9fd",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5104,6 +5842,614 @@
     "time_supplements": {
       "hourly_base_method": "minimo_tabellare",
       "overtime_bands": [
+        {
+          "code": "OT_RESEARCH_UNPAID_0",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday",
+            "night",
+            "holiday",
+            "sunday",
+            "night_holiday",
+            "night_sunday"
+          ],
+          "levels": [
+            "RICERCATORE_SANITARIO"
+          ],
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "20",
+              "section": "Art. 9 c. 2 d",
+              "quote": "senza che ciò comporti alcun diritto a recuperi o compensi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Extra research hours are not paid overtime. Declare any compensatory rest granted under Art. 9 c. 2 b separately."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_1_0",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_medium",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_1_1",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_medium",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_1_2",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_medium",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_1_3",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_medium",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_2_0",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_high",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_2_1",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_high",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_2_2",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_high",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_2_3",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_high",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_3_0",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "weekday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_lead",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_3_1",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_lead",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_3_2",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "holiday",
+            "sunday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_lead",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
+        {
+          "code": "OT_RESEARCH_UNPAID_3_3",
+          "description": "Research hours not paid as overtime",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "night_holiday",
+            "night_sunday"
+          ],
+          "levels": [
+            "COLLABORATORE_RICERCA_SANITARIA"
+          ],
+          "role": "research_support_lead",
+          "hour_paid": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-ricerca-2019-2021-cnel-194737",
+                "title": "CCNL Comparto Sanità, sezione ricerca sanitaria 2019-2021",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
+                "published_on": "2024-02-21",
+                "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+              },
+              "page": "13",
+              "section": "Art. 5 c. 12 b",
+              "quote": "il compenso per il lavoro straordinario, che rimane erogabile solo ai collaboratori professionali con incarico di base"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:25:04Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Only a collaborator with the basic assignment is eligible for overtime under Art. 13 c. 3."
+          }
+        },
         {
           "code": "OT_DIURNO",
           "description": "Straordinario feriale diurno",
@@ -5151,7 +6497,8 @@
             "SUPPORTO",
             "OPERATORI",
             "ASSISTENTI",
-            "PROFESSIONISTI"
+            "PROFESSIONISTI",
+            "COLLABORATORE_RICERCA_SANITARIA"
           ]
         },
         {
@@ -5201,7 +6548,8 @@
             "SUPPORTO",
             "OPERATORI",
             "ASSISTENTI",
-            "PROFESSIONISTI"
+            "PROFESSIONISTI",
+            "COLLABORATORE_RICERCA_SANITARIA"
           ]
         },
         {
@@ -5253,7 +6601,8 @@
             "SUPPORTO",
             "OPERATORI",
             "ASSISTENTI",
-            "PROFESSIONISTI"
+            "PROFESSIONISTI",
+            "COLLABORATORE_RICERCA_SANITARIA"
           ]
         },
         {
@@ -5305,7 +6654,8 @@
             "SUPPORTO",
             "OPERATORI",
             "ASSISTENTI",
-            "PROFESSIONISTI"
+            "PROFESSIONISTI",
+            "COLLABORATORE_RICERCA_SANITARIA"
           ]
         },
         {
@@ -5326,7 +6676,7 @@
           ],
           "hour_base": "gross_incl_allowances",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5336,22 +6686,26 @@
                 "published_on": "2022-11-02",
                 "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
               },
-              "page": "112",
-              "section": "Art. 75 c. 5",
-              "quote": "Le ore di lavoro supplementare sono retribuite con un compenso pari alla retribuzione globale di fatto di cui all’art. 94 (Retribuzione e sue definizioni), maggiorata di una percentuale pari al 15 %."
+              "page": "138",
+              "section": "Art. 94 c. 2 lett. d, applied by Art. 75 c. 5 (PDF p. 112)",
+              "quote": "il rateo della tredicesima mensilità per le voci che sono corrisposte anche a tale titolo"
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:53:56Z",
-              "verification_status": "verified",
-              "effective_from": "2022-11-03",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:53:56Z",
-              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:56:47.122556+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-03"
             },
-            "transformation": "The retribuzione globale di fatto (art. 59 c. 2 d of the CCNL 27.10.2025) holds the fixed and continuing elements and the rateo of the tredicesima. The rateo of the run counts every fixed element, those paid twelve times too: up to 0.08 euro an hour more for a nurse."
-          }
+            "note": "Use the full fixed monthly pay and only thirteenth-bearing elements for the rateo. Variable annual pay, where present, must be included in the hourly base stated by the caller."
+          },
+          "rateo_base_excluded": [
+            "IND_POLIZIA_GIUDIZIARIA",
+            "IND_PROFESSIONALE_SPECIFICA",
+            "IND_RISCHIO_RADIOLOGICO",
+            "IND_SPECIFICITA_INFERMIERISTICA",
+            "IND_TUTELA_MALATO"
+          ]
         },
         {
           "code": "OT_ASSORBITO_WEEKDAY",
@@ -5935,6 +7289,43 @@
           },
           "transformation": "The differenziali economici di professionalità, individual elements the caller states, are in the base of the overtime (art. 47 c. 7 CCNL 2.11.2022) and of the strike (art. 57). The clause does not list the RIA nor an assegno ad personam: a worker with one of them has it in the base too, the reading more favourable on the overtime."
         }
+      },
+      "supplementary_excess": {
+        "share": "0.25",
+        "monthly": true,
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-11-03",
+              "valid_until": null,
+              "value": "0.25"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "112",
+            "section": "Art. 75 c. 6, referring to c. 2 (PDF p. 111)",
+            "quote": "la maggiorazione di cui al precedente comma 5 è elevata al 25%"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:56:47.122679+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-03"
+          },
+          "note": "Monthly agreed hours and earlier supplementary hours in that month select the threshold. For vertical work active only in some months the text instead uses annual agreed hours; state the applicable blended multiplier explicitly for this variant. Hours beyond ordinary full time are overtime, not supplementary."
+        }
       }
     },
     "absence_rules": {
@@ -6076,6 +7467,44 @@
       },
       "week_days_annual_days": [
         {
+          "days": 4,
+          "annual_days": "22.4",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "20.8"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "22.4"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "40",
+              "section": "Art. 27 c. 4",
+              "quote": "comporta un riproporzionamento delle giornate di ferie annue"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:46:20.026876+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-27"
+            },
+            "note": "Use the five-day equivalent times 4/5, more favourable than 32 or 30 times 4/6 (22.4 vs 21.3333 or 20.8 vs 20; EUR 94.29 or EUR 70.71 difference at EUR 88.3927 a day). The employer confirms the eligible voluntary full-time schedule. Other daily absences except marriage are to be stated after proration."
+          }
+        },
+        {
           "days": 6,
           "annual_days": "32",
           "entitlement_tiers": [
@@ -6209,6 +7638,31 @@
           },
           "transformation": "The hours go to the account and their premium is paid at once ('escluse le maggiorazioni [...] che in rapporto alle ore accantonate vengono pagate il mese successivo alla prestazione lavorativa'). The text does not say what becomes of the hours not used by the end of the next year: they are paid with that December's pay, the reading more favourable to the worker, as hours worked. Hours whose payment the worker asks by 15 November are stated as not banked."
         }
+      },
+      "vertical_week_prorated": true,
+      "vertical_week_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2019-2021",
+            "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "published_on": "2022-11-02",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          "page": "112",
+          "section": "Art. 75 c. 9",
+          "quote": "proporzionato alle giornate di lavoro prestate"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:46:20.026977+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2025-10-27"
+        },
+        "note": "Use a stated repeating vertical schedule and the matching full-time week, never the share of weekly hours for the number of annual leave days. Rotating schedules not represented by a repeating week need a supplied equivalent; this row prices ferie only."
       }
     },
     "sickness_rules": {
@@ -6266,7 +7720,39 @@
             },
             "transformation": "The stated days (SicknessEpisode.excluded_comporto_days: the therapies, their stays, day hospital, visits and convalescence, and the side effects of c. 3) are out of the comporto and of the count of the months of pay, and each is paid in full whatever that count has reached. READING: c. 1 leaves them out 'ai fini della maturazione del periodo di comporto' and gives them the whole pay; the scale of art. 40 c. 11 runs within the same absences, so they do not use up its nine months either, more favourable to the worker."
           }
-        }
+        },
+        "fixed_term_paid_period": {
+          "reference_days": 540,
+          "minimum_days": 30,
+          "maximum_days": 180,
+          "full_under_months": 2,
+          "scale_by_contract": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "74",
+              "section": "Art. 51 c. 1 b-c",
+              "quote": "in misura proporzionalmente rapportata alla durata del contratto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:27Z",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "Scale the 270/90/180 day Art. 40 bands by agreed length over the ordinary 540 days, rounded up at tier boundaries. The payable days under the referenced statute are a separate ceiling. Pay the eligible period entirely at 100% if it is no longer than two calendar months, even if the certificate is longer. End protection and employer pay at the term or earlier cessation, without raising the ordinary comporto. A six-month term with 90 payable days gives 90 days at 100%, rather than 45 at 100%, 15 at 90%, and 30 at 50% if the paid period scaled the tiers: 16.5 equivalent daily quotas more, or EUR 1,096.72 before calendar exclusions at the SUPPORTO quota of EUR 1,728.16/26."
+          }
+        },
+        "medical_visit_hours_per_day": "6"
       },
       "provenance": {
         "status": "derived",
@@ -6294,7 +7780,32 @@
       },
       "first_days_without_accessory_pay": 10,
       "hospital_convalescence_preserves_accessory": true,
-      "service_cause_full_pay": true
+      "service_cause_full_pay": true,
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2019-2021",
+            "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "published_on": "2022-11-02",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          "page": "79",
+          "section": "Art. 54 cc. 1-7 and 9",
+          "quote": "sei ore di permesso fruite su base oraria corrispondono convenzionalmente ad una intera giornata lavorativa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:35:48Z",
+          "verification_status": "unverified",
+          "effective_from": "2022-11-03"
+        },
+        "transformation": "The 18-hour annual cap (PDF p. 78) includes travel time and is prorated for part time. Count each completed six hours within the rolling window, preserving dated remainders between runs. Read the hourly visit rate at the start of the visit, using the next sickness day and without the first ten days accessory-pay cut. If an appointment straddles a threshold, keep that rate for the whole appointment: at EUR 1,728.16/156, a 7-hour visit at the end of full pay retains EUR 1.11 more than applying 90% to its last hour. A whole-day visit uses ordinary daily sickness treatment and charges the declared scheduled hours against the visit bank. Report only certified, approved appointments as MedicalVisitEvent, including travel; use SicknessEpisode when an illness certificate establishes temporary incapacity."
+      }
     },
     "notice": {
       "bands": [
@@ -6304,7 +7815,9 @@
             "OPERATORI",
             "ASSISTENTI",
             "PROFESSIONISTI",
-            "ELEVATA_QUALIFICAZIONE"
+            "ELEVATA_QUALIFICAZIONE",
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
           ],
           "causes": [
             "dismissal"
@@ -6319,7 +7832,9 @@
             "OPERATORI",
             "ASSISTENTI",
             "PROFESSIONISTI",
-            "ELEVATA_QUALIFICAZIONE"
+            "ELEVATA_QUALIFICAZIONE",
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
           ],
           "causes": [
             "dismissal"
@@ -6334,7 +7849,9 @@
             "OPERATORI",
             "ASSISTENTI",
             "PROFESSIONISTI",
-            "ELEVATA_QUALIFICAZIONE"
+            "ELEVATA_QUALIFICAZIONE",
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
           ],
           "causes": [
             "dismissal"
@@ -6348,7 +7865,9 @@
             "OPERATORI",
             "ASSISTENTI",
             "PROFESSIONISTI",
-            "ELEVATA_QUALIFICAZIONE"
+            "ELEVATA_QUALIFICAZIONE",
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
           ],
           "causes": [
             "resignation"
@@ -6363,7 +7882,9 @@
             "OPERATORI",
             "ASSISTENTI",
             "PROFESSIONISTI",
-            "ELEVATA_QUALIFICAZIONE"
+            "ELEVATA_QUALIFICAZIONE",
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
           ],
           "causes": [
             "resignation"
@@ -6378,7 +7899,9 @@
             "OPERATORI",
             "ASSISTENTI",
             "PROFESSIONISTI",
-            "ELEVATA_QUALIFICAZIONE"
+            "ELEVATA_QUALIFICAZIONE",
+            "COLLABORATORE_RICERCA_SANITARIA",
+            "RICERCATORE_SANITARIO"
           ],
           "causes": [
             "resignation"
@@ -6412,6 +7935,35 @@
           "verified_at": "2026-11-01T18:19:31Z",
           "verification_status": "verified",
           "review_id": "2026-11-01-ai-notice-2"
+        }
+      },
+      "fixed_term_contract_notice": {
+        "contract_days": 15,
+        "maximum_days": 30,
+        "resignation_divisor": 2,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "76",
+            "section": "Art. 51 c. 4",
+            "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni contrattualmente stabilito"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:43:46.235088+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-27"
+          },
+          "note": "Partial blocks count when the employer owes notice; only complete blocks count before halving for a resignation. For a 91-day contract this reduces the worker deduction from EUR 330.59 to EUR 247.94 in the text case. Natural expiry and withdrawal in probation are exceptions to the notice obligation."
         }
       }
     },
@@ -6464,37 +8016,7 @@
         "transformation": "A day of leave is the conventional day of the worker's own week: 7 hours and 12 minutes on five days, 6 hours on six (art. 27 c. 1, PDF p. 39), in proportion for a part-timer (c. 3). The CCNL regulates the leave, so the hours of a day are those the event states (HourlyParentalLeaveEvent.average_daily_hours). The 6 hours for every worker were the equivalence of art. 46 CCNL 21.5.2018, which c. 6 replaces."
       }
     },
-    "capability_basis": {
-      "travel_allowance": {
-        "kind": "none_in_ccnl",
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "w-aranagenzia-it-wp-content-uploads-2022-11-2022-11-02-comp-sanita-2019-2021-pdf",
-              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
-              "kind": "amministrazione",
-              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-            },
-            "page": "133",
-            "section": "Art. 91 c. 1 lett. a–c",
-            "quote": "al personale inviato, senza prima aver preso servizio in sede, a prestare temporaneamente la propria attività lavorativa in località diversa dalla dimora abituale o dalla ordinaria sede di servizio, per una durata superiore ad otto ore e a oltre 50 km dalla ordinaria sede di lavoro, oltre alla normale retribuzione, compete: a. il rimborso delle spese effettivamente sostenute per i viaggi in ferrovia, aereo, nave ed altri mezzi di trasporto extraurbani, nel limite del costo del biglietto; per i viaggi in aereo la classe di rimborso è quella “economica”; b. il rimborso delle spese per i mezzi di trasporto urbano o, nei casi preventivamente individuati ed autorizzati dall’Azienda o Ente, dei taxi; c. per le trasferte di durata superiore a dodici ore, il rimborso della spesa sostenuta per il pernottamento in un albergo fino a quattro stelle e della spesa per i due pasti giornalieri, nel limite, per i predetti pasti, di complessivi € 44,26;"
-          },
-          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost",
-          "extraction": {
-            "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-15T00:00:00Z",
-            "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-15T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
-          }
-        }
-      }
-    },
+    "capability_basis": {},
     "insured_absence": {
       "injury": {
         "carenza_rate": "1",
@@ -6916,6 +8438,239 @@
           "review_id": "2026-12-24-ai-sanita-aran-clauses"
         },
         "transformation": "Accessory pay: the TFR of a public employee is on the tabellare and the fixed elements that were in the base of the TFS (DPCM 20 dicembre 1999), and none of these is."
+      }
+    },
+    "separate_work": {
+      "rates": [
+        {
+          "kind": "additional_service",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-27",
+                "valid_until": null,
+                "value": "50"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "49",
+              "section": "Art. 32 c. 2",
+              "quote": "pari a 50 euro lordi omnicomprensivi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:01.678073+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-27"
+            },
+            "note": "State approved hours only for eligible full-time healthcare professionals. Declare a more favourable local agreement separately; no inference of institutional funding ceilings."
+          }
+        },
+        {
+          "kind": "teaching_outside_hours",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-03",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "96",
+              "section": "Art. 66 c. 17",
+              "quote": "con un compenso orario di € 25,82 lorde"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:01.678190+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-03"
+            },
+            "note": "Rate includes preparation, corrections and participation in teaching bodies. The teaching activity code is flat, whatever the hour of day."
+          }
+        },
+        {
+          "kind": "teaching_inside_hours",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-03",
+                "valid_until": null,
+                "value": "5.164"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "96",
+              "section": "Art. 66 c. 17",
+              "quote": "il compenso di cui sopra spetta nella misura del 20%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:01.678193+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-03"
+            },
+            "note": "State eligible teaching hours when preparation or correction takes place outside working hours. Apply 20% before rounding the total: EUR 15.49 for three hours rather than EUR 15.48 with a rounded hourly amount."
+          }
+        }
+      ]
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "mission_expenses": {
+        "special_daily": {
+          "periods": [
+            {
+              "valid_from": "2022-11-03",
+              "valid_until": null,
+              "value": "25.82",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "134",
+                  "section": "Art. 91 c. 3",
+                  "quote": "25,82 lordi giornalieri, in luogo dei rimborsi di cui al comma 1"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T03:01:59.475400+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "note": "Only approved special activities where facilities are absent. The allowance replaces, rather than adds to, actual expense reimbursement."
+              }
+            }
+          ]
+        },
+        "meal_caps": [
+          {
+            "hours_from": "8",
+            "hours_until": "12",
+            "hours_until_inclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-11-03",
+                  "valid_until": null,
+                  "value": "22.26",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "ccnl-sanita-2019-2021",
+                        "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                        "published_on": "2022-11-02",
+                        "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                      },
+                      "page": "134",
+                      "section": "Art. 91 c. 1 lett. d",
+                      "quote": "per un pasto nel limite di € 22,26"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "gpt-6.2-sol",
+                      "extraction_timestamp": "2026-12-31T03:01:59.475539+00:00",
+                      "verification_status": "unverified",
+                      "effective_from": "2022-11-03"
+                    },
+                    "note": "Use the specific inclusive eight-hour threshold in letter d despite the general statement in c. 1. This favours the worker by up to EUR 22.26 on an approved trip of exactly eight hours. State only approved meal expenses for eligible missions over 50 km."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "hours_from": "12",
+            "hours_from_exclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-11-03",
+                  "valid_until": null,
+                  "value": "44.26",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "ccnl-sanita-2019-2021",
+                        "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                        "published_on": "2022-11-02",
+                        "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                      },
+                      "page": "133",
+                      "section": "Art. 91 c. 1 lett. c",
+                      "quote": "di complessivi € 44,26"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "gpt-6.2-sol",
+                      "extraction_timestamp": "2026-12-31T03:01:59.475544+00:00",
+                      "verification_status": "unverified",
+                      "effective_from": "2022-11-03"
+                    },
+                    "note": "Cap combined documented daily meal expenses. Report eligible lodging and travel costs separately; do not include them in meal receipts."
+                  }
+                }
+              ]
+            }
+          }
+        ]
       }
     }
   },

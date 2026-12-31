@@ -20043,7 +20043,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "3c2f3059cfc885606c4f746bc8db7753f57ba3aba257bdb79c2dcd156ecb3ae4"
+    "source_hash": "3bf0b0461dbe335df8da422ddfc09de8b61cf6562f560069600856a1bfd701df"
   },
   "work_rules": {
     "parental_hourly": {
@@ -21600,7 +21600,37 @@
           "effective_from": "2023-01-01",
           "verification_status": "unverified"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b132-135749",
+                "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+              },
+              "page": "118",
+              "section": "Art. 48",
+              "quote": "base ad un venticinquesimo per ogni giornata di permesso."
+            },
+            "transformation": "Withhold a twenty-fifth per day of an approved short permit when time cannot be recovered. The clause does not price generic absences.",
+            "extraction": {
+              "effective_from": "2023-01-01",
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:57:35+00:00",
+              "verification_status": "unverified"
+            }
+          },
+          "divisor": "25",
+          "reason": "unpaid_permit"
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -22695,7 +22725,67 @@
             "effective_from": "2023-01-01",
             "verification_status": "unverified"
           }
-        }
+        },
+        "unpaid_day": [
+          {
+            "method": "fixed_days",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-b132-135749",
+                  "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+                },
+                "page": "118",
+                "section": "Art. 48",
+                "quote": "base ad un venticinquesimo per ogni giornata di permesso."
+              },
+              "transformation": "Withhold a twenty-fifth per day of an approved short permit when time cannot be recovered. The clause does not price generic absences.",
+              "extraction": {
+                "effective_from": "2023-01-01",
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:57:35+00:00",
+                "verification_status": "unverified"
+              }
+            },
+            "divisor": "25",
+            "reason": "unpaid_permit"
+          },
+          {
+            "method": "hours",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-b132-192160",
+                  "title": "CCNL Vetro, signed coordinated text 21 May 2024 (CNEL 192160)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+                },
+                "page": "96",
+                "section": "Art. 29 b), group 3",
+                "quote": "retribuzione oraria ottenuta applicando il coefficiente orario 1/173 di cui al precedente art. 28."
+              },
+              "transformation": "Withhold monthly pay over 173 per missed scheduled hour for group 3. The specific Art. 48 permit precedes the general clause.",
+              "extraction": {
+                "effective_from": "2023-01-01",
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:57:35+00:00",
+                "verification_status": "unverified"
+              }
+            },
+            "divisor": "173",
+            "excluded_roles": [
+              "qualifica_speciale"
+            ]
+          }
+        ]
       }
     },
     "piecework": {

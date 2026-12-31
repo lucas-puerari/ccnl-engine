@@ -23,7 +23,8 @@ class SeparateWorkRate(BaseModel):
     Attributes:
         kind: Why the work stands apart.
         time: When it is done.
-        rate: Premium on the normal hour, paid with the hour.
+        rate: Premium on the normal hour, or an inclusive EUR hourly rate.
+        fixed_per_hour: Whether ``rate`` is an inclusive hourly amount.
         minimum_hours: Hours paid at least for one piece of work; ``None``
             when the clause sets no minimum.
         minimum_amount: Minimum cash paid for each intervention, independent
@@ -38,6 +39,7 @@ class SeparateWorkRate(BaseModel):
     kind: SeparateWorkKind
     time: SeparateWorkTime
     rate: TimeSeries
+    fixed_per_hour: bool = False
     minimum_hours: Decimal | None = Field(default=None, gt=0)
     minimum_amount: Decimal | None = Field(default=None, gt=0)
     levels: tuple[str, ...] | None = None

@@ -49,6 +49,12 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
     "AbsenceEvent.ria_monthly": absence_is_fact(
         "individual seniority pay is not stated; the named suspension issues a notice"
     ),
+    "AbsenceEvent.contract_month_hours": absence_is_fact(
+        "contractual hours are unknown for a clause that divides by month hours"
+    ),
+    "AbsenceEvent.listed_annual_pay": absence_is_fact(
+        "listed annual earnings are unknown for a clause that divides that pay"
+    ),
     "AbsenceEvent.hourly_rate": absence_is_fact(FROM_CCNL),
     "AbsenceEvent.working_days": absence_is_fact(
         "an absence of hours; a CCNL that deducts whole days then needs the "
@@ -164,6 +170,10 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "without a caller rate have no separate tax, with a blocker",
     ),
     "BonusEvent.tfr_relevant": absence_is_fact("left to the CCNL, or out"),
+    "BonusEvent.support_contributions_due": absence_is_fact(
+        "unneeded for ordinary bonuses; a bilateral fund award must state its "
+        "contribution treatment"
+    ),
     "BonusEvent.project_pay": absence_is_fact(
         "an undesignated bonus is not an annual project payment"
     ),

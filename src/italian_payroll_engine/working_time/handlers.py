@@ -148,6 +148,17 @@ def _tfr_delta(
     return (_ZERO if tfr_goes_on(ctx.hourly.ccnl, event) else change), ()
 
 
+def _inps_delta(event: object, amount: Decimal) -> Decimal:
+    """Apply the stated contribution treatment of a fund award.
+
+    Returns:
+        The ordinary amount, or zero for a non-contributory fund award.
+    """
+    if isinstance(event, BonusEvent) and not event.inps_relevant:
+        return _ZERO
+    return amount
+
+
 def _handle_standard(
     event: OvertimeEvent
     | NightShiftEvent
@@ -228,7 +239,7 @@ def _handle_standard(
     return EventEffect(
         items=[item, *special.items, *hours.items],
         intents=[*intents, *special.intents, *hours.intents],
-        inps_delta=di + hours.inps_delta,
+        inps_delta=_inps_delta(event, di) + hours.inps_delta,
         tfr_delta=share.included + tfr,
         tfr_only_lost=only_lost,
         work_tfr=share,

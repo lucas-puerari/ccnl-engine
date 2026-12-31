@@ -6,6 +6,7 @@ from datetime import date
 from typing import TYPE_CHECKING, Protocol
 
 from italian_payroll_engine.sickness.day.annual.rules import InpsDays
+from italian_payroll_engine.sickness.history.models import INJURY_RECORD_PREFIX
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -38,7 +39,7 @@ def used_before(
     rules: SickPayRules,
     walk: DayWalker,
 ) -> InpsDays:
-    """Return the sick days counted before ``first``, walking every one.
+    """Return sick days before ``first``, excluding retention-only injury records.
 
     Returns:
         The days per calendar year of the earlier episodes and of the
@@ -53,6 +54,8 @@ def used_before(
         previous = next(e for e in history.episodes if e.episode_id == parent)
         parent = previous.relapse_of
     for earlier in history.earlier(episode):
+        if earlier.episode_id.startswith(INJURY_RECORD_PREFIX):
+            continue
         span = (earlier.started_on, earlier.ended_on)
         for _ in walk(
             earlier,

@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine import Headcount
 from italian_payroll_engine.absence.insured.injury.integration.rules import worker_rules
 from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.insured.payer.models import InjuryAdvanceShare
@@ -23,6 +24,7 @@ from italian_payroll_engine.absence.insured.payer.rules import (
 )
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employer.inputs import EmployerProfile
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.services import InsuredTerms
@@ -60,7 +62,12 @@ def _clause(ccnl_id: str, **changes: object) -> InjuryRules:
     })
 
 
-def _terms(*, permanent: bool, apprentice: bool = False) -> InsuredTerms:
+def _terms(
+    *,
+    permanent: bool,
+    apprentice: bool = False,
+    employer: EmployerProfile | None = None,
+) -> InsuredTerms:
     return cast(
         "InsuredTerms",
         SimpleNamespace(
@@ -69,7 +76,7 @@ def _terms(*, permanent: bool, apprentice: bool = False) -> InsuredTerms:
             seniority=None,
             period=None,
             pay=None,
-            employer=None,
+            employer=employer,
             category=None,
         ),
     )
@@ -82,6 +89,27 @@ def _pay(part: str | None) -> InsuredPay:
         Decimal(30),
         3,
         advanced_part=None if part is None else Decimal(part),
+    )
+
+
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [(None, False), ("not_authorised", False), ("authorised", True)],
+)
+def test_advance_respects_the_required_authorisation(
+    answer: str | None, expected: bool
+) -> None:
+    """The insurer pays unless the employer states the required authorisation."""
+    code = "inail_advance"
+    rules = _rules(advanced=True, requires_advance_authorisation=True)
+    employer = (
+        None
+        if answer is None
+        else EmployerProfile(Headcount(20), options={code: answer})
+    )
+    assert (
+        employer_advances(rules, _terms(permanent=True, employer=employer), _ON)
+        is expected
     )
 
 
