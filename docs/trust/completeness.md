@@ -123,7 +123,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [materiali-costruzione-lapidei-confapi](../contracts/register/materiali-costruzione-lapidei-confapi.md#prove) | draft | 17/128 | 111 requisiti, 114 esame | 0 | 3 |
 | [rsa-aiop](../contracts/register/rsa-aiop.md#prove) | draft | 26/132 | 106 requisiti, 107 esame, 1 periodo | 0 | 3 |
 | [istituzioni-servizi-socio-assistenziali-anaste](../contracts/register/istituzioni-servizi-socio-assistenziali-anaste.md#prove) | ai_verified | 99/99 | 0 | 0 | 3 |
-| [cemento-calce-gesso-industria](../contracts/register/cemento-calce-gesso-industria.md#prove) | draft | 12/167 | 155 requisiti, 155 esame | 0 | 3 |
+| [cemento-calce-gesso-industria](../contracts/register/cemento-calce-gesso-industria.md#prove) | draft | 12/169 | 157 requisiti, 153 esame | 0 | 3 |
 | [ortofrutticoli-agrumari](../contracts/register/ortofrutticoli-agrumari.md#prove) | draft | 15/137 | 122 requisiti, 123 esame | 0 | 3 |
 | [autoscuole-unasca](../contracts/register/autoscuole-unasca.md#prove) | ai_verified | 84/84 | 0 | 0 | 3 |
 | [dirigenza-funzioni-locali-aran](../contracts/register/dirigenza-funzioni-locali-aran.md#prove) | draft | 11/148 | 137 requisiti, 132 esame, 1 funzioni | 0 | 3 |

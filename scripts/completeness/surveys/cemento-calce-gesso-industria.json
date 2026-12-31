@@ -32,6 +32,17 @@
       ]
     },
     {
+      "id": "absence_deduction",
+      "variant": "operai_month_hours",
+      "clause": "Art. 72 b)",
+      "text": 0,
+      "page": 178,
+      "quote": "si moltiplica 1/175 degli elementi",
+      "requirement_ids": [
+        "absence_deduction_operai_month_hours"
+      ]
+    },
+    {
       "id": "annual_leave",
       "variant": "apprentice",
       "clause": "Art. 25",
@@ -1155,6 +1166,17 @@
     },
     {
       "id": "sickness",
+      "variant": "hospital_restart",
+      "clause": "Art. 55",
+      "text": 0,
+      "page": 151,
+      "quote": "dal 30° giorno di ricovero ospedaliero",
+      "requirement_ids": [
+        "sickness_hospital_restart"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "life_saving_comporto",
       "clause": "Art. 55",
       "text": 0,
@@ -1841,7 +1863,7 @@
       "clause": "Art. 56",
       "text": 0,
       "page": 154,
-      "quote": "per un periodo massimo di 18",
+      "quote": "raggiungimento del 100 per cento della retribuzione",
       "requirement_ids": [
         "workplace_injury_standard_18_months"
       ]

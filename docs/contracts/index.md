@@ -116,7 +116,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Materiali da Costruzione PMI — Lapidei (CONFAPI ANIEM)](materiali-costruzione-lapidei-confapi.md) | 12.342 | novembre&nbsp;2026 | 17 su 128 | 📝&nbsp;Bozza |
 | [CCNL RSA e Strutture Residenziali Socio-Assistenziali (AIOP)](rsa-aiop.md) | 11.594 | marzo&nbsp;2012 | 26 su 132 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE)](istituzioni-servizi-socio-assistenziali-anaste.md) | 10.962 | ottobre&nbsp;2026 | 99 su 99 | 🤖&nbsp;AI |
-| [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | 9.963 | maggio&nbsp;2025 | 12 su 167 | 📝&nbsp;Bozza |
+| [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | 9.963 | maggio&nbsp;2025 | 12 su 169 | 📝&nbsp;Bozza |
 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | 9.160 | luglio&nbsp;2024 | 15 su 137 | 📝&nbsp;Bozza |
 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | 8.548 | novembre&nbsp;2026 | 84 su 84 | 🤖&nbsp;AI |
 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | 8.222 | febbraio&nbsp;2026 | 11 su 148 | 📝&nbsp;Bozza |
