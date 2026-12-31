@@ -41,7 +41,9 @@ def test_notice_at_withdrawal_from_completed_apprenticeship() -> None:
     [(date(2026, 4, 29), "4", "217.60"), (date(2028, 2, 29), "30", "1631.98")],
     ids=["four-blocks", "over-one-year"],
 )
-def test_fixed_term_notice_counts_contracted_days(term: date, days: str, amount: str) -> None:
+def test_fixed_term_notice_counts_contracted_days(
+    term: date, days: str, amount: str
+) -> None:
     """One day per 15 contracted days, capped at 30; 1,506.44 x 13/12 x days/30."""
     contract = FixedTerm(renewals=0, term_ends_on=term)
     worker = Leaver(_CCNL, "A1", date(2026, 3, 1), contract=contract)

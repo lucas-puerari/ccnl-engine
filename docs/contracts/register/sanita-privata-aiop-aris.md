@@ -10,7 +10,7 @@
 | **Lavoratori** | 146.397 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 89 su 184 |
+| **Clausole con risposta** | 95 su 184 |
 
 [← Scheda del contratto](../sanita-privata-aiop-aris.md)
 
@@ -305,6 +305,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     APPRENTICESHIP (CCNL 8 October 2020, apprendistato professionalizzante, point 14, p. 31): 85% of the pay of the qualifica da conseguire, then 90%, by the length of the contract: months 1-9 and 10-12 for up to 18 months (the text does not state months 13-18, which keep 90%), 1-12 and 13-24 for up to 24 months, 1-18 and 19-36 for up to 36 months. Three tracks: set Apprentice.track. Apprentices accrue no seniority 'a nessun fine'.
     
     PART-TIME SUPPLEMENTARY HOURS: the ore supplementari of a part-time worker take a 15% maggiorazione of the retribuzione oraria globale (Art. 22, CCNL 8 October 2020, p. 25), band OT_SUPPLEMENTARE for OvertimeKind.SUPPLEMENTARY.
+    
+    At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.
     
     CNEL code T011 verified at https://www.contratticcnl.it/ccnl/t011/ (146585 employees, ARIS/AIOP, ATECO 86).
     
