@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | T011 |
 | **Ultimo rinnovo** | 8 ottobre 2020 |
-| **Scadenza** | 31 dicembre 2018 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 96 su 185 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2020 | Errore? |
 |---|---:|---|
@@ -47,35 +46,30 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **A1** | 1.506,44 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Case+di+Cura+Private+-+Personale+Non+Medico+%28AIOP%2FARIS%29&level=A1&shown=1506.44+from+2020-07-01&details=contract+page%2C+rules+2026.2) |
 | **A** | 1.467,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Case+di+Cura+Private+-+Personale+Non+Medico+%28AIOP%2FARIS%29&level=A&shown=1467.45+from+2020-07-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL Sanità privata AIOP-ARIS, personale non medico, 8 ottobre 2020 (testo)](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf), p. 104.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+34 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2018.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per i livelli A, B, C, D: Apprendistato professionalizzante 18 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 9 | 85% del livello finale |
-    | 9 | fine | 90% del livello finale |
-
-??? note "Per i livelli A, B, C, D: Apprendistato professionalizzante 24 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 85% del livello finale |
-    | 12 | fine | 90% del livello finale |
-
-??? note "Per i livelli A, B, C, D: Apprendistato professionalizzante 36 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 85% del livello finale |
-    | 18 | fine | 90% del livello finale |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 39 clausole, 31 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -224,16 +218,41 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 73 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Art. 73 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `frozen_individual_seniority`: chiuso con una nostra scelta
-- `shift_on_call_allowances`: chiuso con una nostra scelta
-- `daily_rotating_shift_allowances`: chiuso con una nostra scelta
-- `enterprise_on_call_adoption_profiles`: chiuso con una nostra scelta
+    ??? note "Per i livelli A, B, C, D: Apprendistato professionalizzante 18 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 9 | 85% del livello finale |
+        | 9 | fine | 90% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/sanita-privata-aiop-aris.md#voci-chiuse).
+    ??? note "Per i livelli A, B, C, D: Apprendistato professionalizzante 24 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 85% del livello finale |
+        | 12 | fine | 90% del livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli A, B, C, D: Apprendistato professionalizzante 36 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 85% del livello finale |
+        | 18 | fine | 90% del livello finale |
 
-- [Registro tecnico](register/sanita-privata-aiop-aris.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Sanità privata AIOP-ARIS, personale non medico, 8 ottobre 2020 (testo)](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf), p. 104.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `frozen_individual_seniority`: chiuso con una nostra scelta
+    - `shift_on_call_allowances`: chiuso con una nostra scelta
+    - `daily_rotating_shift_allowances`: chiuso con una nostra scelta
+    - `enterprise_on_call_adoption_profiles`: chiuso con una nostra scelta
+
+    [Note di chiusura nel registro tecnico](register/sanita-privata-aiop-aris.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/sanita-privata-aiop-aris.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

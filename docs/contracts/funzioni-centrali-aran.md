@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | S005 |
 | **Ultimo rinnovo** | 6 agosto 2026 |
-| **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 66 su 169 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -29,13 +28,39 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **ASSISTENTI** | 1.834,56 € | 1.873,56 € | +39,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=ASSISTENTI&shown=1834.56+from+2026-01-01%3B+1873.56+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **OPERATORI** | 1.743,47 € | 1.780,57 € | +37,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Centrali+%E2%80%94+Triennio+2022-2024&level=OPERATORI&shown=1743.47+from+2026-01-01%3B+1780.57+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL comparto Funzioni Centrali 2025-2027, 6 agosto 2026 (ARAN)](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf), p. 67; [CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf), p. 66.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 26 (fino al 31 dicembre 2026) |
+| Dopo 3 anni | 28 |
+
+Dal 1° gennaio 2027: 28 giorni.
+
+- Con la settimana di 6 giorni: all'inizio 30 giorni (fino al 31 dicembre 2026), dopo 3 anni 32 giorni. Dal 1° gennaio 2027: 32 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2027.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 21 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -252,13 +277,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 68(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
 
-## Limiti chiusi
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
 
-- `ctps_rates_proxy`: chiuso con una fonte
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL comparto Funzioni Centrali 2025-2027, 6 agosto 2026 (ARAN)](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf), p. 67; [CCNL Comparto Funzioni Centrali 2025-2027, 6 agosto 2026](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf), p. 66.
 
-[Note di chiusura nel registro tecnico](register/funzioni-centrali-aran.md#voci-chiuse).
+??? note "Casi limite del calcolo già chiusi"
+    - `ctps_rates_proxy`: chiuso con una fonte
 
-## Per saperne di più
+    [Note di chiusura nel registro tecnico](register/funzioni-centrali-aran.md#voci-chiuse).
 
-- [Registro tecnico](register/funzioni-centrali-aran.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/funzioni-centrali-aran.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

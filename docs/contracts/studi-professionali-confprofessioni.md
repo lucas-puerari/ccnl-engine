@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 170.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° dicembre 2026 | Dal 1° marzo 2027 | Dal 1° novembre 2027 | Dal 1° marzo 2028 | Dal 1° novembre 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -23,13 +23,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **4** | 1.614,12 € | 1.679,90 € | 1.708,09 € | 1.773,87 € | 1.802,05 € | +28,18 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+degli+studi+e+delle+attivit%C3%A0+professionali+%28Confprofessioni%29&level=4&shown=1614.12+from+2026-12-01%3B+1679.90+from+2027-03-01%3B+1708.09+from+2027-11-01%3B+1773.87+from+2028-03-01%3B+1802.05+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.502,19 € | 1.563,41 € | 1.589,65 € | 1.650,87 € | 1.677,09 € | +26,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+degli+studi+e+delle+attivit%C3%A0+professionali+%28Confprofessioni%29&level=5&shown=1502.19+from+2026-12-01%3B+1563.41+from+2027-03-01%3B+1589.65+from+2027-11-01%3B+1650.87+from+2028-03-01%3B+1677.09+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf), p. 16.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 8.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -42,41 +40,28 @@ Uno scatto ogni 36 mesi, al massimo 8.
 | **4** | 20,00 € | 16 febbraio 2024 |
 | **5** | 20,00 € | 16 febbraio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli Q, 1, 2: professionalizzante 30"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | fine | 93% del livello finale |
+## Ferie
 
-??? note "Per i livelli 3S, 3, 4S, 4: professionalizzante 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | fine | 93% del livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli Q, 1, 2, 3S, 3, 4S, 4, 5: qualifica diploma"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 45% del livello finale |
-    | 12 | 24 | 55% del livello finale |
-    | 24 | fine | 65% del livello finale |
+- Con la settimana di 6 giorni: 26 giorni.
 
-??? note "Per i livelli Q, 1, 2, 3S: alta formazione ricerca"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 40% del livello finale |
-    | 12 | 24 | 50% del livello finale |
-    | 24 | fine | 60% del livello finale |
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 36 clausole, 29 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -249,16 +234,51 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 26 | calcolata |
     | Trattamento di fine rapporto | Articolo 28 | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `rolling_comporto_365_day_boundary`: chiuso con una fonte
-- `intermittent_availability`: chiuso con una fonte
-- `rol_not_accrued`: chiuso con una fonte
-- `maternity_holiday_scope`: chiuso con una nostra scelta
+    ??? note "Per i livelli Q, 1, 2: professionalizzante 30"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | fine | 93% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/studi-professionali-confprofessioni.md#voci-chiuse).
+    ??? note "Per i livelli 3S, 3, 4S, 4: professionalizzante 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | fine | 93% del livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli Q, 1, 2, 3S, 3, 4S, 4, 5: qualifica diploma"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 45% del livello finale |
+        | 12 | 24 | 55% del livello finale |
+        | 24 | fine | 65% del livello finale |
 
-- [Registro tecnico](register/studi-professionali-confprofessioni.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli Q, 1, 2, 3S: alta formazione ricerca"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 40% del livello finale |
+        | 12 | 24 | 50% del livello finale |
+        | 24 | fine | 60% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 170.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo di rinnovo CCNL Studi professionali, signed 4 December 2026](https://uiltucs.it/wp-content/uploads/2026/12/ccnl_studi_professionali_2026.pdf), p. 16.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `rolling_comporto_365_day_boundary`: chiuso con una fonte
+    - `intermittent_availability`: chiuso con una fonte
+    - `rol_not_accrued`: chiuso con una fonte
+    - `maternity_holiday_scope`: chiuso con una nostra scelta
+
+    [Note di chiusura nel registro tecnico](register/studi-professionali-confprofessioni.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/studi-professionali-confprofessioni.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 168,60.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° aprile 2026 | Dal 1° aprile 2027 | Dal 1° ottobre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -32,15 +32,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **CS** | 1.822,69 € | 1.862,64 € | 1.905,67 € | +43,03 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=CS&shown=1822.69+from+2026-04-01%3B+1862.64+from+2027-04-01%3B+1905.67+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 | **C1** | 1.649,61 € | 1.685,77 € | 1.724,71 € | +38,94 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+delle+imprese+produttrici%2C+distributrici+di+energia+elettrica+%28Elettricita+Futura%29&level=C1&shown=1649.61+from+2026-04-01%3B+1685.77+from+2027-04-01%3B+1724.71+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [Ipotesi di Accordo 11 febbraio 2025 per il rinnovo del CCNL 18 luglio 2022 per i lavoratori addetti al settore elettrico (CNEL K051, deposito 216334, signed scan)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334), p. 37.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -59,36 +57,37 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **CS** | 20,30 € | 1° aprile 2025 |
 | **C1** | 17,66 € | 1° aprile 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello CS: gruppo c"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 86% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | 36 | 96% del livello finale |
-    | 36 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per il livello B1: gruppo b"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 86% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | 36 | 96% del livello finale |
-    | 36 | fine | 100% del livello finale |
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-??? note "Per i livelli BSS, A1: gruppo a bss"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 86% del livello finale |
-    | 12 | 24 | 96% del livello finale |
-    | 24 | fine | 100% del livello finale |
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 4 anni | 21 |
+| Dopo 5 anni | 22 |
+| Dopo 6 anni | 23 |
+| Dopo 7 anni | 24 |
+
+- Con la settimana di 5 giorni: all'inizio 20 giorni, dopo 4 anni 21 giorni, dopo 5 anni 22 giorni, dopo 6 anni 23 giorni, dopo 7 anni 24 giorni.
+- Con la settimana di 6 giorni: all'inizio 24 giorni, dopo 4 anni 25 giorni, dopo 5 anni 26 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 31 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -285,7 +284,38 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art.45 | non ancora calcolata |
     | Trattamento di fine rapporto | Art.49 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/elettrico-elettricita-futura.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello CS: gruppo c"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 86% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | 36 | 96% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per il livello B1: gruppo b"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 86% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | 36 | 96% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli BSS, A1: gruppo a bss"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 86% del livello finale |
+        | 12 | 24 | 96% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 168,60.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di Accordo 11 febbraio 2025 per il rinnovo del CCNL 18 luglio 2022 per i lavoratori addetti al settore elettrico (CNEL K051, deposito 216334, signed scan)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334), p. 37.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/elettrico-elettricita-futura.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

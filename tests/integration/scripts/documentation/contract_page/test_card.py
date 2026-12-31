@@ -20,6 +20,11 @@ from scripts.documentation.contract_page.pay import (
     minimum_lines,
     seniority_lines,
 )
+from scripts.documentation.contract_page.terms import (
+    expiry_lines,
+    leave_lines,
+    monthly_lines,
+)
 
 
 @cache
@@ -210,9 +215,140 @@ def test_a_contract_without_a_census_says_so(
     # Every bundled agreement now has a census; simulate one without it.
     monkeypatch.setattr(clauses, "load_census", lambda _ccnl_id: None)
     lines = clause_lines("universita-aran", {})
-    assert "Il testo non è ancora stato letto clausola per clausola." in lines
+    text = "Il testo non è ancora stato letto clausola per clausola."
+    assert f"    {text}" in lines
 
 
 def test_every_label_has_a_topic_of_the_page() -> None:
     """No clause can fall out of the page for a topic it does not list."""
     assert {entry["topic"] for entry in institute_labels().values()} <= set(TOPICS)
+
+
+def _open_part(page: str) -> list[str]:
+    """Return the headings before the clauses, the part a reader sees open.
+
+    Returns:
+        The second-level headings, in the order of the page.
+    """
+    head = page.split("## Cosa prevede il contratto", maxsplit=1)[0]
+    return [line for line in head.splitlines() if line.startswith("## ")]
+
+
+def test_the_open_part_holds_the_five_topics_in_order() -> None:
+    """Pay, raises, monthly payments, ferie and expiry; the rest is closed."""
+    page = card_page(_data("commercio-confcommercio"), "commercio-confcommercio")
+    assert _open_part(page) == [
+        "## Minimo per livello",
+        "## Scatti di anzianità",
+        "## Mensilità",
+        "## Ferie",
+        "## Scadenza del contratto",
+    ]
+    head = page.split("## Cosa prevede il contratto", maxsplit=1)[0]
+    for closed in ("Paga oraria", "Fonte dei minimi", "Apprendistato"):
+        assert closed not in head
+    assert "[Simula un anno]" in head
+    rest = page.split("## Cosa prevede il contratto")[1].splitlines()[1:]
+    assert all(not line or line.startswith(("??? ", "    ")) for line in rest)
+
+
+def test_ferie_start_from_the_first_tier_not_from_the_default() -> None:
+    """A new hire reads the first tier; an end date is the last day it holds."""
+    rules = {
+        "default_annual_days": "28",
+        "entitlement_tiers": [
+            {"service_months_min": 36, "annual_days": "28"},
+            {
+                "service_months_min": 0,
+                "annual_days": "26",
+                "valid_until": "2027-01-01",
+            },
+            {"service_months_min": 0, "annual_days": "45", "role": "radiazioni"},
+        ],
+    }
+    lines = leave_lines({"leave_rules": rules}, "2026-06-01")
+    assert "| All'inizio | 26 (fino al 31 dicembre 2026) |" in lines
+    assert "| Dopo 3 anni | 28 |" in lines
+    assert not any("45" in line for line in lines)
+    assert "Dal 1° gennaio 2027: 28 giorni." in lines
+    ended = leave_lines({"leave_rules": rules}, "2027-02-01")
+    assert "| All'inizio | 28 |" in ended
+
+
+def test_ferie_without_a_first_tier_start_from_the_default() -> None:
+    """Months that are not whole years stay months; decimals are Italian."""
+    rules = {
+        "default_annual_days": "22.5",
+        "entitlement_tiers": [{"service_months_min": 61, "annual_days": "25"}],
+        "week_days_annual_days": [{"days": 6, "annual_days": "27"}],
+    }
+    lines = leave_lines({"leave_rules": rules}, "2026-06-01")
+    assert "| All'inizio | 22,5 |" in lines
+    assert "| Dopo 61 mesi | 25 |" in lines
+    assert "- Con la settimana di 6 giorni: 27 giorni." in lines
+
+
+def test_ferie_name_the_groups_that_differ() -> None:
+    """Rules of a category show even when the contract has no general ones."""
+    work_rules = {
+        "leave_rules_by_category": {"impiegato": {"default_annual_days": "22"}},
+        "subsector_rules": {
+            "concia": {"leave_rules": {"default_annual_days": "21"}},
+        },
+    }
+    lines = leave_lines(work_rules, "2026-06-01")
+    assert "- Categoria impiegato: 22 giorni." in lines
+    level = {"leave_rules_by_level": {"OV1": {"default_annual_days": "26"}}}
+    assert "- Livello OV1: 26 giorni." in leave_lines(level, "2026-06-01")
+    assert "- Settore concia: 21 giorni." in lines
+    missing = "I giorni di ferie non sono nei dati di questa pagina."
+    assert missing not in lines
+    assert missing in leave_lines({}, "2026-06-01")
+
+
+def test_monthly_payments_and_expiry_say_what_the_data_hold() -> None:
+    """A category with its own number shows; a missing expiry is not invented."""
+    lines = monthly_lines({
+        "additional_months": {"periods": [{"value": "14"}]},
+        "additional_months_by_category": {
+            "operaio": {"periods": [{"value": "12"}]},
+            "quadro": {"periods": [{"value": 14}]},
+        },
+    })
+    assert "Per la categoria operaio: 12." in lines
+    assert not any("quadro" in line for line in lines)
+    assert "tredicesima e la quattordicesima" in lines[2]
+    assert "La data di scadenza non è nei dati di questa pagina." in expiry_lines({})
+    dated = expiry_lines({"validity": {"valid_until": "2027-03-31"}})
+    assert "Il contratto indica come scadenza il 31 marzo 2027." in dated
+
+
+def test_ferie_of_a_week_and_of_a_rota_show_what_holds_later() -> None:
+    """A week keeps its own change of days; a rota states its days."""
+    week = {
+        "days": 6,
+        "annual_days": "32",
+        "entitlement_tiers": [
+            {"annual_days": "30", "valid_until": "2027-01-01"},
+        ],
+    }
+    rules = {
+        "default_annual_days": "28",
+        "week_days_annual_days": [week],
+        "rota_annual_days": [{"rota": "5+2", "annual_days": "22"}],
+    }
+    lines = leave_lines({"leave_rules": rules}, "2026-06-01")
+    assert (
+        "- Con la settimana di 6 giorni: 30 giorni (fino al 31 dicembre 2026)."
+        " Dal 1° gennaio 2027: 32 giorni."
+    ) in lines
+    assert "- Con il turno 5 + 2: 22 giorni." in lines
+
+
+def test_ferie_that_become_permits_do_not_read_as_a_loss() -> None:
+    """The metalworkers' extra days turn into hours of permit in 2027."""
+    page = card_page(_data("metalmeccanico-federmeccanica"), "x")
+    assert (
+        "Dal 1° gennaio 2027: 20 giorni. I giorni in più per anzianità diventano"
+        " permessi: 8 ore dopo 10 anni, 40 ore dopo 18 anni."
+    ) in page

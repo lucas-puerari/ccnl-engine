@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 174.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -53,13 +53,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
     | **E** | 1.563,23 € | 1.597,32 € | +34,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=E&shown=1563.23+from+2026-01-01%3B+1597.32+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **F** | 1.468,78 € | 1.500,81 € | +32,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Legno-Lapidei+%E2%80%94+Artigianato%2C+legno+pmi&level=F&shown=1468.78+from+2026-01-01%3B+1500.81+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare (scansione firmata, pubblicata da CNA)](https://www.cna.it/wp-content/uploads/2024/03/Verbale-accordo-integrativo-CCNL-Area-Legno-Lapidei-Tabelle-retributive-15-marzo-2024.pdf), p. 6-7; [Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)](https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf), p. 4.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -79,209 +77,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **6** | 12,23 € | 1° gennaio 2025 |
 | **7** | 11,20 € | 1° gennaio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli AS, A, B: gruppo 1 legno"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 73% del livello finale |
-    | 24 | 36 | 80% del livello finale |
-    | 36 | 48 | 85% del livello finale |
-    | 48 | fine | 90% del livello finale |
+## Ferie
 
-??? note "Per i livelli CS, C, D: gruppo 2 legno"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | 36 | 88% del livello finale |
-    | 36 | 48 | 90% del livello finale |
-    | 48 | fine | 95% del livello finale |
+20 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello E: gruppo 3 legno"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 90% del livello finale |
-    | 24 | fine | 95% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli AS, A, B: gruppo 1 legno impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 73% del livello finale |
-    | 24 | fine | 80% del livello finale |
+## Scadenza del contratto
 
-??? note "Per i livelli CS, C, D: gruppo 2 legno impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | fine | 88% del livello finale |
+La data di scadenza non è nei dati di questa pagina.
 
-??? note "Per il livello E: gruppo 3 legno impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 90% del livello finale |
-    | 24 | 30 | 95% del livello finale |
-    | 30 | fine | 95% del livello finale |
-
-??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 73% del livello finale |
-    | 24 | 36 | 80% del livello finale |
-    | 36 | 48 | 85% del livello finale |
-    | 48 | fine | 90% del livello finale |
-
-??? note "Per i livelli 4, 5: gruppo 2 lapidei"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | 36 | 88% del livello finale |
-    | 36 | 48 | 90% del livello finale |
-    | 48 | fine | 95% del livello finale |
-
-??? note "Per il livello 6: gruppo 3 lapidei"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 90% del livello finale |
-    | 24 | fine | 95% del livello finale |
-
-??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 73% del livello finale |
-    | 24 | fine | 80% del livello finale |
-
-??? note "Per i livelli 4, 5: gruppo 2 lapidei impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | fine | 88% del livello finale |
-
-??? note "Per il livello 6: gruppo 3 lapidei impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 90% del livello finale |
-    | 24 | 30 | 95% del livello finale |
-    | 30 | fine | 95% del livello finale |
-
-??? note "Per i livelli AS, A, B: gruppo 1 legno pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 73% del livello finale |
-    | 24 | fine | 80% del livello finale |
-
-??? note "Per i livelli CS, C, D: gruppo 2 legno pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | fine | 88% del livello finale |
-
-??? note "Per il livello E: gruppo 3 legno pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 90% del livello finale |
-    | 24 | fine | 95% del livello finale |
-
-??? note "Per i livelli AS, A, B: gruppo 1 legno impiegati pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 73% del livello finale |
-    | 24 | fine | 80% del livello finale |
-
-??? note "Per i livelli CS, C, D: gruppo 2 legno impiegati pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | fine | 88% del livello finale |
-
-??? note "Per il livello E: gruppo 3 legno impiegati pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 90% del livello finale |
-    | 24 | 30 | 95% del livello finale |
-    | 30 | fine | 95% del livello finale |
-
-??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 73% del livello finale |
-    | 24 | fine | 80% del livello finale |
-
-??? note "Per i livelli 4, 5: gruppo 2 lapidei pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | fine | 88% del livello finale |
-
-??? note "Per il livello 6: gruppo 3 lapidei pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 90% del livello finale |
-    | 24 | fine | 95% del livello finale |
-
-??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei impiegati pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 73% del livello finale |
-    | 24 | fine | 80% del livello finale |
-
-??? note "Per i livelli 4, 5: gruppo 2 lapidei impiegati pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | fine | 88% del livello finale |
-
-??? note "Per il livello 6: gruppo 3 lapidei impiegati pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 90% del livello finale |
-    | 24 | 30 | 95% del livello finale |
-    | 30 | fine | 95% del livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 24 clausole, 24 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -503,7 +318,211 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 92 | calcolata |
     | Trattamento di fine rapporto | Art. 99, TFR [↗](https://www.filleacgil.net/images/MORELLO/CcnlLegnoLapideirtigiani_marzo2024.pdf) | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/legno-lapidei-artigianato-confartigianato.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli AS, A, B: gruppo 1 legno"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 73% del livello finale |
+        | 24 | 36 | 80% del livello finale |
+        | 36 | 48 | 85% del livello finale |
+        | 48 | fine | 90% del livello finale |
+
+    ??? note "Per i livelli CS, C, D: gruppo 2 legno"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 36 | 88% del livello finale |
+        | 36 | 48 | 90% del livello finale |
+        | 48 | fine | 95% del livello finale |
+
+    ??? note "Per il livello E: gruppo 3 legno"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 90% del livello finale |
+        | 24 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli AS, A, B: gruppo 1 legno impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 73% del livello finale |
+        | 24 | fine | 80% del livello finale |
+
+    ??? note "Per i livelli CS, C, D: gruppo 2 legno impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | fine | 88% del livello finale |
+
+    ??? note "Per il livello E: gruppo 3 legno impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 90% del livello finale |
+        | 24 | 30 | 95% del livello finale |
+        | 30 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 73% del livello finale |
+        | 24 | 36 | 80% del livello finale |
+        | 36 | 48 | 85% del livello finale |
+        | 48 | fine | 90% del livello finale |
+
+    ??? note "Per i livelli 4, 5: gruppo 2 lapidei"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 36 | 88% del livello finale |
+        | 36 | 48 | 90% del livello finale |
+        | 48 | fine | 95% del livello finale |
+
+    ??? note "Per il livello 6: gruppo 3 lapidei"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 90% del livello finale |
+        | 24 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 73% del livello finale |
+        | 24 | fine | 80% del livello finale |
+
+    ??? note "Per i livelli 4, 5: gruppo 2 lapidei impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | fine | 88% del livello finale |
+
+    ??? note "Per il livello 6: gruppo 3 lapidei impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 90% del livello finale |
+        | 24 | 30 | 95% del livello finale |
+        | 30 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli AS, A, B: gruppo 1 legno pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 73% del livello finale |
+        | 24 | fine | 80% del livello finale |
+
+    ??? note "Per i livelli CS, C, D: gruppo 2 legno pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | fine | 88% del livello finale |
+
+    ??? note "Per il livello E: gruppo 3 legno pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 90% del livello finale |
+        | 24 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli AS, A, B: gruppo 1 legno impiegati pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 73% del livello finale |
+        | 24 | fine | 80% del livello finale |
+
+    ??? note "Per i livelli CS, C, D: gruppo 2 legno impiegati pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | fine | 88% del livello finale |
+
+    ??? note "Per il livello E: gruppo 3 legno impiegati pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 90% del livello finale |
+        | 24 | 30 | 95% del livello finale |
+        | 30 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 73% del livello finale |
+        | 24 | fine | 80% del livello finale |
+
+    ??? note "Per i livelli 4, 5: gruppo 2 lapidei pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | fine | 88% del livello finale |
+
+    ??? note "Per il livello 6: gruppo 3 lapidei pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 90% del livello finale |
+        | 24 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 1, 2, 3: gruppo 1 lapidei impiegati pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 73% del livello finale |
+        | 24 | fine | 80% del livello finale |
+
+    ??? note "Per i livelli 4, 5: gruppo 2 lapidei impiegati pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | fine | 88% del livello finale |
+
+    ??? note "Per il livello 6: gruppo 3 lapidei impiegati pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 90% del livello finale |
+        | 24 | 30 | 95% del livello finale |
+        | 30 | fine | 95% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 174.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare (scansione firmata, pubblicata da CNA)](https://www.cna.it/wp-content/uploads/2024/03/Verbale-accordo-integrativo-CCNL-Area-Legno-Lapidei-Tabelle-retributive-15-marzo-2024.pdf), p. 6-7; [Verbale di accordo integrativo dell'Ipotesi di accordo di rinnovo del CCNL Area Legno-Lapidei del 5 marzo 2024, Roma 15 marzo 2024: Retribuzione tabellare per tranche (scansione firmata, pubblicata da Confartigianato Imprese Vicenza)](https://www.informaimpresa.it/wp-content/uploads/2024/03/Rinnovo-CCNL-Area-Legno-Lapidei_05.03.2024_Tabelle-retributive-e3d.pdf), p. 4.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/legno-lapidei-artigianato-confartigianato.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

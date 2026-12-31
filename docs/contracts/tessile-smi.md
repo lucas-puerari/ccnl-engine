@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -27,13 +27,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **2** | 1.760,02 € | 1.803,70 € | +43,68 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+tessile%2C+abbigliamento%2C+moda+%28SMI%29&level=2&shown=1760.02+from+2026-01-01%3B+1803.70+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.469,68 € | 1.560,00 € | +90,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+tessile%2C+abbigliamento%2C+moda+%28SMI%29&level=1&shown=1469.68+from+2026-01-01%3B+1560.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [SMI renewal signed 11 November 2024](https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf), p. 37; [tessile-smi: renewal-2024.pdf](https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf), p. 37.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 4.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -48,68 +46,30 @@ Uno scatto ogni 24 mesi, al massimo 4.
 | **7** | 11,88 € | 11 novembre 2024 |
 | **8** | 12,91 € | 11 novembre 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 6, 7, 8: prof L6 L8"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 15 | 2 livelli sotto |
-    | 15 | 30 | un livello sotto |
-    | 30 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello 5: prof L5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 15 | 3 livelli sotto |
-    | 15 | 30 | un livello sotto |
-    | 30 | fine | come il livello finale |
+20 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 4: prof L4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 15 | 4 livelli sotto |
-    | 15 | 30 | 2 livelli sotto |
-    | 30 | fine | come il livello finale |
+Alcuni gruppi hanno regole diverse:
 
-??? note "Per il livello 3S: prof L3S"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 4 livelli sotto |
-    | 12 | 30 | 3 livelli sotto |
-    | 30 | fine | come il livello finale |
+- Categoria impiegato: all'inizio 20 giorni, dopo 121 mesi 21 giorni, dopo 217 mesi 25 giorni.
 
-??? note "Per il livello 3: prof L3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 3 livelli sotto |
-    | 12 | 30 | 2 livelli sotto |
-    | 30 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per il livello 2S: prof L2S"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | come il livello finale |
+## Scadenza del contratto
 
-??? note "Per il livello 2: prof L2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | fine | come il livello finale |
+La data di scadenza non è nei dati di questa pagina.
 
-??? note "Per i livelli 1, 2, 2S, 3, 3S, 4, 5, 6, 7, 8: qualifica diploma"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 70% del livello finale |
-    | 24 | 36 | 80% del livello finale |
-    | 36 | fine | 90% del livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 19 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -353,7 +313,70 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 79 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Capitolo VIII | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/tessile-smi.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 6, 7, 8: prof L6 L8"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 15 | 2 livelli sotto |
+        | 15 | 30 | un livello sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello 5: prof L5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 15 | 3 livelli sotto |
+        | 15 | 30 | un livello sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello 4: prof L4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 15 | 4 livelli sotto |
+        | 15 | 30 | 2 livelli sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello 3S: prof L3S"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 4 livelli sotto |
+        | 12 | 30 | 3 livelli sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello 3: prof L3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 3 livelli sotto |
+        | 12 | 30 | 2 livelli sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello 2S: prof L2S"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | come il livello finale |
+
+    ??? note "Per il livello 2: prof L2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | fine | come il livello finale |
+
+    ??? note "Per i livelli 1, 2, 2S, 3, 3S, 4, 5, 6, 7, 8: qualifica diploma"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 70% del livello finale |
+        | 24 | 36 | 80% del livello finale |
+        | 36 | fine | 90% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [SMI renewal signed 11 November 2024](https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf), p. 37; [tessile-smi: renewal-2024.pdf](https://www.filctemcgil.it/images/download/CONTRATTI/tessile_abbigliamento/241111-TESSILE_RINNOVO%20CCNL2024-2027.pdf), p. 37.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/tessile-smi.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

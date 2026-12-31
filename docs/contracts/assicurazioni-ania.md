@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 160.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -25,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **L2** | 1.817,76 € | 1.889,32 € | 1.946,58 € | +57,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+il+personale+dipendente+non+dirigente+delle+imprese+di+assicurazione+%28ANIA%29&level=L2&shown=1817.76+from+2026-01-01%3B+1889.32+from+2027-01-01%3B+1946.58+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **L1** | 1.724,19 € | 1.792,07 € | 1.846,38 € | +54,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+il+personale+dipendente+non+dirigente+delle+imprese+di+assicurazione+%28ANIA%29&level=L1&shown=1724.19+from+2026-01-01%3B+1792.07+from+2027-01-01%3B+1846.38+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [assicurazioni-ania: tables2026.pdf](https://www.fnaitalia.org/files/Tabelle-ANIA-e-ASSISTENZA-definitive.pdf), p. 9.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 11.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -43,31 +41,26 @@ Uno scatto ogni 36 mesi, al massimo 11.
 | **L2** | 60,54 € | 1° gennaio 2028 |
 | **L1** | 57,42 € | 1° gennaio 2028 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello L3: area c l3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | un livello sotto |
+## Ferie
 
-??? note "Per il livello L4: area b l4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | un livello sotto |
+25 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello L5: area b l5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | un livello sotto |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 22 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -301,13 +294,38 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | art. 60 | non ancora calcolata |
     | Trattamento di fine rapporto | art. 81 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `inps_credit_rate_unverified`: chiuso con una nostra scelta
+    ??? note "Per il livello L3: area c l3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
 
-[Note di chiusura nel registro tecnico](register/assicurazioni-ania.md#voci-chiuse).
+    ??? note "Per il livello L4: area b l4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
 
-## Per saperne di più
+    ??? note "Per il livello L5: area b l5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
 
-- [Registro tecnico](register/assicurazioni-ania.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 160.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [assicurazioni-ania: tables2026.pdf](https://www.fnaitalia.org/files/Tabelle-ANIA-e-ASSISTENZA-definitive.pdf), p. 9.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `inps_credit_rate_unverified`: chiuso con una nostra scelta
+
+    [Note di chiusura nel registro tecnico](register/assicurazioni-ania.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/assicurazioni-ania.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

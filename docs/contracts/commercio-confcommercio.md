@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | H011 |
 | **Ultimo rinnovo** | 22 marzo 2024 |
-| **Scadenza** | 31 marzo 2027 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 130 su 130 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 168.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° novembre 2026 | Dal 1° febbraio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -26,15 +25,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **6** | 1.048,33 € | 1.080,77 € | +32,44 € | 519,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario%2C+Distribuzione+e+Servizi+%28Confcommercio%29&level=6&shown=1048.33+from+2026-11-01%3B+1080.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 897,53 € | 925,31 € | +27,78 € | 517,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Terziario%2C+Distribuzione+e+Servizi+%28Confcommercio%29&level=7&shown=897.53+from+2026-11-01%3B+925.31+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [CCNL Terziario Distribuzione e Servizi, Ipotesi di accordo 22 marzo 2024 e Accordo integrativo 28 marzo 2024 (scansione firmata)](https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf), p. 65.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 10.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -49,69 +46,28 @@ Uno scatto ogni 36 mesi, al massimo 10.
 | **OV1** | 15,50 € | 1° aprile 2024 |
 | **OV2** | 14,46 € | 1° aprile 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 2, 3, 4, 5: livelli 2 5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | fine | un livello sotto |
+## Ferie
 
-??? note "Per il livello 6: livello 6"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | fine | come il livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 2, 3: tabella b 48 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | 2 livelli sotto |
-    | 24 | fine | un livello sotto |
+I giorni sono contati su una settimana di 6 giorni lavorativi.
 
-??? note "Per il livello 4: tabella b 42 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 21 | 2 livelli sotto |
-    | 21 | fine | un livello sotto |
+In casi particolari i giorni possono essere diversi.
 
-??? note "Per il livello 2: farmacista parafarmacia"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+## Scadenza del contratto
 
-??? note "Per il livello OV1: operatori vendita 1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | un livello sotto |
-    | 18 | fine | come il livello finale |
+Il contratto indica come scadenza il 31 marzo 2027.
 
-??? note "Per il livello OV2: operatori vendita 2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
-
-??? note "Per il livello 2: revisione legale 24 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-
-??? note "Per il livello 2: revisione legale 36 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | fine | un livello sotto |
-
-??? note "Per il livello 2: consulenza 24 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 13 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -297,17 +253,80 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Assicurazione INAIL | Appendice 9 – Protocollo nazionale lavoro agile – Art. 7 (PDF p. 616) [↗](https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1) | non cambia la busta paga |
     | Contributi INPS aziendali | Allegato 4 (PDF p. 289) [↗](https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1) | non cambia la busta paga |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `profile_specific_apprenticeship`: chiuso con una fonte
-- `local_patron_holiday`: chiuso con una fonte
-- `sales_operators_commissions`: chiuso con una fonte
-- `notice_daily_quota`: chiuso con una nostra scelta
-- `commission_fixed_part`: chiuso con una fonte
+    ??? note "Per i livelli 2, 3, 4, 5: livelli 2 5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | fine | un livello sotto |
 
-[Note di chiusura nel registro tecnico](register/commercio-confcommercio.md#voci-chiuse).
+    ??? note "Per il livello 6: livello 6"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli 2, 3: tabella b 48 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | 2 livelli sotto |
+        | 24 | fine | un livello sotto |
 
-- [Registro tecnico](register/commercio-confcommercio.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 4: tabella b 42 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 21 | 2 livelli sotto |
+        | 21 | fine | un livello sotto |
+
+    ??? note "Per il livello 2: farmacista parafarmacia"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+    ??? note "Per il livello OV1: operatori vendita 1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | un livello sotto |
+        | 18 | fine | come il livello finale |
+
+    ??? note "Per il livello OV2: operatori vendita 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+    ??? note "Per il livello 2: revisione legale 24 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+    ??? note "Per il livello 2: revisione legale 36 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | fine | un livello sotto |
+
+    ??? note "Per il livello 2: consulenza 24 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 168.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Terziario Distribuzione e Servizi, Ipotesi di accordo 22 marzo 2024 e Accordo integrativo 28 marzo 2024 (scansione firmata)](https://uiltucs.it/wp-content/uploads/2024/07/Ccnl_Tds_Confcommercio_2023-2027_e_accordo_integrativo.pdf), p. 65.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `profile_specific_apprenticeship`: chiuso con una fonte
+    - `local_patron_holiday`: chiuso con una fonte
+    - `sales_operators_commissions`: chiuso con una fonte
+    - `notice_daily_quota`: chiuso con una nostra scelta
+    - `commission_fixed_part`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/commercio-confcommercio.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/commercio-confcommercio.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

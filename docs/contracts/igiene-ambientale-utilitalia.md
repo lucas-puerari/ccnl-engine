@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | K540 |
 | **Ultimo rinnovo** | 9 dicembre 2025 |
-| **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 49 su 525 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 169.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° agosto 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -35,15 +34,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **D2s** | 1.663,25 € | 1.692,03 € | 1.724,01 € | 1.755,99 € | +31,98 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D2s&shown=1663.25+from+2026-10-01%3B+1692.03+from+2027-01-01%3B+1724.01+from+2027-08-01%3B+1755.99+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.439,36 € | 1.464,27 € | 1.491,95 € | 1.519,63 € | +27,68 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Igiene+Ambientale+%E2%80%94+Servizi+Ambientali+e+di+Igiene+Urbana&level=D2&shown=1439.36+from+2026-10-01%3B+1464.27+from+2027-01-01%3B+1491.95+from+2027-08-01%3B+1519.63+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 97.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 10.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -64,33 +61,26 @@ Uno scatto ogni 36 mesi, al massimo 10.
 | **D2s** | 15,24 € | 1° gennaio 2026 |
 | **D2** | 15,24 € | 1° gennaio 2026 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli D2, D1: 30m-80-90"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 15 | 80% del livello finale |
-    | 15 | fine | 90% del livello finale |
+## Ferie
 
-??? note "Per il livello C2: 30m-75-85-90"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 75% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | fine | 90% del livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli C1, B2, B1, A2, A1, Q: 36m-85-90-95"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 85% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | fine | 95% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2027.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 59 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -542,7 +532,35 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 71 norma speciale | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 9 comma 3 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/igiene-ambientale-utilitalia.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli D2, D1: 30m-80-90"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 15 | 80% del livello finale |
+        | 15 | fine | 90% del livello finale |
+
+    ??? note "Per il livello C2: 30m-75-85-90"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 75% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+    ??? note "Per i livelli C1, B2, B1, A2, A1, Q: 36m-85-90-95"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 85% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | fine | 95% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 169.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [igiene-ambientale-utilitalia: tabelle retributive (consolidated.pdf)](https://www.utroppitu.eu/wp-content/uploads/2026/03/igene-ambientale-testo-consolidato-1.pdf), p. 97.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/igiene-ambientale-utilitalia.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

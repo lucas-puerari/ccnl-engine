@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | I320 |
 | **Ultimo rinnovo** | 22 maggio 2025 |
-| **Scadenza** | 31 dicembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 13 su 152 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 160.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° novembre 2025 | Dal 1° giugno 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -35,13 +34,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **F1** | 1.626,70 € | 1.666,23 € | +39,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=F1&shown=1626.70+from+2025-11-01%3B+1666.23+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 | **F2** | 1.594,81 € | 1.633,56 € | +38,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivit%C3%A0+Ferroviarie+%E2%80%94+AGENS&level=F2&shown=1594.81+from+2025-11-01%3B+1633.56+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (testo pubblicato da ORSA Ferrovie)](https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf), p. 117.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 7.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -62,111 +59,26 @@ Uno scatto ogni 24 mesi, al massimo 7.
 | **F1** | 18,58 € | 1° giugno 2025 |
 | **F2** | 18,22 € | 1° giugno 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello D3: professional standard d3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello D3: professional certificate d3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+30 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello D2: professional standard d2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | 2 livelli sotto |
-    | 24 | fine | un livello sotto |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per il livello D2: professional certificate d2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+## Scadenza del contratto
 
-??? note "Per il livello D1: professional standard d1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | 3 livelli sotto |
-    | 24 | fine | 2 livelli sotto |
+Il contratto indica come scadenza il 31 dicembre 2026.
 
-??? note "Per il livello D1: professional certificate d1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
-
-??? note "Per il livello C2: professional standard c2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
-
-??? note "Per il livello C2: professional certificate c2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
-
-??? note "Per il livello C1: professional standard c1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | 2 livelli sotto |
-    | 24 | fine | un livello sotto |
-
-??? note "Per il livello C1: professional certificate c1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-
-??? note "Per il livello B3: professional standard b3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
-
-??? note "Per il livello B3: professional certificate b3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
-
-??? note "Per il livello B2: professional standard b2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | 2 livelli sotto |
-    | 24 | fine | un livello sotto |
-
-??? note "Per il livello B2: professional certificate b2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-
-??? note "Per il livello B1: professional standard b1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | 3 livelli sotto |
-    | 24 | fine | 2 livelli sotto |
-
-??? note "Per il livello B1: professional certificate b1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
-
-??? note "Per il livello B2: professional technical administrative degree b2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
-
-??? note "Per il livello B1: professional technical administrative degree b1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 26 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -341,13 +253,118 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 84 | non ancora calcolata |
     | Trattamento di fine rapporto | art. 84 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `seniority_amounts_before_june_2026`: chiuso con una fonte
+    ??? note "Per il livello D3: professional standard d3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/trasporto-ferroviario-agens.md#voci-chiuse).
+    ??? note "Per il livello D3: professional certificate d3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per il livello D2: professional standard d2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | 2 livelli sotto |
+        | 24 | fine | un livello sotto |
 
-- [Registro tecnico](register/trasporto-ferroviario-agens.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello D2: professional certificate d2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+    ??? note "Per il livello D1: professional standard d1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | 3 livelli sotto |
+        | 24 | fine | 2 livelli sotto |
+
+    ??? note "Per il livello D1: professional certificate d1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
+
+    ??? note "Per il livello C2: professional standard c2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello C2: professional certificate c2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+    ??? note "Per il livello C1: professional standard c1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | 2 livelli sotto |
+        | 24 | fine | un livello sotto |
+
+    ??? note "Per il livello C1: professional certificate c1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+    ??? note "Per il livello B3: professional standard b3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello B3: professional certificate b3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+    ??? note "Per il livello B2: professional standard b2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | 2 livelli sotto |
+        | 24 | fine | un livello sotto |
+
+    ??? note "Per il livello B2: professional certificate b2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+    ??? note "Per il livello B1: professional standard b1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | 3 livelli sotto |
+        | 24 | fine | 2 livelli sotto |
+
+    ??? note "Per il livello B1: professional certificate b1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
+
+    ??? note "Per il livello B2: professional technical administrative degree b2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+    ??? note "Per il livello B1: professional technical administrative degree b1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 160.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (testo pubblicato da ORSA Ferrovie)](https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf), p. 117.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `seniority_amounts_before_june_2026`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/trasporto-ferroviario-agens.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/trasporto-ferroviario-agens.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

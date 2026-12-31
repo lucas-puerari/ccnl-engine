@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 174.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -26,15 +26,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **E** | 1.445,11 € | 1.514,52 € | +69,41 € | 525,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=E&shown=1445.11+from+2026-07-01%3B+1514.52+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.231,41 € | 1.290,23 € | +58,82 € | 522,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lapidei+%E2%80%94+Industria+%28Confindustria+Marmomacchine%2FANEPLA%29&level=F&shown=1231.41+from+2026-07-01%3B+1290.23+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [lapidei-industria: renew2025.pdf](https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf), p. 2; [lapidei-industria](https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria).
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -47,25 +45,31 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **A** | 11,97 € | 31 dicembre 2022 |
 | **AS** | 13,01 € | 31 dicembre 2022 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per il livello D: professionalizzante d"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+## Ferie
 
-??? note "Per i livelli C, CS, B, A, AS: professionalizzante c as"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | 30 | un livello sotto |
-    | 30 | fine | come il livello finale |
+20 giorni di ferie all'anno, a tempo pieno.
+
+Alcuni gruppi hanno regole diverse:
+
+- Categoria impiegato: all'inizio 20 giorni, dopo 5 anni 21 giorni, dopo 15 anni 24 giorni, dopo 18 anni 25 giorni.
+- Categoria quadro: all'inizio 20 giorni, dopo 5 anni 21 giorni, dopo 15 anni 24 giorni, dopo 18 anni 25 giorni.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 21 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -226,13 +230,32 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 90 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 99 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `sickness_pay_cap_across_episodes`: chiuso con una nostra scelta
+    ??? note "Per il livello D: professionalizzante d"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
 
-[Note di chiusura nel registro tecnico](register/lapidei-industria.md#voci-chiuse).
+    ??? note "Per i livelli C, CS, B, A, AS: professionalizzante c as"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 30 | un livello sotto |
+        | 30 | fine | come il livello finale |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 174.
 
-- [Registro tecnico](register/lapidei-industria.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [lapidei-industria: renew2025.pdf](https://www.fenealuil.it/wp-content/uploads/2025/07/Rinnovo-CCNL-Lapidei-Industria-2025-2028.pdf), p. 2; [lapidei-industria](https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria).
+
+??? note "Casi limite del calcolo già chiusi"
+    - `sickness_pay_cap_across_episodes`: chiuso con una nostra scelta
+
+    [Note di chiusura nel registro tecnico](register/lapidei-industria.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/lapidei-industria.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

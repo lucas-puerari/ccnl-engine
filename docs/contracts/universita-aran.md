@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -23,13 +23,37 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **OPERATORE** | 1.858,31 € | 1.892,91 € | +34,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0+%28personale+tecnico-amministrativo+e+CEL%29&level=OPERATORE&shown=1858.31+from+2026-01-01%3B+1892.91+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **CEL** | 1.582,13 € | 1.618,59 € | +36,46 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN%2C+Universit%C3%A0+%28personale+tecnico-amministrativo+e+CEL%29&level=CEL&shown=1582.13+from+2026-01-01%3B+1618.59+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf), p. 22.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 26 |
+| Dopo 3 anni | 28 |
+
+- Con la settimana di 6 giorni: all'inizio 30 giorni, dopo 3 anni 32 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 23 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -224,7 +248,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 8 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 9 c. 2 | calcolata |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
 
-- [Registro tecnico](register/universita-aran.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf), p. 22.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/universita-aran.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

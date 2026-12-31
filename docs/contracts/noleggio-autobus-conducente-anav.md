@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2025 | Dal 1° agosto 2026 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -29,15 +29,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **C3** | 1.051,27 € | 1.144,55 € | +93,28 € | 526,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Noleggio+Autobus+con+Conducente+%28ANAV%29&level=C3&shown=1051.27+from+2025-07-01%3B+1144.55+from+2026-08-01&details=contract+page%2C+rules+1.0.0) |
 | **C4** | 841,03 € | 915,65 € | +74,62 € | 521,77 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Noleggio+Autobus+con+Conducente+%28ANAV%29&level=C4&shown=841.03+from+2025-07-01%3B+915.65+from+2026-08-01&details=contract+page%2C+rules+1.0.0) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [Accordo nazionale di rinnovo del CCNL noleggio autobus con conducente, 23 maggio 2025 (scansione firmata, copia ANAV)](https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf), p. 1-2.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 9.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -53,18 +51,24 @@ Uno scatto ogni 24 mesi, al massimo 9.
 | **C3** | 26,61 € | 1° gennaio 2024 |
 | **C4** | 25,35 € | 1° gennaio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli Q1, Q2, A1, A2, B1, B2, B3, C1, C2, C3, C4: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 100% del livello finale |
+## Ferie
+
+I giorni di ferie non sono nei dati di questa pagina.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 17 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -193,13 +197,25 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 16 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 41 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `una_tantum_effective_work_months`: chiuso con una fonte
+    ??? note "Per i livelli Q1, Q2, A1, A2, B1, B2, B3, C1, C2, C3, C4: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/noleggio-autobus-conducente-anav.md#voci-chiuse).
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
 
-## Per saperne di più
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Accordo nazionale di rinnovo del CCNL noleggio autobus con conducente, 23 maggio 2025 (scansione firmata, copia ANAV)](https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf), p. 1-2.
 
-- [Registro tecnico](register/noleggio-autobus-conducente-anav.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Casi limite del calcolo già chiusi"
+    - `una_tantum_effective_work_months`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/noleggio-autobus-conducente-anav.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/noleggio-autobus-conducente-anav.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | F015 |
 | **Ultimo rinnovo** | 20 maggio 2025 |
-| **Scadenza** | 30 settembre 2028 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 208 su 208 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -24,15 +23,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 1.280,15 € | 1.320,40 € | 1.358,35 € | +37,95 € | 525,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+e+Affini+Artigianato&level=2&shown=1280.15+from+2026-01-01%3B+1320.40+from+2027-01-01%3B+1358.35+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.097,30 € | 1.132,30 € | 1.165,30 € | +33,00 € | 522,91 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+e+Affini+Artigianato&level=1&shown=1097.30+from+2026-01-01%3B+1132.30+from+2027-01-01%3B+1165.30+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [edilizia-artigianato-cna: tabelle retributive (feneal-2025.pdf)](https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf), p. 156.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -45,147 +42,35 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **7** | 16,73 € | 1° maggio 2025 |
 | **7Q** | 16,73 € | 1° maggio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 4, 5: gruppo 1 operai"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 74% del livello finale |
-    | 6 | 12 | 76% del livello finale |
-    | 12 | 18 | 79% del livello finale |
-    | 18 | 24 | 79% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | 48 | 91% del livello finale |
-    | 48 | 54 | 96% del livello finale |
-    | 54 | 60 | 96% del livello finale |
-    | 60 | fine | 100% del livello finale |
+Per la categoria operaio: 12.
 
-??? note "Per il livello 3: gruppo 2 operai"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 74% del livello finale |
-    | 6 | 12 | 76% del livello finale |
-    | 12 | 18 | 79% del livello finale |
-    | 18 | 24 | 79% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | 48 | 91% del livello finale |
-    | 48 | 51 | 96% del livello finale |
-    | 51 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per il livello 2: gruppo 4 operai"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 74% del livello finale |
-    | 6 | 12 | 76% del livello finale |
-    | 12 | 18 | 79% del livello finale |
-    | 18 | 24 | 86% del livello finale |
-    | 24 | 30 | 91% del livello finale |
-    | 30 | 36 | 96% del livello finale |
-    | 36 | fine | 100% del livello finale |
+20 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 2: gruppo 3 operai"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 74% del livello finale |
-    | 6 | 12 | 76% del livello finale |
-    | 12 | 18 | 79% del livello finale |
-    | 18 | 24 | 79% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | 48 | 96% del livello finale |
-    | 48 | fine | 100% del livello finale |
+Alcuni gruppi hanno regole diverse:
 
-??? note "Per i livelli 2, 3: gruppo 3 impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 74% del livello finale |
-    | 6 | 12 | 76% del livello finale |
-    | 12 | 18 | 79% del livello finale |
-    | 18 | 24 | 79% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | 48 | 96% del livello finale |
-    | 48 | fine | 100% del livello finale |
+- Categoria impiegato: 20 giorni.
+    - Con la settimana di 6 giorni: 24 giorni.
+- Categoria quadro: 20 giorni.
+    - Con la settimana di 6 giorni: 24 giorni.
 
-??? note "Per i livelli 4, 5: gruppo 2 impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 74% del livello finale |
-    | 6 | 12 | 76% del livello finale |
-    | 12 | 18 | 79% del livello finale |
-    | 18 | 24 | 79% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | 48 | 91% del livello finale |
-    | 48 | 51 | 96% del livello finale |
-    | 51 | fine | 100% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli 6, 7: gruppo 1 impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 74% del livello finale |
-    | 6 | 12 | 76% del livello finale |
-    | 12 | 18 | 79% del livello finale |
-    | 18 | 24 | 79% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | 48 | 91% del livello finale |
-    | 48 | 54 | 96% del livello finale |
-    | 54 | 60 | 96% del livello finale |
-    | 60 | fine | 100% del livello finale |
+## Scadenza del contratto
 
-??? note "Per i livelli 4, 5: specialistico 1sp"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 78% del livello finale |
-    | 6 | 12 | 78% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 80% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | 48 | 96% del livello finale |
-    | 48 | 54 | 96% del livello finale |
-    | 54 | fine | 100% del livello finale |
+Il contratto indica come scadenza il 30 settembre 2028.
 
-??? note "Per i livelli 3, 4: specialistico 2sp"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 78% del livello finale |
-    | 6 | 12 | 78% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 80% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | 45 | 96% del livello finale |
-    | 45 | fine | 100% del livello finale |
-
-??? note "Per il livello 3: specialistico 3sp"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 78% del livello finale |
-    | 6 | 12 | 78% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 80% del livello finale |
-    | 24 | 30 | 86% del livello finale |
-    | 30 | 36 | 86% del livello finale |
-    | 36 | 42 | 91% del livello finale |
-    | 42 | fine | 100% del livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 22 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -412,7 +297,149 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 70 | non cambia la busta paga |
     | Trattamento di fine rapporto | Art. 89 | non cambia la busta paga |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/edilizia-artigianato-cna.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 4, 5: gruppo 1 operai"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 74% del livello finale |
+        | 6 | 12 | 76% del livello finale |
+        | 12 | 18 | 79% del livello finale |
+        | 18 | 24 | 79% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | 48 | 91% del livello finale |
+        | 48 | 54 | 96% del livello finale |
+        | 54 | 60 | 96% del livello finale |
+        | 60 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 3: gruppo 2 operai"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 74% del livello finale |
+        | 6 | 12 | 76% del livello finale |
+        | 12 | 18 | 79% del livello finale |
+        | 18 | 24 | 79% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | 48 | 91% del livello finale |
+        | 48 | 51 | 96% del livello finale |
+        | 51 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2: gruppo 4 operai"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 74% del livello finale |
+        | 6 | 12 | 76% del livello finale |
+        | 12 | 18 | 79% del livello finale |
+        | 18 | 24 | 86% del livello finale |
+        | 24 | 30 | 91% del livello finale |
+        | 30 | 36 | 96% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2: gruppo 3 operai"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 74% del livello finale |
+        | 6 | 12 | 76% del livello finale |
+        | 12 | 18 | 79% del livello finale |
+        | 18 | 24 | 79% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | 48 | 96% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 2, 3: gruppo 3 impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 74% del livello finale |
+        | 6 | 12 | 76% del livello finale |
+        | 12 | 18 | 79% del livello finale |
+        | 18 | 24 | 79% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | 48 | 96% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 4, 5: gruppo 2 impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 74% del livello finale |
+        | 6 | 12 | 76% del livello finale |
+        | 12 | 18 | 79% del livello finale |
+        | 18 | 24 | 79% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | 48 | 91% del livello finale |
+        | 48 | 51 | 96% del livello finale |
+        | 51 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 6, 7: gruppo 1 impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 74% del livello finale |
+        | 6 | 12 | 76% del livello finale |
+        | 12 | 18 | 79% del livello finale |
+        | 18 | 24 | 79% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | 48 | 91% del livello finale |
+        | 48 | 54 | 96% del livello finale |
+        | 54 | 60 | 96% del livello finale |
+        | 60 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 4, 5: specialistico 1sp"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 78% del livello finale |
+        | 6 | 12 | 78% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 80% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | 48 | 96% del livello finale |
+        | 48 | 54 | 96% del livello finale |
+        | 54 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3, 4: specialistico 2sp"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 78% del livello finale |
+        | 6 | 12 | 78% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 80% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | 45 | 96% del livello finale |
+        | 45 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 3: specialistico 3sp"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 78% del livello finale |
+        | 6 | 12 | 78% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 80% del livello finale |
+        | 24 | 30 | 86% del livello finale |
+        | 30 | 36 | 86% del livello finale |
+        | 36 | 42 | 91% del livello finale |
+        | 42 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [edilizia-artigianato-cna: tabelle retributive (feneal-2025.pdf)](https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf), p. 156.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/edilizia-artigianato-cna.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

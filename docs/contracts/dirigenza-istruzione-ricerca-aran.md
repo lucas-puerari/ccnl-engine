@@ -7,27 +7,48 @@
 |---|---|
 | **Codice CNEL** | S325 |
 | **Ultimo rinnovo** | 6 agosto 2026 |
-| **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 8 su 44 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 165.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2021 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
 | **PRIMA FASCIA** | 4.623,30 € | 4.908,30 € | +285,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Istruzione+e+Ricerca+2022-2024+%E2%80%94+ARAN&level=PRIMA_FASCIA&shown=4623.30+from+2021-01-01%3B+4908.30+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **SECONDA FASCIA** | 3.616,59 € | 3.846,59 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Istruzione+e+Ricerca+2022-2024+%E2%80%94+ARAN&level=SECONDA_FASCIA&shown=3616.59+from+2021-01-01%3B+3846.59+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [dirigenza-istruzione-ricerca-aran](https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/).
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 26 |
+| Dopo 3 anni | 28 |
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2024.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -113,7 +134,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 32(1)-(4) | calcolata |
     | Trattamento di fine rapporto | Art. 8 c. 3 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 165.
 
-- [Registro tecnico](register/dirigenza-istruzione-ricerca-aran.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [dirigenza-istruzione-ricerca-aran](https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/dirigenza-istruzione-ricerca-aran.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

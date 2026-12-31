@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° aprile 2028 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -25,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **H** | 1.796,11 € | 1.849,43 € | 1.902,75 € | 1.916,08 € | +13,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=H&shown=1796.11+from+2026-01-01%3B+1849.43+from+2027-04-01%3B+1902.75+from+2028-04-01%3B+1916.08+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.614,73 € | 1.662,66 € | 1.710,59 € | 1.722,57 € | +11,98 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Gomma+e+Plastica+Industria+%28Federazione+Gomma+Plastica%29&level=I&shown=1614.73+from+2026-01-01%3B+1662.66+from+2027-04-01%3B+1710.59+from+2028-04-01%3B+1722.57+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf), p. 1.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -46,30 +44,33 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **H** | 11,88 € | 1° gennaio 2023 |
 | **I** | 10,33 € | 1° gennaio 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli Q, A, B, C, D, E, F: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
+## Ferie
 
-??? note "Per il livello G: professionalizzante g"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | un livello sotto |
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-??? note "Per il livello H: professionalizzante h"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | fine | come il livello finale |
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 217 mesi | 25 |
+
+- Con la settimana di 6 giorni: all'inizio 24 giorni, dopo 217 mesi 30 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 29 clausole, 27 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -272,14 +273,38 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 57 c. 4; Nota a verbale | calcolata |
     | Trattamento di fine rapporto | Art. 57 c. 5 | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `q_allowance_2023_unverified`: chiuso con una fonte
-- `sickness_pay_bands`: chiuso con una fonte
+    ??? note "Per i livelli Q, A, B, C, D, E, F: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
 
-[Note di chiusura nel registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md#voci-chiuse).
+    ??? note "Per il livello G: professionalizzante g"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
 
-## Per saperne di più
+    ??? note "Per il livello H: professionalizzante h"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | fine | come il livello finale |
 
-- [Registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Rinnovo CCNL gomma plastica 2026-2028 (ipotesi 10 dicembre 2025): tabella dei minimi retributivi per livello, Art. 17 (copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf), p. 1.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `q_allowance_2023_unverified`: chiuso con una fonte
+    - `sickness_pay_bands`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

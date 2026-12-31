@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° dicembre 2024 | Errore? |
 |---|---:|---|
@@ -34,13 +34,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **D1** | 1.601,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=D1&shown=1601.65+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
 | **D2** | 1.548,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Aziende+Enti+Pubblici+Economici+Federcasa&level=D2&shown=1548.03+from+2024-12-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [ccnl-federcasa-2022-2024-pdf](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf).
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 14.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -61,9 +59,26 @@ Uno scatto ogni 24 mesi, al massimo 14.
 | **D1** | 12,06 € | 1° dicembre 2024 |
 | **D2** | 11,61 € | 1° dicembre 2024 |
 
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
+
+## Ferie
+
+26 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 6 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -187,7 +202,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 79 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Art. 80 cc. 5-6 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
 
-- [Registro tecnico](register/federcasa.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [ccnl-federcasa-2022-2024-pdf](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/federcasa.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

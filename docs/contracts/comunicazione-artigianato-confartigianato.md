@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -47,13 +47,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
     | **5** | 1.592,24 € | 1.633,35 € | +41,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Comunicazione+%E2%80%94+Artigianato%2C+pmi+ict&level=5&shown=1592.24+from+2026-03-01%3B+1633.35+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.499,37 € | 1.538,08 € | +38,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Comunicazione+%E2%80%94+Artigianato%2C+pmi+ict&level=6&shown=1499.37+from+2026-03-01%3B+1538.08+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585), p. 2.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -66,124 +64,28 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **5** | 11,36 € | 1° dicembre 2024 |
 | **6** | 10,33 € | 1° dicembre 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 1A, 1B, 2, 3: artigiane gruppo 1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 70% del livello finale |
-    | 24 | 36 | 85% del livello finale |
-    | 36 | 48 | 90% del livello finale |
-    | 48 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli 4, 5bis: artigiane gruppo 2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 70% del livello finale |
-    | 24 | 36 | 85% del livello finale |
-    | 36 | 48 | 90% del livello finale |
-    | 48 | fine | 100% del livello finale |
+22,5 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 5bis: artigiane gruppo 2 figure 3 anni"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | fine | 90% del livello finale |
+- Con la settimana di 6 giorni: 27 giorni.
 
-??? note "Per il livello 5: artigiane gruppo 3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 70% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+In casi particolari i giorni possono essere diversi.
 
-??? note "Per il livello 5: artigiane gruppo 3 figure 2 anni"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 60% del livello finale |
-    | 6 | 12 | 80% del livello finale |
-    | 12 | 18 | 85% del livello finale |
-    | 18 | fine | 95% del livello finale |
+## Scadenza del contratto
 
-??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: impiegati amministrativi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 70% del livello finale |
-    | 24 | fine | 90% del livello finale |
+La data di scadenza non è nei dati di questa pagina.
 
-??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: pmi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | fine | 90% del livello finale |
-
-??? note "Per il livello 5: pmi figure 2 anni"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 60% del livello finale |
-    | 6 | 12 | 80% del livello finale |
-    | 12 | 18 | 85% del livello finale |
-    | 18 | fine | 95% del livello finale |
-
-??? note "Per i livelli 1A, 1B, 2, 3: artigiane gruppo 1 previgente 2018"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | 36 | 85% del livello finale |
-    | 36 | 48 | 90% del livello finale |
-    | 48 | fine | 100% del livello finale |
-
-??? note "Per i livelli 4, 5bis: artigiane gruppo 2 previgente 2018"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | 36 | 85% del livello finale |
-    | 36 | 48 | 90% del livello finale |
-    | 48 | fine | 100% del livello finale |
-
-??? note "Per il livello 5bis: artigiane gruppo 2 figure 3 anni previgente 2018"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | fine | 90% del livello finale |
-
-??? note "Per il livello 5: artigiane gruppo 3 previgente 2018"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
-
-??? note "Per il livello 5: artigiane gruppo 3 figure 2 anni previgente 2018"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 60% del livello finale |
-    | 6 | 12 | 80% del livello finale |
-    | 12 | 18 | 85% del livello finale |
-    | 18 | fine | 95% del livello finale |
-
-??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: impiegati amministrativi previgente 2018"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 60% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | fine | 90% del livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 9 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -306,13 +208,131 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Lavoro a domicilio (5 clausole) | Art. 54 | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `previgente_apprenticeship_rules`: chiuso con una fonte
+    ??? note "Per i livelli 1A, 1B, 2, 3: artigiane gruppo 1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 70% del livello finale |
+        | 24 | 36 | 85% del livello finale |
+        | 36 | 48 | 90% del livello finale |
+        | 48 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/comunicazione-artigianato-confartigianato.md#voci-chiuse).
+    ??? note "Per i livelli 4, 5bis: artigiane gruppo 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 70% del livello finale |
+        | 24 | 36 | 85% del livello finale |
+        | 36 | 48 | 90% del livello finale |
+        | 48 | fine | 100% del livello finale |
 
-## Per saperne di più
+    ??? note "Per il livello 5bis: artigiane gruppo 2 figure 3 anni"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | fine | 90% del livello finale |
 
-- [Registro tecnico](register/comunicazione-artigianato-confartigianato.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 5: artigiane gruppo 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 70% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 5: artigiane gruppo 3 figure 2 anni"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 60% del livello finale |
+        | 6 | 12 | 80% del livello finale |
+        | 12 | 18 | 85% del livello finale |
+        | 18 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: impiegati amministrativi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 70% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+    ??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: pmi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+    ??? note "Per il livello 5: pmi figure 2 anni"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 60% del livello finale |
+        | 6 | 12 | 80% del livello finale |
+        | 12 | 18 | 85% del livello finale |
+        | 18 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 1A, 1B, 2, 3: artigiane gruppo 1 previgente 2018"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 36 | 85% del livello finale |
+        | 36 | 48 | 90% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 4, 5bis: artigiane gruppo 2 previgente 2018"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 36 | 85% del livello finale |
+        | 36 | 48 | 90% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 5bis: artigiane gruppo 2 figure 3 anni previgente 2018"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+    ??? note "Per il livello 5: artigiane gruppo 3 previgente 2018"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 5: artigiane gruppo 3 figure 2 anni previgente 2018"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 60% del livello finale |
+        | 6 | 12 | 80% del livello finale |
+        | 12 | 18 | 85% del livello finale |
+        | 18 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 1A, 1B, 2, 3, 4, 5bis, 5: impiegati amministrativi previgente 2018"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 60% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Verbale integrativo CNEL 25 novembre 2024 (CCNL Area Comunicazione), tabelle retributive imprese artigiane, firmato](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/198585), p. 2.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `previgente_apprenticeship_rules`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/comunicazione-artigianato-confartigianato.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/comunicazione-artigianato-confartigianato.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

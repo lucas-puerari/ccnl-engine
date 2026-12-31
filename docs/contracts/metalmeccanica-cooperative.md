@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -27,13 +27,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **D2** | 1.984,03 € | 2.023,71 € | 2.064,18 € | +40,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=D2&shown=1984.03+from+2026-06-01%3B+2023.71+from+2027-06-01%3B+2064.18+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **D1** | 1.789,14 € | 1.824,92 € | 1.861,42 € | +36,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+-+Cooperative&level=D1&shown=1789.14+from+2026-06-01%3B+1824.92+from+2027-06-01%3B+1861.42+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [metalmeccanica-cooperative: tabelle retributive (verbale-2026.pdf)](https://www.fiom-cgil.it/attachments/article/13099/verbale-di-incontro-23-giugno-2026-ipca-2025-cooperative-metalmeccaniche.pdf), p. 1.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -47,37 +45,33 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **B3** | 40,96 € | 1° giugno 2025 |
 | **A1** | 45,96 € | 1° giugno 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 85% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | 36 | 95% del livello finale |
-    | 36 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 30"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 85% del livello finale |
-    | 10 | 20 | 90% del livello finale |
-    | 20 | 30 | 95% del livello finale |
-    | 30 | fine | 100% del livello finale |
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 24"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 8 | 85% del livello finale |
-    | 8 | 16 | 90% del livello finale |
-    | 16 | 24 | 95% del livello finale |
-    | 24 | fine | 100% del livello finale |
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 5 anni | 21 |
+| Dopo 16 anni | 22 |
+| Dopo 22 anni | 25 |
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 29 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -299,13 +293,44 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 5 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 6 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `cooperative_inps_rates_unverified`: chiuso con una fonte
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 85% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | 36 | 95% del livello finale |
+        | 36 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/metalmeccanica-cooperative.md#voci-chiuse).
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 30"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 85% del livello finale |
+        | 10 | 20 | 90% del livello finale |
+        | 20 | 30 | 95% del livello finale |
+        | 30 | fine | 100% del livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 24"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 8 | 85% del livello finale |
+        | 8 | 16 | 90% del livello finale |
+        | 16 | 24 | 95% del livello finale |
+        | 24 | fine | 100% del livello finale |
 
-- [Registro tecnico](register/metalmeccanica-cooperative.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [metalmeccanica-cooperative: tabelle retributive (verbale-2026.pdf)](https://www.fiom-cgil.it/attachments/article/13099/verbale-di-incontro-23-giugno-2026-ipca-2025-cooperative-metalmeccaniche.pdf), p. 1.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `cooperative_inps_rates_unverified`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/metalmeccanica-cooperative.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/metalmeccanica-cooperative.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

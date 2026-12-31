@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 170.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° febbraio 2022 | Dal 1° novembre 2026 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -21,15 +21,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 938,41 € | 1.061,82 € | +123,41 € | 450,16 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=2&shown=938.41+from+2022-02-01%3B+1061.82+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
 | **1** | 788,61 € | 892,31 € | +103,70 € | 447,89 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+autoscuole%2C+scuole+nautiche+e+studi+di+consulenza+automobilistica&level=1&shown=788.61+from+2022-02-01%3B+892.31+from+2026-11-01&details=contract+page%2C+rules+2026.13) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)](https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf), p. 8.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -40,45 +38,28 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **2** | 14,46 € | 1° gennaio 2021 |
 | **1** | 12,39 € | 1° gennaio 2021 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 1: L1-autoscuole-24m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello 2: L2-autoscuole-36m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 3: L3-autoscuole-48m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 16 | 2 livelli sotto |
-    | 16 | 32 | un livello sotto |
-    | 32 | fine | come il livello finale |
+- Con la settimana di 6 giorni: 26 giorni.
 
-??? note "Per il livello 4: L4-autoscuole-48m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 16 | 2 livelli sotto |
-    | 16 | 32 | un livello sotto |
-    | 32 | fine | come il livello finale |
+In casi particolari i giorni possono essere diversi.
 
-??? note "Per il livello 5: L5-autoscuole-48m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 16 | 2 livelli sotto |
-    | 16 | 32 | un livello sotto |
-    | 32 | fine | come il livello finale |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 10 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -204,7 +185,47 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 33 c. 8 | calcolata |
     | Trattamento di fine rapporto | Art. 33 c. 8; art. 16 c. 1; art. 15 cc. 1 e 5 | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/autoscuole-unasca.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 1: L1-autoscuole-24m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+    ??? note "Per il livello 2: L2-autoscuole-36m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello 3: L3-autoscuole-48m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 16 | 2 livelli sotto |
+        | 16 | 32 | un livello sotto |
+        | 32 | fine | come il livello finale |
+
+    ??? note "Per il livello 4: L4-autoscuole-48m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 16 | 2 livelli sotto |
+        | 16 | 32 | un livello sotto |
+        | 32 | fine | come il livello finale |
+
+    ??? note "Per il livello 5: L5-autoscuole-48m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 16 | 2 livelli sotto |
+        | 16 | 32 | un livello sotto |
+        | 32 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 170.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo di rinnovo del CCNL Autoscuole 2024/2026, 18 novembre 2026, ratificata il 25 novembre 2026 (UNASCA)](https://www.unasca.it/PDF/ccnl/CCNL%20AUT-STU%20IPOTESI%20DI%20ACCORDO%2018-11-2026.pdf), p. 8.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/autoscuole-unasca.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

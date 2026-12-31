@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | S025 |
 | **Ultimo rinnovo** | 28 ottobre 2025 |
-| **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 11 su 112 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 165.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 16 novembre 2023 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -22,13 +21,35 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **SECONDA FASCIA** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Centrali+2022-2024+%E2%80%94+ARAN&level=SECONDA_FASCIA&shown=3616.60+from+2023-11-16%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **DIRIGENTE SANITARIO** | 3.616,60 € | 3.846,60 € | +230,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Dirigenza+Funzioni+Centrali+2022-2024+%E2%80%94+ARAN&level=DIRIGENTE_SANITARIO&shown=3616.60+from+2023-11-16%3B+3846.60+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [2025-10-28-ccnl-a-fc-2022-2024-pubblicazione-1-20vigente-pdf](https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf); [CCNL Area Funzioni Centrali 2022-2024](https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf), p. 44.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 26 |
+| Dopo 3 anni | 28 |
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2024.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 21 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -180,7 +201,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 63 cc. 1-2 | non ancora calcolata |
     | Trattamento di fine rapporto | Dichiarazione congiunta n. 10 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 165.
 
-- [Registro tecnico](register/dirigenza-funzioni-centrali-aran.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [2025-10-28-ccnl-a-fc-2022-2024-pubblicazione-1-20vigente-pdf](https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf); [CCNL Area Funzioni Centrali 2022-2024](https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf), p. 44.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/dirigenza-funzioni-centrali-aran.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

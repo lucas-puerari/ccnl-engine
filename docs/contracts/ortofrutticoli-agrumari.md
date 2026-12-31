@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2026 | Dal 1° agosto 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -27,13 +27,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **6** | 1.599,53 € | 1.659,53 € | +60,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=6&shown=1599.53+from+2026-06-01%3B+1659.53+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
 | **7** | 1.538,27 € | 1.595,97 € | +57,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ortofrutticoli+ed+Agrumari+%28Import-Export%29&level=7&shown=1538.27+from+2026-06-01%3B+1595.97+from+2027-08-01&details=contract+page%2C+rules+2024.1) |
 
-**Fonte dei minimi:** [CCNL per i dipendenti da aziende ortofrutticole ed agrumarie, rinnovo 19 luglio 2024 (testo FLAI-CGIL 2025)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf), p. 59.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 13.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -47,34 +45,26 @@ Uno scatto ogni 36 mesi, al massimo 13.
 | **6** | 25,20 € | 1° gennaio 2024 |
 | **7** | 25,20 € | 1° gennaio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 5, 4: professionalizzante meta"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
-    | 0 | fine | un livello sotto |
+## Ferie
 
-??? note "Per i livelli 3, 2, 1: professionalizzante 2 sotto"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 3, 2, 1: professionalizzante 1 sotto"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli 5, 4, 3, 2, 1: professionalizzante 0 sotto"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 21 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -247,14 +237,42 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 95 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 96 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `quas_contribution`: chiuso con una fonte
-- `apprenticeship_other_durations`: chiuso con una fonte
+    ??? note "Per i livelli 5, 4: professionalizzante meta"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
+        | 0 | fine | un livello sotto |
 
-[Note di chiusura nel registro tecnico](register/ortofrutticoli-agrumari.md#voci-chiuse).
+    ??? note "Per i livelli 3, 2, 1: professionalizzante 2 sotto"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
 
-## Per saperne di più
+    ??? note "Per i livelli 3, 2, 1: professionalizzante 1 sotto"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
 
-- [Registro tecnico](register/ortofrutticoli-agrumari.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 5, 4, 3, 2, 1: professionalizzante 0 sotto"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL per i dipendenti da aziende ortofrutticole ed agrumarie, rinnovo 19 luglio 2024 (testo FLAI-CGIL 2025)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf), p. 59.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `quas_contribution`: chiuso con una fonte
+    - `apprenticeship_other_durations`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/ortofrutticoli-agrumari.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/ortofrutticoli-agrumari.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

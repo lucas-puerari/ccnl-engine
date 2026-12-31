@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -34,15 +34,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **7** | 1.325,19 € | 1.381,39 € | 1.437,59 € | +56,20 € | 527,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=7&shown=1325.19+from+2026-01-01%3B+1381.39+from+2027-04-01%3B+1437.59+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **8** | 1.204,72 € | 1.255,81 € | 1.306,90 € | +51,09 € | 525,07 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+Piccola+e+Media+Industria+Alimentare+%28Unionalimentari-Confapi%29&level=8&shown=1204.72+from+2026-01-01%3B+1255.81+from+2027-04-01%3B+1306.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf), p. 145; [CCNL Alimentari PMI Unionalimentari Confapi, verbale di accordo di rinnovo 28 maggio 2025 (con rettifica 6 giugno 2025)](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-Unionalimentari-Confapi-Verbale-di-rettifica-28-06-25.pdf), p. 26.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -56,41 +54,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **7** | 24,59 € | 1° giugno 2025 |
 | **8** | 22,35 € | 1° giugno 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli P1, P2, P3A, P3B: bakery 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 21 | 2 livelli sotto |
-    | 21 | 32 | un livello sotto |
-    | 32 | fine | come il livello finale |
+## Ferie
 
-??? note "Per i livelli P1, P2, P3A, P3B: bakery 34"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 20 | 2 livelli sotto |
-    | 20 | 30 | un livello sotto |
-    | 30 | fine | come il livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello P4: bakery 28"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 17 | 2 livelli sotto |
-    | 17 | 25 | un livello sotto |
-    | 25 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per il livello P5: bakery 28 floor"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 17 | un livello sotto |
-    | 17 | 25 | un livello sotto |
-    | 25 | fine | come il livello finale |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -268,7 +251,43 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | art. 7, probation | calcolata |
     | Trattamento di fine rapporto (2 clausole) | art. 59 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/alimentari-pmi-unionalimentari.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli P1, P2, P3A, P3B: bakery 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 21 | 2 livelli sotto |
+        | 21 | 32 | un livello sotto |
+        | 32 | fine | come il livello finale |
+
+    ??? note "Per i livelli P1, P2, P3A, P3B: bakery 34"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 20 | 2 livelli sotto |
+        | 20 | 30 | un livello sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello P4: bakery 28"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 17 | 2 livelli sotto |
+        | 17 | 25 | un livello sotto |
+        | 25 | fine | come il livello finale |
+
+    ??? note "Per il livello P5: bakery 28 floor"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 17 | un livello sotto |
+        | 17 | 25 | un livello sotto |
+        | 25 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf), p. 145; [CCNL Alimentari PMI Unionalimentari Confapi, verbale di accordo di rinnovo 28 maggio 2025 (con rettifica 6 giugno 2025)](https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-Unionalimentari-Confapi-Verbale-di-rettifica-28-06-25.pdf), p. 26.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/alimentari-pmi-unionalimentari.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

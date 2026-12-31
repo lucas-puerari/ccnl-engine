@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 169.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° agosto 2025 | Dal 1° agosto 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -28,45 +28,30 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **2** | 1.751,40 € | 1.796,40 € | +45,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=2&shown=1751.40+from+2025-08-01%3B+1796.40+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.530,00 € | 1.557,00 € | +27,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+addetti+all%27industria+delle+calzature&level=1&shown=1530.00+from+2025-08-01%3B+1557.00+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [calzaturiero-assocalzaturifici: tabelle retributive (ccnl-2024-falc.pdf)](https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf), p. 144.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+20 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per i livelli 6, 7, 8: prof L6 L8"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 11 | 80% del livello finale |
-    | 11 | 22 | 90% del livello finale |
-    | 22 | fine | 100% del livello finale |
-
-??? note "Per i livelli 2, 2S, 3, 3S, 4, 5: prof L2 L5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | fine | 100% del livello finale |
-
-??? note "Per i livelli 6, 7, 8: prof L6 L8 obiettivo 1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 11 | 70% del livello finale |
-    | 11 | 22 | 80% del livello finale |
-    | 22 | fine | 90% del livello finale |
-
-??? note "Per i livelli 2, 2S, 3, 3S, 4, 5: prof L2 L5 obiettivo 1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | fine | 90% del livello finale |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 15 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -248,13 +233,48 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro a domicilio (2 clausole) | Art. 77 e | non ancora calcolata |
     | Lavoro a domicilio | Art. 77 f | calcolata, lettura da confermare |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `seniority_secondary_source`: chiuso con una fonte
+    ??? note "Per i livelli 6, 7, 8: prof L6 L8"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 11 | 80% del livello finale |
+        | 11 | 22 | 90% del livello finale |
+        | 22 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/calzaturiero-assocalzaturifici.md#voci-chiuse).
+    ??? note "Per i livelli 2, 2S, 3, 3S, 4, 5: prof L2 L5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | fine | 100% del livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli 6, 7, 8: prof L6 L8 obiettivo 1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 11 | 70% del livello finale |
+        | 11 | 22 | 80% del livello finale |
+        | 22 | fine | 90% del livello finale |
 
-- [Registro tecnico](register/calzaturiero-assocalzaturifici.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 2, 2S, 3, 3S, 4, 5: prof L2 L5 obiettivo 1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 169.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [calzaturiero-assocalzaturifici: tabelle retributive (ccnl-2024-falc.pdf)](https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf), p. 144.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `seniority_secondary_source`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/calzaturiero-assocalzaturifici.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/calzaturiero-assocalzaturifici.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

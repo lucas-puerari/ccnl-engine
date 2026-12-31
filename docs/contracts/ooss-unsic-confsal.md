@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 170.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -24,13 +24,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.735,04 € | 1.761,07 € | 1.787,48 € | +26,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoratori+Dipendenti+Organizzazioni+Sindacali+%28UNSIC%2FCONFSAL%29&level=5&shown=1735.04+from+2026-01-01%3B+1761.07+from+2027-01-01%3B+1787.48+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.588,78 € | 1.612,61 € | 1.636,80 € | +24,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoratori+Dipendenti+Organizzazioni+Sindacali+%28UNSIC%2FCONFSAL%29&level=6&shown=1588.78+from+2026-01-01%3B+1612.61+from+2027-01-01%3B+1636.80+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL OOSS UNSIC-CONFSAL, testo definitivo 26 marzo 2026, depositato al CNEL (V925)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762), p. 34.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -41,30 +39,26 @@ Uno scatto ogni 36 mesi, al massimo 5.
 | **5** | 17,35 € | 1° gennaio 2026 |
 | **6** | 15,89 € | 1° gennaio 2026 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 3: professionalizzante - dest livello 3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | fine | un livello sotto |
+## Ferie
 
-??? note "Per il livello 4: professionalizzante - dest livello 4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | fine | un livello sotto |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 5: professionalizzante - dest livello 5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 27 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -200,7 +194,32 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 72 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 72, IV | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/ooss-unsic-confsal.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 3: professionalizzante - dest livello 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | fine | un livello sotto |
+
+    ??? note "Per il livello 4: professionalizzante - dest livello 4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | fine | un livello sotto |
+
+    ??? note "Per il livello 5: professionalizzante - dest livello 5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 170.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL OOSS UNSIC-CONFSAL, testo definitivo 26 marzo 2026, depositato al CNEL (V925)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762), p. 34.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/ooss-unsic-confsal.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

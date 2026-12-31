@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2026 | Dal 1° maggio 2027 | Dal 1° maggio 2028 | Dal 1° novembre 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -28,13 +28,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **2** | 1.864,08 € | 1.908,53 € | 1.948,53 € | 1.966,31 € | +17,78 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Occhiali+e+Occhialeria+%E2%80%94+Industria+%28ANFAO%29&level=2&shown=1864.08+from+2026-10-01%3B+1908.53+from+2027-05-01%3B+1948.53+from+2028-05-01%3B+1966.31+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.622,04 € | 1.661,17 € | 1.696,38 € | 1.712,03 € | +15,65 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Occhiali+e+Occhialeria+%E2%80%94+Industria+%28ANFAO%29&level=1&shown=1622.04+from+2026-10-01%3B+1661.17+from+2027-05-01%3B+1696.38+from+2028-05-01%3B+1712.03+from+2028-11-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Ipotesi di accordo di rinnovo CCNL Occhiali e occhialeria 2026-2028, Belluno 30 gennaio 2026, All. 1 Tabelle retributive (scansione firmata, copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf), p. 30.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -49,26 +47,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **6** | 11,65 € | 1° maggio 2023 |
 | **Q** | 11,65 € | 1° maggio 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 3, 3S, 4, 4S, 5, 5S, 6, Q: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 20 | un livello sotto |
-    | 20 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello 2: professionalizzante 2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | un livello sotto |
-    | 6 | fine | come il livello finale |
+20 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 6 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -179,7 +177,28 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 99 | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Allegato 10, Art. 5 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/occhiali-occhialeria-industria.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 3, 3S, 4, 4S, 5, 5S, 6, Q: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
+
+    ??? note "Per il livello 2: professionalizzante 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | un livello sotto |
+        | 6 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo di rinnovo CCNL Occhiali e occhialeria 2026-2028, Belluno 30 gennaio 2026, All. 1 Tabelle retributive (scansione firmata, copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf), p. 30.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/occhiali-occhialeria-industria.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)
