@@ -2558,7 +2558,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2b283d2e7b571ba6bc18b90cae0291cd9a706708b98a3d3a84d32619a8143cc9",
+      "source_hash": "628b5a1fc77205cf43fed9bda4d7ababc33736e80e5403b89f310e33d801fecb",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/alimentari-pmi-unionalimentari.json.gz",
