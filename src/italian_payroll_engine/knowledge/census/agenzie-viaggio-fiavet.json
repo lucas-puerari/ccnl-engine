@@ -314,30 +314,36 @@
       "institute": "bilateral_funds",
       "variant": "contribution",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 22 comma 1"
       },
       "discriminant": "base salary plus contingency, fourteen instalments",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds",
       "calculation": "src/italian_payroll_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 0.20% employee and 0.20% employer contribution on pay plus contingency for 14 payments; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_bilateral_fund_each_side_contributes_two_per_thousand[ordinary]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_bilateral_fund_each_side_contributes_two_per_thousand[extra-month]"
+      ],
+      "remediation": "Apply 0.20% each to the bundled wage over fourteen payments when the bilateral contribution is remitted."
     },
     {
       "id": "bilateral_funds_nonpayment_edr",
       "institute": "bilateral_funds",
       "variant": "nonpayment_edr",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 22 comma 3"
       },
       "discriminant": "employer does not remit bilateral contributions",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds",
       "calculation": "src/italian_payroll_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay nonabsorbable 0.60% EDR for 14 payments upon nonpayment; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_omitted_bilateral_contribution_becomes_regular_pay[ordinary]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_omitted_bilateral_contribution_becomes_regular_pay[extra-month]"
+      ],
+      "remediation": "Replace a missed bilateral remittance with 0.60% non-absorbable ordinary pay on fourteen payments, including the TFR base."
     },
     {
       "id": "bilateral_income_support_pass_through_employer",
@@ -378,11 +384,13 @@
         "section": "Articolo 159"
       },
       "discriminant": "responsible_cashier",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].fixed_allowances",
       "calculation": "src/italian_payroll_engine: cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 5% minimum for responsible cashiers; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_cashier_allowance_only_uses_the_bundled_minimum"
+      ],
+      "remediation": "Use the cashier role only for continuous till or exchange duties with full shortage liability; apply 5% to the bundled minimum."
     },
     {
       "id": "company_supplement_provincial_existing",
@@ -507,11 +515,14 @@
         "section": "Articolo 140"
       },
       "discriminant": "quadri",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].fixed_allowances",
       "calculation": "src/italian_payroll_engine: function_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 75 A / EUR 70 B absorbable allowance; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_quadri_allowance_and_absorption_only_in_paid_months[qa]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_quadri_allowance_and_absorption_only_in_paid_months[qb]"
+      ],
+      "remediation": "Pay EUR 75 for QA and EUR 70 for QB, offset by individual pay only in the instalments in which that pay is due."
     },
     {
       "id": "gender_violence_leave_employer_extra_3_months",
@@ -553,15 +564,19 @@
       "institute": "health_fund",
       "variant": "fixed_term_opt_in",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 161 comma 7"
       },
       "discriminant": "fixed_term_opt_in",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds",
       "calculation": "src/italian_payroll_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement optional fixed-term enrollment and recovery of unworked-month dues; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_fixed_term_est_recovers_full_unworked_months[enrolled]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_fixed_term_est_recovers_full_unworked_months[no-request]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_fixed_term_est_recovers_full_unworked_months[exactly-three-months]"
+      ],
+      "remediation": "Enroll a requesting worker on a term over three months and recover the full contribution for remaining idle months at termination."
     },
     {
       "id": "health_fund_nonpayment_edr",

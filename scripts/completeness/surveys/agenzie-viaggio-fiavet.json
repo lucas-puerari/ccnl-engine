@@ -206,9 +206,9 @@
       "id": "bilateral_funds",
       "variant": "contribution",
       "clause": "Articolo 22 comma 1",
-      "text": 0,
+      "text": 1,
       "page": 15,
-      "quote": "la quota contrattuale di servizio per il relativo finanziamento è fissata nella misura globale dello 0,40 per cento di paga base e contingenza, per quattordici mensilità",
+      "quote": "lo 0,20 per cento a carico del lavoratore.",
       "requirement_ids": [
         "bilateral_funds_contribution"
       ]
@@ -217,9 +217,9 @@
       "id": "bilateral_funds",
       "variant": "nonpayment_edr",
       "clause": "Articolo 22 comma 3",
-      "text": 0,
+      "text": 1,
       "page": 15,
-      "quote": "l'azienda che omette il versamento delle suddette quote è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione, non assorbibile",
+      "quote": "assorbibile, di importo pari allo 0,60% di paga base e contingenza per 14 mensilità,",
       "requirement_ids": [
         "bilateral_funds_nonpayment_edr"
       ]
@@ -371,9 +371,9 @@
       "id": "health_fund",
       "variant": "fixed_term_opt_in",
       "clause": "Articolo 161 comma 7",
-      "text": 0,
-      "page": 63,
-      "quote": "È consentita l’iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi",
+      "text": 1,
+      "page": 32,
+      "quote": "determinato di durata iniziale superiore a tre mesi,",
       "requirement_ids": [
         "health_fund_fixed_term_opt_in"
       ]

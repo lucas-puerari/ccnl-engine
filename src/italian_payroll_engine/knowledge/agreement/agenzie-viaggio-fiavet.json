@@ -398,6 +398,33 @@
             ]
           },
           "first_only": true
+        },
+        "fixed_term_opt_in": {
+          "initial_months_over": 3,
+          "idle_months_charged": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+                "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+                "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+              },
+              "page": "29-30",
+              "section": "Art. 161 c. 7",
+              "quote": "assumendo a proprio carico l'intero onere relativo ai periodi dell'anno non lavorati ed autorizzando la trattenuta del relativo importo dalle competenze di fine"
+            },
+            "transformation": "A worker on an initial term over three months may opt in at hiring. Charge remaining uncovered months of the calendar year in the final run, on the full employer plus employee shares; do not charge months before enrolment.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-07-26"
+            }
+          }
         }
       },
       {
@@ -533,6 +560,70 @@
             "verified_at": "2026-12-19T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-fiavet-quadrifor"
+          }
+        }
+      },
+      {
+        "code": "ebnt",
+        "description": "Bilateral tourism fund service contribution",
+        "employer": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0.002"
+              }
+            ]
+          }
+        },
+        "employee": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0.002"
+              }
+            ]
+          }
+        },
+        "extra_months": true,
+        "alternative": {
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0.006"
+              }
+            ]
+          }
+        },
+        "alternative_extra_months": true,
+        "alternative_tfr": true,
+        "alternative_in_pay": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+              "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+              "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+            },
+            "page": "12",
+            "section": "Art. 22 cc. 1-4",
+            "quote": "lo 0,20 per cento a carico del datore di lavoro e lo 0,20 per cento a carico del lavoratore."
+          },
+          "transformation": "Each side pays 0.20% of the bundled minimum on 14 pays. If omitted, replace with non-absorbable 0.60% in wages on 14 pays. Include the amount in severance and in the hourly and daily pay chain as ordinary wages. Payment does not waive employer liability for fund benefits.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:37Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-26"
           }
         }
       }
@@ -1049,7 +1140,85 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "code": "IND_FUNZIONE_QUADRI",
+          "description": "Monthly executive function allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "75"
+              }
+            ]
+          },
+          "absorbed_by_individual_excess": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "56",
+              "section": "Art. 140",
+              "quote": "una indennità di funzione mensile, assorbibile fino a concorrenza dai trattamenti economici individuali comunque denominati riconosciuti aziendalmente"
+            },
+            "transformation": "Pay the fixed amount for the grade and absorb only against the individual elements actually paid in the same run. A 12-month individual payment does not absorb either extra month (worker-favourable).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1263,7 +1432,85 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "code": "IND_FUNZIONE_QUADRI",
+          "description": "Monthly executive function allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "70"
+              }
+            ]
+          },
+          "absorbed_by_individual_excess": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "56",
+              "section": "Art. 140",
+              "quote": "una indennità di funzione mensile, assorbibile fino a concorrenza dai trattamenti economici individuali comunque denominati riconosciuti aziendalmente"
+            },
+            "transformation": "Pay the fixed amount for the grade and absorb only against the individual elements actually paid in the same run. A 12-month individual payment does not absorb either extra month (worker-favourable).",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1477,7 +1724,48 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -1872,7 +2160,48 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2266,7 +2595,48 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -2660,7 +3030,48 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -3054,7 +3465,48 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -3448,7 +3900,48 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -3842,7 +4335,48 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -4237,7 +4771,48 @@
           }
         ]
       },
-      "fixed_allowances": [],
+      "fixed_allowances": [
+        {
+          "code": "IND_CASSA",
+          "description": "Continuous till duty with responsibility for shortages",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "valid_until": null,
+                "value": "0"
+              }
+            ]
+          },
+          "percentage_rate": "0.05",
+          "percentage_include_individual": false,
+          "role": "cassiere",
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "61-62",
+              "section": "Art. 159 c. 1",
+              "quote": "cinque per cento della paga base tabellare conglobata prevista per le rispettive qualifiche."
+            },
+            "transformation": "The employer uses the cashier role only for continuous till or currency-exchange work with full responsibility including shortfalls. Price only the bundled minimum, not other pay.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:09:37Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -4526,7 +5101,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "aeb0de7e2cb4bd73c5079e8608c40115b16694c740c79eba3019bc984d54d01f",
+    "source_hash": "4cfccc9233aab4f76e2e98aed2eb0603555838b88a61c4f7cce3a8fdd4096b6b",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
