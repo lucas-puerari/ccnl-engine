@@ -287,7 +287,7 @@ def test_the_notices_of_the_share_and_of_the_lodging() -> None:
     share, fringe = _issue(board, LOCAL_RULE_UNSTATED), _issue(board, LODGING_FRINGE)
 
     for notice in (share, fringe):
-        assert not notice.blocks
+        assert notice.blocks is False
         assert notice.status is CalculationStatus.PROVISIONAL
         assert notice.cause is IssueCause.CONDITION
         assert notice.capability == "board_price"
@@ -329,11 +329,14 @@ def test_a_ccnl_without_the_shares_or_a_run_without_pay_asks_for_the_value() -> 
             ),
         )
     event = BoardTakenEvent(_DAY, live_in="lodging", live_in_charged=True)
-    with pytest.raises(InvalidInputError, match="no live-in lodging"):
-        live_in_value(event, HourlyTerms())
     commercio = HourlyTerms(ccnl=load_ccnl("commercio-confcommercio"))
-    with pytest.raises(InvalidInputError, match="no pay to value"):
-        live_in_value(event, commercio)
+    for terms in (HourlyTerms(), commercio):
+        with pytest.raises(InvalidInputError) as caught:
+            live_in_value(event, terms)
+        assert (caught.value.field, caught.value.feature) == (
+            "BoardTakenEvent.live_in_value",
+            "board_price",
+        )
 
 
 @pytest.mark.parametrize("count", [0, 1, 2, 3])
@@ -444,5 +447,7 @@ def test_the_value_of_the_free_boards() -> None:
     )
     meals = BoardTakenEvent(_DAY, meals=2, meal_price=Decimal(5))
 
-    assert free_board_value((meals, "other"), terms) == 0
+    excluded = free_board_value((meals, "other"), terms)
+    assert excluded == Decimal(0)
+    assert isinstance(excluded, Decimal)
     assert free_board_value((meals, lodging, lodging), terms) == 300
