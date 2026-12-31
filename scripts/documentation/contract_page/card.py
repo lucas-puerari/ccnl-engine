@@ -61,7 +61,11 @@ def _facts(data: dict[str, Any], ccnl_id: str) -> list[str]:
 
 
 def _closed_limits(data: dict[str, Any], ccnl_id: str) -> list[str]:
-    """List closed contract limits and link to their closure notes."""
+    """List closed contract limits and link to their closure notes.
+
+    Returns:
+        The lines of the closed limits, empty without any.
+    """
     notes = data.get("coverage", {}).get("notes", [])
     limits = [note.get("limitation") or {} for note in notes]
     rows = [
