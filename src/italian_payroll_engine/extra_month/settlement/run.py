@@ -39,7 +39,7 @@ def run_settlement(
     fourteenth where the CCNL says so, and an unknown amount adds its
     missing-fact issue.  ``chains`` holds the pay of each settlement when
     a window is valued at other terms than the run (see
-    :func:`~italian_payroll_engine.period.context.request.window_terms.window_chains`).
+    :func:`~italian_payroll_engine.period.context.request.window_terms.services.window_chains`).
 
     Returns:
         The settlement of the run.

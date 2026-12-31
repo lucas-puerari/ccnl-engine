@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.default.fact.fixed_term import FIXED_TERM_DEFAULTS
+from italian_payroll_engine.default.fact.fixed_term.policies import FIXED_TERM_DEFAULTS
 from italian_payroll_engine.default.fact.pension_fund.policies import (
     PENSION_FUND_DEFAULTS,
 )
-from italian_payroll_engine.default.fact.state import STATE_DEFAULTS
+from italian_payroll_engine.default.fact.state.policies import STATE_DEFAULTS
 from italian_payroll_engine.default.models import (
     FactEnforcement,
     absence_is_fact,

@@ -44,9 +44,15 @@ from italian_payroll_engine.fund.solidarity.models import (
     with_solidarity_headcount,
     with_solidarity_tiers,
 )
-from italian_payroll_engine.period.context.agreement.elements import with_pay_elements
-from italian_payroll_engine.period.context.agreement.hire_day import from_the_hire_day
-from italian_payroll_engine.period.context.agreement.sector import with_employer_sector
+from italian_payroll_engine.period.context.agreement.elements.services import (
+    with_pay_elements,
+)
+from italian_payroll_engine.period.context.agreement.hire_day.rules import (
+    from_the_hire_day,
+)
+from italian_payroll_engine.period.context.agreement.sector.services import (
+    with_employer_sector,
+)
 from italian_payroll_engine.period.context.agreement.week.services import (
     with_role_hours,
     with_worker_week,

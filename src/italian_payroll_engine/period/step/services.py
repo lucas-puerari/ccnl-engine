@@ -65,7 +65,9 @@ from italian_payroll_engine.pension_fund.decision.services import (
     pension_unresolved,
 )
 from italian_payroll_engine.period.amount.services import _compute_amounts
-from italian_payroll_engine.period.context.request.window_terms import window_chains
+from italian_payroll_engine.period.context.request.window_terms.services import (
+    window_chains,
+)
 from italian_payroll_engine.period.context.year_end.services import (
     bank_pay_change,
     year_end_pay_change,

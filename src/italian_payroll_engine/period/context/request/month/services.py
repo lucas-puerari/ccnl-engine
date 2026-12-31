@@ -18,7 +18,10 @@ from italian_payroll_engine.compensation.duties.rules import terms_day, with_dut
 from italian_payroll_engine.employment.contract.types import Permanent
 from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.period.context.request.chain import base_chain, with_change
+from italian_payroll_engine.period.context.request.chain.services import (
+    base_chain,
+    with_change,
+)
 from italian_payroll_engine.period.context.request.month.seniority.rules import (
     stretch_seniorities,
 )

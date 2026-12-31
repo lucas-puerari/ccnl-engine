@@ -31,7 +31,9 @@ from italian_payroll_engine.contribution.rate.rules import resolve_rates
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.period.context.agreement.sector import with_employer_sector
+from italian_payroll_engine.period.context.agreement.sector.services import (
+    with_employer_sector,
+)
 from italian_payroll_engine.sector.loaders import load_year_rules
 from tests.knowledge.italian_payroll_engine.support import regular_period
 

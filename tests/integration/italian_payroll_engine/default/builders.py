@@ -73,7 +73,7 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from tests.integration.italian_payroll_engine.default.event.builders import (
     absence_cases,

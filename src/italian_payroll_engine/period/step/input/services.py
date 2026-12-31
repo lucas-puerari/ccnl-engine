@@ -54,8 +54,10 @@ from italian_payroll_engine.leave.services import leave_terms
 from italian_payroll_engine.pay_item.services import _hours_value
 from italian_payroll_engine.pension_fund.decision.services import pension_terms
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
-from italian_payroll_engine.period.step.input.projection import upcoming_adjustments
-from italian_payroll_engine.period.step.input.terms import (
+from italian_payroll_engine.period.step.input.projection.services import (
+    upcoming_adjustments,
+)
+from italian_payroll_engine.period.step.input.terms.services import (
     availability_terms,
     event_hourly_terms,
     presence_terms,
