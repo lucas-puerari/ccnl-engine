@@ -30,9 +30,13 @@ from italian_payroll_engine.termination.notice.protection.rules import (
     probation_role_unknown,
     protected_reading,
 )
-from italian_payroll_engine.termination.notice.worker import resignation_period
+from italian_payroll_engine.termination.notice.resignation.rules import (
+    resignation_period,
+)
 from italian_payroll_engine.types import present
-from tests.mutation.italian_payroll_engine.termination.notice.test_worker import _terms
+from tests.mutation.italian_payroll_engine.termination.notice.test_worker import (
+    _terms,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.termination.notice.models import NoticeRules

@@ -38,7 +38,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.employment.inputs import Contract
-    from italian_payroll_engine.employment.period.causes import NaspiCase
+    from italian_payroll_engine.employment.period.causes.types import NaspiCase
     from italian_payroll_engine.period.results import PeriodResult
     from italian_payroll_engine.sickness.models import SicknessEpisode
 

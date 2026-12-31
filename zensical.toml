@@ -132,7 +132,7 @@ nav = [
       { "italian_payroll_engine.events" = "api/events.md" },
       { "italian_payroll_engine.results" = "api/results.md" },
       { "italian_payroll_engine.catalog" = "api/catalog.md" },
-      { "italian_payroll_engine.repository" = "api/repository.md" },
+      { "italian_payroll_engine.repository.ports" = "api/repository.md" },
       { "Errori" = "api/errors.md" },
       { "Pacchetto dei dati" = "api/knowledge.md" },
     ]},

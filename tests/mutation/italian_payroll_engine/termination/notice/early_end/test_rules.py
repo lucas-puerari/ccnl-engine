@@ -23,7 +23,9 @@ from italian_payroll_engine.termination.notice.early_end.rules import (
     owed_period,
 )
 from italian_payroll_engine.termination.notice.inputs import NoticeIndemnityEvent
-from tests.mutation.italian_payroll_engine.termination.notice.test_worker import _terms
+from tests.mutation.italian_payroll_engine.termination.notice.test_worker import (
+    _terms,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.termination.notice.models import NoticeRules

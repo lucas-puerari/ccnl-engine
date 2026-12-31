@@ -21,7 +21,7 @@ from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = ["host_supplement"]

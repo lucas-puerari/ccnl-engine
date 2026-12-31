@@ -19,7 +19,7 @@ from italian_payroll_engine.absence.insured.parental.hourly.models import (
 )
 from italian_payroll_engine.absence.models import AbsenceRules
 from italian_payroll_engine.agreement.cohort.models import HireCohort
-from italian_payroll_engine.agreement.coverage.basis import CapabilityBasis
+from italian_payroll_engine.agreement.coverage.basis.models import CapabilityBasis
 from italian_payroll_engine.agreement.types import NoteKind
 from italian_payroll_engine.compensation.board.live_in.models import LiveInBoardShares
 from italian_payroll_engine.compensation.board.price.models import BoardPrices

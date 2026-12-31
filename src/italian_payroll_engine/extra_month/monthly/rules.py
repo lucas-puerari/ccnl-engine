@@ -11,7 +11,7 @@ import calendar
 from datetime import date
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.extra_month.days import absence_days
+from italian_payroll_engine.extra_month.days.rules import absence_days
 from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.monthly.inputs import MonthlyRateiEvent
 

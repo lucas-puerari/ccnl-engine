@@ -6,14 +6,16 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 
-from italian_payroll_engine.employment.period.causes import (
+from italian_payroll_engine.employment.period.causes.types import (
     _CASE_CAUSE,
     _JUST_CAUSE,
     DismissalGround,
     NaspiCase,
     TerminationCause,
 )
-from italian_payroll_engine.employment.period.collective import CollectiveDismissal
+from italian_payroll_engine.employment.period.collective.models import (
+    CollectiveDismissal,
+)
 from italian_payroll_engine.employment.period.rules import month_bounds
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.validators import (

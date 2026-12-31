@@ -42,7 +42,7 @@ from italian_payroll_engine.validators import (
     require_instances,
     require_int,
 )
-from italian_payroll_engine.year.competence.apprentice import employment_on
+from italian_payroll_engine.year.competence.apprentice.rules import employment_on
 from italian_payroll_engine.year.competence.validators import run_key, runs_keyed
 
 if TYPE_CHECKING:
@@ -234,7 +234,7 @@ class CompetenceYearPlan:
         """Return the employment of ``run`` paid on ``paid_on``.
 
         Returns:
-            :func:`~italian_payroll_engine.year.competence.apprentice.employment_on`.
+            :func:`~italian_payroll_engine.year.competence.apprentice.rules.employment_on`.
         """
         return employment_on(self._timeline, run, paid_on, self.year)
 

@@ -16,7 +16,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.extra_month.balance.models import prior_weight
-from italian_payroll_engine.extra_month.leave_share import with_leave_share
+from italian_payroll_engine.extra_month.leave_share.rules import with_leave_share
 from italian_payroll_engine.extra_month.weight.rules import window_weight
 
 if TYPE_CHECKING:
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.employment.fact.inputs import WorkPattern
-    from italian_payroll_engine.extra_month.leave_share import LeaveShare
+    from italian_payroll_engine.extra_month.leave_share.rules import LeaveShare
     from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
     from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
     from italian_payroll_engine.period.requests import PeriodCalculationRequest

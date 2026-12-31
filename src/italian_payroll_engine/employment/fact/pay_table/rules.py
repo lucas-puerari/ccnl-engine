@@ -11,7 +11,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
-from italian_payroll_engine.employment.fact.subsector import SUBSECTOR_FACT
+from italian_payroll_engine.employment.fact.subsector.validators import SUBSECTOR_FACT
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext

@@ -20,7 +20,7 @@ from italian_payroll_engine.leave.models import (
     LeaveRules,
 )
 from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
-from italian_payroll_engine.leave.permit.ramp import NewHireRamp, RampStep
+from italian_payroll_engine.leave.permit.ramp.models import NewHireRamp, RampStep
 from italian_payroll_engine.leave.types import LeaveBucket, MonthCredit
 
 _RULES = LeaveRules(

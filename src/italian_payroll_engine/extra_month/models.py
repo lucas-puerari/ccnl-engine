@@ -36,7 +36,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.models import AccrualComparison
 from italian_payroll_engine.extra_month.cumulated.rules import cumulated_rateos
-from italian_payroll_engine.extra_month.days import (
+from italian_payroll_engine.extra_month.days.rules import (
     absence_days,
     twenty_sixths,
     week_days,

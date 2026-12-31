@@ -34,7 +34,7 @@ from italian_payroll_engine.pension_fund.enrolment.rules import (
     fund_of,
     in_force,
 )
-from italian_payroll_engine.pension_fund.fixed_base import fixed_level_base
+from italian_payroll_engine.pension_fund.fixed_base.rules import fixed_level_base
 from italian_payroll_engine.pension_fund.inputs import PENSION_FEATURE
 
 if TYPE_CHECKING:

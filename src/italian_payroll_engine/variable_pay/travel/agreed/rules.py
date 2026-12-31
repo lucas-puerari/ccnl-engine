@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.agreed.models import AgreedDiaria
 
 __all__ = [

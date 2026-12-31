@@ -10,7 +10,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.presence.rules import rates_of
-from italian_payroll_engine.employment.fact.roles import (
+from italian_payroll_engine.employment.fact.roles.validators import (
     roles_issue,
     uncommon_role_issue,
 )

@@ -12,7 +12,8 @@ owe nothing.
 
 The pay left is the months and days from the day after the end to the term,
 a day a thirtieth of a month, as the indemnity of a notice not given counts
-a band of months and days (:func:`~italian_payroll_engine.termination.notice.workdays.
+a band of months and days
+(:func:`~italian_payroll_engine.termination.notice.workdays.rules.
 band_months`).  Art. 96 reads "la metà della retribuzione che essi avrebbero
 dovuto percepire per effetto del contratto a termine": the pay the closure
 takes away, the one left to the term, as art. 97 counts it.  Half of the
@@ -26,7 +27,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.employment.period.causes import (
+from italian_payroll_engine.employment.period.causes.types import (
     DismissalGround,
     TerminationCause,
 )

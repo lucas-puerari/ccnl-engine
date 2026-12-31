@@ -7,10 +7,12 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.assurance.policies import EngineMode
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.year.payment.order import validate_competence_order
 from italian_payroll_engine.year.payment.sequence.services import (
     Engine,
     compute_payments,
+)
+from italian_payroll_engine.year.payment.sequence.validators import (
+    validate_competence_order,
 )
 from italian_payroll_engine.year.payment.services import (
     check_opening,

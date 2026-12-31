@@ -38,7 +38,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.fund.health.default import CAPABILITY
+from italian_payroll_engine.fund.health.default.policies import CAPABILITY
 from italian_payroll_engine.fund.health.enrolment.rules import (
     enrolment_fee,
     first_enrolment_notice,

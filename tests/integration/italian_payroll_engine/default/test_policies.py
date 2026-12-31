@@ -179,8 +179,8 @@ _NOT_EXERCISED: dict[str, str] = {
     "Employment.weekly_shifts": (
         "read only by the Federmeccanica PAR hours of 18 and 21 weekly shifts, "
         "from 2027, which no registry pair reaches; tests/mutation/"
-        "italian_payroll_engine/"
-        "leave/permit/test_weekly_shifts.py exercises the stated and unknown fact"
+        "italian_payroll_engine/leave/permit/supplements/"
+        "test_weekly_shifts.py exercises the stated and unknown fact"
     ),
     "PensionFundEnrolment.extra_deduction": (
         "read only when the contributions of a run exceed the deduction cap "
@@ -330,7 +330,7 @@ _NOT_EXERCISED: dict[str, str] = {
     "EmployerProfile.fund_rates": (
         "read only for a fund the employer names and the CCNL prints no rate of "
         "(Commercio art. 259), which the cases do not run; tests/mutation/"
-        "italian_payroll_engine/fund/health/test_on_statement.py compares both"
+        "italian_payroll_engine/fund/health/default/test_on_statement.py compares both"
     ),
     "EmployerProfile.building_reduction": (
         "read only on a full-time operaio of a building firm, which the cases do "
@@ -403,7 +403,7 @@ _NOT_EXERCISED: dict[str, str] = {
         "a month with commissions of Commercio raises MissingRequiredFactError "
         "without it: no result to compare; "
         "tests/mutation/italian_payroll_engine/variable_pay/commission/"
-        "test_guarantee.py "
+        "guarantee/test_guarantee.py "
         "shows it"
     ),
     "PeriodFacts.contributable_hours": (
@@ -425,7 +425,8 @@ _NOT_EXERCISED: dict[str, str] = {
     "Apprentice.hired_on_unemployment_benefit": (
         "read only in the twelve months after a dated training track "
         "(Assofarm), which the cases do not run; "
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_benefit.py "
+        "tests/mutation/italian_payroll_engine/apprenticeship/"
+        "completion/test_benefit.py "
         "shows its "
         "blocker and both stated hires"
     ),
@@ -440,7 +441,7 @@ _NOT_EXERCISED: dict[str, str] = {
         "a CCNL paying the apprentices of the Objective 1 areas apart raises "
         "MissingRequiredFactError without it: no result to compare; "
         "tests/mutation/italian_payroll_engine/apprenticeship/"
-        "test_calzaturiero_objective_one.py shows it"
+        "area/test_calzaturiero_objective_one.py shows it"
     ),
     "Apprentice.hours": (
         "a first- or third-level apprentice raises MissingRequiredFactError "
@@ -510,7 +511,7 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
         "every CCNL whose notice is set by the weekly hours is domestic, and a "
         "domestic run without them raises MissingRequiredFactError before the "
         "notice asks; tests/mutation/italian_payroll_engine/termination/notice/"
-        "test_domestic.py exercises the notice question"
+        "band/test_domestic.py exercises the notice question"
     ),
     **dict.fromkeys(
         (

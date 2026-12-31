@@ -20,9 +20,11 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.types import TaxSector
-from italian_payroll_engine.contribution.cigo.activity import cigo_activity
+from italian_payroll_engine.contribution.cigo.activity.rules import cigo_activity
 from italian_payroll_engine.contribution.exemption.services import EXEMPTION_COMPONENT
-from italian_payroll_engine.contribution.exemption.social import SOCIAL_EMPLOYER
+from italian_payroll_engine.contribution.exemption.social.services import (
+    SOCIAL_EMPLOYER,
+)
 from italian_payroll_engine.contribution.results import ContributionComponent
 from italian_payroll_engine.decision.models import (
     CalculationDecision,

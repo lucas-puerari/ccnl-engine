@@ -15,7 +15,7 @@ from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.variable_pay.travel.replaced.rules import replaced_pay
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 _EVENT = TravelAllowanceEvent(

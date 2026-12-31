@@ -6,7 +6,7 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.seniority.maturation import next_january_months
+from italian_payroll_engine.seniority.maturation.rules import next_january_months
 from italian_payroll_engine.seniority.rules import (
     _resolve_seniority_count,
     _seniority_amount,

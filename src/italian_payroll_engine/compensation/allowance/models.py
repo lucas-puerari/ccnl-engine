@@ -150,7 +150,8 @@ class Allowance(BaseModel):
     ``in_kind=True``: a benefit in kind (board and lodging, domestico art. 36),
     unpaid on a regular run but in the TFR base, paid in cash in extra months.
     ``lodging`` marks an element of a service lodging
-    (:mod:`~italian_payroll_engine.employment.lodging.chain` keeps it by the lodging):
+    (:mod:`~italian_payroll_engine.employment.lodging.services` keeps it by
+    the lodging):
     the conventional TFR value of an element in kind (Portieri art. 134 c. 3:
     ``housing``, ``energy``, ``heating``), in the TFR base only and never
     paid in an extra month, or a cash substitute (``heating_substitute``,

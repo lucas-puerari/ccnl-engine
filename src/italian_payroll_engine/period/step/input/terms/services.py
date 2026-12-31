@@ -20,7 +20,7 @@ from italian_payroll_engine.period.context.agreement.category.services import (
 from italian_payroll_engine.period.context.agreement.services import load_contract
 from italian_payroll_engine.sickness.services import sickness_terms
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.working_time.availability.handlers import AvailabilityTerms
 from italian_payroll_engine.working_time.hourly.components.rules import (
     cash_pay,

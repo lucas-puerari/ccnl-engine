@@ -11,12 +11,12 @@ from pydantic import ValidationError
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
 from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
-from italian_payroll_engine.leave.accrual.patron import PatronDay
+from italian_payroll_engine.leave.accrual.patron.rules import PatronDay
 from italian_payroll_engine.leave.accrual.rules import accrue_month, month_service
 from italian_payroll_engine.leave.balance.models import LeaveAccount
 from italian_payroll_engine.leave.models import LeaveEntitlementTier, LeaveRules
 from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
-from italian_payroll_engine.leave.permit.ramp import NewHireRamp, RampStep
+from italian_payroll_engine.leave.permit.ramp.models import NewHireRamp, RampStep
 from italian_payroll_engine.leave.types import LeaveBucket, MonthCredit
 
 _ROL = PermitRules(

@@ -7,7 +7,7 @@ from dataclasses import replace
 from datetime import date, timedelta
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.apprenticeship.completion import training_end
+from italian_payroll_engine.apprenticeship.completion.rules import training_end
 from italian_payroll_engine.compensation.change.rules import (
     MonthSegment,
     blended_segments,

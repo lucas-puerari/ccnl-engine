@@ -24,7 +24,7 @@ from italian_payroll_engine.termination.notice.deferral.rules import (
     notice_spans,
 )
 from italian_payroll_engine.termination.notice.rules import notice_period
-from italian_payroll_engine.termination.notice.workdays import period_of
+from italian_payroll_engine.termination.notice.workdays.rules import period_of
 
 _WORK = load_ccnl("agenzie-viaggio-fiavet").work_rules
 assert _WORK is not None

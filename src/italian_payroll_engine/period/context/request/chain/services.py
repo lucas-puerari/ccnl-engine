@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.apprenticeship.dual.settlement import ratei_apprentice
+from italian_payroll_engine.apprenticeship.dual.settlement.rules import ratei_apprentice
 from italian_payroll_engine.compensation.allowance.duration.rules import (
     increase_monthly_duty,
 )
@@ -21,7 +21,7 @@ from italian_payroll_engine.compensation.entry.step.rules import step_started_on
 from italian_payroll_engine.compensation.payment_day.rules import service_pay_date
 from italian_payroll_engine.compensation.seasonal.rules import with_seasonal_supplement
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.employment.lodging.chain import with_lodging
+from italian_payroll_engine.employment.lodging.services import with_lodging
 from italian_payroll_engine.pay_item.services import _hours_value
 from italian_payroll_engine.pension_fund.conversion.services import (
     kept_seniority_months,
@@ -29,14 +29,14 @@ from italian_payroll_engine.pension_fund.conversion.services import (
 )
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.seniority.age.rules import age_rule, months_from_age
-from italian_payroll_engine.seniority.credit import credited_increment_months
+from italian_payroll_engine.seniority.credit.rules import credited_increment_months
 from italian_payroll_engine.seniority.freeze.rules import (
     freezes_at,
     freezes_of_hire,
     months_in_cohort,
     months_without_freeze,
 )
-from italian_payroll_engine.seniority.maturation import next_january_months
+from italian_payroll_engine.seniority.maturation.rules import next_january_months
 from italian_payroll_engine.seniority.promotion.rules import before_promotion
 from italian_payroll_engine.seniority.services import seniority_months_at
 from italian_payroll_engine.working_time.flat_pay.rules import job_shared

@@ -90,7 +90,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[4-impiegato-levels0]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[4-impiegato-levels0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },
@@ -107,7 +107,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[6-operaio-levels5]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_professional_progression_by_category[6-operaio-levels5]"
       ],
       "remediation": "Check Art. 24 permanent_operai_and_level_6 against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -124,7 +124,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[4-impiegato-levels3]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[4-impiegato-levels3]"
       ],
       "remediation": "Check Art. 24 seasonal_impiegati against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
     },
@@ -141,7 +141,7 @@
       "calculation": "apprenticeship",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[5-operaio-levels0]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/selection/test_coop_agricole_tracks.py::test_the_seasonal_cycles_pay_one_level_below_for_half[5-operaio-levels0]"
       ],
       "remediation": "Recheck the cited bundle values and collected test against the signed text."
     },

@@ -433,7 +433,7 @@
         "section": "Art. 24 XII"
       },
       "discriminant": "173.33 hourly divisor",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.hourly_divisor; src/italian_payroll_engine/leave/permit/monetised.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/aziende-termali-federterme.json#parameters.hourly_divisor; src/italian_payroll_engine/leave/permit/monetised/services.py",
       "calculation": "hourly_base",
       "state": "implemented",
       "scenarios": [

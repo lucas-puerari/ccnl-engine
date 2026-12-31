@@ -49,7 +49,7 @@ from italian_payroll_engine.working_time.travel.rules import (
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 
 __all__ = ["TravelAllowanceAssessment", "_handle_travel_allowance"]
 

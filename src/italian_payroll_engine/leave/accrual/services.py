@@ -23,7 +23,7 @@ from italian_payroll_engine.extra_month.injury.rules import late_injury_days
 from italian_payroll_engine.leave.accrual.abolished.rules import festivities_served
 from italian_payroll_engine.leave.accrual.absence.services import month_absences
 from italian_payroll_engine.leave.accrual.models import AccrualFacts
-from italian_payroll_engine.leave.accrual.patron import patron_permit_day
+from italian_payroll_engine.leave.accrual.patron.rules import patron_permit_day
 from italian_payroll_engine.leave.accrual.rules import month_service, worked_weeks
 from italian_payroll_engine.leave.accrual.sickness.months.rules import (
     sick_month_adjustment,

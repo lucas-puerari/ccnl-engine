@@ -8,10 +8,14 @@ from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from italian_payroll_engine.leave.permit.absorption import WeekAbsorption
-from italian_payroll_engine.leave.permit.ramp import NewHireRamp, RampStep, check_steps
+from italian_payroll_engine.leave.permit.absorption.models import WeekAbsorption
+from italian_payroll_engine.leave.permit.ramp.models import (
+    NewHireRamp,
+    RampStep,
+    check_steps,
+)
 from italian_payroll_engine.leave.permit.seniority.rules import SeniorityHours
-from italian_payroll_engine.leave.permit.supplements import (
+from italian_payroll_engine.leave.permit.supplements.models import (
     PermitExtraHours,
     PermitRaise,
 )

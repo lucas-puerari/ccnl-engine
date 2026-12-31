@@ -16,7 +16,7 @@ from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
-from italian_payroll_engine.termination.notice.selection import NOTICE
+from italian_payroll_engine.termination.notice.band.services import NOTICE
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import _EventHandlerCtx

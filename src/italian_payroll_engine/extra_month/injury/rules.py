@@ -15,7 +15,7 @@ from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from italian_payroll_engine.extra_month.days import absence_days
+from italian_payroll_engine.extra_month.days.rules import absence_days
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

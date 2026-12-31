@@ -32,7 +32,7 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.causes.types import NaspiCase
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.events import NoticeIndemnityEvent
 from italian_payroll_engine.inputs import (

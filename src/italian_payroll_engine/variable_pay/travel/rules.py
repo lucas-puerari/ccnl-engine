@@ -12,7 +12,7 @@ from italian_payroll_engine.variable_pay.travel.agreed.rules import agreed_claus
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["capped", "discounted_daily", "divided_band", "tfr_part"]

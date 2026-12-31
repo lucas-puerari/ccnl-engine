@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.causes.types import NaspiCase
 
 if TYPE_CHECKING:
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod

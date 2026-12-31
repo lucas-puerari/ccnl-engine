@@ -21,7 +21,7 @@ from italian_payroll_engine.employment.fact.inputs import (
     check_within_full_time,
 )
 from italian_payroll_engine.employment.inputs import Apprentice, FixedTerm, Permanent
-from italian_payroll_engine.employment.level_start import check_level_start
+from italian_payroll_engine.employment.level_start.validators import check_level_start
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
 from italian_payroll_engine.employment.rota.inputs import Rota
@@ -44,7 +44,7 @@ from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.inputs import SeniorityFact
 from italian_payroll_engine.severance.provision.models import TfrFundBalance
 from italian_payroll_engine.surtax.jurisdiction.types import check_surtax_codes
-from italian_payroll_engine.territorial.province import check_province_code
+from italian_payroll_engine.territorial.province.validators import check_province_code
 from italian_payroll_engine.validators import require_decimal, require_instances
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
 
@@ -59,7 +59,7 @@ if TYPE_CHECKING:
     )
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.event.facade import WorkEvent
-    from italian_payroll_engine.extra_month.days import PlanAccrualDays
+    from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
     from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
     from italian_payroll_engine.family.inputs import FamilyComposition
     from italian_payroll_engine.pension_fund.inputs import (

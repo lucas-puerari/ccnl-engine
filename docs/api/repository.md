@@ -1,4 +1,4 @@
-# italian_payroll_engine.repository
+# italian_payroll_engine.repository.ports
 
 Usa un `KnowledgeRepository` se devi aggiungere una variante CCNL o un anno assente dal bundle. `PayrollEngine` legge attraverso questo repository ogni CCNL, anno fiscale, tabella delle addizionali, catalogo delle funzioni e limite. Il pacchetto fornisce `BundledKnowledgeRepository`.
 
@@ -6,7 +6,7 @@ Crea di norma un repository che estende quello incluso e modifica solo i metodi 
 
 ```python
 from italian_payroll_engine import PayrollEngine
-from italian_payroll_engine.repository import BundledKnowledgeRepository, YearRules
+from italian_payroll_engine.repository.ports import BundledKnowledgeRepository, YearRules
 
 
 class WithMyYear(BundledKnowledgeRepository):
@@ -19,24 +19,24 @@ engine = PayrollEngine(repository=WithMyYear())
 
 Ogni servizio riceve il repository passato al motore. Nessuno ripiega sui dati inclusi: un'esecuzione non mescola due fonti. I modelli restituiti sono immutabili; crea una variante con `model_copy(update=...)`.
 
-::: italian_payroll_engine.repository.KnowledgeRepository
+::: italian_payroll_engine.repository.ports.KnowledgeRepository
 
-::: italian_payroll_engine.repository.BundledKnowledgeRepository
+::: italian_payroll_engine.repository.ports.BundledKnowledgeRepository
 
-::: italian_payroll_engine.repository.PolicyResolver
+::: italian_payroll_engine.repository.ports.PolicyResolver
 
-::: italian_payroll_engine.repository.bundled_policies
+::: italian_payroll_engine.repository.ports.bundled_policies
 
-::: italian_payroll_engine.repository.CCNL
+::: italian_payroll_engine.repository.ports.CCNL
 
-::: italian_payroll_engine.repository.YearRules
+::: italian_payroll_engine.repository.ports.YearRules
 
-::: italian_payroll_engine.repository.SurtaxRules
+::: italian_payroll_engine.repository.ports.SurtaxRules
 
-::: italian_payroll_engine.repository.VariablePayRules
+::: italian_payroll_engine.repository.ports.VariablePayRules
 
-::: italian_payroll_engine.repository.FamilyDeductionRules
+::: italian_payroll_engine.repository.ports.FamilyDeductionRules
 
-::: italian_payroll_engine.repository.InpsSickPayRates
+::: italian_payroll_engine.repository.ports.InpsSickPayRates
 
-::: italian_payroll_engine.repository.InsuredAbsenceRates
+::: italian_payroll_engine.repository.ports.InsuredAbsenceRates

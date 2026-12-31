@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.proration.hourly.rules import hourly_ratio
-from italian_payroll_engine.variable_pay.commission.guarantee import (
+from italian_payroll_engine.variable_pay.commission.guarantee.services import (
     with_commission_guarantee,
 )
 from italian_payroll_engine.variable_pay.commission.rules import paid_absence_commission

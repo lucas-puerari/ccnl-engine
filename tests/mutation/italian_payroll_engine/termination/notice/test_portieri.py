@@ -11,7 +11,7 @@ from datetime import date
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.employment.period.causes import DismissalGround
+from italian_payroll_engine.employment.period.causes.types import DismissalGround
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION

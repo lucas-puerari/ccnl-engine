@@ -13,7 +13,7 @@ import pytest
 from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipUnderClassification,
 )
-from italian_payroll_engine.apprenticeship.period import period_index
+from italian_payroll_engine.apprenticeship.period.rules import period_index
 from italian_payroll_engine.apprenticeship.valuation.rules import valuation_issue
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.apprentice.inputs import (

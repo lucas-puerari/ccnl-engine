@@ -29,7 +29,7 @@ from italian_payroll_engine.inputs import (
     stored_state_from_json,
     stored_state_to_json,
 )
-from italian_payroll_engine.repository import BundledKnowledgeRepository
+from italian_payroll_engine.repository.ports import BundledKnowledgeRepository
 from tests.knowledge.italian_payroll_engine.period.builders import (
     competence_year,
     regular_run,

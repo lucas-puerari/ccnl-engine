@@ -16,7 +16,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.renewal_minimum.services import renewal_minimum
-from italian_payroll_engine.fund.health.run import run_funds
+from italian_payroll_engine.fund.health.run.services import run_funds
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.run.models import RunKind
 
