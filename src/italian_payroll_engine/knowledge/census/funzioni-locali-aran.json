@@ -15,7 +15,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/cashout_basis from Art. 28(18) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Price eligible residual days by vintage at one twenty-sixth of individual monthly pay, excluding the separate compartment allowance."
     },
     {
       "id": "annual_leave_donated",
@@ -30,7 +30,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/donated from Art. 31(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Transfer authorised days between donor and recipient balances without cash; protect the donor's twenty or twenty-four statutory days."
     },
     {
       "id": "annual_leave_first_three_years",
@@ -41,26 +41,34 @@
         "section": "Art. 28(4)"
       },
       "discriminant": "first_three_years",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
-      "calculation": "Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "rule": "2022-2024 Art. 28(4-5), PDF p. 39: 26/30 days below three years of recognised public service. The tier ends on 1 January 2027 under 2025-2027 Art. 30(18), PDF p. 41.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_annual_entitlement_uses_recognised_public_service[five-entry]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_annual_entitlement_uses_recognised_public_service[six-entry]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_2027_removes_entry_reduction[five]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_2027_removes_entry_reduction[six]"
+      ],
+      "remediation": "Use recognised public service rather than hire date alone, and stop applying the two-day entry reduction in January 2027."
     },
     {
       "id": "annual_leave_five_day",
       "institute": "annual_leave",
       "variant": "five_day",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 28(2)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 30(2), PDF p. 39; previously 2022-2024 Art. 28(2), PDF p. 39"
       },
       "discriminant": "five_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 28 working days (five-day schedule); collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_annual_entitlement_uses_recognised_public_service[five-established]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_2027_removes_entry_reduction[five]"
+      ],
+      "remediation": "Credit one twelfth of the standard 28 working days for a qualifying month on a five-day week."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -71,11 +79,14 @@
         "section": "Art. 52(1)(a)"
       },
       "discriminant": "fixed_term",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day annual entitlement prorated by service in src/italian_payroll_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/fixed_term; 28/26-day annual entitlement prorated by service in src/italian_payroll_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 52(1)(a), PDF p. 71: credit the service proportion against the recognised-service annual entitlement. From January 2027 apply the current entitlement instead of the displaced entry reduction.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_first_fixed_term_credits_only_the_served_month[16-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_first_fixed_term_credits_only_the_served_month[15-days]"
+      ],
+      "remediation": "Credit a fixed-term month only if enough days were served, applying public-service history to choose the annual entitlement."
     },
     {
       "id": "annual_leave_four_day_week",
@@ -116,11 +127,13 @@
         "section": "Art. 55(9)"
       },
       "discriminant": "part_time_horizontal",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Five-day leave days remain 26/28; part-time hours are scaled in src/italian_payroll_engine/leave/accrual/rules.py; test horizontal part-time day count",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/part_time_horizontal; Five-day leave days remain 26/28; part-time hours are scaled in src/italian_payroll_engine/leave/accrual/rules.py; test horizontal part-time day count. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 55(9)(a), PDF p. 77: keep the full-time number of days on a horizontal schedule and price the shorter day of work.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_part_time_leave_counts_working_days[horizontal]"
+      ],
+      "remediation": "Keep the number of ferie days unchanged when the worker still works the full roster of weekdays on shorter shifts."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -131,11 +144,13 @@
         "section": "Art. 55(9-bis)(a)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/part_time_vertical identified (checked Art. 55(9-bis)(a)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model annual_leave/part_time_vertical from Art. 55(9-bis)(a) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 55(9-bis)(a), PDF p. 78: use the share of theoretical days via vertical_week_prorated for a regular weekly roster. Declare nonuniform annual schedules separately.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_part_time_leave_counts_working_days[vertical]"
+      ],
+      "remediation": "Scale by theoretical days and request the actual annual ratio when the worker does not have a repeating weekly pattern."
     },
     {
       "id": "annual_leave_prior_allowance_3_euro",
@@ -150,22 +165,25 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/prior_allowance_3_euro from Art. 30(1-bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "From January 2027 divide the prior calendar year's three eligible allowances by 312, then pay the result per leave day only at EUR 3 or above."
     },
     {
       "id": "annual_leave_six_day",
       "institute": "annual_leave",
       "variant": "six_day",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 28(3)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 30(3), PDF p. 39; previously 2022-2024 Art. 28(3), PDF p. 39"
       },
       "discriminant": "six_day",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/six_day identified (checked Art. 28(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model annual_leave/six_day from Art. 28(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.leave_rules.week_days_annual_days gives 32 annual days with the earlier 30-day entry tier through December 2026.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_annual_entitlement_uses_recognised_public_service[six-established]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_2027_removes_entry_reduction[six]"
+      ],
+      "remediation": "Use the six-day workweek entitlement table instead of applying the five-day allowance to Saturday workers."
     },
     {
       "id": "annual_leave_suppressed_holidays",
@@ -180,22 +198,25 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/suppressed_holidays from Art. 28(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Keep four replacement rest days in a distinct bucket and use the same eligible cashout basis as ferie for days still unspent."
     },
     {
       "id": "annual_leave_termination_proration",
       "institute": "annual_leave",
       "variant": "termination_proration",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 28(7)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 30(5), PDF p. 40; previously 2022-2024 Art. 28(7), PDF p. 40"
       },
       "discriminant": "termination_proration",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day entitlement and leave accrual path exist; test actual termination-year proportion",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/termination_proration; 28/26-day entitlement and leave accrual path exist; test actual termination-year proportion. Verify the complete text conditions, not just the stored rate."
+      "rule": "work_rules.leave_rules.ferie_accrual credits one twelfth in the exit month only after more than fifteen calendar days served.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_termination_month_requires_strictly_more_than_fifteen_days[15-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_termination_month_requires_strictly_more_than_fifteen_days[16-days]"
+      ],
+      "remediation": "Exclude a final month with exactly fifteen days served but credit the whole monthly twelfth if sixteen were served."
     },
     {
       "id": "annual_leave_unused_exit",
@@ -210,7 +231,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/unused_exit from Art. 28(11) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Require an employer declaration of legally eligible unused days at exit before paying the applicable vintage of the leave balance."
     },
     {
       "id": "base_salary_2024_levels",

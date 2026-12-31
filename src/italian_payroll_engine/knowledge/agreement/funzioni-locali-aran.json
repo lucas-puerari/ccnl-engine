@@ -1362,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "615ed26bd9ee8a32710e95281d3a459f3b93fa25bb032540e09a3c1c6df28c8f",
+    "source_hash": "c3be38802a1aef5c780ca8ccda5325d6671d472b12685f1872c1290e9aec9327",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1971,15 +1971,83 @@
       "entitlement_tiers": [
         {
           "service_months_min": 0,
-          "annual_days": "26"
+          "annual_days": "26",
+          "valid_until": "2027-01-01"
         },
         {
           "service_months_min": 36,
           "annual_days": "28"
         }
       ],
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "32",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "30",
+              "valid_until": "2027-01-01"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "32"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23"
+              },
+              "page": "39",
+              "section": "Art. 28 cc. 3-5",
+              "quote": "periodo di ferie è di 32 giorni"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:51:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-24"
+            },
+            "note": "Art. 30 c. 3 of 2025-2027 keeps the six-day entitlement; c. 18 replaces Art. 28 on 1 January 2027 and no longer sets a reduced new-hire tier. PDF pp. 39, 41."
+          }
+        }
+      ],
+      "vertical_week_prorated": true,
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-fl-2025-2027",
+              "title": "CCNL Comparto Funzioni Locali 2025-2027",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+              "published_on": "2026-10-28"
+            },
+            "page": "40",
+            "section": "Art. 30 c. 5",
+            "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2027-01-01"
+          },
+          "note": "Same rule in 2022-2024 Art. 28 c. 7, PDF p. 40. Art. 52 c. 1(a), PDF p. 71, applies service proration to fixed terms. Art. 55 c. 9 keeps the full number of days for horizontal part time; c. 9-bis scales vertical leave by theoretical days (PDF pp. 77-78). A regular weekly pattern gives that share; a varying annual pattern needs an employer reconciliation."
+        }
+      },
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-funzioni-locali-2022-2024",
@@ -1995,15 +2063,12 @@
         },
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:35:16Z",
-          "verification_status": "verified",
-          "effective_from": "2026-02-23",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-12T08:35:16Z",
-          "review_id": "2026-10-12-ai"
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:51:21Z",
+          "verification_status": "unverified",
+          "effective_from": "2026-02-24"
         },
-        "transformation": "28 days on a five-day week (c. 2); 26 for a worker hired for the first time in a public administration, for the first three years of service (cc. 4-5). The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
+        "transformation": "28 days on a five-day week, 26 for the first three years of recognised public service through December 2026. State seniority including earlier public service at any administration. The 2025-2027 Art. 30 cc. 2-3, 18 (PDF pp. 39 and 41) replaces Art. 28 on 1 January 2027 and does not keep a lower entry tier. Art. 52 c. 1(a) still points to the displaced tier for fixed terms; from January 2027 apply the current entitlement to both contract types in the worker's favour. The difference is two days per year, worth EUR 158.14 at the 2027 Istruttore tabellare over 26, without assuming entitlement to cashout."
       }
     },
     "sickness_rules": {

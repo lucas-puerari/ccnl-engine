@@ -57,8 +57,8 @@
     {
       "id": "annual_leave",
       "variant": "five_day",
-      "clause": "Art. 28(2)",
-      "text": 0,
+      "clause": "Art. 30(2)",
+      "text": 2,
       "page": 39,
       "quote": "la durata\ndelle ferie è di 28 giorni lavorativi",
       "requirement_ids": [
@@ -134,8 +134,8 @@
     {
       "id": "annual_leave",
       "variant": "six_day",
-      "clause": "Art. 28(3)",
-      "text": 0,
+      "clause": "Art. 30(3)",
+      "text": 2,
       "page": 39,
       "quote": "la durata del\nperiodo di ferie è di 32 giorni",
       "requirement_ids": [
@@ -1806,8 +1806,8 @@
     {
       "id": "annual_leave",
       "variant": "termination_proration",
-      "clause": "Art. 28(7)",
-      "text": 0,
+      "clause": "Art. 30(5)",
+      "text": 2,
       "page": 40,
       "quote": "Nell'anno di assunzione o di cessazione dal servizio la durata delle ferie è",
       "requirement_ids": [
