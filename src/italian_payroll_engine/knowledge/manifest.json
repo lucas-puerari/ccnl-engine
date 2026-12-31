@@ -1428,7 +1428,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/marittimi-industria-armatoriale",
       "ruleset_version": "2026.2",
-      "source_hash": "769099c8dc2bd64b0bc1b46b0460ce12d82155f18242c0ec843c229bffc68099",
+      "source_hash": "b370e4a983cfeba8ce6944595fd83efaae7b020ddf9d41ea88e12bb4900df63d",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/marittimi-industria-armatoriale.json.gz"
@@ -2210,7 +2210,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/turismo-federalberghi-alberghi-minori",
       "ruleset_version": "2026.2",
-      "source_hash": "db4bfd73a2dbd96a8dd30bde3fe18d81abf1e2ef5dbf6ecfb6f5231e14254722",
+      "source_hash": "c899d56823f781e35a4b03e7822ac7010a9acb9e5f6b5860354e1c37e94e26cf",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/turismo-federalberghi-alberghi-minori.json.gz"
