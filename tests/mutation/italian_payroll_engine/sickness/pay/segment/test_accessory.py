@@ -15,7 +15,11 @@ from italian_payroll_engine.sickness.day.rules import (
     _same_accessory_window,
 )
 from italian_payroll_engine.sickness.owed.rules import is_accessory
-from italian_payroll_engine.sickness.pay.segment.rules import _without_accessory
+from italian_payroll_engine.sickness.pay.segment.rules import (
+    _restored_accessory,
+    _short_accessory,
+    _without_accessory,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -265,6 +269,58 @@ def test_short_illness_gets_the_fixed_accessory_back(
 ) -> None:
     """After the first days a short illness keeps the fixed accessory pay."""
     assert _cut(_segment(**segment), _episode(), _rules(**rules)) == expected
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "limit", "amount"),
+    [(8, 9, 1, 0), (5, 6, 2, 0), (6, 8, 2, 10)],
+)
+def test_short_accessory_counts_the_weekdays_inclusive_of_both_ends(
+    start: int, end: int, limit: int, amount: int
+) -> None:
+    """Sunday-Monday has one weekday, Thursday-Friday two, Friday-Sunday one."""
+    episode = _episode(started_on=date(2026, 3, start), ended_on=date(2026, 3, end))
+    assert _short_accessory(
+        _segment(first_index=11), episode, _rules(workdays=limit), _QUOTA, _CHAIN, _UNIT
+    ) == Decimal(amount)
+
+
+def test_protected_individual_allowance_restores_only_the_named_accessory() -> None:
+    """The excluded €60 named individual allowance puts €10 back into top-up."""
+    chain = cast(
+        "MonthlyPayChain",
+        SimpleNamespace(
+            allowances=(
+                (_allowance("FIX", accessory=False, individual=True), Decimal(60)),
+                (_allowance("OTHER", accessory=False, individual=True), Decimal(300)),
+            )
+        ),
+    )
+    rules = _rules(excluded=("FIX", "OTHER"), individual_codes=("FIX",))
+    assert _restored_accessory(
+        _PAID, _segment(), _episode(serious_illness=True), rules, _QUOTA, chain, _UNIT
+    ) == (Decimal(100), Decimal(60), Decimal(20))
+
+
+def test_unprotected_individual_allowance_is_cut_when_named() -> None:
+    """The named €60 allowance cuts €10 from waiting pay, not the top-up."""
+    chain = cast(
+        "MonthlyPayChain",
+        SimpleNamespace(
+            allowances=(
+                (_allowance("FIX", accessory=False, individual=True), Decimal(60)),
+            )
+        ),
+    )
+    assert _without_accessory(
+        _PAID,
+        _segment(),
+        _episode(),
+        _rules(individual_codes=("FIX",)),
+        _QUOTA,
+        chain,
+        _UNIT,
+    ) == (Decimal(100), Decimal(50), Decimal(10))
 
 
 def test_tenth_day_is_still_cut_in_a_short_illness() -> None:

@@ -13,6 +13,7 @@ import pytest
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from italian_payroll_engine.sickness.pay.segment.rules import (
+    _gross_target,
     _grossed,
     _segment_pay,
 )
@@ -209,6 +210,59 @@ def test_the_inps_base_pays_the_days_inps_pays(
     )
 
     assert inps == share
+
+
+@pytest.mark.parametrize(
+    ("threshold", "rate", "gross"),
+    [(None, "1", True), (5, "1", False), (5, "0.80", True)],
+)
+def test_retroactive_full_pay_does_not_use_the_reduced_band_gross_target(
+    threshold: int | None, rate: str, gross: bool
+) -> None:
+    """The dated band remains gross unless retroactive full pay replaces it."""
+    band = SimpleNamespace(gross_basis=True, holds=lambda index: index == 4)
+    rules = cast(
+        "SickPayRules",
+        SimpleNamespace(
+            ccnl=SimpleNamespace(
+                holiday=None, day_bands=(band,), full_from_first_day_over=threshold
+            )
+        ),
+    )
+    segment = replace(
+        _segment(4, 4, SickDayKind.INDEMNIFIED), worker_rate=Decimal(rate)
+    )
+    assert _gross_target(segment, rules) is gross
+
+
+def test_holiday_top_up_uses_pre_reduction_insurer_share_without_rounding_credit() -> (
+    None
+):
+    """€20.01 advanced; €100 gross target less €50 before the loss gives €50."""
+    segment = replace(
+        _segment(4, 4, SickDayKind.INDEMNIFIED),
+        inps_rate=Decimal("0.20"),
+        worker_rate=Decimal("0.70"),
+        lost=Decimal("0.30"),
+    )
+    rules = cast(
+        "SickPayRules",
+        SimpleNamespace(
+            holidays=frozenset({segment.first}),
+            indemnity_additions=None,
+            ccnl=SimpleNamespace(
+                holiday=SimpleNamespace(gross_basis=True, rate=Decimal(1)),
+                employer_share=Decimal("0.25"),
+            ),
+        ),
+    )
+    assert _segment_pay(
+        segment,
+        Decimal(100),
+        (rules, SicknessTerms()),
+        excluded=False,
+        rounding=Decimal("0.01"),
+    ) == (Decimal("20.01"), Decimal(50), Decimal(0))
 
 
 @pytest.mark.parametrize(
