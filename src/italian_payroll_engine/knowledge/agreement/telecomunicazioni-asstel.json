@@ -2343,7 +2343,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "e76dc344b4042c151e24ba8b2223cdfc43f81e3d6e6527035db33cd5f67749ac",
+    "source_hash": "7ab6b87c5a2a2f8937a7647a1e29689534aa19d0158dec15bb766e9ad91fdce2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3658,6 +3658,31 @@
             },
             "transformation": "Count hospital and certified therapy dates toward the 60-day first allowance, illnesses over 15 consecutive days toward the separate 60-day allowance, and distinct dates toward the combined 90-day limit. Pay excluded dates at the full rate; do not change job protection. State ordinary and day-hospital stays as hospital_stays and certified therapy dates as excluded_comporto_days."
           }
+        },
+        "continuous_extension_days": 120,
+        "continuous_extension_gap_months": 2,
+        "certified_extension_days": 120,
+        "extension_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "96",
+            "section": "Art. 36(10)",
+            "quote": "pari a 120 giorni di calendario, al 50% della retribuzione."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
         }
       },
       "provenance": {

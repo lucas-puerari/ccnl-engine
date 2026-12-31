@@ -7038,7 +7038,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "7a3ee6209f09f4a727570e4952f9291e0642c9f44e0a78ac6b196177036f1a99",
+    "source_hash": "894885cb269cbce65201f3e3cf0b584bf841f7f79c12ec3f1163013bc7113775",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16254,7 +16254,34 @@
             "full_pay_days": 366,
             "comporto_days": 549
           }
-        ]
+        ],
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "certified_hospital": true,
+          "therapy_in_full": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "gu-2009-05-25-119-so-77-dpr-51-2009",
+                "title": "D.P.R. 16 aprile 2009 n. 51",
+                "kind": "associazione",
+                "url": "https://www.gazzettaufficiale.it/eli/gu/2009/05/25/119/so/77/sg/pdf",
+                "sha256": "778e13a8366ebc22c47690cb1caf9abb7ba09ef0d00488c2a40861fdfaf8e658",
+                "published_on": "2009-04-16"
+              },
+              "page": "20",
+              "section": "Art. 17",
+              "quote": "esclusi dal computo dei giorni di congedo straordinario"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Count stated certified life-saving dates (excluded_comporto_days) and qualifying stays (hospital_stays plus serious_illness true or certified_related_life_saving_therapy) as service at normal fixed pay, outside both economic and job-protection sickness counts. Declare only Art. 17 certified serious episodes/dates. Extraordinary leave is tracked by the administration, not independently accumulated by the engine; never enter these dates again as extraordinary leave or state actual-duty allowances or overtime for them."
+          }
+        }
       },
       "provenance": {
         "status": "verified",

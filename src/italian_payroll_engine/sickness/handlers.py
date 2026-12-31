@@ -60,6 +60,9 @@ from italian_payroll_engine.sickness.notice.rules import episode_terms
 from italian_payroll_engine.sickness.owed.rules import kept_share
 from italian_payroll_engine.sickness.pay.guarantee.rules import within_wage_guarantee
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay, episode_pay
+from italian_payroll_engine.sickness.pay.site_allowance.hospital import (
+    hospital_daily_allowance,
+)
 from italian_payroll_engine.sickness.short.rules import (
     short_notice,
     with_short_deduction,
@@ -122,7 +125,7 @@ def _item(
 
 
 def _postings(
-    pay: EpisodePay, ctx: _EventHandlerCtx
+    pay: EpisodePay, ctx: _EventHandlerCtx, allowance: Decimal = _ZERO
 ) -> tuple[list[PayItem], list[PostingIntent], tuple[Decimal, Decimal, Decimal]]:
     """Return the items, intents and base deltas of the episode amounts.
 
@@ -139,6 +142,7 @@ def _postings(
         (f"{evt}_inps", pay.inps, indemnity, indemnified),
         (f"{evt}_intg", pay.integration, sickness, indemnified),
         (f"{evt}_crnz", pay.carenza, sickness, carenza),
+        (f"{evt}_daily_allowance", allowance, sickness, _ZERO),
     )
     items: list[PayItem] = []
     intents: list[PostingIntent] = []
@@ -286,7 +290,9 @@ def _handle_sickness_episode(
     )
     if pay is None:
         return effect
-    effect.items, effect.intents, deltas = _postings(pay, ctx)
+    effect.items, effect.intents, deltas = _postings(
+        pay, ctx, hospital_daily_allowance(event, pay, terms)
+    )
     adjustment = carenza_adjustment(event, terms)
     if adjustment is not None:
         amount, units, decision = adjustment

@@ -176,7 +176,11 @@ def _calculated(
     paid_gross: Decimal,
     inps_base: Decimal,
 ) -> Decimal | None:
-    """Price the agreement's base, or leave a delegation-only amount unknown."""
+    """Price the agreement's base.
+
+    Returns:
+        Rounded dues, or ``None`` for an unstated delegation-only amount.
+    """
     day = ctx.contract.tctx.competence
     if dues.inps_rates:
         sector = ctx.request.employer.subsector or ""
@@ -197,7 +201,11 @@ def _calculated(
 def _paid_components(
     ctx: RunContext, dues: UnionDues, items: tuple[PayItem, ...]
 ) -> Decimal:
-    """Sum the eligible fixed components and any seniority increments."""
+    """Select fixed components and seniority eligible under the agreement.
+
+    Returns:
+        Their combined paid amount.
+    """
     codes = frozenset(dues.allowances)
     if dues.excluded_roles and dues.excluded_roles.intersection(
         ctx.request.held_roles or ()

@@ -1615,11 +1615,13 @@
         "section": "Art. 55"
       },
       "discriminant": "hospital_restart",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules.cumulation",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the calendar-year full-pay cap while restarting at day 30; while room remains a EUR 100 day at 50% rises to EUR 100, but the same restart cannot create a ninth full-pay month."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules.cumulation.restart_provenance",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_cement_restart"
+      ],
+      "remediation": "Restart the economic progression only on day 30, after six calendar months without sickness, or 12 calendar months since full pay ended. Across all triggers cap full pay at 240 counted calendar days per calendar year; then apply the reduced band. Job protection retains its separate rolling count. Use existing reported stay and sickness history. The separate serious illness treatment is not part of this extraction."
     },
     {
       "id": "sickness_life_saving_comporto",
@@ -1675,11 +1677,13 @@
         "section": "Art. 55"
       },
       "discriminant": "restart_after_gap",
-      "rule": "ccnl/cemento-calce-gesso-industria:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add a shared calendar-year cap of eight full-pay months across the six-month well gap, day-30 hospital restart and 12-month-after-full-pay restart. An unconditional restart can overpay EUR 50 on a EUR 100 day at half pay after exhausting the annual cap."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules.cumulation.restart_provenance",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_cement_restart"
+      ],
+      "remediation": "Restart the economic progression only on day 30, after six calendar months without sickness, or 12 calendar months since full pay ended. Across all triggers cap full pay at 240 counted calendar days per calendar year; then apply the reduced band. Job protection retains its separate rolling count. Use existing reported stay and sickness history. The separate serious illness treatment is not part of this extraction."
     },
     {
       "id": "sickness_standard_payment",

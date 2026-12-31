@@ -1863,11 +1863,13 @@
         "section": "Art. 36"
       },
       "discriminant": "continuous_extra_120",
-      "rule": "ccnl/telecomunicazioni-asstel:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 10 p. 96 adds 120 days of paid retention for an uninterrupted illness or one return of at most two calendar months. Add this specific continuity predicate to prolonged comporto; the existing predicate also qualifies unrelated long illnesses and takes a fixed day count."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.extension_provenance",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension"
+      ],
+      "remediation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
     },
     {
       "id": "sickness_full_180_half_185",
@@ -1893,11 +1895,13 @@
         "section": "Art. 36"
       },
       "discriminant": "lifesaving_extra_120_half",
-      "rule": "ccnl/telecomunicazioni-asstel:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 10 p. 96 adds 120 days at half pay after the applicable retention limit for documented life-saving treatment. Add a qualifying extension after either ordinary or continuous-event comporto, without replacing the base limits."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.extension_provenance",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension"
+      ],
+      "remediation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
     },
     {
       "id": "sickness_long_episode_60_cap_90",

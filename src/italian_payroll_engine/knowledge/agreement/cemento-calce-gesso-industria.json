@@ -3896,7 +3896,7 @@
     "effective_from": "2024-12-31",
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
-    "source_hash": "750b6a5ddf56443910e59fe76457c905b1486489518418654e2998c457a9b9f1",
+    "source_hash": "42520e5e5e1a307766b537f33ffc2a3792f5f141ee465e872d175fb66809142b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4934,9 +4934,35 @@
                 "day_until": 361,
                 "integration_rate": "0.5"
               }
-            ]
+            ],
+            "annual_full_pay_days": 240
           }
-        ]
+        ],
+        "hospital_restart_day": 30,
+        "restart_after_well_months": 6,
+        "restart_after_full_pay_months": 12,
+        "restart_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cemento-calce-gesso-2025",
+              "title": "CCNL 8 maggio 2025, stampa gennaio 2026",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+              "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97",
+              "published_on": "2025-05-08"
+            },
+            "page": "151",
+            "section": "Art. 55",
+            "quote": "dal 30° giorno di ricovero ospedaliero"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Restart the economic progression only on day 30, after six calendar months without sickness, or 12 calendar months since full pay ended. Across all triggers cap full pay at 240 counted calendar days per calendar year; then apply the reduced band. Job protection retains its separate rolling count. Use existing reported stay and sickness history. The separate serious illness treatment is not part of this extraction."
+        }
       },
       "provenance": {
         "status": "verified",

@@ -897,6 +897,23 @@
       "remediation": "Implement 7 full-pay plus 7 three-quarter-pay days per contract month; collect test."
     },
     {
+      "id": "sickness_hospital_daily_allowance",
+      "institute": "sickness",
+      "variant": "hospital_daily_allowance",
+      "source": {
+        "document_id": "autostrade-2023-07-18",
+        "section": "Art. 82(23, 30–32)"
+      },
+      "discriminant": "eligible meal-replacement daily allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules.hospital_daily_allowance",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_motorway_allowance"
+      ],
+      "remediation": "Post the EUR 2.58 meal replacement separately for eligible daily-paid allowance recipients, declared by the canteen_replacement role, for absence workdays from hospital day six at full rate, then at 80% after discharge or for an ordinary illness from day 31. Other Art. 82 allowances require their distinct site or duty rates; hourly part-time eligibility, schedules beyond the declared week and travel overlaps require separate facts and are not presumed."
+    },
+    {
       "id": "sickness_part_time",
       "institute": "sickness",
       "variant": "part_time",
