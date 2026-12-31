@@ -117,7 +117,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [orafi-argentieri-industria-federorafi](../contracts/register/orafi-argentieri-industria-federorafi.md#prove) | draft | 12/100 | 88 requisiti, 83 esame | 0 | 3 |
 | [autostrade-trafori](../contracts/register/autostrade-trafori.md#prove) | draft | 6/76 | 70 requisiti, 71 esame, 1 limiti, 1 funzioni | 0 | 3 |
 | [lavanderie-industriali-assosistema](../contracts/register/lavanderie-industriali-assosistema.md#prove) | draft | 12/179 | 167 requisiti, 168 esame | 0 | 3 |
-| [metalmeccanica-cooperative](../contracts/register/metalmeccanica-cooperative.md#prove) | draft | 24/225 | 201 requisiti, 202 esame | 0 | 3 |
+| [metalmeccanica-cooperative](../contracts/register/metalmeccanica-cooperative.md#prove) | draft | 25/227 | 202 requisiti, 197 esame | 0 | 3 |
 | [radiotelevisive-radiofonico](../contracts/register/radiotelevisive-radiofonico.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
 | [radiotelevisive-televisivo](../contracts/register/radiotelevisive-televisivo.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
 | [materiali-costruzione-lapidei-confapi](../contracts/register/materiali-costruzione-lapidei-confapi.md#prove) | draft | 17/128 | 111 requisiti, 114 esame | 0 | 3 |

@@ -3,6 +3,23 @@
   "ccnl_id": "metalmeccanica-cooperative",
   "requirements": [
     {
+      "id": "absence_deduction_part_day",
+      "institute": "absence_deduction",
+      "variant": "part_day",
+      "source": {
+        "document_id": "cnel-242519-decoded.pdf",
+        "section": "Titolo IV art. 3"
+      },
+      "discriminant": "part_day",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_hourly_quota_and_day_gate"
+      ],
+      "remediation": "Verify the legal whole-day deduction separately from /173 hourly pay; no fixed daily source has been established."
+    },
+    {
       "id": "annual_leave_anzianita_5_16_22",
       "institute": "annual_leave",
       "variant": "anzianita_5_16_22",
@@ -1726,6 +1743,23 @@
       "remediation": "Implement personal_allowance/ad_personam from Sezione terza, art. 1 bis with applicable inputs and collect a variant-specific test."
     },
     {
+      "id": "piecework_national_floor",
+      "institute": "piecework",
+      "variant": "national_floor",
+      "source": {
+        "document_id": "cnel-242519-decoded.pdf",
+        "section": "Titolo IV art. 2"
+      },
+      "discriminant": "national_floor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.piecework",
+      "calculation": "piecework",
+      "state": "not_applicable",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_no_national_piecework_floor"
+      ],
+      "remediation": "No national minimum to pay; distinguish legacy steel and travel variants rather than importing a different agreement’s floor."
+    },
+    {
       "id": "piecework_siderurgia_fermata",
       "institute": "piecework",
       "variant": "siderurgia_fermata",
@@ -1738,7 +1772,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement piecework/siderurgia_fermata from Art. 8 1.B with applicable inputs and collect a variant-specific test."
+      "remediation": "Add the full ordinary realized hourly wage comparator, not just piecework profit, during weekly steel shutdowns and a non-cumulative overtime increase on qualifying additional hours. At EUR 14 ordinary versus EUR 12 base, eight hours require EUR 16 extra."
     },
     {
       "id": "piecework_siderurgia_interruzione_85",
@@ -1749,11 +1783,13 @@
         "section": "Art. 8 1.A"
       },
       "discriminant": "siderurgia_interruzione_85",
-      "rule": "ccnl/metalmeccanica-cooperative:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/siderurgia_interruzione_85 from Art. 8 1.A with applicable inputs and collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_steel_interruption"
+      ],
+      "remediation": "Caller attests work interrupted in the qualifying steel crew and current period average hourly profit; ordinary employees do not receive a national floor."
     },
     {
       "id": "piecework_siderurgia_sostituzione",
@@ -1764,11 +1800,13 @@
         "section": "Art. 10"
       },
       "discriminant": "siderurgia_sostituzione",
-      "rule": "ccnl/metalmeccanica-cooperative:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.subsector_rules.siderurgia.crew_cover",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/siderurgia_sostituzione from Art. 10 with applicable inputs and collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_steel_crew_cover"
+      ],
+      "remediation": "Caller ensures the case lasts only the original day and declares all eligible crew participants; payroll cannot infer absence or crew composition."
     },
     {
       "id": "piecework_trasferta",
@@ -1779,11 +1817,13 @@
         "section": "Art. 7"
       },
       "discriminant": "trasferta",
-      "rule": "ccnl/metalmeccanica-cooperative:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/trasferta from Art. 7 with applicable inputs and collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_travel_average"
+      ],
+      "remediation": "Caller separately declares prior-quarter hourly profit and travel hours worked at time rate; automatic linkage to the travel event is not available."
     },
     {
       "id": "seniority_cinque_bienni",
@@ -3413,11 +3453,13 @@
         "section": "Titolo VI, art. 1"
       },
       "discriminant": "integrazione_netto",
-      "rule": "ccnl/metalmeccanica-cooperative:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/integrazione_netto from Titolo VI, art. 1 with applicable inputs and collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_injury_waiting_and_net_target"
+      ],
+      "remediation": "Add company-site advance eligibility (and actual insurer reconciliation) without routing outside-site cases to payroll. Review the long protected case and exact seniority anniversary separately."
     },
     {
       "id": "workplace_injury_primo_giorno",
@@ -3428,11 +3470,13 @@
         "section": "Titolo VI, art. 1"
       },
       "discriminant": "primo_giorno",
-      "rule": "ccnl/metalmeccanica-cooperative:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanica-cooperative.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/primo_giorno from Titolo VI, art. 1 with applicable inputs and collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_injury_waiting_and_net_target"
+      ],
+      "remediation": "Verify full accident day stays in normal salary; exact nonstandard accident-day hours are a separate fact, not a second daily payment."
     },
     {
       "id": "workplace_injury_soccorso_oltre_orario",

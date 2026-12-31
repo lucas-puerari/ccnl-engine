@@ -136,7 +136,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 99 | C021 | [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | industria | 14.074 | 2026 | ✅ | — | 46 / 32 / 0 / 0 | 12 su 100 | 📝 |
 | 100 | I192 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | autostrade e trafori — addetti alle concessionarie autostradali | 13.687 | 2023 | ⚠️ | base_salary | 66 / 93 / 0 / 0 | 6 su 76 | 📝 |
 | 101 | D0L1 | [CCNL Lavanderie Industriali (Assosistema Confindustria)](lavanderie-industriali-assosistema.md) | lavanderie-industriali | 13.251 | 2026 | ✅ | — | 49 / 52 / 0 / 0 | 12 su 179 | 📝 |
-| 102 | C016 | [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | metalmeccanico cooperativo | 13.145 | 2025 | ✅ | — | 67 / 6 / 0 / 0 | 24 su 225 | 📝 |
+| 102 | C016 | [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | metalmeccanico cooperativo | 13.145 | 2025 | ✅ | — | 67 / 6 / 0 / 0 | 25 su 227 | 📝 |
 | 103 | G091 | [CCNL Radiotelevisivo — Settore Radiofonico](radiotelevisive-radiofonico.md) | radiotelevisione — settore radiofonico | 12.941 | 2026 | ✅ | — | 35 / 0 / 0 / 0 | da leggere | 📝 |
 | 104 | G091 | [CCNL Radiotelevisivo — Settore Televisivo Multimediale](radiotelevisive-televisivo.md) | radiotelevisione — settore televisivo multimediale | 12.941 | 2026 | ✅ | — | 52 / 1 / 0 / 0 | da leggere | 📝 |
 | 105 | F020 | [CCNL Materiali da Costruzione PMI — Lapidei (CONFAPI ANIEM)](materiali-costruzione-lapidei-confapi.md) | Industria materiali da costruzione — Lapidei piccola industria | 12.342 | 2026 | ✅ | — | 101 / 9 / 0 / 0 | 17 su 128 | 📝 |

@@ -8,7 +8,7 @@
 | **Codice CNEL** | C016 |
 | **Ultimo rinnovo** | 17 giugno 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 24 su 225 |
+| **Clausole con risposta** | 25 su 227 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -79,7 +79,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 28 clausole, 10 calcolate"
+??? note "Paga base: 29 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Sezione terza, art. 1 bis | non ancora calcolata |
@@ -103,10 +103,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Titolo III, art. 1 | non ancora calcolata |
     | Minimo tabellare | Titolo III, art. 3 | non ancora calcolata |
     | Minimo tabellare | Verbale 23 giugno 2026, tabella | calcolata, lettura da confermare |
-    | Retribuzione a cottimo | Art. 10 | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 7 | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 8 1.A | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 10 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Art. 7 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Art. 8 1.A | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 8 1.B | non ancora calcolata |
+    | Retribuzione a cottimo | Titolo IV art. 2 | non cambia la busta paga |
 
 ??? note "Scatti e premi di anzianità: 9 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -216,10 +217,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti (3 clausole) | Sezione seconda, art. 5 | non ancora calcolata |
     | Permessi sindacali retribuiti | Titolo V, art. 1 E | non ancora calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 11 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (3 clausole) | Titolo VI, art. 1 | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Titolo VI, art. 1 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Titolo VI, art. 1 | non ancora calcolata |
     | Malattia | Art. 4 B | non ancora calcolata |
     | Malattia (3 clausole) | Titolo VI, art. 2 | calcolata, lettura da confermare |
     | Malattia (4 clausole) | Titolo VI, art. 2 | non ancora calcolata |
@@ -268,10 +270,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Welfare aziendale (4 clausole) | Art. 17 | non ancora calcolata |
     | Welfare aziendale | Art. 17, dichiarazione | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 8 | non ancora calcolata |
+    | Trattenuta per assenza | Titolo IV art. 3 | non ancora calcolata |
     | Trattenute sindacali | Allegato 3 | non ancora calcolata |
     | Trattenute sindacali | Sezione seconda, art. 7 | non ancora calcolata |
     | Trattenute sulla retribuzione | Art. 1 | non ancora calcolata |
