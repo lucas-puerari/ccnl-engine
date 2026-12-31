@@ -1163,6 +1163,17 @@
       "requirement_ids": [
         "workplace_injury_full_pay"
       ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "contractual_week_quota",
+      "clause": "Art. 35(5), Art. 23(2)",
+      "text": 0,
+      "page": 118,
+      "quote": "lavoro diviso per il numero dei giorni lavorativi della settimana.",
+      "requirement_ids": [
+        "workplace_injury_contractual_week_quota"
+      ]
     }
   ],
   "exclusions": [

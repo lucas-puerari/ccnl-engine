@@ -1607,9 +1607,30 @@
       "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance"
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[five-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[six-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[unstated]"
       ],
-      "remediation": "Probation, stabilization and refusal remain open; the daily basis is treated separately."
+      "remediation": "Ordinary recognized injury paid on the dated Art. 35 quota. Probation, stabilization and refusal remain open."
+    },
+    {
+      "id": "workplace_injury_contractual_week_quota",
+      "institute": "workplace_injury",
+      "variant": "contractual_week_quota",
+      "source": {
+        "document_id": "ccnl-gas-acqua-2025",
+        "section": "Art. 35(5), Art. 23(2)"
+      },
+      "discriminant": "contractual_week_quota",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.absence_rules.weekly_daily_quota",
+      "calculation": "src/italian_payroll_engine/absence/weekly/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[five-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[six-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[unstated]"
+      ],
+      "remediation": "Used for insured absence. Art. 35(5) is a daily pay definition; no authority to post a general unpaid day was established."
     }
   ]
 }

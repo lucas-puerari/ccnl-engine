@@ -523,7 +523,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         }
       ],
       "provenance": {
@@ -734,7 +735,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         }
       ],
       "provenance": {
@@ -945,7 +947,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         }
       ],
       "provenance": {
@@ -1156,7 +1159,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         }
       ],
       "provenance": {
@@ -1367,7 +1371,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         }
       ],
       "provenance": {
@@ -1578,7 +1583,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         }
       ],
       "provenance": {
@@ -1789,7 +1795,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         }
       ],
       "provenance": {
@@ -2000,7 +2007,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         }
       ],
       "provenance": {
@@ -2211,7 +2219,8 @@
               "effective_from": "2020-01-01"
             }
           },
-          "apprenticeship_pct_relevant": true
+          "apprenticeship_pct_relevant": true,
+          "absence_relevant": false
         },
         {
           "code": "IND_FUN",
@@ -2391,7 +2400,7 @@
     "effective_from": "2022-10-01",
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
-    "source_hash": "f5b271152b2647458330f23a9d53f39461834e41f23d1ad934f1bd26d4000ec8",
+    "source_hash": "d029df522c2e9e2bc311d51e87d06e14774a809f80d1ab4ab34f6c138ba79f5a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3101,7 +3110,39 @@
             }
           }
         }
-      ]
+      ],
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2025-05-08",
+              "valid_until": "2026-01-01",
+              "value": "38.5"
+            },
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "38"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-gas-acqua-2025-integrale",
+              "title": "CCNL Gas-Acqua 8 maggio 2025, testo integrale",
+              "kind": "associazione",
+              "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+              "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292",
+              "published_on": "2025-05-08"
+            },
+            "page": "93",
+            "section": "Art. 23(2)",
+            "quote": "con decorrenza 1° gennaio 2026"
+          }
+        }
+      }
     },
     "absence_rules": {
       "daily_divisor_method": "by_26",
@@ -3121,8 +3162,9 @@
           "section": "Art. 35(5), with Art. 23(2), PDF pp. 92-93",
           "quote": "la retribuzione giornaliera si\n   ottiene moltiplicando la retribuzione oraria per il numero delle ore settimanali di\n   lavoro diviso per il numero dei giorni lavorativi della settimana."
         },
-        "transformation": "Hourly pay is monthly pay divided by 167. The contractual daily quota multiplies that by weekly hours divided by working days in the week. Art. 23(2) normally allows five or six days and reduces the average full-time week from 38.5 to 38 hours on 1 January 2026. A static by_hourly daily_hours would misprice one schedule or period. Keep the existing fallback unchanged and the unpaid-day rule derived pending a schedule-sensitive quota and second reading."
-      }
+        "transformation": "Monthly pay divided by 167, times dated full-time weekly hours divided by the working days of the week. Used for insured absence; the general unpaid-day posting remains derived."
+      },
+      "weekly_daily_quota": true
     },
     "leave_rules": {
       "default_annual_days": "22",
