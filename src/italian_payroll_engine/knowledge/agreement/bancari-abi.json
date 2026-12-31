@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "8b3d3d0417cc128d6e873f49a56e2eb142e6067a27d199e3b2bdc22c04d03afb",
+    "source_hash": "cc97e58d42637e21e7c57acf84ca7823b16d75f8d68be1ff340baa1fe051175c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -22254,9 +22254,10 @@
             },
             "transformation": "Select the preserved former second-area level-three daily rates by destination population. The caller declares the integration_2019 role; the separate stated pay element does not infer that role.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:00:00+01:00",
-              "verification_status": "unverified"
+              "method": "ai",
+              "extraction_timestamp": "2026-12-31T09:52:15+01:00",
+              "verification_status": "unverified",
+              "model": "gpt-6.2-sol"
             }
           }
         }
@@ -22366,13 +22367,14 @@
               },
               "page": "137-139",
               "section": "Annex 6, preserved by current art. 100 transition c. 5",
-              "quote": "con il minimo di 2 e con il"
+              "quote": "3ª e 2ª area professionale, 3°          2 mesi            trattamento     1/2 mensilità per ogni anno,"
             },
             "transformation": "The non-manual former second-area level-three cohort shares the third area's notice tables for incapacity, retirement, justified dismissal and death. Keep the actual unified-area wage and apply the caller's pension facts to the substituted table.",
             "extraction": {
-              "method": "manual",
-              "extraction_timestamp": "2026-12-31T12:00:00+01:00",
-              "verification_status": "unverified"
+              "method": "ai",
+              "extraction_timestamp": "2026-12-31T09:52:15+01:00",
+              "verification_status": "unverified",
+              "model": "gpt-6.2-sol"
             }
           }
         }
@@ -25186,9 +25188,10 @@
               },
               "transformation": "Apply the fund ceiling for the reference gross monthly pay band. Compare with the general (not weather) wage guarantee after its statutory reduction. Do not apply the emergency allowance reduction to the ordinary fund benefit.",
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-12-31T12:00:00+01:00",
-                "verification_status": "unverified"
+                "method": "ai",
+                "extraction_timestamp": "2026-12-31T09:52:15+01:00",
+                "verification_status": "unverified",
+                "model": "gpt-6.2-sol"
               }
             }
           }
@@ -25210,9 +25213,10 @@
           },
           "transformation": "Apply 60% to gross reference pay for the authorised lost hours, within the dated ceilings and subject to the more favourable general wage guarantee. The employer states contractual gross monthly and hourly reference pay from the last payslip and the hours of the month.",
           "extraction": {
-            "method": "manual",
-            "extraction_timestamp": "2026-12-31T12:00:00+01:00",
-            "verification_status": "unverified"
+            "method": "ai",
+            "extraction_timestamp": "2026-12-31T09:52:15+01:00",
+            "verification_status": "unverified",
+            "model": "gpt-6.2-sol"
           }
         }
       },
