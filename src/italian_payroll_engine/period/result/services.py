@@ -81,7 +81,7 @@ from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.personal_withholding.foreign.services import (
     foreign_salary_issue,
 )
-from italian_payroll_engine.provenance.statute.citations import income_tax_citation
+from italian_payroll_engine.provenance.statute.services import income_tax_citation
 from italian_payroll_engine.reconciliation.validators import check_period
 from italian_payroll_engine.seniority.promotion.services import seniority_issues
 from italian_payroll_engine.severance.revaluation.services import tfr_revaluation_issues

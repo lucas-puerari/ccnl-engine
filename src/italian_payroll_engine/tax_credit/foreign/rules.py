@@ -50,8 +50,8 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
-from italian_payroll_engine.provenance.statute.citations import income_tax_citation
 from italian_payroll_engine.provenance.statute.rules import INCOME_TAX_CODE_FROM
+from italian_payroll_engine.provenance.statute.services import income_tax_citation
 
 if TYPE_CHECKING:
     from italian_payroll_engine.irpef.net.rules import NetIrpef

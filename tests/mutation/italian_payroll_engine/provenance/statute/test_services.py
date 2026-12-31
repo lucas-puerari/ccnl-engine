@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from italian_payroll_engine.provenance.statute.citations import income_tax_citation
+from italian_payroll_engine.provenance.statute.services import income_tax_citation
 
 
 def test_legacy_citations_are_retained_before_2027() -> None:
