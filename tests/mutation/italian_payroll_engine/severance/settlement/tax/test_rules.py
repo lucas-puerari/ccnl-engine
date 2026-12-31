@@ -2,12 +2,23 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine.severance.loaders import load_tfr_settlement_rules
-from italian_payroll_engine.severance.settlement.tax.rules import cessation_deduction
+from italian_payroll_engine.severance.settlement.fund.services import _Fund
+from italian_payroll_engine.severance.settlement.gap.models import _NO_RULES
+from italian_payroll_engine.severance.settlement.tax.rules import (
+    _tax_gap,
+    cessation_deduction,
+)
+from italian_payroll_engine.termination.inputs import TerminationTFREvent
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 _LOADED = load_tfr_settlement_rules(2026)
 assert _LOADED is not None
@@ -48,6 +59,16 @@ def test_the_shares_take_four_decimals() -> None:
 
 
 def test_a_year_without_the_rule_deducts_nothing() -> None:
-    """The deduction is a rule of the year, abrogated from 2027."""
+    """The deduction is a rule of the year: none stated, none due."""
     rules = _RULES.model_copy(update={"cessation_deduction": None})
     assert cessation_deduction(rules, Decimal(1000)) == Decimal(0)
+
+
+def test_a_year_without_rules_leaves_the_tax_open() -> None:
+    """No months of service are counted without rules, unless a rate is stated."""
+    ctx = cast("RunContext", None)
+    fund = _Fund(Decimal(0), Decimal(0), Decimal(0))
+    day = date(2028, 1, 31)
+    assert _tax_gap(ctx, fund, None, TerminationTFREvent(day), ()) is _NO_RULES
+    stated = TerminationTFREvent(day, separate_tax_rate=Decimal("0.23"))
+    assert _tax_gap(ctx, fund, None, stated, ()) is None
