@@ -41,6 +41,7 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.sickness.window.rules import months_after
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -131,9 +132,9 @@ def _handle_military_recall(
     Returns:
         The items, entries, base deltas, decision and issues of the recall.
     """
-    terms = ctx.insured
-    span = _span(event, terms, FEATURE)
-    if terms is None or terms.pay is None:
+    span = _span(event, ctx.insured, FEATURE)
+    terms = present(ctx.insured)
+    if terms.pay is None:
         return no_quota(FEATURE)
     rules = None if terms.rules is None else terms.rules.military_recall
     if rules is None:

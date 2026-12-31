@@ -35,6 +35,7 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -154,19 +155,19 @@ def _handle_weather_stop(event: WeatherStopEvent, ctx: _EventHandlerCtx) -> Even
         The two lines, the TFR of the hours, the decision and the issues;
         no line without the clauses or the monthly maximum of the year.
     """
-    insured = ctx.insured
-    _span(event, insured, FEATURE)
-    rules = None if insured is None else insured.rules
-    if insured is not None and rules is not None and rules.farm_stop is not None:
+    _span(event, ctx.insured, FEATURE)
+    insured = present(ctx.insured)
+    rules = insured.rules
+    if rules is not None and rules.farm_stop is not None:
         return farm_stop(event, insured, rules.farm_stop, ctx)
-    terms = None if insured is None else insured.weather
-    if insured is None or insured.employed is None or terms is None:
+    terms = insured.weather
+    if terms is None:
         return _nothing(
             NOT_MODELLED,
             "the data hold no clause on the weather stops of this worker: "
             "nothing is posted",
         )
-    first, last = insured.employed
+    first, last = present(insured.employed)
     length = calendar.monthrange(last.year, last.month)[1]
     whole = first.day == 1 and last.day == length
     workable = month_hours(terms.day, terms.weekly_hours, terms.week_days, whole=whole)
