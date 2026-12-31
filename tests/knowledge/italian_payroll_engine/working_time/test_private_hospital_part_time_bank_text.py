@@ -12,6 +12,7 @@ from italian_payroll_engine.events import (
     NightShiftEvent,
     OvertimeEvent,
     OvertimeKind,
+    TrainingHoursEvent,
 )
 from italian_payroll_engine.inputs import LeaveBalance, WeeklyHours, WorkPattern
 from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
@@ -25,6 +26,22 @@ _DAY = date(2026, 3, 10)
 _HALF = WeeklyHours(Decimal(18))
 _FULL = WeeklyHours(Decimal(36))
 pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
+
+
+def test_extra_training_hours_elected_in_cash() -> None:
+    """Art. 37 (p. 52): two extra hours without Fund cover add 2 x 1,506.44 / 156."""
+    event = TrainingHoursEvent(_DAY, Decimal(2))
+    result = commercio_run(event, ccnl_id=_CCNL, level_code="A1")
+    (training,) = (i for i in result.decisions if i.capability == "paid_training")
+    assert training.amount == Decimal("19.31")
+    assert result.period_gross == Decimal("1525.75")
+
+
+def test_teleworker_requested_overtime_uses_the_ordinary_premium() -> None:
+    """Art. 28 (p. 39): two requested daytime hours pay 2 x 1,506.44 / 156 x 1.20."""
+    event = OvertimeEvent(_DAY, Decimal(2), kind=OvertimeKind.WEEKDAY)
+    result = commercio_run(event, ccnl_id=_CCNL, level_code="A1")
+    assert result.period_gross == Decimal("1529.62")
 
 
 def test_ordinary_half_time_salary() -> None:

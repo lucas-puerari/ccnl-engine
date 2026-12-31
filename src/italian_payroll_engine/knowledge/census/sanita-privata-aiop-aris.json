@@ -1237,11 +1237,13 @@
         "section": "Art. 28"
       },
       "discriminant": "telework_requested",
-      "rule": "ccnl/sanita-privata-aiop-aris:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement overtime/telework_requested from Art. 28 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_teleworker_requested_overtime_uses_the_ordinary_premium"
+      ],
+      "remediation": "Use the actual overtime bands for employer-requested extra work; Art. 28’s reference to Art. 60 cannot supply an overtime rate."
     },
     {
       "id": "paid_leave_bereavement_five_days",
@@ -1421,9 +1423,9 @@
       "discriminant": "training_fund_12_hours",
       "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
       "calculation": "paid_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement paid_leave/training_fund_12_hours from Art. 37 and collect a variant-specific pytest node."
+      "remediation": "Art. 37 p. 51 “12 ore annue per ciascun lavoratore”: contributions size a shared site training-time pool, not personal pay or individual cashable accrual."
     },
     {
       "id": "paid_leave_union_assembly_15_hours",
@@ -1479,11 +1481,13 @@
         "section": "Art. 37"
       },
       "discriminant": "mandatory_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_training",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.paid_training",
       "calculation": "paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_training/mandatory_hours from Art. 37 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_extra_training_hours_elected_in_cash"
+      ],
+      "remediation": "Pay one Art. 58 hourly quota for each employer-required hour elected in cash and not covered by the Fund."
     },
     {
       "id": "paid_training_rls_additional_hours",
@@ -2937,11 +2941,14 @@
         "section": "Art. 18"
       },
       "discriminant": "level_groups",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.normal_week",
       "calculation": "working_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "36h for A-DS3 except D4; D4 and other levels 38h, but bundle uses 156 uniformly. Implement 38h input/group and collect two tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_36_hours",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_contract_week_text.py::test_aiop_aris_38_hours"
+      ],
+      "remediation": "Use the level’s ordinary 36- or 38-hour week, including the D4 exception, when the caller has not stated a week."
     },
     {
       "id": "workplace_injury_first_365_days_full_pay",

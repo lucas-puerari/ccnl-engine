@@ -5269,7 +5269,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "da76af8252908b010091b048fa8ee0bd3752277dcd671a7dc622f1a4ac20a846",
+    "source_hash": "b18d106ad0a11460a08bd11369bac733effd2edb1956506625b1467ececc7972",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6522,6 +6522,32 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-sanita-privata-aiop-aris-work-injury-pay"
           }
+        }
+      }
+    },
+    "paid_training": {
+      "apprentices_only": false,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+            "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "52",
+          "section": "Art. 37",
+          "quote": "qualora la partecipazione del lavoratore sia obbligatoriamente richiesta dal datore di lavoro e non sia possibile ricorrere ai permessi del Fondo - saranno compensate, a discrezione del lavoratore, mediante il riconoscimento di corrispondenti quote della paga oraria di cui all'art. 58"
+        },
+        "transformation": "TrainingHoursEvent counts only hours not covered by the Fund that the worker elected to receive in pay. Pay one Art. 58 hourly quota per hour, without an overtime supplement; rest or reduction of time owed is accounted for in scheduling.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:36:35Z",
+          "verification_status": "unverified",
+          "effective_from": "2020-10-09"
         }
       }
     }
