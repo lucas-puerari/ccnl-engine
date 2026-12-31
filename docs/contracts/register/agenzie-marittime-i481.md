@@ -183,7 +183,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "agenzie-marittime-i481/level_1_seniority_zero · seniority · effetto sugli importi: unknown · resolved"
+!!! note "agenzie-marittime-i481/level_1_seniority_zero · seniority · effetto sugli importi: unknown · chiuso con una fonte"
     LEVEL 1 SENIORITY (Art. 23, p. 26; Art. 4, p. 11 of the 2021 text): the seniority table has no row for level 1, the 'primo livello di ingresso' of new hires, whose 'passaggio alla qualifica di appartenenza dovrà avvenire non oltre 12 mesi dalla data di assunzione': no worker stays at level 1 for the biennio of an increment. The 0.00 stands.
 
     **Ambito registrato:** si applica `seniority`; livello: 1.

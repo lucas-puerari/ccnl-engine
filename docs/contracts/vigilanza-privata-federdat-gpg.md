@@ -198,6 +198,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 136 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Art. 69 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848) | calcolata, lettura da confermare |
 
+## Limiti chiusi
+
+- `leave_days_by_rota`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/vigilanza-privata-federdat-gpg.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/vigilanza-privata-federdat-gpg.md): fonti, controlli e limiti.

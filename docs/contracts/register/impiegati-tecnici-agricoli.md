@@ -342,14 +342,14 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "impiegati-tecnici-agricoli/eban_agrifondo_missing · bilateral_funds · effetto sugli importi: yes · resolved"
+!!! note "impiegati-tecnici-agricoli/eban_agrifondo_missing · bilateral_funds · effetto sugli importi: yes · chiuso con una fonte"
     BILATERAL AND PENSION FUNDS. Agrifondo (art. 43): employer 1.2% and worker 1.2% of a worker enrolled voluntarily (employer_funds AGRIFONDO), and the contributo contrattuale aggiuntivo of 10 EUR a month for every quadro and impiegato until 31/12/2027 (contractual_fund_contribution). EBAN: art. 7 funds the committee for these workers from a share of the contributo di assistenza contrattuale of art. 67, whose measure a separate agreement sets; ENPAIA collects it at 1.72 EUR a month for 12 months, half each (health_funds cac).
 
     **Ambito registrato:** ogni cedolino nel campo di applicazione.
 
     **Nota di chiusura:** Resolved: art. 7, 43 and 67 of the CCNL, the ENPAIA manual of October 2025 and the ENPAIA-Agrifondo circular of 15 June 2022 read on 2026-11-28.
 
-!!! note "impiegati-tecnici-agricoli/dual_apprenticeship_school_year · base_salary · effetto sugli importi: yes · resolved"
+!!! note "impiegati-tecnici-agricoli/dual_apprenticeship_school_year · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     FIRST-LEVEL PERIOD (All. F, pp. 86-87): 'la retribuzione, in ragione del titolo da conseguire e dell'anno scolastico/formativo di effettiva frequenza, è stabilita in percentuale'. The tracks qualifica, diploma, attivato_primo_anno, corso_integrativo and diploma_o_certificato_annuale follow the rows of the table by course and school year (Apprentice.track and Apprentice.school_year).
 
     **Ambito registrato:** voce informativa, non associata ai calcoli; tipo di rapporto: apprentice.

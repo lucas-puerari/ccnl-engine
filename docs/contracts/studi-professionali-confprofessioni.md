@@ -249,6 +249,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 26 | calcolata |
     | Trattamento di fine rapporto | Articolo 28 | calcolata |
 
+## Limiti chiusi
+
+- `rolling_comporto_365_day_boundary`: chiuso con una fonte
+- `intermittent_availability`: chiuso con una fonte
+- `rol_not_accrued`: chiuso con una fonte
+- `maternity_holiday_scope`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/studi-professionali-confprofessioni.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/studi-professionali-confprofessioni.md): fonti, controlli e limiti.

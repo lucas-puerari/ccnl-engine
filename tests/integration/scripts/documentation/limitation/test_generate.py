@@ -20,7 +20,15 @@ def test_closed_entries_have_their_own_section() -> None:
     entry = f"{slug}/apprenticeship_full_pay_passthrough ·"
     assert entry not in current
     assert entry in closed
+    assert "chiuso con una fonte" in closed
     assert "**Nota di chiusura:**" in closed
+
+
+def test_a_decision_is_distinguished_in_the_register() -> None:
+    """The register does not present an agreement-specific reading as a source."""
+    rendered = "\n".join(limitation_lines(load_ccnl("bancari-abi")))
+    assert "chiuso con una nostra scelta" in rendered
+    assert "chiuso con una fonte" not in rendered
 
 
 def test_informational_trigger_makes_no_claim_about_request_fields() -> None:

@@ -219,6 +219,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 134, comma 3 | calcolata |
     | Trattamento di fine rapporto | Art. 134, comma 6 | calcolata |
 
+## Limiti chiusi
+
+- `b5_short_schedule_premium`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/portieri-fabbricati-confedilizia.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/portieri-fabbricati-confedilizia.md): fonti, controlli e limiti.

@@ -182,7 +182,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "funzioni-locali-aran/renewal_2025_2027_missing · base_salary · effetto sugli importi: unknown · resolved"
+!!! note "funzioni-locali-aran/renewal_2025_2027_missing · base_salary · effetto sugli importi: unknown · chiuso con una fonte"
     RENEWAL 2025-2027 (CCNL signed 28 October 2026, art. 35 and Tabelle A-B, art. 36-bis and Tabella C, pp. 47-48, 55-56): the tabellare from 1 January 2025, 2026 and 2027 and the indennità di comparto from 1 July 2027 are modelled. Arrears for the months already paid are a caller event (ArrearsEvent).
 
     **Ambito registrato:** si applica `base_salary`; dal 2025-01-01.

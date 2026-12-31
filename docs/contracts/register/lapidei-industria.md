@@ -217,7 +217,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "lapidei-industria/sickness_pay_cap_across_episodes · sickness · effetto sugli importi: yes · resolved"
+!!! note "lapidei-industria/sickness_pay_cap_across_episodes · sickness · effetto sugli importi: yes · chiuso con una nostra scelta"
     SICKNESS PAY ACROSS EPISODES (artt. 72, 84, 95, text 2008 pp. 48, 53, 57): 100% for 180 days and 50% for 180 more, within 180 + 180 days over 18 months for several episodes, the count starting again after five months of work; modelled with SicknessCumulation (review of 2026-12-04).
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

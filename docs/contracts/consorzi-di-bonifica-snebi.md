@@ -275,6 +275,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 57 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 99 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `higher_tier_scatto_amounts`: chiuso con una fonte
+- `quadri_function_allowance`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/consorzi-di-bonifica-snebi.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/consorzi-di-bonifica-snebi.md): fonti, controlli e limiti.

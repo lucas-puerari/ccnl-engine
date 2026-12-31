@@ -358,6 +358,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributo alla commissione paritetica | Arts. 248–249 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | non cambia la busta paga |
     | Contributo alla commissione paritetica | Arts. 282-287 [↗](http://www.uiltucs.it/pdf/turismo/CCNL_Turismo_Confcommercio_2010.pdf) | calcolata |
 
+## Limiti chiusi
+
+- `balneari_reduction_hours`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/turismo-federalberghi.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/turismo-federalberghi.md): fonti, controlli e limiti.

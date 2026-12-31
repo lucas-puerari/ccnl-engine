@@ -286,14 +286,14 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "ortofrutticoli-agrumari/quas_contribution · contractual_funds · effetto sugli importi: yes · resolved"
+!!! note "ortofrutticoli-agrumari/quas_contribution · contractual_funds · effetto sugli importi: yes · chiuso con una fonte"
     QUADRI (art. 30): the quadri join QuAS 'come previsto dall'art. 2 del Regolamento della Cassa'; the contribution of the QuAS rules (370 + 56 in 2025, 390 + 56 from 2026) is parameters.health_funds quas.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli; livello: Q.
 
     **Nota di chiusura:** Resolved: QuAS rules 2025 and 2026 read on 2026-11-15.
 
-!!! note "ortofrutticoli-agrumari/apprenticeship_other_durations · base_salary · effetto sugli importi: yes · resolved"
+!!! note "ortofrutticoli-agrumari/apprenticeship_other_durations · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     APPRENTICESHIP DURATION: levels 5 and 4 are paid two levels below for the first half of the stated duration (6 months to 3 years) and one level below for the second half (Art. 42): Apprentice.programme_months.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli; tipo di rapporto: apprentice; livello: 4, 5.

@@ -174,7 +174,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "ceramica-industria-confindustria/apprentice_seniority_amount · seniority · effetto sugli importi: unknown · resolved"
+!!! note "ceramica-industria-confindustria/apprentice_seniority_amount · seniority · effetto sugli importi: unknown · chiuso con una nostra scelta"
     No apprentice seniority amount is set. The engine does not pay an apprentice increment without one.
 
     **Ambito registrato:** si applica `seniority`; tipo di rapporto: apprentice.

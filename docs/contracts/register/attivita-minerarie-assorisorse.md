@@ -168,14 +168,14 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "attivita-minerarie-assorisorse/additional_months_unconfirmed · base_salary · effetto sugli importi: unknown · resolved"
+!!! note "attivita-minerarie-assorisorse/additional_months_unconfirmed · base_salary · effetto sugli importi: unknown · chiuso con una fonte"
     ADDITIONAL MONTHS: 13. The CCNL text of 20 December 2000 (CNEL 4575) pays one gratifica natalizia to the operai ('La gratifica natalizia è corrisposta nella misura di 1 mensilità', art. 11) and a 13a mensilità to the impiegati (art. 8); the renewals of 2017, 2022 and 2025 add no national fourteenth (the 2017 one mentions 'aziende che erogano la XIV' only as a company practice).
 
     **Ambito registrato:** si applica `base_salary`.
 
     **Nota di chiusura:** Resolved: 13 months, art. 11 (operai) and art. 8 (impiegati) of the 2000 text, no national fourteenth in the renewals; read on 2026-11-06.
 
-!!! note "attivita-minerarie-assorisorse/ocr_salary_values · base_salary · effetto sugli importi: unknown · resolved"
+!!! note "attivita-minerarie-assorisorse/ocr_salary_values · base_salary · effetto sugli importi: unknown · chiuso con una fonte"
     SIMPLIFICATION: Source PDF is scanned (image-based, CCITT compression). Salary values extracted via OCR (Ghostscript + Tesseract). Amounts verified by cross-checking parametrale ratios and incremental consistency.
 
     **Ambito registrato:** si applica `base_salary`.

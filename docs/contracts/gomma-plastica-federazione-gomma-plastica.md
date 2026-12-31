@@ -272,6 +272,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 57 c. 4; Nota a verbale | calcolata |
     | Trattamento di fine rapporto | Art. 57 c. 5 | calcolata |
 
+## Limiti chiusi
+
+- `q_allowance_2023_unverified`: chiuso con una fonte
+- `sickness_pay_bands`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/gomma-plastica-federazione-gomma-plastica.md): fonti, controlli e limiti.

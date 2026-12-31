@@ -207,6 +207,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | p. 64 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | p. 77 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `apprentice_seniority_amount`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/ceramica-industria-confindustria.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/ceramica-industria-confindustria.md): fonti, controlli e limiti.

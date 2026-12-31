@@ -229,6 +229,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 141 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 141 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | non cambia la busta paga |
 
+## Limiti chiusi
+
+- `terziario_tax_sector_unverified`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/vigilanza-privata-assiv.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/vigilanza-privata-assiv.md): fonti, controlli e limiti.

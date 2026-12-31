@@ -162,6 +162,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Risarcimento per licenziamento illegittimo | Art. 77(2) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 18(5) | non ancora calcolata |
 
+## Limiti chiusi
+
+- `approximate_hourly_divisor`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/dirigenza-sanitaria-area-sanita-aran.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/dirigenza-sanitaria-area-sanita-aran.md): fonti, controlli e limiti.

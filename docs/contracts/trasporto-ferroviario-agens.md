@@ -239,6 +239,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 84 | non ancora calcolata |
     | Trattamento di fine rapporto | art. 84 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `seniority_amounts_before_june_2026`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/trasporto-ferroviario-agens.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/trasporto-ferroviario-agens.md): fonti, controlli e limiti.

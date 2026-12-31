@@ -586,21 +586,21 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
 
 Solo per memoria, non sono più limiti.
 
-!!! note "terziario-confesercenti/cashier_allowance · base_salary · effetto sugli importi: yes · resolved"
+!!! note "terziario-confesercenti/cashier_allowance · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     Art. 222: the indennità di cassa e maneggio denaro of 5%.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved: every level carries IND_CASSA, 5% of its paga base nazionale conglobata, for the role cassiere of Employment.roles.
 
-!!! note "terziario-confesercenti/long_week_divisors · base_salary · effetto sugli importi: yes · resolved"
+!!! note "terziario-confesercenti/long_week_divisors · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     Art. 215: the hourly divisors 182 and 195 of the 42 and 45 hour weeks.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved: work_rules.time_supplements.week_divisors holds 182 and 195, read for an employment whose full_time_weekly_hours is 42 or 45.
 
-!!! note "terziario-confesercenti/permit_deadline_payout · leave · effetto sugli importi: yes · resolved"
+!!! note "terziario-confesercenti/permit_deadline_payout · leave · effetto sugli importi: yes · chiuso con una fonte"
     LEAVE, DEADLINE (Art. 161): the permits not taken within the year of accrual are paid with the December pay, or carried and paid with the June pay of the next year for what is left, as the employer states in EmployerProfile.permit_carryover.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

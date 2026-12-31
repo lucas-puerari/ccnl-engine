@@ -325,7 +325,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "portieri-fabbricati-confedilizia/b5_short_schedule_premium · base_salary · effetto sugli importi: yes · resolved"
+!!! note "portieri-fabbricati-confedilizia/b5_short_schedule_premium · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     B5 SHORT SCHEDULE (art. 122 c. 2, PDF p. 75): a B5 worker with stated weekly hours below 8 receives 15% of the salario conglobato as allowance B5_ORARIO_RIDOTTO, proportioned to the hours like the conglobato. The percentage base is the conglobato (art. 122 c. 1 lett. a) and the scatti, to which art. 126 c. 4 applies the same comma, without the individual elements; a worker without stated weekly hours is treated as full time and receives nothing.
 
     **Ambito registrato:** si applica `base_salary`; livello: B5.

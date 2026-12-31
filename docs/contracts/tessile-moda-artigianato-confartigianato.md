@@ -255,6 +255,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Trattenuta per assenza | Art. 37 - Determinazione della retribuzione oraria | non ancora calcolata |
 
+## Limiti chiusi
+
+- `chimica_ceramica_subsectors`: chiuso con una fonte
+- `chimica_ceramica_level_rules`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/tessile-moda-artigianato-confartigianato.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/tessile-moda-artigianato-confartigianato.md): fonti, controlli e limiti.

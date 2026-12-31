@@ -221,6 +221,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 32 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 51 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `seniority_adjacent_level_amounts`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/telecomunicazioni-asstel.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/telecomunicazioni-asstel.md): fonti, controlli e limiti.

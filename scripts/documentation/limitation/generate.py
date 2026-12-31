@@ -18,6 +18,11 @@ if TYPE_CHECKING:
     from italian_payroll_engine.limitation.models import ModelLimitation
     from italian_payroll_engine.limitation.scope.models import LimitationScope
 
+CLOSURE_LABELS = {
+    "source": "chiuso con una fonte",
+    "decision": "chiuso con una nostra scelta",
+}
+
 _INTRO = (
     "Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento"
     " se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti"
@@ -79,7 +84,10 @@ def _limitation_block(lim: ModelLimitation) -> list[str]:
     scope_label = "Quando" if holding else "Ambito registrato"
     action_label = "Come si risolve" if holding else "Nota di chiusura"
     impact = f"effetto sugli importi: {lim.monetary_impact}"
-    title = f"{lim.id} · {lim.capability} · {impact} · {lim.status}"
+    status = (
+        CLOSURE_LABELS[lim.resolved_by] if lim.resolved_by is not None else lim.status
+    )
+    title = f"{lim.id} · {lim.capability} · {impact} · {status}"
     return [
         f'!!! {kind} "{title}"',
         *(f"    {line.rstrip()}" for line in lim.summary.splitlines()),

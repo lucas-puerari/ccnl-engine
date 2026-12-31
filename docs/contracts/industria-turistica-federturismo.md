@@ -374,6 +374,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 150 | calcolata |
     | Trattamento di fine rapporto | Articolo 215 | non cambia la busta paga |
 
+## Limiti chiusi
+
+- `seniority_cadence_unconfirmed`: chiuso con una fonte
+- `seasonal_business_notice`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/industria-turistica-federturismo.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/industria-turistica-federturismo.md): fonti, controlli e limiti.

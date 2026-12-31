@@ -299,6 +299,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 5 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 6 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `cooperative_inps_rates_unverified`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/metalmeccanica-cooperative.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/metalmeccanica-cooperative.md): fonti, controlli e limiti.

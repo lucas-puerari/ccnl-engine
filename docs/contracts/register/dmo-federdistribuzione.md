@@ -529,14 +529,14 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
 
 Solo per memoria, non sono più limiti.
 
-!!! note "dmo-federdistribuzione/commission_guarantee · base_salary · effetto sugli importi: yes · resolved"
+!!! note "dmo-federdistribuzione/commission_guarantee · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     Art. 201: the fixed part of the commission-paid staff is stated as CommissionFacts.fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved: work_rules.commission_guarantee with CommissionFacts.fixed_part (review of 2026-11-28).
 
-!!! note "dmo-federdistribuzione/health_and_bilateral_funds · bilateral_funds · effetto sugli importi: yes · resolved"
+!!! note "dmo-federdistribuzione/health_and_bilateral_funds · bilateral_funds · effetto sugli importi: yes · chiuso con una fonte"
     HEALTH AND BILATERAL FUNDS (artt. 18-20, pp. 15-16): E.Bi.Di.M. 0.10% + 0.05% of paga base and contingenza on 14 months, Fondo EST EUR 10 (13 from April 2025) + 2 a month for the permanent non-quadri, Cassa QuAS EUR 350/370/390 + 56 a year for the quadri; the elements of an employer that does not pay them (0.30%, EUR 16 and 37 on 14 months) when it states so in EmployerProfile.contractual_funds.
 
     **Ambito registrato:** ogni cedolino nel campo di applicazione.

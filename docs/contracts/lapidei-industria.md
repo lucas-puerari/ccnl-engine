@@ -226,6 +226,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 90 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 99 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `sickness_pay_cap_across_episodes`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/lapidei-industria.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/lapidei-industria.md): fonti, controlli e limiti.

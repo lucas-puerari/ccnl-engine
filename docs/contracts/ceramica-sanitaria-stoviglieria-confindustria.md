@@ -231,6 +231,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 67 | non ancora calcolata |
     | Trattamento di fine rapporto | Protocollo 18 novembre 2011 §9 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `apprentice_seniority_amount`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/ceramica-sanitaria-stoviglieria-confindustria.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/ceramica-sanitaria-stoviglieria-confindustria.md): fonti, controlli e limiti.

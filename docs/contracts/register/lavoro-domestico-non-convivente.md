@@ -355,21 +355,21 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
 
 Solo per memoria, non sono più limiti.
 
-!!! note "lavoro-domestico-non-convivente/seniority_frozen_at_2026 · seniority · effetto sugli importi: unknown · resolved"
+!!! note "lavoro-domestico-non-convivente/seniority_frozen_at_2026 · seniority · effetto sugli importi: unknown · chiuso con una fonte"
     SENIORITY: Art. 37 c. 1 (p. 44) gives 'un aumento del 4% sulla retribuzione minima contrattuale' every two years, at most 7; the minimum includes the indennità di funzione of levels D and D super (Art. 34 c. 2 a). The amounts are stored per minimum period, and a test holds them at 4% of every minimum, so a new ISTAT minimum fails until its increments are added.
 
     **Ambito registrato:** si applica `seniority`; dal 2027-01-01.
 
     **Nota di chiusura:** Resolved: art. 37 read on 2026-11-15; the 4% share is enforced by tests/knowledge/italian_payroll_engine/seniority/test_domestic_seniority_share.py.
 
-!!! note "lavoro-domestico-non-convivente/extra_month_hours · assistance_contribution · effetto sugli importi: unknown · resolved"
+!!! note "lavoro-domestico-non-convivente/extra_month_hours · assistance_contribution · effetto sugli importi: unknown · chiuso con una fonte"
     The INPS and Cas.Sa.Colf contributions of the tredicesima are paid on the hours of the year: INPS bands them on the paga oraria effettiva, which spreads the tredicesima over the hours (INPS, scheda "Contributi e agevolazioni fiscali per chi assume un lavoratore domestico", sha256 c24c2b4d...: "la tredicesima mensilità (gratifica natalizia), ripartita per ore"), and Cas.Sa.Colf charges the hours of the same quarterly INPS bollettino (Cas.Sa.Colf, "Versamento contributi", text sha256 56f318e6...: "La quota dei contributi si calcola moltiplicando il numero di ore retribuite nel trimestre per 0,06€"; Regolamento Lavoratori art. 5, text sha256 b8612cf6...: "codice F2 (FONDO COLF) all’interno del bollettino trimestrale dell’INPS"). A tredicesima run charges neither.
 
     **Ambito registrato:** si applica `assistance_contribution`; tipo di calcolo: thirteenth.
 
     **Nota di chiusura:** Resolved: an extra-month run charges no INPS and no Cas.Sa.Colf hours; the regular runs of the year carry them (review of 2026-11-16).
 
-!!! note "lavoro-domestico-non-convivente/oncological_comporto · sickness · effetto sugli importi: unknown · resolved"
+!!! note "lavoro-domestico-non-convivente/oncological_comporto · sickness · effetto sugli importi: unknown · chiuso con una nostra scelta"
     Art. 27 c. 6: the comporto is 50% longer for an oncological illness certified by the ASL. The sickness bands carry it (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%) and apply it when the episode states SicknessEpisode.serious_illness.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

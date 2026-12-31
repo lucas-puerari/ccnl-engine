@@ -284,6 +284,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 90 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 99 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `ombrelli_minimi`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/pelli-cuoio-industria-assopellettieri.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/pelli-cuoio-industria-assopellettieri.md): fonti, controlli e limiti.

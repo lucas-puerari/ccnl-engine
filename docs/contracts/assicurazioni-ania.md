@@ -300,6 +300,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | art. 60 | non ancora calcolata |
     | Trattamento di fine rapporto | art. 81 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `inps_credit_rate_unverified`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/assicurazioni-ania.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/assicurazioni-ania.md): fonti, controlli e limiti.

@@ -210,7 +210,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "gas-acqua-utilitalia/industria_rates_proxy · inps_employer · effetto sugli importi: unknown · resolved"
+!!! note "gas-acqua-utilitalia/industria_rates_proxy · inps_employer · effetto sugli importi: unknown · chiuso con una fonte"
     INPS: employer rates of contribution/2026/industria.json. INPS classifies an employer by its activity, the production and distribution of gas and water in the industria sector (L. 88/1989 art. 49 c. 1 lett. a), whatever the CCNL or a municipal origin; the CIGO covers the firms producing and distributing energy, water and gas (D.Lgs. 148/2015 art. 10 c. 1 lett. a), and the CIGS those above 15 employees (art. 20). Outside this file: the industrial firms of public bodies with wholly public capital (art. 10 lett. l), whose position the caller checks.
 
     **Ambito registrato:** si applica `inps_employer`.

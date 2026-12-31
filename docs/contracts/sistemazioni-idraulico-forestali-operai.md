@@ -74,6 +74,12 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Il testo non è ancora stato letto clausola per clausola.
 
+## Limiti chiusi
+
+- `structural_rules_from_2021_text`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/sistemazioni-idraulico-forestali-operai.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/sistemazioni-idraulico-forestali-operai.md): fonti, controlli e limiti.

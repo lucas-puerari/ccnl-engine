@@ -327,6 +327,25 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art.42 | calcolata |
     | Trattamento di fine rapporto | Art.42 | non cambia la busta paga |
 
+## Limiti chiusi
+
+- `apprenticeship_minimo_without_ipo`: chiuso con una nostra scelta
+- `excess_hours`: chiuso con una fonte
+- `ordinary_hours_premiums`: chiuso con una nostra scelta
+- `night_shift_indemnity`: chiuso con una nostra scelta
+- `easter_and_sunday_holiday`: chiuso con una fonte
+- `participation_premiums`: chiuso con una nostra scelta
+- `una_tantum_withholding_2025`: chiuso con una nostra scelta
+- `edr_absences`: chiuso con una fonte
+- `absence_hours`: chiuso con una fonte
+- `sickness_scales_and_comporto`: chiuso con una nostra scelta
+- `other_sector_tables`: chiuso con una fonte
+- `lubrificanti_fourteenth_month`: chiuso con una fonte
+- `rol_shift_workers`: chiuso con una fonte
+- `injury_full_pay_periods`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/chimica-farmaceutica-federchimica.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/chimica-farmaceutica-federchimica.md): fonti, controlli e limiti.

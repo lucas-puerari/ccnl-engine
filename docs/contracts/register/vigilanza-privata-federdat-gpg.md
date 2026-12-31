@@ -193,7 +193,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "vigilanza-privata-federdat-gpg/leave_days_by_rota · leave · effetto sugli importi: yes · resolved"
+!!! note "vigilanza-privata-federdat-gpg/leave_days_by_rota · leave · effetto sugli importi: yes · chiuso con una nostra scelta"
     LEAVE (Art. 89, 2026 text): 25 days with the 5+1 rota, 23 with 6+1+1, 22 with 5+2, read by Employment.rota; without it the 25 days of the 5+1 rota.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

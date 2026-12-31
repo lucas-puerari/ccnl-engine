@@ -184,6 +184,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 43 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 7 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | non ancora calcolata |
 
+## Limiti chiusi
+
+- `level_1_seniority_zero`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/agenzie-marittime-i481.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/agenzie-marittime-i481.md): fonti, controlli e limiti.

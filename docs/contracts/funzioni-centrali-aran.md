@@ -250,6 +250,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 68(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
 
+## Limiti chiusi
+
+- `ctps_rates_proxy`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/funzioni-centrali-aran.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/funzioni-centrali-aran.md): fonti, controlli e limiti.

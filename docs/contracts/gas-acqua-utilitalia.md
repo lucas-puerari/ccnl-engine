@@ -208,6 +208,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 44 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 45 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `industria_rates_proxy`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/gas-acqua-utilitalia.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/gas-acqua-utilitalia.md): fonti, controlli e limiti.

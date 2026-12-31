@@ -272,6 +272,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 233 | calcolata |
     | Trattamento di fine rapporto | Art. 235 (p. 126) | calcolata |
 
+## Limiti chiusi
+
+- `commission_guarantee`: chiuso con una fonte
+- `health_and_bilateral_funds`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/dmo-federdistribuzione.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/dmo-federdistribuzione.md): fonti, controlli e limiti.

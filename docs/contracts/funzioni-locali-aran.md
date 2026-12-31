@@ -245,6 +245,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | 2022-2024 Art. 55(9-ter), (9-quater), PDF p. 78 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 57(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
 
+## Limiti chiusi
+
+- `renewal_2025_2027_missing`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/funzioni-locali-aran.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/funzioni-locali-aran.md): fonti, controlli e limiti.

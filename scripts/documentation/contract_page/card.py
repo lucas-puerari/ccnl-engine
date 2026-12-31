@@ -17,6 +17,7 @@ from scripts.documentation.contract_page.pay import (
     seniority_lines,
 )
 from scripts.documentation.coverage.loaders import clauses_modelled
+from scripts.documentation.limitation.generate import CLOSURE_LABELS
 from scripts.documentation.workers.rules import workers_text
 
 __all__ = ["card_page"]
@@ -59,6 +60,27 @@ def _facts(data: dict[str, Any], ccnl_id: str) -> list[str]:
     return [first.replace("**", ""), "|---|---|", *others, ""]
 
 
+def _closed_limits(data: dict[str, Any], ccnl_id: str) -> list[str]:
+    """List closed contract limits and link to their closure notes."""
+    notes = data.get("coverage", {}).get("notes", [])
+    limits = [note.get("limitation") or {} for note in notes]
+    rows = [
+        f"- `{limit['variant']}`: {CLOSURE_LABELS[limit['resolved_by']]}"
+        for limit in limits
+        if limit.get("status") == "resolved"
+    ]
+    if not rows:
+        return []
+    return [
+        "## Limiti chiusi",
+        "",
+        *rows,
+        "",
+        f"[Note di chiusura nel registro tecnico](register/{ccnl_id}.md#voci-chiuse).",
+        "",
+    ]
+
+
 def card_page(data: dict[str, Any], ccnl_id: str) -> str:
     """Return the public page of a contract.
 
@@ -89,6 +111,7 @@ def card_page(data: dict[str, Any], ccnl_id: str) -> str:
         *seniority_lines(data["parameters"]),
         *apprentice_lines(data.get("apprenticeship") or []),
         *clause_lines(ccnl_id, documents),
+        *_closed_limits(data, ccnl_id),
         "## Per saperne di più",
         "",
         f"- [Registro tecnico](register/{ccnl_id}.md): fonti, controlli e limiti.",

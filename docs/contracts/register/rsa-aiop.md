@@ -208,7 +208,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "rsa-aiop/apprenticeship_under_classification · base_salary · effetto sugli importi: yes · resolved"
+!!! note "rsa-aiop/apprenticeship_under_classification · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     Apprenticeship: art. 23 pays the apprentice a share of the minimo of the destination level, 80% then 90% (A-D: 18 + 18 months; E-F: 21 + 21 months); the earlier note read it as sotto-inquadramento. (review of 2026-12-04)
 
     **Ambito registrato:** si applica `base_salary`.

@@ -244,21 +244,21 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "autorimesse-ic35/meal_voucher · welfare · effetto sugli importi: yes · resolved"
+!!! note "autorimesse-ic35/meal_voucher · welfare · effetto sugli importi: yes · chiuso con una fonte"
     TICKET RESTAURANT (Art. 45, PDF pp. 93-94, https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf, sha256 af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d): 8.00 a day from 1 January 2023, 10.00 from 1 April 2027, 'per ogni giornata di effettivo lavoro', a day of at least 5 hours, paid hourly leave up to four hours counting as work. The caller states the qualifying days (meal_benefit_days); the engine posts them at parameters.meal_benefit_daily. The Sezione appalti (art. 85) leaves the buono pasto to company agreements and is outside this rate.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli; dal 2023-01-01.
 
     **Nota di chiusura:** Resolved: art. 45 read on 2026-11-15; the qualifying days are a caller fact (meal_benefit_days).
 
-!!! note "autorimesse-ic35/apprenticeship_percentages_2019 · base_salary · effetto sugli importi: unknown · resolved"
+!!! note "autorimesse-ic35/apprenticeship_percentages_2019 · base_salary · effetto sugli importi: unknown · chiuso con una fonte"
     APPRENTICESHIP (Art. 32, p. 65 of the text of 15 December 2022): at most 24 months; pay 'nel primo anno: 85% della retribuzione globale; nel secondo anno: 90%'. The renewal of 9 December 2025 does not amend art. 32; after 24 months the full pay of the level.
 
     **Ambito registrato:** si applica `base_salary`; tipo di rapporto: apprentice.
 
     **Nota di chiusura:** Resolved: 85% and 90% over 24 months, art. 32 of the 2022 text, read on 2026-11-06.
 
-!!! note "autorimesse-ic35/parental_top_up_scope · parental_leave · effetto sugli importi: yes · resolved"
+!!! note "autorimesse-ic35/parental_top_up_scope · parental_leave · effetto sugli importi: yes · chiuso con una fonte"
     PARENTAL TOP-UP (Art. 68 and 79, CCNL 2025-2027, PDF pp. 115 and 126, https://www.filtcgil.it/images/Contratti/Contratto_Aniasa_a_stampa_2025-2027.pdf, sha256 af0c6b2555f502ab52fcedb82b5d138093ef49499cac97ac19ec241e696f686d): 'Il congedo parentale dà diritto ad un’indennità del 30% fino a al compimento del 12° anno di età cosi come previsto dalla legge, elevato al 80% per i primi 30 giorni a carico aziendale, anche frazionato.' The 80% raises the INPS indemnity of 30%, so it is taken on the same base, the daily base of art. 23 D.Lgs. 151/2001. 'L’adozione e l’affido sono equiparati agli effetti del presente articolo alla maternità e paternità': the event states entered_family_on and the leave, its six years at 80% and its cohort are counted from it (art. 36 c. 2 D.Lgs. 151/2001, https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2001-03-26;151~art36!vig=2026-11-28, sha256 2fb52855f90e71c30c30558182b4cc32ea94ac276f3725c98199317c7854f939: 'Il congedo parentale può essere fruito dai genitori adottivi e affidatari, qualunque sia l'età del minore, entro ((quattordici)) anni dall'ingresso del minore in famiglia, e comunque non oltre il raggiungimento della maggiore età.'; INPS circ. 95 of 26 May 2025, https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2025/05/Circolare_14931/Allegati/16094_Circolare-numero-95-del-26-05-2025.pdf, sha256 e322ce3c4a98ae904376f2db124f22f3dddd4e720ff813f3e4eed1832afbd7e2, p. 2: 'Per accedere all’indennità maggiorata, i periodi di congedo parentale devono essere fruiti entro il sesto anno di vita del figlio (o entro 6 anni dall’ingresso in famiglia del minore in caso di adozione o di affidamento e, comunque, non oltre il compimento della maggiore età).'; p. 5: 'Se, invece, il minore è nato o adottato, affidato/collocato dal 1° gennaio 2025, il diritto all’80% dell’indennità di congedo parentale spetta per massimo tre mesi a prescindere dalla fruizione del congedo di maternità o di paternità'). Art. 79 lets the administrative staff take the leave 'per multipli di un’ora, e comunque non inferiore a 2 (due) ore' and the others half the daily hours; 'gli importi orari del trattamento economico si determinano dividendo la retribuzione giornaliera per la durata dell’orario giornaliero': hours of leave are a share of the average daily hours, paid, topped up and deducted as that share of a day (the daily pay by 26 of art. 21, not the hourly divisor 173). The engine does not check the two-hour minimum or which staff takes which unit. The days topped up by earlier events are a caller fact (topped_up_days_before), like the INPS counters of the leave.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

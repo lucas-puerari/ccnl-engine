@@ -90,6 +90,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Preavviso | Arts. 27, 34-36 | calcolata |
 
+## Limiti chiusi
+
+- `ind_funzione_transition_date`: chiuso con una fonte
+- `structural_rules_from_2021_text`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/sistemazioni-idraulico-forestali-impiegati.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/sistemazioni-idraulico-forestali-impiegati.md): fonti, controlli e limiti.

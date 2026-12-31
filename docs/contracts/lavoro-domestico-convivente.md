@@ -166,6 +166,18 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 41 c. 1 | calcolata |
     | Trattamento di fine rapporto | Art. 41 c. 2 | calcolata |
 
+## Limiti chiusi
+
+- `seniority_frozen_at_2026`: chiuso con una fonte
+- `hourly_inps_bracket_unvalidated`: chiuso con una fonte
+- `board_lodging_substitute`: chiuso con una fonte
+- `extra_month_hours`: chiuso con una fonte
+- `oncological_comporto`: chiuso con una nostra scelta
+- `sick_board_lodging`: chiuso con una nostra scelta
+- `art34_role_conditions`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/lavoro-domestico-convivente.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/lavoro-domestico-convivente.md): fonti, controlli e limiti.

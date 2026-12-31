@@ -383,6 +383,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Imponibile convenzionale Cassa Edile | National agreement 19 luglio 2012: conventional Cassa contribution base minimi, contingenza, EDR, ITS e lowest CCNL national level schedule | non cambia la busta paga |
     | Riduzione contributi aziendali (2 clausole) | 2025 Allegato 9 | non cambia la busta paga |
 
+## Limiti chiusi
+
+- `contribution_reduction`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/edilizia-ance.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/edilizia-ance.md): fonti, controlli e limiti.
