@@ -199,7 +199,60 @@
         }
       },
       "apprentice_level_amount": true,
-      "apprentice_pct_scaled": true
+      "apprentice_pct_scaled": true,
+      "counted_from_age": {
+        "age": 18,
+        "hired_from": "1986-06-01",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "60",
+            "section": "Art. 155 c. 2",
+            "quote": "quella maturata successivamente al compimento del diciottesimo anno di età per il personale assunto a partire dal 1° giugno 1986;"
+          },
+          "transformation": "Use the eighteenth birthday if later than the start of service. The earlier cohort has separate rules.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:19:40Z",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
+      },
+      "on_promotion": {
+        "at_next_increment": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "60",
+            "section": "Art. 155 c. 5",
+            "quote": "gli importi relativi agli scatti precedenti saranno ricalcolati in base al nuovo valore al momento di maturazione del nuovo scatto senza liquidazione di arretrati per il periodo pregresso."
+          },
+          "transformation": "Preserve the old grade value until the next increment matures, then reprice all increments without arrears.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:19:40Z",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
+      }
     },
     "employer_funds": [
       {
@@ -5179,7 +5232,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "1ebdc656e5fd99cf4b0067c7e630a9a731c61ff737dd445d41aa864c39db1833",
+    "source_hash": "e6407dcc1b37444235db97b04b171d7b4f4ead188d30a6f9131a863297de8c29",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

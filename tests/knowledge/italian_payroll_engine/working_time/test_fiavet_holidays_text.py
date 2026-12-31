@@ -13,6 +13,7 @@ from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import HolidayWorkEvent
 from italian_payroll_engine.inputs import IndividualElement, Weekday
 from italian_payroll_engine.working_time.inputs import HolidayWorkKind
@@ -53,6 +54,20 @@ def test_paid_holiday_keeps_salary_and_pays_extra_on_rest(
         for item in result.pay_items
         if item.item_id.startswith("sunday_holiday_")
     ] == due
+
+
+def test_daily_divisor_sets_the_contractual_holiday_quota() -> None:
+    """Signed 2019 p. 56 Art. 145: March level 4, daily quota 1640.69/26."""
+    work = load_ccnl(_AGREEMENT).work_rules
+    assert work is not None
+    assert work.absence_rules is not None
+    assert work.absence_rules.daily_divisor_method == "by_26"
+    result = run("regular", 4, ccnl=_AGREEMENT, weekly_rest_day=Weekday.MONDAY)
+    assert [
+        item.amount
+        for item in result.pay_items
+        if item.item_id.startswith("sunday_holiday_")
+    ] == [Decimal("63.10")]
 
 
 def test_ordinary_sunday_work_with_rest_elsewhere() -> None:

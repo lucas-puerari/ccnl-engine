@@ -132,9 +132,11 @@
       "discriminant": "daily_divisor_26",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.daily_divisor_method needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_daily_divisor_sets_the_contractual_holiday_quota"
+      ],
+      "remediation": "Divide monthly pay by 26 for the contractual daily quota; actual unpaid day posting has a separate verification gate."
     },
     {
       "id": "base_salary_extra_and_surroga",
@@ -163,15 +165,17 @@
       "institute": "base_salary",
       "variant": "higher_duties",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 56"
       },
       "discriminant": "higher_duties",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/compensation/change",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher duties level, and absorbability of retained excess; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_text.py::test_fiavet_prices_higher_duties_at_the_new_daily_rate"
+      ],
+      "remediation": "Pay the higher level for declared days of higher duties; record permanent assignment as a level change when it takes effect."
     },
     {
       "id": "base_salary_hourly_divisor_172_192",
@@ -260,9 +264,9 @@
       "discriminant": "post_partum_part_time",
       "rule": "",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement prorate salary during post-partum agreed part time; collect exact test."
+      "remediation": "2019 Art. 180 p. 70 “trasformare temporaneamente”: eligibility for temporary part time, not a distinct payroll rate."
     },
     {
       "id": "base_salary_probation_floor",
@@ -273,11 +277,13 @@
         "section": "Articolo 105 comma 3"
       },
       "discriminant": "probation_floor",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement enforce minimum in probation; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_probation_pays_the_contractual_level_minimum"
+      ],
+      "remediation": "Use the same minimum for the worker’s level during probation; there is no separate probation rate."
     },
     {
       "id": "base_salary_student_local_agreement",
@@ -290,9 +296,9 @@
       "discriminant": "student_local_agreement",
       "rule": "",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement read local student rate and compute short fixed-term pay; collect exact test."
+      "remediation": "2019 Art. 100 p. 43 “la contrattazione integrativa può prevedere”: no national student rate; local agreement decides pay."
     },
     {
       "id": "base_salary_weekend_part_time",
@@ -689,9 +695,9 @@
       "discriminant": "night_interval",
       "rule": "",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement identify night-work hours; collect exact test."
+      "remediation": "2019 Art. 114 p. 47 “tra le ore 22:00 e le 6:00 del mattino”: classification interval, no ordinary night differential in this article."
     },
     {
       "id": "overtime_holiday_40",
@@ -865,21 +871,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement two daily search hours during dismissal notice; collect exact test."
-    },
-    {
-      "id": "paid_permits_election_duty",
-      "institute": "paid_permits",
-      "variant": "election_duty",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 130"
-      },
-      "discriminant": "election_duty",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement treat election-office attendance as worked days; collect exact test."
     },
     {
       "id": "paid_permits_marriage_15_days",
@@ -1222,9 +1213,13 @@
       "discriminant": "six_triennial",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.seniority_increments",
       "calculation": "src/italian_payroll_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.seniority_increments needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_increments_text.py::test_first_step_starts_next_month_and_no_seventh_step_accrues",
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_increments_text.py::test_first_step_uses_service_after_age_eighteen",
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_increments_text.py::test_promotion_reprices_prior_steps_only_at_the_next_maturity"
+      ],
+      "remediation": "Grant six triennial steps, starting the next month; count from age 18 where applicable and reprice after promotion at the next maturity."
     },
     {
       "id": "seniority_war_veteran_credit",
@@ -1523,21 +1518,6 @@
       "remediation": "Pay normal wages for unworked dismissal notice or deduct the matching debt when ordinary resignation notice is not worked."
     },
     {
-      "id": "termination_tfr_general",
-      "institute": "termination_tfr",
-      "variant": "general",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 198"
-      },
-      "discriminant": "general",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement calculate TFR on every termination under statute; collect exact test."
-    },
-    {
       "id": "termination_tfr_marriage_resignation",
       "institute": "termination_tfr",
       "variant": "marriage_resignation",
@@ -1581,21 +1561,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement historical pre-June 1982 amounts and monthly rounding; collect exact test."
-    },
-    {
-      "id": "termination_tfr_probation",
-      "institute": "termination_tfr",
-      "variant": "probation",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 105 comma 2"
-      },
-      "discriminant": "probation",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pay TFR on termination during probation; collect exact test."
     },
     {
       "id": "termination_tfr_supplementary_conguaglio",
@@ -1917,24 +1882,28 @@
       "discriminant": "mixed_duties",
       "rule": "",
       "calculation": "src/italian_payroll_engine: worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement resolve prevailing mixed duties for pay level; collect exact test."
+      "remediation": "2019 Art. 57 p. 30 “si farà riferimento all’attività prevalente”: classification fact supplied by employer, no separate pay formula."
     },
     {
       "id": "worker_category_quadri_and_impiegati",
       "institute": "worker_category",
       "variant": "quadri_and_impiegati",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articoli 54-55"
       },
       "discriminant": "quadri_and_impiegati",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].category",
       "calculation": "src/italian_payroll_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement select appropriate category and level from professional duties; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/employment/test_fiavet_categories_text.py::test_the_category_of_each_level",
+        "tests/knowledge/italian_payroll_engine/employment/test_fiavet_categories_text.py::test_the_illness_of_a_level_five[operaio]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fiavet_categories_text.py::test_the_illness_of_a_level_five[impiegato]"
+      ],
+      "remediation": "Preserve fixed categories on unambiguous levels and require the actual category for mixed profiles affecting insurance."
     },
     {
       "id": "working_time_discontinuous_45",

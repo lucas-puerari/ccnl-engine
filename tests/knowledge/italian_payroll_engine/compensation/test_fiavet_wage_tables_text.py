@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import ContributableHours, FixedTerm
+from italian_payroll_engine.inputs import ContributableHours, EmploymentPeriod, FixedTerm
 from italian_payroll_engine.ledger.models import AccountKind
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
@@ -100,6 +100,14 @@ def test_minor_agency_reduces_the_bundled_minimum_once(
     assert amount(result, "base_salary_2026-03-regular") == (
         Decimal(original) - Decimal(reduction)
     )
+
+
+def test_probation_pays_the_contractual_level_minimum() -> None:
+    """Signed 2019 p. 44 Art. 105(3): level 4 in March receives EUR 1640.69."""
+    hired = date(2026, 3, 1)
+    probation = EmploymentPeriod(hired, probation_until=date(2026, 3, 31))
+    result = run("regular", 3, ccnl=_AGREEMENT, hired=hired, period=probation)
+    assert amount(result, "base_salary_2026-03-regular") == Decimal("1640.69")
 
 
 def _extra(level: str, local: str = "0") -> PeriodResult:

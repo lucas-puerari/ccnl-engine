@@ -107,9 +107,9 @@
       "id": "base_salary",
       "variant": "higher_duties",
       "clause": "Articolo 56",
-      "text": 0,
-      "page": 30,
-      "quote": "il lavoratore assegnato al livello superiore ha diritto alla retribuzione contrattuale del nuovo livello",
+      "text": 1,
+      "page": 24,
+      "quote": "corrispondente all'attività svolta e l'assegnazione diviene definitiva",
       "requirement_ids": [
         "base_salary_higher_duties"
       ]
@@ -567,17 +567,6 @@
     },
     {
       "id": "paid_permits",
-      "variant": "election_duty",
-      "clause": "Articolo 130",
-      "text": 0,
-      "page": 52,
-      "quote": "sono considerati, a tutti gli effetti, giorni di attività lavorativa",
-      "requirement_ids": [
-        "paid_permits_election_duty"
-      ]
-    },
-    {
-      "id": "paid_permits",
       "variant": "marriage_15_days",
       "clause": "Articolo 128",
       "text": 0,
@@ -1018,17 +1007,6 @@
     },
     {
       "id": "termination_tfr",
-      "variant": "general",
-      "clause": "Articolo 198",
-      "text": 0,
-      "page": 76,
-      "quote": "In ogni caso di cessazione del rapporto di lavoro il prestatore di lavoro ha diritto ad un trattamento di fine rapporto.",
-      "requirement_ids": [
-        "termination_tfr_general"
-      ]
-    },
-    {
-      "id": "termination_tfr",
       "variant": "marriage_resignation",
       "clause": "Articolo 194",
       "text": 0,
@@ -1058,17 +1036,6 @@
       "quote": "Per i periodi di servizio prestati fino al 31 maggio 1982 il trattamento di fine rapporto è stabilito",
       "requirement_ids": [
         "termination_tfr_pre_1982"
-      ]
-    },
-    {
-      "id": "termination_tfr",
-      "variant": "probation",
-      "clause": "Articolo 105 comma 2",
-      "text": 0,
-      "page": 44,
-      "quote": "senza obbligo di preavviso e con diritto al trattamento di fine rapporto",
-      "requirement_ids": [
-        "termination_tfr_probation"
       ]
     },
     {
@@ -1295,9 +1262,9 @@
       "id": "worker_category",
       "variant": "quadri_and_impiegati",
       "clause": "Articoli 54-55",
-      "text": 0,
-      "page": 26,
-      "quote": "I lavoratori sono inquadrati nella classificazione unica articolata su dieci livelli professionali, di cui due relativi alla categoria quadri",
+      "text": 1,
+      "page": 16,
+      "quote": "I lavoratori sono inquadrati nella classificazione unica articolata su dieci livelli",
       "requirement_ids": [
         "worker_category_quadri_and_impiegati"
       ]
