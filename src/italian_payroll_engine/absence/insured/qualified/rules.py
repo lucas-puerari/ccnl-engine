@@ -94,6 +94,7 @@ def injury_month(
             rules,
             holidays,
             event.inail_extra_months_pay if month is pay else None,
+            event=event,
         )
 
     own = paid(pay, span[1])

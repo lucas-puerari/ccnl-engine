@@ -87,6 +87,12 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "No alternative pay basis supplied: use current ordinary pay and issue "
         "a non-blocking notice when the contract calls for historical net pay."
     ),
+    "WorkInjuryEvent.direct_fund_payment": absence_is_fact(
+        "No payment confirmed: do not offset the employer top-up; report a notice."
+    ),
+    "WorkInjuryEvent.direct_fund_days_by_year": absence_is_fact(
+        "No days already paid by the fund for earlier injuries."
+    ),
     "WorkInjuryEvent.inail_ferie_pay": requires_fact(
         "workplace_injury",
         "event.inail_ferie_pay",

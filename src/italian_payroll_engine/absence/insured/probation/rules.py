@@ -74,6 +74,7 @@ def law_alone(rules: InjuryRules) -> InjuryRules:
             "carenza_rate": None,
             "integration_rate": None,
             "integration_bands": (),
+            "direct_fund_offset": None,
             "hourly_integration": None,
             "advanced": False,
             "extra_months_withheld": False,

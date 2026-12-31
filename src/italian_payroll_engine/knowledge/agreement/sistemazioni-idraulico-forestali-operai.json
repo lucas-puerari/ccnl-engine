@@ -45,6 +45,20 @@
         "url": "file:ccnl-idraulico-forestali-2021.txt",
         "pages": [],
         "published_on": "2021-01-01"
+      },
+      {
+        "document_id": "ccnl-idraulico-forestale-2025-2028",
+        "title": "CCNL per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 2025-2028",
+        "kind": "associazione",
+        "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+        "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6"
+      },
+      {
+        "document_id": "cimif-regulation-2024",
+        "title": "CIMIF, regolamento nel modulo prestazioni 2024",
+        "kind": "associazione",
+        "url": "https://www.fondocimif.it/wp-content/uploads/2024/07/MOD_01R-Modulo-Richiesta-prestazioni-spese-sanitarie-Cimif-2024-1.pdf",
+        "sha256": "e4ce007b9443465b6de86708b6dd80a8a0a3c41132e0e00f7d0e6eaeccf1ab15"
       }
     ],
     "extraction": {
@@ -1375,7 +1389,7 @@
     "effective_until": null,
     "source": "https://redigo.info/",
     "published_at": "2026-09-11",
-    "source_hash": "c5e8d8cbed065e2fd402c145d85f2f9ca7543f18beb034bbcf15e2d1cc6e29f3",
+    "source_hash": "855a9a2bc99ecc2d686b39f756bcdec1857e4b06a090e10a9a16d3b72ab859f8",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2157,6 +2171,85 @@
           "verified_by": "claude-opus-5-5",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-notice-c-sistemazioni-idraulico-forestali-operai"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": true,
+        "direct_fund_offset": {
+          "effective_from": "2024-01-01",
+          "daily_cap": "10.00",
+          "target_share": "0.8",
+          "annual_days": 60,
+          "surgery_annual_days": 180,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-idraulico-forestale-2025-2028",
+                "title": "CCNL per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 2025-2028",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+                "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6"
+              },
+              "page": "93",
+              "section": "Art. 61",
+              "quote": "differenza tra l’80% della retribuzione globale giornaliera"
+            },
+            "transformation": "Offset the employer top-up only if the caller confirms that CIMIF pays. The fund payment is limited by the gap to 80% of global daily wages and by the fund rates and annual limits; no payslip earning. Unknown payment leaves the full top-up and a notice.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T13:23:03.562200+00:00",
+              "verification_status": "unverified"
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cimif-regulation-2024",
+                    "title": "CIMIF, regolamento nel modulo prestazioni 2024",
+                    "kind": "associazione",
+                    "url": "https://www.fondocimif.it/wp-content/uploads/2024/07/MOD_01R-Modulo-Richiesta-prestazioni-spese-sanitarie-Cimif-2024-1.pdf",
+                    "sha256": "e4ce007b9443465b6de86708b6dd80a8a0a3c41132e0e00f7d0e6eaeccf1ab15"
+                  },
+                  "page": "3",
+                  "section": "Indennità integrativa per infortunio",
+                  "quote": "giornaliera è stabilito in € 10,00 lorde."
+                },
+                "transformation": "From January 2024, EUR 10.00 on up to 60 days per calendar year, or up to 180 total with surgery, not 180 additional days.",
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-31T13:23:03.562200+00:00",
+                  "verification_status": "unverified"
+                }
+              }
+            ]
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-idraulico-forestale-2025-2028",
+              "title": "CCNL per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 2025-2028",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+              "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6"
+            },
+            "page": "93",
+            "section": "Art. 60",
+            "quote": "fino alla concorrenza del 100% del salario"
+          },
+          "transformation": "Keep ordinary wages on the injury day and pay waiting days in full. Advance INAIL and integrate to 100% of wages after the INAIL indemnity and any confirmed direct fund payment.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T13:23:03.562200+00:00",
+            "verification_status": "unverified"
+          }
         }
       }
     }
