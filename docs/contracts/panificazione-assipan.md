@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 26 febbraio 2025 |
 | **Scadenza** | 31 dicembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 72 |
+| **Clausole con risposta** | 8 su 72 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -129,7 +129,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Malattia e infortunio: 12 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 44-45 | calcolata |
+    | Infortunio sul lavoro | Art. 44-45 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 46 | non ancora calcolata |
     | Malattia | Art. 45 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 45 | non ancora calcolata |

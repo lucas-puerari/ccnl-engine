@@ -1131,11 +1131,13 @@
         "section": "Articolo 57"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/fiori-recisi-ancef:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/apprentice with applicable employee inputs, text rates and a collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_flower_apprentice_injury_bands"
+      ],
+      "remediation": "Recognised temporary incapacity; Art. 56 retention and insurer refusal are separate from the pay calculation."
     },
     {
       "id": "workplace_injury_ordinary",
@@ -1146,11 +1148,13 @@
         "section": "Articolo 57"
       },
       "discriminant": "ordinary",
-      "rule": "ccnl/fiori-recisi-ancef:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement workplace_injury/ordinary with applicable employee inputs, text rates and a collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_ordinary_injury_to_recovery[flowers]"
+      ],
+      "remediation": "Recognised temporary incapacity; Art. 56 retention and insurer refusal are separate from the pay calculation."
     }
   ]
 }

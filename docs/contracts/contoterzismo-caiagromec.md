@@ -86,10 +86,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi per lutto | Art. 15 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 5 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (2 clausole) | Art. 27 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 27 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 27 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 27 | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 1 calcolata"

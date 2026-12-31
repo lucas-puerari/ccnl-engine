@@ -2639,7 +2639,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "2fb8cd950f45b671e14a78bda5ce62479ff5055b6cce33f6c54237871698fa97",
+    "source_hash": "2321cc155f6edbee2b4ed884d42bb7881a1745c53f8f2be181528fddbd486c5f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3714,6 +3714,44 @@
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-contoterzismo-caiagromec-maternity-top-up"
           }
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "operaio": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 181,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+              "title": "CCNL Contoterzismo 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+              "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+            },
+            "page": "28",
+            "section": "Art. 27 B1",
+            "quote": "dall' INAIL fino a raggiungere il 100% della retribuzione giornaliera effettivamente percepita."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:25:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-06-18"
+          },
+          "transformation": "Recognised manual workers and apprentices in the manual category: full ordinary gross pay, including the injury date and three waiting days, through day 180 of absence counted from the day after the accident. Offset the entire INAIL benefit and do not advance it. The clerk rule is separate and cumulates absences over twelve months; not priced by this manual-worker clause. Job protection for permanent manual workers lasts to recovery or expiry of temporary benefit."
         }
       }
     }

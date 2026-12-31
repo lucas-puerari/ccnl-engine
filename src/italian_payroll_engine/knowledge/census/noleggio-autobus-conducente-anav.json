@@ -1315,11 +1315,13 @@
         "section": "Art. 39"
       },
       "discriminant": "ordinary",
-      "rule": "ccnl/noleggio-autobus-conducente-anav:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/noleggio-autobus-conducente-anav.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test workplace_injury/ordinary under Art. 39; compare exact rates and eligibility with signed text."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_ordinary_injury_to_recovery[coach-hire]"
+      ],
+      "remediation": "Full global pay to clinical recovery; the injury is excluded from the sickness job-retention count."
     }
   ]
 }

@@ -1335,11 +1335,13 @@
         "section": "Art. 53, III"
       },
       "discriminant": "accident_day",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 53, III workplace_injury/accident_day; collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_injury_day_is_paid_as_ordinary_work[unsic]"
+      ],
+      "remediation": "Recognised temporary injury; job retention and the INAIL refusal condition are separate from the pay calculation."
     },
     {
       "id": "workplace_injury_apprentice",
@@ -1350,11 +1352,13 @@
         "section": "Appendice 1, malattia e infortunio"
       },
       "discriminant": "apprentice",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Appendice 1, malattia e infortunio workplace_injury/apprentice; collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_unsic_apprentice_injury"
+      ],
+      "remediation": "Recognised temporary injury; job retention and the INAIL refusal condition are separate from the pay calculation."
     },
     {
       "id": "workplace_injury_subsequent",
@@ -1365,11 +1369,13 @@
         "section": "Art. 53, IV"
       },
       "discriminant": "subsequent",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 53, IV workplace_injury/subsequent; collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_unsic_clerk_injury"
+      ],
+      "remediation": "Recognised temporary injury; job retention and the INAIL refusal condition are separate from the pay calculation."
     }
   ]
 }

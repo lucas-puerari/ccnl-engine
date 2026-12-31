@@ -1489,7 +1489,7 @@
       "clause": "Art. 43",
       "text": 0,
       "page": 39,
-      "quote": "dal quinto giorno e fino alla",
+      "quote": "l’azienda integrerà, dal quinto giorno e fino alla\ncessazione dell’indennità di invalidità temporanea",
       "requirement_ids": [
         "workplace_injury_apprentice"
       ]
@@ -1500,7 +1500,7 @@
       "clause": "Art. 24",
       "text": 0,
       "page": 22,
-      "quote": "Nei confronti dei lavoratori assunti con contratto a tempo determinato e stagionali",
+      "quote": "applicabili nei limiti di scadenza del contratto stesso.",
       "requirement_ids": [
         "workplace_injury_fixed_term"
       ]
@@ -1511,7 +1511,7 @@
       "clause": "Art. 24",
       "text": 0,
       "page": 21,
-      "quote": "il datore di lavoro è tenuto a corrispondere l'intera retribuzione per la giornata in cui avviene l'infortunio",
+      "quote": "il 100% per i giorni dal 5° al 21°;",
       "requirement_ids": [
         "workplace_injury_permanent"
       ]

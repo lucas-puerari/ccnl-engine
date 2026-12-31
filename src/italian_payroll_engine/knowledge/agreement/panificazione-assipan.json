@@ -556,7 +556,39 @@
           "quote": "3°B 157 1766,31 56,00 1822,31"
         }
       }
-    ]
+    ],
+    "employer_options": {
+      "inail_advance": {
+        "choices": [
+          "not_authorised",
+          "authorised"
+        ],
+        "default": "not_authorised",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "assipan-2025-full-agreement",
+              "title": "CCNL della Panificazione 26 febbraio 2025",
+              "kind": "associazione",
+              "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+              "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+            },
+            "page": "57",
+            "section": "Art. 44-45",
+            "quote": "Le indennità a carico dell’Istituto assicuratore saranno anticipate a condizione che le stesse non siano soggette\na contribuzione e che sia garantito il rimborso attraverso conguaglio da parte dell’Istituto."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:07:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-02-26"
+          },
+          "transformation": "Article 45 leaves normal national injury pay to statute. The employer states authorisation only where advance is exempt from contributions and INAIL guarantees reimbursement; Article 44 also requires an INAIL agreement for industrial bakeries. No unconditional national top-up. Article 47 local funds and direct payments in fund territories are not priced here."
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -2274,7 +2306,7 @@
     "effective_from": "2023-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
-    "source_hash": "5be49cc30fa7dd78dec9661d5f92184f364b693fa1dcf2e3651df1e9e770ea76",
+    "source_hash": "12354991f723fae0d0cc340e40f279dc7cd443c92120efea15c141b69f023d1e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2880,6 +2912,35 @@
             "verification_status": "verified",
             "review_id": "2026-11-16-ai-panificazione-assipan-time-supplements"
           }
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "advanced": true,
+        "requires_advance_authorisation": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "assipan-2025-full-agreement",
+              "title": "CCNL della Panificazione 26 febbraio 2025",
+              "kind": "associazione",
+              "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+              "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+            },
+            "page": "57",
+            "section": "Art. 44-45",
+            "quote": "Le indennità a carico dell’Istituto assicuratore saranno anticipate a condizione che le stesse non siano soggette\na contribuzione e che sia garantito il rimborso attraverso conguaglio da parte dell’Istituto."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:07:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-02-26"
+          },
+          "transformation": "Article 45 leaves normal national injury pay to statute. The employer states authorisation only where advance is exempt from contributions and INAIL guarantees reimbursement; Article 44 also requires an INAIL agreement for industrial bakeries. No unconditional national top-up. Article 47 local funds and direct payments in fund territories are not priced here."
         }
       }
     }

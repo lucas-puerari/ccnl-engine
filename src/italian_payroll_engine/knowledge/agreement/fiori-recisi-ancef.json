@@ -2062,7 +2062,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
-    "source_hash": "075c6d97fb631e7d0b04d3d73bf1ff4056334df2930a54077d230541c4a202e9",
+    "source_hash": "d69edd069537e4c6533b70e9f7e916a48327527c7f17dfae330983918728e1c6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3038,6 +3038,50 @@
           "verified_by": "claude-opus-5-5",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-fiori-recisi-ancef-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "0.6",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          }
+        ],
+        "apprentice_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.8"
+          },
+          {
+            "day_from": 20,
+            "rate": "0.9"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "fiori-recisi-ancef-ccnl-testo",
+              "title": "CCNL 30 marzo 2023, ANCEF",
+              "kind": "associazione",
+              "url": "https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf",
+              "sha256": "371f86a796d33168137e99730c70c9df1c580d789695644fad8cef6eda69d8fd"
+            },
+            "page": "35",
+            "section": "Art. 57",
+            "quote": "complessivamente il 100% della normale retribuzione."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:36:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-03-30"
+          },
+          "transformation": "Employer pays the injury day in full and the next three days at 60%. For recognised injuries, offset the whole INAIL indemnity against ordinary gross pay: 100% for non-apprentices, 80% of apprentice pay on injury days 5 to 20 inclusive, 90% from day 21. No employer advance. No separate pay expiry is stated. Article 56 job protection and fixed-term clipping are distinct from the integration; insurer refusals are not represented by an insured injury event."
         }
       }
     }

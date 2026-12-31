@@ -1689,7 +1689,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
-    "source_hash": "4d58860adac8c01ec46fc67f6dfe4ecfbaf340fa4cde6054e380acc3ce0b9e05",
+    "source_hash": "5b09e0559b177781cf5e4ff7ab67e165c00af276b4f74c3928bc8ccbb0ab3082",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3126,6 +3126,45 @@
           "verified_at": "2026-12-11T21:12:49Z",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-agenzie-marittime-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "month_from": 10,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "filtcgil-it-images-contratti-mobilit-c3-a0-ccnl-agenziemarittime21-23-pdf",
+              "title": "CCNL 30 luglio 2021",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+              "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+            },
+            "page": "32",
+            "section": "Art. 32 B",
+            "quote": "corresponsione dell'intera retribuzione globale mensile per dieci mesi."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:25:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2021-07-30"
+          },
+          "transformation": "After probation, full monthly gross pay for ten calendar months of recognised temporary incapacity, including the waiting days. Offset the entire INAIL benefit, no employer advance in Art. 32 B. Job remains protected for the whole insurer-recognised period. Private death and permanent disability coverage for clerks working outdoors is separate from this top-up."
         }
       }
     }

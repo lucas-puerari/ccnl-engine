@@ -1089,13 +1089,13 @@
         "section": "Art. 44-45"
       },
       "discriminant": "inail_advance",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#coverage.notes",
-      "calculation": "src/italian_payroll_engine: workplace_injury",
-      "state": "implemented",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_assipan"
       ],
-      "remediation": "Art. 44 requires an INAIL agreement for industrial bakeries; arts. 44-45 require noncontributory and recoverable payments. Add explicit approval and recoverability to the advance selector, not a blanket advanced flag. March level IIIB case: EUR 323.76 moves onto the payslip if eligible, with EUR 0 change in employer wage cost."
+      "remediation": "Authorised advance only, subject to exemption and guaranteed recovery. Ordinary national pay remains statutory; local fund cases are separate."
     },
     {
       "id": "workplace_injury_occupational_disease_retention",

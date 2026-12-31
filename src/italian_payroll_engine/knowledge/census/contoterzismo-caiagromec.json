@@ -898,11 +898,13 @@
         "section": "Art. 27"
       },
       "discriminant": "operai",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.injury_rules_by_category.operaio",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 100% first day, carence and INAIL integration days 4–180."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_manual_contractor_injury_stops_after_180_absence_days"
+      ],
+      "remediation": "Manual cohort only, through the 180th absence day. The clerk rolling period and INAIL refusal remain open."
     }
   ]
 }

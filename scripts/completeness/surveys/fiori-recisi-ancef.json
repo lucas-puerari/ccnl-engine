@@ -835,7 +835,7 @@
       "clause": "Articolo 57",
       "text": 0,
       "page": 35,
-      "quote": "Per gli apprendisti, le misure previste dal precedente comma sono fissate rispettivamente nell’ 80% della quota giornaliera della normale retribuzione di cui all'art.15 del presente C.C.N.L dal 5° al 20° giorno e nel 90% dal 21° in poi.",
+      "quote": "dal 5° al 20° giorno e nel 90% dal 21° in poi.",
       "requirement_ids": [
         "workplace_injury_apprentice"
       ]
@@ -846,7 +846,7 @@
       "clause": "Articolo 57",
       "text": 0,
       "page": 35,
-      "quote": "una integrazione dell’indennità corrisposta dall’INAIL fino a raggiungere complessivamente il 100% della normale retribuzione.",
+      "quote": "complessivamente il 100% della normale retribuzione.",
       "requirement_ids": [
         "workplace_injury_ordinary"
       ]

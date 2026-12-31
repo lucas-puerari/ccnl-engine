@@ -130,10 +130,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 33 rinnovo | non ancora calcolata |
     | Permessi retribuiti | Art. 34 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (2 clausole) | Art. 32 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 32 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 32 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | non ancora calcolata |
     | Malattia (3 clausole) | Art. 32 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | calcolata, lettura da confermare |
     | Malattia | Art. 32 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | non ancora calcolata |
 

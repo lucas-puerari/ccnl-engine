@@ -5456,7 +5456,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "7148700c177e7590741b9fbd115cbc3d7a1933564c80a92c6187ee174dbb7a7e",
+    "source_hash": "f5c9eb584513cf012350211dbe626e094dc19ae3bc7b27efc6951a2f59d21738",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6520,6 +6520,37 @@
         },
         "transformation": "Manual workers: next contractual working week, no paid waiting days; value scheduled hours only. The four-week band is selected only for an ordinary cessation stated as closure; transfers and insolvency cases are not encoded. Clerical A/B/C and editorial 1-7 use the first or fifteenth; quadri use group A. Graphic D/E and editorial 8 remain unpriced because the ladders are incomplete. Art. 11 and 13 expressly include notice indemnity in the TFR base."
       }
-    }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "grafici-ccnl-2021-01-19",
+              "title": "CCNL Grafici editoriali, 19 gennaio 2021",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+              "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+            },
+            "page": "103",
+            "section": "Parte terza art. 12",
+            "quote": "fino a raggiungere il 100% della retribuzione normale\nnetta (escluso l’eventuale compenso per lavoro straordinario)."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:07:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-01-01"
+          },
+          "transformation": "For INAIL-insured clerks, employer pays the injury day and brings ordinary pay excluding overtime to 100% net from the next day, including waiting, until temporary indemnity entitlement ends. Offset the entire indemnity. Article 12 gives no advance. The separate apprentice and manual-worker hourly rules are not represented by this override."
+        }
+      }
+    },
+    "insured_absence": {}
   }
 }

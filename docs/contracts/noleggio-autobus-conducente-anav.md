@@ -133,10 +133,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 38 | non ancora calcolata |
     | Permessi retribuiti | Trattamento integrativo | non ancora calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (2 clausole) | Art. 39 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 39 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 39 | non ancora calcolata |
     | Malattia | Art. 21 | non ancora calcolata |
     | Malattia (2 clausole) | Art. 39 | calcolata |
     | Malattia | Art. 39 | non ancora calcolata |

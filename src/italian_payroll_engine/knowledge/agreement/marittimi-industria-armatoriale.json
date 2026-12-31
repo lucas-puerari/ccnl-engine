@@ -2988,7 +2988,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
-    "source_hash": "b370e4a983cfeba8ce6944595fd83efaae7b020ddf9d41ea88e12bb4900df63d",
+    "source_hash": "2b0ae5056fb7cee44853eda627d90135ed8fffa14debf33d21bd464336974b69",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3959,6 +3959,63 @@
           "verified_at": "2026-11-29T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-29-ai-marittimi-terra-supplements"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 14,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-marittimi-industria-armatoriale-2024",
+              "title": "CCNL Industria Armatoriale, Sezione 15 Personale di Terra, 11 luglio 2024",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+              "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+            },
+            "page": "22",
+            "section": "Art. 27",
+            "quote": "al raggiungimento del 100% della retribuzione ordinaria che avrebbe percepito in adempimento\nalle norme contrattuali."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:07:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-01"
+          },
+          "transformation": "Shore staff after probation: full ordinary gross pay through the 10 or 14 calendar months of job protection, including waiting days; offset the whole INAIL indemnity, without an employer advance. The seniority grid is in completed months; start the longer band at 60 months so that no worker just past the fifth anniversary loses the longer band. The exact fifth anniversary is the sole day the monthly boundary overcovers."
         }
       }
     }
