@@ -1,0 +1,149 @@
+"""Individual pay agrees with the decision after seniority-step absorption."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
+
+import pytest
+
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual import rules
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.compensation.individual.rules import (
+    _absorbed,
+    _offset_allowance,
+    individual_element_decisions,
+    monthly_on,
+    with_individual_elements,
+)
+from italian_payroll_engine.compensation.individual.step.rules import step_increase
+from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
+
+_GRANTED = date(2026, 6, 1)
+_DAY = date(2026, 12, 1)
+_ELEMENTS = (
+    IndividualElement("merit", Decimal(100), absorbable=True, as_of=_GRANTED),
+    IndividualElement("protected", Decimal(80), as_of=_GRANTED),
+)
+_FACT = SeniorityFact.since(date(2023, 10, 1), SenioritySource.EMPLOYER_RECORDS)
+
+
+@pytest.mark.parametrize(("protected", "expected"), [(True, "79.34"), (False, "44.34")])
+def test_individual_element_decisions_pass_the_step_inputs(
+    protected: bool,
+    expected: str,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """One 20.66 step, plus 35 of minimum unless the November rise is protected."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    params = ccnl.parameters.model_copy(
+        update={
+            "absorb_seniority_steps": True,
+            "minimum_not_absorbed_from": date(2026, 11, 1) if protected else None,
+        }
+    )
+    ccnl = ccnl.model_copy(update={"parameters": params})
+    level = ccnl.level_by_code("4")
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(individual_elements=_ELEMENTS, seniority=_FACT),
+            contract=SimpleNamespace(
+                ccnl=ccnl, level=level, tctx=SimpleNamespace(pay=_DAY)
+            ),
+        ),
+    )
+    step = Mock(wraps=step_increase)
+    monkeypatch.setattr(rules, "step_increase", step)
+    decision, ordinary = individual_element_decisions(ctx)
+    step.assert_called_once_with(ccnl, "4", _FACT, _GRANTED, _DAY)
+    assert (
+        decision.status,
+        decision.reason_code,
+        decision.amount,
+        decision.inputs,
+    ) == (
+        CalculationStatus.FINAL,
+        "individual_element_absorbed",
+        Decimal(expected),
+        {"element": "merit", "stated": Decimal(100), "as_of": "2026-06-01"},
+    )
+    assert (ordinary.reason_code, ordinary.amount) == (
+        "individual_element_paid",
+        Decimal(80),
+    )
+
+
+def test_with_individual_elements_passes_only_absorbable_elements_to_steps(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The November minimum stays; the step reduces 100 to 79.34 at every level."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    params = ccnl.parameters.model_copy(
+        update={
+            "absorb_seniority_steps": True,
+            "minimum_not_absorbed_from": date(2026, 11, 1),
+        }
+    )
+    ccnl = ccnl.model_copy(update={"parameters": params})
+    step = Mock(wraps=step_increase)
+    monkeypatch.setattr(rules, "step_increase", step)
+    changed = with_individual_elements(ccnl, "4", _ELEMENTS, _DAY, _FACT)
+    step.assert_called_once_with(ccnl, "4", _FACT, _GRANTED, _DAY)
+    for code in ("4", "5"):
+        lines = changed.level_by_code(code).fixed_allowances[-2:]
+        assert [(a.code, a.monthly.value_at(_DAY)) for a in lines] == [
+            ("merit", Decimal("79.34")),
+            ("protected", Decimal(80)),
+        ]
+
+
+def test_monthly_on_subtracts_steps_and_floors_at_zero() -> None:
+    """The 35 minimum increase gives 65 before steps; a 70 step exhausts it."""
+    level = load_ccnl("commercio-confcommercio").level_by_code("4")
+    assert monthly_on(_ELEMENTS[0], level, _DAY, steps=Decimal(20)) == Decimal(45)
+    assert monthly_on(_ELEMENTS[0], level, _DAY, steps=Decimal(70)) == Decimal(0)
+
+
+_ALLOWANCE = Allowance(
+    code="supplement",
+    description="Test supplement",
+    monthly=TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=_GRANTED, valid_until=None, value=Decimal(50)),
+        ),
+    ),
+)
+
+
+@pytest.mark.parametrize("has_element", [False, True])
+def test_absorbed_splits_regular_and_extra_pay(has_element: bool) -> None:
+    """A 20 twelve-month line cuts 50 to 30 while restoring 20 for extra months."""
+    element = IndividualElement("own", Decimal(20), extra_months=False)
+    amounts = {"own": Decimal(20)} if has_element else {}
+    result = _absorbed(_ALLOWANCE, (element,) if has_element else (), amounts, _DAY)
+    if not has_element:
+        assert result == (_ALLOWANCE,)
+        return
+    regular, extra = result
+    assert (regular.monthly.value_at(_DAY), extra.monthly.value_at(_DAY)) == (
+        Decimal(30),
+        Decimal(20),
+    )
+    assert extra.months_per_year is None
+    assert amounts == {"own": Decimal(0)}
+
+
+def test_offset_allowance_at_zero_keeps_the_original_series() -> None:
+    """Zero excess leaves the allowance itself in place, not a reconstruction."""
+    assert _offset_allowance(_ALLOWANCE, Decimal(0), _DAY) is _ALLOWANCE
