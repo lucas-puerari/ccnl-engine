@@ -290,7 +290,7 @@ def unsourced(
     clause: SundayHolidayPay | None,
     found: list[tuple[str, dt.date]],
     *,
-    unpayable: bool = False,
+    unpayable: bool,
 ) -> bool:
     """Return whether a holiday of the month has no sourced treatment.
 
