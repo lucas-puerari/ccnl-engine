@@ -51,7 +51,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement annual_leave/donated_days from Art. 33 and collect a variant-specific pytest node."
+      "remediation": "No donor-to-recipient leave ledger shown; prove that a transfer debits the donor without paying or duplicating the days."
     },
     {
       "id": "annual_leave_donation_receiver_max_30",
@@ -66,7 +66,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement annual_leave/donation_receiver_max_30 from Art. 33 and collect a variant-specific pytest node."
+      "remediation": "Need a recipient-year cap and return of unused shares; test that the thirty-first day is not transferred under the default rule."
     },
     {
       "id": "annual_leave_interrupted_expense_reimbursement",
@@ -81,7 +81,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement annual_leave/interrupted_expense_reimbursement from Art. 32 and collect a variant-specific pytest node."
+      "remediation": "No recall reimbursement test; separate documented return travel and prepaid unused costs from the ordinary holiday pay."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -96,7 +96,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement annual_leave/part_time_vertical from Art. 22 and collect a variant-specific pytest node."
+      "remediation": "The annual-day table is present, but not a tested vertical-day ratio; establish accrual before enabling the existing weekly-pattern switch."
     },
     {
       "id": "annual_leave_suppressed_holidays_four_days",
@@ -164,7 +164,7 @@
       "calculation": "apprenticeship",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement apprenticeship/paid_training from Art. 23 and collect a variant-specific pytest node."
+      "remediation": "Prove no deduction for in-shift training on the apprentice's reduced salary; do not use the out-of-shift training cash event."
     },
     {
       "id": "apprenticeship_second_stage_90_percent",
@@ -198,7 +198,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement base_salary/components from Art. 50 and collect a variant-specific pytest node."
+      "remediation": "An integrated example has not reconciled grade pay, frozen RIA, personal sums, extras, thirteenth and deferred TFR separately."
     },
     {
       "id": "base_salary_daily_hourly_divisors",
@@ -724,7 +724,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement base_salary/lower_duties_incapacity from Art. 17 and collect a variant-specific pytest node."
+      "remediation": "Need a tested old-grade pay guarantee after a documented incapacity reassignment, without paying twice for the new grade."
     },
     {
       "id": "base_salary_promotion_superminimum_absorption",
@@ -739,7 +739,7 @@
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement base_salary/promotion_superminimum_absorption from Art. 49 and collect a variant-specific pytest node."
+      "remediation": "No promotion test demonstrates that the pay rise absorbs a superminimum and higher-duty supplement only up to the rise."
     },
     {
       "id": "base_salary_research_collaborator_comparator",
@@ -813,7 +813,7 @@
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement board_lodging/meal_1_55 from Art. 68 and collect a variant-specific pytest node."
+      "remediation": "Existing voucher-share model is not a flat meal deduction; add a headcount of meals consumed and charge €1.55 each from net."
     },
     {
       "id": "board_lodging_monthly_lodging_46_48",
@@ -828,7 +828,7 @@
       "calculation": "board_lodging",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement board_lodging/monthly_lodging_46_48 from Art. 68 and collect a variant-specific pytest node."
+      "remediation": "The domestic lodging benefit pays instead of withholding; need a declared occupancy charge of €46.48 in the net-pay service."
     },
     {
       "id": "board_lodging_research_collaborator_canteen",
@@ -858,7 +858,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/annual_presence_450 from Art. 65 and collect a variant-specific pytest node."
+      "remediation": "No national July award tied to the previous July-June attendance; do not substitute a company target bonus for the €450 starting award."
     },
     {
       "id": "bonus_pdr_company",
@@ -873,7 +873,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/company from Art. 7 and collect a variant-specific pytest node."
+      "remediation": "No local award formula in the national clause; establish which declared company agreement or amount is the payroll input."
     },
     {
       "id": "bonus_pdr_presence_adjustment_15_day",
@@ -888,7 +888,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/presence_adjustment_15_day from Art. 65 and collect a variant-specific pytest node."
+      "remediation": "Needs a bounded award adjustment using the €15 rate around 258 eligible days, including the upper boundary at 267."
     },
     {
       "id": "bonus_pdr_protected_absences",
@@ -903,7 +903,7 @@
       "calculation": "bonus_pdr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement bonus_pdr/protected_absences from Art. 65 and collect a variant-specific pytest node."
+      "remediation": "Need the six-day reference and protected day counters for the award, without treating qualifying leave as lost attendance."
     },
     {
       "id": "coordination_allowance_fixed_129_11_thirteen",
@@ -935,7 +935,7 @@
       "calculation": "coordination_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement coordination_allowance/variable_up_to_129_11 from Art. 62 and collect a variant-specific pytest node."
+      "remediation": "Fixed coordination is now paid; the separate agreed variable amount still needs an appointment fact and contract-specific ceiling check."
     },
     {
       "id": "death_benefit_balance_of_month",
@@ -950,7 +950,7 @@
       "calculation": "death_benefit",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement death_benefit/balance_of_month from Art. 75 and collect a variant-specific pytest node."
+      "remediation": "Notice does not replace the Art. 75 balance-to-month-end benefit; need a separate survivor line after partial-month wages."
     },
     {
       "id": "disciplinary_deduction_fine_suspension",
@@ -965,7 +965,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement disciplinary_deduction/fine_suspension from Art. 42 and collect a variant-specific pytest node."
+      "remediation": "The fine and suspension inputs exist separately; verify the four-hour and ten-day bounds without treating a net fine as lost earnings."
     },
     {
       "id": "fixed_term_post_expiry_premium",
@@ -980,7 +980,7 @@
       "calculation": "fixed_term",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement fixed_term/post_expiry_premium from Art. 24(E) and collect a variant-specific pytest node."
+      "remediation": "No verified paid continuation band after the original term; separate the first window and the higher subsequent premium."
     },
     {
       "id": "higher_duties_non_prevalent_hours",
@@ -995,7 +995,7 @@
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement higher_duties/non_prevalent_hours from Art. 16 and collect a variant-specific pytest node."
+      "remediation": "Need a partial-duty oracle that applies the hourly grade difference rather than moving the whole day to the higher grade."
     },
     {
       "id": "higher_duties_temporary",
@@ -1027,7 +1027,7 @@
       "calculation": "home_care_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement home_care_allowance/a_b_initial_2_58 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need declared home visits by day and the initial-classification bracket; generic monthly attendance can overpay days without visits."
     },
     {
       "id": "home_care_allowance_b2_to_ds_5_16",
@@ -1042,7 +1042,7 @@
       "calculation": "home_care_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement home_care_allowance/b2_to_ds_5_16 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need a qualifying home-service day or fraction count for the upper bracket, preserving cumulation with other allowances."
     },
     {
       "id": "hour_bank_deposit_premium",
@@ -1093,7 +1093,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement maternity/mandatory_80_percent from Art. 34(3) and collect a variant-specific pytest node."
+      "remediation": "Establish whether the entire contractual wage requires a floor above INPS before adding or ruling out a maternity supplement."
     },
     {
       "id": "night_work_ordinary_2_74_hour",
@@ -1211,7 +1211,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement overtime/part_time_vertical from Art. 22 and collect a variant-specific pytest node."
+      "remediation": "Ordinary rates exist, but no vertical-only 50-hour cap or proof that overtime was on a scheduled workday."
     },
     {
       "id": "overtime_planned_multieweek_exemption",
@@ -1226,7 +1226,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement overtime/planned_multieweek_exemption from Art. 18 and collect a variant-specific pytest node."
+      "remediation": "Need a declared authorised averaging schedule so a longer planned week is not mistaken for cash overtime."
     },
     {
       "id": "overtime_telework_requested",
@@ -1258,7 +1258,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/bereavement_five_days from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Test the five-calendar-day permission and when working the date of death shifts the start; preserve monthly pay and leave balances."
     },
     {
       "id": "paid_leave_disability_accruals",
@@ -1290,7 +1290,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/marriage_15_days from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Need the 15 calendar days within 45 days of marriage tied to the applicable payer and employer wage protection."
     },
     {
       "id": "paid_leave_medical_exam",
@@ -1305,7 +1305,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/medical_exam from Art. 13 and collect a variant-specific pytest node."
+      "remediation": "Medical suitability checks during work need a paid permission when shifts prevent off-duty attendance; no dedicated month case."
     },
     {
       "id": "paid_leave_medical_visits_12_hours",
@@ -1320,7 +1320,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/medical_visits_12_hours from Art. 34(8) and collect a variant-specific pytest node."
+      "remediation": "Need the CUP qualification, two occasions and part-time ceiling before proving the paid medical-visit permission."
     },
     {
       "id": "paid_leave_personal_family_18_hours",
@@ -1335,7 +1335,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/personal_family_18_hours from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "A discretionary personal permission needs an approved hour count and an 18-hour annual guard, not an unpaid absence."
     },
     {
       "id": "paid_leave_radiology_15_days",
@@ -1350,7 +1350,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/radiology_15_days from Art. 61 and collect a variant-specific pytest node."
+      "remediation": "Radiation premium is separate; verify 15 consecutive paid calendar days without spending ordinary ferie."
     },
     {
       "id": "paid_leave_residence_permit_one_day",
@@ -1365,7 +1365,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/residence_permit_one_day from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Need a worker-specific authorised renewal appointment with travel time, limited to one working day rather than paid as mileage."
     },
     {
       "id": "paid_leave_safety_representative_hours",
@@ -1380,7 +1380,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/safety_representative_hours from Art. 45 and collect a variant-specific pytest node."
+      "remediation": "Validate the paid representative hours by site size; they are not the separate training hours."
     },
     {
       "id": "paid_leave_serious_family_illness_three_days",
@@ -1395,7 +1395,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/serious_family_illness_three_days from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Check whether the referral leaves any contractual difference from the statutory three days; remove the row only if exclusively statutory."
     },
     {
       "id": "paid_leave_study_exams",
@@ -1410,7 +1410,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/study_exams from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "Need a stated qualifying exam day and unchanged gross; do not consume the shared course-training pool for exam-day permission."
     },
     {
       "id": "paid_leave_training_fund_12_hours",
@@ -1440,7 +1440,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_assembly_15_hours from Art. 78 and collect a variant-specific pytest node."
+      "remediation": "Pay normal wages for approved assembly time; distinguish the ten-hour and five-hour convenor shares before testing the ceiling."
     },
     {
       "id": "paid_leave_union_leaders_12_hours_month",
@@ -1455,7 +1455,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/union_leaders_12_hours_month from Art. 79 and collect a variant-specific pytest node."
+      "remediation": "No scenario enforces a monthly, non-bankable permission per eligible union office holder."
     },
     {
       "id": "paid_leave_violence_protection_90_days",
@@ -1470,7 +1470,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_leave/violence_protection_90_days from Art. 34(6) and collect a variant-specific pytest node."
+      "remediation": "Resolve the maternity cross-reference against the INPS benefit and preserve seniority, ferie and extra-month accruals."
     },
     {
       "id": "paid_training_mandatory_hours",
@@ -1502,7 +1502,7 @@
       "calculation": "paid_training",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement paid_training/rls_additional_hours from Art. 45 and collect a variant-specific pytest node."
+      "remediation": "No case separates representative training time from the separate paid representative-duty allotment."
     },
     {
       "id": "parental_leave_hourly_use",
@@ -1534,7 +1534,7 @@
       "calculation": "parental_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement parental_leave/optional_30_percent from Art. 34(3) and collect a variant-specific pytest node."
+      "remediation": "The hourly case proves mode of use only; the daily case still needs the contractual wage base versus current INPS rate reconciled."
     },
     {
       "id": "part_time_elastic_variation",
@@ -1601,7 +1601,7 @@
       "calculation": "personal_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement personal_allowance/legacy_c_to_d_transitions from Tabella 2 and collect a variant-specific pytest node."
+      "remediation": "Prove the historic Table 2 carried amount by old and new positions; a simple present-level allowance would overpay new hires."
     },
     {
       "id": "personal_allowance_legacy_health_professions",
@@ -1616,7 +1616,7 @@
       "calculation": "personal_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement personal_allowance/legacy_health_professions from Art. 51 and collect a variant-specific pytest node."
+      "remediation": "Need documented service in the legacy cohort and recalculation by the destination grade on a later move."
     },
     {
       "id": "probation_pay_accrued_entitlements",
@@ -1631,7 +1631,7 @@
       "calculation": "probation_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement probation_pay/accrued_entitlements from Art. 14 and collect a variant-specific pytest node."
+      "remediation": "Ordinary monthly salary and notice exist; a probation-end case must also pay accrued ferie, thirteenth and TFR."
     },
     {
       "id": "professional_allowance_e1_coadjutor_5438_29",
@@ -1850,7 +1850,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/apprentice_exclusion from Art. 23(14) and collect a variant-specific pytest node."
+      "remediation": "No post-training scenario removes training service from the contractual seniority counter without changing statutory balances."
     },
     {
       "id": "seniority_b1_impiegato_cuoco_five_years",
@@ -1865,7 +1865,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/b1_impiegato_cuoco_five_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need exact role and tenure basis for the B-to-B1 move of office order staff or cooks and a threshold-month payroll."
     },
     {
       "id": "seniority_b4_educator_five_years",
@@ -1880,7 +1880,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/b4_educator_five_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No tested B4 advance for a qualifying educator after five years in the stated position."
     },
     {
       "id": "seniority_c1_administrative_five_years",
@@ -1895,7 +1895,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/c1_administrative_five_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need a C1 advancement trigger for the eligible administrative profile, without advancing every C employee."
     },
     {
       "id": "seniority_c_educator_15_years",
@@ -1910,7 +1910,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/c_educator_15_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Verify which educator history counts toward C after 15 years and test both sides of the qualifying date."
     },
     {
       "id": "seniority_d1_educator_post_2018",
@@ -1925,7 +1925,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d1_educator_post_2018 from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No eligible-service calculation cuts off pre-2018 service for this educator route to D1."
     },
     {
       "id": "seniority_d1_legacy_pre_2005_weight",
@@ -1940,7 +1940,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d1_legacy_pre_2005_weight from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need the old AIOP/ARIS cohorts and weighted prior service before computing the D1 threshold."
     },
     {
       "id": "seniority_d1_reduced_15_years",
@@ -1955,7 +1955,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d1_reduced_15_years from Art. 48 and collect a variant-specific pytest node."
+      "remediation": "No tested D1 threshold at 15 years of matching qualification in the same entity or group."
     },
     {
       "id": "seniority_d2_d3_reduced_thresholds",
@@ -1970,7 +1970,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d2_d3_reduced_thresholds from Art. 48 and collect a variant-specific pytest node."
+      "remediation": "Need separate D2/D3 threshold scenarios at 20 and 25 credited years, not universal seniority increases."
     },
     {
       "id": "seniority_d2_professional_progression",
@@ -1985,7 +1985,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d2_professional_progression from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Match the Art. 52 D2 eligible professional routes to the Art. 48 thresholds before pricing the level change."
     },
     {
       "id": "seniority_d3_professional_progression",
@@ -2000,7 +2000,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/d3_professional_progression from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Match the D3 professional routes separately from its experimental threshold and seniority cohorts."
     },
     {
       "id": "seniority_ds1_20_years",
@@ -2015,7 +2015,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/ds1_20_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No role-filtered DS-to-DS1 payment at 20 years of service in the specified grade lineage."
     },
     {
       "id": "seniority_ds2_25_years",
@@ -2030,7 +2030,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/ds2_25_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No collected DS2 threshold month at 25 qualifying years; show the prior DS1 pay beside it."
     },
     {
       "id": "seniority_ds3_30_years",
@@ -2045,7 +2045,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement seniority/ds3_30_years from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No DS3 test at 30 qualifying years; compare the DS2 amount immediately before the move."
     },
     {
       "id": "seniority_frozen_1993_ria",
@@ -2112,7 +2112,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle has ordinary 540 days and test covers 540 only, but not exceptional 600 on prolonged inpatient recurrence or unpaid 90 days thereafter; add these inputs and test."
+      "remediation": "Ordinary 540 is tested; need same-illness prolonged hospital recurrence for 600 and the optional unpaid protection to 690."
     },
     {
       "id": "sickness_first_365_days_full_pay",
@@ -2144,7 +2144,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sickness/lifesaving_full_pay from Art. 43 and collect a variant-specific pytest node."
+      "remediation": "Need therapy and qualifying after-effect dates outside comporto, paid at the full Art. 58 wage even beyond the ordinary limit."
     },
     {
       "id": "specific_allowance_administrative_87_79",
@@ -2278,7 +2278,7 @@
       "calculation": "sunday_holiday",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Holiday premium computed, but test for holiday without rest returns provisional: implement payment of hourly wage when compensatory rest is not provided within four months and collect test."
+      "remediation": "Holiday premium exists, but delayed rest or hourly payment after four months needs a due-date and no-duplicate-payment case."
     },
     {
       "id": "sunday_holiday_sunday_shift",
@@ -2328,7 +2328,7 @@
       "calculation": "suspension_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement suspension_pay/cautionary_half_salary from Art. 42 and collect a variant-specific pytest node."
+      "remediation": "Need a cautionary suspension classification distinct from discipline, with stated award and a half-salary ceiling."
     },
     {
       "id": "telework_expenses_phone_costs",
@@ -2343,7 +2343,7 @@
       "calculation": "telework_expenses",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement telework_expenses/phone_costs from Art. 28 and collect a variant-specific pytest node."
+      "remediation": "Need the bill reimbursement path rather than paid hours; a dedicated employer line creates no worker repayment."
     },
     {
       "id": "termination_compensation_research_precedence_breach_30_days",
@@ -2442,7 +2442,7 @@
       "calculation": "termination_tfr",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Test exercises radiation and on-call entering TFR only; all art. 73 components (bonus, coordination, professional, specific, notice) need implementation and tests."
+      "remediation": "Specific, professional, protected coordination and notice are priced, but the complete Art. 73 base including annual incentive is not tested."
     },
     {
       "id": "termination_tfr_pre_1982_impiegati",
@@ -2457,7 +2457,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/pre_1982_impiegati from Art. 73 and collect a variant-specific pytest node."
+      "remediation": "No pre-June-1982 historical service and pay base can be combined with modern TFR without a separate legacy component."
     },
     {
       "id": "termination_tfr_sickness_injury_accrual",
@@ -2472,7 +2472,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement termination_tfr/sickness_injury_accrual from Art. 43 and collect a variant-specific pytest node."
+      "remediation": "Need full contract pay as the TFR reference during both sickness and injury, independently of pay actually received."
     },
     {
       "id": "thirteenth_month_accrual_twelfths",
@@ -2522,7 +2522,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement travel_allowance/employer_training from Art. 34(1) and collect a variant-specific pytest node."
+      "remediation": "No receipt reimbursement case for required training travel, meals and lodging distinct from the rehabilitation flat rates."
     },
     {
       "id": "travel_allowance_rehab_center_breakfast_2_19",
@@ -2537,7 +2537,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement travel_allowance/rehab_center_breakfast_2_19 from Allegato 6 and collect a variant-specific pytest node."
+      "remediation": "Travel quotas have meals and nights, but no separate breakfast quantity at €2.19 for an eligible mission."
     },
     {
       "id": "travel_allowance_rehab_center_car",
@@ -2552,7 +2552,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement travel_allowance/rehab_center_car from Allegato 6 and collect a variant-specific pytest node."
+      "remediation": "A declared money refund exists; no computation from authorised distance, one-fifth fuel price and tolls is wired to the agreement."
     },
     {
       "id": "travel_allowance_rehab_center_meals_lodging",
@@ -2588,7 +2588,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/personal_withholding/test_union_dues_text.py::test_the_dues_of_the_ccnl_come_off_the_net[sanita-privata-aiop-aris]"
       ],
-      "remediation": "Recheck work_rules.union_dues against art. 80 (p. 102: 1% of paga base and contingenza, 12 payments; the delegation takes effect the month after it is signed, which the caller states as union_dues_from)"
+      "remediation": "Art. 80 p. 102: confirm 1% of base and contingenza for twelve months, from the month after the member signs the delegation."
     },
     {
       "id": "unpaid_leave_unrecovered_hours_deduction",
@@ -2620,7 +2620,7 @@
       "calculation": "ward_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement ward_allowance/infectious_health_5_16 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need infectious ward days by qualified medical worker, with no rate on days worked elsewhere."
     },
     {
       "id": "ward_allowance_infectious_support_1_03",
@@ -2635,7 +2635,7 @@
       "calculation": "ward_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement ward_allowance/infectious_support_1_03 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need separate support-profile infectious days, so OSS and auxiliary workers get the correct €1.03 rate."
     },
     {
       "id": "ward_allowance_intensive_operating_dialysis_4_13",
@@ -2650,7 +2650,7 @@
       "calculation": "ward_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement ward_allowance/intensive_operating_dialysis_4_13 from Art. 61(c) and collect a variant-specific pytest node."
+      "remediation": "Need daily qualified attendance in intensive, operating or dialysis units without counting the same day twice."
     },
     {
       "id": "worker_category_a3_legacy_profiles",
@@ -2665,7 +2665,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/a3_legacy_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "The A3 salary exists; a dated legacy profile-to-grade assignment still lacks a verified rule and month case."
     },
     {
       "id": "worker_category_category_a_profiles",
@@ -2680,7 +2680,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_a_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Prices exist for A, but the worker's auxiliary, cleaning or other listed profile is not mapped to A by payroll data."
     },
     {
       "id": "worker_category_category_b3_profiles",
@@ -2695,7 +2695,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_b3_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No payroll mapping for the B3 educator profile independent of the OSS service progression."
     },
     {
       "id": "worker_category_category_b_profiles",
@@ -2710,7 +2710,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_b_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need a verified B initial assignment keyed to the listed office, switchboard and comparable profiles."
     },
     {
       "id": "worker_category_category_c_profiles",
@@ -2725,7 +2725,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_c_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No general C profile-to-level selection test distinct from the single C-grade prices."
     },
     {
       "id": "worker_category_category_d_educator_l19",
@@ -2740,7 +2740,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_d_educator_l19 from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need an L-19 credential and educator-role grade selection without conflating a health educator qualification."
     },
     {
       "id": "worker_category_category_d_profiles",
@@ -2755,7 +2755,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/category_d_profiles from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "D salary is covered, but the qualifying clinical and technical job profiles do not select D automatically."
     },
     {
       "id": "worker_category_d2_coordinator_admin",
@@ -2770,7 +2770,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/d2_coordinator_admin from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No job and facility facts choose D2 for qualifying office or service heads; the Art. 63 allowance alone does not classify them."
     },
     {
       "id": "worker_category_d4_bed_count",
@@ -2785,7 +2785,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/d4_bed_count from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need establishment type and bed thresholds to choose the D4 office grade rather than just declare D4."
     },
     {
       "id": "worker_category_ds4_directors",
@@ -2800,7 +2800,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/ds4_directors from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "The DS4 price exists; actual nursing or rehabilitation director qualifications remain caller-classified."
     },
     {
       "id": "worker_category_ds_coordinator_after_24_months",
@@ -2815,7 +2815,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/ds_coordinator_after_24_months from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "Need 24 months in a qualifying coordination assignment for DS, separate from the monthly coordination allowance."
     },
     {
       "id": "worker_category_e2_directors",
@@ -2830,7 +2830,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/e2_directors from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "E2 rates exist, but the qualifying director/facility classification is unresolved as a grade-selection rule."
     },
     {
       "id": "worker_category_e_by_bed_count",
@@ -2845,7 +2845,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/e_by_bed_count from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No verified E assignment by institution type, bed count and managerial profile; the monthly minimum alone is priced."
     },
     {
       "id": "worker_category_operai_impiegati",
@@ -2860,7 +2860,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/operai_impiegati from Art. 46 and collect a variant-specific pytest node."
+      "remediation": "Cannot infer legal blue- or white-collar class merely from a pay grade that spans profiles; validate the applicable classification."
     },
     {
       "id": "worker_category_oss_b2_initial",
@@ -2875,7 +2875,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/oss_b2_initial from Art. 52 and collect a variant-specific pytest node."
+      "remediation": "No declared OSS qualification-to-B2 assignment test for the starting grade."
     },
     {
       "id": "worker_category_oss_b3_after_three_years",
@@ -2890,7 +2890,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/oss_b3_after_three_years from Art. 48 and collect a variant-specific pytest node."
+      "remediation": "Need the first-of-next-month B3 transition after three years as an OSS rather than an arbitrary B3 hire date."
     },
     {
       "id": "worker_category_rehab_center_director_e_e1",
@@ -2905,7 +2905,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement worker_category/rehab_center_director_e_e1 from Allegato 6 and collect a variant-specific pytest node."
+      "remediation": "The E1 allowance is priced. Need separate centre service mix to select E or E1, with the E seniority bracket."
     },
     {
       "id": "working_hours_apprentice_training",
@@ -2920,7 +2920,7 @@
       "calculation": "working_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement working_hours/apprentice_training from Art. 23 and collect a variant-specific pytest node."
+      "remediation": "No time-classification case counts internal and external scheduled training as hours worked under this apprenticeship."
     },
     {
       "id": "working_hours_changing_time_uniform",
@@ -2935,7 +2935,7 @@
       "calculation": "working_hours",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement working_hours/changing_time_uniform from Art. 18(10) and collect a variant-specific pytest node."
+      "remediation": "Need an eligible mandatory clothing-change fact and its 14 minutes inside recognised working time, not an automatic overtime premium."
     },
     {
       "id": "working_hours_level_groups",
@@ -2970,7 +2970,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_aiop_aris"
       ],
-      "remediation": "Recheck art. 43 at the next renewal"
+      "remediation": "On renewal, recheck whether full pay is still guaranteed in the first 365 days of recognised injury."
     },
     {
       "id": "workplace_injury_inail_advance_60_percent",
@@ -2987,7 +2987,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_aiop_aris_past_90_days"
       ],
-      "remediation": "Recheck art. 43 at the next renewal"
+      "remediation": "On renewal, confirm the separate 60% employer advance and the settlement against INAIL payment."
     }
   ]
 }
