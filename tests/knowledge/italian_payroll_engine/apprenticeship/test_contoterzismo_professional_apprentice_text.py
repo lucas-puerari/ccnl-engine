@@ -64,3 +64,13 @@ def test_the_national_pay_schedule(level: str, months: int, gross: str) -> None:
         )
     )
     assert result.period_gross == Decimal(gross)
+    destination = Decimal(
+        {"2": "2150.35", "3": "1974.03", "4": "1793.53", "5": "1689.28"}[level]
+    )
+    assert result.period_gross >= destination * Decimal("0.70")
+    noticed = any(
+        item.variant == "apprentice_pay_territorial_percentage"
+        and "provincial percentage schedules NOT FOUND" in item.summary
+        for item in result.limitations
+    )
+    assert noticed == (months < {"2": 36, "3": 30, "4": 24, "5": 24}[level])

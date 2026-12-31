@@ -49,7 +49,7 @@
       "calculation": "apprentice_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Acquire the governing Contratti territoriali di lavoro. The national first-stage floor of 70% does not set the territorial wages or progression."
+      "remediation": "Art. 40 provincial percentage schedules NOT FOUND in the available texts. The payroll uses the national under-classification schedule; 70% is only the first-period floor of the alternative, not a local pay schedule."
     },
     {
       "id": "base_salary_daily_hourly_divisor",
@@ -887,11 +887,13 @@
         "section": "Art. 27"
       },
       "discriminant": "impiegati",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules.injury_rules_by_category.impiegato",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 3+3, 5+5, 6+6 months full/half pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_clerical_contractor_injury"
+      ],
+      "remediation": "Art. 27 B2: protected clerical pay is 3, 5 or 6 months at full salary followed by the same number at half salary, net of insurer payments, using completed tenure on the injury date. Treat the ten-year boundary at the more favourable tier. Measure each band in months following the injury day. The separate 12-month window aggregating distinct occupational episodes is not inferred from ordinary sickness or from the current injury."
     },
     {
       "id": "workplace_injury_operai",

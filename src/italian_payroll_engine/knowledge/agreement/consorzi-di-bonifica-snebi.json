@@ -121,7 +121,7 @@
       },
       {
         "kind": "info",
-        "text": "Art. 40 pays the specialized Area D worker qualifying at D116 at the rate of the D107 profile for the 12-month training term. Destinations in Areas A, B and C remain out of scope until the lower pay profiles are established."
+        "text": "Art. 40 pays the specialized Area D worker qualifying at D116 at the rate of the D107 profile for the 12-month training term. Arts. 2 and 41 support the separate Area A, B and C training profiles."
       },
       {
         "kind": "source",
@@ -1356,6 +1356,318 @@
           "method": "ai",
           "model": "gpt-6.2-sol",
           "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "area_a_concept",
+      "destination_levels": [
+        "A134"
+      ],
+      "categories": [
+        "impiegato"
+      ],
+      "ladder": [
+        "C127",
+        "B128",
+        "A134"
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "12–15, 47–49, 199",
+          "section": "Arts. 2, 40 and 41; Annex L art. 6",
+          "quote": "spondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a"
+        },
+        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination A134, pay C127 in the first year and B128 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:13:13+00:00",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "area_a_technical",
+      "destination_levels": [
+        "A135"
+      ],
+      "categories": [
+        "impiegato"
+      ],
+      "ladder": [
+        "B128",
+        "A134",
+        "A135"
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "12–15, 47–49, 199",
+          "section": "Arts. 2, 40 and 41; Annex L art. 6",
+          "quote": "spondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a"
+        },
+        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination A135, pay B128 in the first year and A134 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:13:13+00:00",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "area_b_executive_b128",
+      "destination_levels": [
+        "B128_clerk"
+      ],
+      "categories": [
+        "impiegato"
+      ],
+      "ladder": [
+        "D116",
+        "C127",
+        "B128_clerk"
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "12–15, 47–49, 199",
+          "section": "Arts. 2, 40 and 41; Annex L art. 6",
+          "quote": "spondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a"
+        },
+        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination B128, B132, pay D116 in the first year and C127 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:13:13+00:00",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "area_b_executive_b132",
+      "destination_levels": [
+        "B132_clerk"
+      ],
+      "categories": [
+        "impiegato"
+      ],
+      "ladder": [
+        "D116",
+        "C127",
+        "B132_clerk"
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "12–15, 47–49, 199",
+          "section": "Arts. 2, 40 and 41; Annex L art. 6",
+          "quote": "spondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a"
+        },
+        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination B128, B132, pay D116 in the first year and C127 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:13:13+00:00",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "area_c_specialist_c118",
+      "destination_levels": [
+        "C118"
+      ],
+      "categories": [
+        "operaio"
+      ],
+      "ladder": [
+        "D115",
+        "D116",
+        "C118"
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "12–15, 47–49, 199",
+          "section": "Arts. 2, 40 and 41; Annex L art. 6",
+          "quote": "spondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a"
+        },
+        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination C118, C127, pay D115 in the first year and D116 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:13:13+00:00",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "area_c_specialist_c127",
+      "destination_levels": [
+        "C127"
+      ],
+      "categories": [
+        "operaio"
+      ],
+      "ladder": [
+        "D115",
+        "D116",
+        "C127"
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "12–15, 47–49, 199",
+          "section": "Arts. 2, 40 and 41; Annex L art. 6",
+          "quote": "spondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a"
+        },
+        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination C118, C127, pay D115 in the first year and D116 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:13:13+00:00",
           "effective_from": "2025-07-01",
           "verification_status": "unverified"
         }
@@ -5387,6 +5699,194 @@
           }
         }
       ]
+    },
+    {
+      "code": "B128_clerk",
+      "order": 26,
+      "description": "B128 clerical profile",
+      "category": "impiegato",
+      "ladder": "clerical_area_b",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2025-07-01",
+            "valid_until": "2026-01-01",
+            "value": "1921.73",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "consorzi-di-bonifica-snebi-tables-558ceea9",
+                  "title": "consorzi-di-bonifica-snebi: tabelle retributive (flai-ccnl-2026.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+                  "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+                },
+                "page": "159",
+                "section": "Allegato A, Retribuzione 2025-2026 dipendenti in servizio dal 15 luglio 2000, colonna Ret. 01/07/25",
+                "quote": "128         € 1.866,12               55,61        € 1.921,73               42,00        € 1.963,73"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "effective_from": "2025-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-07T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "1963.73",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "consorzi-di-bonifica-snebi-tables-558ceea9",
+                  "title": "consorzi-di-bonifica-snebi: tabelle retributive (flai-ccnl-2026.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+                  "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+                },
+                "page": "159",
+                "section": "Allegato A, Retribuzione 2025-2026 dipendenti in servizio dal 15 luglio 2000, colonna Ret. 01/01/26",
+                "quote": "128         € 1.866,12               55,61        € 1.921,73               42,00        € 1.963,73"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-07T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "13",
+          "section": "Art. 2, Area B clerical profile",
+          "quote": "Impiegati che svolgono attività esecutiva di carattere tecnico od am-\nministrativo con margini di autonomia contenuti in limiti ristretti e pre-\nstabiliti."
+        },
+        "transformation": "Add a distinct clerical destination with the same pay parameter; do not change the existing manual and legacy level categories.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:13:13+00:00",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "code": "B132_clerk",
+      "order": 27,
+      "description": "B132 clerical profile",
+      "category": "impiegato",
+      "ladder": "clerical_area_b",
+      "base_salary": {
+        "periods": [
+          {
+            "valid_from": "2025-07-01",
+            "valid_until": "2026-01-01",
+            "value": "1981.79",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "consorzi-di-bonifica-snebi-tables-558ceea9",
+                  "title": "consorzi-di-bonifica-snebi: tabelle retributive (flai-ccnl-2026.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+                  "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+                },
+                "page": "159",
+                "section": "Allegato A, Retribuzione 2025-2026 dipendenti in servizio dal 15 luglio 2000, colonna Ret. 01/07/25",
+                "quote": "132         € 1.924,44               57,35        € 1.981,79               43,31        € 2.025,10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "effective_from": "2025-07-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-07T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
+              }
+            }
+          },
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "2025.10",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "consorzi-di-bonifica-snebi-tables-558ceea9",
+                  "title": "consorzi-di-bonifica-snebi: tabelle retributive (flai-ccnl-2026.pdf)",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+                  "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+                },
+                "page": "159",
+                "section": "Allegato A, Retribuzione 2025-2026 dipendenti in servizio dal 15 luglio 2000, colonna Ret. 01/01/26",
+                "quote": "132         € 1.924,44               57,35        € 1.981,79               43,31        € 2.025,10"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-5",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
+                "effective_from": "2026-01-01",
+                "verified_by": "claude-opus-5-5",
+                "verified_at": "2026-11-07T00:00:00Z",
+                "verification_status": "verified",
+                "review_id": "2026-11-08-ai-consorzi-di-bonifica-snebi-tables"
+              }
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "13",
+          "section": "Art. 2, Area B clerical profile",
+          "quote": "Impiegati che svolgono attività esecutiva di carattere tecnico od am-\nministrativo con margini di autonomia contenuti in limiti ristretti e pre-\nstabiliti."
+        },
+        "transformation": "Add a distinct clerical destination with the same pay parameter; do not change the existing manual and legacy level categories.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T22:13:13+00:00",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
     }
   ],
   "ruleset": {
@@ -5395,7 +5895,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
-    "source_hash": "d6b9df13ced49eba6f58fa053e4c9635438b17fdd67066ac79aa15123f35ec52",
+    "source_hash": "d4b778bf0fbb331b4bea03f5257d6f31716a7db086e02edf8d2886cbf8041cbb",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

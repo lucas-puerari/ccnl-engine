@@ -76,8 +76,20 @@
         "text": "Salary floors reflect CCNL national minimums only. kitech.it (CodiceCateg=1) shows values ca. EUR 20/month higher — those are in-assenza-di-contratto-integrativo-territoriale top-ups, not CCNL minimums. redigo.info and ilccnl.it agree on the lower CCNL floor used here."
       },
       {
-        "kind": "info",
-        "text": "SIMPLIFICATION: Art. 40 national professional apprenticeship pay is modeled for levels 2 to 5. The territorial percentage schedules are not modeled; apply these tracks only when the national schedule governs. State the actual training end if shorter. The 70% territory floor does not provide a complete territorial schedule."
+        "kind": "simplification",
+        "text": "Art. 40 provincial percentage schedules NOT FOUND in the available texts. The payroll uses the national under-classification schedule; 70% is only the first-period floor of the alternative, not a local pay schedule.",
+        "capability": "base_salary",
+        "monetary_impact": "unknown",
+        "limitation": {
+          "variant": "apprentice_pay_territorial_percentage",
+          "applies_when": {
+            "contract_types": [
+              "apprentice"
+            ]
+          },
+          "remediation": "Art. 40 provincial percentage schedules NOT FOUND in the available texts. The payroll uses the national under-classification schedule; 70% is only the first-period floor of the alternative, not a local pay schedule.",
+          "status": "open"
+        }
       },
       {
         "kind": "info",
@@ -2799,7 +2811,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "a50bee4fd8ad65304cf19772cd0ae1eb3883195480c9b5c92631c69bb399f226",
+    "source_hash": "6080ac688d44c4cecffa4304f75c47f2d097000d62590e18de07bf002eb181c8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3960,7 +3972,7 @@
             ]
           },
           {
-            "seniority_months_from": 121,
+            "seniority_months_from": 120,
             "bands": [
               {
                 "day_from": 1,
@@ -3982,24 +3994,23 @@
           "location": {
             "source_document": {
               "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
-              "title": "CCNL Contoterzismo in agricoltura CAI-Agromec 2024-2027 (FAI-CISL, scansione)",
+              "title": "CCNL Contoterzismo 2024-2027",
               "kind": "associazione",
               "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
-              "published_on": "2024-01-01",
               "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
             },
             "page": "28",
             "section": "Art. 27 B2",
-            "quote": "sospensione per infortunio o malattia professionale si sommano quando si verificano nell'arco di"
+            "quote": "L'impiegato in stato di infortunio o malattia professionale avrà diritto al seguente trattamento\neconomico:"
           },
           "extraction": {
             "method": "ai",
             "model": "gpt-6.2-sol",
-            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "extraction_timestamp": "2026-12-31T22:15:44+00:00",
             "verification_status": "unverified",
             "effective_from": "2024-06-18"
           },
-          "transformation": "Clerks: full and half gross salary in successive periods of 3, 5 or 6 months each by seniority, offsetting the insurer. Bands cover one episode, not the 12-month lookback. The over-ten-year tier uses the first completed month beyond ten years."
+          "transformation": "Art. 27 B2: protected clerical pay is 3, 5 or 6 months at full salary followed by the same number at half salary, net of insurer payments, using completed tenure on the injury date. Treat the ten-year boundary at the more favourable tier. Measure each band in months following the injury day. The separate 12-month window aggregating distinct occupational episodes is not inferred from ordinary sickness or from the current injury."
         }
       }
     }
