@@ -51,12 +51,12 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 14 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | 562.729 | 2024 | ✅ | — | 72 / 21 / 0 / 0 | 119 su 119 | 📝 |
 | 15 | H052 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | Turismo | 562.729 | 2024 | ✅ | — | 85 / 2 / 0 / 0 | 169 su 169 | 🤖 |
 | 16 | H052 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | Turismo | 562.729 | 2024 | ⚠️ | base_salary | 75 / 2 / 0 / 0 | 167 su 167 | 🤖 |
-| 17 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | 537.450 | 2025 | ⚠️ | base_salary | 78 / 26 / 0 / 0 | 116 su 132 | 📝 |
+| 17 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | 537.450 | 2025 | ⚠️ | base_salary | 77 / 56 / 0 / 0 | 143 su 173 | 📝 |
 | 18 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra)](logistica-trasporto-confetra.md) | logistica | 531.762 | 2024 | ✅ | — | 201 / 3 / 0 / 0 | 119 su 119 | 🤖 |
 | 19 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | logistica | 531.762 | 2024 | ✅ | — | 183 / 29 / 0 / 0 | 151 su 151 | 🤖 |
 | 20 | C030 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | metalmeccanico | 513.858 | 2024 | ✅ | — | 177 / 41 / 0 / 0 | 203 su 203 | 🤖 |
 | 21 | C018 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | metalmeccanico | 383.068 | 2026 | ⏳ | base_salary (dal 01/06/2027) | 106 / 15 / 0 / 0 | 185 su 185 | 🤖 |
-| 22 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | 382.820 | 2026 | ✅ | — | 22 / 21 / 0 / 0 | 12 su 169 | 📝 |
+| 22 | S105 | [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | Pubblica Amministrazione | 382.820 | 2026 | ✅ | — | 22 / 23 / 0 / 0 | 61 su 169 | 📝 |
 | 23 | T151 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | servizi socio-assistenziali | 370.134 | 2024 | ✅ | — | 80 / 59 / 0 / 0 | 117 su 117 | 🤖 |
 | 24 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | multiservizi | 368.373 | 2021 | ⚠️ | base_salary | 143 / 16 / 0 / 0 | 78 su 81 | 📝 |
 | 25 | K511 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | multiservizi | 368.373 | 2025 | ⏳ | base_salary (dal 01/03/2029) | 173 / 24 / 0 / 0 | 78 su 78 | 🤖 |
@@ -67,21 +67,21 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215.950 | 2025 | ⏳ | base_salary (dal 01/07/2027) | 429 / 3 / 0 / 0 | 157 su 157 | 🤖 |
 | 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | 2024 | ✅ | — | 290 / 10 / 0 / 0 | 40 su 331 | 📝 |
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
-| 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 52 / 5 / 0 / 0 | 16 su 168 | 📝 |
+| 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 52 / 12 / 0 / 0 | 66 su 167 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178.173 | 2025 | ⚠️ | base_salary | 117 / 17 / 0 / 0 | 208 su 208 | 🤖 |
 | 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161.320 | 2025 | ✅ | — | 137 / 0 / 0 / 0 | 155 su 155 | 🤖 |
 | 36 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | 157.917 | 2024 | ✅ | — | 297 / 1 / 0 / 0 | 232 su 232 | 🤖 |
-| 37 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | 146.397 | 2020 | ✅ | — | 73 / 2 / 0 / 0 | 28 su 185 | 📝 |
-| 38 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | 143.396 | 2024 | ✅ | — | 89 / 8 / 0 / 0 | da leggere | 📝 |
+| 37 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | 146.397 | 2020 | ✅ | — | 73 / 44 / 0 / 0 | 95 su 184 | 📝 |
+| 38 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | 143.396 | 2024 | ✅ | — | 89 / 8 / 0 / 0 | 6 su 14 | 📝 |
 | 39 | T141 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | servizi socio-assistenziali | 134.985 | 2025 | ✅ | — | 71 / 1 / 0 / 0 | 192 su 192 | 🤖 |
 | 40 | N/A | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile | 133.775 | 2025 | ✅ | termination_notice | 73 / 130 / 0 / 0 | 16 su 64 | 📝 |
 | 41 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | Pubblica Amministrazione | 133.021 | 2026 | ✅ | — | 5 / 10 / 0 / 0 | 13 su 101 | 📝 |
 | 42 | S225 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | Pubblica Amministrazione | 133.021 | 2026 | ✅ | — | 40 / 7 / 0 / 0 | 8 su 117 | 📝 |
-| 43 | K411 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | telecomunicazioni | 132.714 | 2025 | ✅ | — | 29 / 40 / 0 / 0 | 21 su 174 | 📝 |
+| 43 | K411 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | telecomunicazioni | 132.714 | 2025 | ✅ | — | 29 / 40 / 0 / 0 | 22 su 174 | 📝 |
 | 44 | H515 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | acconciatura ed estetica | 129.883 | 2024 | ✅ | — | 50 / 2 / 0 / 0 | 88 su 88 | 🤖 |
-| 45 | K540 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | servizi ambientali | 123.298 | 2025 | ✅ | — | 140 / 41 / 0 / 0 | 11 su 524 | 📝 |
-| 46 | E015 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | panificazione e alimentazione artigianato | 116.360 | 2024 | ✅ | — | 11 / 51 / 0 / 0 | da leggere | 📝 |
-| 47 | F051 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | industria | 112.376 | 2026 | ⏳ | base_salary (dal 01/01/2027) | 36 / 98 / 0 / 0 | 33 su 267 | 📝 |
+| 45 | K540 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | servizi ambientali | 123.298 | 2025 | ✅ | — | 140 / 41 / 0 / 0 | 16 su 525 | 📝 |
+| 46 | E015 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | panificazione e alimentazione artigianato | 116.360 | 2024 | ✅ | — | 11 / 51 / 0 / 0 | 6 su 9 | 📝 |
+| 47 | F051 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | industria | 112.376 | 2026 | ⏳ | base_salary (dal 01/01/2027) | 36 / 99 / 0 / 0 | 38 su 268 | 📝 |
 | 48 | I022 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | trasporti | 111.699 | 2024 | ✅ | termination_notice | 115 / 138 / 0 / 0 | 20 su 167 | 📝 |
 | 49 | K700 | [CCNL Poste Italiane S.p.A. (personale non dirigente)](poste-italiane-k700.md) | Servizi postali | 109.180 | 2024 | ✅ | — | 21 / 50 / 0 / 0 | 7 su 156 | 📝 |
 | 50 | K521 | [CCNL per i dipendenti delle imprese artigiane esercenti servizi di pulizia, disinfezione, disinfestazione, derattizzazione e sanificazione](pulizia-artigianato-confartigianato.md) | pulizia artigianato | 94.732 | 2025 | ✅ | — | 141 / 0 / 0 / 0 | 127 su 127 | 🤖 |
@@ -100,18 +100,18 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 63 | A016 | [CCNL Cooperative e Consorzi Agricoli](cooperative-consorzi-agricoli.md) | cooperative e consorzi agricoli — impiegati e operai agricoli | circa 60.000 | 2024 | ✅ | — | 52 / 5 / 0 / 0 | 21 su 141 | 📝 |
 | 64 | J121 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | assicurazioni | 57.281 | 2026 | ✅ | — | 64 / 9 / 0 / 0 | 12 su 193 | 📝 |
 | 65 | G022 | [CCNL Carta e Cartone — Aziende Industriali (Assocarta)](carta-cartone-assocarta.md) | carta-cartone | 56.049 | 2026 | ✅ | — | 26 / 59 / 0 / 0 | 10 su 166 | 📝 |
-| 66 | K321 | [CCNL Gas e Acqua — Utilitalia/Proxigas/Anfida/Assogas](gas-acqua-utilitalia.md) | gas e acqua | 55.914 | 2025 | ✅ | — | 60 / 15 / 0 / 0 | 10 su 108 | 📝 |
+| 66 | K321 | [CCNL Gas e Acqua — Utilitalia/Proxigas/Anfida/Assogas](gas-acqua-utilitalia.md) | gas e acqua | 55.914 | 2025 | ✅ | — | 60 / 15 / 0 / 0 | 10 su 109 | 📝 |
 | 67 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | vigilanza-privata | 55.327 | 2023 | ✅ | — | 67 / 2 / 0 / 0 | 119 su 119 | 🤖 |
 | 68 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)](vigilanza-privata-assiv-sf.md) | vigilanza privata — servizi fiduciari (SF) | 55.327 | 2023 | ✅ | — | 66 / 0 / 0 / 0 | 24 su 101 | 📝 |
-| 69 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | 53.767 | 2025 | ✅ | — | 62 / 0 / 0 / 0 | 18 su 186 | 📝 |
+| 69 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | 53.767 | 2025 | ✅ | — | 62 / 1 / 0 / 0 | 23 su 191 | 📝 |
 | 70 | H058 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi | 52.092 | 2024 | ✅ | — | 63 / 7 / 0 / 0 | 32 su 279 | 📝 |
 | 71 | B018 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | chimica | 50.006 | 2026 | ⚠️ | base_salary | 89 / 4 / 0 / 0 | 94 su 94 | 🤖 |
 | 72 | I810 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | trasporto aereo | 46.026 | 2025 | ✅ | — | 67 / 39 / 0 / 0 | 15 su 104 | 📝 |
-| 73 | E023 | [CCNL Panificazione e Settori Affini — Industria (Assipan/Fiesa)](panificazione-assipan.md) | alimentare | 43.149 | 2025 | ✅ | — | 39 / 16 / 0 / 0 | 9 su 68 | 📝 |
+| 73 | E023 | [CCNL Panificazione e Settori Affini — Industria (Assipan/Fiesa)](panificazione-assipan.md) | alimentare | 43.149 | 2025 | ✅ | — | 39 / 16 / 0 / 0 | 9 su 72 | 📝 |
 | 74 | D121 | [CCNL per i lavoratori addetti all'industria delle calzature](calzaturiero-assocalzaturifici.md) | industria | 42.620 | 2024 | ✅ | termination_notice | 53 / 2 / 0 / 0 | 21 su 137 | 📝 |
 | 75 | T271 | [CCNL Scuole Materne — FISM](scuole-materne-fism.md) | istruzione privata cattolica per l'infanzia | 39.233 | 2026 | ✅ | — | 106 / 1 / 0 / 0 | 112 su 112 | 🤖 |
 | 76 | H401 | [CCNL Dipendenti da Proprietari di Fabbricati (Confedilizia)](portieri-fabbricati-confedilizia.md) | portieri e custodi di condominio | 38.063 | 2025 | ✅ | — | 129 / 3 / 0 / 0 | 93 su 93 | 🤖 |
-| 77 | J271 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | credito | 36.344 | 2024 | ✅ | — | 43 / 9 / 0 / 0 | 20 su 127 | 📝 |
+| 77 | J271 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | credito | 36.344 | 2024 | ✅ | — | 43 / 9 / 0 / 0 | 20 su 128 | 📝 |
 | 78 | B254 | [CCNL Energia e Petrolio (Confindustria Energia)](energia-petrolio-confindustria.md) | energia | 36.172 | 2025 | ✅ | — | 157 / 34 / 0 / 0 | 4 su 69 | 📝 |
 | 79 | T241 | [CCNL Istituzioni Formative Private (Scuole Private Religiose) — AGIDAE](scuole-private-agidae.md) | istruzione privata | 35.484 | 2026 | ✅ | — | 22 / 28 / 0 / 0 | 12 su 98 | 📝 |
 | 80 | C01A | [CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)](metalmeccanico-confimi-pmi.md) | metalmeccanico | 34.141 | 2026 | ✅ | — | 49 / 22 / 0 / 0 | 9 su 275 | 📝 |
@@ -119,7 +119,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 82 | E018 | [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | Alimentare | 31.744 | 2025 | ✅ | — | 273 / 43 / 0 / 0 | 6 su 133 | 📝 |
 | 83 | D111 | [CCNL per i lavoratori addetti alle industrie delle pelli e dei succedanei della pelle (Assopellettieri)](pelli-cuoio-industria-assopellettieri.md) | industria | 29.482 | - | ⚠️ | base_salary | 50 / 3 / 0 / 0 | 28 su 181 | 📝 |
 | 84 | G016 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | comunicazione grafica editoria stampa artigianato | 28.659 | 2024 | ✅ | — | 70 / 6 / 0 / 0 | 86 su 86 | 🤖 |
-| 85 | B132 | [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | vetro industria — settori meccanizzati | 28.035 | 2026 | ✅ | termination_notice | 411 / 1 / 0 / 0 | 3 su 99 | 📝 |
+| 85 | B132 | [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | vetro industria — settori meccanizzati | 28.035 | 2026 | ✅ | termination_notice | 411 / 1 / 0 / 0 | 3 su 100 | 📝 |
 | 86 | H077 | [CCNL Impianti e Attività Sportive Profit e No-profit](impianti-sportivi-sport.md) | impianti sportivi, palestre e attività sportive | 27.029 | 2024 | ✅ | — | 52 / 5 / 0 / 0 | 12 su 127 | 📝 |
 | 87 | B122 | [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | ceramica | 26.969 | 2024 | ✅ | — | 64 / 9 / 0 / 0 | 6 su 105 | 📝 |
 | 88 | B122 | [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | ceramica | 26.969 | 2024 | ✅ | — | 73 / 15 / 0 / 0 | 20 su 225 | 📝 |
@@ -132,7 +132,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 95 | B101 | [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | industria | 19.318 | 2024 | ✅ | — | 70 / 1 / 0 / 0 | 9 su 147 | 📝 |
 | 96 | T261 | [CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)](formazione-professionale.md) | formazione professionale | 18.203 | 2024 | ✅ | — | 7 / 33 / 0 / 0 | 14 su 124 | 📝 |
 | 97 | F021 | [CCNL Laterizi e Manufatti Cementizi - Industria](laterizi-industria-f021.md) | industria | 16.535 | 2025 | ✅ | — | 62 / 62 / 0 / 0 | 27 su 116 | 📝 |
-| 98 | E016 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | industria alimentare — cooperative di produzione e lavoro | 15.290 | 2024 | ✅ | — | 63 / 28 / 0 / 0 | 9 su 163 | 📝 |
+| 98 | E016 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | industria alimentare — cooperative di produzione e lavoro | 15.290 | 2024 | ✅ | — | 63 / 28 / 0 / 0 | 9 su 164 | 📝 |
 | 99 | C021 | [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | industria | 14.074 | 2026 | ✅ | — | 46 / 32 / 0 / 0 | 12 su 100 | 📝 |
 | 100 | I192 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | autostrade e trafori — addetti alle concessionarie autostradali | 13.687 | 2023 | ⚠️ | base_salary | 66 / 93 / 0 / 0 | 6 su 76 | 📝 |
 | 101 | D0L1 | [CCNL Lavanderie Industriali (Assosistema Confindustria)](lavanderie-industriali-assosistema.md) | lavanderie-industriali | 13.251 | 2026 | ✅ | — | 49 / 52 / 0 / 0 | 12 su 179 | 📝 |

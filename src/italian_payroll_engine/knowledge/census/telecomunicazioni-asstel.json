@@ -491,11 +491,13 @@
         "section": "Art. 40"
       },
       "discriminant": "hourly_divisor_173",
-      "rule": "ccnl/telecomunicazioni-asstel:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#parameters.hourly_divisor",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement base_salary/hourly_divisor_173 per Art. 40 page 103; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_asstel_quota_text.py::test_hourly_deduction"
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 40."
     },
     {
       "id": "base_salary_novice_customer_care",
@@ -1865,7 +1867,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sickness/continuous_extra_120 per Art. 36 page 96; collect a variant-specific test."
+      "remediation": "Art. 36 c. 10 p. 96 adds 120 days of paid retention for an uninterrupted illness or one return of at most two calendar months. Add this specific continuity predicate to prolonged comporto; the existing predicate also qualifies unrelated long illnesses and takes a fixed day count."
     },
     {
       "id": "sickness_full_180_half_185",
@@ -1895,7 +1897,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sickness/lifesaving_extra_120_half per Art. 36 page 96; collect a variant-specific test."
+      "remediation": "Art. 36 c. 10 p. 96 adds 120 days at half pay after the applicable retention limit for documented life-saving treatment. Add a qualifying extension after either ordinary or continuous-event comporto, without replacing the base limits."
     },
     {
       "id": "sickness_long_episode_60_cap_90",
@@ -1910,7 +1912,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sickness/long_episode_60_cap_90 per Art. 36 page 97; collect a variant-specific test."
+      "remediation": "Art. 36 c. 22 p. 97 requires full pay and a pay-only exclusion for episodes longer than 15 continuous days, limited to 60 days within a shared 90-day cap with hospital and therapy days. Allocate overlap to preserve the worker's entitlement and keep the retention clock intact."
     },
     {
       "id": "sickness_no_pay_during_unpaid_leave",
@@ -1940,7 +1942,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement sickness/protected_hospital_60 per Art. 36 page 97; collect a variant-specific test."
+      "remediation": "Art. 36 c. 22 p. 97 requires full pay and pay-only exclusions for hospital, day hospital and certified life-saving therapy, up to 60 days and within a shared 90-day cap with long illness. Add separate capped pay counters with overlapping dates counted once, keeping the retention clock intact."
     },
     {
       "id": "sickness_rolling_three_years",
@@ -2487,7 +2489,7 @@
       "calculation": "union_dues",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement optional 1% monthly deduction from minimum plus former contingency over 13 months. Collect a variant-specific test."
+      "remediation": "Art. 13 c. 2 p. 22 requires 1% of the minimum plus former contingency over 13 payments. Add a dedicated effective-dated dues base by level, prorated like the paid base salary. The bundled TEM also contains EDR and ERS; applying 1% to TEM overwithholds."
     },
     {
       "id": "unpaid_absence_unjustified",

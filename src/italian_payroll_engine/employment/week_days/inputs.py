@@ -13,8 +13,8 @@ from italian_payroll_engine.errors import InvalidInputError
 
 __all__ = ["WEEK_DAYS", "check_week_days"]
 
-#: The full-time weeks a CCNL sets a daily divisor for: five or six days.
-WEEK_DAYS = frozenset({5, 6})
+#: Supported full-time weeks, including compressed four-day schedules.
+WEEK_DAYS = frozenset({4, 5, 6})
 _PATH = "Employment.full_time_week_days"
 _FEATURE = "employment_facts"
 
@@ -23,14 +23,14 @@ def check_week_days(value: object) -> int | None:
     """Return the working days of the full-time week, validated.
 
     Returns:
-        ``value``, 5 or 6, or ``None`` when not stated.
+        ``value``, an integer from 4 through 6, or ``None`` when not stated.
 
     Raises:
-        InvalidInputError: When ``value`` is not ``None``, 5 or 6.
+        InvalidInputError: When the supplied value is outside the supported range.
     """
     if value is None:
         return None
     if isinstance(value, bool) or not isinstance(value, int) or value not in WEEK_DAYS:
-        msg = f"{_PATH} must be 5 or 6 working days, or None; got {value!r}"
+        msg = f"{_PATH} must be 4, 5 or 6 working days, or None; got {value!r}"
         raise InvalidInputError(msg, field=_PATH, feature=_FEATURE)
     return value

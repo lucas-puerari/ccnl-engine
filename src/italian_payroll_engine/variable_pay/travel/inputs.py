@@ -28,6 +28,7 @@ _TRAVEL_SPANS = (
     ("mission_hours", None),
     ("distance_km", None),
     ("documented_expenses", None),
+    ("eligible_meal_expenses", None),
     ("travel_hours", Decimal(24)),
     ("travel_hours_at_work", Decimal(24)),
     ("worked_hours", Decimal(24)),
@@ -40,6 +41,7 @@ _TRAVEL_FLAGS = (
     "relocation",
     "not_travelled",
     "harsh_site",
+    "special_mission",
 )
 _MEALS_LODGING = ("none", "one", "both")
 _TFR_BASES = ("none", "whole", "above_exempt")
@@ -133,6 +135,26 @@ def _check_documented_refund(event: TravelAllowanceEvent) -> None:
         )
 
 
+def _check_mission_payment(event: TravelAllowanceEvent) -> None:
+    """Reject incompatible payment modes for the same mission event.
+
+    Raises:
+        InvalidInputError: When the caller states competing payment modes.
+    """
+    modes = (
+        event.special_mission,
+        event.eligible_meal_expenses is not None,
+        event.daily_amount is not None
+        or event.mileage_reimbursement is not None
+        or event.documented_refund is not None,
+    )
+    if sum(modes) > 1:
+        msg = "state a special mission, meal receipts or a separate payment, not both"
+        raise InvalidInputError(
+            msg, field="TravelAllowanceEvent", feature="travel_allowance"
+        )
+
+
 @dataclass(frozen=True)
 class TravelAllowanceEvent:
     """Daily travel allowance (indennità di trasferta) of a block of days.
@@ -215,6 +237,10 @@ class TravelAllowanceEvent:
             ``None`` for a daily allowance or a mileage payment.
         documented_expenses: Documented board and lodging of each day, of
             which a CCNL pays a share (Tabacco art. 36: 20%).
+        eligible_meal_expenses: Approved documented meal cost per day, excluding
+            lodging and meeting any traceability requirements for exemption.
+        special_mission: An approved mission earning a flat allowance instead
+            of expense reimbursements because meal or lodging facilities are absent.
         travel_hours: Hours of travel outside the working hours of the day
             (Laterizi art. 89 lett. a: 35% of the hourly pay).
         travel_hours_at_work: Hours of travel of the day within the working
@@ -296,6 +322,8 @@ class TravelAllowanceEvent:
     host_province: str | None = None
     destination_population: int | None = None
     documented_refund: DocumentedRefund | None = None
+    eligible_meal_expenses: Decimal | None = None
+    special_mission: bool = False
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "travel_allowance"
@@ -367,6 +395,7 @@ class TravelAllowanceEvent:
                 require_bool(getattr(self, fact), f"{name}.{fact}", feature=feature)
         for flag in (*_TRAVEL_FLAGS, "mission_over_month", "mission_over_two_months"):
             require_bool(getattr(self, flag), f"{name}.{flag}", feature=feature)
+        _check_mission_payment(self)
         require_choice(
             self.meals_lodging, _MEALS_LODGING, f"{name}.meals_lodging", feature=feature
         )

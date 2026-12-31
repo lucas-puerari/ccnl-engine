@@ -255,6 +255,10 @@ def test_the_cemento_areas(level: str, service: int, months: int, days: int) -> 
         ("afam-aran", "ASSISTENTE", 60, _D, 2, 0, None),
         ("afam-aran", "FUNZIONARIO", 121, _R, 4, 0, None),
         ("funzioni-centrali-aran", "FUNZIONARI", 61, _D, 3, 0, None),
+        # Funzioni Centrali, c209278 art. 28(2) p. 44: half for resignation.
+        ("funzioni-centrali-aran", "OPERATORI", 60, _R, 1, 0, None),
+        ("funzioni-centrali-aran", "OPERATORI", 61, _R, 1, 15, None),
+        ("funzioni-centrali-aran", "OPERATORI", 121, _R, 2, 0, None),
         ("funzioni-locali-aran", "ISTRUTTORI", 121, _D, 4, 0, None),
         ("sanita-aran", "OPERATORI", 120, _D, 3, 0, None),
         ("sanita-aran", "OPERATORI", 120, _R, 1, 15, None),
@@ -286,11 +290,17 @@ def test_the_second_batch_of_tables(
     assert (band.months, band.days) == (months, days)
 
 
-@pytest.mark.parametrize("ccnl_id", ["funzioni-centrali-aran", "funzioni-locali-aran"])
-def test_the_aran_resignation_is_left_to_the_caller(ccnl_id: str) -> None:
-    """Half the dismissal terms: a fraction of a month in the middle band."""
-    level = load_ccnl(ccnl_id).levels[0].code
-    assert _notice(ccnl_id).band(level, _R, 61) is None
+@pytest.mark.parametrize(
+    ("slug", "term"),
+    [("funzioni-centrali-aran", (1, 15, 1)), ("funzioni-locali-aran", (3, 0, 2))],
+)
+def test_the_public_resignation_halves_the_middle_band(
+    slug: str, term: tuple[int, int, int]
+) -> None:
+    """Both public agreements: half the three-month term of the dismissal."""
+    band = _notice(slug).band("OPERATORI", _R, 61)
+    assert band is not None
+    assert (band.months, band.days, band.notice_divisor) == term
 
 
 def test_the_logistica_operai_levels_take_no_impiegato_band() -> None:

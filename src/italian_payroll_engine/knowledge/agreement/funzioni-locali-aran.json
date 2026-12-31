@@ -1362,13 +1362,47 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "6eb60d4b05fc378356550c6a1ed600454987fff17467ffc092d40ef2686cc54e",
+    "source_hash": "57e4b1ff89a3bcf68a4c08914b0815c9dda29302c014d9cf9222f1821f0ff6df",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "minimo_tabellare",
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2022-11-17",
+              "valid_until": null,
+              "value": "36"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16"
+            },
+            "page": "39",
+            "section": "Art. 29 c. 1",
+            "quote": "L’orario ordinario di lavoro è di 36 ore settimanali"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-17"
+          },
+          "note": "The later texts leave the ordinary week in force. A certified nonstandard week remains an input fact."
+        }
+      },
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1552,6 +1586,45 @@
         }
       ],
       "supplement_bands": [
+        {
+          "code": "MIDWEEK_HOLIDAY_SHIFT",
+          "description": "Scheduled shift actually worked on a midweek public holiday",
+          "work": "holiday",
+          "service": "midweek_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-17",
+                "valid_until": null,
+                "value": "1"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23"
+              },
+              "page": "36",
+              "section": "Art. 25 cc. 5(d), 5-bis, 6",
+              "quote": "turno festivo infrasettimanale: maggiorazione oraria del 100% della retribuzione di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:51:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-24"
+            },
+            "note": "The same rate applied from 17 November 2022 under 2019-2021 Art. 30 c. 5(d), PDF p. 42: 'turno festivo infrasettimanale: maggiorazione oraria del 100%'. Art. 25 c. 10 (PDF p. 37) replaces that article without changing the rate. State an actual public holiday shift via HolidayWorkEvent service midweek_holiday_shift. It earns one premium, not an ordinary holiday premium on top. If a midnight segment meets both c. 5(c) and c. 5(d), use 100% on the midweek holiday hours, EUR 51.78 more after rounding than 50% for eight Istruttore hours. Art. 7 c. 4(ac) may supply a local alternative."
+          }
+        },
         {
           "code": "U_NIGHT_0",
           "description": "Lavoro ordinario notturno senza rotazione per turno (22:00–06:00).",
@@ -1971,15 +2044,83 @@
       "entitlement_tiers": [
         {
           "service_months_min": 0,
-          "annual_days": "26"
+          "annual_days": "26",
+          "valid_until": "2027-01-01"
         },
         {
           "service_months_min": 36,
           "annual_days": "28"
         }
       ],
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "32",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "30",
+              "valid_until": "2027-01-01"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "32"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23"
+              },
+              "page": "39",
+              "section": "Art. 28 cc. 3-5",
+              "quote": "periodo di ferie è di 32 giorni"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:51:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-24"
+            },
+            "note": "Art. 30 c. 3 of 2025-2027 keeps the six-day entitlement; c. 18 replaces Art. 28 on 1 January 2027 and no longer sets a reduced new-hire tier. PDF pp. 39, 41."
+          }
+        }
+      ],
+      "vertical_week_prorated": true,
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-fl-2025-2027",
+              "title": "CCNL Comparto Funzioni Locali 2025-2027",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+              "published_on": "2026-10-28"
+            },
+            "page": "40",
+            "section": "Art. 30 c. 5",
+            "quote": "La frazione di mese superiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2027-01-01"
+          },
+          "note": "Same rule in 2022-2024 Art. 28 c. 7, PDF p. 40. Art. 52 c. 1(a), PDF p. 71, applies service proration to fixed terms. Art. 55 c. 9 keeps the full number of days for horizontal part time; c. 9-bis scales vertical leave by theoretical days (PDF pp. 77-78). A regular weekly pattern gives that share; a varying annual pattern needs an employer reconciliation."
+        }
+      },
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-funzioni-locali-2022-2024",
@@ -1995,15 +2136,12 @@
         },
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T08:35:16Z",
-          "verification_status": "verified",
-          "effective_from": "2026-02-23",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-12T08:35:16Z",
-          "review_id": "2026-10-12-ai"
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:51:21Z",
+          "verification_status": "unverified",
+          "effective_from": "2026-02-24"
         },
-        "transformation": "28 days on a five-day week (c. 2); 26 for a worker hired for the first time in a public administration, for the first three years of service (cc. 4-5). The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
+        "transformation": "28 days on a five-day week, 26 for the first three years of recognised public service through December 2026. State seniority including earlier public service at any administration. The 2025-2027 Art. 30 cc. 2-3, 18 (PDF pp. 39 and 41) replaces Art. 28 on 1 January 2027 and does not keep a lower entry tier. Art. 52 c. 1(a) still points to the displaced tier for fixed terms; from January 2027 apply the current entitlement to both contract types in the worker's favour. The difference is two days per year, worth EUR 158.14 at the 2027 Istruttore tabellare over 26, without assuming entitlement to cashout."
       }
     },
     "sickness_rules": {
@@ -2012,6 +2150,34 @@
       "cumulation": {
         "window_years": 3,
         "reduced_integration_rate": "0",
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "therapy_in_full": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-fl-2025-2027",
+                "title": "CCNL Comparto Funzioni Locali 2025-2027",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+                "published_on": "2026-10-28",
+                "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+              },
+              "page": "36",
+              "section": "Art. 28 cc. 1, 3",
+              "quote": "In tali giornate il dipendente ha diritto all’intera retribuzione prevista dall' art. 36, comma 11 lettera a)"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:51:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-10-29"
+            },
+            "note": "The same core rule applied under 2019-2021 Art. 50 c. 1 (PDF p. 62) and 2022-2024 Art. 30 cc. 1, 3 (PDF p. 42). Declare the eligible and certified dates for the agreement in effect. The contract explicitly excludes them from job-protection counts; exclude them from pay-band counts as well, the worker-favourable reading. At the 50% band a later ordinary day kept at 90% is EUR 31.56 higher on the March 2026 Istruttore quota."
+          }
+        },
         "bands": [
           {
             "seniority_months_from": 0,
@@ -2058,7 +2224,32 @@
       },
       "first_days_without_accessory_pay": 10,
       "hospital_convalescence_preserves_accessory": true,
-      "service_cause_full_pay": true
+      "service_cause_full_pay": true,
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aran-fl-2025-2027",
+            "title": "CCNL Comparto Funzioni Locali 2025-2027",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf",
+            "published_on": "2026-10-28",
+            "sha256": "145dca441a06b77763fa7fe5915113bd71c0105b296ccae22a87a502b0db189e"
+          },
+          "page": "42-43",
+          "section": "Art. 32 cc. 1, 3(b), 5-7",
+          "quote": "non sono assoggettati alla decurtazione del trattamento economico accessorio"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:51:21Z",
+          "verification_status": "unverified",
+          "effective_from": "2026-10-29"
+        },
+        "note": "2022-2024 Art. 33 (PDF pp. 44-45) had the same 18-hour limit and pay rules. An hourly visit preserves fixed accessory pay; a whole-day visit spends the actual rostered hours and takes the ordinary sickness deduction. The later Art. 32 adds GP visits and a fresh bank on qualifying appointment or promotion. State employer-certified eligibility and prior usage; the handler does not yet scale the part-time bank or convert six hourly hours to one day of comporto."
+      }
     },
     "notice": {
       "bands": [
@@ -2102,12 +2293,82 @@
           ],
           "months": 4,
           "days": 0
+        },
+        {
+          "levels": [
+            "OPERATORI",
+            "OPERATORI_ESPERTI",
+            "ISTRUTTORI",
+            "FUNZIONARI_EQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "notice_divisor": 2
+        },
+        {
+          "levels": [
+            "OPERATORI",
+            "OPERATORI_ESPERTI",
+            "ISTRUTTORI",
+            "FUNZIONARI_EQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "notice_divisor": 2
+        },
+        {
+          "levels": [
+            "OPERATORI",
+            "OPERATORI_ESPERTI",
+            "ISTRUTTORI",
+            "FUNZIONARI_EQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 4,
+          "notice_divisor": 2
         }
       ],
       "starts": "day_after",
       "tfr_base": null,
+      "fixed_term_contract_notice": {
+        "contract_days": 15,
+        "maximum_days": 30,
+        "resignation_divisor": 2,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "72-73",
+            "section": "Art. 52 c. 4",
+            "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni contrattualmente stabilito e, comunque, non può superare i 30 giorni"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "note": "The later 2025-2027 text does not replace Art. 52. The 30-day ceiling only binds after a year. On an employer debt, count a leftover block in the worker's favour; on resignation count complete blocks before halving, then round the half up as expressly required. An Istruttore with a 46-day term gets 4 days instead of 3 on dismissal, about EUR 74 more."
+        }
+      },
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "funzioni-locali-aran-notice-text",
@@ -2120,21 +2381,20 @@
           "section": "Art. 39, commi 1–4 e 9",
           "quote": "a) due mesi per dipendenti con anzianità di servizio fino a cinque anni; b) tre mesi per dipendenti con anzianità di servizio fino a dieci anni; c) quattro mesi per dipendenti con anzianità di servizio oltre dieci anni. 2. In caso di dimissioni del dipendente i termini di cui al comma 1 sono ridotti alla metà. 3. I termini di preavviso decorrono dal giorno successivo a quello di comunicazione della risoluzione del rapporto di lavoro."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. C. 9 (p. 56) lists the pay of the indemnity and names 'il rateo della tredicesima mensilità maturato'. The other items it names (family allowance, indennità di comparto, the items already in the TFR) count as far as the run knows them. The notice is computed in the service 'a tutti gli effetti', which does not name the indemnity in the TFR base: tfr_base unset, out of it.",
+        "transformation": "Art. 39 remains in force under the later 2025-2027 agreement. C. 2 halves the employer's ladder for a resignation; the middle band is one calendar month and 15 days. C. 3 starts notice on the day after receipt. C. 9 names 'il rateo della tredicesima mensilità maturato'; family allowance, indennità di comparto and items already in TFR count to the extent known. The notice period counts towards service under c. 7; the indemnity is not stated as a TFR item, so tfr_base remains unset.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T18:19:31Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T18:19:31Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice-2"
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:51:21Z",
+          "verification_status": "unverified",
+          "effective_from": "2026-02-24"
         }
       }
     },
     "parental_hourly": {
       "day_hours": "6",
       "part_time_scaled": true,
+      "minimum_daily_hours": "1",
       "effective_from": "2022-11-17",
       "provenance": {
         "status": "derived",
@@ -2150,7 +2410,14 @@
           "section": "Art. 45 c. 8 (congedi dei genitori)",
           "quote": "Ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un giorno. In caso di part-time il suddetto numero di ore è riproporzionato per tenere conto della minore durata della prestazione lavorativa."
         },
-        "transformation": "Six hours are a day of leave, scaled for part time, from the day after the signature (art. 2 c. 2); the same in CCNL 23 February 2026 art. 35 c. 8 (PDF pp. 49-50) and CCNL 28 October 2026 art. 29 c. 7 (PDF p. 38)."
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:51:21Z",
+          "verification_status": "unverified",
+          "effective_from": "2022-11-17"
+        },
+        "transformation": "Six hours are a day of leave, scaled for part time, from the day after the signature (Art. 2 c. 2). The same paragraph states that leave cannot be taken for less than one hour. Both rules remain in CCNL 23 February 2026 Art. 35 c. 8 (PDF pp. 49-50) and CCNL 28 October 2026 Art. 29 c. 7 (PDF p. 38)."
       }
     },
     "sunday_holidays": {
@@ -2171,6 +2438,73 @@
         "transformation": "No statutory extra daily quota under L. 260/1949 art. 5 c. 3. This does not change contractual holidays, pay for work performed, or compensatory rest. Final judgments already formed when L. 266/2005 took effect are saved and are outside the bundled calculation."
       }
     },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 1,
+        "part_time_proportional": false,
+        "required_role": "standard_study_permit_approved",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23"
+            },
+            "page": "47",
+            "section": "Art. 34 c. 1",
+            "quote": "permessi retribuiti, nella misura massima individuale di 150 ore per ciascun anno solare"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "note": "The later agreement does not replace Art. 34. Declare the role only after the authority grants the standard allowance and checks the 3% cohort cap. Do not select this role for a reduced bank under c. 2 (fixed term), c. 10 (part-time student status), or the part-time employment rules of Art. 55. Those need an approved individual limit."
+        }
+      }
+    },
+    "fine_caps": [
+      {
+        "levels": [
+          "OPERATORI",
+          "OPERATORI_ESPERTI",
+          "ISTRUTTORI",
+          "FUNZIONARI_EQ"
+        ],
+        "hours": "4",
+        "of_minimum": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "89",
+            "section": "Art. 72 c. 3",
+            "quote": "della multa di importo pari a quattro ore di retribuzione"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-17"
+          },
+          "note": "Art. 72 c. 3 does not specify which Art. 74 c. 2 notion of pay applies. Take the narrower tabular base (Art. 74 c. 2(a), PDF p. 94), which is better for the worker. March 2026 Istruttore: four hours at 2,019.63/156 cap the fine at EUR 51.79; including the 32.06 compartment allowance would make the cap EUR 52.61. Later agreements leave Art. 72 in force."
+        }
+      }
+    ],
     "capability_basis": {
       "travel_allowance": {
         "kind": "none_in_ccnl",

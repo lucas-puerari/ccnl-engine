@@ -10,7 +10,7 @@
 | **Lavoratori** | 43.149 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 9 su 68 |
+| **Clausole con risposta** | 9 su 72 |
 
 [← Scheda del contratto](../panificazione-assipan.md)
 

@@ -2701,7 +2701,7 @@
     "version": "2026.2",
     "effective_from": "2024-07-23",
     "source": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
-    "source_hash": "ce3620b0cf1e8d3e09dc73c11c4fa98be106c83e2eeec58d9d0e7c8c712b44e8",
+    "source_hash": "946c50fb66a2beb3a14868558358af26a880b89056d6edfa37286aeeb1ae722b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3619,8 +3619,12 @@
             "kind": "tabella_retributiva",
             "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "section": "Art. 65 II-III",
+          "page": "141",
+          "quote": "La retribuzione base giornaliera si ottiene dividendo quella mensile per 26."
         },
+        "transformation": "Daily fixed base is monthly fixed base divided by 26; the hourly amount is monthly fixed base divided by 156. The article defines the amounts, not their use in general unpaid-day posting. Keep the daily method derived.",
+        "note": "Text: limits/sources/ccnl-poste-2024.txt, PDF p. 141.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-08T00:00:00",
@@ -3696,9 +3700,9 @@
             "url": "https://www.uilposte.it/wp-content/uploads/2025/01/CCNL-Posteitaliane-Uilposte2024.pdf",
             "sha256": "84ca233b59d12f2026028da61615d216d540f7c94a72b04c85713ade1115a437"
           },
-          "page": "111–112",
-          "section": "Art. 41 I–II (ordinary and special comporto), pp. 111–112",
-          "quote": "A) LAVORATORI AFFETTI DA GRAVE PATOLOGIA Rientrano in tale casistica i lavoratori affetti da una o più delle seguenti patologie di particolare gravità: la malattia oncologica, la sclerosi multipla [...] B) LAVORATORI CON DISABILITA’ Rientrano in tale casistica i lavoratori invalidi civili con disabilità certificata assunti o computati ai sensi della Legge n. 68/99; C) LAVORATORI IN TERAPIA SALVAVITA Rientrano in tale casistica i lavoratori assenti per l’effettuazione di terapie salvavita connesse alle patologie di particolare gravità o alla situazione di invalidità di cui alle lettere A) e B) che precedono. L’effettuazione della terapia salvavita dovrà risultare da un certificato rilasciato da una struttura sanitaria pubblica, convenzionata o privata presso la quale è stata eseguita la terapia"
+          "page": "111-112",
+          "section": "Art. 41 I-II (ordinary and special comporto)",
+          "quote": "609 giorni di calendario [...] all’intera retribuzione fissa per un periodo complessivo, nel quadriennio di riferimento, di 502 giorni. [...] A) LAVORATORI AFFETTI DA GRAVE PATOLOGIA Rientrano in tale casistica i lavoratori affetti da una o più delle seguenti patologie di particolare gravità: la malattia oncologica, la sclerosi multipla [...] B) LAVORATORI CON DISABILITA’ Rientrano in tale casistica i lavoratori invalidi civili con disabilità certificata assunti o computati ai sensi della Legge n. 68/99; C) LAVORATORI IN TERAPIA SALVAVITA Rientrano in tale casistica i lavoratori assenti per l’effettuazione di terapie salvavita connesse alle patologie di particolare gravità o alla situazione di invalidità di cui alle lettere A) e B) che precedono. L’effettuazione della terapia salvavita dovrà risultare da un certificato rilasciato da una struttura sanitaria pubblica, convenzionata o privata presso la quale è stata eseguita la terapia"
         },
         "extraction": {
           "method": "ai",
@@ -3709,7 +3713,8 @@
           "review_id": "2026-11-08-ai-poste-special-comporto",
           "effective_from": "2024-07-23"
         },
-        "transformation": "Art. 41 I retains 609 days and 502 full-pay days for ordinary episodes from 2025. Art. 41 II extends the rolling 48-month limit to 730 days and full fixed pay for a documented qualifying episode, including ordinary and special days in the same count. The special rule starts on entry of the 2024 agreement. The listed grave pathologies with current certification, certified L. 68/99 disability and certified related life-saving therapy are represented as documented qualifying condition kinds selected by this agreement, rather than a general serious-illness flag."
+        "transformation": "Art. 41 I retains 609 days and 502 full-pay days for ordinary episodes from 2025. Art. 41 II extends the rolling 48-month limit to 730 days and full fixed pay for a documented qualifying episode, including ordinary and special days in the same count. The special rule starts on entry of the 2024 agreement. The listed grave pathologies with current certification, certified L. 68/99 disability and certified related life-saving therapy are represented as documented qualifying condition kinds selected by this agreement, rather than a general serious-illness flag.",
+        "note": "The stated amounts are retained, but the engine currently slides the 48-month window each day, not from the start of each new episode. Contract-duration fractions and qualifying care exclusions also remain open."
       }
     },
     "notice": {
@@ -4043,7 +4048,7 @@
             "section": "Art. 50 c. V",
             "quote": "Il lavoratore ha diritto all’intera retribuzione in godimento per la giornata in cui si è verificato l’infortunio. In caso di inabilità temporanea assoluta derivante da infortunio sul lavoro, la Società corrisponde al lavoratore, il 100% della retribuzione anche per i successivi 3 giorni (carenza) a quello in cui si è verificato l’infortunio. Dal quarto giorno successivo a quello dell’infortunio corrisponde una integrazione dell’indennità corrisposta dall’INAIL fino al raggiungimento del 100% della retribuzione giornaliera normalmente spettante, per tutta la durata della inabilità"
           },
-          "transformation": "Full pay on the day of the injury, 100% for the three days of carenza after it, then the INAIL indemnity integrated up to 100% of the daily pay for the whole incapacity.",
+          "transformation": "Full gross pay on the day of the injury and the following three waiting days, then top-up to full normal daily pay. No contractual employer advance is stated. Art. 19 V (PDF p. 44) keeps pay when the absence suspends probation. This rule does not model the 16-month exclusion before shared retention or the separate apprentice aggregate limit.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",

@@ -20,10 +20,16 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    DisciplinaryFineEvent,
+    WorkInjuryEvent,
+)
 from italian_payroll_engine.inputs import WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
     commercio_run,
     gross_before_public_tfr,
 )
@@ -36,12 +42,15 @@ pytestmark = pytest.mark.census("funzioni-locali-aran")
 _DAY = date(2026, 3, 2)
 
 
-def _run(*events: AbsenceEvent | WorkInjuryEvent) -> PeriodResult:
+def _run(
+    *events: AbsenceEvent | DisciplinaryFineEvent | WorkInjuryEvent,
+) -> PeriodResult:
     return commercio_run(
         *events,
         ccnl_id="funzioni-locali-aran",
         level_code="ISTRUTTORI",
         category=WorkerCategory.IMPIEGATO,
+        employer=EmployerProfile(Headcount(20), inail_rate=Decimal(4)),
         month=3,
     )
 
@@ -101,16 +110,18 @@ def test_a_strike_leaves_the_comparto_allowance(
         (2, "0", "0"),
         (3, "78.91", "78.91"),
         (5, "236.73", "236.73"),
-        (6, "315.64", "258.65"),
+        (6, "315.64", "264.35"),
     ],
+    ids=["injury-day", "first-waiting-day", "all-waiting-days", "first-inail-day"],
 )
 def test_injury_waiting_days_and_first_inail_day(
     last: int, deduction: str, replacement: str
 ) -> None:
     """2022-24 Art. 29(1), p. 41: 2051.69 / 26 per day, waiting days in full.
 
-    On March 6 the insurer owes 2051.69 / 26 x 13/12 x 60% = 56.99.
-    The employer pays 236.73 + (78.91 - 56.99) = 258.65.
+    On March 6 ordinary INAIL uses the contractual 36-hour week:
+    2051.69 / 156 x 36/6 x 13/12 x 60% = 51.29.
+    The employer pays 236.73 + (78.91 - 51.29) = 264.35.
     """
     result = _run(WorkInjuryEvent(_DAY, date(2026, 3, last)))
     debits = sum(i.amount for i in result.pay_items if i.kind == "absence_deduction")
@@ -119,6 +130,32 @@ def test_injury_waiting_days_and_first_inail_day(
     )
     assert debits == Decimal(deduction)
     assert employer_pay == Decimal(replacement)
+    if last > 2:
+        (decision,) = [
+            d for d in result.decisions if d.capability == "workplace_injury"
+        ]
+        offset = Decimal("51.29" if last == 6 else "0")
+        assert decision.inputs["indemnity"] == offset
+        assert decision.inputs["indemnity_advanced"] == "no"
+        assert gross_before_public_tfr(result, paid=True) + offset == Decimal("2051.69")
+    assert result.closing_state.accrual.sickness_episodes == ()
+
+
+@pytest.mark.parametrize(
+    ("assessed", "withheld"),
+    [("40.00", "40.00"), ("52.61", "51.79")],
+    ids=["within-cap", "over-cap"],
+)
+def test_disciplinary_fine_caps_four_tabular_hours(
+    assessed: str, withheld: str
+) -> None:
+    """2019-2021 Art. 72(3), p. 89: 4 x 2,019.63 / 156 = 51.79."""
+    result = _run(DisciplinaryFineEvent(_DAY, Decimal(assessed)))
+    assert gross_before_public_tfr(result, paid=True) == Decimal("2051.69")
+    assert amounts(result, "disciplinary_fine") == [Decimal(withheld)]
+    decision = next(d for d in result.decisions if d.capability == "disciplinary_fine")
+    assert decision.inputs["ccnl_cap_hours"] == Decimal(4)
+    assert decision.inputs["ccnl_cap"] == Decimal("51.79")
 
 
 def test_injury_absolute_limit_after_extended_protection() -> None:

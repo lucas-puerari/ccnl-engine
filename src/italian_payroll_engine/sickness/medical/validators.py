@@ -13,8 +13,10 @@ if TYPE_CHECKING:
     from italian_payroll_engine.event.types import WorkEvent
 
 
-def check_medical_visit_overlap(events: tuple[WorkEvent, ...]) -> None:
-    """Reject double payment or deduction of a whole-day visit.
+def check_medical_visit_overlap(
+    events: tuple[WorkEvent, ...], *, count_hours: bool = False
+) -> None:
+    """Reject overlap with a full-day visit or a visit counted as sickness.
 
     Raises:
         InvalidInputError: When a full-day visit shares its day with a
@@ -22,7 +24,7 @@ def check_medical_visit_overlap(events: tuple[WorkEvent, ...]) -> None:
     """
     visits = [e for e in events if isinstance(e, MedicalVisitEvent)]
     for visit in visits:
-        if visit.hours is not None:
+        if not count_hours and visit.hours is not None:
             continue
         day = visit.event_date
         other = sum(e.event_date == day for e in visits)
@@ -37,5 +39,5 @@ def check_medical_visit_overlap(events: tuple[WorkEvent, ...]) -> None:
             if isinstance(e, AbsenceEvent)
         )
         if other > 1 or episode or absence:
-            msg = f"A whole-day medical visit on {day} overlaps another absence"
+            msg = f"A medical visit on {day} overlaps another absence"
             raise InvalidInputError(msg, field="MedicalVisitEvent.event_date")

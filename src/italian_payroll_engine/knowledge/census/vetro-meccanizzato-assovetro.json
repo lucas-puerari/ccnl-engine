@@ -11,13 +11,35 @@
         "section": "Art. 29 b"
       },
       "discriminant": "operai_hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.absence_rules_by_category.operaio",
-      "calculation": "absence_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.absence_rules_by_category.operaio.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_hourly_absence"
+        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_hourly_absence",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-vetro-meccanizzato-assovetro-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-vetro-meccanizzato-assovetro-operaio]"
       ],
-      "remediation": "Confirm the sourced group 3 method before enabling full-day posting; group 2 requires separate selection if supplied with an operaio legal category."
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold monthly pay over 173 per missed scheduled hour for group 3. The specific Art. 48 permit precedes the general clause."
+    },
+    {
+      "id": "absence_deduction_permit",
+      "institute": "absence_deduction",
+      "variant": "permit",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 48"
+      },
+      "discriminant": "permit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.absence_rules.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-vetro-meccanizzato-assovetro-impiegato-unpaid_permit]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-vetro-meccanizzato-assovetro-operaio-unpaid_permit]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-vetro-meccanizzato-assovetro-impiegato-unpaid_permit]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-vetro-meccanizzato-assovetro-operaio-unpaid_permit]"
+      ],
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold a twenty-fifth per day of an approved short permit when time cannot be recovered. The clause does not price generic absences."
     },
     {
       "id": "annual_leave_cavo_automatico_shift",

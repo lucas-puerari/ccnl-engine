@@ -8,9 +8,9 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 709 | 2989 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| pubblica-amministrazione | 14 | 7 809 255 | 0 | 382 | 424 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1265 | 4864 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| terziario | 45 | 7 956 610 | 0 | 751 | 2989 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| pubblica-amministrazione | 14 | 7 809 255 | 0 | 421 | 423 | 0 | `funzioni-centrali-aran` |
+| industria | 47 | 5 358 485 | 0 | 1267 | 4864 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
@@ -34,7 +34,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | 368 373 | ai_verified | 0 | 24 | 173 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | ai_verified | 0 | 35 | 60 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 195 873 | ai_verified | 0 | 11 | 110 | parte firmataria o fonte ufficiale | maintainer | 2027-04-01 |
-| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | draft | 0 | 2 | 73 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
+| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | draft | 0 | 44 | 73 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | ai_verified | 0 | 1 | 71 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | draft | 0 | 39 | 18 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | draft | 0 | 39 | 18 | parte firmataria o fonte ufficiale | nessuno | nessuno |
@@ -78,9 +78,9 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`istruzione-ricerca-aran`](../contracts/istruzione-ricerca-aran.md) | 1 254 737 | draft | 0 | 62 | 60 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-aran`](../contracts/universita-aran.md) | 1 254 737 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-tecnologi-aran`](../contracts/universita-tecnologi-aran.md) | 1 254 737 | draft | 0 | 9 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | draft | 0 | 26 | 78 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 21 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 5 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
+| [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | draft | 0 | 56 | 77 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 12 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
 | [`forze-polizia-ordinamento-civile`](../contracts/forze-polizia-ordinamento-civile.md) | 133 775 | draft | 0 | 130 | 73 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-area-sanita-aran`](../contracts/dirigenza-sanitaria-area-sanita-aran.md) | 133 021 | draft | 0 | 10 | 5 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-medico-veterinaria-aran`](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | 133 021 | draft | 0 | 7 | 40 | parte firmataria o fonte ufficiale | nessuno | nessuno |
@@ -102,7 +102,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | ai_verified | 0 | 1 | 297 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | draft | 0 | 40 | 29 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | draft | 0 | 41 | 140 | aggregatore | nessuno | nessuno |
-| [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | draft | 0 | 98 | 36 | aggregatore | nessuno | nessuno |
+| [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | draft | 0 | 99 | 36 | aggregatore | nessuno | nessuno |
 | [`autoferrotranvieri-internavigatori`](../contracts/autoferrotranvieri-internavigatori.md) | 111 699 | draft | 0 | 138 | 115 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`poste-italiane-k700`](../contracts/poste-italiane-k700.md) | 109 180 | draft | 0 | 50 | 21 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`trasporto-ferroviario-agens`](../contracts/trasporto-ferroviario-agens.md) | 71 518 | draft | 0 | 28 | 59 | aggregatore | nessuno | nessuno |
@@ -110,7 +110,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`elettrico-elettricita-futura`](../contracts/elettrico-elettricita-futura.md) | 60 735 | draft | 0 | 1 | 123 | aggregatore | nessuno | nessuno |
 | [`carta-cartone-assocarta`](../contracts/carta-cartone-assocarta.md) | 56 049 | draft | 0 | 59 | 26 | aggregatore | nessuno | nessuno |
 | [`gas-acqua-utilitalia`](../contracts/gas-acqua-utilitalia.md) | 55 914 | draft | 0 | 15 | 60 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`tessile-pmi-uniontessile`](../contracts/tessile-pmi-uniontessile.md) | 53 767 | draft | 0 | 0 | 62 | aggregatore | nessuno | nessuno |
+| [`tessile-pmi-uniontessile`](../contracts/tessile-pmi-uniontessile.md) | 53 767 | draft | 0 | 1 | 62 | aggregatore | nessuno | nessuno |
 | [`chimica-affini-pmi-unionchimica`](../contracts/chimica-affini-pmi-unionchimica.md) | 50 006 | ai_verified | 0 | 4 | 89 | aggregatore | maintainer | 2027-05-01 |
 | [`trasporto-aereo-assaeroporti`](../contracts/trasporto-aereo-assaeroporti.md) | 46 026 | draft | 0 | 39 | 67 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`panificazione-assipan`](../contracts/panificazione-assipan.md) | 43 149 | draft | 0 | 16 | 39 | parte firmataria o fonte ufficiale | nessuno | nessuno |

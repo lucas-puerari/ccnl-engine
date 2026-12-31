@@ -40,6 +40,17 @@
   ],
   "institutes": [
     {
+      "id": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "clause": "Apprendistato, norma generale",
+      "text": 4,
+      "page": 31,
+      "quote": "la stessa regola vale per il lavoratore ex apprendista che continui a godere del più favorevole regime contributivo",
+      "requirement_ids": [
+        "apprentice_confirmed_net_cap"
+      ]
+    },
+    {
       "id": "annual_leave",
       "variant": "accrual_and_payout",
       "clause": "Art. 32",

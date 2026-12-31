@@ -2274,7 +2274,7 @@
     "effective_from": "2023-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
-    "source_hash": "048e7d3dc7c2aa1a7f650261ec3eb6216ffc744e86365b15ece58ce7ed637536",
+    "source_hash": "5be49cc30fa7dd78dec9661d5f92184f364b693fa1dcf2e3651df1e9e770ea76",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2692,19 +2692,17 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-panificazione-assipan-2025",
-            "title": "CCNL Panificazione — Panifici ad indirizzo industriale (Assipan) 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf"
+            "document_id": "ccnl-panificazione-assipan-2025-02-26",
+            "title": "CCNL della Panificazione 26 febbraio 2025",
+            "kind": "associazione",
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "63",
+          "section": "Art. 50 - Panifici artigiani",
+          "quote": "La quota oraria si ricava dividendo le retribuzioni per 173."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
-        }
+        "transformation": "Monthly pay divided by 173 is the artisan hourly share, not authority for an industrial or whole-day deduction. Keep the existing derived daily comparator; no posting authorized."
       }
     },
     "leave_rules": {
@@ -2737,33 +2735,43 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-panificazione-assipan-2025",
-            "title": "CCNL Panificazione — Panifici ad indirizzo industriale (Assipan) 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf"
+            "document_id": "ccnl-panificazione-assipan-2025-02-26",
+            "title": "CCNL della Panificazione 26 febbraio 2025",
+            "kind": "associazione",
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
           },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
+          "page": "57-60",
+          "section": "Artt. 45-47",
+          "quote": "sono aumentati di 60 giorni"
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-02-01"
-        },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto sums the sick days of the 12 months before the day, up to 180, on top of the 180 days of one illness. Source: https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf, p. 58 (sha256 8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf): 'per un periodo massimo di 180 giorni, anche in caso di diverse malattie, nei 12 mesi precedenti.'"
+        "transformation": "Art. 46: 180 days in 12 months; retain the job for 60 more days without employer pay for certified disability. The oncological ground is open: existing independent extensions would stack when both grounds apply. The Art. 45 waiting rate is 100% in either duration band. The generic pay within the ordinary period remains provisional: Art. 47 distinguishes cassa existence from membership, and Art. 45 sets a different clerical entitlement conditional on mutual-insurance coverage."
       },
-      "comporto_windows": [
-        {
-          "seniority_months_from": 0,
-          "window_months": 12,
-          "comporto_days": 180
+      "cumulation": {
+        "window_years": 1,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 180,
+            "comporto_days": 180
+          }
+        ],
+        "disability": {
+          "valid_from": "2025-02-26",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "extra_days": 60
+            }
+          ],
+          "rate": "0"
         }
-      ]
+      }
     },
     "sunday_holidays": {
       "holidays": [

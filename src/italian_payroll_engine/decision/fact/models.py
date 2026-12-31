@@ -181,6 +181,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "third_shift_week": "OvertimeEvent.third_shift_week",
     "supplementary_hours_before": "OvertimeEvent.supplementary_hours_before",
     "agreed_annual_hours": "OvertimeEvent.agreed_annual_hours",
+    "agreed_monthly_hours": "OvertimeEvent.agreed_monthly_hours",
     "weekly_supplementary_hours_before": (
         "OvertimeEvent.weekly_supplementary_hours_before"
     ),

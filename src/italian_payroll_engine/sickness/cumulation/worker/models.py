@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, replace
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -12,6 +12,7 @@ from italian_payroll_engine.compensation.probation_exit.rules import (
     first_day_after_maximum,
 )
 from italian_payroll_engine.employment.full_time.rules import part_time_ratio
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
     from italian_payroll_engine.calendar.holiday.models import NationalHolidays
@@ -51,6 +52,8 @@ class SicknessWorker:
         hours_share: Weekly hours over those of a full time, one for a full
             time and when either is not stated.
         injury_spans: Recorded and current work injury spans, including the injury date.
+        term_ends_on: Stated last day of the fixed term.
+        employment_ends_on: Stated last day of employment, if it has ended.
     """
 
     seniority: SeniorityFact | None = None
@@ -69,6 +72,38 @@ class SicknessWorker:
     weekly_hours: Decimal | None = None
     hours_share: Decimal = Decimal(1)
     injury_spans: tuple[tuple[date, date], ...] = ()
+    term_ends_on: date | None = None
+    employment_ends_on: date | None = None
+
+    def contract_days(self) -> int | None:
+        """Return the agreed duration in conventional days or stated dates.
+
+        Returns:
+            Thirty days per stated month, inclusive dated days otherwise.
+        """
+        if self.contract_months is not None:
+            return 30 * self.contract_months
+        end = self.term_ends_on or self.employment_ends_on
+        if self.hired_on is None or end is None:
+            return None
+        return max(1, (end - self.hired_on).days + 1)
+
+    def protection_ends_on(self) -> date | None:
+        """Return the last day of the contract, before any sickness limit.
+
+        Returns:
+            The stated or inferred expiry, capped by any actual end date.
+        """
+        end = self.term_ends_on
+        if (
+            end is None
+            and self.hired_on is not None
+            and self.contract_months is not None
+        ):
+            end = day_after_months(self.hired_on, self.contract_months) - timedelta(
+                days=1
+            )
+        return min(filter(None, (end, self.employment_ends_on)), default=None)
 
 
 @dataclass(frozen=True)
@@ -135,6 +170,8 @@ def worker_facts(
         work_pattern=worker.work_pattern,
         weekly_hours=None if hours is None else hours.value,
         hours_share=part_time_ratio(worker) or Decimal(1),
+        term_ends_on=getattr(contract, "term_ends_on", None),
+        employment_ends_on=None if period is None else period.ended_on,
     )
 
 

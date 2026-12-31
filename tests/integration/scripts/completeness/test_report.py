@@ -354,6 +354,7 @@ def _check_ccnls(built: report.Report) -> None:
     """129 CCNLs have a survey; the census of 41 files is closed."""
     assert sorted(row.ccnl_id for row in built.complete) == [
         "acconciatura-estetica-confartigianato",
+        "agenzie-viaggio-fiavet",
         "autoscuole-unasca",
         "aziende-termali-federterme",
         "chimica-farmaceutica-federchimica",
@@ -394,7 +395,7 @@ def _check_ccnls(built: report.Report) -> None:
         "uneba-uneba",
         "vigilanza-privata-assiv",
     ]
-    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 6
+    assert len([row for row in built.rows if "survey missing" in row.gaps]) == 4
     assert sorted(
         row.ccnl_id for row in built.rows if "survey missing" not in row.gaps
     ) == [
@@ -495,6 +496,7 @@ def _check_ccnls(built: report.Report) -> None:
         "orafi-argentieri-industria-federorafi",
         "organizzazioni-allevatori-aia",
         "ortofrutticoli-agrumari",
+        "panificazione-artigianato-confartigianato",
         "panificazione-assipan",
         "pelli-cuoio-industria-assopellettieri",
         "portieri-fabbricati-confedilizia",
@@ -514,6 +516,7 @@ def _check_ccnls(built: report.Report) -> None:
         "tabacco-apti",
         "telecomunicazioni-asstel",
         "terziario-confesercenti",
+        "tessile-moda-artigianato-confartigianato",
         "tessile-pmi-uniontessile",
         "tessile-smi",
         "trasporto-aereo-assaeroporti",

@@ -100,6 +100,39 @@ class AbsentHours(BaseModel):
         return self.method is HoursMethod.EACH_HOUR or reason in self.each_hour_reasons
 
 
+class UnpaidDayMethod(StrEnum):
+    """The basis used to withhold pay for a whole working day."""
+
+    HOURS = "hours"
+    MONTH_HOURS = "month_hours"
+    WEEK_HOURS = "week_hours"
+    FIXED_DAYS = "fixed_days"
+    ANNUAL_WEEK_DAYS = "annual_week_days"
+
+
+class UnpaidDay(BaseModel):
+    """A deduction clause independent of the insured comparison quota.
+
+    ``divisor`` is the contractual divisor for hours, week hours, and fixed
+    days; for month hours it divides ``multiplier`` (a coefficient of one
+    by default). For annual pay ``multiplier`` is the share of a twelfth.
+    ``reason`` restricts a clause to that reason; otherwise it covers any
+    unpaid working day. ``excluded_roles`` can narrow that cohort when the
+    worker's roles are known. ``base_excluded`` can select the monthly pay
+    elements instead of taking the existing absence base.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    method: UnpaidDayMethod
+    provenance: RuleProvenance
+    divisor: Decimal = Field(default=Decimal(1), gt=0)
+    multiplier: Decimal = Field(default=Decimal(1), gt=0)
+    reason: str | None = None
+    excluded_roles: tuple[str, ...] = ()
+    base_excluded: tuple[str, ...] | None = None
+
+
 #: Days of the week whose hours ``by_month_hours`` counts.
 _WEEK_DAYS = 5
 
@@ -142,6 +175,9 @@ class AbsenceRules(BaseModel):
     "Ai lavoratori che abbiano prestato la loro opera per un periodo
     inferiore ad un mese [...] verrà detratta la retribuzione afferente le
     ore non lavorate"), in place of the hours worked;
+    ``unpaid_day`` independently prices whole working days of unpaid absence
+    when verified; insured and partial-month pay continue to use this rule's
+    existing fields;
     ``base_excluded`` the pay an absence divides, when its clause names other
     elements than the overtime hour (Alimentari art. 51: "la retribuzione
     mensile"): every monthly element but the allowances listed, ``None`` for
@@ -161,6 +197,7 @@ class AbsenceRules(BaseModel):
     quota_per_absent_day: bool = False
     part_month_less_hours: bool = False
     base_excluded: tuple[str, ...] | None = None
+    unpaid_day: tuple[UnpaidDay, ...] = ()
 
     @model_validator(mode="after")
     def _less_hours_by_the_hour(self) -> Self:

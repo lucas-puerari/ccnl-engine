@@ -8,7 +8,7 @@
 | **Codice CNEL** | F051 |
 | **Ultimo rinnovo** | 3 settembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 33 su 267 |
+| **Clausole con risposta** | 38 su 268 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -119,7 +119,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 29 clausole, 7 calcolate"
+??? note "Paga base: 29 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aumento dei minimi retributivi | Trattamento economico | non ancora calcolata |
@@ -143,7 +143,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Parte VIII, Art. 2 | non ancora calcolata |
     | Minimo tabellare | Trattamento economico [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
     | Minimo tabellare | Trattamento economico [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
-    | Retribuzione a cottimo (2 clausole) | Art. 69 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 69 | calcolata |
+    | Retribuzione a cottimo | Art. 69 | non ancora calcolata |
     | Retribuzione a cottimo (2 clausole) | Parte VIII, Art. 3 | non ancora calcolata |
     | Retribuzione in lavoro agile | Lavoro agile | non ancora calcolata |
     | Retribuzione in telelavoro | Telelavoro | non ancora calcolata |
@@ -158,10 +159,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 40 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
     | Scatti di anzianità | Parte VII | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 32 clausole, 6 calcolate"
+??? note "Inquadramento e apprendistato: 33 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anzianità pregressa degli apprendisti | General apprenticeship | non ancora calcolata |
+    | Apprendistato | Apprendistato, norma generale | calcolata |
     | Apprendistato | Art. 121 | non ancora calcolata |
     | Apprendistato (2 clausole) | Art. 122 | non ancora calcolata |
     | Apprendistato | Art. 129 | non ancora calcolata |
@@ -271,7 +273,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Infortunio sul lavoro | Art. 128 | non ancora calcolata |
     | Infortunio sul lavoro | Art. 75 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 75 | non ancora calcolata |
-    | Infortunio sul lavoro (2 clausole) | Art. 75 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 75 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
+    | Infortunio sul lavoro | Art. 75 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 94 | non ancora calcolata |
     | Infortunio sul lavoro | Art. 94 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
     | Infortunio sul lavoro | Parte VIII, Art. 4 | non ancora calcolata |
@@ -390,10 +393,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 54 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 83 | non ancora calcolata |
 
-??? note "Altro: 3 clausole, 0 calcolate"
+??? note "Altro: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro a domicilio (3 clausole) | Art. 70 | non ancora calcolata |
+    | Lavoro a domicilio (2 clausole) | Art. 70 | calcolata |
+    | Lavoro a domicilio | Art. 70 | non ancora calcolata |
 
 ## Per saperne di più
 

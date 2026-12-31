@@ -3896,7 +3896,7 @@
     "effective_from": "2024-12-31",
     "effective_until": null,
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
-    "source_hash": "7211f7d6eb7e966b9450d9d18aef8dfa7c0b1c0e99dac440ead1eee1706b34ae",
+    "source_hash": "750b6a5ddf56443910e59fe76457c905b1486489518418654e2998c457a9b9f1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5258,6 +5258,68 @@
           },
           "transformation": "Ordinary recognized injury reaches the listed normal gross wage for up to 18 calendar months, including the accident and the first three waiting days at 100%. The fixed function allowance is not in the list. A stated average for continuous shifts enters the comparator; the historical production premium still needs an explicit separately categorized input. No contractual INAIL advance is stated. Under Art. 25 the apprentice keeps full gross until the temporary indemnity ceases, within the training term. An independent mid-event training end fact is missing."
         }
+      }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_26",
+        "daily_hours": null,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cemento-calce-gesso-2025",
+              "title": "CCNL Cemento, Calce e Gesso, industria, 8 maggio 2025 (stampa gennaio 2026)",
+              "kind": "associazione",
+              "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+              "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+            },
+            "page": "177-178",
+            "section": "Art. 72 b), profilo operai",
+            "quote": "si moltiplica 1/175 degli elementi"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-05-08"
+          },
+          "transformation": "The listed monthly elements divided by 175, multiplied by 174 over the full contractual hours of the month, yield the hour withheld. An eight-hour day uses eight such quotas. The ratio 174/175 is explicit and by_month_hours alone would omit it. The general by_26 operational filler stays gated; no unrelated insured quota is changed. No whole-day method for non-operai established by this clause."
+        },
+        "unpaid_day": [
+          {
+            "method": "month_hours",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-cemento-calce-gesso-2025",
+                  "title": "CCNL Cemento, Calce e Gesso, industria, 8 maggio 2025 (stampa gennaio 2026)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CEMENTO_STAMPA-CCNL_2025-NO-UGL.pdf",
+                  "sha256": "0577ad1f914031470abf63b59ffc33b0eff779311bbe10fe670a28b3b0823f97"
+                },
+                "page": "177-178",
+                "section": "Art. 72 b), profilo operai",
+                "quote": "Per la determinazione di detta quota si moltiplica 1/175 degli elementi"
+              },
+              "extraction": {
+                "effective_from": "2025-05-08",
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:56:57+00:00",
+                "verification_status": "unverified"
+              },
+              "transformation": "Withhold the listed monthly elements times missed hours, times 174/175, over the contractual month hours including paid hours. Not a non-operai rule."
+            },
+            "divisor": "175",
+            "multiplier": "174",
+            "base_excluded": [
+              "INDENNITA_FUNZIONE"
+            ]
+          }
+        ]
       }
     }
   }

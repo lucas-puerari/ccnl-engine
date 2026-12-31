@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
     from italian_payroll_engine.working_time.models import OvertimeBand
     from italian_payroll_engine.working_time.overtime.policies import OvertimeRate
+    from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 
 def _restated(
@@ -36,6 +37,7 @@ def _restated(
     day: date,
     hourly: HourlyTerms,
     excluded: tuple[str, ...] | None,
+    rateo_excluded: tuple[str, ...],
 ) -> Decimal:
     """Return ``multiplier`` restated on the rate of the hour.
 
@@ -48,7 +50,14 @@ def _restated(
         :func:`_on_premium_base` of ``normale / fatto``, unrounded.
     """
     field = "OvertimeEvent.hourly_rate"
-    hour = hourly.base(day, field, "overtime", excluded=excluded, overtime=True)
+    hour = hourly.base(
+        day,
+        field,
+        "overtime",
+        excluded=excluded,
+        rateo_excluded=rateo_excluded,
+        overtime=True,
+    )
     normale = hourly.base(day, field, "overtime", excluded=excluded, supplement=True)
     return _on_premium_base(multiplier, normale.rate / hour.rate)
 
@@ -86,6 +95,19 @@ def _by_commission(hourly: HourlyTerms, band: OvertimeBand | None) -> bool:
     return bool(hourly.commission) and (band is None or band.hour_paid)
 
 
+def _base_options(
+    band: OvertimeBand | None,
+) -> tuple[HourlyBaseMethod | None, tuple[str, ...] | None, tuple[str, ...]]:
+    """Select the band's distinct base and rateo exclusions.
+
+    Returns:
+        The hourly base method, ordinary exclusions and rateo-only exclusions.
+    """
+    if band is None:
+        return None, None, ()
+    return band.hour_base, band.base_excluded, band.rateo_base_excluded
+
+
 def hourly_paid(
     event: OvertimeEvent, rate: OvertimeRate, hourly: HourlyTerms
 ) -> tuple[OvertimeEvent, list[CalculationDecision]]:
@@ -98,13 +120,14 @@ def hourly_paid(
     decisions: list[CalculationDecision] = []
     if paid.hourly_rate is None:
         band = rate.derived_band
-        excluded = None if band is None else band.base_excluded
+        method, excluded, rateo_excluded = _base_options(band)
         base = hourly.base(
             event.event_date,
             "OvertimeEvent.hourly_rate",
             "overtime",
-            None if band is None else band.hour_base,
+            method,
             excluded=excluded,
+            rateo_excluded=rateo_excluded,
             overtime=True,
         )
         in_shift = event.in_periodic_shift is True
@@ -133,7 +156,9 @@ def hourly_paid(
             and not by_commission
             and _premium_apart(base, event.event_date, hourly, band)
         ):
-            restated = _restated(multiplier, event.event_date, hourly, excluded)
+            restated = _restated(
+                multiplier, event.event_date, hourly, excluded, rateo_excluded
+            )
             paid = replace(paid, multiplier=restated)
             inputs["multiplier_on_hour"] = restated
         decisions.append(

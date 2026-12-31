@@ -267,6 +267,7 @@ def rateo(
     supplements: TimeSupplements,
     *,
     part_time: bool,
+    excluded: tuple[str, ...] = (),
 ) -> tuple[tuple[str, Decimal], ...]:
     """Return the rateo of the further monthly payments the base includes.
 
@@ -280,5 +281,5 @@ def rateo(
     monthly_only = part_time and variants is not None and variants.part_time_monthly
     if payments is None or monthly_only:
         return ()
-    monthly = sum((v for _, v in parts), Decimal(0))
+    monthly = sum((value for code, value in parts if code not in excluded), Decimal(0))
     return (("rateo", monthly * (payments - 12) / 12),)

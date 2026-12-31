@@ -8,7 +8,7 @@
 | **Codice CNEL** | E016 |
 | **Ultimo rinnovo** | 14 maggio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 163 |
+| **Clausole con risposta** | 9 su 164 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -242,11 +242,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo pensione (2 clausole) | Art. 61 | non ancora calcolata |
     | Fondo sanitario (3 clausole) | Art. 64 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Rimborso dei costi di formazione | Art. 9, Patto formativo | non ancora calcolata |
     | Trattenuta disciplinare | Art. 55 B | non ancora calcolata |
+    | Trattenuta per assenza | Art. 45 A), Chiarimento a verbale b) | calcolata, lettura da confermare |
     | Trattenute sindacali | Art. 11 F | non ancora calcolata |
     | Trattenute sindacali | Saccarifero 6 | non ancora calcolata |
 

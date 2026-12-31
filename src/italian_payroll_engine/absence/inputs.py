@@ -98,8 +98,9 @@ class AbsenceEvent:
             whole week is six also for a worker on five days (Commercio art.
             162 and FIPE art. 134 count it so for the ferie), Mondays to
             Fridays for ``by_22``.  Five days for a week of a ``by_26`` CCNL
-            have a notice and are deducted as stated.  ``None`` for an
-            absence of hours, spread evenly over its dates.
+            have a notice and are deducted as stated. With an independent
+            unpaid-day clause, give the actual missed working days and their
+            total scheduled hours. ``None`` for an absence of hours.
         reason: Why the worker is absent, when the CCNL names absences of
             that reason (``AbsenceRules.reasons``): paid in part, e.g.
             ``child_sickness``, the deduction is the pay less that share; out
@@ -123,6 +124,13 @@ class AbsenceEvent:
             suspension, if known. State the monthly amount, not the daily share.
             None means it is unknown; the engine pays the certain table share
             and reports the missing amount.
+        contract_month_hours: Hours in the worker's entire contractual month
+            before absences, including paid hours, when the unpaid-day clause
+            divides by that schedule. State a separate event for each month.
+            ``None`` means unknown.
+        listed_annual_pay: Annual amount of only the earnings listed in the
+            unpaid-day clause, before the clause's fraction is applied.
+            ``None`` means unknown.
     """
 
     event_date: date
@@ -136,6 +144,8 @@ class AbsenceEvent:
     child_born_on: date | None = None
     child_paid_days_before: int | None = None
     ria_monthly: Decimal | None = None
+    contract_month_hours: Decimal | None = None
+    listed_annual_pay: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         feature = "absence"
@@ -161,6 +171,23 @@ class AbsenceEvent:
             minimum=_ZERO,
             optional=True,
         )
+        for name in ("contract_month_hours", "listed_annual_pay"):
+            require_decimal(
+                getattr(self, name),
+                f"AbsenceEvent.{name}",
+                feature=feature,
+                positive=True,
+                optional=True,
+            )
+        if (
+            self.contract_month_hours is not None
+            and self.end_date is not None
+            and self.event_date.replace(day=1) != self.end_date.replace(day=1)
+        ):
+            msg = "State each month's absence with contractual hours separately"
+            raise InvalidInputError(
+                msg, field="AbsenceEvent.contract_month_hours", feature=feature
+            )
         self._check_child(feature)
         for name in ("suspends_accrual", "no_pay_due"):
             if getattr(self, name) is not None:

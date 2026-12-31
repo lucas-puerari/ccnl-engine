@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 26 febbraio 2025 |
 | **Scadenza** | 31 dicembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 68 |
+| **Clausole con risposta** | 9 su 72 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -126,14 +126,16 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 21 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 7 bis | non ancora calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 44-45 | calcolata |
+    | Infortunio sul lavoro | Art. 46 | non ancora calcolata |
     | Malattia | Art. 45 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 45 | non ancora calcolata |
+    | Malattia | Art. 45 ter | non ancora calcolata |
     | Malattia | Art. 46 | calcolata |
-    | Malattia | Art. 46 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 46 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 47 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
@@ -159,9 +161,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Enti bilaterali (2 clausole) | Art. 4 ter | non ancora calcolata |
     | Previdenza complementare (2 clausole) | Art. 4 quinquies | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Trattenuta per assenza | Art. 50 | non ancora calcolata |
     | Trattenute sindacali | Art. 18 | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 8 clausole, 3 calcolate"

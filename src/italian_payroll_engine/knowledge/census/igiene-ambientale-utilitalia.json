@@ -7889,6 +7889,23 @@
       "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for working_hours_normal_38. Use 38 ordinary weekly hours for payroll and overtime thresholds."
     },
     {
+      "id": "workplace_injury_delegated_advance",
+      "institute": "workplace_injury",
+      "variant": "delegated_advance",
+      "source": {
+        "document_id": "servizi-ambientali-2022-05-18",
+        "section": "Art. 44 comma 4"
+      },
+      "discriminant": "delegated_advance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.injury.advanced",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_injury_insurer_share_is_advanced"
+      ],
+      "remediation": "Compare with Art. 44 comma 4 at the next renewal."
+    },
+    {
       "id": "workplace_injury_fixed_term",
       "institute": "workplace_injury",
       "variant": "fixed_term",
@@ -7897,11 +7914,13 @@
         "section": "Art. 11"
       },
       "discriminant": "fixed_term",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 11); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for workplace_injury_fixed_term. Integrate injury pay for fixed-term worker through contract expiry."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_fixed_term_injury_stops_at_expiry"
+      ],
+      "remediation": "Compare with Art. 11 at the next renewal."
     },
     {
       "id": "workplace_injury_fixed_term_until_expiry",
@@ -7912,11 +7931,13 @@
         "section": "Art. 11 comma 16"
       },
       "discriminant": "fixed_term_until_expiry",
-      "rule": "No value-bearing bundle field or engine path for this clause (Art. 11 comma 16); src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values, conditions and effective dates to the CCNL bundle, implement an engine consumer and collect an igiene-ambientale-utilitalia test for workplace_injury_fixed_term_until_expiry. Provide injury integration until fixed term expires."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_fixed_term_injury_stops_at_expiry"
+      ],
+      "remediation": "Compare with Art. 11 comma 16 at the next renewal."
     },
     {
       "id": "workplace_injury_full_net_global_and_three_days",
@@ -7929,9 +7950,11 @@
       "discriminant": "full_net_global_and_three_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.injury is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/workplace_injury_full_net_global_and_three_days asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_injury_insurer_share_is_advanced"
+      ],
+      "remediation": "Compare with Art. 44 comma 3 at the next renewal."
     },
     {
       "id": "workplace_injury_full_net_salary",
@@ -7944,9 +7967,11 @@
       "discriminant": "full_net_salary",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.insured_absence.injury is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/workplace_injury_full_net_salary asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_injury_insurer_share_is_advanced"
+      ],
+      "remediation": "Compare with Art. 44 at the next renewal."
     }
   ]
 }

@@ -127,6 +127,7 @@ from italian_payroll_engine.tax_credit.foreign.inputs import (
     ForeignTaxPaid,
 )
 from italian_payroll_engine.variable_pay.commission.inputs import CommissionFacts
+from italian_payroll_engine.variable_pay.travel.inputs import DocumentedRefund
 from italian_payroll_engine.withholding.assistance.inputs import (
     Form730Kind,
     Form730Line,
@@ -234,6 +235,7 @@ REQUEST_TYPES: Mapping[str, type] = MappingProxyType({
             WeatherStopDay,
             PeriodFacts,
             CommissionFacts,
+            DocumentedRefund,
             HomeWorkFacts,
             PeriodId,
             PeriodInput,

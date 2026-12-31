@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 9 aprile 2026 |
 | **Scadenza** | 31 dicembre 2028 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 3 su 99 |
+| **Clausole con risposta** | 3 su 100 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -256,11 +256,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Allegato 7, punto 5 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Fondo sanitario | Capitolo III, Assistenza sanitaria integrativa [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 3 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Trattenuta disciplinare | Art. 71 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Trattenuta per assenza | Art. 29 b | calcolata, lettura da confermare |
+    | Trattenuta per assenza | Art. 48 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Trattenute sindacali | Art. 6 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 11 clausole, 3 calcolate"

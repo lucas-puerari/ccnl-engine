@@ -11,13 +11,15 @@
         "section": "Art. 75 b"
       },
       "discriminant": "operai_mobile_hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.absence_rules_by_category.operaio",
-      "calculation": "absence_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.absence_rules_by_category.operaio.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_occhiali_text.py::test_hourly_absence"
+        "tests/knowledge/italian_payroll_engine/absence/test_occhiali_text.py::test_hourly_absence",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-occhiali-occhialeria-industria-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-occhiali-occhialeria-industria-operaio]"
       ],
-      "remediation": "Independently verify the ordinary mobile method before whole-day posting. Validate a stated six-day rota with holidays against the scheduled month rather than inferring a fixed 6x6 day."
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold actual monthly pay times missed hours over the worker’s working hours in the month before all absences, including holiday hours."
     },
     {
       "id": "annual_leave_cig_operai_80_hours",

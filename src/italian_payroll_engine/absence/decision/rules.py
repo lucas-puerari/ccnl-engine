@@ -44,6 +44,8 @@ def _rule_cited(
         deduct; the rule of the hourly base for hours under a daily rule taken
         by analogy; else the absence rule.
     """
+    if quota.day_clause is not None:
+        return f"{RULE_PATH}.unpaid_day", quota.day_clause[0].provenance.location
     rules = stated_rules(terms)
     if rules is None:
         return RULE_PATH, None
@@ -72,6 +74,17 @@ def absence_decision(
     rules = stated_rules(terms)
     path, source = _rule_cited(quota, terms)
     own_base = rules is not None and rules.base_excluded is not None
+    base_path = _OWN_BASE if own_base else BASE_PATH
+    day_inputs: dict[str, Decimal | str] = {}
+    if quota.day_clause is not None:
+        clause, pay = quota.day_clause
+        if clause.base_excluded is not None:
+            base_path = f"{path}.base_excluded"
+        day_inputs = {
+            "unpaid_day_method": clause.method.value,
+            "unpaid_day_pay": pay,
+            "unpaid_day_multiplier": clause.multiplier,
+        }
     return CalculationDecision(
         capability=_FEATURE,
         status=CalculationStatus.FINAL,
@@ -84,7 +97,8 @@ def absence_decision(
             "units": quota.units,
             **({} if quota.held_to is None else {"held_to_days": quota.held_to}),
             **quota.base.inputs(),
-            "hourly_base_rule": terms.rule_of(_OWN_BASE if own_base else BASE_PATH),
+            **day_inputs,
+            "hourly_base_rule": terms.rule_of(base_path),
         },
         source=source,
         amount=gross,

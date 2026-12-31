@@ -8,7 +8,7 @@
 | **Codice CNEL** | K321 |
 | **Ultimo rinnovo** | 8 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 10 su 108 |
+| **Clausole con risposta** | 10 su 109 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -192,10 +192,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Previdenza complementare (2 clausole) | Appendice 2 | non ancora calcolata |
     | Previdenza complementare | Art. 49 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Trattenuta disciplinare (3 clausole) | Art. 21 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 35(5) | calcolata, lettura da confermare |
     | Trattenute sindacali | Art. 8 | calcolata |
 
 ??? note "Fine del rapporto e TFR: 5 clausole, 2 calcolate"

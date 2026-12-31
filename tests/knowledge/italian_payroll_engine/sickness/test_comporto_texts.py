@@ -79,7 +79,6 @@ def test_the_comporto_of_the_calendar_year(ccnl_id: str) -> None:
 @pytest.mark.parametrize(
     ("ccnl_id", "months", "days"),
     [
-        ("panificazione-assipan", 12, 180),
         ("studi-professionali-confprofessioni", 12, 180),
         ("multiservizi-anip", 36, 365),
         ("multiservizi-cooperative-confapi", 36, 365),
@@ -104,6 +103,20 @@ def test_the_comporto_summed_over_a_window(
     assert (window.seniority_months_from, window.window_months) == (0, months)
     assert window.comporto_days == days
     assert not rules.comporto_calendar_year
+
+
+def test_assipan_adds_unpaid_disability_retention() -> None:
+    """Art. 46: 180 days in 12 months and 60 additional unpaid days."""
+    rules = _sickness("panificazione-assipan")
+    cumulation = rules.cumulation
+    assert cumulation is not None
+    (band,) = cumulation.bands
+    assert (cumulation.window_years, band.comporto_days) == (1, 180)
+    extension = cumulation.disability
+    assert extension is not None
+    (disability,) = extension.bands
+    assert disability.extra_days == 60
+    assert extension.rate == Decimal(0)
 
 
 def test_federcasa_leaves_the_hospital_stays_out_of_its_window() -> None:

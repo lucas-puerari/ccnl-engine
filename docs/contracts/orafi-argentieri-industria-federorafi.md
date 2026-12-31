@@ -179,11 +179,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Art. 42 | non ancora calcolata |
     | Previdenza complementare (2 clausole) | Art. 44 | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 21 | non ancora calcolata |
-    | Trattenuta per assenza | Parte I artt. 3-4 | non ancora calcolata |
+    | Trattenuta per assenza | Parte I artt. 3-4 | calcolata, lettura da confermare |
     | Trattenute disciplinari | Art. 16 | non ancora calcolata |
     | Trattenute sindacali | Sez. II art. 6 | non ancora calcolata |
 

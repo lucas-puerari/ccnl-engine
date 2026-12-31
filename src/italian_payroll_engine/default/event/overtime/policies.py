@@ -101,8 +101,8 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "overtime",
         "event.supplementary_hours_before",
         FactEnforcement.REPORTED,
-        "unknown earlier supplementary hours of the year: a CCNL whose rate "
-        "rises past a share of the annual part-time hours pays the base band "
+        "unknown earlier supplementary hours in the relevant period: a CCNL "
+        "with a monthly or annual share pays the base band "
         "with a missing_fact supplementary_hours_before",
     ),
     "OvertimeEvent.weekly_supplementary_hours_before": requires_fact(
@@ -120,5 +120,12 @@ OVERTIME_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown annual part-time hours: the share past which the "
         "supplementary rate rises is not known, the base band is paid with a "
         "missing_fact agreed_annual_hours",
+    ),
+    "OvertimeEvent.agreed_monthly_hours": requires_fact(
+        "overtime",
+        "event.agreed_monthly_hours",
+        FactEnforcement.REPORTED,
+        "unknown agreed monthly hours: a monthly share pays the base band "
+        "with a missing_fact agreed_monthly_hours",
     ),
 }
