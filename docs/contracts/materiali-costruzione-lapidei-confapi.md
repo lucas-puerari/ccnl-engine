@@ -8,7 +8,7 @@
 | **Codice CNEL** | F020 |
 | **Ultimo rinnovo** | 25 novembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 17 su 128 |
+| **Clausole con risposta** | 17 su 133 |
 | **Ultimo controllo** | 29 dicembre 2026 |
 
 ## Minimo per livello
@@ -51,7 +51,7 @@ Uno scatto ogni 24 mesi, al massimo 5.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 8 clausole, 5 calcolate"
+??? note "Paga base: 9 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Art. 27 | non ancora calcolata |
@@ -61,6 +61,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 38 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 9 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 9 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 18 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -135,12 +136,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 76 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 77 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 8 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 10 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Infortunio sul lavoro | Art. 50 | calcolata, lettura da confermare |
     | Infortunio sul lavoro (2 clausole) | Art. 50 | non ancora calcolata |
     | Malattia | Art. 12 | non ancora calcolata |
     | Malattia (4 clausole) | Art. 51 | calcolata, lettura da confermare |
+    | Malattia | Art. 51 | non ancora calcolata |
     | Permessi per visite mediche | Art. 56 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"
@@ -177,10 +180,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo pensione | Allegato VI | non ancora calcolata |
     | Fondo pensione (2 clausole) | Art. 39 | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Trattenuta disciplinare | Art. 64 | non ancora calcolata |
+    | Trattenuta per assenza (2 clausole) | Art. 24 | non ancora calcolata |
     | Trattenuta per danni | Art. 62 | non ancora calcolata |
     | Trattenute sindacali | Art. 81 | non ancora calcolata |
 
