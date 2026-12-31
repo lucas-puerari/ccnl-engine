@@ -11,11 +11,14 @@ from unittest.mock import Mock
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.weekly.rules import weekly_divisor
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.contribution.rate.rules import resolve_rates
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
+from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
@@ -108,9 +111,44 @@ def test_quota_preserves_the_work_schedule(
     assert services._quota(load_ccnl(slug), _MARCH, 5, **options) == expected
 
 
-def test_hourly_quota_requires_a_dated_divisor() -> None:
-    """The dated 173-hour divisor contributes no quota before it starts."""
-    assert services._quota(load_ccnl("edilizia-ance"), date(1900, 1, 1), 5) is None
+def test_hourly_quota_requires_a_dated_divisor_and_daily_hours() -> None:
+    """A 173-hour divisor still needs a daily-hours clause to price one day."""
+    ccnl = load_ccnl("edilizia-ance")
+    assert services._quota(ccnl, date(1900, 1, 1), 5) is None
+    work = present(ccnl.work_rules)
+    sickness = present(work.sickness_rules).model_copy(
+        update={
+            "daily_divisor_method": DailyDivisorMethod.BY_HOURLY,
+        }
+    )
+    ccnl = ccnl.model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={
+                    "absence_rules": None,
+                    "sickness_rules": sickness,
+                }
+            )
+        }
+    )
+    assert services._quota(ccnl, _MARCH, 5) is None
+
+
+@pytest.mark.parametrize("level", ["", "sample"])
+def test_weekly_quota_forwards_the_level(
+    level: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """An omitted level stays empty; a stated level reaches the schedule lookup."""
+    ccnl = load_ccnl("gas-acqua-utilitalia")
+    weekly = Mock(wraps=weekly_divisor)
+    monkeypatch.setattr(services, "weekly_divisor", weekly)
+    if level:
+        services._quota(ccnl, _MARCH, 6, level=level)
+    else:
+        services._quota(ccnl, _MARCH, 6)
+    weekly.assert_called_once_with(
+        ccnl, present(ccnl.work_rules).absence_rules, _MARCH, level, None, None
+    )
 
 
 @pytest.fixture
@@ -309,6 +347,31 @@ def test_terms_preserve_inputs_and_assembled_pay_facts(
             else context.request.full_time_weekly_hours.value
         ),
         week_days=context.request.full_time_week_days,
+    )
+
+
+def test_terms_retain_hourly_apprenticeship_and_notice(context: RunContext) -> None:
+    """The terms keep hourly status, apprenticeship, and an available notice clause."""
+    notice = present(
+        present(load_ccnl("informatica-pmi-unimatica").work_rules).notice_sickness
+    )
+    ccnl = context.contract.ccnl
+    work = present(ccnl.work_rules).model_copy(update={"notice_sickness": notice})
+    hourly = replace(
+        context,
+        contract=replace(
+            context.contract, ccnl=ccnl.model_copy(update={"work_rules": work})
+        ),
+        request=replace(context.request, contract_type=Apprentice(months_elapsed=6)),
+        proration=replace(
+            context.proration, hourly=HourlyBasis(Decimal(120), Decimal(173))
+        ),
+    )
+    terms = services.sickness_terms(hourly)
+    assert (terms.apprentice, terms.paid_by_the_hour, terms.notice_sickness) == (
+        True,
+        True,
+        notice,
     )
 
 
