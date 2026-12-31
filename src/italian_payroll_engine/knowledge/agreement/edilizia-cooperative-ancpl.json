@@ -3122,7 +3122,7 @@
             "section": "Allegato 4, Fondo incentivo all'occupazione",
             "quote": "A decorrere dal 1° ottobre 2018 le parti concordano che le imprese verseranno presso le Casse Edili un contributo, pari allo 0,10% della retribuzione calcolato sui seguenti elementi della retribuzione : * minimi in vigore alla data del 1° luglio 2018; * contingenza; * edr; * its."
           },
-          "transformation": "The previous calculation uses the current minimum through 2027; see frozen_minimum for the historical base when contributions resume in 2028.",
+          "transformation": "The base takes the minimo in force, not the one of 1 July 2018: 0.33 a month more at level 3 on 173 hours, due again from 2028 only. The previous calculation uses the current minimum through 2027; see frozen_minimum for the historical base when contributions resume in 2028.",
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
