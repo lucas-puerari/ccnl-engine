@@ -52,6 +52,7 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.results import BlockerCode
 from italian_payroll_engine.run.types import PeriodId, RunKind
+from tests.knowledge.italian_payroll_engine.anaste_cases import CCNL as ANASTE
 from tests.knowledge.italian_payroll_engine.period.sector.oracles import (
     ALIMENTARI_JUNE,
     ALIMENTARI_YEAR,
@@ -99,9 +100,6 @@ from tests.knowledge.italian_payroll_engine.period.sector.oracles import (
     TURISMO_JUNE,
     TURISMO_YEAR,
     SectorYear,
-)
-from tests.knowledge.italian_payroll_engine.period.sector.test_anaste_cost import (
-    CCNL as ANASTE,
 )
 from tests.knowledge.italian_payroll_engine.period.sector.test_anaste_cost import (
     SCENARIO as ANASTE_SCENARIO,
