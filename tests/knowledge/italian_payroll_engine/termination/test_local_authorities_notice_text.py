@@ -64,7 +64,7 @@ def _run(
             hired,
             _EXIT,
             ended_by=cause,
-            just_cause=just_cause if cause in (_DISMISS, _RESIGN) else None,
+            just_cause=just_cause if cause in {_DISMISS, _RESIGN} else None,
             probation_until=trial,
         ),
     )
@@ -129,7 +129,7 @@ def test_fixed_term_early_notice(
     (decision,) = [
         d
         for d in _run(date(2026, 3, 1), cause, term=term).decisions
-        if d.reason_code in ("notice_indemnity_due", "notice_withheld_from_worker")
+        if d.reason_code in {"notice_indemnity_due", "notice_withheld_from_worker"}
     ]
     assert decision.inputs["unworked_days"] == days
     assert decision.amount == Decimal(amount)

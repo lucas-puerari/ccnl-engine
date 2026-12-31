@@ -286,11 +286,16 @@ def test_the_second_batch_of_tables(
     assert (band.months, band.days) == (months, days)
 
 
-@pytest.mark.parametrize("ccnl_id", ["funzioni-centrali-aran", "funzioni-locali-aran"])
-def test_the_aran_resignation_is_left_to_the_caller(ccnl_id: str) -> None:
-    """Half the dismissal terms: a fraction of a month in the middle band."""
-    level = load_ccnl(ccnl_id).levels[0].code
-    assert _notice(ccnl_id).band(level, _R, 61) is None
+def test_the_central_functions_resignation_is_left_to_the_caller() -> None:
+    """Central Functions still have no bundled resignation band."""
+    assert _notice("funzioni-centrali-aran").band("OPERATORI", _R, 61) is None
+
+
+def test_the_local_functions_resignation_halves_the_middle_band() -> None:
+    """Local Functions Art. 39(2): half the three-month dismissal term."""
+    band = _notice("funzioni-locali-aran").band("OPERATORI", _R, 61)
+    assert band is not None
+    assert (band.months, band.days, band.notice_divisor) == (3, 0, 2)
 
 
 def test_the_logistica_operai_levels_take_no_impiegato_band() -> None:

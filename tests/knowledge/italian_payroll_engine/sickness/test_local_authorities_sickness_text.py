@@ -69,7 +69,9 @@ def test_ordinary_sickness_boundaries(
         SicknessEpisode("ordinary", _MARCH - timedelta(days=day_index - 1), _MARCH)
     )
     assert _amounts(result, "absence_deduction") == [Decimal("78.91")]
-    assert _amounts(result, "sickness_item") == ([] if paid is None else [Decimal(paid)])
+    assert _amounts(result, "sickness_item") == (
+        [] if paid is None else [Decimal(paid)]
+    )
     assert gross_before_public_tfr(result, paid=True) == Decimal(gross)
 
 

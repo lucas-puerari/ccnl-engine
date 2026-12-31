@@ -42,7 +42,9 @@ pytestmark = pytest.mark.census("funzioni-locali-aran")
 _DAY = date(2026, 3, 2)
 
 
-def _run(*events: AbsenceEvent | DisciplinaryFineEvent | WorkInjuryEvent) -> PeriodResult:
+def _run(
+    *events: AbsenceEvent | DisciplinaryFineEvent | WorkInjuryEvent,
+) -> PeriodResult:
     return commercio_run(
         *events,
         ccnl_id="funzioni-locali-aran",
@@ -128,7 +130,9 @@ def test_injury_waiting_days_and_first_inail_day(
     assert debits == Decimal(deduction)
     assert employer_pay == Decimal(replacement)
     if last > 2:
-        (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+        (decision,) = [
+            d for d in result.decisions if d.capability == "workplace_injury"
+        ]
         offset = Decimal("56.99" if last == 6 else "0")
         assert decision.inputs["indemnity"] == offset
         assert decision.inputs["indemnity_advanced"] == "no"
@@ -141,7 +145,9 @@ def test_injury_waiting_days_and_first_inail_day(
     [("40.00", "40.00"), ("52.61", "51.79")],
     ids=["within-cap", "over-cap"],
 )
-def test_disciplinary_fine_caps_four_tabular_hours(assessed: str, withheld: str) -> None:
+def test_disciplinary_fine_caps_four_tabular_hours(
+    assessed: str, withheld: str
+) -> None:
     """2019-2021 Art. 72(3), p. 89: 4 x 2,019.63 / 156 = 51.79."""
     result = _run(DisciplinaryFineEvent(_DAY, Decimal(assessed)))
     assert gross_before_public_tfr(result, paid=True) == Decimal("2051.69")

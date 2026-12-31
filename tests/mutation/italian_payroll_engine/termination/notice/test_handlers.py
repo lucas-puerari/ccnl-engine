@@ -1157,26 +1157,38 @@ def test_a_gas_acqua_resignation_asks_the_pension_role(
 
 
 @pytest.mark.parametrize(
-    ("cause", "expected"),
+    ("agreement", "level", "cause", "expected"),
     [
-        (TerminationCause.RESIGNATION, ([], ["notice_band_missing"])),
         (
+            "funzioni-centrali-aran",
+            "ASSISTENTI",
+            TerminationCause.RESIGNATION,
+            ([], ["notice_band_missing"]),
+        ),
+        (
+            "funzioni-locali-aran",
+            "ISTRUTTORI",
+            TerminationCause.RESIGNATION,
+            ([], ["notice_owed_by_worker"]),
+        ),
+        (
+            "funzioni-locali-aran",
+            "ISTRUTTORI",
             TerminationCause.MUTUAL_AGREEMENT,
             ([("notice_not_owed", Decimal(0))], []),
         ),
     ],
 )
-def test_a_ccnl_without_resignation_bands(
-    cause: TerminationCause, expected: tuple[list[object], list[str]]
+def test_an_exit_with_or_without_a_resignation_band(
+    agreement: str,
+    level: str,
+    cause: TerminationCause,
+    expected: tuple[list[object], list[str]],
 ) -> None:
-    """Funzioni locali: a band for the dismissal only.
-
-    A resignation cannot tell whether the worker owes an indemnity; a mutual
-    agreement owes no notice to either party.
-    """
+    """A stated resignation band prices the debt; mutual agreement owes none."""
     found = _march(
-        "funzioni-locali-aran",
-        "ISTRUTTORI",
+        agreement,
+        level,
         WorkerCategory.IMPIEGATO,
         cause,
         date(2026, 3, 2),
