@@ -15,7 +15,7 @@
       "calculation": "absence_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Derived source does not unlock day posting. March 2026 level 4: EUR 1640.69 / 26 = EUR 63.10, versus the rejected day. Hourly deduction is unchanged at EUR 9.54 for a 40-hour week."
+      "remediation": "Day deduction still awaits source verification: March level 4, EUR 1640.69 / 26 = EUR 63.10, versus the rejected day. One hour remains EUR 9.54."
     },
     {
       "id": "additional_months_supplementary_conguaglio",
@@ -611,7 +611,7 @@
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[agenzie-viaggio-fiavet-fondo_est-16.00-16.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[agenzie-viaggio-fiavet-fondo_est-4.00-12.00]"
       ],
-      "remediation": "Recheck arts. 139 and 161 at the next renewal."
+      "remediation": "Recheck the non-assorbable EST substitute on renewal and distinguish it from the bilateral fund substitute."
     },
     {
       "id": "health_fund_ordinary_and_part_time",
@@ -631,7 +631,7 @@
         "tests/knowledge/italian_payroll_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_paid_posts_both_shares[2026-10.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_paid_posts_both_shares[2027-13.00]"
       ],
-      "remediation": "Recheck arts. 139 and 161 at the next renewal."
+      "remediation": "Recheck ordinary and part-time EST shares and entry fees when Article 161 is amended."
     },
     {
       "id": "health_fund_quadri",
@@ -648,7 +648,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/fund/test_fiavet_health_funds_text.py::test_quas_rates_of_art_139"
       ],
-      "remediation": "Recheck arts. 139 and 161 at the next renewal."
+      "remediation": "Recheck the annual Qu.A.S. contributions for QA and QB when Article 139 is amended."
     },
     {
       "id": "maternity_holiday_integration",
@@ -714,7 +714,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[holiday-26.71]"
       ],
-      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
+      "remediation": "Retain the Fiavet-only 40% holiday overtime rate and check the seasonal rest exception on renewal."
     },
     {
       "id": "overtime_multiperiod_exemption",
@@ -761,7 +761,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[night-28.62]"
       ],
-      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
+      "remediation": "Retain 50% for qualifying night overtime; regular service shifts do not take this rate."
     },
     {
       "id": "overtime_part_time_supplementary_30",
@@ -808,7 +808,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[weekday-24.80]"
       ],
-      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
+      "remediation": "Apply 30% to ordinary overtime and recheck the first tier on renewal."
     },
     {
       "id": "paid_permits_annual_104",
@@ -1136,7 +1136,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_fiavet_art_160"
       ],
-      "remediation": "Recheck art. 160 c. 3 at the next renewal: 0.55% each of the TFR base. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
+      "remediation": "Check the 0.55% shares on TFR pay on renewal. The enrolment month posts EUR 11.88 employer and EUR 3.62 worker entry fees."
     },
     {
       "id": "relocation_family_head",
@@ -1268,7 +1268,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_fiavet_sickness_bands_text.py::test_the_targets_of_art_165"
       ],
-      "remediation": "Recheck art. 165 at the next renewal."
+      "remediation": "Recheck the Fiavet sickness band beginning on the twenty-first day when Article 165 is amended."
     },
     {
       "id": "sickness_days_1_to_20",
@@ -1285,7 +1285,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_fiavet_sickness_bands_text.py::test_the_targets_of_art_165"
       ],
-      "remediation": "Recheck art. 165 at the next renewal."
+      "remediation": "Recheck the initial Fiavet sickness band and its waiting days on amendment of Article 165."
     },
     {
       "id": "sickness_oncological_extra",
@@ -1768,11 +1768,14 @@
         "section": "Articoli 38-41"
       },
       "discriminant": "covelco",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds",
       "calculation": "src/italian_payroll_engine: union_contributions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement calculate optional union assistance levy and opt-out; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fiavet_union_withholding_text.py::test_covelco_uses_current_pay_and_both_shares[september]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fiavet_union_withholding_text.py::test_covelco_uses_current_pay_and_both_shares[christmas]"
+      ],
+      "remediation": "Withhold 0.10% of paid wages and match it with 0.10% employer share; a written refusal leaves both shares out."
     },
     {
       "id": "union_contributions_member_authorized",
@@ -1783,11 +1786,14 @@
         "section": "Articolo 53"
       },
       "discriminant": "member_authorized",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.union_dues",
       "calculation": "src/italian_payroll_engine: union_contributions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement calculate authorized union membership deduction; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fiavet_union_withholding_text.py::test_union_dues_use_the_january_minimum_after_a_raise[september]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fiavet_union_withholding_text.py::test_union_dues_use_the_january_minimum_after_a_raise[christmas]"
+      ],
+      "remediation": "Apply the signed delegation, using 1% of the January bundled minimum for fourteen payments unless a higher amount is authorized."
     },
     {
       "id": "welfare_benefits_fallback_2027",
@@ -1956,7 +1962,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_employer_waiting_pay_and_insurer_advance[13-113.59-44.51]"
       ],
-      "remediation": "The full INAIL indemnity is advanced only for permanent staff. INAIL authorization, reimbursement and recovery of refused amounts (installments or final-pay balance) are not modelled; one refused day in March 2026 exposes EUR 44.51."
+      "remediation": "Permanent-staff advancement exists; INAIL authorization and recovery of refused amounts are still open (one refused March day: EUR 44.51)."
     },
     {
       "id": "workplace_injury_shared_retention",
@@ -1971,7 +1977,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Count sickness and injury together for calendar-year 180-day job protection, outside probation and notice, capped at season or engagement for fixed-term. Support employee-requested certified unpaid extension up to 120 days with no accrual, on the art. 170 conditions. No employer pay during extension; a rejected protected day risks loss of employment."
+      "remediation": "Combine sickness and injury in the 180-day calendar-year protection; retain the fixed-term cap and certified unpaid extension under Article 170."
     }
   ]
 }
