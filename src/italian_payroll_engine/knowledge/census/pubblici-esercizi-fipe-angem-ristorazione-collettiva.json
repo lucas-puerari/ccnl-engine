@@ -492,7 +492,7 @@
       "calculation": "equalisation_element",
       "state": "implemented",
       "scenarios": [
-        "tests/unit/italian_payroll_engine/compensation/equalisation/test_rules.py::test_the_fipe_guarantee_premium_of_november_2027[4-140.00-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
+        "tests/mutation/italian_payroll_engine/compensation/equalisation/test_rules.py::test_the_fipe_guarantee_premium_of_november_2027[4-140.00-pubblici-esercizi-fipe-angem-ristorazione-collettiva]"
       ],
       "remediation": "Review a contract-specific test of equalisation_element:company_2027 and confirm each value in src/italian_payroll_engine/knowledge/agreement/pubblici-esercizi-fipe-angem-ristorazione-collettiva.json#parameters.equalisation_element."
     },
