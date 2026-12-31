@@ -477,6 +477,27 @@ def test_autostrade_section_one_and_not_stated_have_no_limitation(
     assert ("subsector" in _asked(july)) is (section is None)
 
 
+def test_autostrade_warns_about_the_section_one_default() -> None:
+    """The notice does not change August pay or add a blocker."""
+    unstated = _run(_AUTOSTRADE, "C", 8, None)
+    ordinary = _run(_AUTOSTRADE, "C", 8, None, "sezione_1")
+    alternate = _run(_AUTOSTRADE, "C", 8, None, "sezione_2")
+
+    (notice,) = (i for i in unstated.issues if i.code == "limitation_scope_unknown")
+    assert notice.fact == "subsector"
+    assert not notice.blocks
+    assert "EmployerProfile.subsector" in notice.message
+    assert "those of sezione 1" in notice.message
+    assert unstated.period_gross == ordinary.period_gross == alternate.period_gross
+    assert unstated.period_net == ordinary.period_net
+    assert unstated.period_employer_cost == ordinary.period_employer_cost
+    assert unstated.blockers == ordinary.blockers
+    assert _limited(alternate)
+    assert all(
+        i.code != notice.code for result in (ordinary, alternate) for i in result.issues
+    )
+
+
 @pytest.mark.census("autostrade-trafori")
 def test_autostrade_asks_nothing_when_nothing_can_be_owed() -> None:
     """A fixed term in any section; a level C of sezione 5, a dash."""

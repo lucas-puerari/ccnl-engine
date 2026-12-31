@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.assurance.limitation.notices import with_scope_notices
 from italian_payroll_engine.assurance.ruleset.services import provisional_paths
 from italian_payroll_engine.capability.results import CapabilityScope
 from italian_payroll_engine.fund.contractual.rules import contractual_paths
@@ -22,6 +23,7 @@ from italian_payroll_engine.seniority.services import seniority_months_at
 
 if TYPE_CHECKING:
     from italian_payroll_engine.capability.results import CapabilityReport
+    from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.event.total.handlers import _EventTotals
     from italian_payroll_engine.limitation.models import ModelLimitation
     from italian_payroll_engine.period.context.services import RunContext
@@ -70,21 +72,26 @@ def run_limitations(
     ctx: RunContext,
     report: CapabilityReport,
     events: _EventTotals,
-) -> tuple[ModelLimitation, ...]:
-    """Return the limitations that concern the run, engine ones first.
+    issues: tuple[CalculationIssue, ...],
+) -> tuple[tuple[ModelLimitation, ...], tuple[CalculationIssue, ...]]:
+    """Return the limitations that concern the run and the issues with notices.
 
     Args:
         ctx: Context of the run.
         report: Capability report of the run.
         events: Totals of the events of the run: the engine limitations
             whose path they took, besides those of the pay chain.
+        issues: Existing issues of the run.
 
     Returns:
-        The applicable limitations, each once.
+        The applicable limitations, engine ones first, and the updated issues.
     """
     traversed = events.limitations | provisional_paths(ctx) | partial_year_paths(ctx)
     facts = limitation_facts(ctx, report, traversed)
     candidates = (*ctx.repo.load_engine_limitations(), *ctx.contract.ccnl.limitations)
-    return tuple(
+    applicable = tuple(
         limitation for limitation in candidates if limitation.applies_to(facts)
+    )
+    return applicable, with_scope_notices(
+        candidates, facts, issues, roles_stated=ctx.request.roles is not None
     )
