@@ -36,7 +36,7 @@ from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
 _HIRED = date(2025, 1, 1)
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 def _fallback(

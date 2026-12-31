@@ -28,7 +28,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine import PeriodResult
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 def _maternity(month: int) -> PeriodResult:

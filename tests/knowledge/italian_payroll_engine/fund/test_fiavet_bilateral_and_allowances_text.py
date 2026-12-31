@@ -18,7 +18,7 @@ from italian_payroll_engine.inputs import FixedTerm, IndividualElement
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 @pytest.mark.parametrize(

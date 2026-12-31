@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
 _LEVELS = ("QA", "QB", "1", "2", "3", "4", "5", "6S", "6", "7")
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 @pytest.mark.parametrize(

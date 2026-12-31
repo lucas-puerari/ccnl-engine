@@ -25,7 +25,7 @@ if TYPE_CHECKING:
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
 _ACT = date(2026, 3, 10)
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 def _regular_notice(

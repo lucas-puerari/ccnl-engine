@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.events import WorkEvent
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 def _ratei(start: date, end: date, event: WorkEvent) -> dict[str, Decimal]:
