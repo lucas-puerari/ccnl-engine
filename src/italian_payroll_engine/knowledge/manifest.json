@@ -1071,7 +1071,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/funzioni-locali-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "c3be38802a1aef5c780ca8ccda5325d6671d472b12685f1872c1290e9aec9327",
+      "source_hash": "9d4506e29519829026638940aef342b6e318e0eb36aadf33f604e538ee6aeaa1",
       "source_type": "institutional_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/funzioni-locali-aran.json.gz"
@@ -3658,7 +3658,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d72dccd11d8de8d4feca6e6520f0c993021c118fe3bd9ce9d184dd0a5df6ecc2",
+      "source_hash": "ce744d249adeab38be6128b6fa0d33df645e0934df5c32384a94cb65b343145c",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/funzioni-locali-aran.json.gz",

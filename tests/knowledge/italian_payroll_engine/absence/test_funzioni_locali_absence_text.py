@@ -110,7 +110,7 @@ def test_a_strike_leaves_the_comparto_allowance(
         (2, "0", "0"),
         (3, "78.91", "78.91"),
         (5, "236.73", "236.73"),
-        (6, "315.64", "258.65"),
+        (6, "315.64", "264.35"),
     ],
     ids=["injury-day", "first-waiting-day", "all-waiting-days", "first-inail-day"],
 )
@@ -119,8 +119,9 @@ def test_injury_waiting_days_and_first_inail_day(
 ) -> None:
     """2022-24 Art. 29(1), p. 41: 2051.69 / 26 per day, waiting days in full.
 
-    On March 6 the insurer owes 2051.69 / 26 x 13/12 x 60% = 56.99.
-    The employer pays 236.73 + (78.91 - 56.99) = 258.65.
+    On March 6 ordinary INAIL uses the contractual 36-hour week:
+    2051.69 / 156 x 36/6 x 13/12 x 60% = 51.29.
+    The employer pays 236.73 + (78.91 - 51.29) = 264.35.
     """
     result = _run(WorkInjuryEvent(_DAY, date(2026, 3, last)))
     debits = sum(i.amount for i in result.pay_items if i.kind == "absence_deduction")
@@ -133,7 +134,7 @@ def test_injury_waiting_days_and_first_inail_day(
         (decision,) = [
             d for d in result.decisions if d.capability == "workplace_injury"
         ]
-        offset = Decimal("56.99" if last == 6 else "0")
+        offset = Decimal("51.29" if last == 6 else "0")
         assert decision.inputs["indemnity"] == offset
         assert decision.inputs["indemnity_advanced"] == "no"
         assert gross_before_public_tfr(result, paid=True) + offset == Decimal("2051.69")

@@ -1362,13 +1362,47 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "c3be38802a1aef5c780ca8ccda5325d6671d472b12685f1872c1290e9aec9327",
+    "source_hash": "9d4506e29519829026638940aef342b6e318e0eb36aadf33f604e538ee6aeaa1",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
   "work_rules": {
     "time_supplements": {
       "hourly_base_method": "minimo_tabellare",
+      "normal_week": {
+        "hours": {
+          "periods": [
+            {
+              "valid_from": "2022-11-17",
+              "valid_until": null,
+              "value": "36"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16"
+            },
+            "page": "39",
+            "section": "Art. 29 c. 1",
+            "quote": "L’orario ordinario di lavoro è di 36 ore settimanali"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-17"
+          },
+          "note": "The later texts leave the ordinary week in force. A certified nonstandard week remains an input fact."
+        }
+      },
       "overtime_bands": [
         {
           "code": "OT_DIURNO",
@@ -1552,6 +1586,45 @@
         }
       ],
       "supplement_bands": [
+        {
+          "code": "MIDWEEK_HOLIDAY_SHIFT",
+          "description": "Scheduled shift actually worked on a midweek public holiday",
+          "work": "holiday",
+          "service": "midweek_holiday_shift",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2026-02-24",
+                "valid_until": null,
+                "value": "1"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+                "title": "CCNL Comparto Funzioni Locali 2022-2024",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+                "published_on": "2026-02-23"
+              },
+              "page": "36",
+              "section": "Art. 25 cc. 5(d), 5-bis, 6",
+              "quote": "turno festivo infrasettimanale: maggiorazione oraria del 100% della retribuzione di"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:51:21Z",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-24"
+            },
+            "note": "State an actual public holiday shift via HolidayWorkEvent service midweek_holiday_shift. It earns one premium, not an ordinary holiday premium on top. If a midnight segment meets both c. 5(c) and c. 5(d), use 100% on the midweek holiday hours, EUR 51.78 more after rounding than 50% for eight Istruttore hours. Art. 7 c. 4(ac) may supply a local alternative."
+          }
+        },
         {
           "code": "U_NIGHT_0",
           "description": "Lavoro ordinario notturno senza rotazione per turno (22:00–06:00).",

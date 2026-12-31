@@ -388,11 +388,13 @@
         "section": "Art. 29(1)"
       },
       "discriminant": "weekly_36_hours",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/weekly_36_hours identified (checked Art. 29(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model base_salary/weekly_36_hours from Art. 29(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2019-2021 Art. 29(1), PDF p. 39: work_rules.time_supplements.normal_week supplies the 36-hour ordinary week. State both schedules when prorating a part-time worker.",
+      "calculation": "working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_ordinary_week_supplies_the_injury_reference"
+      ],
+      "remediation": "Use 36 hours as the contractual reference for the ordinary week; record a different certified schedule when applicable."
     },
     {
       "id": "board_lodging_assembly_meal_eligibility",
@@ -1045,10 +1047,12 @@
       },
       "discriminant": "holiday_shift",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_HOLIDAY_SHIFT_6",
-      "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 50%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[rotating-night]"
+      ],
+      "remediation": "Use the declared night section of a festive rotation at 50%, distinct from a midweek holiday shift under letter d)."
     },
     {
       "id": "night_work_ordinary",
@@ -1077,10 +1081,12 @@
       },
       "discriminant": "shift",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_SHIFT_5",
-      "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 30%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_night_shift"
+      ],
+      "remediation": "Price hours in a certified rotating night shift at 30%, rather than the ordinary nonrotating 20%."
     },
     {
       "id": "on_call_all",
@@ -1108,9 +1114,11 @@
       "discriminant": "daytime",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 15%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[daytime]"
+      ],
+      "remediation": "Pay authorised daytime overtime at the thirteenth-inclusive hourly quota plus 15%."
     },
     {
       "id": "overtime_hourly_basis",
@@ -1125,7 +1133,7 @@
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle records 156; hourly_base_method=minimo_tabellare; full Art. 74 pay-base match still needs checking; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "remediation": "Extend the tested tabular-only example to the Art. 74(2)(b) base with qualifying differentials and personal elements, but not compartment pay."
     },
     {
       "id": "overtime_midweek_holiday",
@@ -1136,11 +1144,13 @@
         "section": "Art. 26(2)"
       },
       "discriminant": "midweek_holiday",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_FESTIVO — 30% holiday overtime band; test the midweek holiday entitlement and payment",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for overtime/midweek_holiday; 30% holiday overtime band; test the midweek holiday entitlement and payment. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 26(2), PDF p. 37: price the worker's cash election for a midweek holiday through the 30% festive overtime band, not the ordinary 20% supplement.",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[midweek-holiday]"
+      ],
+      "remediation": "State the worker's cash election before posting full holiday overtime; record equivalent rest separately when elected."
     },
     {
       "id": "overtime_night_holiday",
@@ -1153,9 +1163,11 @@
       "discriminant": "night_holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO_FESTIVO",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 50%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[night-holiday]"
+      ],
+      "remediation": "Assign overtime that is both nocturnal and festive to the 50% band, without adding the two 30% premiums."
     },
     {
       "id": "overtime_night_or_holiday",
@@ -1168,9 +1180,12 @@
       "discriminant": "night_or_holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO / OT_FESTIVO",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 30%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[midweek-holiday]"
+      ],
+      "remediation": "Verify that a night on a weekday and daytime on a holiday independently use the same 30% overtime rate."
     },
     {
       "id": "overtime_nonworking_weekday",
@@ -1181,11 +1196,13 @@
         "section": "Art. 26(3)"
       },
       "discriminant": "nonworking_weekday",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO — 15% weekday overtime band; test a nonworking weekday and eligibility",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for overtime/nonworking_weekday; 15% weekday overtime band; test a nonworking weekday and eligibility. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 26(3), PDF p. 37: if cash is elected on the extra nonholiday day of a five-day roster, pay ordinary weekday overtime.",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[nonworking-weekday]"
+      ],
+      "remediation": "Distinguish a nonworking Saturday on a five-day week from Sunday rest; it follows nonfestive overtime on the cash election."
     },
     {
       "id": "overtime_part_time_above_full",
@@ -1196,11 +1213,13 @@
         "section": "Art. 55(7)"
       },
       "discriminant": "part_time_above_full",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/part_time_above_full identified (checked Art. 55(7)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model overtime/part_time_above_full from Art. 55(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 55(7), PDF p. 77: hours past the normal full-time schedule are authorised overtime at the full-time hourly quota, not supplementary hours.",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_part_time_beyond_the_full_week_gets_overtime"
+      ],
+      "remediation": "Declare the hours above the full-time schedule as overtime and keep the overtime rate independent of the part-time percentage."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1999,11 +2018,13 @@
         "section": "Art. 25(5)(d)"
       },
       "discriminant": "midweek_shift",
-      "rule": "No matching clause-specific value or computing path in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json: Art. 25(5)(d) calls for 100%; the bundle holiday/shift bands are 20/50%, not a 100% midweek-shift band.",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add sunday_holiday/midweek_shift clause-specific rule to bundle and engine; collect an exact funzioni-locali-aran test."
+      "rule": "2022-2024 Art. 25(5)(d), (5-bis), (6), PDF p. 36: a holiday event marked with service midweek_holiday_shift pays the 100% premium for hours actually worked.",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[midweek-shift]"
+      ],
+      "remediation": "Declare the midweek holiday shift separately from an ordinary holiday and report any local election under Art. 7(4)(ac)."
     },
     {
       "id": "sunday_holiday_ordinary",
@@ -2016,9 +2037,12 @@
       "discriminant": "ordinary",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_HOLIDAY_1",
       "calculation": "Ordinary holiday work: bundle rate 20%; engine working_time/supplement/bands/rules.py reads supplement bands.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact ordinary-holiday 20% pytest node and check eligibility and hourly base."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[ordinary]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[ordinary-night]"
+      ],
+      "remediation": "Separate ordinary festive day hours at 20% from ordinary festive night hours at 30%, without the overtime rateo."
     },
     {
       "id": "sunday_holiday_rest_day",
@@ -2031,9 +2055,11 @@
       "discriminant": "rest_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_REST_DAY_3",
       "calculation": "Rest-day work: bundle additional rate 50%; engine working_time/supplement/bands/rules.py reads supplement bands.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact rest-day 50% pytest node; check rest eligibility and compensatory rest separately."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[rest-day]"
+      ],
+      "remediation": "Pay the additional 50% on actual missed-rest work and record the separate 24-hour compensatory rest obligation."
     },
     {
       "id": "termination_notice_death",

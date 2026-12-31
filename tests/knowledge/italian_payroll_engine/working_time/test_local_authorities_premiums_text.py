@@ -1,0 +1,122 @@
+"""Local Authority overtime (2019-2021 Art. 32, PDF p. 43) and ordinary
+premiums (2022-2024 Arts. 25-26, PDF pp. 35-37).
+
+March 2026 Istruttore: 2,019.63/156 = 12.94635 per ordinary hour;
+2,019.63 x 13/12/156 = 14.02535 per overtime hour. No compartment
+allowance enters either base in this worker's example.
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import (
+    HolidayWorkEvent,
+    OvertimeEvent,
+    ShiftWorkEvent,
+    WorkInjuryEvent,
+)
+from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.working_time.types import (
+    HolidayWorkKind,
+    OvertimeKind,
+    ShiftKind,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+
+pytestmark = pytest.mark.census("funzioni-locali-aran")
+
+_MARCH = date(2026, 3, 10)
+_EASTER_MONDAY = date(2026, 4, 6)
+
+
+def _pay(
+    event: HolidayWorkEvent | ShiftWorkEvent | OvertimeEvent, *, part_time: bool = False
+) -> Decimal:
+    """Return the cash posted for one declared work event.
+
+    Returns:
+        The added gross pay on the first event.
+    """
+    result = commercio_run(
+        event,
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        month=event.event_date.month,
+        weekly_hours=WeeklyHours(Decimal(18)) if part_time else None,
+        full_time_weekly_hours=WeeklyHours(Decimal(36)) if part_time else None,
+    )
+    return sum((i.amount for i in result.pay_items if "_evt0" in i.item_id), Decimal(0))
+
+
+@pytest.mark.parametrize(
+    ("kind", "day", "amount"),
+    [
+        (OvertimeKind.WEEKDAY, _MARCH, "64.52"),
+        (OvertimeKind.NIGHT, _MARCH, "72.93"),
+        (OvertimeKind.HOLIDAY, _EASTER_MONDAY, "72.93"),
+        (OvertimeKind.NIGHT_HOLIDAY, _EASTER_MONDAY, "84.15"),
+        (OvertimeKind.SATURDAY, date(2026, 3, 14), "64.52"),
+    ],
+    ids=["daytime", "night", "midweek-holiday", "night-holiday", "nonworking-weekday"],
+)
+def test_overtime_uses_the_hour_with_its_thirteenth_share(
+    kind: OvertimeKind, day: date, amount: str
+) -> None:
+    """Four hours at 14.02535 times 1.15, 1.30 or 1.50."""
+    assert _pay(OvertimeEvent(day, hours=Decimal(4), kind=kind)) == Decimal(amount)
+
+
+def test_ordinary_week_supplies_the_injury_reference() -> None:
+    """Art. 29(1), p. 39: 36/6 reference hours give the EUR 51.29 offset."""
+    work = load_ccnl("funzioni-locali-aran").work_rules
+    assert work is not None and work.time_supplements is not None
+    normal = work.time_supplements.normal_week
+    assert normal is not None and normal.hours_at("ISTRUTTORI", _MARCH) == Decimal(36)
+    result = commercio_run(
+        WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 6)),
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        employer=EmployerProfile(Headcount(20), inail_rate=Decimal(4)),
+    )
+    (injury,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    assert injury.inputs["indemnity"] == Decimal("51.29")
+
+
+def test_part_time_beyond_the_full_week_gets_overtime() -> None:
+    """Art. 55(7), p. 77: four declared hours beyond 36 still pay 64.52."""
+    assert _pay(OvertimeEvent(_MARCH, hours=Decimal(4)), part_time=True) == Decimal(
+        "64.52"
+    )
+
+
+def test_rotating_night_shift() -> None:
+    """Eight rostered night hours: 30% x 8 x 12.94635 = 31.07."""
+    assert _pay(
+        ShiftWorkEvent(_MARCH, hours=Decimal(8), kind=ShiftKind.NIGHT)
+    ) == Decimal("31.07")
+
+
+@pytest.mark.parametrize(
+    ("kind", "day", "service", "amount"),
+    [
+        (HolidayWorkKind.HOLIDAY, _EASTER_MONDAY, None, "20.71"),
+        (HolidayWorkKind.NIGHT_HOLIDAY, _EASTER_MONDAY, None, "31.07"),
+        (HolidayWorkKind.NIGHT_HOLIDAY_SHIFT, date(2026, 4, 5), None, "51.79"),
+        (HolidayWorkKind.REST_DAY, date(2026, 3, 15), None, "51.79"),
+        (HolidayWorkKind.HOLIDAY, _EASTER_MONDAY, "midweek_holiday_shift", "103.57"),
+    ],
+    ids=["ordinary", "ordinary-night", "rotating-night", "rest-day", "midweek-shift"],
+)
+def test_holiday_and_rest_day_premiums(
+    kind: HolidayWorkKind, day: date, service: str | None, amount: str
+) -> None:
+    """Pay only the applicable percentage on 8 ordinary hours; no rateo."""
+    assert _pay(
+        HolidayWorkEvent(day, hours=Decimal(8), kind=kind, service=service)
+    ) == Decimal(amount)
