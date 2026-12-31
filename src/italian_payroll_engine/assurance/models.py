@@ -209,9 +209,9 @@ class ResultAssurance:
             :attr:`blockers` is empty.
         blockers: Every reason the amounts cannot be paid, in the order
             they were found.
-        limitations: Model limitations that concern the run, open or
-            resolved, whatever their monetary impact; those that block
-            are also listed in :attr:`blockers`.
+        limitations: Model limitations that still hold and concern the run,
+            whatever their monetary impact. Those that block are also listed
+            in :attr:`blockers`; resolved entries are not included.
     """
 
     calculation: CalculationStatus

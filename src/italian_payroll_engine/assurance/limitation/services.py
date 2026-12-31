@@ -17,6 +17,7 @@ from italian_payroll_engine.assurance.ruleset.services import provisional_paths
 from italian_payroll_engine.capability.results import CapabilityScope
 from italian_payroll_engine.fund.contractual.rules import contractual_paths
 from italian_payroll_engine.fund.health.yearly.rules import partial_year_paths
+from italian_payroll_engine.limitation.models import HOLDING
 from italian_payroll_engine.limitation.scope.models import LimitationFacts
 from italian_payroll_engine.seniority.services import seniority_months_at
 
@@ -71,7 +72,7 @@ def run_limitations(
     report: CapabilityReport,
     events: _EventTotals,
 ) -> tuple[ModelLimitation, ...]:
-    """Return the limitations that concern the run, engine ones first.
+    """Return the holding limitations that concern the run, engine ones first.
 
     Args:
         ctx: Context of the run.
@@ -86,5 +87,7 @@ def run_limitations(
     facts = limitation_facts(ctx, report, traversed)
     candidates = (*ctx.repo.load_engine_limitations(), *ctx.contract.ccnl.limitations)
     return tuple(
-        limitation for limitation in candidates if limitation.applies_to(facts)
+        limitation
+        for limitation in candidates
+        if limitation.status in HOLDING and limitation.applies_to(facts)
     )
