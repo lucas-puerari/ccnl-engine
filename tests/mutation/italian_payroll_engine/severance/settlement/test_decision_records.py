@@ -1,0 +1,83 @@
+"""Direct checks of the TFR payout and withholding decision records."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from italian_payroll_engine.agreement.types import TaxSector
+from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.severance.settlement.decision.services import (
+    _payout_decision,
+    _tax_decision,
+)
+from italian_payroll_engine.severance.settlement.services import TfrSettlement
+from italian_payroll_engine.types import present
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
+
+
+@pytest.mark.parametrize("identified", [False, True])
+def test_payout_decision_preserves_tax_identity_source_and_amount(
+    *, identified: bool
+) -> None:
+    """The same €1,100 payout retains the tax rule's source in either mode."""
+    rules = load_year_rules(2026, TaxSector.INDUSTRIA, 20)
+    source = present(present(rules.tfr.provenance).location)
+    identity = present(rules.ruleset).model_copy(
+        update={"id": "tax/example", "version": "example-release"}
+    )
+    rules = rules.model_copy(update={"ruleset": identity if identified else None})
+    ctx = cast(
+        "RunContext", SimpleNamespace(contract=SimpleNamespace(year_rules=rules))
+    )
+
+    result = _payout_decision(ctx, TfrSettlement(Decimal(1100), None))
+
+    expected = (
+        ("tax/example:tfr", "example-release")
+        if identified
+        else ("tax/2026:tfr", "2026")
+    )
+    assert (result.rule, result.rule_version) == expected
+    assert result.source == source
+    assert (result.status, result.amount) == (CalculationStatus.FINAL, Decimal(1100))
+
+
+@pytest.mark.parametrize("mode", ["identified", "fallback", "absent"])
+def test_tax_decision_version_uses_the_run_year_only_without_a_ruleset(
+    mode: str,
+) -> None:
+    """The €253 tax record uses version metadata or the fiscal year fallback."""
+    year = load_year_rules(2026, TaxSector.INDUSTRIA, 20)
+    rules = present(year.tfr_settlement)
+    identity = present(rules.ruleset).model_copy(
+        update={
+            "id": "tax/settlement-example",
+            "version": "settlement-release",
+        }
+    )
+    rules = rules.model_copy(
+        update={"ruleset": identity if mode == "identified" else None}
+    )
+    year = year.model_copy(
+        update={"tfr_settlement": rules if mode != "absent" else None}
+    )
+    ctx = cast("RunContext", SimpleNamespace(contract=SimpleNamespace(year_rules=year)))
+
+    result = _tax_decision(ctx, TfrSettlement(Decimal(1100), None, tax=Decimal(253)))
+
+    expected = (
+        ("tax/settlement-example:reference_income", "settlement-release")
+        if mode == "identified"
+        else ("tax/2026/tfr-settlement:reference_income", "2026")
+    )
+    assert (result.rule, result.rule_version, result.amount) == (
+        *expected,
+        Decimal(253),
+    )

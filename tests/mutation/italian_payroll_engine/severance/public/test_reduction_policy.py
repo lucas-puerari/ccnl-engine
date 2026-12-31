@@ -1,8 +1,13 @@
 """The public TFR reduction carries its payroll policy to the ledger."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 
@@ -16,7 +21,16 @@ from italian_payroll_engine.inputs import (
     PublicEndOfService,
 )
 from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.pay_item.policies import (
+    ContributionAxis,
+    PolicyContext,
+    TaxAxis,
+    TfrAxis,
+)
 from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
+from italian_payroll_engine.period.services import bundled_policies
+from italian_payroll_engine.run.models import RunKind
+from italian_payroll_engine.severance.public.services import public_tfr_reduction
 from italian_payroll_engine.variable_pay.inputs import BonusEvent
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
@@ -27,6 +41,10 @@ from tests.knowledge.italian_payroll_engine.support import (
     ENGINE,
     regular_period,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.event.total.handlers import _EventTotals
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 def _public_employment(regime: PublicEndOfService) -> Employment:
@@ -45,23 +63,66 @@ def _public_employment(regime: PublicEndOfService) -> Employment:
     )
 
 
-def test_public_tfr_reduction_posts_under_its_deduction_policy() -> None:
-    """DPCM 20 December 1999 art. 1 c. 3: reduce gross by 2.50%.
+@pytest.mark.parametrize(
+    ("withholding", "expected"),
+    [(0, (-46, -46, 0)), (-97, (0, 0, -3))],
+)
+def test_reduction_uses_remaining_tfr_only_pay_and_available_taxable_wages(
+    withholding: int, expected: tuple[int, int, int]
+) -> None:
+    """€2,600 less (€400 minus €100) gives €2,300 x 80% x 2.5% = €46.
 
-    January 2026 ENPAS base is 80% of 2227.99 = 1782.39 EUR;
-    1782.39 x 2.50% rounds to a 44.56 EUR reduction.  The deduction
-    policy must remain identifiable on its cash-earnings posting.
+    If the period has only €100 minus €97 available, the reduction is €3.
+    Synthetic policy axes verify where each signed amount is returned.
     """
-    result = regular_period(
-        employment=_public_employment(PublicEndOfService.TFR_INPS),
-        current_year=employment_only(),
+    day = date(2026, 1, 27)
+    policy = PolicyContext(2026, day)
+    original = bundled_policies().resolve("public_tfr_reduction", policy)
+    assert original is not None
+    resolution = (
+        original
+        if withholding
+        else replace(
+            original,
+            contribution=ContributionAxis.INCLUDED,
+            tfr=TfrAxis.INCLUDED,
+            tax=TaxAxis.EXEMPT,
+        )
     )
-    (entry,) = (
-        e for e in result.ledger_entries if e.pay_item_kind == "public_tfr_reduction"
+    rates = SimpleNamespace(
+        base_share=Decimal("0.80"), tfs_employee_rate=Decimal("0.025")
     )
-    assert entry.amount == Decimal("-44.56")
-    assert entry.payment_date == date(2026, 1, 27)
-    assert entry.policy_decision_id == "it/deduction/public_tfr_reduction"
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(public_end_of_service=PublicEndOfService.TFR_INPS),
+            contract=SimpleNamespace(
+                year_rules=SimpleNamespace(inps=SimpleNamespace(end_of_service=rates)),
+                tctx=SimpleNamespace(payment=day),
+            ),
+            tfr_only_pay=Decimal(400),
+            tfr_pay=Decimal(2600),
+            monthly_gross=Decimal(100),
+            run_kind=RunKind.REGULAR,
+            run_id="run",
+            cp=CompetencePeriod(year=2026, month=1),
+            resolver=SimpleNamespace(resolve=Mock(return_value=resolution)),
+            policy_context=policy,
+        ),
+    )
+    totals = cast(
+        "_EventTotals",
+        SimpleNamespace(
+            tfr_only_lost=Decimal(100),
+            tfr_base=Decimal(0),
+            irpef_base=Decimal(withholding),
+        ),
+    )
+
+    result = public_tfr_reduction(ctx, totals)
+
+    assert (result.inps_base, result.tfr_base, result.irpef_base) == expected
+    assert result.items[0].amount == (Decimal(-3) if withholding else Decimal(-46))
 
 
 def test_reduction_item_and_posting_are_complete() -> None:
