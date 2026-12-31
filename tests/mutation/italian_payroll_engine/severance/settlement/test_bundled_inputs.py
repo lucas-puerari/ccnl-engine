@@ -29,9 +29,17 @@ def test_the_inputs_are_the_statutory_figures() -> None:
 def test_each_rule_cites_its_article() -> None:
     """Art. 17 c. 1 lett. a, art. 19 c. 1 TUIR and art. 2120 c. 1 c.c."""
     assert _RULES is not None
+    assert _RULES.ruleset is not None
+    identity = _RULES.ruleset.model_copy(update={"id": "tax/settlement-example"})
+    found = settlement_rules(_RULES.model_copy(update={"ruleset": identity}))
+    assert tuple(name for name, _ in found) == (
+        "tax/settlement-example:separate_taxation",
+        "tax/settlement-example:reference_income",
+        "tax/settlement-example:service_period",
+    )
     sections = [
         provenance.location.section
-        for _, provenance in settlement_rules(_RULES)
+        for _, provenance in found
         if isinstance(provenance, RuleProvenance) and provenance.location
     ]
     assert sections == ["art. 17 c. 1 lett. a)", "art. 19 c. 1", "art. 2120 c. 1"]

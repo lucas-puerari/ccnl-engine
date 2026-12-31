@@ -19,8 +19,23 @@ from italian_payroll_engine.severance.revaluation.rules import (
     TERMINATION,
     YEAR_END,
     _index_inputs,
+    not_computed,
     revalue,
 )
+
+
+def test_not_computed_preserves_the_termination_moment() -> None:
+    """An incomplete termination revaluation is still a termination record."""
+    result = not_computed(
+        TERMINATION, "required_fact_missing", {"fund": "unknown"}, missing=True
+    )
+
+    assert (result.moment, result.status, result.amount) == (
+        TERMINATION,
+        CalculationStatus.INCOMPLETE,
+        None,
+    )
+    assert result.missing_fund is True
 
 
 def _rules(december: str | None = "102") -> TfrRevaluationRules:

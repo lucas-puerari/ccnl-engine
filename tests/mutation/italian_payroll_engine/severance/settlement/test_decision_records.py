@@ -9,12 +9,16 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.agreement.types import TaxSector
-from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.sector.loaders import load_year_rules
 from italian_payroll_engine.severance.settlement.decision.services import (
+    _issue,
+    _location,
     _payout_decision,
+    _ruleset_name,
     _tax_decision,
 )
+from italian_payroll_engine.severance.settlement.gap.models import _FUND_UNKNOWN
 from italian_payroll_engine.severance.settlement.services import TfrSettlement
 from italian_payroll_engine.types import present
 
@@ -81,3 +85,21 @@ def test_tax_decision_version_uses_the_run_year_only_without_a_ruleset(
         *expected,
         Decimal(253),
     )
+    assert _ruleset_name(ctx) == expected[0].removesuffix(":reference_income")
+
+
+def test_a_missing_opening_fund_is_an_incomplete_settlement_fact() -> None:
+    """The issue keeps its capability, fact and incomplete status."""
+    result = _issue(_FUND_UNKNOWN)
+
+    assert (result.status, result.capability, result.fact, result.cause) == (
+        CalculationStatus.INCOMPLETE,
+        "termination_tfr",
+        "tfr_fund",
+        IssueCause.FACT,
+    )
+
+
+def test_no_provenance_has_no_location() -> None:
+    """Absent provenance cannot identify a settlement source."""
+    assert _location(None) is None
