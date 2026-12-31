@@ -89,11 +89,11 @@
       },
       {
         "kind": "info",
-        "text": "Arts. 94 and 103, signed pp. 227 and 249: 48 months for the first increment, then every 36 months. Areas have at most 8, or 12 for those in service on 19 December 1994. For post-cohort quadri the maximum is 8 at QD1/QD2 or 7 at QD3/QD4. Passage to QD3 or QD4 restarts the 48-month first interval; the stated nomination resets the clock for known hires after 1 July 1995. The historic quadro cap is preserved from the applicable older agreement and is not specified numerically in art. 94(2)."
+        "text": "Arts. 94 and 103, signed pp. 227 and 249: 48 months for the first increment, then every 36 months. Areas have at most 8, or 12 for those in service on 19 December 1994. For post-cohort quadri the maximum is 8 at QD1/QD2 or 7 at QD3/QD4. Passage to QD3 or QD4 restarts the 48-month first interval; the stated nomination resets the clock for known hires after 1 July 1995. The historic quadro cap is preserved from the applicable older agreement and is not specified numerically in art. 94(2). DECLARED READING: use the post-cohort caps as provisional defaults when historical earned scatti are not supplied, not as the historical contractual caps. Limit automatic restart to known post-cohort hires because the historical increment schedule is not quantified here; art. 94(1) itself does not impose that hire-date condition."
       },
       {
         "kind": "simplification",
-        "text": "The credit contribution table uses 26.76% from the INPS 2012 table. The solidarity fund is handled separately.",
+        "text": "The installed 26.76% employer rate is derived item by item in contribution/2026/credito.json: 23.81 IVS + 1.31 NASpI + 0.30 training contribution + 0.20 TFR guarantee + 0.68 net CUAF + 0.46 maternity. The solidarity fund is handled separately. The cited 2012 INPS table was not independently found in the supplied text.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
@@ -147,7 +147,7 @@
       },
       {
         "kind": "source",
-        "text": "Art. 69(7-8), signed PDF p. 182: \"un premio di € 133,51\" \"€ 136,35 al conseguimento della laurea;\" \"€ 85,22 al conseguimento della laurea magistrale.\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). The degree award applies only to employees not already holding a degree; no first-year advance applies."
+        "text": "Art. 69(7-8), signed PDF p. 182: \"un premio di € 133,51\" \"€ 136,35 al conseguimento della laurea;\" \"€ 85,22 al conseguimento della laurea magistrale.\" Transformation: the employer checks the documented entitlement and submits the contract amount as BonusEvent. Signed source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76). The degree award applies only to employees not already holding a degree; no first-year advance applies. The p. 182 chiarimento a verbale restricts c. 8 to disciplines that gave contractual seniority under the older agreements. C. 7 expressly excludes artistic qualifications."
       },
       {
         "kind": "source",
@@ -441,7 +441,7 @@
           "verified_at": "2026-10-15T10:58:37Z",
           "review_id": "2026-10-15-ai-texts"
         },
-        "transformation": "Every 36 months, the first after 48; at most 8 for the 1st and 2nd level of the quadri and for the aree, 7 for the 3rd and 4th level of the quadri; the amounts are those of the tables of the renewal (Allegato 2). Count half the employer-stated preceding apprenticeship_months towards steps, but the full service period towards other institutes. Art. 94(1-2), p. 227: “nonché in caso di passaggio al 3° o 4° livello retributivo dei” quadri direttivi. A stated promotion starts a new 48-month interval, then 36 months, up to 7, for hires after 1 July 1995. No automatic restart for earlier or unknown hires: their preserved maxima are not quantified in the signed text. A recorded earned award is authoritative."
+        "transformation": "Every 36 months, the first after 48; at most 8 for the 1st and 2nd level of the quadri and for the aree, 7 for the 3rd and 4th level of the quadri; the amounts are those of the tables of the renewal (Allegato 2). Count half the employer-stated preceding apprenticeship_months towards steps, but the full service period towards other institutes. Art. 94(1-2), p. 227: “nonché in caso di passaggio al 3° o 4° livello retributivo dei” quadri direttivi. A stated promotion starts a new 48-month interval, then 36 months, up to 7, for hires after 1 July 1995. No automatic restart for earlier or unknown hires: their preserved maxima are not quantified in the signed text. A recorded earned award is authoritative. DECLARED READING: the post-cohort caps of 8/7 are fallbacks, not the unquantified historical caps preserved by art. 94(2). The hire-date condition on automatic restart is an implementation boundary for that same historical regime, not a condition in art. 94(1)."
       },
       "apprentice_amount": {
         "periods": [
@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "cc97e58d42637e21e7c57acf84ca7823b16d75f8d68be1ff340baa1fe051175c",
+    "source_hash": "5333f12d7648e487639ec81b362c9ff587fa6a9a48fa8cf3823bbaca488a56bc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20218,7 +20218,7 @@
       "supplement_bands": [
         {
           "code": "U_REST_DAY_0",
-          "description": "Prestazione nel giorno di riposo settimanale, oltre al riposo compensativo; eccezione per taluni commessi ex art. 113, c. 12.",
+          "description": "Prestazione nel giorno di riposo settimanale, oltre al riposo compensativo; eccezione per taluni commessi ex art. 117, c. 12.",
           "work": "rest_day",
           "rate": {
             "periods": [
@@ -22252,14 +22252,15 @@
               "section": "Annex 7, preserved by current art. 100 transition c. 5",
               "quote": "Centri fino a 200.000           133,66          79,40          62,75          58,88"
             },
-            "transformation": "Select the preserved former second-area level-three daily rates by destination population. The caller declares the integration_2019 role; the separate stated pay element does not infer that role.",
+            "transformation": "Select the preserved former second-area level-three daily rates by destination population. The caller declares the integration_2019 role; the separate stated pay element does not infer that role. For relocation, Art. 119(5), signed PDF p. 281, adds “nella misura del 60%” per moving family member, using this worker’s own daily rate.",
             "extraction": {
               "method": "ai",
               "extraction_timestamp": "2026-12-31T09:52:15+01:00",
               "verification_status": "unverified",
               "model": "gpt-6.2-sol"
             }
-          }
+          },
+          "relocation_child_share": "0.6"
         }
       },
       "by_level": {
@@ -22324,6 +22325,30 @@
                 "extraction_timestamp": "2026-12-31T08:52:36+01:00",
                 "verification_status": "unverified"
               }
+            }
+          },
+          "relocation_child_share": "0.6",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed ABI coordinated CCNL, 14 July 2025",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              },
+              "page": "281",
+              "section": "Art. 119 c. 5",
+              "quote": "nella misura del 60%"
+            },
+            "transformation": "For relocation, Art. 119(5), signed PDF p. 281, adds “nella misura del 60%” per moving family member, using this worker’s own daily rate.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:29:13.095937+00:00",
+              "verification_status": "unverified"
             }
           }
         }
@@ -22450,10 +22475,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.750",
-          "up_to_months": 12,
+          "up_to_months": 23,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22470,10 +22496,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.750",
-          "up_to_months": 24,
+          "up_to_months": 35,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22490,10 +22517,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.750",
-          "up_to_months": 36,
+          "up_to_months": 47,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22510,10 +22538,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.750",
-          "up_to_months": 48,
+          "up_to_months": 59,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22530,10 +22559,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.750",
-          "up_to_months": 60,
+          "up_to_months": 71,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22550,10 +22580,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.750",
-          "up_to_months": 72,
+          "up_to_months": 83,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22570,10 +22601,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.125",
-          "up_to_months": 84,
+          "up_to_months": 95,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22590,10 +22622,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.500",
-          "up_to_months": 96,
+          "up_to_months": 107,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22610,10 +22643,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.875",
-          "up_to_months": 108,
+          "up_to_months": 119,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22630,10 +22664,11 @@
           ],
           "months": 5,
           "indemnity_months": "5.250",
-          "up_to_months": 120,
+          "up_to_months": 131,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22650,10 +22685,11 @@
           ],
           "months": 5,
           "indemnity_months": "5.625",
-          "up_to_months": 132,
+          "up_to_months": 143,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22670,10 +22706,11 @@
           ],
           "months": 6,
           "indemnity_months": "6.000",
-          "up_to_months": 144,
+          "up_to_months": 155,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22690,10 +22727,11 @@
           ],
           "months": 6,
           "indemnity_months": "6.375",
-          "up_to_months": 156,
+          "up_to_months": 167,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22710,10 +22748,11 @@
           ],
           "months": 6,
           "indemnity_months": "6.750",
-          "up_to_months": 168,
+          "up_to_months": 179,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22730,10 +22769,11 @@
           ],
           "months": 7,
           "indemnity_months": "7.125",
-          "up_to_months": 180,
+          "up_to_months": 191,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22750,10 +22790,11 @@
           ],
           "months": 7,
           "indemnity_months": "7.50",
-          "up_to_months": 192,
+          "up_to_months": 203,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22770,10 +22811,11 @@
           ],
           "months": 7,
           "indemnity_months": "7.50",
-          "up_to_months": 204,
+          "up_to_months": 215,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22790,10 +22832,11 @@
           ],
           "months": 7,
           "indemnity_months": "7.50",
-          "up_to_months": 216,
+          "up_to_months": 227,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -22829,7 +22872,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.0",
-          "up_to_months": 12
+          "up_to_months": 23,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22846,7 +22890,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.0",
-          "up_to_months": 24
+          "up_to_months": 35,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22863,7 +22908,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.0",
-          "up_to_months": 36
+          "up_to_months": 47,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22880,7 +22926,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.0",
-          "up_to_months": 48
+          "up_to_months": 59,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22897,7 +22944,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.0",
-          "up_to_months": 60
+          "up_to_months": 71,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22914,7 +22962,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.0",
-          "up_to_months": 72
+          "up_to_months": 83,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22931,7 +22980,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.5",
-          "up_to_months": 84
+          "up_to_months": 95,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22948,7 +22998,8 @@
           ],
           "months": 6,
           "indemnity_months": "6.0",
-          "up_to_months": 96
+          "up_to_months": 107,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22965,7 +23016,8 @@
           ],
           "months": 6,
           "indemnity_months": "6.5",
-          "up_to_months": 108
+          "up_to_months": 119,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22982,7 +23034,8 @@
           ],
           "months": 7,
           "indemnity_months": "7.0",
-          "up_to_months": 120
+          "up_to_months": 131,
+          "completed_months": true
         },
         {
           "levels": [
@@ -22999,7 +23052,8 @@
           ],
           "months": 7,
           "indemnity_months": "7.5",
-          "up_to_months": 132
+          "up_to_months": 143,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23016,7 +23070,8 @@
           ],
           "months": 8,
           "indemnity_months": "8.0",
-          "up_to_months": 144
+          "up_to_months": 155,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23033,7 +23088,8 @@
           ],
           "months": 8,
           "indemnity_months": "8.5",
-          "up_to_months": 156
+          "up_to_months": 167,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23050,7 +23106,8 @@
           ],
           "months": 9,
           "indemnity_months": "9.0",
-          "up_to_months": 168
+          "up_to_months": 179,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23067,7 +23124,8 @@
           ],
           "months": 9,
           "indemnity_months": "9.5",
-          "up_to_months": 180
+          "up_to_months": 191,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23084,7 +23142,8 @@
           ],
           "months": 10,
           "indemnity_months": "10",
-          "up_to_months": 192
+          "up_to_months": 203,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23101,7 +23160,8 @@
           ],
           "months": 10,
           "indemnity_months": "10",
-          "up_to_months": 204
+          "up_to_months": 215,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23118,7 +23178,8 @@
           ],
           "months": 10,
           "indemnity_months": "10",
-          "up_to_months": 216
+          "up_to_months": 227,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23151,10 +23212,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.50",
-          "up_to_months": 12,
+          "up_to_months": 23,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23171,10 +23233,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.50",
-          "up_to_months": 24,
+          "up_to_months": 35,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23191,10 +23254,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.50",
-          "up_to_months": 36,
+          "up_to_months": 47,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23211,10 +23275,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.50",
-          "up_to_months": 48,
+          "up_to_months": 59,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23231,10 +23296,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.875",
-          "up_to_months": 60,
+          "up_to_months": 71,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23251,10 +23317,11 @@
           ],
           "months": 2,
           "indemnity_months": "2.25",
-          "up_to_months": 72,
+          "up_to_months": 83,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23271,10 +23338,11 @@
           ],
           "months": 2,
           "indemnity_months": "2.625",
-          "up_to_months": 84,
+          "up_to_months": 95,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23291,10 +23359,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.00",
-          "up_to_months": 96,
+          "up_to_months": 107,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23311,10 +23380,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.375",
-          "up_to_months": 108,
+          "up_to_months": 119,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23331,10 +23401,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.75",
-          "up_to_months": 120,
+          "up_to_months": 131,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23351,10 +23422,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.125",
-          "up_to_months": 132,
+          "up_to_months": 143,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23371,10 +23443,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.50",
-          "up_to_months": 144,
+          "up_to_months": 155,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23391,10 +23464,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.875",
-          "up_to_months": 156,
+          "up_to_months": 167,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23411,10 +23485,11 @@
           ],
           "months": 5,
           "indemnity_months": "5.25",
-          "up_to_months": 168,
+          "up_to_months": 179,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23431,10 +23506,11 @@
           ],
           "months": 5,
           "indemnity_months": "5.625",
-          "up_to_months": 180,
+          "up_to_months": 191,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23451,10 +23527,11 @@
           ],
           "months": 6,
           "indemnity_months": "6.00",
-          "up_to_months": 192,
+          "up_to_months": 203,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23471,10 +23548,11 @@
           ],
           "months": 6,
           "indemnity_months": "6.00",
-          "up_to_months": 204,
+          "up_to_months": 215,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23491,10 +23569,11 @@
           ],
           "months": 6,
           "indemnity_months": "6.00",
-          "up_to_months": 216,
+          "up_to_months": 227,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23530,7 +23609,8 @@
           ],
           "months": 2,
           "indemnity_months": "2",
-          "up_to_months": 12
+          "up_to_months": 23,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23547,7 +23627,8 @@
           ],
           "months": 2,
           "indemnity_months": "2",
-          "up_to_months": 24
+          "up_to_months": 35,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23564,7 +23645,8 @@
           ],
           "months": 2,
           "indemnity_months": "2",
-          "up_to_months": 36
+          "up_to_months": 47,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23581,7 +23663,8 @@
           ],
           "months": 2,
           "indemnity_months": "2",
-          "up_to_months": 48
+          "up_to_months": 59,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23598,7 +23681,8 @@
           ],
           "months": 2,
           "indemnity_months": "2.5",
-          "up_to_months": 60
+          "up_to_months": 71,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23615,7 +23699,8 @@
           ],
           "months": 3,
           "indemnity_months": "3",
-          "up_to_months": 72
+          "up_to_months": 83,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23632,7 +23717,8 @@
           ],
           "months": 3,
           "indemnity_months": "3.5",
-          "up_to_months": 84
+          "up_to_months": 95,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23649,7 +23735,8 @@
           ],
           "months": 4,
           "indemnity_months": "4",
-          "up_to_months": 96
+          "up_to_months": 107,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23666,7 +23753,8 @@
           ],
           "months": 4,
           "indemnity_months": "4.5",
-          "up_to_months": 108
+          "up_to_months": 119,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23683,7 +23771,8 @@
           ],
           "months": 5,
           "indemnity_months": "5",
-          "up_to_months": 120
+          "up_to_months": 131,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23700,7 +23789,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.5",
-          "up_to_months": 132
+          "up_to_months": 143,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23717,7 +23807,8 @@
           ],
           "months": 6,
           "indemnity_months": "6",
-          "up_to_months": 144
+          "up_to_months": 155,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23734,7 +23825,8 @@
           ],
           "months": 6,
           "indemnity_months": "6.5",
-          "up_to_months": 156
+          "up_to_months": 167,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23751,7 +23843,8 @@
           ],
           "months": 7,
           "indemnity_months": "7",
-          "up_to_months": 168
+          "up_to_months": 179,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23768,7 +23861,8 @@
           ],
           "months": 7,
           "indemnity_months": "7.5",
-          "up_to_months": 180
+          "up_to_months": 191,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23785,7 +23879,8 @@
           ],
           "months": 8,
           "indemnity_months": "8",
-          "up_to_months": 192
+          "up_to_months": 203,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23802,7 +23897,8 @@
           ],
           "months": 8,
           "indemnity_months": "8",
-          "up_to_months": 204
+          "up_to_months": 215,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23819,7 +23915,8 @@
           ],
           "months": 8,
           "indemnity_months": "8",
-          "up_to_months": 216
+          "up_to_months": 227,
+          "completed_months": true
         },
         {
           "levels": [
@@ -23849,10 +23946,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.125",
-          "up_to_months": 12,
+          "up_to_months": 23,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23866,10 +23964,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.125",
-          "up_to_months": 24,
+          "up_to_months": 35,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23883,10 +23982,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.125",
-          "up_to_months": 36,
+          "up_to_months": 47,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23900,10 +24000,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.125",
-          "up_to_months": 48,
+          "up_to_months": 59,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23917,10 +24018,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.250000000000000000000000000",
-          "up_to_months": 60,
+          "up_to_months": 71,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23934,10 +24036,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.50",
-          "up_to_months": 72,
+          "up_to_months": 83,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23951,10 +24054,11 @@
           ],
           "months": 1,
           "indemnity_months": "1.750000000000000000000000000",
-          "up_to_months": 84,
+          "up_to_months": 95,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23968,10 +24072,11 @@
           ],
           "months": 2,
           "indemnity_months": "2.000000000000000000000000000",
-          "up_to_months": 96,
+          "up_to_months": 107,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -23985,10 +24090,11 @@
           ],
           "months": 2,
           "indemnity_months": "2.25",
-          "up_to_months": 108,
+          "up_to_months": 119,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24002,10 +24108,11 @@
           ],
           "months": 2,
           "indemnity_months": "2.500000000000000000000000000",
-          "up_to_months": 120,
+          "up_to_months": 131,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24019,10 +24126,11 @@
           ],
           "months": 2,
           "indemnity_months": "2.750000000000000000000000000",
-          "up_to_months": 132,
+          "up_to_months": 143,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24036,10 +24144,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.00",
-          "up_to_months": 144,
+          "up_to_months": 155,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24053,10 +24162,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.250000000000000000000000000",
-          "up_to_months": 156,
+          "up_to_months": 167,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24070,10 +24180,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.500000000000000000000000000",
-          "up_to_months": 168,
+          "up_to_months": 179,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24087,10 +24198,11 @@
           ],
           "months": 3,
           "indemnity_months": "3.75",
-          "up_to_months": 180,
+          "up_to_months": 191,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24104,10 +24216,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.000000000000000000000000000",
-          "up_to_months": 192,
+          "up_to_months": 203,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24121,10 +24234,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.250000000000000000000000000",
-          "up_to_months": 204,
+          "up_to_months": 215,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24138,10 +24252,11 @@
           ],
           "months": 4,
           "indemnity_months": "4.50",
-          "up_to_months": 216,
+          "up_to_months": 227,
           "roles": [
             "partial_improved_company_pension"
-          ]
+          ],
+          "completed_months": true
         },
         {
           "levels": [
@@ -24171,7 +24286,8 @@
           ],
           "months": 1,
           "indemnity_months": "1.5",
-          "up_to_months": 12
+          "up_to_months": 23,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24185,7 +24301,8 @@
           ],
           "months": 1,
           "indemnity_months": "1.5",
-          "up_to_months": 24
+          "up_to_months": 35,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24199,7 +24316,8 @@
           ],
           "months": 1,
           "indemnity_months": "1.5",
-          "up_to_months": 36
+          "up_to_months": 47,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24213,7 +24331,8 @@
           ],
           "months": 1,
           "indemnity_months": "1.5",
-          "up_to_months": 48
+          "up_to_months": 59,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24227,7 +24346,8 @@
           ],
           "months": 1,
           "indemnity_months": "1.666666666666666666666666667",
-          "up_to_months": 60
+          "up_to_months": 71,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24241,7 +24361,8 @@
           ],
           "months": 2,
           "indemnity_months": "2",
-          "up_to_months": 72
+          "up_to_months": 83,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24255,7 +24376,8 @@
           ],
           "months": 2,
           "indemnity_months": "2.333333333333333333333333333",
-          "up_to_months": 84
+          "up_to_months": 95,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24269,7 +24391,8 @@
           ],
           "months": 2,
           "indemnity_months": "2.666666666666666666666666667",
-          "up_to_months": 96
+          "up_to_months": 107,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24283,7 +24406,8 @@
           ],
           "months": 3,
           "indemnity_months": "3",
-          "up_to_months": 108
+          "up_to_months": 119,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24297,7 +24421,8 @@
           ],
           "months": 3,
           "indemnity_months": "3.333333333333333333333333333",
-          "up_to_months": 120
+          "up_to_months": 131,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24311,7 +24436,8 @@
           ],
           "months": 3,
           "indemnity_months": "3.666666666666666666666666667",
-          "up_to_months": 132
+          "up_to_months": 143,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24325,7 +24451,8 @@
           ],
           "months": 4,
           "indemnity_months": "4",
-          "up_to_months": 144
+          "up_to_months": 155,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24339,7 +24466,8 @@
           ],
           "months": 4,
           "indemnity_months": "4.333333333333333333333333333",
-          "up_to_months": 156
+          "up_to_months": 167,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24353,7 +24481,8 @@
           ],
           "months": 4,
           "indemnity_months": "4.666666666666666666666666667",
-          "up_to_months": 168
+          "up_to_months": 179,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24367,7 +24496,8 @@
           ],
           "months": 5,
           "indemnity_months": "5",
-          "up_to_months": 180
+          "up_to_months": 191,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24381,7 +24511,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.333333333333333333333333333",
-          "up_to_months": 192
+          "up_to_months": 203,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24395,7 +24526,8 @@
           ],
           "months": 5,
           "indemnity_months": "5.666666666666666666666666667",
-          "up_to_months": 204
+          "up_to_months": 215,
+          "completed_months": true
         },
         {
           "levels": [
@@ -24409,7 +24541,8 @@
           ],
           "months": 6,
           "indemnity_months": "6",
-          "up_to_months": 216
+          "up_to_months": 227,
+          "completed_months": true
         },
         {
           "levels": [
@@ -25115,7 +25248,7 @@
           "section": "Art. 87 cc. 4-5; annex 6 points 1-4",
           "quote": "In caso di risoluzione del rapporto di lavoro per morte della lavoratrice/lavoratore (art. 86, lett. g), oltre al trattamento economico fino al termine del mese in corso, l'indennità di mancato preavviso compete agli aventi causa nelle misure riportate nel medesimo allegato n. 6.\n4. In caso di risoluzione del rapporto di lavoro ai sensi della lett. g) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 5 mesi; [3a area professionale] 3 mesi; [area unificata] 2 mesi e 1/2.\n2. In caso di risoluzione del rapporto di lavoro ai sensi della lett. b) dell'art. 86, il preavviso - o in difetto la corrispondente indennità - compete nelle seguenti misure: [quadri direttivi] 4 mesi; [3a area] 2 mesi; [area unificata] 45 giorni [con trattamento di previdenza migliorativo].\n1. In caso di risoluzione del rapporto di lavoro ai sensi della lett. a) dell'art. 86, l'indennità di mancato preavviso compete nelle seguenti misure: [quadri direttivi] 4 mesi; trattamento sub c) ridotto del 25%; 5 mensilità con anzianità non superiore a 6 anni ed un ulteriore 1/2 mese per ogni successivo anno di anzianità, con un massimo di altri 5 mesi. [3a area] 2 mesi; trattamento sub c) ridotto del 25%; 1/2 mensilità per ogni anno, con il minimo di 2 e con il massimo di 8 mensilità. [area unificata] 45 giorni; trattamento sub c) ridotto del 25%; 1/3 di mensilità per ogni anno, con il minimo di 1 e 1/2 e con il massimo di 6."
         },
-        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table. Annex 6 point 1: dismissal for certified incapacity is not the retirement or justified-reason band. Without enhanced pension pay the tenure-derived monthly amount, with enhanced maximum pay 4/2/1.5, with enhanced partial pay 75% of the no-enhancement amount. One-third of a month is retained as a repeating decimal until final cent rounding; count completed service years only. The agreement specifies payments per year of service; the current band steps at each completed year and should be rechecked for fractional service years. Retain the unified-area 45 calendar days in annex 6(1)(a) and (2)(a), with 45/30 monthly pays in lieu. The quarter fraction in annex 6(3) is legible in the parallel typeset annex, printed p. 170.",
+        "transformation": "For employer dismissal on justified grounds, apply annex 6 point 3 by area and service: quadro 5/6/7/8 months, third area 3/4/5/6 months, unified area 2 months/2 months and 8 days/3/4 months. Calendar months, not thirty-day periods. Other causes are separate. Ordinary written resignation requires one calendar month of notice. If the employer releases the worker earlier, pay the whole compensation until its expiry (art. 88 cc. 1-2); this does not change just-cause resignation. When the employer ends resignation notice early, pay the full remuneration of the remaining period. At death, annex 6 point 4 grants survivors the stated area-specific notice in addition to pay through month-end. The employer states improved_company_pension only if the company pension exceeds compulsory social insurance; otherwise use the longer service-dependent column (QD 5 to 10, area 3 2 to 4, unified 1 to 3 monthly pays). For QD after six years each completed extra year adds half a month. For employer-certified retirement under art. 86(b), annex 6 point 2 selects the improved-company-pension column: four, two, or one and a half monthly pays; without it, select the three tenure bands (QD four/five/six, third area two/three/four, unified one/two/three). This is not the justified-reason dismissal table. Annex 6 point 1: dismissal for certified incapacity is not the retirement or justified-reason band. Without enhanced pension pay the tenure-derived monthly amount, with enhanced maximum pay 4/2/1.5, with enhanced partial pay 75% of the no-enhancement amount. One-third of a month is retained as a repeating decimal until final cent rounding; count completed service years only. Annex 6 point 1 uses “per ogni anno” (p. 302; 2015 annex 6 p. 137). Keep each year’s rate until the next anniversary: 48 through 59 months in the third area give two monthly pays; 60 months give two and a half. Retain the unified-area 45 calendar days in annex 6(1)(a) and (2)(a), with 45/30 monthly pays in lieu. The quarter fraction in annex 6(3) is legible in the parallel typeset annex, printed p. 170.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",

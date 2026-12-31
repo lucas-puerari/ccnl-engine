@@ -45,6 +45,28 @@ def test_the_employer_stated_move_days_pay_the_signed_diaria(
     ) == Decimal(expected)
 
 
+@pytest.mark.parametrize(
+    ("roles", "expected"),
+    [(frozenset(), "100.40"), (frozenset({"integration_2019"}), "127.04")],
+)
+def test_unified_area_family_share_uses_the_workers_own_rate(
+    roles: frozenset[str], expected: str
+) -> None:
+    """One moving child adds 60% of EUR 62.75 or the preserved EUR 79.40."""
+    move = TravelAllowanceEvent(
+        date(2026, 3, 9),
+        days=1,
+        relocation=True,
+        outside_municipality=True,
+        meals_lodging="none",
+        dependent_children=1,
+    )
+    result = commercio_run(move, ccnl_id="bancari-abi", level_code="1e2A", roles=roles)
+    assert [
+        item.amount for item in result.pay_items if item.kind == "travel_allowance_item"
+    ] == [Decimal(expected)]
+
+
 def test_a_moving_partner_is_paid_at_the_stated_family_diaria() -> None:
     """Art. 119(5): 79.40 x 1.6 x 15 = EUR 1,905.60.
 

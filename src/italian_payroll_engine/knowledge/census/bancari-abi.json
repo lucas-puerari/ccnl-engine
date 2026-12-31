@@ -343,7 +343,7 @@
       "calculation": "Residual entry minimum EUR 2,373.39 at the annex date plus EUR 225.91 for thirteen months; EUR 90.62 until the 18th effective month for qualifying apprentices.",
       "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The cohort already in service on 19 December 2019 had a four-year entry period from hire (p. 389), ordinarily ending by December 2023, before the supported payroll years. Historical arrears or exceptional suspensions are not calculated; do not add the integration to a current minimum."
+      "remediation": "The four-year period (signed p. 389) could run into December 2023 for an eligible worker hired by 19 December 2019; residual periods are preserved. The ABI agreement has July to December 2023 ordinary salary tables, but the bundled credito payroll has no 2023 tax tables and does not compute this cohort’s reduced minimum or integration. Historical arrears likewise require employer calculation; do not add the integration to a current minimum."
     },
     {
       "id": "base_salary_higher_level_substitution",
@@ -394,7 +394,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_company_elements_text.py::test_a_stated_protected_personal_amount_enters_the_month[art. 4 insourced protected pay-insourced_excess-90-False]"
       ],
-      "remediation": "Art. 4(1), p. 13: “39 ore e 30 minuti a far tempo dal 1° luglio 2024”. No existing worker fact certifies Appendix 1 insourcing or excludes staff already on this CCNL. Preserve the employer-stated protected excess as IndividualElement and state Employment.full_time_weekly_hours: 40 before 1 July 2024, 39.5 from that date, where the clause applies."
+      "remediation": "Art. 4(1), p. 13: “39 ore e 30 minuti a far tempo dal 1° luglio 2024”. No existing worker fact certifies Appendix 1 insourcing or excludes staff already on this CCNL. Preserve the employer-stated protected excess as IndividualElement and state Employment.full_time_weekly_hours: 40 before 1 July 2024, 39.5 from that date, where the clause applies. Art. 4(1), p. 13, caps the preserved total at the art. 3(2), third-alinea tables reduced by 20% (p. 12); any agreed phased alignment is within four years. Certify the amount only after applying that ceiling and the individual agreement; the engine does not enforce the ceiling or infer a positive excess over full ABI pay."
     },
     {
       "id": "base_salary_legacy_2a3",
@@ -2206,7 +2206,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[family-minimum]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_a_moving_partner_is_paid_at_the_stated_family_diaria"
       ],
-      "remediation": "TravelAllowanceEvent.dependent_children or daily_amount states family; employer checks 15-30 days and actual moving household."
+      "remediation": "TravelAllowanceEvent.dependent_children or daily_amount states family; employer checks 15-30 days and actual moving household. The 60% share uses the applicable own rate, including unified-area and preserved former second-area rates. Use dependent_children for children; for other eligible family members state the combined daily amount, with the moving days certified separately."
     },
     {
       "id": "relocation_allowance_area_rent_difference",
@@ -2450,7 +2450,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-busy-126.62]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 also pays non-manual unified-area profile h (2015 art. 92 cc. 3 and 6): EUR 36.38 busy and EUR 27.23 other; no long-shift uplift."
     },
     {
       "id": "risk_allowance_cash_handling_long_shift",
@@ -2486,9 +2486,10 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[3A1-a-other-94.95]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD3-b-busy-0]",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[QD2-g-other-36.38]",
-        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-other-27.23]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-other-27.23]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_abi_cash_risk_text.py::test_cash_desk_annex_profiles[1e2A-h-busy-36.38]"
       ],
-      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties."
+      "remediation": "Employer must certify one exclusive cash role and locality, and remove it after >1 month non-ferie/non-sick absence; the distinct short-duty role applies the part-time floor. Unified-area profiles a-g require the additional unified_area_cash_duties role certifying eligible non-manual duties. Annex 5 p. 301 also pays non-manual unified-area profile h (2015 art. 92 cc. 3 and 6): EUR 36.38 busy and EUR 27.23 other; no long-shift uplift."
     },
     {
       "id": "risk_allowance_long_teller_shift",
@@ -2928,7 +2929,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_promotion_guarantee_text.py::test_art_107_nearest_total_on_both_sides_of_midpoint[4-2-4763.64-4763.64-147.54]",
         "tests/knowledge/italian_payroll_engine/seniority/test_abi_increments_text.py::test_nomination_restarts_the_first_four_years[QD3-QD2]"
       ],
-      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; SeniorityFact.promotion starts that interval for known hires after 1 July 1995, without changing service for other purposes. For earlier or unknown hires, or a separately preserved amount, the employer must certify the treatment."
+      "remediation": "Art. 107 c. 1: employer states the same number of scatti after promotion, priced at the new level. C. 2: employer states the number whose new-level total is nearest the old total, checking both sides and the cap of c. 4. C. 5: employer states any excess previous pay as an absorbable IndividualElement; the engine cannot know old pay. On QD2 to QD3 the ex intesa balance absorbs only the difference between their scatti, EUR 109.61 - EUR 49.54 = EUR 60.07, not the whole QD3 scatto. Art. 94(1), p. 227, gives a new 48-month first interval on passage to QD3 or QD4; SeniorityFact.promotion starts that interval for known hires after 1 July 1995, without changing service for other purposes. For earlier or unknown hires, or a separately preserved amount, the employer must certify the treatment. Art. 107 c. 3 applies the nearest-total rule of c. 2 when the worker has more scatti than their service alone gives. DECLARED READING: the hire-date cutoff on automatic restart preserves employer-certified historic awards, not a condition in art. 94(1); the engine’s ordinary caps are not historic maxima."
     },
     {
       "id": "seniority_increments_quadri",
@@ -3786,7 +3787,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_disability_notice_text.py::test_incapacity_notice_by_area_service_and_company_pension[3A1-8-partial-3]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_disability_notice_text.py::test_incapacity_without_company_pension_owes_two_months"
       ],
-      "remediation": "Annex 6(1): service years count completed years; company pension maximum/partial status must be certified; revisit fractional years. Art. 86(1)(a) also covers expiry of job protection and any applicable leave. For the unified area with maximum improved pension, retain 45 calendar days of notice and 1.5 monthly pays in lieu."
+      "remediation": "Annex 6(1): service years count completed years; company pension maximum/partial status must be certified; revisit fractional years. Art. 86(1)(a) also covers expiry of job protection and any applicable leave. For the unified area with maximum improved pension, retain 45 calendar days of notice and 1.5 monthly pays in lieu. Annex 6 point 1, signed p. 302 and typeset 2015 p. 137: “1/2 mensilità per ogni anno” in the third area. In the annual fractions use completed service years; 48 through 59 months give two pays, 60 months give two and a half. Do not apply that convention to the separate five- and ten-year retirement thresholds."
     },
     {
       "id": "termination_notice_employer_pension",
