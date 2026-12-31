@@ -240,6 +240,8 @@ def test_whole_day_has_independent_rule_and_source(
     assert decision.source == clause.provenance.location
     assert decision.inputs["unpaid_day_pay"] == _BASE
     assert decision.inputs["unpaid_day_multiplier"] == Decimal(1)
+    assert decision.inputs["unpaid_day_method"] == "hours"
+    assert decision.inputs["daily_divisor_method"] == "by_hourly"
     base_rule = decision.inputs["hourly_base_rule"]
     assert base_rule == terms.rule_of(
         "work_rules.time_supplements.hourly_base_method"

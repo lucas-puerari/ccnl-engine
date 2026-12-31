@@ -20,7 +20,10 @@ from italian_payroll_engine.absence.insured.parental import handlers
 from italian_payroll_engine.absence.insured.parental.holiday.rules import (
     parental_holiday_extra,
 )
+from italian_payroll_engine.absence.insured.parental.top_up.rules import ParentalTopUp
+from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.insured.services import insured_terms
+from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.event.handlers import EventEffect
@@ -29,6 +32,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 from tests.mutation.italian_payroll_engine.absence.insured import test_terms_of_the_run
 
 if TYPE_CHECKING:
@@ -64,6 +68,53 @@ def test_each_missing_parental_fact_has_its_own_issue(*, missing: bool) -> None:
     assert all(
         i.capability == "parental_leave" and i.cause is IssueCause.FACT for i in issues
     )
+
+
+@pytest.mark.parametrize(
+    ("ordinary", "sixth_day", "expected"),
+    [(None, False, 100), (70, True, 30), (100, True, 0)],
+)
+def test_holiday_preserves_the_larger_supplement_and_floors_at_zero(
+    ordinary: int | None, *, sixth_day: bool, expected: int
+) -> None:
+    """The EUR 100 quota has zero statutory pay and a sixth-month target of EUR 60."""
+    day = date(2026, 3, 2)
+    record = RuleProvenance(status=ProvenanceStatus.MISSING)
+    target = MaternityHoliday(rate=Decimal(1), provenance=record)
+    sixth = MaternityRules(
+        integration_rate=Decimal(1),
+        integration_days=150,
+        next_integration_rate=Decimal("0.60"),
+        next_integration_days=30,
+        parental_sixth_month=True,
+        provenance=record,
+    )
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(2600), Decimal(0), ()),
+        DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+        0,
+        Decimal(0),
+    )
+    top_up = None if ordinary is None else Mock(spec=ParentalTopUp)
+    if top_up is not None:
+        assert ordinary is not None
+        top_up.due.return_value = Decimal(ordinary)
+    result = parental_holiday_extra(
+        target,
+        day,
+        day,
+        pay,
+        Decimal(100),
+        {day: Decimal(0)},
+        [day] if top_up else [],
+        top_up,
+        [day] if sixth_day else [],
+        sixth,
+        frozenset({day}),
+    )
+    assert result == Decimal(expected)
+    if top_up is not None:
+        top_up.due.assert_called_once_with(day, Decimal(0), Decimal(100), pay)
 
 
 @pytest.mark.parametrize("with_holiday", [False, True])

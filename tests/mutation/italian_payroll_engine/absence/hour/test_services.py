@@ -13,7 +13,10 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
-from italian_payroll_engine.absence.decision.rules import absence_decision
+from italian_payroll_engine.absence.decision.rules import (
+    absence_decision,
+    left_out_decision,
+)
 from italian_payroll_engine.absence.hour.services import (
     HOUR_WITHOUT_CLAUSE,
     hour_notices,
@@ -133,6 +136,15 @@ def test_the_hours_of_a_date_cost_a_day_at_most(
     assert quota.held_to == (Decimal(1) if held else None)
     paid = quota.hourly_rate * Decimal(hours)
     assert paid.quantize(Decimal("0.01")) == Decimal(amount)
+
+
+def test_absent_hourly_hours_are_reported_without_a_cash_deduction() -> None:
+    """Six absent hours were already omitted from the paid hours."""
+    terms = _terms(ruleset="ccnl/fixture")
+    decision = left_out_decision(_off("6"), terms)
+    assert decision.rule == "ccnl/fixture:parameters.hourly_pay"
+    assert decision.inputs == {"hours": Decimal(6)}
+    assert decision.amount == Decimal(0)
 
 
 def test_a_week_of_hours_costs_its_days() -> None:

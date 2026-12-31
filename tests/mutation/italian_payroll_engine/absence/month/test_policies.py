@@ -7,12 +7,13 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
-from unittest.mock import Mock, call
+from unittest.mock import Mock, call, patch
 
 import pytest
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month import policies
 from italian_payroll_engine.absence.month.policies import (
     _in_days,
     day_quota,
@@ -20,7 +21,8 @@ from italian_payroll_engine.absence.month.policies import (
     five_day_notice,
     hours_left,
 )
-from italian_payroll_engine.absence.policies import AbsenceQuota
+from italian_payroll_engine.absence.policies import AbsenceQuota, verified_rules
+from italian_payroll_engine.compensation.proration.rules import payable_days
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
@@ -92,7 +94,15 @@ def test_only_the_hourly_clause_excludes_outside_days(mode: str, expected: int) 
         else ccnl.model_copy(update={"work_rules": work}),
         employed=employed,
     )
-    assert days_out(terms, _BY26 if mode == "other-method" else _HOURLY) == expected
+    with (
+        patch.object(policies, "verified_rules", wraps=verified_rules) as verified,
+        patch.object(policies, "payable_days", wraps=payable_days) as payable,
+    ):
+        assert days_out(terms, _BY26 if mode == "other-method" else _HOURLY) == expected
+    if mode == "hourly":
+        assert employed is not None
+        verified.assert_called_once_with(terms, employed[0])
+        payable.assert_called_once_with(_HOURLY, *employed)
 
 
 @pytest.mark.parametrize(("days", "expected"), [(3, "1.75"), (1, "0")])
