@@ -50,6 +50,21 @@ def _days(first: date, last: date) -> int:
     return max((last - first).days + 1, 0)
 
 
+def net_daily(
+    daily: Decimal, pay: MonthPay, *, net_basis: bool, event: WorkInjuryEvent | None
+) -> Decimal:
+    """Return the insurer basis, using a certified net amount when supplied.
+
+    Returns:
+        The unchanged gross basis or its contribution-net equivalent.
+    """
+    if not net_basis:
+        return daily
+    if event is not None and event.insurer_net_daily_pay is not None:
+        return event.insurer_net_daily_pay
+    return daily * (1 - pay.employee_rate)
+
+
 def injury_pay(
     first: date,
     last: date,
@@ -112,12 +127,9 @@ def injury_pay(
         if rules is not None and rules.insurer_daily_divisor is not None
         else monthly_daily(pay, hourly_divisor, weekly_hours, rates)
     )
-    daily = counted_daily(
-        rules,
-        basis,
-        pay.extra_months,
-        stated_ratei,
-    )
+    daily = counted_daily(rules, basis, pay.extra_months, stated_ratei)
+    net_basis = rules is not None and rules.insurer_net_basis
+    daily = net_daily(daily, pay, net_basis=net_basis, event=event)
     days = _days(indemnified_from, insured_last(injury_on, last, rules))
     insured = rules is None or rules.inail_indemnity
     shares = {
@@ -131,6 +143,7 @@ def injury_pay(
     rate = rules.integration_rate if rules is not None and rules.average_pay else None
     if rate is not None:
         integration, topped_up = average_top_up(rate, daily, shares)
+        integration = money(pay.grossed(integration, net_basis=net_basis))
     parts = (
         netted_apart(rules, rates, pay, injury_on, last)
         if rules is not None and days and rate is None

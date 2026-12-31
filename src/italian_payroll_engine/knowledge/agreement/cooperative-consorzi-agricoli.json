@@ -2106,7 +2106,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "7b54f75530423f23f6933c93a88b194799276b04e7e69ad65a0f92779022e477",
+    "source_hash": "5db0144dbdb97438ee85a8405fad32370a623ba71ae32d6bcd362431d3ad2f8d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3572,6 +3572,48 @@
           },
           "note": "Permanent agricultural manual workers: statutory waiting pay, 80% of the February wage thereafter and 100% from the fifteenth day of incapacity, counting the accident date as day one. A declared cassa member gets the supplement outside payroll."
         }
+      },
+      "florovivaista": {
+        "february_wage": true,
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "1"
+          },
+          {
+            "day_from": 184,
+            "rate": "0"
+          }
+        ],
+        "fixed_term": {
+          "from_day": 31,
+          "annual_max_days": 45,
+          "continuous_work_days": 30
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+              "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "116",
+            "section": "Art. 62, Operai florovivaisti",
+            "quote": "ta di 45 giornate in un anno, alla medesima indennità giornaliera, rispet-"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:09:28+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-19"
+          },
+          "transformation": "Printed p. 115: leave statutory waiting pay in place and top up a recognised injury to the February national plus integrative daily wage for up to 180 indemnified days (worker-favourable paid-day reading). A fixed-term nursery worker receives up to 45 days per calendar year after 30 certified consecutive worked days and no earlier than the 31st day of employment. Enter recognised events only; payroll does not rule on recognition. Under Art. 12(c), printed p. 42, fund members do not duplicate the top-up on the payslip. Separate job protection through clinical recovery is not a paid-day cap."
+        },
+        "reference_wage_per_insured_day": true
       }
     },
     "absence_rules_by_category": {
@@ -3635,6 +3677,132 @@
             ]
           }
         ]
+      }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "insurer_code": "enpaia",
+        "insurer_net_basis": true,
+        "insurer_waiting_days": 2,
+        "insurer_bands": [
+          {
+            "day_from": 3,
+            "rate": "0.80"
+          },
+          {
+            "day_from": 90,
+            "rate": "1"
+          }
+        ],
+        "insurer_daily_divisor": 26,
+        "average_pay": true,
+        "advanced": true,
+        "advanced_to_recovery": true,
+        "insurer_until_months": 24,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+              "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "100, 101",
+            "section": "Art. 50(b), ENPAIA replacement",
+            "quote": "2) dal quarto al novantesimo giorno di assenza, l’indennità giornaliera\n     è per l’80% a carico del Fondo ENPAIA e per il restante 20% a carico\n     del datore di lavoro;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:05:45+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-19"
+          },
+          "transformation": "Printed pp. 99–100: full employer pay on days 1–3, ENPAIA advances of 80% on days 4–90 and 100% from day 91 with a 20% employer share in the first band. The ordinary contribution-net month divided by 26 includes the twelfths of the 13th and 14th salaries and excludes overtime. State a certified net daily insurer base for the event month, including any applicable automatic pay increases, to replace the provisional current-pay basis. Employer recovers advances when ENPAIA pays the worker; no automatic recovery without payment confirmation. The 24-month cap handles one continuous injury; the 36-month rolling job protection date and prior spells are not calculated."
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "insurer_code": "enpaia",
+        "insurer_net_basis": true,
+        "insurer_waiting_days": 2,
+        "insurer_bands": [
+          {
+            "day_from": 3,
+            "rate": "0.80"
+          },
+          {
+            "day_from": 90,
+            "rate": "1"
+          }
+        ],
+        "insurer_daily_divisor": 26,
+        "average_pay": true,
+        "advanced": true,
+        "advanced_to_recovery": true,
+        "insurer_until_months": 24,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+              "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "100, 101",
+            "section": "Art. 50(b), ENPAIA replacement",
+            "quote": "2) dal quarto al novantesimo giorno di assenza, l’indennità giornaliera\n     è per l’80% a carico del Fondo ENPAIA e per il restante 20% a carico\n     del datore di lavoro;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:05:45+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-19"
+          },
+          "transformation": "Printed pp. 99–100: full employer pay on days 1–3, ENPAIA advances of 80% on days 4–90 and 100% from day 91 with a 20% employer share in the first band. The ordinary contribution-net month divided by 26 includes the twelfths of the 13th and 14th salaries and excludes overtime. State a certified net daily insurer base for the event month, including any applicable automatic pay increases, to replace the provisional current-pay basis. Employer recovers advances when ENPAIA pays the worker; no automatic recovery without payment confirmation. The 24-month cap handles one continuous injury; the 36-month rolling job protection date and prior spells are not calculated."
+        }
+      }
+    },
+    "fixed_term_injury_rules_by_role": {
+      "operaio_agricolo": {
+        "conventional_wage": true,
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "0.80"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+              "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "118",
+            "section": "Art. 63, Infortuni sul lavoro",
+            "quote": "legge ed integrazione, un trattamento minimo pari all’80% del salario\nconvenzionale previsto dai decreti ministeriali."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T22:09:28+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-19"
+          },
+          "transformation": "Printed p. 117: fixed-term agricultural workers get the shortfall to 80% of the ministerial daily conventional wage on statutory indemnified days. Under Art. 12(c), printed p. 42, the nonmember employer pays; fund members receive it outside payroll. The province and year specific amount is not a February contractual wage and has no national fallback. Use WorkInjuryEvent.contractual_wage_by_year for the ministerial amount and report missing wage or unknown fund status."
+        }
       }
     }
   },

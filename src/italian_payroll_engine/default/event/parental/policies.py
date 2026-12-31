@@ -70,7 +70,8 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         FactEnforcement.REPORTED,
         "the tables of the CCNL and the provincial element of 1 February, where the "
         "top-up is of that wage (florovivaisti art. 62); with none in force on that "
-        "day a missing_fact contractual_wage_by_year blocker",
+        "day a missing_fact contractual_wage_by_year blocker; for conventional "
+        "wages with no local table, omit the top-up and report the missing fact",
     ),
     "WorkInjuryEvent.serious_illness_kind": absence_is_fact(
         "No certified diagnosis extending the injury comporto was stated."
@@ -86,6 +87,19 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
     "WorkInjuryEvent.prior_average_net_monthly_pay": absence_is_fact(
         "No alternative pay basis supplied: use current ordinary pay and issue "
         "a non-blocking notice when the contract calls for historical net pay."
+    ),
+    "WorkInjuryEvent.continuous_work_days_before": requires_fact(
+        "workplace_injury",
+        "event.continuous_work_days_before",
+        FactEnforcement.REPORTED,
+        "Do not top up a fixed-term injury that requires an uncertified work streak.",
+    ),
+    "WorkInjuryEvent.insurer_net_daily_pay": requires_fact(
+        "workplace_injury",
+        "event.insurer_net_daily_pay",
+        FactEnforcement.REPORTED,
+        "Without a certified net daily insurer base, report the estimate on the "
+        "current contribution-net pay, including additional months where due.",
     ),
     "WorkInjuryEvent.direct_fund_payment": absence_is_fact(
         "No payment confirmed: do not offset the employer top-up; report a notice."

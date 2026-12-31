@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -25,6 +26,9 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.decision.models import CalculationDecision
 
 _AGREEMENT = "cooperative-consorzi-agricoli"
 _FIRST = date(2026, 3, 9)
@@ -154,6 +158,132 @@ def test_art_63_permanent_agricultural_injury(
     assert decision.inputs["indemnity"] == Decimal(indemnity)
     assert decision.inputs["indemnity_advanced"] == "no"
     assert decision.inputs["integration"] == Decimal(top_up)
+
+
+def test_art_50_enpaia_advance() -> None:
+    """The certified EUR 126 net basis pays 80%, then 100%, as ENPAIA."""
+    worker = Employment(
+        ccnl_id=_AGREEMENT,
+        level_code="4",
+        seniority=new_hire(2026),
+        category=WorkerCategory.IMPIEGATO,
+        tfr_fund=no_tfr_fund(2026),
+        tfr_treasury_fund=False,
+        contract_type=Permanent(),
+        pension_fund=NoPensionFund(),
+    )
+    for first, last, expected in (
+        (_FIRST, date(2026, 3, 12), "100.80"),
+        (date(2026, 1, 1), date(2026, 4, 1), "126.00"),
+    ):
+        result = regular_period(
+            month=last.month,
+            employment=worker,
+            events=(WorkInjuryEvent(first, last, insurer_net_daily_pay=Decimal(126)),),
+        )
+        (advance,) = [
+            item for item in result.pay_items if item.item_id.endswith("_enpaia")
+        ]
+        assert advance.amount == Decimal(expected)
+        assert not any(item.item_id.endswith("_inail") for item in result.pay_items)
+
+
+def _manual_injury(
+    role: str, event: WorkInjuryEvent, *, fixed: bool, member: bool | None
+) -> tuple[CalculationDecision, PeriodResult]:
+    """Run March or July payroll for a specified manual role.
+
+    Returns:
+        The injury decision and the complete payroll result.
+    """
+    result = regular_period(
+        month=event.ended_on.month,
+        employment=Employment(
+            ccnl_id=_AGREEMENT,
+            level_code="4",
+            seniority=new_hire(2025),
+            category=WorkerCategory.OPERAIO,
+            roles=frozenset({role}),
+            tfr_fund=no_tfr_fund(2026),
+            tfr_treasury_fund=False,
+            contract_type=FixedTerm() if fixed else Permanent(),
+            employment_period=EmploymentPeriod(
+                date(2025, 1, 1), date(2026, 12, 31) if fixed else None
+            ),
+            pension_fund=NoPensionFund(),
+        ),
+        employer=replace(EMPLOYER, extra_legem_fund_member=member),
+        events=(event,),
+    )
+    (decision,) = [
+        row for row in result.decisions if row.capability == "workplace_injury"
+    ]
+    return decision, result
+
+
+@pytest.mark.parametrize(
+    ("fixed", "offset", "worked", "paid"),
+    [
+        pytest.param(True, 48, 30, True, id="fixed-last"),
+        pytest.param(True, 49, 30, False, id="fixed-expired"),
+        pytest.param(True, 48, 29, False, id="fixed-short-streak"),
+        pytest.param(True, 48, None, False, id="fixed-unknown-streak"),
+        pytest.param(False, 183, None, True, id="permanent-last"),
+        pytest.param(False, 184, None, False, id="permanent-expired"),
+    ],
+)
+def test_art_62_nursery_injury(
+    fixed: bool, offset: int, worked: int | None, paid: bool
+) -> None:
+    """The last eligible July day tops up to EUR 100, less statutory pay."""
+    last = date(2026, 7, 1)
+    event = WorkInjuryEvent(
+        last - timedelta(days=offset),
+        last,
+        contractual_wage_by_year={2026: Decimal(100)},
+        top_up_days_in_year=0,
+        continuous_work_days_before=worked,
+    )
+    decision, result = _manual_injury("florovivaista", event, fixed=fixed, member=False)
+    top_up = decision.inputs["integration"]
+    assert decision.inputs["indemnity"] == Decimal("53.91" if fixed else "60.27")
+    assert top_up == (Decimal("46.09" if fixed else "39.73") if paid else 0)
+    assert any(
+        issue.code == "injury_work_streak_unknown" for issue in result.issues
+    ) == (fixed and worked is None)
+
+
+@pytest.mark.parametrize(
+    ("member", "wage", "paid", "missing"),
+    [
+        pytest.param(False, True, True, None, id="employer"),
+        pytest.param(True, True, False, None, id="fund"),
+        pytest.param(
+            False, False, False, "contractual_wage_by_year", id="wage-unknown"
+        ),
+        pytest.param(None, True, False, "extra_legem_fund_member", id="fund-unknown"),
+    ],
+)
+def test_art_63_fixed_agricultural_injury(
+    member: bool | None, wage: bool, paid: bool, missing: str | None
+) -> None:
+    """Keep the difference to 80% of the EUR 100 conventional comparator."""
+    event = WorkInjuryEvent(
+        _FIRST,
+        date(2026, 3, 13),
+        contractual_wage_by_year={2026: Decimal(100)} if wage else None,
+    )
+    decision, result = _manual_injury(
+        "operaio_agricolo", event, fixed=True, member=member
+    )
+    indemnity = decision.inputs["indemnity"]
+    assert isinstance(indemnity, Decimal)
+    assert decision.inputs["integration"] == (80 - indemnity if paid else 0)
+    assert [
+        issue.fact
+        for issue in result.issues
+        if issue.code == "injury_reference_wage_unknown"
+    ] == ([missing] if missing else [])
 
 
 @pytest.mark.parametrize(

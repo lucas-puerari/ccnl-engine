@@ -247,10 +247,11 @@ def _injury_rules(
         None if work is None else work.insured_absence, ctx.request.employer
     )
     if work is not None and rules is not None:
+        role_rules = work.injury_rules_by_role
+        if not isinstance(ctx.request.contract_type, (Permanent, Apprentice)):
+            role_rules = {**role_rules, **work.fixed_term_injury_rules_by_role}
         matched = [
-            work.injury_rules_by_role[role]
-            for role in (ctx.request.roles or ())
-            if role in work.injury_rules_by_role
+            role_rules[role] for role in (ctx.request.roles or ()) if role in role_rules
         ]
         if len(matched) > 1:
             msg = "more than one injury role applies"
