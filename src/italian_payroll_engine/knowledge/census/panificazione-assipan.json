@@ -3,6 +3,21 @@
   "ccnl_id": "panificazione-assipan",
   "requirements": [
     {
+      "id": "absence_deduction_daily_quota",
+      "institute": "absence_deduction",
+      "variant": "daily_quota",
+      "source": {
+        "document_id": "ccnl-panificazione-assipan-2025-02-26",
+        "section": "Art. 50"
+      },
+      "discriminant": "daily_quota",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "No general full-day or industrial hourly deduction clause located. An eight-hour artisan day at EUR 1,730 would be EUR 80 if the hourly definition governs it; do not activate posting."
+    },
+    {
       "id": "annual_leave_accrual_more_than_15_days",
       "institute": "annual_leave",
       "variant": "accrual_more_than_15_days",
@@ -551,13 +566,12 @@
         "section": "Art. 46"
       },
       "discriminant": "comporto_180_days_12_months",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.cumulation",
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_comporto_texts.py::test_the_comporto_summed_over_a_window[panificazione-assipan-12-180]"
-      ],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sickness_comporto_180_days_12_months using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules; check the rate against Art. 46."
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits"
+      ]
     },
     {
       "id": "sickness_disability_oncology_60_extra",
@@ -568,11 +582,28 @@
         "section": "Art. 46"
       },
       "discriminant": "disability_oncology_60_extra",
-      "rule": "No executable CCNL-specific bundle value or engine path for Art. 46",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits"
+      ],
+      "remediation": "Certified disability now extends protection 60 days without employer pay. Add oncological eligibility to the same extension without stacking the two triggers, and stop contractual seniority for the additional days without stopping statutory rights. One extra qualifying day gives EUR 0 employer pay and zero contractual service credit."
+    },
+    {
+      "id": "sickness_hospital_suspends_ferie",
+      "institute": "sickness",
+      "variant": "hospital_suspends_ferie",
+      "source": {
+        "document_id": "ccnl-panificazione-assipan-2025-02-26",
+        "section": "Art. 45 ter"
+      },
+      "discriminant": "hospital_suspends_ferie",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_disability_oncology_60_extra using Art. 46 (PDF p. 59)."
+      "remediation": "Suspend overlapping approved vacation when certified sickness involves hospitalization. Restore one vacation day per qualifying overlap, worth EUR 100 at EUR 100 daily pay, not an additional cash payment."
     },
     {
       "id": "sickness_impiegati_over_10_years",
@@ -587,7 +618,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_impiegati_over_10_years using Art. 45 (PDF p. 57)."
+      "remediation": "Select the calendar-month tier only for an impiegato without mutual-insurer coverage and strictly beyond ten years. Full for two months, half for four; month three on EUR 100 daily pay is EUR 50."
     },
     {
       "id": "sickness_impiegati_upto_10_years",
@@ -602,7 +633,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_impiegati_upto_10_years using Art. 45 (PDF p. 57)."
+      "remediation": "Select the calendar-month tier only for an impiegato without mutual-insurer coverage. Full for one month, half for two; month two on EUR 100 daily pay is EUR 50."
     },
     {
       "id": "sickness_regional_cassa_nonmember_100_percent",
@@ -617,7 +648,22 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_regional_cassa_nonmember_100_percent using Art. 47 (PDF p. 60)."
+      "remediation": "Distinguish no local fund, local fund with membership, and local fund without membership. With local fund and nonmembership, EUR 100 target less EUR 60 indemnity leaves EUR 40 employer top-up; with membership the fund pays, subject to eligibility."
+    },
+    {
+      "id": "sickness_requested_unpaid_extension",
+      "institute": "sickness",
+      "variant": "requested_unpaid_extension",
+      "source": {
+        "document_id": "ccnl-panificazione-assipan-2025-02-26",
+        "section": "Art. 46"
+      },
+      "discriminant": "requested_unpaid_extension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Apply a separately approved unpaid period on documented request for permanent workers, up to 4 or 6 months by bakery type. An extra day protects the job and pays EUR 0."
     },
     {
       "id": "sickness_waiting_days_100_percent",
@@ -631,8 +677,10 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a dedicated panificazione-assipan payroll scenario for sickness_waiting_days_100_percent using src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.sickness_rules.carenza_integration_rate; check the rate against Art. 45. Test days 1–3 separately; the generic sickness rate does not prove the impiegati service tiers or no-Cassa integration."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_waiting_rate_for_short_and_long_illnesses"
+      ],
+      "remediation": "100% rate is already present and tested; select normal pay through five days, global as-if-worked pay above five days, and allow the mutual fund as payer. For EUR 100 normal versus EUR 110 global per day, waiting pay is EUR 300 or EUR 330."
     },
     {
       "id": "sickness_without_cassa_days_4_to_20",
@@ -647,7 +695,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_without_cassa_days_4_to_20 using Art. 47 (PDF p. 60)."
+      "remediation": "Add a regional fund existence fact distinct from employer membership and an additive employer share triggered by INPS entitlement. On EUR 100 ordinary pay excluding extra-month accrual, employer owes EUR 25 plus any INPS paid separately."
     },
     {
       "id": "sickness_without_cassa_from_day_21",
@@ -662,7 +710,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the CCNL-specific value/eligibility and engine path, then collect a panificazione-assipan scenario for sickness_without_cassa_from_day_21 using Art. 47 (PDF p. 60)."
+      "remediation": "Same regional fund and INPS eligibility facts; day 21 additive share is EUR 30 on EUR 100 ordinary pay excluding extra-month accrual."
     },
     {
       "id": "sunday_holiday_bread_75_percent",
@@ -1046,7 +1094,22 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_assipan"
       ],
-      "remediation": "Recheck arts. 44 and 45 at the next renewal"
+      "remediation": "Art. 44 requires an INAIL agreement for industrial bakeries; arts. 44-45 require noncontributory and recoverable payments. Add explicit approval and recoverability to the advance selector, not a blanket advanced flag. March level IIIB case: EUR 323.76 moves onto the payslip if eligible, with EUR 0 change in employer wage cost."
+    },
+    {
+      "id": "workplace_injury_occupational_disease_retention",
+      "institute": "workplace_injury",
+      "variant": "occupational_disease_retention",
+      "source": {
+        "document_id": "ccnl-panificazione-assipan-2025-02-26",
+        "section": "Art. 46"
+      },
+      "discriminant": "occupational_disease_retention",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-assipan.json#work_rules.insured_absence",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track retention for recognized occupational disease until temporary INAIL indemnity ends, independently of pay; one extra protected day need not create employer wage cost."
     }
   ]
 }
