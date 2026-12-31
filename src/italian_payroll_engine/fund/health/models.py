@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Self
+from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -80,6 +80,29 @@ class FundAmount(BaseModel):
         return self
 
 
+class FrozenFundMinimum(BaseModel):
+    """Dated historical table used in place of the ordinary fund minimum."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    effective_from: date
+    monthly_by_level: dict[str, Annotated[Decimal, Field(gt=0)]]
+    provenance: RuleProvenance
+
+    def paid_amount(
+        self, day: date, level: str, current: Decimal, paid: Decimal
+    ) -> Decimal:
+        """Replace the minimum while retaining the fraction actually paid.
+
+        Returns:
+            The scaled historical minimum where stated and effective; otherwise
+            the paid minimum as-is.
+        """
+        if day < self.effective_from or not current:
+            return paid
+        return self.monthly_by_level.get(level, current) * (paid / current)
+
+
 class ContractualFund(FundScope):
     """A fund the CCNL owes for every worker it covers.
 
@@ -106,6 +129,7 @@ class ContractualFund(FundScope):
         rate_allowances: Codes of the allowances a rate reads besides the base.
         rate_base: ``minimum`` (base salary and ``rate_allowances``),
             ``monthly_pay``, ``listed_pay`` or ``inps_pay`` (rules).
+        frozen_minimum: Optional historical minimum for the ``minimum`` base.
         employer: Employer share a month; ``None`` when the CCNL prints none.
         reduced_employer: Share of the workers of ``reduced.rules``.
         reduced_up_to_weekly_hours: Weekly hours of the reduced shares.
@@ -123,6 +147,8 @@ class ContractualFund(FundScope):
             funds, with a notice, and only when named once it states them
             (Sanedil: unless the Cassa Edile collects it).
         on_statement: Whether only naming it posts the fund (Commercio art. 259).
+        regular_only: Whether only a regular payroll can post the fund, even
+            when other runs have the same competence month.
         minimum_hours: Hours a month a rate is read on at least, for a worker paid
             by the hour, on the full-time hourly base (Sanedil: 120); ``None``: none.
         alternative: Elemento distinto the worker is owed when the employer
@@ -186,6 +212,7 @@ class ContractualFund(FundScope):
     group: str | None = None
     rate_allowances: frozenset[str] = frozenset()
     rate_base: RateBase = "minimum"
+    frozen_minimum: FrozenFundMinimum | None = None
     employer: FundAmount | None = None
     reduced_employer: FundAmount | None = None
     reduced_up_to_weekly_hours: Decimal | None = Field(default=None, gt=0)
@@ -197,6 +224,7 @@ class ContractualFund(FundScope):
     solidarity_rate: Decimal = Field(default=Decimal(0), ge=0, lt=1)
     default_paid: bool = False
     on_statement: bool = False
+    regular_only: bool = False
     minimum_hours: Decimal | None = Field(default=None, gt=0)
     alternative: FundAmount | None = None
     alternative_in: str | None = None

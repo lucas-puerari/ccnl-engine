@@ -3426,11 +3426,13 @@
         "section": "Art.8"
       },
       "discriminant": "fourteen_payments_2022",
-      "rule": "not yet compared with bundle",
-      "calculation": "not yet verified",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement union_dues/fourteen_payments_2022 per Art.8, including eligibility and amount; collect a variant-specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/elettrico-elettricita-futura.json#work_rules.union_dues",
+      "calculation": "union_dues",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_electric_union_dues_text.py::test_union_amount_on_fourteenth"
+      ],
+      "remediation": "Withhold the amount stated by the caller on 14 payments. The union sets the fixed amount or the percentage on Article 38 monthly pay plus the former production bonus personal allowance; for the percentage option the caller supplies the computed amount. No national rate is stated."
     },
     {
       "id": "union_leave_assemblies",

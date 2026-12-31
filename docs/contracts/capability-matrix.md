@@ -59,12 +59,12 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | Ambito | native | caller_supplied | partial | unsupported |
 |---|---:|---:|---:|---:|
 | core | 34 | 0 | 0 | 0 |
-| scenario | 28 | 11 | 0 | 0 |
+| scenario | 29 | 11 | 0 | 0 |
 | outside_input | 0 | 0 | 0 | 0 |
 
 | Funzione | Descrizione | Ambito | Livello | Attuazione | Quando si applica | Gestore | Dati | Varianti | Etichetta | Regole (v / d / a / m) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `base_salary` | Paga base contrattuale | core | gross | native | always | pipeline | nessuno | nessuna | attuato | 7762 / 2313 / 0 / 0 |
+| `base_salary` | Paga base contrattuale | core | gross | native | always | pipeline | nessuno | nessuna | attuato | 7762 / 2315 / 0 / 0 |
 | `seniority` | Scatti di anzianità | core | gross | native | decided | decision | `employment.seniority` | nessuna | attuato | 64 / 73 / 0 / 0 |
 | `worker_category` | Categoria lavoratore (dichiarata o fissata dal livello) | core | gross | native | decided | decision | `employment.category` | nessuna | attuato | nessuna regola inclusa |
 | `inps_employee` | Contributi INPS a carico dipendente | core | net | native | always | pipeline | nessuno | nessuna | semplificato | 57 / 30 / 62 / 0 |
@@ -76,6 +76,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `paternity_leave` | Congedo di paternità obbligatorio: indennità INPS al 100% anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `gender_violence_leave` | Congedo delle donne vittime di violenza di genere (art. 24 D.Lgs. 80/2015): indennità INPS al 100% anticipata dal datore, giornaliera o oraria, e giorni aggiunti dal CCNL a carico del datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `military_recall` | Richiamo alle armi (L. 653/1940; CCNL): giorni trattenuti e tenuti nella base del TFR, ferie e mensilità aggiuntive sospese, indennità INPS anticipata dal datore alle categorie che l'INPS non paga direttamente | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
+| `wage_support` | Ordinary bilateral fund allowance advanced for certified unworked hours, with dated ceilings and a general wage-guarantee floor. | scenario | work_rules | native | event | event | nessuno | ordinary_fund_allowance | attuato | nessuna regola inclusa |
 | `weather_stop` | Sosta per cause meteorologiche in cantiere: integrazione salariale ordinaria anticipata dal datore (D.Lgs. 148/2015) e differenza a carico dell'impresa per le ore di permanenza in cantiere (CCNL edilizia artt. 8-9) | scenario | work_rules | native | event | event | nessuno | inps_indemnity, ccnl_top_up | attuato | 0 / 2 / 0 / 0 |
 | `parental_leave` | Congedo parentale: indennità INPS al 30% o all'80% anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `disability_permits` | Permessi L. 104/1992: indennità INPS pari all'intera retribuzione dei giorni, anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
@@ -93,7 +94,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `workplace_injury` | Infortunio sul lavoro: giorno dell'evento, carenza, indennità INAIL e integrazione CCNL | scenario | work_rules | native | event | event | nessuno | injury_day_and_carenza, inail_indemnity, ccnl_top_up | verificato | 1 / 0 / 0 / 0 |
 | `termination_residual_leave` | Indennità sostitutiva di ferie e permessi residui alla cessazione, sulla base del CCNL | scenario | gross | native | termination_run | decision | `employment.employment_period`, `opening_balances.leave_balances` | nessuna | attuato | 49 / 14 / 0 / 0 |
 | `naspi_dismissal` | Contributo NASpI per le interruzioni dei rapporti a tempo indeterminato e di apprendistato (L. 92/2012 art. 2 cc. 31-32): 41% del massimale mensile NASpI per ogni dodici mesi di anzianità negli ultimi tre anni | scenario | net | native | termination_run | decision | `employment.employment_period` | nessuna | verificato | 2 / 0 / 0 / 0 |
-| `termination_tfr` | Liquidazione TFR a tassazione separata (artt. 17 e 19 TUIR): fondo, quote dell'anno e aliquota media calcolati, importo e aliquota del chiamante come override; anticipazioni pagate in corso di rapporto da un datore che non è sostituto d'imposta, tolte dal fondo e dalla liquidazione dell'anno | scenario | net | native | event | event | nessuno | nessuna | attuato | 2 / 1 / 0 / 0 |
+| `termination_tfr` | Liquidazione TFR a tassazione separata (artt. 17 e 19 TUIR): fondo, quote dell'anno e aliquota media calcolati, importo e aliquota del chiamante come override; anticipazioni pagate in corso di rapporto da un datore che non è sostituto d'imposta, tolte dal fondo e dalla liquidazione dell'anno | scenario | net | native | event | event | nessuno | nessuna | attuato | 2 / 4 / 0 / 0 |
 | `contract_renewal_arrears` | Arretrati rinnovo contratto: tassazione separata se di anni precedenti (aliquota dal chiamante), ordinaria se dell'anno | scenario | gross | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |
 | `una_tantum` | Una tantum contrattuale (rate per livello del CCNL, in proporzione al servizio) | core | gross | native | decided | decision | nessuno | nessuna | attuato | nessuna regola inclusa |
 | `board_price` | Prezzo del vitto e dell'alloggio forniti dal datore e trattenuto sul netto (CCNL Turismo Allegato 1 lett. d, FIPE Allegato C): non valutabile ai fini contrattuali ed assicurativi; vitto e alloggio del convivente (Commercio art. 233) valutati in quota della retribuzione di fatto, trattenuti se a carico del lavoratore, altrimenti nella base del TFR | scenario | net | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |
@@ -124,7 +125,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `shift_work` | Lavoro a turni | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 413 / 29 / 0 / 0 |
 | `standby` | Reperibilità (importi del CCNL per livello) | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | nessuna regola inclusa |
 | `absence` | Assenze ingiustificate | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | 137 / 0 / 0 / 0 |
-| `leave` | Ferie, ROL ed ex festività godute e permessi di studio: retribuiti nella paga del mese; le prime scalano il saldo maturato, i secondi si verificano sul monte ore del CCNL | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | 136 / 31 / 0 / 0 |
+| `leave` | Ferie, ROL ed ex festività godute e permessi di studio: retribuiti nella paga del mese; le prime scalano il saldo maturato, i secondi si verificano sul monte ore del CCNL | scenario | work_rules | native | event | event | nessuno | nessuna | attuato | 135 / 32 / 0 / 0 |
 | `sickness` | Malattia: episodi su più periodi, carenza, fasce INPS e integrazione CCNL | scenario | work_rules | native | event | event | nessuno | multi_period_episode, inps_bands_and_carenza, ccnl_tiers | attuato | 181 / 110 / 0 / 0 |
 | `fringe_benefit` | Fringe benefit (informativo) | scenario | work_rules | native | event | event | nessuno | nessuna | semplificato | 0 / 1 / 1 / 0 |
 | `travel_allowance` | Indennità di trasferta (importo giornaliero dal chiamante, quota esente art. 51 c. 5 TUIR) | scenario | work_rules | caller_supplied | event | event | nessuno | nessuna | fornito dal chiamante | nessuna regola inclusa |

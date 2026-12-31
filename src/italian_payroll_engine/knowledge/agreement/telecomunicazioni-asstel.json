@@ -2343,7 +2343,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "ddb232ae7579a01a42f6dbba3d75640975e282aed4de3e682ecf1f0864e09dec",
+    "source_hash": "903c1ac068bc07e24c163d93e5b39edf8b122dfbe9ef5f6986590c77fb90b6ef",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3623,7 +3623,42 @@
             "full_pay_days": 180,
             "comporto_days": 365
           }
-        ]
+        ],
+        "pay_count": {
+          "hospital_more_than_days": 0,
+          "illness_more_than_days": 15,
+          "certified_treatment": true,
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "max_days": 60
+            }
+          ],
+          "total_max_days": 90,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2025-11-11",
+                "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "kind": "associazione",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                "published_on": "2025-11-11"
+              },
+              "page": "97",
+              "section": "Art. 36 c. 22",
+              "quote": "i periodi di ricovero ospedalieri, inclusi i ricoveri in day hospital e terapie salvavita effettuate"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T07:48:24.088631+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Count hospital and certified therapy dates toward the 60-day first allowance, illnesses over 15 consecutive days toward the separate 60-day allowance, and distinct dates toward the combined 90-day limit. Pay excluded dates at the full rate; do not change job protection. State ordinary and day-hospital stays as hospital_stays and certified therapy dates as excluded_comporto_days."
+          }
+        }
       },
       "provenance": {
         "status": "verified",
@@ -3651,7 +3686,7 @@
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-comporto"
         },
-        "note": "Not modelled: the 120 more days of a continuous illness and the 120 days at 50% of the life-saving therapies; the hospital stays and the illnesses over 15 days paid in full outside the pay limits (60 days each, 90 together); the absences not counting for seniority that suspend the three years (c. 18); The alleged waiting-day reduction by event was not found in the signed 2025 renewal (PDF pp. 50-53) or the 2026 coordinated Art. 36 (pp. 95-97); full ordinary waiting pay is retained."
+        "note": "Not modelled: the 120 more days of a continuous illness and the 120 days at 50% of the life-saving therapies; the absences not counting for seniority that suspend the three years (c. 18); The alleged waiting-day reduction by event was not found in the signed 2025 renewal (PDF pp. 50-53) or the 2026 coordinated Art. 36 (pp. 95-97); full ordinary waiting pay is retained."
       }
     },
     "sunday_holidays": {

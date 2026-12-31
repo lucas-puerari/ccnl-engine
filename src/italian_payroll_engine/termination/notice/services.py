@@ -276,6 +276,26 @@ def _source(rules: NoticeRules | None, fixed_term: bool) -> SourceLocation | Non
     return rules.provenance.location
 
 
+def notice_table(
+    rules: NoticeRules | None,
+    level: str,
+    roles: frozenset[str] | None,
+    *,
+    fixed_term: bool,
+) -> tuple[str, SourceLocation | None]:
+    """Resolve a notice table separately from the worker's wage classification.
+
+    Returns:
+        The table level and the provenance of the selected clause.
+    """
+    override = (
+        None if rules is None else rules.level_override(level, roles or frozenset())
+    )
+    if override is not None:
+        return override.table_level, override.provenance.location
+    return level, _source(rules, fixed_term)
+
+
 def notice_terms(ctx: RunContext) -> NoticeTerms:
     """Return the notice terms of the run.
 
@@ -302,10 +322,16 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
     period = request.employment_period
     name = f"ccnl/{ccnl.meta.ccnl_id}" if ccnl.ruleset is None else ccnl.ruleset.id
     hours = request.weekly_hours
+    level, source = notice_table(
+        rules,
+        _notice_level(ctx, rules),
+        request.roles,
+        fixed_term=isinstance(request.contract_type, FixedTerm),
+    )
     return NoticeTerms(
         **period_terms(period),
         rules=rules if resigned is None else resigned,
-        level=_notice_level(ctx, rules),
+        level=level,
         seniority=request.seniority,
         eligible_death_survivor=next(
             (
@@ -338,7 +364,7 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
         + shift_average_outside_tfr(ccnl, request) * payments / 12,
         rule=f"{name}:work_rules.notice",
         rule_version=str(day.year) if ccnl.ruleset is None else ccnl.ruleset.version,
-        source=_source(rules, isinstance(request.contract_type, FixedTerm)),
+        source=source,
         category=ctx.worker_category,
         week_days=request.full_time_week_days,
         holidays=ctx.repo.load_national_holidays(),

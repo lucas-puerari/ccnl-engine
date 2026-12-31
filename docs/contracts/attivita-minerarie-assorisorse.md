@@ -46,7 +46,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 27 clausole, 5 calcolate"
+??? note "Paga base: 27 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento distinto della retribuzione EDR | Art. 19 c. 2 | non ancora calcolata |
@@ -69,10 +69,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Parte operai art. 9 c. 5 | calcolata, lettura da confermare |
     | Minimo tabellare | Parte operai artt. 9-10 | calcolata, lettura da confermare |
     | Minimo tabellare | Scatti di anzianità | non cambia la busta paga |
-    | Retribuzione a cottimo | Parte operai art. 8 c. 12 | non ancora calcolata |
+    | Retribuzione a cottimo | Parte operai art. 8 c. 12 | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Parte operai art. 8 c. 19 | non ancora calcolata |
     | Retribuzione a cottimo | Parte operai art. 8 cc. 1-4 | non ancora calcolata |
-    | Retribuzione a cottimo | Parte operai art. 8 cc. 20-21 | non ancora calcolata |
+    | Retribuzione a cottimo | Parte operai art. 8 cc. 20-21 | calcolata, lettura da confermare |
     | Retribuzione durante la prova | Parte impiegati art. 1 | non ancora calcolata |
     | Retribuzione durante la prova | Parte intermedi art. 3 c. 4 | non ancora calcolata |
     | Superminimo aziendale | Intese temporanee modificative | non ancora calcolata |

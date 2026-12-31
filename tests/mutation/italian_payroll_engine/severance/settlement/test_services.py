@@ -14,7 +14,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.severance.loaders import load_tfr_settlement_rules
 from italian_payroll_engine.severance.settlement.models import (
     TfrFixedTermDeduction,
     TfrReferenceIncome,
@@ -72,15 +75,53 @@ def test_the_average_rate_spans_the_brackets() -> None:
 
     IRPEF = 28,000 x 23% + 8,000 x 33% = 9,080; rate = 9,080 / 36,000.
     """
-    reference, rate = average_rate(Decimal(12000), 48, _BRACKETS, _RULES)
+    reference, rate, scale = average_rate(Decimal(12000), 48, _BRACKETS, _RULES)
     assert reference == Decimal(36000)
     assert rate == Decimal(9080) / Decimal(36000)
+    assert scale == "2026"
+
+
+@pytest.mark.parametrize("year", [2026, 2027])
+@pytest.mark.parametrize(
+    ("income", "ordinary", "chosen", "historical"),
+    [
+        # 6,440 + 7,260 + 4,300 beats 5,980 + 2,475 + 10,335.
+        (60000, "18000", "18000", False),
+        # 6,440 + 7,260 + 12,792.50 ties 5,980 + 2,475 + 18,037.50.
+        (79750, "26492.50", "26492.50", False),
+        # 5,980 + 2,475 + 22,035 beats 6,440 + 7,260 + 17,200.
+        (90000, "30900", "30490", True),
+        # 5,980 + 2,475 + 25,935 + 8,600 beats 6,440 + 7,260 + 30,100.
+        (120000, "43800", "42990", True),
+    ],
+)
+def test_the_lower_scale_sets_the_reference_rate(
+    year: int, income: int, ordinary: str, chosen: str, historical: bool
+) -> None:
+    """The safeguard uses the lower gross tax, keeping the year on ties."""
+    rules = load_tfr_settlement_rules(year)
+    assert rules is not None
+    reference = Decimal(income)
+    brackets = load_year_rules(year, TaxSector.INDUSTRIA, 20).irpef_brackets
+    assert average_rate(reference, 144, brackets, _RULES)[:2] == (
+        reference,
+        Decimal(ordinary) / reference,
+    )
+    assert average_rate(reference, 144, brackets, rules) == (
+        reference,
+        Decimal(chosen) / reference,
+        "2006" if historical else str(year),
+    )
 
 
 @pytest.mark.parametrize(("taxable", "months"), [(Decimal(0), 12), (Decimal(1), 0)])
 def test_nothing_taxable_has_no_rate(taxable: Decimal, months: int) -> None:
     """No taxable or no month of service: zero income and rate."""
-    assert average_rate(taxable, months, _BRACKETS, _RULES) == (Decimal(0), Decimal(0))
+    assert average_rate(taxable, months, _BRACKETS, _RULES) == (
+        Decimal(0),
+        Decimal(0),
+        "2026",
+    )
 
 
 @pytest.mark.parametrize(

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import date
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from italian_payroll_engine.provenance.ruleset.models import RulesetIdentity
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import Bracket
 
 __all__ = [
     "TfrCessationDeduction",
@@ -39,6 +41,16 @@ class TfrReferenceIncome(BaseModel):
 
     multiplier: Decimal = Field(gt=Decimal(0))
     provenance: RuleProvenance | None = None
+
+
+class TfrSafeguardScale(BaseModel):
+    """The dated historical IRPEF scale used when it gives a lower tax."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    as_of: date
+    brackets: tuple[Bracket, ...] = Field(min_length=1)
+    provenance: RuleProvenance
 
 
 class TfrServicePeriod(BaseModel):
@@ -110,6 +122,7 @@ class TfrSettlementRules(BaseModel):
             the year the right to the TFR matured.
         separate_taxation: The TFR is taxed apart from the ordinary IRPEF.
         reference_income: Multiplier of the reference income.
+        safeguard_scale: Historical scale to compare, if applicable.
         service_period: Counting of the months of service.
         fixed_term_deduction: Deduction of a fixed term of up to two years.
         cessation_deduction: Deduction of D.M. 20 March 2008, ``None`` in a
@@ -124,5 +137,6 @@ class TfrSettlementRules(BaseModel):
     reference_income: TfrReferenceIncome
     service_period: TfrServicePeriod
     fixed_term_deduction: TfrFixedTermDeduction
+    safeguard_scale: TfrSafeguardScale | None = None
     cessation_deduction: TfrCessationDeduction | None = None
     ruleset: RulesetIdentity | None = None

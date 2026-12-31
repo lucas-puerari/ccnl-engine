@@ -108,14 +108,21 @@ def test_bakery_pay_by_printed_duration(
 
 @pytest.mark.census("alimentari-pmi-unionalimentari")
 @pytest.mark.parametrize(
-    ("level", "subsector"), [("4", None), ("P5", "panificazione_industriale")]
+    ("months", "gross"), [(0, "1464.23"), (17, "1464.23"), (25, "1645.64")]
 )
-def test_other_professional_pay_is_still_out_of_scope(
-    level: str, subsector: str | None
+def test_bakery_level_five_stays_above_the_sector_floor(
+    months: int, gross: str
 ) -> None:
-    """Do not borrow the bakery table or invent a missing lower bakery level."""
+    """Pay P6 in both reduced periods, then P5."""
+    result = _run("P5", "bakery_28_floor", months, 28, "panificazione_industriale")
+    assert result.period_gross == Decimal(gross)
+
+
+@pytest.mark.census("alimentari-pmi-unionalimentari")
+def test_other_professional_pay_is_still_out_of_scope() -> None:
+    """Do not borrow the bakery table for other sectors."""
     with pytest.raises(OutOfScopeError):
-        _run(level, None, 0, 0, subsector)
+        _run("4", None, 0, 0, None)
 
 
 @pytest.mark.census("alimentari-pmi-unionalimentari")

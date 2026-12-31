@@ -90,7 +90,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 28 clausole, 11 calcolate"
+??? note "Paga base: 28 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elementi retributivi fissi | Allegato 1, tabella B | calcolata, lettura da confermare |
@@ -117,7 +117,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | TEM | calcolata, lettura da confermare |
     | Minimo tabellare | TEM | non ancora calcolata |
     | Retribuzione a cottimo (3 clausole) | Allegato 8, par. 4 | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 69 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 69 | calcolata, lettura da confermare |
 
 ??? note "Scatti e premi di anzianità: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -136,13 +136,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Categoria di inquadramento | Rinnovo Art. 45 | non ancora calcolata |
     | Formazione retribuita | Art. 45 | non ancora calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 7 clausole, 2 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 7 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 8, punto 4 | non ancora calcolata |
     | Premio di risultato | Protocollo 6 | non ancora calcolata |
     | Premio di risultato | Protocollo 6, B3 | non ancora calcolata |
-    | Tredicesima | Art. 111 | non ancora calcolata |
+    | Tredicesima | Art. 111 | calcolata, lettura da confermare |
     | Tredicesima | Art. 120 | calcolata, lettura da confermare |
     | Tredicesima | Art. 43 | calcolata, lettura da confermare |
     | Tredicesima | Art. 67 | non ancora calcolata |
@@ -182,14 +182,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 67 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 86 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 34 clausole, 2 calcolate"
+??? note "Ferie, permessi e congedi: 34 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per vittime di violenza | Art. 80 | non ancora calcolata |
     | Ferie | Allegato 8, par. 5 | non ancora calcolata |
     | Ferie | Art. 108 | non ancora calcolata |
-    | Ferie | Art. 110 | calcolata, lettura da confermare |
-    | Ferie (2 clausole) | Art. 110 | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 110 | calcolata, lettura da confermare |
+    | Ferie | Art. 110 | non ancora calcolata |
     | Ferie | Art. 119 | calcolata, lettura da confermare |
     | Ferie | Art. 119 | non ancora calcolata |
     | Permessi ROL (3 clausole) | Art. 62 C | non ancora calcolata |

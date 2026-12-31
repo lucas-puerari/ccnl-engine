@@ -10,25 +10,31 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.contribution.minimum_base.notice.services import (
     EXTRA_MONTH_CODE,
     ISSUE_CODE,
 )
+from italian_payroll_engine.contribution.minimum_base.services import _scheduled_days
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
+    WorkPattern,
 )
 from italian_payroll_engine.employment.fixed_term.inputs import (
     FixedTerm,
     NaspiExclusion,
 )
 from italian_payroll_engine.employment.inputs import Apprentice
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import (
     bundled_policies,
@@ -40,6 +46,7 @@ from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationIssue
+    from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.period.results import PeriodResult
 
 _OPERAI = "operai-agricoli-florovivaisti"
@@ -65,6 +72,46 @@ def _run(ccnl: str, level: str, **kwargs: object) -> PeriodResult:
 def _minimum(result: PeriodResult) -> tuple[object, object]:
     (decision,) = (d for d in result.decisions if d.capability == "inps_employee")
     return decision.inputs["base"], decision.inputs.get("minimum_base_reason")
+
+
+@pytest.mark.parametrize(
+    ("pattern", "expected"),
+    [
+        (None, None),
+        (WorkPattern(months=frozenset({3})), None),
+        (WorkPattern(weekday_hours=tuple(map(Decimal, (0, 0, 0, 0, 8, 8, 0)))), 2),
+    ],
+)
+def test_scheduled_days(pattern: WorkPattern | None, expected: int | None) -> None:
+    """An explicit calendar can include Saturdays but exclude Sundays."""
+    request = SimpleNamespace(work_pattern=pattern)
+    ctx = cast("RunContext", SimpleNamespace(request=request))
+    assert _scheduled_days(ctx, (date(2026, 3, 27), date(2026, 3, 29))) == expected
+
+
+@pytest.mark.parametrize(
+    ("pattern", "base", "reason"),
+    [
+        (None, "178.61", "above_minimum"),
+        (
+            WorkPattern(weekday_hours=tuple(map(Decimal, (7, 7, 0, 0, 7, 7, 8)))),
+            "232.80",
+            "raised_to_minimum",
+        ),
+    ],
+)
+def test_public_partial_month_reads_the_weekend_schedule(
+    pattern: WorkPattern | None, base: str, reason: str
+) -> None:
+    """Four scheduled days at EUR 58.20 instead of the old six-day bound."""
+    result = _run(
+        "istruzione-ricerca-aran",
+        "ASSISTENTE",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2026, 3, 28)),
+        work_pattern=pattern,
+    )
+    assert _minimum(result) == (Decimal(base), reason)
 
 
 def test_operaio_agricolo_is_raised_to_51_70() -> None:

@@ -105,6 +105,7 @@ def test_the_average_rate_taxes_the_advance_net_of_its_revaluations() -> None:
         "tfr_taxable": whole,
         "months_of_service": "49",
         "reference_income": _cents(reference),
+        "brackets_year": "2026",
         "advances_taxable": taxable,
         "advances_tax": Decimal(0),
     }
@@ -151,19 +152,22 @@ def _tax(
 def test_the_advances_of_the_years_before_raise_the_rate_and_their_tax_counts() -> None:
     """20,000 of fund and 10,000 taxable paid before: the rate is on 28,100.
 
-    28,100 x 12 / (49 / 12) = 82,580: the third bracket.  The tax of the 10,700
-    paid less the 2,300 of the ones before.
+    Reference income is 28,100 x 144 / 49, about 82,580. The 2006 scale
+    gives 27,596.04 vs 27,709.22. The tax of the 10,700 paid, less the
+    2,300 already withheld, falls from 1,290.34 to 1,275.67.
     """
     fund = _Fund(
         Decimal(20000), Decimal(2000), Decimal(10000), Decimal(10000), Decimal(2300)
     )
     tax = _tax(_context(), fund, of_quota=True)
     reference = Decimal(28100) * 144 / 49
-    irpef = _irpef(reference) + (reference - 50000) * Decimal("0.43")
+    irpef = Decimal(5980 + 2475) + (reference - 33500) * Decimal("0.39")
 
+    assert tax.inputs["brackets_year"] == "2006"
     assert tax.inputs["tfr_taxable"] == Decimal(28100)
     assert tax.inputs["advances_taxable"] == Decimal(10700)
     assert tax.tax == _cents(Decimal(10700) * irpef / reference) - 2300
+    assert tax.tax == Decimal("1275.67")
     assert tax.taxable == Decimal(700)
 
 

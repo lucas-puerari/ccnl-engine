@@ -38,7 +38,7 @@ from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 _FIRST = date(2026, 7, 6)
 
 
-def _terms() -> SicknessTerms:
+def _terms(*, intermedio: bool = False) -> SicknessTerms:
     work = load_ccnl("calzaturiero-assocalzaturifici").work_rules
     assert work is not None
     assert work.sickness_rules is not None
@@ -48,8 +48,11 @@ def _terms() -> SicknessTerms:
         annual_max_days=180,
         coverage=(SickPayCoverage(covered=False, source="synthetic test"),),
     )
+    rules = (
+        work.sickness_rules_by_role["intermedio"] if intermedio else work.sickness_rules
+    )
     return SicknessTerms(
-        rules=SickPayRules(inps, False, work.sickness_rules),
+        rules=SickPayRules(inps, False, rules),
         quota=DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
         chain=MonthlyPayChain(base=Decimal(2600), seniority=Decimal(0), allowances=()),
         category=WorkerCategory.IMPIEGATO,
@@ -76,3 +79,16 @@ def test_six_months_full_then_half(
     assert pay is not None
     assert pay.inps == 0
     assert (pay.carenza, pay.integration) == tuple(Decimal(v) for v in paid)
+
+
+@pytest.mark.census("calzaturiero-assocalzaturifici")
+def test_intermedio_starts_half_pay_after_six_calendar_months() -> None:
+    """Art. 97, PDF p. 133: January 6 starts the seventh calendar month."""
+    episode = SicknessEpisode("a", _FIRST, _FIRST + timedelta(days=199))
+    pay = episode_pay(
+        episode, (date(2027, 1, 1), date(2027, 1, 21)), _terms(intermedio=True)
+    )
+
+    assert pay is not None
+    assert pay.inps == 0
+    assert pay.integration == Decimal(1100)

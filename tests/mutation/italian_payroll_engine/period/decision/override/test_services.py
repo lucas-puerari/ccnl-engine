@@ -79,6 +79,7 @@ from italian_payroll_engine.events import (
     StandbyEvent,
     StudyPermitEvent,
     TrainingHoursEvent,
+    WageSupportEvent,
     WeatherStopEvent,
     WorkInjuryEvent,
 )
@@ -422,6 +423,7 @@ _FACTS_ONLY = frozenset({
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
     MilitaryRecallEvent,
+    WageSupportEvent,
     WeatherStopEvent,
     MonthlyRateiEvent,
     ParentalLeaveEvent,

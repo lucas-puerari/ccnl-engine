@@ -58,10 +58,12 @@ class WorkedWeek:
     Attributes:
         hours: Hours of each working day by weekday, Monday 0.
         stated: Whether the caller states the days; else five are assumed.
+        exact_days: Count only scheduled days, without six-day conversion.
     """
 
     hours: Mapping[int, Decimal]
     stated: bool
+    exact_days: bool = False
 
     def works(self, day: date) -> bool:
         """Return whether ``day`` is a working day.
@@ -241,6 +243,9 @@ def _count(
         The sums over the weeks; :data:`WHOLE_MONTH` when no working day of
         the month is left.
     """
+    if week.exact_days:
+        count = sum(week.works(day) for day in absent)
+        return count, count
     if absent.issuperset(day for day in month if week.works(day)):
         return WHOLE_MONTH, WHOLE_MONTH
     mondays = {day - timedelta(days=day.weekday()) for day in absent}

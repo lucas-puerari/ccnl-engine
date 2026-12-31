@@ -79,7 +79,7 @@
       },
       {
         "kind": "info",
-        "text": "SIMPLIFICATION: Art. 16 and Annex E support professional apprenticeship regular pay for destinations 5 and 4S through 3S. Level 4 still refuses pending reconciliation of the overlapping Art. 6 pay rules. State recognized prior service and the actual training end where shortened. The monthly track does not calculate the deferred former provident-fund substitute and national production bonus."
+        "text": "SIMPLIFICATION: Art. 16 and Annex E support professional apprenticeship regular pay for destinations 5 through 3S. The worker-favourable reconciliation of Art. 6 pays level 4 apprentices at level 5 in both halves. State recognized prior service and the actual training end where shortened. The monthly track does not calculate the deferred former provident-fund substitute and national production bonus."
       },
       {
         "kind": "info",
@@ -995,6 +995,48 @@
           "quote": "per i lavoratori inquadrati due livelli sotto quello della destina-"
         },
         "transformation": "For destinations 4S through 3S, entry is below level 2. Pay the base and contingenza two levels below in the first half and one level below in the second half of a term of at most 36 months. State the term, and the actual end if earlier than 36 months.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_level_four",
+      "destination_levels": [
+        "4"
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "excluded_elements": [
+        "IND_CASSA"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "consorzi-agrari-ccnl-2024-2027",
+            "title": "CCNL per i dipendenti dei Consorzi Agrari 2024-2027",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          },
+          "page": "50,51",
+          "section": "Allegato E, artt. 1-3, 6, 8",
+          "quote": "per i lavoratori inquadrati due livelli sotto quello della destina-\n\nPer la prima metà del periodo di apprendistato la retribuzione,\n     come sopra definita, sarà quella prevista per i lavoratori inqua-\n     drati un livello sotto quello della destinazione finale nel caso di\n     apprendisti il cui livello di arrivo è inferiore al 4° livello super."
+        },
+        "transformation": "Read the destination-specific first sentence as controlling the first half for level 4 (one grade below, rather than two). The second sentence addresses an initial classification below level 2, which also includes level 4 apprentices, and sets one grade below for the second half. Thus level 5 pay applies throughout the 24-month term. Use the same exclusions, protection, ordinary extra months and seniority provisions as the other Annex E tracks.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -2861,7 +2903,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "074b1edf059a7bbb6dc09ba2a3c1b372c3e8533a34beb6220e549f456c8c89a0",
+    "source_hash": "dc7a90341123adaa01789f4c070c4ce7325fb7d95ad9a285e80d9191542a8d54",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

@@ -4406,6 +4406,87 @@
           }
         }
       }
+    },
+    "piecework": {
+      "minimum_by_level": {
+        "2": {
+          "periods": [
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": null,
+              "value": "0.01"
+            }
+          ]
+        },
+        "3": {
+          "periods": [
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": null,
+              "value": "0.011"
+            }
+          ]
+        },
+        "4": {
+          "periods": [
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": null,
+              "value": "0.011"
+            }
+          ]
+        },
+        "5": {
+          "periods": [
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        },
+        "6": {
+          "periods": [
+            {
+              "valid_from": "2025-11-01",
+              "valid_until": null,
+              "value": "0.012"
+            }
+          ]
+        }
+      },
+      "guarantees": {
+        "settling": {
+          "share": "1",
+          "with_minimum": false
+        },
+        "average": {
+          "share": "1",
+          "with_minimum": false
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-confimi-meccanica-2021",
+            "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+            "kind": "associazione",
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          "page": "142, 146-148, 154",
+          "section": "Arts. 30, 33 and 38",
+          "quote": "utile di cottimo non inferiore alle seguenti percentuali dei minimi di paga base"
+        },
+        "transformation": "Apply only the enumerated categories on the bundled tables. Declare the prior quarter profit for settling, qualifying temporary time work and leave. For the thirteenth, declare the prior-quarter (or shorter new-pieceworker period) hourly profit and 173 hours for a full entitlement. No inferred advance, chain allocation or pro rata extra-month hours.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:54:13.221389+00:00",
+          "verification_status": "unverified"
+        }
+      }
     }
   }
 }

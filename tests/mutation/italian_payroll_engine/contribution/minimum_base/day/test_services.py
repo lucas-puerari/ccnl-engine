@@ -27,7 +27,7 @@ _D = Decimal
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))
 
 
-def _absent(ccnl_id: str, *events: WorkEvent) -> AbsentTime:
+def _absent(ccnl_id: str, *events: WorkEvent, exact_days: bool = False) -> AbsentTime:
     ccnl = bundled_repository().load_ccnl(ccnl_id)
     request = SimpleNamespace(
         events=events,
@@ -39,7 +39,7 @@ def _absent(ccnl_id: str, *events: WorkEvent) -> AbsentTime:
     )
     contract = SimpleNamespace(ccnl=ccnl, level=ccnl.levels[0])
     ctx = cast("RunContext", SimpleNamespace(request=request, contract=contract))
-    return run_absent_time(ctx, _MARCH)
+    return run_absent_time(ctx, _MARCH, exact_days=exact_days)
 
 
 def _day(reason: str | None = None) -> AbsenceEvent:
@@ -52,6 +52,17 @@ def test_only_the_unpaid_absences_count() -> None:
 
     assert _absent("commercio-confcommercio", sick) == NO_ABSENCE
     assert _absent("commercio-confcommercio", sick, _day()) == AbsentTime(1, 1, _D(8))
+
+
+def test_exact_days_do_not_convert_an_unpaid_week_to_six_days() -> None:
+    """An exact five-day unpaid week removes five contributable days, not six."""
+    event = AbsenceEvent(
+        date(2026, 3, 9), _D(40), end_date=date(2026, 3, 13), working_days=5
+    )
+    assert _absent("commercio-confcommercio", event) == AbsentTime(6, 6, _D(40))
+    assert _absent("commercio-confcommercio", event, exact_days=True) == AbsentTime(
+        5, 5, _D(40)
+    )
 
 
 def test_an_absence_paid_in_part_says_no_hours() -> None:

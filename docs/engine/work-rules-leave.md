@@ -53,6 +53,8 @@ Alla cessazione, paga i residui in `leave_settlement_item`, soggetti a IRPEF ord
 
 ## Banca ore
 
+Per Bancari ABI, il saldo `working_time_reduction` dell'art. 108 è distinto dallo straordinario dell'art. 114. Solo un mese interamente non retribuito perde il dodicesimo della riduzione; una sospensione breve non riduce neppure il dodicesimo delle ferie (art. 60 c. 13). Alla cessazione, se il saldo è noto, le ore di riduzione non fruite sono pagate alla quota oraria ordinaria, senza maggiorazione. L'avviso `working_time_reduction_cashout_reading` segnala che si tratta di una lettura del contratto, non di una liquidazione espressa dall'art. 114.
+
 `OvertimeEvent.banked` accredita il saldo in `leave_rules.banked_overtime`: `rol` come altri permessi (Confapi) oppure `banca_ore`, pagata con dicembre del suo anno (`year_end`, Autoscuole art. 16 c. 14). Ogni elaborazione prende solo eventi del proprio mese: se lo straordinario arriva dopo il cedolino di dicembre, ricalcola dicembre dallo stesso stato iniziale. Le ore di un anno precedente ancora aperte in `OpeningBalances` sono pagate alla prima elaborazione, con `banked_overtime_paid_late`.
 
 Con `payout_after_months`, ogni saldo con `LeaveBalance.accrual_month` scade a distanza dalla maturazione (12 mesi per legno e lapidei artigiani). Un saldo senza mese scade a dicembre dell’anno di maturazione; se già scaduto, viene pagato alla prima elaborazione con l’avviso di ritardo.

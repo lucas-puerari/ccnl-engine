@@ -72,7 +72,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP: not modelled (set to []). Primary source for post-2024 apprenticeship rules not identified.",
+        "text": "Art. 31 professional pay uses the declared subsector pay ladder and standard 12, 12 and 12 month periods (level 2 and 2bis reach destination in period two). State the actual end and elapsed training for earlier individual transitions, credit for prior training or sickness extensions.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -708,7 +708,8 @@
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
           }
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "employer_funds": [
       {
@@ -995,7 +996,8 @@
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
           }
-        }
+        },
+        "apprentice_level_amount": true
       },
       "occhiali": {
         "cadence_months": 24,
@@ -1119,7 +1121,8 @@
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
           }
-        }
+        },
+        "apprentice_level_amount": true
       },
       "penne": {
         "cadence_months": 24,
@@ -1252,7 +1255,8 @@
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
           }
-        }
+        },
+        "apprentice_level_amount": true
       },
       "giocattoli": {
         "cadence_months": 24,
@@ -1385,7 +1389,8 @@
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
           }
-        }
+        },
+        "apprentice_level_amount": true
       },
       "calzature": {
         "cadence_months": 24,
@@ -1639,7 +1644,8 @@
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
           }
-        }
+        },
+        "apprentice_level_amount": true
       }
     },
     "home_work": {
@@ -1686,7 +1692,7 @@
         "section": "Art. 31, Apprenticeship",
         "quote": "e di analoga anzianità aziendale; la stessa regola vale per il lavoratore ex apprendista che continui a godere del più favorevole regime contributivo per un periodo successivo alla qualificazione."
       },
-      "transformation": "Compare with the qualified worker at the same final level and company seniority while lower contributions last. Only independently dated completion is supported; training pay progression remains unmodelled.",
+      "transformation": "Compare with the qualified worker at the same final level and company seniority while lower contributions last, during training and after completion.",
       "extraction": {
         "method": "ai",
         "model": "gpt-6.2-sol",
@@ -1696,7 +1702,888 @@
     },
     "net_cap_after_training": true
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_textile_level_two",
+      "destination_levels": [
+        "2"
+      ],
+      "subsectors": [],
+      "ladder": [
+        "1",
+        "2",
+        "2bis",
+        "3",
+        "3bis",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_textile_level_two_bis",
+      "destination_levels": [
+        "2bis"
+      ],
+      "subsectors": [],
+      "ladder": [
+        "1",
+        "2",
+        "2bis",
+        "3",
+        "3bis",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_textile_progression",
+      "destination_levels": [
+        "3",
+        "3bis",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "subsectors": [],
+      "ladder": [
+        "1",
+        "2",
+        "2bis",
+        "3",
+        "3bis",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_pelli_cuoio_level_two",
+      "destination_levels": [
+        "2"
+      ],
+      "subsectors": [
+        "pelli_cuoio"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_pelli_cuoio_progression",
+      "destination_levels": [
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6"
+      ],
+      "subsectors": [
+        "pelli_cuoio"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_occhiali_level_two",
+      "destination_levels": [
+        "2"
+      ],
+      "subsectors": [
+        "occhiali"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_occhiali_progression",
+      "destination_levels": [
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6"
+      ],
+      "subsectors": [
+        "occhiali"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_penne_level_two",
+      "destination_levels": [
+        "2"
+      ],
+      "subsectors": [
+        "penne"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6",
+        "7"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_penne_progression",
+      "destination_levels": [
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6",
+        "7"
+      ],
+      "subsectors": [
+        "penne"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6",
+        "7"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_giocattoli_level_two",
+      "destination_levels": [
+        "2"
+      ],
+      "subsectors": [
+        "giocattoli"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6",
+        "7"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_giocattoli_progression",
+      "destination_levels": [
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6",
+        "7"
+      ],
+      "subsectors": [
+        "giocattoli"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "4s",
+        "5",
+        "6",
+        "7"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_calzature_level_two",
+      "destination_levels": [
+        "2"
+      ],
+      "subsectors": [
+        "calzature"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "2bis",
+        "3",
+        "3bis",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_calzature_level_two_bis",
+      "destination_levels": [
+        "2bis"
+      ],
+      "subsectors": [
+        "calzature"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "2bis",
+        "3",
+        "3bis",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_calzature_progression",
+      "destination_levels": [
+        "3",
+        "3bis",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "subsectors": [
+        "calzature"
+      ],
+      "ladder": [
+        "1",
+        "2",
+        "2bis",
+        "3",
+        "3bis",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2,
+          "percentage": "1"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1,
+          "percentage": "1"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0,
+          "percentage": "1"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "uniontessile-renewal-2016",
+            "title": "Uniontessile Confapi renewal of 13 October 2016",
+            "kind": "associazione",
+            "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+            "published_on": "2016-10-13",
+            "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+          },
+          "page": "6",
+          "section": "Art. 31, Apprenticeship",
+          "quote": "- nel primo periodo, non superiore a mesi 12, di apprendistato professionalizzante: due livelli sotto\nquello di destinazione finale;\n\n- nel secondo periodo non superiore a mesi 12: un livello sotto quello di destinazione finale;\n\n- nel terzo e ultimo periodo per il periodo residuo: inquadramento al livello di destinazione finale.\nGli apprendisti con destinazione finale al secondo o secondo livello bis saranno inquadrati al livello\ndi destinazione finale con decorrenza dall’inizio del secondo periodo di apprendistato."
+        },
+        "transformation": "The 2025 renewal still refers to Art. 31 (PDF p. 9). Use the 12-month limits as the standard period boundaries, with a maximum standard term of 36 months. Level 2 uses the lowest existing level in its first period; level 2bis has two lower levels where it exists. Both switch to destination pay at the second period. Count only levels printed for the sector. State earlier completion for credited prior training or a same-employer internship, and the actual extended end where applicable. Ordinary extra-month, sickness and injury rules apply. Pay increments at the held level and cap contribution-net pay at qualified pay. No piecework.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "levels": [
     {
       "code": "1",
@@ -8349,7 +9236,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
-    "source_hash": "8be3a34d03687565998217e6289713d23959ba624980b3bf53269196144c9204"
+    "source_hash": "cce6125f54b3fcb5409f84f0d6ad6187e814214097eedb5f58176055e3b3ae85"
   },
   "work_rules": {
     "sunday_holidays": {

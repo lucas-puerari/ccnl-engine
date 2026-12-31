@@ -78,7 +78,7 @@
       },
       {
         "kind": "info",
-        "text": "SIMPLIFICATION: Art. 9 defines national professional apprenticeship pay for Area 2 levels 3, 4A, 4B and 5. Annex 4 describes training profiles. The ordinary notice bands do not govern apprentices; this pay track does not determine apprenticeship notice. State the actual training end where shortened."
+        "text": "SIMPLIFICATION: Art. 9 defines national professional apprenticeship pay for Area 2 levels 3, 4A, 4B and 5. Annex 4 describes training profiles. The ordinary notice bands are withheld for an active apprentice; Art. 9 does not give a replacement duration. State the actual training end where shortened."
       },
       {
         "kind": "info",
@@ -822,9 +822,9 @@
           },
           "page": "14,15,23",
           "section": "Art. 9, Durata; Inquadramento e retribuzione",
-          "quote": "3       12 mesi 12 mesi 12 mesi            36 mesi"
+          "quote": "3       12 mesi 12 mesi 12 mesi            36 mesi\n\nNota a verbale: per quanto non contemplato dal presente articolo valgono le norme del CCNL, con\nesclusione di quelle relative al preavviso."
         },
-        "transformation": "Pay two levels below, one below and the destination, each for 12 months. Count the distinct Area 2 salary grades in table order. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term.",
+        "transformation": "Pay two levels below, one below and the destination, each for 12 months. Count the distinct Area 2 salary grades in table order. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term. Do not apply ordinary Art. 36 notice to an active apprentice; Art. 9 supplies no replacement duration.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -872,9 +872,9 @@
           },
           "page": "14,15,23",
           "section": "Art. 9, Durata; Inquadramento e retribuzione",
-          "quote": "8 mesi     8 mesi     8 mesi      24 mesi"
+          "quote": "8 mesi     8 mesi     8 mesi      24 mesi\n\nNota a verbale: per quanto non contemplato dal presente articolo valgono le norme del CCNL, con\nesclusione di quelle relative al preavviso."
         },
-        "transformation": "Pay two levels below, one below and the destination, each for eight months. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term.",
+        "transformation": "Pay two levels below, one below and the destination, each for eight months. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term. Do not apply ordinary Art. 36 notice to an active apprentice; Art. 9 supplies no replacement duration.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -916,9 +916,9 @@
           },
           "page": "14,15,23",
           "section": "Art. 9, Durata; Inquadramento e retribuzione",
-          "quote": "5                  10 mesi 10 mesi         20 mesi"
+          "quote": "5                  10 mesi 10 mesi         20 mesi\n\nNota a verbale: per quanto non contemplato dal presente articolo valgono le norme del CCNL, con\nesclusione di quelle relative al preavviso."
         },
-        "transformation": "The table leaves the first period blank. Pay one level below for ten months, then the destination for ten months. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term.",
+        "transformation": "The table leaves the first period blank. Pay one level below for ten months, then the destination for ten months. A continuous suspension over 30 days extends training. Article 9 uses the ordinary impiegato sickness treatment net of insurer payments, ordinary seniority, and excludes the ordinary notice clauses. A relevant qualification may reduce training hours, not the listed term. Do not apply ordinary Art. 36 notice to an active apprentice; Art. 9 supplies no replacement duration.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -2594,7 +2594,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "d3c7db9c5fd3f9fcc9f65112178b1f69abeb7abab949f24b15de8d1995048548",
+    "source_hash": "e160f6e87719870249771e42c3f4009d0f6b724487225628ad760e0b1a51cb59",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -4301,7 +4301,8 @@
           "review_id": "2026-12-13-ai-aia-notice",
           "effective_from": "2023-01-01"
         }
-      }
+      },
+      "apprentices_excluded": true
     },
     "insured_absence": {
       "injury": {

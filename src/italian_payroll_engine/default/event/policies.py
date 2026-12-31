@@ -137,8 +137,9 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "lett. b TUIR) is undetermined, with a blocker",
     ),
     "ArrearsEvent.separate_tax_rate": absence_is_fact(
-        "no rate from the caller: the engine computes it from "
-        "PriorYearTaxFacts.net_income_biennio (art. 21 TUIR)"
+        "no rate from the caller: use the same run's TFR rate for termination "
+        "awards, or PriorYearTaxFacts.net_income_biennio for other separately "
+        "taxed arrears"
     ),
     "ArrearsEvent.on_termination": absence_is_fact(
         "renewal arrears, taxed by their year, not a sum paid once at the end"

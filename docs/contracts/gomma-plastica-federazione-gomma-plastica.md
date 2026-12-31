@@ -6,7 +6,7 @@
 | **Ultimo rinnovo** | 10 dicembre 2025 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 155 su 155 |
-| **Ultimo controllo** | 29 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -249,13 +249,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributo per assistenza sanitaria | Titolo I E, contributo FasG&P [↗](https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028.pdf) | calcolata |
     | Contributo per assistenza sanitaria (3 clausole) | Titolo IV par. C cc. 6-8 | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 3 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Trattenuta disciplinare | Art. 52 c. 1 | calcolata |
     | Trattenute per beni aziendali | Art. 48 c. 2 | calcolata |
     | Trattenute per beni aziendali | Art. 48 c. 5; Art. 29 c. 2 | calcolata |
-    | Trattenute sindacali | Art. 65 | non cambia la busta paga |
+    | Trattenute sindacali | Art. 65 | calcolata |
 
 ??? note "Fine del rapporto e TFR: 11 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |

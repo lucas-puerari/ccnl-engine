@@ -255,7 +255,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Seniority: 5 biennial scatti per Art. 34 CCNL (FLAI-CGIL PDF primary source). Scatto amounts from kitech Jan 2026 table; applied from 2025-01-01 — no Jan 2025 per-level table found in public sources.
     
-    SIMPLIFICATION: Art. 16 and Annex E support professional apprenticeship regular pay for destinations 5 and 4S through 3S. Level 4 still refuses pending reconciliation of the overlapping Art. 6 pay rules. State recognized prior service and the actual training end where shortened. The monthly track does not calculate the deferred former provident-fund substitute and national production bonus.
+    SIMPLIFICATION: Art. 16 and Annex E support professional apprenticeship regular pay for destinations 5 through 3S. The worker-favourable reconciliation of Art. 6 pays level 4 apprentices at level 5 in both halves. State recognized prior service and the actual training end where shortened. The monthly track does not calculate the deferred former provident-fund substitute and national production bonus.
     
     Headcount: ~2,133 workers (ASSOCAP, CNEL archive 2023).
     

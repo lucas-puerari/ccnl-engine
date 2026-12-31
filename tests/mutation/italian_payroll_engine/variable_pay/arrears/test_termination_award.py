@@ -19,8 +19,11 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.facade import ArrearsEvent
+from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.inputs import TfrFundBalance
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.period.services import (
     bundled_policies,
@@ -32,6 +35,9 @@ from tests.mutation.italian_payroll_engine.period.services.test_variable_events_
     _YEAR,
     _base,
     _req,
+)
+from tests.mutation.italian_payroll_engine.severance.settlement import (
+    test_services_wiring as settlement,
 )
 
 if TYPE_CHECKING:
@@ -96,6 +102,35 @@ def test_without_the_rate_the_award_is_incomplete() -> None:
     assert len(award.pay_items) == len(base.pay_items) + 1
     for account in (AccountKind.EMPLOYEE_CONTRIBUTIONS, AccountKind.TFR_ACCRUAL):
         assert _account(award, account) > _account(base, account)
+
+
+@pytest.mark.parametrize("caller", [None, Decimal("0.23")])
+def test_the_computed_tfr_rate_also_taxes_the_award(caller: Decimal | None) -> None:
+    """The safeguard rate on EUR 90,000 taxes the award unless overridden."""
+    end = date(2026, 1, 31)
+    tfr = TerminationTFREvent(end)
+    award = ArrearsEvent(
+        end, Decimal(2000), separate_tax_rate=caller, on_termination=True
+    )
+    period = EmploymentPeriod(date(2014, 2, 1), end)
+    events = (tfr, award)
+    initial = settlement._run(employment_period=period, events=events)
+    (payout,) = (d for d in initial.decisions if d.reason_code == "tfr_due")
+    quota = Decimal(payout.inputs["run_quota"])
+    fund = TfrFundBalance(2025, Decimal(90000) - quota, Decimal(0), Decimal(0))
+    result = settlement._run(employment_period=period, tfr_fund=fund, events=events)
+    (tax,) = (d for d in result.decisions if d.reason_code == "average_rate")
+    (charge,) = (d for d in result.decisions if d.reason_code == "termination_award")
+    assert tax.inputs["brackets_year"] == "2006"
+    assert tax.inputs["reference_income"] == Decimal(90000)
+    assert tax.amount == Decimal(30490)
+    rate = Decimal(30490) / Decimal(90000) if caller is None else caller
+    assert charge.inputs["separate_tax_rate"] == rate
+    assert charge.inputs["rate_source"] == (
+        "tfr_settlement" if caller is None else "caller"
+    )
+    assert charge.amount == settlement._money(Decimal(charge.inputs["taxable"]) * rate)
+    assert all(i.code != "termination_award_rate_unknown" for i in result.issues)
 
 
 def test_on_termination_is_a_bool() -> None:

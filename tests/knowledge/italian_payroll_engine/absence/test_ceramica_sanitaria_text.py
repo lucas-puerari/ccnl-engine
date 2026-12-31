@@ -107,7 +107,11 @@ def test_vertical_annual_leave() -> None:
     zero = Decimal(0)
     vertical = (Decimal(8),) * 3 + (zero,) * 4
     horizontal = (Decimal("4.8"),) * 5 + (zero,) * 2
-    for hours, annual in ((vertical, 12), (horizontal, 20)):
+    for hours, week, annual in (
+        (vertical, 5, 12),
+        (vertical, 6, 12),
+        (horizontal, 5, 20),
+    ):
         result = commercio_run(
             ccnl_id=_AGREEMENT,
             level_code="F",
@@ -115,6 +119,7 @@ def test_vertical_annual_leave() -> None:
             employment_period=_EMPLOYMENT,
             weekly_hours=WeeklyHours(Decimal(24)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),
+            full_time_week_days=week,
             work_pattern=WorkPattern(hours),
         )
         balance = result.closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026)

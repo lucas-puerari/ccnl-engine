@@ -12,12 +12,14 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
+from italian_payroll_engine.leave.accrual.absence.services import month_absences
 from italian_payroll_engine.leave.hours.services import day_ratio
 from italian_payroll_engine.leave.types import LeaveBucket
 
 if TYPE_CHECKING:
     from italian_payroll_engine.leave.balance.models import LeaveAccount
     from italian_payroll_engine.leave.reduction.models import BankedReduction
+    from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _TWELVE = Decimal(12)
@@ -78,14 +80,17 @@ def reduction_share(request: PeriodCalculationRequest) -> Decimal:
 
 
 def accrue_reduction(
-    account: LeaveAccount, rule: BankedReduction, request: PeriodCalculationRequest
+    account: LeaveAccount, rule: BankedReduction, ctx: RunContext
 ) -> tuple[LeaveAccount, tuple[CalculationIssue, ...]]:
     """Credit a twelfth of the applicable annual hours, scaled by service.
 
     Returns:
         The updated leave account and any notice about the election.
     """
+    request = ctx.request
     hours, issues = reduction_rate(rule, request)
+    if rule.skip_wholly_unpaid_month and month_absences(ctx, frozenset()).share == 1:
+        return account, issues
     if not hours:
         return account, issues
     return account.credited(
@@ -96,30 +101,22 @@ def accrue_reduction(
     ), issues
 
 
-def unused_reduction(account: LeaveAccount) -> tuple[CalculationIssue, ...]:
-    """Say how many hours of the reduction end unpaid with the employment.
+def reduction_cashout_notice(left: Decimal) -> tuple[CalculationIssue, ...]:
+    """Explain the declared reading used to pay residual reduction twelfths.
 
     Returns:
-        A notice with the hours not rested, or nothing without any.
+        A notice with the hours paid, or nothing without any.
     """
-    left = sum(
-        (
-            balance.residual_twelfths
-            for balance in account.unsettled()
-            if balance.bucket is LeaveBucket.WORKING_TIME_REDUCTION
-        ),
-        Decimal(0),
-    )
     if left <= 0:
         return ()
     hours = (left / _TWELVE).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     return (
         CalculationIssue(
-            code="working_time_reduction_not_paid",
+            code="working_time_reduction_cashout_reading",
             message=(
-                f"{hours} hours of working-time "
-                "reduction are not rested and not paid: the agreement pays at the "
-                "end of the employment only the additional work not recovered"
+                f"{hours} unused working-time reduction hours paid at ordinary "
+                "hourly pay on exit: our reading of the agreement, which does not "
+                "expressly settle this balance"
             ),
             status=CalculationStatus.PROVISIONAL,
             cause=IssueCause.RULE,

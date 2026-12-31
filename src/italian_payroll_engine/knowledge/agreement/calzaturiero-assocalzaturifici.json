@@ -557,7 +557,35 @@
           }
         }
       }
-    ]
+    ],
+    "home_work": {
+      "role": "lavorante_a_domicilio",
+      "indirect_share": "0.225",
+      "tfr_share": "0.074",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "120",
+          "section": "Art. 77 f",
+          "quote": "una maggiorazione del 22,50%"
+        },
+        "transformation": "Use approved full-tariff earnings; pay 22.50% instead of the listed indirect pay and reserve 7.40% in place of TFR. Do not post the 3% exempt expense refund as a taxable allowance. Locally agreed timing, absorption and indispensable night or holiday work are not calculated here.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:47:41.296744+00:00",
+          "verification_status": "unverified"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -2064,7 +2092,7 @@
     "effective_from": "2024-08-01",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
-    "source_hash": "a96a96d110f240b642be3c8492866278c2b32413868824baaec695ea12a65776",
+    "source_hash": "666908e128a6535b336227a328b097021b234b4c559649de270cd5fe98827b53",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3506,6 +3534,90 @@
           "quote": "mediante preavviso di due settimane lavorative secondo l’orario contrattuale in atto. L’azienda può esonerare dal lavoro l’operaio o l’apprendista in qualunque giorno successivo al preavviso, corrispondendogli l’intera retribuzione di fatto per le ore lavorative mancanti al compimento del periodo di preavviso. […] l’anzianità maturata dal dipendente in qualità di operaio presso la stessa azienda viene riconosciuta al 40%. […] I termini di preavviso, nel caso di licenziamento da parte dell’azienda sono stabiliti come segue, per impiegato che abbia superato il periodo di prova: […] l’anzianità maturata dal dipendente in qualità di operaio presso la stessa azienda viene riconosciuta al 25%. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
         },
         "transformation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
+      }
+    },
+    "piecework": {
+      "guarantees": {
+        "long_settling": {
+          "share": "0.80",
+          "with_minimum": false
+        },
+        "average": {
+          "share": "1",
+          "with_minimum": false
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "123-125",
+          "section": "Arts. 82(d) and 84",
+          "quote": "all’80% del guadagno"
+        },
+        "transformation": "Apply 80% of the prior-quarter profit beyond month one of eligible special settling. For leave accept the average from the previous four fortnights. The grade floor needs the historical anchor for increases of 4.50% on later wage increments and is not inferred.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:54:13.228154+00:00",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "sickness_rules_by_role": {
+      "intermedio": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
+        "tiers": [
+          {
+            "month_from": 7,
+            "integration_rate": "0.5",
+            "calendar_months": true
+          }
+        ],
+        "max_duration_days": 909,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2024.pdf",
+              "title": "CCNL Calzaturiero 2024, testo coordinato",
+              "kind": "associazione",
+              "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+              "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+            },
+            "page": "133",
+            "section": "Art. 97",
+            "quote": "In caso di interruzione del servizio per malattia, il lavoratore non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro."
+          },
+          "transformation": "For a declared intermedio, outside probation and CIG, pay 100% of normal actual net pay through the sixth month and 50% from the seventh until job protection expires. Keep the general Art. 58 protection window. Count calendar months in an unbroken episode and 30-day months for linked episodes. Reading for industry: use the contractual role intermedio and the INPS category impiegato (no ordinary INPS sickness indemnity). The industry contribution table distinguishes operai (2.22%) and impiegati (zero), but an INPS source expressly placing industrial intermedi in the latter column was not found. The CCNL does not grant statutory coverage; its offset applies only to amounts legally due.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T08:23:55.924142+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-17"
+          }
+        },
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394,
+            "hospital_excluded": true
+          }
+        ],
+        "net_basis": true,
+        "after_probation": true
       }
     }
   },

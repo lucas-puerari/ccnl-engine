@@ -149,7 +149,7 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: a summary gives notice for auxiliary mobility areas 1a–4a, but does not map CCNL parameter 100 to these areas; applicability must be verified against a signed CCNL in force in 2026.",
+        "text": "TERMINATION NOTICE NOT MODELLED: a generally applicable signed notice table was not found. R.D. 148/1931 Annex A arts. 27 and 30 (FIT coordinated text of 23 October 2018, printed pp. 212–213) concern release of stable personnel and written resignation; the month in art. 30 is an acceptance deadline, not a bilateral notice table. The 1976 art. 70 (2013 compilation PDF pp. 25–26) is specific to ANAC. The 27 November 2000 agreement art. 4 limits Annex A to auxiliary mobility (same compilation PDF pp. 87 and 94–95). Signed 2015 and 2024–2025 agreements do not supply a general notice table; do not extend either special rule to all salary parameters.",
         "capability": "termination_notice"
       }
     ]
@@ -11638,7 +11638,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "bfa4e49ae1b18387cea3ec765c818a9fbe6879ccb7002c593afd4c54f3162ead",
+    "source_hash": "9c65a44bcd8caba82af584cc3f73f95f338e7ead7646fdd97a2877a04c0d5dcc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

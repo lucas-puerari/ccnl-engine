@@ -102,7 +102,10 @@ def event_rate(treatment: YearTreatment, index: int, day: date) -> Decimal | Non
         The rate, zero past the days the clause pays; ``None`` when the CCNL
         has no such pay.
     """
-    pay = treatment.rules.event_pay
+    rules = treatment.rules
+    if rules.full_pay_certified_events and _exempt(treatment.episode):
+        return rules.full_pay_integration_rate
+    pay = rules.event_pay
     if pay is None:
         return None
     if isinstance(pay, YearBandPay):

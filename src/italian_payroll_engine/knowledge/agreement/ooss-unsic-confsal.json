@@ -1562,7 +1562,7 @@
     "effective_from": "2023-01-19",
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
-    "source_hash": "125804ad5bf0378b35360c4629338bf936362e35847b9d3f857a9da4ae373eb6",
+    "source_hash": "0b826fd7a8a5dd2c09693ad0199766382e4390c42347ead1d9247854e7ffa123",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2058,16 +2058,18 @@
                 },
                 "section": "Articles 51-52; Appendix 1",
                 "page": "31-32, 49",
-                "quote": "dal 4° al 20° giorno di assenza"
+                "quote": "dal 4° al 20° giorno di assenza\n\nretribuzione giornaliera, a prescindere dal numero di giorni di assenza e dal numero di eventi"
               },
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "method": "ai",
+                "extraction_timestamp": "2026-12-31T08:02:58.822249+00:00",
                 "effective_from": "2026-01-01",
-                "verification_status": "unverified"
+                "verification_status": "unverified",
+                "model": "gpt-6.2-sol"
               },
-              "transformation": "Ordinary gross waiting pay for the first four calendar-year events; net targets of 75% for days 4-20 and 100% for days 21-180, less INPS. Do not treat statutory waiting as a denial. No ordinary top-up from day 181; protect 200 days in 730. Apprentices take the same rule. Caller supplies certified protection exclusions not represented by the hospital dates. The full-pay override for certified events and the count of intervening non-work days between certificates remain open. Article 52 restricts protection during probation; it does not explicitly deny pay."
-            }
+              "transformation": "Ordinary gross waiting pay for the first four calendar-year events; net targets of 75% for days 4-20 and 100% for days 21-180, less INPS. Do not treat statutory waiting as a denial. No ordinary top-up from day 181; protect 200 days in 730. Apprentices take the same rule. Caller supplies certified protection exclusions not represented by the hospital dates. The full-pay override for certified events and the count of intervening non-work days between certificates remain open. Article 52 restricts protection during probation; it does not explicitly deny pay. Ordinary gross waiting pay for the first four calendar-year events; net targets of 75% for days 4-20 and 100% for days 21-180, less INPS. Do not treat statutory waiting as a denial. No ordinary top-up from day 181; protect 200 days in 730. Apprentices take the same rule. Caller supplies certified protection exclusions not represented by the hospital dates. Article 52 restricts protection during probation; it does not explicitly deny pay. Apply the full wage target during a certified event, including waiting days and days past the ordinary pay bands, without extending job protection or overriding the INPS conditions. Read Art. 51 II as covering the whole certified event and use the same net target convention as the ordinary integration. State hospital and day-hospital dates or a certified serious illness. For certified dialysis, recognized disability and pregnancy conditions not already represented by these facts, use short_absence_exempt. The count of non-work days between certificates remains open."
+            },
+            "full_pay_certified_events": true
           }
         }
       ]

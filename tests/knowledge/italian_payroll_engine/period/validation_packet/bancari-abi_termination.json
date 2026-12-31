@@ -60,7 +60,7 @@
     },
     {
       "output": "gross",
-      "value": "5532.28",
+      "value": "5636.81",
       "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -68,7 +68,7 @@
     },
     {
       "output": "employee_contributions",
-      "value": "512.10",
+      "value": "521.82",
       "perimeter": "INPS contributions withheld from the worker in the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -76,7 +76,7 @@
     },
     {
       "output": "employer_contributions",
-      "value": "1515.38",
+      "value": "1544.15",
       "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -84,7 +84,7 @@
     },
     {
       "output": "tax",
-      "value": "681.92",
+      "value": "709.53",
       "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -92,7 +92,7 @@
     },
     {
       "output": "net",
-      "value": "4073.35",
+      "value": "4145.10",
       "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -100,7 +100,7 @@
     },
     {
       "output": "tfr",
-      "value": "380.55",
+      "value": "387.76",
       "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -108,7 +108,7 @@
     },
     {
       "output": "employer_cost",
-      "value": "7438.21",
+      "value": "7578.72",
       "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
       "tolerance": "0.01",
       "rounding": "half_up_cents",
@@ -117,9 +117,10 @@
   ],
   "review": {
     "reviewer": "automated-validation",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "owner": "maintainer",
-    "review_by": "2027-06-30"
+    "review_by": "2027-07-01",
+    "rewritten_because": "unused working-time reduction hours are paid at the end of the employment"
   },
   "versions": {
     "engine": "0.1.0",

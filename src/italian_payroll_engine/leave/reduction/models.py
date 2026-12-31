@@ -23,6 +23,8 @@ class BankedReduction(BaseModel):
 
     The two election roles declare the worker's choice for the year. During
     the mandatory period the fund-adjusted figure applies regardless of choice.
+    A rule with ``skip_wholly_unpaid_month`` credits no hours for a month
+    with no paid working day.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -32,6 +34,7 @@ class BankedReduction(BaseModel):
     mandatory_from: int = Field(ge=1900)
     mandatory_through: int = Field(ge=1900)
     mandatory_hours: Decimal = Field(ge=0)
+    skip_wholly_unpaid_month: bool = False
     weekly_role: str
     bank_role: str
     schedules: dict[str, ScheduleReduction] = {}

@@ -4414,7 +4414,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "2e70524bd1319a684f32a4ac875afaa2eda58015373726f4520b663b28439f9e",
+    "source_hash": "2d722c8dc01e537570e50fdf51118b6114c4eeb87f7b48b1e8d6545c96f781fa",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -5237,7 +5237,71 @@
             "verification_status": "unverified"
           }
         }
-      }
+      },
+      "vertical_week_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-68-ceramica-2014",
+            "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+            "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+            "published_on": "2014-07-28"
+          },
+          "page": "22",
+          "section": "Part V, part-time",
+          "quote": "a) part-time orizzontale: il periodo previsto dal CCNL resta invariato;\n\nb) part-time verticale: il periodo previsto dal CCNL dovrà essere riproporzionato in relazione alla prestazione concordata."
+        },
+        "transformation": "Use the working days of the stated vertical week divided by the days of the corresponding full-time week. Horizontal part time keeps its leave duration. This field models annual leave only, not the separate rest-day buckets or sickness protection.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T08:29:55.958188+00:00",
+          "effective_from": "2014-07-28",
+          "verification_status": "unverified"
+        }
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "24",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "24"
+            },
+            {
+              "service_months_min": 120,
+              "annual_days": "30"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-68-ceramica-2014",
+                "title": "CCNL piastrelle di ceramica, materiali refrattari, ceramica sanitaria, porcellana e ceramica per uso domestico e ornamentale, ceramica tecnica, tubi in gres (Confindustria Ceramica), testo coordinato 28 luglio 2014 (CNEL)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/68",
+                "sha256": "6a62203105c06f3b9d53b1278bce2271beb9a1dcd9a6538b336b461b0a19c154",
+                "published_on": "2014-07-28"
+              },
+              "page": "103",
+              "section": "Art. 36, Ferie",
+              "quote": "- fino a 10 anni: 4 settimane;\n- oltre | 10 anni: 5 settimane."
+            },
+            "transformation": "The entitlement is four or five weeks, not a fixed number of days. For a full-time week of six days that is 24 or 30 days. Keep the existing seniority band boundary. For a stated vertical schedule reduce the day total in proportion to the corresponding full-time week.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:29:55.958188+00:00",
+              "effective_from": "2014-07-28",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     "sickness_rules": {
       "carenza_integration_rate": "1",
@@ -6105,17 +6169,6 @@
       }
     },
     "piecework": {
-      "minimum_by_level": {
-        "F": {
-          "periods": [
-            {
-              "valid_from": "2024-09-01",
-              "valid_until": null,
-              "value": "0.04"
-            }
-          ]
-        }
-      },
       "provenance": {
         "status": "derived",
         "location": {
@@ -6131,14 +6184,25 @@
           "section": "Art. 26",
           "quote": "un utile di cottimo non inferiore al 4%"
         },
-        "transformation": "For level F, without IPO, the eligible individual floor is 4% of the hourly minimum. Other levels require inclusion of IPO in the base and their minimum is not inferred. The three-month tariff settling does not itself specify another rate.",
+        "transformation": "For level F, without IPO, the eligible individual floor is 4% of the hourly minimum. Other levels require inclusion of IPO in the base and their minimum is not inferred. The three-month tariff settling does not itself specify another rate. The named basis is tabular minimum plus IPO. Caller determines eligible hours; age/service transfers and trainee scales are not applied by this rule.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T02:16:29.723422+00:00",
-          "effective_from": "2014-07-28",
+          "extraction_timestamp": "2026-12-31T07:54:13.232652+00:00",
           "verification_status": "unverified"
         }
+      },
+      "base_allowances": [
+        "IPO"
+      ],
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": null,
+            "value": "0.04"
+          }
+        ]
       }
     },
     "injury_rules_by_role": {

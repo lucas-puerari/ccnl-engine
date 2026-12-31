@@ -5254,15 +5254,15 @@
             },
             "page": "96-97",
             "section": "Art. 84",
-            "quote": "all'intera retribuzione netta normale di fatto per i primi 6 mesi"
+            "quote": "all'intera retribuzione netta normale di fatto per i primi 6 mesi\n\nal 70% della retribuzione normale di fatto per il periodo eccedente il 6° mese e sino al termine della conservazione del posto."
           },
-          "transformation": "For a declared intermedio outside CIG, whole contractual net pay for six calendar months. An uninsured worker then receives gross 70% until protection expires: with zero insurer offset the engine net-target formula yields the same gross employer amount. Exact gross basis after six months when statutory INPS is still paying and the CIG comparator cannot be selected by this rule. Declare actual legal insurance category independently of the role.",
+          "transformation": "For a declared intermedio outside CIG, whole contractual net pay for six calendar months. An uninsured worker then receives gross 70% until protection expires: with zero insurer offset the engine net-target formula yields the same gross employer amount. Exact gross basis after six months when statutory INPS is still paying and the CIG comparator cannot be selected by this rule. Reading for industry: use the contractual role intermedio and the INPS category impiegato (no ordinary INPS sickness indemnity). The industry contribution table distinguishes operai (2.22%) and impiegati (zero), but an INPS source expressly placing industrial intermedi in the latter column was not found. The CCNL does not grant statutory coverage; its offset applies only to amounts legally due.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6.2-sol",
-            "extraction_timestamp": "2026-12-31T02:29:21.784884+00:00",
-            "effective_from": "2023-12-04",
-            "verification_status": "unverified"
+            "extraction_timestamp": "2026-12-31T08:23:55.927837+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-12-04"
           }
         },
         "net_basis": true,

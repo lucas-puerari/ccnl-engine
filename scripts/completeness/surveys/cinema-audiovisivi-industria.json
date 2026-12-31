@@ -845,6 +845,17 @@
       "requirement_ids": [
         "workplace_injury_all"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "protected_therapy_pay",
+      "clause": "Art. 35, Nota a verbale",
+      "text": 1,
+      "page": 27,
+      "quote": "terapie salvavita effettuate in ricovero ospedaliero, in day hospital ovvero presso il domicilio, fino ad un",
+      "requirement_ids": [
+        "sickness_protected_therapy_pay"
+      ]
     }
   ],
   "exclusions": [
