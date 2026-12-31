@@ -90,7 +90,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Istituzioni Formative Private (Scuole Private Religiose) — AGIDAE](scuole-private-agidae.md) | 35.484 | maggio&nbsp;2026 | 12 su 98 | 📝&nbsp;Bozza |
 | [CCNL Metalmeccanici Piccola Industria (CONFIMI IMPRESA MECCANICA)](metalmeccanico-confimi-pmi.md) | 34.141 | agosto&nbsp;2026 | 9 su 275 | 📝&nbsp;Bozza |
 | [CCNL Autorimesse, Noleggio Automezzi e Parcheggi (ANIASA)](autorimesse-ic35.md) | 33.077 | dicembre&nbsp;2025 | 11 su 99 | 📝&nbsp;Bozza |
-| [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | 31.744 | maggio&nbsp;2025 | 6 su 131 | 📝&nbsp;Bozza |
+| [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | 31.744 | maggio&nbsp;2025 | 6 su 133 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori addetti alle industrie delle pelli e dei succedanei della pelle (Assopellettieri)](pelli-cuoio-industria-assopellettieri.md) | 29.482 | - | 28 su 181 | 📝&nbsp;Bozza |
 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | 28.659 | novembre&nbsp;2024 | 86 su 86 | 🤖&nbsp;AI |
 | [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | 28.035 | aprile&nbsp;2026 | 3 su 96 | 📝&nbsp;Bozza |

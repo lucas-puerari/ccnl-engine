@@ -175,10 +175,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Enti bilaterali | General art. 8; SF art. 31 | non ancora calcolata |
     | Previdenza complementare | General art. 28 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenute sindacali | General art. 22; SF art. 33 | non ancora calcolata |
+    | Trattenute sindacali | Contributi Associativi Sindacali (replacement of Art. 22) | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 11 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
