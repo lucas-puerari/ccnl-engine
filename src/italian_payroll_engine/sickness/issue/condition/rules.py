@@ -23,6 +23,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
     from italian_payroll_engine.sickness.day.rules import SickDaySegment
     from italian_payroll_engine.sickness.models import SicknessEpisode
+    from italian_payroll_engine.sickness.owed.models import OwedSickPay
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
@@ -101,12 +102,12 @@ def condition_issues(
         )
     if after and rules.worker.probation_until is None and (paid or stays_unknown):
         issues.extend(_probation(episode, terms, rules.worker, name))
-    issues.extend(_wage_guarantee(episode, terms, name))
+    issues.extend(_wage_guarantee(episode, rules.ccnl.owed, name))
     return tuple(issues)
 
 
 def _wage_guarantee(
-    episode: SicknessEpisode, terms: SicknessTerms, name: str
+    episode: SicknessEpisode, owed: OwedSickPay | None, name: str
 ) -> tuple[CalculationIssue, ...]:
     """Return the notice of a cassa integrazione the episode does not state.
 
@@ -114,7 +115,6 @@ def _wage_guarantee(
         A notice under a CCNL that then owes a share of its sick pay;
         nothing when the episode says whether there was one.
     """
-    owed = None if terms.rules is None else terms.rules.ccnl.owed
     share = None if owed is None else owed.wage_guarantee_share
     if share is None or episode.in_wage_guarantee is not None:
         return ()
