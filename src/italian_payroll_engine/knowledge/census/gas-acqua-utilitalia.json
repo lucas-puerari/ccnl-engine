@@ -3,6 +3,24 @@
   "ccnl_id": "gas-acqua-utilitalia",
   "requirements": [
     {
+      "id": "absence_deduction_unpaid_day",
+      "institute": "absence_deduction",
+      "variant": "unpaid_day",
+      "source": {
+        "document_id": "ccnl-gas-acqua-2025-integrale",
+        "section": "Art. 35(5)"
+      },
+      "discriminant": "unpaid_day",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.absence_rules.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-gas-acqua-utilitalia]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-gas-acqua-utilitalia]"
+      ],
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Use the general daily pay of monthly pay / 167 times contractual weekly hours over working days per week. Keep the existing insured weekly calculation unchanged."
+    },
+    {
       "id": "annual_leave_five_six_days",
       "institute": "annual_leave",
       "variant": "five_six_days",

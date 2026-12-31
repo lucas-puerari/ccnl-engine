@@ -8,7 +8,7 @@
 | **Codice CNEL** | J271 |
 | **Ultimo rinnovo** | 9 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 20 su 127 |
+| **Clausole con risposta** | 20 su 128 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -182,6 +182,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributo per gli studi (2 clausole) | Art. 68 | non ancora calcolata |
     | Contributo per gli studi (3 clausole) | Art. 69 | non ancora calcolata |
     | Fondo di solidarietà | Art. 24 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenuta per assenza | Arts. 103 e 114 | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 13 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |

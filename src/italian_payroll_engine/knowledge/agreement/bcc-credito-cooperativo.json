@@ -1798,7 +1798,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
-    "source_hash": "64548167ea0b4408ced5c0f92b1df2bed73656f47411abff41f6bda7a0e7fac4",
+    "source_hash": "c6aaac48f82d1a9ca3c61afae2fc60f61f408cf103d0d6df0fa63093d78f7273",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2476,7 +2476,35 @@
           "verification_status": "unverified"
         },
         "note": "Do not enable deduction. 90.66% of one-twelfth of listed annual earnings, divided by 21.5 or 26 on five or six days. Professional area hourly divisor is weekly hours times 52/12 rounded down to five; Art. 103 specifies no corresponding quadro hourly formula. By-26 is a fallback, not the contractual comparator."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "annual_week_days",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+                "title": "CCNL 9 luglio 2024, testo coordinato sottoscritto 19 dicembre 2024",
+                "kind": "associazione",
+                "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+                "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
+              },
+              "section": "Arts. 103 and 114",
+              "page": "116, 126-127",
+              "quote": "calcolando il 90,66% di un dodicesimo dell’ammontare annuo delle seguenti competenze:"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:56:57+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "State the annual total of the earnings listed for the worker’s category in Art. 103 or 114. Apply 90.66% to a twelfth; divide by weekly workdays times 52 over 12 rounded down to a half, then multiply by absent workdays. These articles define daily pay, not an express deduction."
+          },
+          "multiplier": "0.9066"
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "24",
