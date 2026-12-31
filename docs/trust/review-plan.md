@@ -8,8 +8,8 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 709 | 2989 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| pubblica-amministrazione | 14 | 7 809 255 | 0 | 382 | 424 | 0 | `funzioni-centrali-aran` |
+| terziario | 45 | 7 956 610 | 0 | 751 | 2989 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| pubblica-amministrazione | 14 | 7 809 255 | 0 | 391 | 424 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1265 | 4864 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
@@ -34,7 +34,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | 368 373 | ai_verified | 0 | 24 | 173 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | ai_verified | 0 | 35 | 60 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 195 873 | ai_verified | 0 | 11 | 110 | parte firmataria o fonte ufficiale | maintainer | 2027-04-01 |
-| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | draft | 0 | 2 | 73 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
+| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | draft | 0 | 44 | 73 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | ai_verified | 0 | 1 | 71 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | draft | 0 | 39 | 18 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | draft | 0 | 39 | 18 | parte firmataria o fonte ufficiale | nessuno | nessuno |
@@ -79,8 +79,8 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`universita-aran`](../contracts/universita-aran.md) | 1 254 737 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-tecnologi-aran`](../contracts/universita-tecnologi-aran.md) | 1 254 737 | draft | 0 | 9 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | draft | 0 | 26 | 78 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 21 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 5 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
+| [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 12 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
 | [`forze-polizia-ordinamento-civile`](../contracts/forze-polizia-ordinamento-civile.md) | 133 775 | draft | 0 | 130 | 73 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-area-sanita-aran`](../contracts/dirigenza-sanitaria-area-sanita-aran.md) | 133 021 | draft | 0 | 10 | 5 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-medico-veterinaria-aran`](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | 133 021 | draft | 0 | 7 | 40 | parte firmataria o fonte ufficiale | nessuno | nessuno |

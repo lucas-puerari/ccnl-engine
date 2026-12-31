@@ -57,8 +57,8 @@
     {
       "id": "annual_leave",
       "variant": "five_day",
-      "clause": "Art. 28(2)",
-      "text": 0,
+      "clause": "Art. 30(2)",
+      "text": 2,
       "page": 39,
       "quote": "la durata\ndelle ferie è di 28 giorni lavorativi",
       "requirement_ids": [
@@ -134,8 +134,8 @@
     {
       "id": "annual_leave",
       "variant": "six_day",
-      "clause": "Art. 28(3)",
-      "text": 0,
+      "clause": "Art. 30(3)",
+      "text": 2,
       "page": 39,
       "quote": "la durata del\nperiodo di ferie è di 32 giorni",
       "requirement_ids": [
@@ -1014,9 +1014,9 @@
     {
       "id": "parental_leave",
       "variant": "hourly",
-      "clause": "Art. 35(8)",
-      "text": 0,
-      "page": 50,
+      "clause": "Art. 29(7)",
+      "text": 2,
+      "page": 38,
       "quote": "6\nore di congedo parentale sono convenzionalmente equiparate ad un giorno.",
       "requirement_ids": [
         "parental_leave_hourly"
@@ -1245,9 +1245,9 @@
     {
       "id": "sickness",
       "variant": "lifesaving",
-      "clause": "Art. 30(1)",
-      "text": 0,
-      "page": 42,
+      "clause": "Art. 28(1)",
+      "text": 2,
+      "page": 36,
       "quote": "il dipendente ha diritto all’intera retribuzione prevista dall' art. 36, comma 11 lettera a)",
       "requirement_ids": [
         "sickness_lifesaving"
@@ -1256,9 +1256,9 @@
     {
       "id": "sickness",
       "variant": "medical_visit_daily",
-      "clause": "Art. 33(6)",
-      "text": 0,
-      "page": 45,
+      "clause": "Art. 32(6)",
+      "text": 2,
+      "page": 43,
       "quote": "è sottoposto alla medesima decurtazione prevista dalla vigente\nlegislazione per i primi dieci giorni",
       "requirement_ids": [
         "sickness_medical_visit_daily"
@@ -1267,9 +1267,9 @@
     {
       "id": "sickness",
       "variant": "medical_visit_hourly",
-      "clause": "Art. 33(3)(b)",
-      "text": 0,
-      "page": 45,
+      "clause": "Art. 32(3)(b)",
+      "text": 2,
+      "page": 43,
       "quote": "non sono assoggettati alla decurtazione del trattamento economico accessorio\nprevista per le assenze per malattia nei primi 10 giorni;",
       "requirement_ids": [
         "sickness_medical_visit_hourly"
@@ -1806,8 +1806,8 @@
     {
       "id": "annual_leave",
       "variant": "termination_proration",
-      "clause": "Art. 28(7)",
-      "text": 0,
+      "clause": "Art. 30(5)",
+      "text": 2,
       "page": 40,
       "quote": "Nell'anno di assunzione o di cessazione dal servizio la durata delle ferie è",
       "requirement_ids": [
@@ -1817,7 +1817,7 @@
     {
       "id": "base_salary",
       "variant": "part_time_minimum_30pct",
-      "clause": "Art. 55(1)",
+      "clause": "Art. 54(1)",
       "text": 0,
       "page": 76,
       "quote": "La prestazione lavorativa in tempo parziale non può essere inferiore al 30% di quella",
