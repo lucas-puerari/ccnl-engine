@@ -2435,6 +2435,70 @@
         "tests/knowledge/italian_payroll_engine/absence/test_ricerca_injury_shift_text.py::test_injury_keeps_full_fixed_monthly_pay"
       ],
       "remediation": "2002 art. 18 c. 1, 2017 collection p. 68: \"spetta l’intera retribuzione\"; four injured days retain EUR 289.35 of fixed pay."
+    },
+    {
+      "id": "researcher_progression_1998",
+      "institute": "researcher_progression",
+      "variant": "agreement_1998",
+      "source": {
+        "document_id": "gu-1998-06-05-research",
+        "section": "Art. 4 cc. 6 and 9"
+      },
+      "discriminant": "Employer-approved assignment or award",
+      "rule": "ccnl/enti-ricerca-aran:researcher_progression",
+      "calculation": "researcher_progression",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_step_decision_text.py::test_researcher_approved_early_band"
+      ],
+      "remediation": "Use the approved step as recognized by the employer, reflecting a positive employer assessment and taking effect on the first day of the month when the service threshold is reached. The older tables A, B and C are not in the local text; no substitution for later tables."
+    },
+    {
+      "id": "researcher_allowance_1998",
+      "institute": "researcher_allowance",
+      "variant": "agreement_1998",
+      "source": {
+        "document_id": "gu-1998-06-05-research",
+        "section": "Art. 8 cc. 1-2"
+      },
+      "discriminant": "Employer-approved assignment or award",
+      "rule": "engine: Employment.individual_elements for decentralized award",
+      "calculation": "researcher_allowance",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_special_researcher_duty_paid_as_locally_awarded_element"
+      ],
+      "remediation": "The employer states the decentralized award as an individual monthly element with thirteen payments. The percentages of the wage bill are funding, not individual rates."
+    },
+    {
+      "id": "researcher_direction_1998",
+      "institute": "researcher_direction",
+      "variant": "agreement_1998",
+      "source": {
+        "document_id": "gu-1998-06-05-research",
+        "section": "Art. 9 cc. 2-4"
+      },
+      "discriminant": "Employer-approved assignment or award",
+      "rule": "engine: Employment.individual_elements for approved local award",
+      "calculation": "researcher_direction",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The 1998 amount is a ceiling for an employer award to a researcher or technologist directing a nationally important structure, not an automatic award. Use the actual employer-stated individual amount. Whether the old ceiling survives later bargaining is not established; no current cap is applied."
+    },
+    {
+      "id": "researcher_professional_responsibility_1998",
+      "institute": "researcher_professional_responsibility",
+      "variant": "agreement_1998",
+      "source": {
+        "document_id": "gu-1998-06-05-research",
+        "section": "Art. 10 c. 1"
+      },
+      "discriminant": "Employer-approved assignment or award",
+      "rule": "engine: Employment.individual_elements for approved local award",
+      "calculation": "researcher_professional_responsibility",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "The referred treatment is only for functions requiring professional registration. Use the award the employer states as an individual element. No national amount is stated here."
     }
   ]
 }

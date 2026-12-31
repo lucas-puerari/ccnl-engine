@@ -42,6 +42,12 @@
       "sha256": "e3e567d838c91749a194acedf737b06c676bd6fcfc39007c3d7077641fb18341",
       "version": "CCNL 2016-2018",
       "signed_on": "2018-04-19"
+    },
+    {
+      "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO",
+      "sha256": "d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea",
+      "version": "CCNL Research management, researchers and technologists, 5 March 1998",
+      "signed_on": "1998-03-05"
     }
   ],
   "institutes": [
@@ -1441,6 +1447,46 @@
       "requirement_ids": [
         "welfare_research"
       ]
+    },
+    {
+      "id": "researcher_progression",
+      "variant": "agreement_1998",
+      "clause": "Art. 4 cc. 6 and 9",
+      "text": 7,
+      "quote": "sulla base dell'accertamento positivo",
+      "requirement_ids": [
+        "researcher_progression_1998"
+      ]
+    },
+    {
+      "id": "researcher_allowance",
+      "variant": "agreement_1998",
+      "clause": "Art. 8 cc. 1-2",
+      "text": 7,
+      "quote": "corrisposta per tredici mensilita'",
+      "requirement_ids": [
+        "researcher_allowance_1998"
+      ]
+    },
+    {
+      "id": "researcher_direction",
+      "variant": "agreement_1998",
+      "clause": "Art. 9 cc. 2-4",
+      "text": 7,
+      "quote": "40.000.000 annui lordi.",
+      "requirement_ids": [
+        "researcher_direction_1998"
+      ]
+    },
+    {
+      "id": "researcher_professional_responsibility",
+      "variant": "agreement_1998",
+      "clause": "Art. 10 c. 1",
+      "text": 7,
+      "quote": "per cui e' richiesta l'iscrizione ad albi professionali.",
+      "requirement_ids": [
+        "researcher_professional_responsibility_1998"
+      ]
     }
   ],
   "exclusions": [
@@ -2342,5 +2388,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "The signed ASI CCNL of 4 August 2010 is NOT FOUND locally; its Article 9 is expressly preserved in later renewals. The article-by-article map of the surviving legacy texts is not complete."
+  "perimeter_reason": "The signed ASI CCNL of 4 August 2010 is NOT FOUND locally; its Article 9 is expressly preserved in later renewals. The article-by-article map of the surviving legacy texts is not complete. The 5 March 1998 Gazzetta text now maps researcher and technologist assessments and local awards; its historical Tables A, B and C were not in the local text and later salary tables supersede them."
 }

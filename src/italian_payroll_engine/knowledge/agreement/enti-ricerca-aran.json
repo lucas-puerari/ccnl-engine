@@ -53,6 +53,13 @@
         "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
         "pages": [],
         "published_on": "2007-11-29"
+      },
+      {
+        "document_id": "gu-1998-06-05-research",
+        "title": "CCNL Research management, researchers and technologists, 5 March 1998",
+        "kind": "gazzetta",
+        "url": "https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO",
+        "sha256": "d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea"
       }
     ],
     "extraction": {
@@ -4491,6 +4498,22 @@
             "review_id": "2026-11-10-perseo-notional-research"
           }
         }
+      },
+      {
+        "kind": "source",
+        "text": "Gazzetta Ufficiale 5 June 1998, Art. 4 cc. 6 and 9 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): \"sulla base dell'accertamento positivo\". Use the approved step as recognized by the employer, reflecting a positive employer assessment and taking effect on the first day of the month when the service threshold is reached. The older tables A, B and C are not in the local text; no substitution for later tables. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00."
+      },
+      {
+        "kind": "source",
+        "text": "Gazzetta Ufficiale 5 June 1998, Art. 8 cc. 1-2 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): \"corrisposta per tredici mensilita'\". The employer states the decentralized award as an individual monthly element with thirteen payments. The percentages of the wage bill are funding, not individual rates. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00."
+      },
+      {
+        "kind": "source",
+        "text": "Gazzetta Ufficiale 5 June 1998, Art. 9 cc. 2-4 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): \"40.000.000 annui lordi.\". The 1998 amount is a ceiling for an employer award to a researcher or technologist directing a nationally important structure, not an automatic award. Use the actual employer-stated individual amount. Whether the old ceiling survives later bargaining is not established; no current cap is applied. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00."
+      },
+      {
+        "kind": "source",
+        "text": "Gazzetta Ufficiale 5 June 1998, Art. 10 c. 1 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): \"per cui e' richiesta l'iscrizione ad albi professionali.\". The referred treatment is only for functions requiring professional registration. Use the award the employer states as an individual element. No national amount is stated here. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00."
       }
     ]
   },
@@ -4500,7 +4523,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "9c6646a02b01ab435bef7c822d4ed162a6aa0bc37ed58edb1d8d61e843f45b97",
+    "source_hash": "ac1f2cfb342f64a4b936e9e204ca251ff6e38cbf90d2092a2bc29d4adcac42b1",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
