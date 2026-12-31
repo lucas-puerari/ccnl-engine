@@ -8,7 +8,7 @@
 | **Codice CNEL** | K711 |
 | **Ultimo rinnovo** | 14 novembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 4 su 7 |
+| **Clausole con risposta** | 5 su 7 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -71,13 +71,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Retribuzione degli apprendisti | Art. 10 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Malattia | Art. 46, Malattia c. 1, p. 45 | calcolata |
     | Malattia | Art. 46, Malattia c. 2, p. 45 | calcolata |
     | Malattia | Art. 46, Norme comuni c. 1, p. 46 | calcolata |
-    | Malattia | Art. 46, Norme comuni cc. 4 e 7, p. 46 | non ancora calcolata |
+    | Malattia | Art. 46, Norme comuni cc. 4 e 7, p. 46 | calcolata |
     | Malattia | Art. 46, Norme comuni cc. 5-6, p. 46 | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 1 clausola, 1 calcolata"

@@ -10,7 +10,7 @@
 | **Lavoratori** | 34.141 |
 | **Versione delle regole** | `2025.1` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 15 su 275 |
+| **Clausole con risposta** | 16 su 275 |
 
 [← Scheda del contratto](../metalmeccanico-confimi-pmi.md)
 

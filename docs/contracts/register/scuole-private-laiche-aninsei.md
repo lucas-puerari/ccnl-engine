@@ -10,7 +10,7 @@
 | **Lavoratori** | 63.999 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 26 su 131 |
+| **Clausole con risposta** | 27 su 131 |
 
 [← Scheda del contratto](../scuole-private-laiche-aninsei.md)
 

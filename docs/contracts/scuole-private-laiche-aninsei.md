@@ -8,7 +8,7 @@
 | **Codice CNEL** | T231 |
 | **Ultimo rinnovo** | 15 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 26 su 131 |
+| **Clausole con risposta** | 27 su 131 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -141,12 +141,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Parte II, Art. 55 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
     | Riposo compensativo | Parte II, Art. 34 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro (2 clausole) | Parte II, Art. 44 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
     | Malattia (2 clausole) | Parte II, Art. 42 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
-    | Malattia | Parte II, Art. 43 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Malattia | Parte II, Art. 43 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

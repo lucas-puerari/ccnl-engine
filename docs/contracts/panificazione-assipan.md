@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 26 febbraio 2025 |
 | **Scadenza** | 31 dicembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 8 su 72 |
+| **Clausole con risposta** | 10 su 72 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -126,7 +126,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 21 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 7 bis | non ancora calcolata |
 
-??? note "Malattia e infortunio: 12 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 44-45 | calcolata, lettura da confermare |
@@ -137,7 +137,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 46 | calcolata |
     | Malattia | Art. 46 | calcolata, lettura da confermare |
     | Malattia | Art. 46 | non ancora calcolata |
-    | Malattia (3 clausole) | Art. 47 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 47 | calcolata |
+    | Malattia | Art. 47 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
