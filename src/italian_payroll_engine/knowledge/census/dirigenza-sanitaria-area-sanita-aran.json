@@ -11,11 +11,13 @@
         "section": "Art. 21(3)"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:additional_services",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[7]",
       "calculation": "additional_services",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[additional-hours-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price approved non-guard additional service at EUR 80 per hour, keeping a higher approved regional rate separate."
     },
     {
       "id": "additional_services_night_guard",
@@ -26,11 +28,13 @@
         "section": "Art. 21(6)(d)"
       },
       "discriminant": "night_guard",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:additional_services",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[6]",
       "calculation": "additional_services",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[additional-guard-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay EUR 640 per approved additional night turn rather than the ordinary guard rate or an hourly total."
     },
     {
       "id": "annual_leave_first_three_years",
@@ -402,11 +406,13 @@
         "section": "Art. 29(5)"
       },
       "discriminant": "emergency_room",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:guard_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[4]",
       "calculation": "guard_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[emergency-guard-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Classify a qualifying in-hours emergency guard separately to pay EUR 120 in place of EUR 100."
     },
     {
       "id": "guard_allowance_night_or_holiday",
@@ -417,11 +423,13 @@
         "section": "Art. 29(5)"
       },
       "discriminant": "night_or_holiday",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:guard_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[2]",
       "calculation": "guard_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[ordinary-guard-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price each ordinary in-hours night or holiday guard at EUR 100, inclusive of the ordinary night and holiday supplements."
     },
     {
       "id": "health_specificity_nonmedical",
@@ -466,11 +474,13 @@
         "section": "Art. 19(1-2)"
       },
       "discriminant": "inspector",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:judicial_police_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[29]",
       "calculation": "judicial_police_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_monthly_working_condition_allowance[roles2-IND_POLIZIA_GIUDIZIARIA-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay an eligible inspector EUR 1,239.48 over twelve instalments, stopping in the month after eligibility ends."
     },
     {
       "id": "medical_visits_hourly",
@@ -511,11 +521,13 @@
         "section": "Art. 77(1)"
       },
       "discriminant": "hourly",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[0].rate.periods[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[0]",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[ordinary-night-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay EUR 2.74 for each ordinary hour from 22:00 to 06:00 outside the separately priced guard turn."
     },
     {
       "id": "on_call_hourly",
@@ -526,11 +538,14 @@
         "section": "Art. 30(7)"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:on_call",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.standby_rules",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[short-standby-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[full-standby-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price authorised standby at EUR 2 per hour, EUR 8 for four hours and EUR 24 for twelve; do not treat actual calls as standby."
     },
     {
       "id": "overtime_agile_work_zero",
@@ -556,13 +571,13 @@
         "section": "Art. 8(3)"
       },
       "discriminant": "day",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.overtime_bands[0]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day4-weekday-30.72]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[overtime-day-dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Price three paid daytime overtime hours at EUR 30.72 each from March 2026."
     },
     {
       "id": "overtime_night_holiday",
@@ -573,13 +588,13 @@
         "section": "Art. 8(3)"
       },
       "discriminant": "night_holiday",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.overtime_bands[2]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day7-night_holiday-40.07]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[overtime-night-holiday-dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Pay EUR 40.07 per overtime hour that is both night and festive rather than adding the two premiums."
     },
     {
       "id": "overtime_night_or_holiday",
@@ -590,14 +605,14 @@
         "section": "Art. 8(3)"
       },
       "discriminant": "night_or_holiday",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.overtime_bands[1]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day5-night-34.73]",
-        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day6-holiday-34.73]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[overtime-night-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[overtime-holiday-dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Pay the shared EUR 34.73 hourly rate for either night-only or holiday-only overtime."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1001,11 +1016,13 @@
         "section": "Art. 78(2)"
       },
       "discriminant": "permanently_exposed",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:radiology_risk",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[31]",
       "calculation": "radiology_risk",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_monthly_working_condition_allowance[roles1-IND_RISCHIO_RADIOLOGICO_ESPOSTO-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Book EUR 103.29 per month while permanent exposure is certified, without requiring the specialist title."
     },
     {
       "id": "radiology_risk_physicists",
@@ -1016,11 +1033,13 @@
         "section": "Art. 78(1)"
       },
       "discriminant": "physicists",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:radiology_risk",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[30]",
       "calculation": "radiology_risk",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_monthly_working_condition_allowance[roles0-IND_RISCHIO_RADIOLOGICO_SPECIALISTA-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay the EUR 103.29 monthly radiology allowance once to qualifying specialists even if they also meet the exposure criterion."
     },
     {
       "id": "rehabilitation_leave_paid_two_hours",
@@ -1256,11 +1275,13 @@
         "section": "Art. 77(2)"
       },
       "discriminant": "festive_hour",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[1].rate.periods[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[1]",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle pays the €2.55 national festive-hour base; test the CCNL-specific holiday event and confirm any employer increment separately."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[ordinary-holiday-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price each ordinary festive hour at the national EUR 2.55 rate, apart from any local increase."
     },
     {
       "id": "supplementary_work_part_time_fifteen_percent",

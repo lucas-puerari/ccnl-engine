@@ -2169,6 +2169,297 @@
             "note": "With month-level experience the overlap at the 15-year transition pays the higher rate from the 180-month band. The monthly increase is EUR 749.98."
           },
           "part_time_proportionable": false
+        },
+        {
+          "code": "IND_POLIZIA_GIUDIZIARIA",
+          "description": "Indennità di polizia giudiziaria",
+          "role": "ufficiale_polizia_giudiziaria",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2020-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2020-01-01",
+                "valid_until": "2024-02-01",
+                "value": "80.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "125",
+                    "section": "Art. 100(3)",
+                    "quote": "80,00 mensili"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2020-01-01"
+                  },
+                  "transformation": "Pay EUR 80 monthly, for twelve payments, from the month after the 2019 agreement."
+                }
+              },
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "103.29",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-area-sanita-2022-2024",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "26",
+                    "section": "Art. 19(2), (4-5)",
+                    "quote": "L’indennità di cui al comma 1 è stabilita in € 1.239,48 annui."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-02-01"
+                  },
+                  "transformation": "Divide by twelve. Keep the inspector role through the last month of eligible duties; omit starting the following month."
+                }
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "accessory_pay": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "26",
+              "section": "Art. 19(2), (4-5)",
+              "quote": "L’indennità di cui al comma 1 è stabilita in € 1.239,48 annui."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-02-01"
+            },
+            "transformation": "Divide by twelve. Keep the inspector role through the last month of eligible duties; omit starting the following month."
+          }
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO_SPECIALISTA",
+          "description": "Indennità professionale specifica di rischio radiologico",
+          "role": "specialista_radiologico",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2019-12-20",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2019-12-20",
+                "valid_until": "2024-01-24",
+                "value": "103.29",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "124",
+                    "section": "Art. 99(1-2)",
+                    "quote": "€ 103,29 lorde per 12 mensilità"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-20"
+                  },
+                  "transformation": "One monthly allowance per worker; no concurrent payment for both specialist and exposure eligibility."
+                }
+              },
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "103.29",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "113",
+                    "section": "Art. 78(1-2)",
+                    "quote": "€ 103,29 lorde per 12 mensilità"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-24"
+                  },
+                  "transformation": "One allowance while qualified or permanently exposed; choose the specialist line when both apply."
+                }
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "accessory_pay": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "113",
+              "section": "Art. 78(1-2)",
+              "quote": "€ 103,29 lorde per 12 mensilità"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "One allowance while qualified or permanently exposed; choose the specialist line when both apply."
+          }
+        },
+        {
+          "code": "IND_RISCHIO_RADIOLOGICO_ESPOSTO",
+          "description": "Indennità di rischio radiologico",
+          "role": "esposizione_radiologica_permanente",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2019-12-20",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2019-12-20",
+                "valid_until": "2024-01-24",
+                "value": "103.29",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "124",
+                    "section": "Art. 99(1-2)",
+                    "quote": "€ 103,29 lorde per 12 mensilità"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-20"
+                  },
+                  "transformation": "One monthly allowance per worker; no concurrent payment for both specialist and exposure eligibility."
+                }
+              },
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "value": "103.29",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "113",
+                    "section": "Art. 78(1-2)",
+                    "quote": "€ 103,29 lorde per 12 mensilità"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-24"
+                  },
+                  "transformation": "One allowance while qualified or permanently exposed; choose the specialist line when both apply."
+                }
+              }
+            ]
+          },
+          "months_per_year": 12,
+          "tfr_relevant": false,
+          "accessory_pay": true,
+          "excluded_roles": [
+            "specialista_radiologico"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "113",
+              "section": "Art. 78(1-2)",
+              "quote": "€ 103,29 lorde per 12 mensilità"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-24"
+            },
+            "transformation": "One allowance while qualified or permanently exposed; choose the specialist line when both apply."
+          }
         }
       ],
       "provenance": {
@@ -2265,6 +2556,10 @@
       {
         "kind": "info",
         "text": "SPECIFICITA SANITARIA: EUR 1,381.49 a year including the 13th (106.27 a month) from 1 January 2022 (CCNL 23.1.2024 art. 66, PDF p. 101), EUR 1,614.46 (124.19) from 1 January 2025 (CCNL 27.2.2026 art. 15 c. 3, PDF p. 23)."
+      },
+      {
+        "kind": "info",
+        "text": "State only authorised turns. ShiftWorkEvent.service ordinary_guard or emergency_guard prices guards within working hours; do not enter Art. 77 ordinary supplements for the same turn. additional_guard is a distinct authorised night turn. additional_service takes actual hours, not the guard count; a locally authorised total can be entered instead of the national hourly rate. State appropriate radiology or judicial-police role eligibility; the worker does not receive two radiology allowances."
       }
     ]
   },
@@ -2274,7 +2569,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "119f0fd911ef2c8a48715bf3d20a931a8789edb4ed21d775b35d4e6ff7693ccd",
+    "source_hash": "d908d2b39f83d6bb0a7c689e01081e0ed5017f9d51a10ed9804a0cd44a31a798",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2603,6 +2898,34 @@
           "rate": {
             "periods": [
               {
+                "valid_from": "2019-12-20",
+                "valid_until": "2024-01-24",
+                "value": "2.74",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "124",
+                    "section": "Art. 98(1)",
+                    "quote": "€ 2,74 lordi per ogni ora di servizio"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-20"
+                  },
+                  "transformation": "EUR 2.74 for each ordinary night hour before Art. 77 replaced this clause."
+                }
+              },
+              {
                 "valid_from": "2024-01-24",
                 "valid_until": null,
                 "value": "2.74"
@@ -2679,6 +3002,502 @@
             }
           },
           "fixed_per_hour": true
+        },
+        {
+          "code": "GUARD",
+          "description": "Guardia notturna o festiva in orario",
+          "work": "night_shift",
+          "service": "ordinary_guard",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "100.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "per_shift": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "52",
+              "section": "Art. 29(5)(a)",
+              "quote": "in € 100,00 per ogni turno di guardia notturno e/o festivo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-02-01"
+            },
+            "transformation": "One eligible in-schedule night or holiday guard turn, inclusive of the Art. 77 allowances."
+          }
+        },
+        {
+          "code": "GUARD_FESTIVO",
+          "description": "Guardia notturna o festiva in orario",
+          "work": "day_shift",
+          "service": "ordinary_guard",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "100.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "per_shift": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "52",
+              "section": "Art. 29(5)(a)",
+              "quote": "in € 100,00 per ogni turno di guardia notturno e/o festivo;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-02-01"
+            },
+            "transformation": "One eligible in-schedule night or holiday guard turn, inclusive of the Art. 77 allowances."
+          }
+        },
+        {
+          "code": "ER_GUARD",
+          "description": "Guardia in orario nei servizi di pronto soccorso",
+          "work": "night_shift",
+          "service": "emergency_guard",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "120.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "per_shift": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "52",
+              "section": "Art. 29(5)(a)",
+              "quote": "in € 120,00 per i medesimi turni nei servizi di pronto soccorso."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-02-01"
+            },
+            "transformation": "One eligible in-schedule night or holiday guard turn, inclusive of the Art. 77 allowances."
+          }
+        },
+        {
+          "code": "ER_GUARD_FESTIVO",
+          "description": "Guardia in orario nei servizi di pronto soccorso",
+          "work": "day_shift",
+          "service": "emergency_guard",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-02-01",
+                "valid_until": null,
+                "value": "120.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "per_shift": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "52",
+              "section": "Art. 29(5)(a)",
+              "quote": "in € 120,00 per i medesimi turni nei servizi di pronto soccorso."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-02-01"
+            },
+            "transformation": "One eligible in-schedule night or holiday guard turn, inclusive of the Art. 77 allowances."
+          }
+        },
+        {
+          "code": "ADDITIONAL_GUARD",
+          "description": "Guardia notturna aggiuntiva autorizzata",
+          "work": "night_shift",
+          "service": "additional_guard",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-20",
+                "valid_until": "2024-01-24",
+                "value": "480.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "144",
+                    "section": "Art. 115(2 bis)(d)",
+                    "quote": "la tariffa per ogni turno di guardia notturna è fissata in € 480,00 lordi."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-20"
+                  },
+                  "transformation": "One authorised additional night guard, separate from ordinary guard service."
+                }
+              },
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": "2026-02-28",
+                "value": "640.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "131",
+                    "section": "Art. 89(6)(d)",
+                    "quote": "la tariffa per ogni turno di guardia notturna è fissata in 640 euro lordi"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-24"
+                  },
+                  "transformation": "This per-turn rate supersedes the earlier EUR 480.00."
+                }
+              },
+              {
+                "valid_from": "2026-02-28",
+                "valid_until": null,
+                "value": "640.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "per_shift": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "30",
+              "section": "Art. 21(6)(d)",
+              "quote": "la tariffa per ogni turno di guardia notturna è fissata in 640 euro lordi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-28"
+            },
+            "transformation": "State already approved night turns only: the 12% limit applies to employer-wide scheduling, not each employee."
+          }
+        },
+        {
+          "code": "ADDITIONAL_SERVICE_DAY",
+          "description": "Prestazioni aggiuntive orarie autorizzate",
+          "work": "day_shift",
+          "service": "additional_service",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": "2026-02-28",
+                "value": "80.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "130",
+                    "section": "Art. 89(3)",
+                    "quote": "pari a 80 euro lordi omnicomprensivi"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-24"
+                  },
+                  "transformation": "Pay each actual hour of the authorised additional service."
+                }
+              },
+              {
+                "valid_from": "2026-02-28",
+                "valid_until": null,
+                "value": "80.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "29",
+              "section": "Art. 21(3)",
+              "quote": "pari a 80 euro lordi omnicomprensivi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-28"
+            },
+            "transformation": "Default national hourly amount. Page 30 permits a regionally approved rate up to EUR 100, which adds up to EUR 20 per hour; state the approved total explicitly for the variant."
+          }
+        },
+        {
+          "code": "ADDITIONAL_SERVICE_NIGHT",
+          "description": "Prestazioni aggiuntive orarie autorizzate",
+          "work": "night_shift",
+          "service": "additional_service",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": "2026-02-28",
+                "value": "80.00",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "130",
+                    "section": "Art. 89(3)",
+                    "quote": "pari a 80 euro lordi omnicomprensivi"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2024-01-24"
+                  },
+                  "transformation": "Pay each actual hour of the authorised additional service."
+                }
+              },
+              {
+                "valid_from": "2026-02-28",
+                "valid_until": null,
+                "value": "80.00"
+              }
+            ]
+          },
+          "hours_paid_apart": false,
+          "ordinary_tax": true,
+          "tfr": "excluded",
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "29",
+              "section": "Art. 21(3)",
+              "quote": "pari a 80 euro lordi omnicomprensivi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2026-02-28"
+            },
+            "transformation": "Default national hourly amount. Page 30 permits a regionally approved rate up to EUR 100, which adds up to EUR 20 per hour; state the approved total explicitly for the variant."
+          }
+        },
+        {
+          "code": "HOLIDAY_OVER_HALF",
+          "description": "Indennità festiva a turno prima del 2024",
+          "work": "holiday",
+          "service": "over_half_shift",
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-20",
+                "valid_until": "2024-01-24",
+                "value": "17.82"
+              },
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2016-2018",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+              },
+              "page": "124",
+              "section": "Art. 98(2)",
+              "quote": "17,82 lordi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2019-12-20"
+            },
+            "transformation": "Use when work exceeded half the scheduled shift. Submit one eligible turn per worker per holiday."
+          }
+        },
+        {
+          "code": "HOLIDAY_HALF",
+          "description": "Indennità festiva a turno prima del 2024",
+          "work": "holiday",
+          "service": "half_shift",
+          "per_shift": true,
+          "hours_paid_apart": false,
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-12-20",
+                "valid_until": "2024-01-24",
+                "value": "8.91"
+              },
+              {
+                "valid_from": "2024-01-24",
+                "valid_until": null,
+                "gap_kind": "not_applicable"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2016-2018",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+              },
+              "page": "124",
+              "section": "Art. 98(2)",
+              "quote": "8,91 lordi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2019-12-20"
+            },
+            "transformation": "Use for service at most half the scheduled shift and at least two hours. Submit one eligible turn per worker per holiday."
+          }
         }
       ],
       "hourly_base_provenance": {
@@ -3391,6 +4210,43 @@
           }
         }
       ]
+    },
+    "standby_rules": {
+      "minimum_turn_hours": "4",
+      "turn_hours": "12",
+      "turn_rate": {
+        "periods": [
+          {
+            "valid_from": "2024-01-24",
+            "valid_until": null,
+            "value": "24.00"
+          }
+        ]
+      },
+      "in_tfr_base": false,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "aran-area-sanita-2019-2021",
+            "kind": "amministrazione",
+            "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+            "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+          },
+          "page": "54",
+          "section": "Art. 30(6-7)",
+          "quote": "La pronta disponibilità dà diritto ad una indennità oraria di euro 2,00 lorde,"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T04:34:59+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2024-01-24"
+        },
+        "transformation": "EUR 2 per hour for a 4-to-12-hour turn, EUR 24 at 12 hours. Declare eligible scheduled turns only. Called work is separate overtime or compensatory rest. Any integrative higher rate is not a national default."
+      }
     }
   },
   "verification": {
