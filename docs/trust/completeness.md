@@ -41,7 +41,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [cooperative-sociali](../contracts/register/cooperative-sociali.md#prove) | ai_verified | 117/117 | 0 | 0 | 3 |
 | [multiservizi-anip](../contracts/register/multiservizi-anip.md#prove) | draft | 78/81 | 3 requisiti, 3 esame | 2 | 3 |
 | [multiservizi-cooperative-confapi](../contracts/register/multiservizi-cooperative-confapi.md#prove) | ai_verified | 78/78 | 0 | 0 | 4 |
-| [edilizia-ance](../contracts/register/edilizia-ance.md#prove) | ai_verified | 302/302 | 0 | 0 | 4 |
+| [edilizia-ance](../contracts/register/edilizia-ance.md#prove) | ai_verified | 302/302 | 0 | 0 | 3 |
 | [edilizia-ance-impiegati](../contracts/register/edilizia-ance-impiegati.md#prove) | ai_verified | 89/89 | 0 | 0 | 3 |
 | [studi-professionali-confprofessioni](../contracts/register/studi-professionali-confprofessioni.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
 | [bancari-abi](../contracts/register/bancari-abi.md#prove) | draft | 270/271 | 1 requisiti, 1 esame | 0 | 4 |

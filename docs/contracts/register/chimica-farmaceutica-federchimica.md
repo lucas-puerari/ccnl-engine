@@ -592,7 +592,7 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
 
     **Quando:** si applica `base_salary`; tipo di calcolo: fourteenth.
 
-    **Come si risolve:** Implement the fourteenth month for Lubrificanti/GPL only, then verify its source and payment date.
+    **Come si risolve:** The engine pays a fourteenth month for the lubricants and LPG subsector only.
 
 !!! note "chimica-farmaceutica-federchimica/rol_shift_workers · leave · effetto sugli importi: yes · resolved"
     LEAVE, ROL AND EX FESTIVITA (art. 12, PDF p. 56): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; neither ROL nor ex festività hours for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose 28.5 rest days of art. 8 B 3 hold both and are placed by the company agreement. Abrasivi (p. 214): 64 hours and 4 days; the 3x5 and 3x6 have no 8 hours more but the same two rest days for the night shift (16 hours in the ex festività bucket; rules of the sub-sector). Lubrificanti e GPL (pp. 58 and 263): 72 hours for the 3x5 and 3x6 and no further days, ferie of 20, 23 and 27 days, for every level (rules of the sub-sector). The shift pattern is Employment.roles, a fact of the worker.

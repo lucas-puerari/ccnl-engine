@@ -972,11 +972,11 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "logistica-trasporto-confetra/holiday_during_injury · sickness · effetto sugli importi: yes · resolved"
-    Art. 71(5) tops up letter (b) and (c) holidays in reduced paid sickness or injury for eligible legacy-section employers when EmployerProfile.legacy_section_applicable is true; an unknown fact blocks the target. The separate art. 60 coincident-holiday quota is calculated for national letter (b) holidays; the local patron holiday and any locally substituted day are not calendared.
+    Art. 71(5) tops up letter (b) and (c) holidays in reduced paid sickness or injury for eligible legacy-section employers when EmployerProfile.legacy_section_applicable is true; an unknown fact blocks the target. The separate art. 60 coincident-holiday quota is calculated for national letter (b) holidays; the holiday rules read the local patron day from EmployerProfile.patron_saint_day.
 
     **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Come si risolve:** Resolved: art. 71(5) injury holidays reach full actual daily pay for eligible legacy-section employers; the national coincident-holiday quota is calculated separately; local patron holidays remain outside the calendar.
+    **Come si risolve:** Eligible legacy-section injury holidays reach full actual daily pay. The coincident holiday quota is separate and uses the stated local patron day where covered.
 
 !!! note "logistica-trasporto-confetra/edr_2021_in_daily_base · absence · effetto sugli importi: unknown · resolved"
     EDR: the EDR of EUR 10.33/month (agreement 26 Jan 2001) is conglobated into the minimum pay tables (Art. 61 note). The EDR of art. 60 c. 8 (workers in service on 26 January 2011; art. 71 c. 6 sets half of it for the firms of Sezione seconda, EmployerProfile.legacy_section_applicable true) and the EDR of the agreement of 18 May 2021 (13 mensilità, no effect on other institutes) are paid as allowances; The 2021 EDR 'non avrà incidenza su alcun istituto contrattuale' (renewal of 18 May 2021, CNEL deposit, PDF p. 3, scanned, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/136045, sha256 0462ec99c68e13a4444203cfafba20142016ba20175c443fae43ccdeeb9feb39): absence_relevant false keeps it out of the daily quota of absences and sickness.

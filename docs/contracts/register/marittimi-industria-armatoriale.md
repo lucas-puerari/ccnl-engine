@@ -32,8 +32,8 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | una_tantum |
+| **Calcolo di base** | ✅ |
+| **Limiti di questo contratto** | — |
 
 Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
@@ -193,7 +193,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! warning "marittimi-industria-armatoriale/una_tantum_2024_2025 · una_tantum · effetto sugli importi: yes · open"
+!!! note "marittimi-industria-armatoriale/una_tantum_2024_2025 · una_tantum · effetto sugli importi: no · open"
     UNA TANTUM: backpay EUR 200 paid in July 2024 and EUR 180 in January 2025, uniform for all levels. Not encoded as a una tantum of the agreement: the runs of those months are outside the years the bundle computes (contribution tables from 2026), so the limitation applies to them only.
 
     **Quando:** si applica `una_tantum`; dal 2024-07-01; prima del 2025-02-01.
