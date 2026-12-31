@@ -13,7 +13,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.insured.injury_pay import injury_pay
+from italian_payroll_engine.absence.insured.injury.services import injury_pay
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:

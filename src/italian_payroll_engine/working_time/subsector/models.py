@@ -13,7 +13,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.models import AbsenceRules
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
 from italian_payroll_engine.compensation.accrual_rule.models import (

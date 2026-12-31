@@ -19,11 +19,11 @@ from italian_payroll_engine.event.standard.handlers import _standard_event_gross
 from italian_payroll_engine.events import AbsenceEvent, HolidayWorkEvent, OvertimeEvent
 from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.category.services import resolve_worked_event
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.overtime.policies import CCNLOvertimeBands
 from italian_payroll_engine.working_time.tfr.policies import in_tfr_terms
 from italian_payroll_engine.working_time.tfr.rules import TfrShare
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 _DAY = date(2026, 6, 2)
 _CCNL = load_ccnl("metalmeccanico-confapi")

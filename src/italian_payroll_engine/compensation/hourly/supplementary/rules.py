@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.compensation.hourly.base import percentage_base
 from italian_payroll_engine.event.facade import OvertimeEvent
 from italian_payroll_engine.pay_item.rounding.policies import money
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

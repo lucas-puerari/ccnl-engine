@@ -18,9 +18,9 @@ from italian_payroll_engine.working_time.overlap import rules as overlap
 from italian_payroll_engine.working_time.overtime.day.rules import DailyCount
 from italian_payroll_engine.working_time.overtime.elastic.models import ElasticAllowance
 from italian_payroll_engine.working_time.overtime.limit.models import AnnualLimits
-from italian_payroll_engine.working_time.overtime.multiweek import MultiweekExcess
-from italian_payroll_engine.working_time.overtime.quota import OvertimeExemptQuota
-from italian_payroll_engine.working_time.overtime.supplementary import (
+from italian_payroll_engine.working_time.overtime.multiweek.rules import MultiweekExcess
+from italian_payroll_engine.working_time.overtime.quota.rules import OvertimeExemptQuota
+from italian_payroll_engine.working_time.overtime.supplementary.rules import (
     SupplementaryExcess,
 )
 from italian_payroll_engine.working_time.supplement.models import (
@@ -29,7 +29,10 @@ from italian_payroll_engine.working_time.supplement.models import (
     SupplementBand,
 )
 from italian_payroll_engine.working_time.tfr.models import SupplementTfr
-from italian_payroll_engine.working_time.week.divisor import WeekDivisor, overlapping
+from italian_payroll_engine.working_time.week.divisor.rules import (
+    WeekDivisor,
+    overlapping,
+)
 from italian_payroll_engine.working_time.week.normal.models import NormalWeek
 from italian_payroll_engine.working_time.week.role.models import RoleWeek
 

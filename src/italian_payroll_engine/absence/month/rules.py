@@ -70,7 +70,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.compensation.proration.rules import payable_days
 from italian_payroll_engine.pay_item.rounding.policies import money
-from italian_payroll_engine.working_time.hourly.components import in_kind
+from italian_payroll_engine.working_time.hourly.components.rules import in_kind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

@@ -26,7 +26,6 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 from italian_payroll_engine.working_time.models import WorkKind
 from italian_payroll_engine.working_time.overtime.band.rules import rate_on
 from italian_payroll_engine.working_time.overtime.day.rules import (
@@ -36,6 +35,7 @@ from italian_payroll_engine.working_time.overtime.day.rules import (
 from italian_payroll_engine.working_time.overtime.week.rules import (
     earlier_hours_unknown,
 )
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import OvertimeEvent

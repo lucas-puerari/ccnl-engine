@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine.absence.insured.injury_models import (
+from italian_payroll_engine.absence.insured.injury.models import (
     InjuryIntegrationBand,
     InjuryRules,
 )

@@ -38,7 +38,7 @@ from italian_payroll_engine.variable_pay.travel.rules import (
 )
 from italian_payroll_engine.variable_pay.travel.trip.rules import trip_overtime
 from italian_payroll_engine.working_time.travel.mission.rules import mission_daily
-from italian_payroll_engine.working_time.travel.quotas import (
+from italian_payroll_engine.working_time.travel.rules import (
     band_hours,
     band_series,
     fixed_amount,

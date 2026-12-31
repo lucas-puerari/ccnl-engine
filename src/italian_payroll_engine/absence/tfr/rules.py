@@ -19,7 +19,7 @@ from italian_payroll_engine.severance.public.base.rules import (
     tfr_only_codes,
     tfr_only_pay,
 )
-from italian_payroll_engine.working_time.hourly.components import in_kind
+from italian_payroll_engine.working_time.hourly.components.rules import in_kind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.inputs import AbsenceEvent

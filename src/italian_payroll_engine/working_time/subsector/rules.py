@@ -22,7 +22,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.compensation.ladder.rules import levels_for
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.working_time.overlap import rules as overlap
-from italian_payroll_engine.working_time.subsector.bands import (
+from italian_payroll_engine.working_time.subsector.bands.rules import (
     band_applies,
     stated_subsector,
 )

@@ -28,7 +28,7 @@ from italian_payroll_engine.events import (
     OvertimeEvent,
     OvertimeKind,
 )
-from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from italian_payroll_engine.working_time.types import HolidayWorkKind
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,

@@ -1168,9 +1168,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_parental_text.py::test_the_parental_leave_reduces_neither_extra_month_nor_leave",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
       ],
       "remediation": "Recheck the linked test against art. 202 when the text changes"
     },
@@ -2551,8 +2551,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[False-expected0]",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[True-expected1]",
-        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
-        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date",
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_no_top_up_after_the_180th_day",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_ratei_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_ratei_text.py::test_no_rateo_after_the_180th_day[whole-year]"

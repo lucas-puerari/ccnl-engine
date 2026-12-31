@@ -31,7 +31,7 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
     WorkPattern,
 )
-from tests.mutation.italian_payroll_engine.working_time.overtime.test_supplementary import (  # noqa: E501
+from tests.mutation.italian_payroll_engine.working_time.overtime.supplementary.test_supplementary import (  # noqa: E501
     _pay,
     _run,
 )

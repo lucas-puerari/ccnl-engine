@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
-    from italian_payroll_engine.absence.insured.injury_models import (
+    from italian_payroll_engine.absence.insured.injury.models import (
         InjuryExtraMonthBand,
         InjuryRules,
     )

@@ -352,8 +352,8 @@
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_closed-U_NIGHT_2-amount1-None]",
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_closed_beyond_8-U_NIGHT_3-amount2-hours_amount2]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_closed-U_NIGHT_2-amount1-None]",
+        "tests/mutation/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_closed_beyond_8-U_NIGHT_3-amount2-hours_amount2]"
       ],
       "remediation": "working_time/supplement; test both first-eight and beyond-eight bases (existing collected test only checks closed first eight and beyond eight with the same hourly base)."
     },
@@ -400,7 +400,7 @@
       "calculation": "night_work",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/supplement/test_service_bands.py::test_the_service_chooses_the_band[doors_open-U_NIGHT_0-amount0-None]"
+        "tests/mutation/italian_payroll_engine/working_time/supplement/bands/test_service_bands.py::test_the_service_chooses_the_band[doors_open-U_NIGHT_0-amount0-None]"
       ],
       "remediation": "working_time/supplement; test first eight and beyond eight hours with separate normal/factual hourly bases."
     },

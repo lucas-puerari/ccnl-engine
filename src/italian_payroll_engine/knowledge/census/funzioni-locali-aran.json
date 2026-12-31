@@ -1727,11 +1727,11 @@
         "section": "Art. 25(1-2)"
       },
       "discriminant": "rotating",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands.py; test the monthly rotation eligibility of Art. 25(2)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands/rules.py; test the monthly rotation eligibility of Art. 25(2)",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for shift_work/rotating; 10/30/50% shift bands read by working_time/supplement/bands.py; test the monthly rotation eligibility of Art. 25(2). Verify the complete text conditions, not just the stored rate."
+      "remediation": "Collect an exact funzioni-locali-aran pytest node for shift_work/rotating; 10/30/50% shift bands read by working_time/supplement/bands/rules.py; test the monthly rotation eligibility of Art. 25(2). Verify the complete text conditions, not just the stored rate."
     },
     {
       "id": "sickness_final_six_months",
@@ -1962,7 +1962,7 @@
       },
       "discriminant": "ordinary",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_HOLIDAY_1",
-      "calculation": "Ordinary holiday work: bundle rate 20%; engine working_time/supplement/bands.py reads supplement bands.",
+      "calculation": "Ordinary holiday work: bundle rate 20%; engine working_time/supplement/bands/rules.py reads supplement bands.",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact ordinary-holiday 20% pytest node and check eligibility and hourly base."
@@ -1977,7 +1977,7 @@
       },
       "discriminant": "rest_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_REST_DAY_3",
-      "calculation": "Rest-day work: bundle additional rate 50%; engine working_time/supplement/bands.py reads supplement bands.",
+      "calculation": "Rest-day work: bundle additional rate 50%; engine working_time/supplement/bands/rules.py reads supplement bands.",
       "state": "unverified",
       "scenarios": [],
       "remediation": "Collect an exact rest-day 50% pytest node; check rest eligibility and compensatory rest separately."

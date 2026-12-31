@@ -11,13 +11,13 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.event.facade import OvertimeEvent, ShiftWorkEvent
 from italian_payroll_engine.pay_item.rounding.policies import money
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
 from italian_payroll_engine.working_time.handlers import _handle_standard
 from italian_payroll_engine.working_time.supplement.policies import (
     SupplementPay,
     supplement_decision,
 )
 from italian_payroll_engine.working_time.tfr.rules import TfrShare, tfr_share
+from italian_payroll_engine.working_time.types import ShiftKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx

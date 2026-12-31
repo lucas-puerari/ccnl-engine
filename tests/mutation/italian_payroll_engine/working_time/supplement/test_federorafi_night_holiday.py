@@ -14,8 +14,8 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
 from italian_payroll_engine.working_time.inputs import HolidayWorkEvent, NightShiftEvent
+from italian_payroll_engine.working_time.types import HolidayWorkKind
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 _DAY = date(2026, 3, 10)

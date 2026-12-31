@@ -13,7 +13,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 _CLAUSE = RuleProvenance(status=ProvenanceStatus.ASSUMED)
 

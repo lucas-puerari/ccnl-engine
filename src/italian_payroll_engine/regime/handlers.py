@@ -31,7 +31,7 @@ from italian_payroll_engine.regime.nurse.rules import NURSE_OVERTIME
 from italian_payroll_engine.regime.requirement.rules import (
     PRIVATE_NURSE_OVERTIME_UNKNOWN,
 )
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount

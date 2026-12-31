@@ -19,7 +19,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.pay_item.rounding.policies import money
-from italian_payroll_engine.working_time.hourly.components import in_kind
+from italian_payroll_engine.working_time.hourly.components.rules import in_kind
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:

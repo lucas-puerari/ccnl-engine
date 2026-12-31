@@ -6,7 +6,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.working_time.hourly.validators import Unstated
-from italian_payroll_engine.working_time.supplement.bands import band_for
+from italian_payroll_engine.working_time.supplement.bands.rules import band_for
 from italian_payroll_engine.working_time.supplement.policies import work_of
 
 if TYPE_CHECKING:

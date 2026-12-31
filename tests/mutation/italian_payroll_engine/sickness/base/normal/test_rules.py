@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.insured.maternity_base import maternity_offset
+from italian_payroll_engine.absence.insured.maternity.base.rules import maternity_offset
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.agreement.validity.rules import TimeSeries

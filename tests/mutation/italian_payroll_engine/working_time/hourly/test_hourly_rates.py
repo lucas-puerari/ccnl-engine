@@ -14,8 +14,10 @@ from italian_payroll_engine.compensation.element.indemnity import hourly_month
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
-from italian_payroll_engine.working_time.hourly.base import HourlyBase
-from italian_payroll_engine.working_time.hourly.components import with_hourly_rates
+from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
+from italian_payroll_engine.working_time.hourly.components.rules import (
+    with_hourly_rates,
+)
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 

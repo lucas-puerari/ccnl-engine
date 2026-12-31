@@ -13,7 +13,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
-from italian_payroll_engine.working_time.hourly.components import holds_hour_only
+from italian_payroll_engine.working_time.hourly.components.rules import holds_hour_only
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
