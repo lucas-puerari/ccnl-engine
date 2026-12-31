@@ -193,8 +193,8 @@ def with_sickness_variant(
 
     The leave rules of the worker's level in ``leave_rules_by_level``, else
     of the category in ``leave_rules_by_category``, replace ``leave_rules``;
-    the injury rules of the level in ``injury_rules_by_level``, else of the
-    category in ``injury_rules_by_category``, those of ``insured_absence``;
+    the injury rules specific to an apprentice, level, or category, in that
+    order, replace those of ``insured_absence``;
     ``absence_rules_by_category`` those of the absences.
 
     A level of ``sickness_rules_by_level`` has its rules, its apprentices
@@ -212,7 +212,10 @@ def with_sickness_variant(
     """
     ccnl = _with_leave_of_kind(
         _with_injury_of_kind(
-            _with_absence_of_kind(ccnl, category), category, level_code
+            _with_absence_of_kind(ccnl, category),
+            category,
+            level_code,
+            apprentice=isinstance(contract_type, Apprentice),
         ),
         category,
         level_code,
@@ -276,18 +279,24 @@ def _with_absence_of_kind(ccnl: CCNL, category: WorkerCategory | None) -> CCNL:
 
 
 def _with_injury_of_kind(
-    ccnl: CCNL, category: WorkerCategory | None, level_code: str | None
+    ccnl: CCNL,
+    category: WorkerCategory | None,
+    level_code: str | None,
+    *,
+    apprentice: bool,
 ) -> CCNL:
-    """Return ``ccnl`` with the injury rules of the level, else of the category.
+    """Return ``ccnl`` with the injury rules specific to the worker, if any.
 
     Returns:
         ``ccnl`` unchanged, or a copy whose ``insured_absence.injury`` is the
-        entry of ``injury_rules_by_level`` or ``injury_rules_by_category``.
+        apprentice, level or category rule, in that order.
     """
     work = ccnl.work_rules
     if work is None or work.insured_absence is None:
         return ccnl
-    injury = None if level_code is None else work.injury_rules_by_level.get(level_code)
+    injury = work.apprentice_injury_rules if apprentice else None
+    if injury is None and level_code is not None:
+        injury = work.injury_rules_by_level.get(level_code)
     if injury is None and category is not None:
         injury = work.injury_rules_by_category.get(category)
     if injury is None:
