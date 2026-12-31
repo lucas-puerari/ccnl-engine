@@ -2095,7 +2095,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
-    "source_hash": "9c607321051603dc8b89560d7da666f1399d6564e21b7c23096707a714664314",
+    "source_hash": "2e24ccfef8beed606560e8416bbbc4940e6f1f1aa984f5d1308d77ddb58d2082",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2643,7 +2643,7 @@
         "hours": "1",
         "hourly_divisor": "26",
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "funivie-anef-ccnl-2019-cnel-105982",
@@ -2656,13 +2656,16 @@
             "section": "Art. 26 - Ricorrenze festive",
             "quote": "In relazione alla festività nazionale del 4 novembre, la cui celebrazione è stata spostata dalla citata legge, ai lavoratori per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/26 della retribuzione stessa."
           },
-          "transformation": "The clause fixes a whole quota for November. Apply it only when employment covers 4 November, without annual proration.",
+          "transformation": "4 November pays 1/26 of the monthly pay in November, whatever day it falls on: one unit of a divisor of 26. The renewal of 19 July 2022 (CNEL 153559) amends neither article.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6.2-sol",
-            "extraction_timestamp": "2026-12-31T05:46:23Z",
+            "model": "gpt-6-sol",
+            "extraction_timestamp": "2026-11-28T00:00:00Z",
             "effective_from": "2019-06-06",
-            "verification_status": "unverified"
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-11-28T00:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-11-28-ai-funivie"
           }
         },
         "requires_service_on_november_fourth": true
@@ -3209,6 +3212,27 @@
           "20% and 50% match the text; the source was a company summary.",
           "No rule said that the assegni personali enter the hour, and a worker with one was refused: art. 18 c. 2 d holds them."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-opus-november-fourth",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays.ex_november_fourth"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/105982",
+            "sha256": "d20eb8268311fb67a0b63fc06e7a44c295ca21fc1c98d5af3ef0d5a1d2b49208"
+          }
+        ],
+        "findings": [
+          "PDF page 24, art. 26: the clause gives the quota \"per il mese di novembre\", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

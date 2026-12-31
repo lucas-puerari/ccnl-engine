@@ -745,7 +745,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance-impiegati",
       "ruleset_version": "2026.2",
-      "source_hash": "626dcda34c7ec91a380ce22aa05572c005c858412a40040d55f2abbbfd29a833",
+      "source_hash": "d0c868e219e06d6efa48f546472fa39220c4258e1128680a200570a63e42caa6",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance-impiegati.json.gz"
@@ -779,7 +779,7 @@
       "valid_to": "2028-09-30",
       "ruleset_id": "ccnl/edilizia-artigianato-cna",
       "ruleset_version": "2026.2",
-      "source_hash": "37f73c6b5de1253becd040d94967534fd436f0fc577c266d5a35bd6af8173216",
+      "source_hash": "8fcf7cbb55bf29044187a69c281aaaf39f37a648ac7767e30453548cbbeacf41",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-artigianato-cna.json.gz"
@@ -796,7 +796,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-cooperative-ancpl",
       "ruleset_version": "2026.1",
-      "source_hash": "d31ee49a53547f951007897583ac9d27b0ef03112127e62a4ed1c9442542cc28",
+      "source_hash": "c939693e619b6c3ea9225d7f4cfa965e0974b82e769015f0d38cc0012fb24416",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-cooperative-ancpl.json.gz"
@@ -813,7 +813,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-pmi-confapi-aniem",
       "ruleset_version": "2025.1",
-      "source_hash": "e2d1fb63aaf524aa404d2d749419d6e5c798667bb0990765f19c8bf9f667ca5e",
+      "source_hash": "4badbf8d6754f05838c08f7e8987e1733da73f3c71f893fa4fb8b40840cd2257",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-pmi-confapi-aniem.json.gz"
@@ -1037,7 +1037,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/funivie-anef",
       "ruleset_version": "2026.2",
-      "source_hash": "9c607321051603dc8b89560d7da666f1399d6564e21b7c23096707a714664314",
+      "source_hash": "2e24ccfef8beed606560e8416bbbc4940e6f1f1aa984f5d1308d77ddb58d2082",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/funivie-anef.json.gz"

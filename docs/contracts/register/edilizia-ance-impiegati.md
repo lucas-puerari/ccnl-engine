@@ -53,7 +53,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-02-21 |
-| **Ultimo controllo** | 2026-12-26 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-03-01 |
 
 ## Storia dei controlli
@@ -120,6 +120,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-26 | gpt-6-sol (ai) | corrected |
 | 2026-12-26 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-26 | gpt-6-sol (ai) | confirmed |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-13: claude-opus-5-5"
     **Ambito:** Every payable rule of the impiegati and quadri read in the ANCE minimi table of the CCNL of 21 February 2025, the CCNL of 19 April 2010 (FILLEA text), the Art. 92 apprenticeship text of 2019 and the ANCE provincial tables, for the production tier; new file split from edilizia-ance.
@@ -523,6 +524,11 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
     - Equal to the tables of the bundle: the premio di produzione of Aosta, Teramo, Campobasso with Isernia, Matera, Potenza and Cosenza, the EVR of Aosta, Campobasso with Isernia, Matera and Potenza, the mensa of Aosta and Campobasso with Isernia.
     - Not on the pages, and with no amount in the bundle, where the employer states them: every element of Trento, the EVR of Teramo and Cosenza, the mensa of the four other provinces, the trasporto of all.
     - Not on the pages: the first day of the premio of Teramo and Cosenza (the bundle has it from February 2025, the start of the engine) and the last day of the EVR.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.
+
+    - PDF page 66: the clause gives the quota "per il mese di novembre", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before.
 
 ## Minimi con descrizione
 

@@ -52,7 +52,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-02-21 |
-| **Ultimo controllo** | 2026-12-27 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-03-01 |
 
 ## Storia dei controlli
@@ -95,6 +95,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-27 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-27 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -321,6 +322,11 @@ il quale è finalizzato il rela
     - CHOICE, declared in the notes with their size: the first three days of an injury whole (59.65 at most), the three extra months of several illnesses in full, the 6% of the six-day shifts at night too, the custodians, the 4.95% on the union hours.
     - NOT ON THE PAGES it had: the rates of INPS, INAIL and of the funds of the law, hashes, dates and addresses of the sources.
     - Written after its last reading, on its own words and not read again: the Sanedil 0.60% in the list of the contributions.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.
+
+    - Art. 84 gives 4 November the treatment of a holiday that falls on a Sunday, a daily quota of that day; art. 43-bis of the coordinated text of 2025 gives the same 1/25 for November. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before.
 
 ## Minimi con descrizione
 

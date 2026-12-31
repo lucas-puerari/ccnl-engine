@@ -51,7 +51,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-05-16 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-03-01 |
 
 ## Storia dei controlli
@@ -68,6 +68,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-11-28 | claude-opus-5-5 (ai) | corrected |
 | 2026-12-17 | claude-opus-5-5 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-05: claude-opus-5-5"
     **Ambito:** The Quadri function allowance of Art. 5 (PDF p. 15) of the 2025 coordinated text, text layer, and Art. 5 c. 3 of the 2019 text (p. 13).
@@ -121,6 +122,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - 20% and 50% match the text; the source was a company summary.
     - No rule said that the assegni personali enter the hour, and a worker with one was refused: art. 18 c. 2 d holds them.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.
+
+    - PDF page 24, art. 26: the clause gives the quota "per il mese di novembre", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before.
 
 ## Minimi con descrizione
 

@@ -5686,7 +5686,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "626dcda34c7ec91a380ce22aa05572c005c858412a40040d55f2abbbfd29a833",
+    "source_hash": "d0c868e219e06d6efa48f546472fa39220c4258e1128680a200570a63e42caa6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6724,7 +6724,7 @@
         "hours": "1",
         "hourly_divisor": "25",
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "ccnl-edilizia-industria-2010-fillea",
@@ -6738,13 +6738,16 @@
             "section": "Art. 43 Orario di lavoro - Permessi individuali (impiegati)",
             "quote": "In relazione alla festività nazionale del 4 novembre, soppressa dalla citata legge, agli impiegati per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/25 della retribuzione stessa."
           },
-          "transformation": "The clause fixes a whole quota for November. Apply it only when employment covers 4 November, without annual proration.",
+          "transformation": "The impiegati are paid 1/25 of the monthly pay with the pay of November for 4 November, whatever day it falls on: one hour of a divisor of 25.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6.2-sol",
-            "extraction_timestamp": "2026-12-31T05:46:23Z",
+            "model": "claude-opus-5-5",
+            "extraction_timestamp": "2026-12-07T23:00:00Z",
             "effective_from": null,
-            "verification_status": "unverified"
+            "verified_by": "claude-opus-5-5",
+            "verified_at": "2026-12-07T23:00:00Z",
+            "verification_status": "verified",
+            "review_id": "2026-12-07-ai-edilizia-ance-impiegati-premi"
           }
         },
         "requires_service_on_november_fourth": true
@@ -9465,6 +9468,27 @@
           "Not on the pages, and with no amount in the bundle, where the employer states them: every element of Trento, the EVR of Teramo and Cosenza, the mensa of the four other provinces, the trasporto of all.",
           "Not on the pages: the first day of the premio of Teramo and Cosenza (the bundle has it from February 2025, the start of the engine) and the last day of the EVR."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-opus-november-fourth",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays.ex_november_fourth"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "PDF page 66: the clause gives the quota \"per il mese di novembre\", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before."
+        ],
+        "outcome": "confirmed"
       }
     ],
     "owner": "maintainer",

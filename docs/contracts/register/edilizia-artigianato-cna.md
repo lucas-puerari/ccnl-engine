@@ -52,7 +52,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-05-20 |
-| **Ultimo controllo** | 2026-12-27 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-01-01 |
 
 ## Storia dei controlli
@@ -122,6 +122,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-27 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-27 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-09-18: maintainer"
     **Ambito:** Whole file. The values checked were not recorded.
@@ -517,6 +518,11 @@ territoriale di settore, E.v.r. e percentuale per i riposi annui spettante al la
     - NOT ON THE PAGES it had: the rates of INPS, INAIL and of the funds of the law, hashes, dates and addresses of the sources. Many pages of the print were searched by word and not read in full.
     - HELD INCOMPLETE on the divisor: 173 is of the operai of production; the custodians of the lettera b) of the minimi, at 208, cannot be paid by the run (note on them).
     - Written after its last reading, on its own words and not read again: the count of the three pay periods of a trasferta from the first operaio, and the Saturday and extra part-time hours beside the overtime under the allowance of the quadri.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.
+
+    - PDF page 84: the clause gives the quota "per il mese di novembre", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before.
 
 ## Minimi con descrizione
 
