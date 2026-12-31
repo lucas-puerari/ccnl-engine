@@ -2826,7 +2826,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "3452a368a59c6a431982e9eaa01e9d6b46bafdcf219304c9da435ce982fe327c",
+    "source_hash": "ffdc51b56f9fe6f91788aadbcae7b8e68dab2e28e00776a1df3378208cef90f4",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2948,6 +2948,170 @@
               "extraction_timestamp": "2026-09-08T00:00:00",
               "verification_status": "unverified",
               "effective_from": "2019-01-01"
+            }
+          }
+        },
+        {
+          "code": "PT_SUPPLEMENTARY",
+          "description": "Part-time supplementary hours",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "value": "0.30",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "supplementare"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+                "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+                "kind": "associazione",
+                "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+                "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+              },
+              "page": "21",
+              "section": "Art. 78 c. 5",
+              "quote": "applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento."
+            },
+            "transformation": "The 30% settles the extra months, holiday pay and severance once. The 2024 renewal restates c. 5 and adds c. 6. Do not accrue TFR again on the resulting amount.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:34Z",
+              "verification_status": "unverified",
+              "effective_from": "2024-07-26"
+            }
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "PT_ELASTIC_MOVED",
+          "description": "Part-time moved hours",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "value": "0.015",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "38",
+              "section": "Arts. 81 c. 6 and 82 c. 1",
+              "quote": "alla sola maggiorazione dell'1,5% da calcolare sulla quota oraria della retribuzione."
+            },
+            "transformation": "Pay only the uplift on rescheduled hours. Art. 82 c. 1 excludes this amount from other institutes.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:34Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "PT_ELASTIC_ADDED",
+          "description": "Part-time added hours",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "value": "0.315",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "38",
+              "section": "Arts. 81 c. 7 and 82 c. 1",
+              "quote": "alla sola maggiorazione del 30% + 1,5% da calcolare sulla quota oraria della retribuzione."
+            },
+            "transformation": "Prefer paying the added hours as well as the premium; a premium alone would leave the new hours unpaid. For two hours at level 4 in March 2026 this is EUR 25.09 instead of EUR 6.01. Art. 82 c. 1 excludes the settlement from other institutes.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:34Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          },
+          "tfr": "excluded"
+        },
+        {
+          "code": "MULTIWEEK_PROGRAMME",
+          "description": "Hours inside an agreed multiweek programme",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-24",
+                "value": "0",
+                "valid_until": null
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "plurisettimanale",
+            "plurisettimanale_sabato"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "46-47",
+              "section": "Art. 110 cc. 4-8",
+              "quote": "esso decorre dalla prima ora successiva all'orario definito per il medesimo periodo."
+            },
+            "transformation": "Use the programme kinds for hours already covered by contractual pay in a valid programme only. Up to 48 hours per week for at most 20 weeks, offset by shorter weeks. The caller separately classifies hours past the programme as overtime.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:34Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
             }
           }
         }
@@ -3119,6 +3283,37 @@
             "verified_at": "2026-12-25T05:55:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-25-ai-agenzie-viaggio-fiavet-element-in-pay"
+          }
+        }
+      },
+      "elastic_allowance": {
+        "minimum_yearly": "120",
+        "band_rates": {
+          "PT_ELASTIC_MOVED": "0",
+          "PT_ELASTIC_ADDED": "0.30"
+        },
+        "tfr_relevant": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "38",
+            "section": "Art. 82 c. 2",
+            "quote": "In alternativa alle maggiorazioni dell’1,5% previste dal precedente articolo, a fronte dell’applicazione di clausole elastiche le parti interessate possono concordare un’indennità annuale in ogni caso pari ad almeno 120 euro non cumulabili, da corrispondere per quote mensili."
+          },
+          "transformation": "The agreed monthly allowance replaces the 1.5% in both variants, not the 30% on added hours. The exclusion of premiums in c. 1 does not expressly cover the annual allowance; retain it for severance, EUR 0.74 accrual before the statutory offset on a EUR 10 quota.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:50:34Z",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
           }
         }
       }

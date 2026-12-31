@@ -19,8 +19,8 @@
       "id": "additional_months",
       "variant": "supplementary_conguaglio",
       "clause": "Articolo 78 comma 5",
-      "text": 0,
-      "page": 37,
+      "text": 1,
+      "page": 25,
       "quote": "il conguaglio relativo alla gratifica natalizia, alla gratifica di ferie, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto",
       "requirement_ids": [
         "additional_months_supplementary_conguaglio"
@@ -52,8 +52,8 @@
       "id": "annual_leave",
       "variant": "supplementary_conguaglio",
       "clause": "Articolo 78 comma 5",
-      "text": 0,
-      "page": 37,
+      "text": 1,
+      "page": 25,
       "quote": "il conguaglio relativo alla gratifica natalizia, alla gratifica di ferie, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto",
       "requirement_ids": [
         "annual_leave_supplementary_conguaglio"
@@ -525,8 +525,8 @@
       "id": "overtime",
       "variant": "part_time_supplementary_30",
       "clause": "Articolo 78 comma 5",
-      "text": 0,
-      "page": 37,
+      "text": 1,
+      "page": 25,
       "quote": "applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento",
       "requirement_ids": [
         "overtime_part_time_supplementary_30"
@@ -1130,8 +1130,8 @@
       "id": "termination_tfr",
       "variant": "supplementary_conguaglio",
       "clause": "Articolo 78 comma 5",
-      "text": 0,
-      "page": 37,
+      "text": 1,
+      "page": 25,
       "quote": "il conguaglio relativo alla gratifica natalizia, alla gratifica di ferie, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto",
       "requirement_ids": [
         "termination_tfr_supplementary_conguaglio"

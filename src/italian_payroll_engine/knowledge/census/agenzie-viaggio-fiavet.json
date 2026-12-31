@@ -22,15 +22,15 @@
       "institute": "additional_months",
       "variant": "supplementary_conguaglio",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 78 comma 5"
       },
       "discriminant": "supplementary_conguaglio",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: additional_months",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+      "remediation": "Settle the 13th and 14th effects through the 30% supplementary premium once; posting awaits band review."
     },
     {
       "id": "annual_leave_paid_and_accrual",
@@ -67,15 +67,15 @@
       "institute": "annual_leave",
       "variant": "supplementary_conguaglio",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 78 comma 5"
       },
       "discriminant": "supplementary_conguaglio",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+      "remediation": "Include the holiday-pay effect in the cash settlement, not another leave payment; posting awaits band review."
     },
     {
       "id": "annual_leave_twenty_six_days",
@@ -211,9 +211,11 @@
       "discriminant": "part_time_pro_rata",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_the_monthly_minimum_is_proportional_to_hours"
+      ],
+      "remediation": "Apply the contracted-to-full-time weekly ratio to the monthly minimum."
     },
     {
       "id": "base_salary_post_partum_part_time",
@@ -271,9 +273,9 @@
       "discriminant": "weekend_part_time",
       "rule": "",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement weekend reduced-hours pay; collect exact test."
+      "remediation": "2019 Art. 83 p. 39: “almeno otto ore settimanali”. Weekend hiring eligibility and scheduling only; ordinary part-time pay still applies."
     },
     {
       "id": "bilateral_funds_contribution",
@@ -689,11 +691,11 @@
         "section": "Articolo 110 comma 4"
       },
       "discriminant": "multiperiod_exemption",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement exclude up to 48 hours for 20 scheduled weeks of flexitime; collect exact test."
+      "remediation": "A valid high-week programme pays normal monthly wages and no premium; the zero band needs review."
     },
     {
       "id": "overtime_multiperiod_threshold",
@@ -704,11 +706,11 @@
         "section": "Articolo 110 comma 8"
       },
       "discriminant": "multiperiod_threshold",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement apply programmed period threshold; collect exact test."
+      "remediation": "Count only hours above the scheduled programme as overtime; the in-programme band is awaiting independent review."
     },
     {
       "id": "overtime_night_50",
@@ -732,15 +734,15 @@
       "institute": "overtime",
       "variant": "part_time_supplementary_30",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 78 comma 5"
       },
       "discriminant": "part_time_supplementary_30",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement 30% supplementary rate inclusive of 13th, 14th, leave and TFR accrual; collect exact test."
+      "remediation": "Price additional part-time hours at 130% of the hourly wage; the 30% band awaits independent review."
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -1055,11 +1057,11 @@
         "section": "Articolo 82 comma 2"
       },
       "discriminant": "annual_allowance",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.elastic_allowance",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement alternative annual allowance at least EUR 120 in monthly instalments; collect exact test."
+      "remediation": "The EUR 10 monthly minimum is tested; full substitution in both elastic bands awaits independent review."
     },
     {
       "id": "part_time_elastic_increase_31_5",
@@ -1070,11 +1072,11 @@
         "section": "Articolo 81 comma 7"
       },
       "discriminant": "increase_31_5",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement 31.5% increase-of-hours premium; collect exact test."
+      "remediation": "Pay the new hours plus 31.5%, not the premium alone; independent band review is needed."
     },
     {
       "id": "part_time_elastic_shift_1_5",
@@ -1085,11 +1087,11 @@
         "section": "Articolo 81 comma 6"
       },
       "discriminant": "shift_1_5",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement 1.5% changed scheduling premium; collect exact test."
+      "remediation": "Posting the 1.5% for rescheduled hours awaits independent review; base pay already covers those hours."
     },
     {
       "id": "paternity_alternative_maternity_topup",
@@ -1584,15 +1586,15 @@
       "institute": "termination_tfr",
       "variant": "supplementary_conguaglio",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 78 comma 5"
       },
       "discriminant": "supplementary_conguaglio",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+      "remediation": "Exclude supplementary compensation from a second TFR accrual after the flat settlement; band review is pending."
     },
     {
       "id": "thirteenth_month_all",
@@ -1918,11 +1920,13 @@
         "section": "Articolo 106 comma 4"
       },
       "discriminant": "discontinuous_45",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/italian_payroll_engine: working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement distinguish 45-hour discontinuous roles from ordinary 40 hours; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_hourly_divisor_text.py::test_the_divisor_follows_the_normal_week[forty-five-hours-192]"
+      ],
+      "remediation": "Use the 45-hour normal week for the listed discontinuous jobs and the 192 divisor; employer identifies qualifying duties."
     },
     {
       "id": "workplace_injury_carenza_60",
