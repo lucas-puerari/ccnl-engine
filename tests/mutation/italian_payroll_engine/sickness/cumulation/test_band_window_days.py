@@ -7,9 +7,14 @@ back from the day, that day included.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
@@ -68,3 +73,23 @@ def test_a_day_in_the_window_counts_one_out_of_it_not() -> None:
         SicknessEpisode("a", start - timedelta(days=5), start - timedelta(days=1))
     )
     assert inside.window_days(_DAY) == outside.window_days(_DAY) + 1
+
+
+def test_episode_anchor_does_not_move_during_the_illness() -> None:
+    """The oldest qualifying day stays in the count until the next episode."""
+    first = _DAY - timedelta(days=546)
+    rolling = _treatment(SicknessEpisode("a", first, first))
+    anchored = replace(
+        rolling,
+        cumulation=rolling.cumulation.model_copy(
+            update={
+                "episode_window_provenance": RuleProvenance(
+                    status=ProvenanceStatus.ASSUMED
+                )
+            }
+        ),
+    )
+    next_day = _DAY + timedelta(days=1)
+    assert rolling.window_first(next_day) == first + timedelta(days=1)
+    assert anchored.window_first(next_day) == first
+    assert anchored.window_days(next_day) == rolling.window_days(next_day) + 1

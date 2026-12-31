@@ -97,11 +97,16 @@
         "section": "Art. 22(3)"
       },
       "discriminant": "four_day_week",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/four_day_week identified (checked Art. 22(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Select the authorised four-day compressed schedule and derive its annual ferie days from the ordinary week without reducing monthly pay."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/week_days_annual_days/1",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_compressed_week_counts_four_fifths_of_five_day_leave[entry]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_compressed_week_counts_four_fifths_of_five_day_leave[established]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_compressed_week_counts_four_fifths_of_five_day_leave[after-entry-tier]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_compressed_week_does_not_reduce_monthly_salary"
+      ],
+      "remediation": "Credit four fifths of the applicable five-day annual leave on an authorised 36-hour compressed week, leaving monthly salary whole."
     },
     {
       "id": "annual_leave_hourly_regions",
@@ -358,11 +363,14 @@
         "section": "Art. 13(3)"
       },
       "discriminant": "promoted_area",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — New area level salary is available; promotion change of level and effective-date test missing",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Test the new area minimum from the promotion date and handle any retained personal difference as a separate absorbable element."
+      "rule": "2022-2024 Art. 13(3), PDF p. 22: use the new area's existing tabellare from the declared promotion date. Carry only the employer-certified residual; renewals do not absorb it.",
+      "calculation": "EmploymentChange and IndividualElement",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_promotion_uses_the_new_area_from_its_effective_date",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_promoted_worker_keeps_the_certified_residual_over_a_renewal"
+      ],
+      "remediation": "Set the promotion date and carry the approved difference separately; restate it only when a later progression in that area absorbs it."
     },
     {
       "id": "base_salary_reconstituted_employment",
@@ -373,11 +381,13 @@
         "section": "Art. 26(3)"
       },
       "discriminant": "reconstituted_employment",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/reconstituted_employment identified (checked Art. 26(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Set the reconstituted worker's area minimum, leaving out the earlier RIA and personal allowances where the reinstatement clause so directs."
+      "rule": "2019-2021 Art. 26(3), PDF p. 38: price the employer-approved restored classification, without carrying forward RIA or other prior personal allowances.",
+      "calculation": "Employment.level_code and Employment.individual_elements",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_reconstituted_employment_uses_the_retained_area_without_old_ria"
+      ],
+      "remediation": "Start the restored employment on the certified classification and economic position, omitting old RIA and personal allowances."
     },
     {
       "id": "base_salary_weekly_36_hours",
@@ -510,11 +520,14 @@
         "section": "Art. 48(2)"
       },
       "discriminant": "high_performer",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/high_performer identified (checked Art. 48(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Validate the granted high-performance uplift against the contractual percentage of the relevant average award."
+      "rule": "Art. 48(2), PDF p. 64: «non potrà comunque essere inferiore al 30%». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-top-performer]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-top-performer]"
+      ],
+      "remediation": "Enter the approved uplift separately. The normal floor is 30% of the mean; ascertain the 25% or 20% variant and the exclusion for employers with at most five staff."
     },
     {
       "id": "bonus_pdr_organizational_individual",
@@ -525,11 +538,14 @@
         "section": "Art. 59(2)"
       },
       "discriminant": "organizational_individual",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/organizational_individual identified (checked Art. 59(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Post the two employer-awarded performance amounts separately and keep the allocation formula with the local award facts."
+      "rule": "Art. 59(2), PDF p. 82: «premi correlati alla performance organizzativa;». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-performance]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-performance]"
+      ],
+      "remediation": "Post the organisational and individual awards on separate events; the fund budget is not an entitlement to either amount."
     },
     {
       "id": "bonus_pdr_part_time",
@@ -540,11 +556,14 @@
         "section": "Art. 55(11)"
       },
       "discriminant": "part_time",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/part_time identified (checked Art. 55(11)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Respect the employer's awarded performance amount instead of automatically scaling it by the contractual part-time fraction."
+      "rule": "Art. 55(11), PDF p. 79: «anche in misura non frazionata o non direttamente proporzionale al regime orario adottato». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-part-time]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-part-time]"
+      ],
+      "remediation": "Use the actual approved part-time award without scaling it again by contracted hours."
     },
     {
       "id": "bonus_pdr_police_road_safety",
@@ -555,11 +574,14 @@
         "section": "Art. 98(1)(c)"
       },
       "discriminant": "police_road_safety",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for bonus_pdr/police_road_safety identified (checked Art. 98(1)(c)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Require the approved road-safety objective and the individual award amount before crediting a police incentive."
+      "rule": "Art. 98(1)(c), PDF p. 117: «erogazione di incentivi monetari collegati a obiettivi di potenziamento». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-road-safety]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-road-safety]"
+      ],
+      "remediation": "Post the earned road-safety incentive, not the percentage of fine proceeds assigned to the scheme."
     },
     {
       "id": "company_supplement_convenzione",
@@ -570,11 +592,14 @@
         "section": "Art. 18(3)"
       },
       "discriminant": "convenzione",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for company_supplement/convenzione identified (checked Art. 18(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Load the agreed incentive for a shared-services assignment and name the entity responsible for the accessory payment."
+      "rule": "Art. 18(3), PDF p. 28: «forme di incentivazione economica e di riconoscimento di trattamenti accessori». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-shared-service]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-shared-service]"
+      ],
+      "remediation": "Submit the actual accessory award in the host entity’s paying run, separate from the home entity’s base salary."
     },
     {
       "id": "disability_allowance_blind_switchboard",
@@ -633,11 +658,14 @@
         "section": "2022-2024 Art. 50(7), PDF p. 67"
       },
       "discriminant": "half_pay",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/half_pay identified (checked Art. 50(7)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow the criminal-suspension calculator to use the local day divisor for half tabular salary plus any full RIA or family allowance."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/criminal_suspension",
+      "calculation": "absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_suspension_text.py::test_precautionary_suspension_replaces_normal_pay[month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_suspension_text.py::test_eligible_ria_and_family_allowance_are_not_halved"
+      ],
+      "remediation": "Replace a fully suspended month with half tabellare; retain declared RIA and any eligible family benefit at their full amounts."
     },
     {
       "id": "disciplinary_suspension_no_pay",
@@ -648,11 +676,13 @@
         "section": "2022-2024 Art. 50(1), (7), PDF pp. 66-67"
       },
       "discriminant": "no_pay",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/no_pay identified (checked Art. 50(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Suspend normal salary when work is judicially barred, but apply the separate Art. 50(7) indemnity rather than leaving the worker at zero."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/criminal_suspension",
+      "calculation": "absence",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_suspension_text.py::test_precautionary_suspension_replaces_normal_pay[day]"
+      ],
+      "remediation": "Withhold ordinary pay for the judicial suspension but replace it with the distinct indemnity due under Art. 50(7)."
     },
     {
       "id": "education_allowance_educator_plus_200",
@@ -708,11 +738,14 @@
         "section": "Art. 86(7)"
       },
       "discriminant": "kindergarten_extra_weeks",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/kindergarten_extra_weeks identified (checked Art. 86(7)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Require the local award for approved kindergarten work beyond the standard calendar and price the additional weeks separately."
+      "rule": "Art. 86(7), PDF p. 108: «gli incentivi economici, per le suddette attività ulteriori, sono definiti in sede di contrattazione integrativa». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-kindergarten]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-kindergarten]"
+      ],
+      "remediation": "Post the agreed kindergarten extension incentive for the approved activity, limited to four extra weeks."
     },
     {
       "id": "educational_incentive_nursery_extra_weeks",
@@ -723,11 +756,14 @@
         "section": "Art. 87(5)"
       },
       "discriminant": "nursery_extra_weeks",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/nursery_extra_weeks identified (checked Art. 87(5)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Record the employer-approved nursery extension and the negotiated value of the additional weeks actually assigned."
+      "rule": "Art. 87(5), PDF p. 110: «gli incentivi economici, per le suddette attività ulteriori, sono definiti in sede». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-nursery]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-nursery]"
+      ],
+      "remediation": "Use the approved nursery award after confirming the additional weeks, not a reconstruction from ordinary salary."
     },
     {
       "id": "educational_incentive_school_extra_weeks",
@@ -738,11 +774,14 @@
         "section": "Art. 88(5)"
       },
       "discriminant": "school_extra_weeks",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/school_extra_weeks identified (checked Art. 88(5)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep the agreed school-calendar extension award distinct from regular teaching pay and ordinary supplements."
+      "rule": "Art. 88(5), PDF p. 111: «gli incentivi economici, per le suddette attività ulteriori, sono definiti». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-school]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-school]"
+      ],
+      "remediation": "Keep the school-calendar extension award separate from teaching salary and pay the locally approved gross amount."
     },
     {
       "id": "educational_incentive_support_extra_weeks",
@@ -753,11 +792,14 @@
         "section": "Art. 89(3)"
       },
       "discriminant": "support_extra_weeks",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for educational_incentive/support_extra_weeks identified (checked Art. 89(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Recognise only authorised additional support activity with a locally specified incentive amount."
+      "rule": "Art. 89(3), PDF p. 112: «gli incentivi economici, per le suddette attività ulteriori, sono definiti». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-support]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-support]"
+      ],
+      "remediation": "Pay the municipal support worker’s approved additional-activity award, including for qualifying work in state schools."
     },
     {
       "id": "eq_extra_electoral_emergency_vigilance",
@@ -903,11 +945,14 @@
         "section": "Art. 16(4)"
       },
       "discriminant": "annual",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_result/annual identified (checked Art. 16(4)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Distinguish the pool's 15% minimum allocation from the actual evaluated result award owed to one EQ holder."
+      "rule": "Art. 16(4), PDF p. 26: «una quota non inferiore al 15% delle risorse complessivamente finalizzate». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-eq-result]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-eq-result]"
+      ],
+      "remediation": "Pay the evaluated annual EQ result award. The 15% minimum concerns the overall fund, not the individual position rate."
     },
     {
       "id": "eq_result_interim",
@@ -918,11 +963,14 @@
         "section": "Art. 16(5)"
       },
       "discriminant": "interim",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for eq_result/interim identified (checked Art. 16(5)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Validate the interim result award within the 15% to 25% band on the substituted position and account for the appointment duration."
+      "rule": "Art. 16(5), PDF p. 26: «dal 15% al 25% del valore economico della retribuzione di posizione prevista per l’incarico di EQ». BonusEvent(kind=bonus, tfr_relevant=false) accepts the approved gross award.",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfr-eq-interim]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_awards_are_ordinary_taxable_pay[tfs-eq-interim]"
+      ],
+      "remediation": "Post the approved interim result award using 15% to 25% of the substituted position’s value for the actual term."
     },
     {
       "id": "external_service_minimum_two_euro",
@@ -933,11 +981,14 @@
         "section": "Art. 59(3-bis)"
       },
       "discriminant": "minimum_two_euro",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for external_service/minimum_two_euro identified (checked Art. 59(3-bis)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply the EUR 2 floor to the revised locally funded daily service award and verify its start date rather than dating it from the table alone."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/14",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-external-floor]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-external-floor]"
+      ],
+      "remediation": "Post the revised award from its local effective date, using at least EUR 2 per eligible day. Do not date a local revision from the fund table."
     },
     {
       "id": "external_service_vigilanza",
@@ -948,11 +999,14 @@
         "section": "Art. 47(1)"
       },
       "discriminant": "vigilanza",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for external_service/vigilanza identified (checked Art. 47(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Take the police service award from the local agreement, multiply by eligible days actually served and enforce the daily ceiling."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/13",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-external-duty]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-external-duty]"
+      ],
+      "remediation": "Submit the local daily rate (maximum EUR 15) times actual qualifying police service days. For local hourly fractions, submit the approved fraction already valued."
     },
     {
       "id": "fixed_allowance_compartment",
@@ -1099,11 +1153,13 @@
         "section": "Art. 59(2)(d)"
       },
       "discriminant": "all",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for on_call/all identified (checked Art. 59(2)(d)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Trace the operative standby clause beyond the budget reference and pay authorised standby intervals apart from call-out work."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/standby_rules",
+      "calculation": "standby",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_standby_text.py::test_ordinary_and_weekly_rest_turns_with_short_turn_premium"
+      ],
+      "remediation": "Pay approved short and full standby turns; double holiday or rest turns, and submit active call-out work separately."
     },
     {
       "id": "overtime_daytime",
@@ -1249,11 +1305,14 @@
         "section": "Art. 55(6)"
       },
       "discriminant": "supplemental_excess",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/supplemental_excess identified (checked Art. 55(6)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply 25% to hours beyond the contractual supplementary quota but still below full time; support the yearly vertical limit separately."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplementary_excess",
+      "calculation": "OvertimeEvent.supplementary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_supplementary_hours_use_the_global_hour_and_the_correct_threshold[monthly-crossing]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_supplementary_hours_use_the_global_hour_and_the_correct_threshold[annual-crossing]"
+      ],
+      "remediation": "Split at one quarter of agreed hours, using annual hours only for a vertical schedule active in some months; pay the overflow at 125%."
     },
     {
       "id": "overtime_supplemental_standard",
@@ -1264,11 +1323,13 @@
         "section": "Art. 55(5)"
       },
       "discriminant": "supplemental_standard",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/supplemental_standard identified (checked Art. 55(5)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Price the 15% surcharge on the global actual hourly wage and distinguish the monthly quota from hours above full time."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/4",
+      "calculation": "OvertimeEvent.supplementary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_supplementary_hours_use_the_global_hour_and_the_correct_threshold[standard]"
+      ],
+      "remediation": "Pay authorised hours above the agreed part-time schedule but below full time at 115% of the global hourly wage."
     },
     {
       "id": "overtime_time_bank",
@@ -1309,11 +1370,13 @@
         "section": "Art. 42(3)"
       },
       "discriminant": "brief_recovery",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/brief_recovery identified (checked Art. 42(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Charge only short-leave hours not recovered by the contractual deadline, not all the hours initially taken."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/24",
+      "calculation": "AbsenceEvent.hours",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_only_overdue_unrecovered_short_leave_is_deducted"
+      ],
+      "remediation": "At expiry of the two-month recovery window, withhold only the certified hours still outstanding, with no deduction for hours made up on time."
     },
     {
       "id": "paid_leave_exam_bereavement",
@@ -1372,11 +1435,13 @@
         "section": "Art. 28(5)"
       },
       "discriminant": "oncology_ten_hours",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/oncology_ten_hours identified (checked Art. 28(5)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Separate the contractual one-hour minimum from the statutory ten-hour bank and test the minimum under the 2025-2027 text."
+      "rule": "2025-2027 Art. 28(5), PDF p. 37: ‘non possono essere fruiti per meno di un’ora’. The existing medical permit enforces the contractual minimum and pays the hour whole.",
+      "calculation": "DisabilityPermitEvent.medical",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_local_oncology_permit_has_a_one_hour_minimum_after_renewal"
+      ],
+      "remediation": "Reject a stand-alone request shorter than an hour under the signed renewal; leave the cross-month statutory count to the employer."
     },
     {
       "id": "paid_leave_personal_18h",
@@ -1552,11 +1617,14 @@
         "section": "Art. 97(2)"
       },
       "discriminant": "functionary",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for police_function/functionary identified (checked Art. 97(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Validate the function award for the qualifying Funzionari police assignment against its specific ceiling and approved payment periods."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/21",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-police-functionary]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-police-functionary]"
+      ],
+      "remediation": "Pay one twelfth of the graded upper-area police award, up to EUR 4,000 annually, only where the worker has no EQ appointment."
     },
     {
       "id": "police_function_instructor",
@@ -1567,11 +1635,14 @@
         "section": "Art. 97(2)"
       },
       "discriminant": "instructor",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for police_function/instructor identified (checked Art. 97(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use the individual graded Istruttori police function award, capped at EUR 3,000 annually for twelve payments."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/20",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-police-instructor]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-police-instructor]"
+      ],
+      "remediation": "Pay one twelfth of the approved Istruttore police function award, no more than EUR 3,000 a year and without a responsibility award for the same worker."
     },
     {
       "id": "protected_leave_violence",
@@ -1600,11 +1671,14 @@
         "section": "Art. 59(2)(e)"
       },
       "discriminant": "all",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/all identified (checked Art. 59(2)(e)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Separate the employer-assigned responsibility award from standard base pay and track the effective dates of the duties."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/17",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-responsibility]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-responsibility]"
+      ],
+      "remediation": "Pay the instalment from the formal responsibility award and its approved schedule; do not treat the pooled fund as pay."
     },
     {
       "id": "responsibility_allowance_functionaries_4000",
@@ -1615,11 +1689,14 @@
         "section": "Art. 84(1)"
       },
       "discriminant": "functionaries_4000",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/functionaries_4000 identified (checked Art. 84(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply the designated EUR 4,000 ceiling to an approved Funzionari/EQ responsibility award, not the ordinary area's limit."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/19",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-responsibility-upper]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-responsibility-upper]"
+      ],
+      "remediation": "Use the approved upper-area award within EUR 4,000 a year; area membership is not itself an EQ appointment."
     },
     {
       "id": "responsibility_allowance_ordinary",
@@ -1630,11 +1707,14 @@
         "section": "Art. 84(1)"
       },
       "discriminant": "ordinary",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for responsibility_allowance/ordinary identified (checked Art. 84(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check an approved ordinary-area responsibility allowance against the EUR 3,000 annual ceiling and the qualifying period."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/18",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-responsibility-ordinary]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-responsibility-ordinary]"
+      ],
+      "remediation": "Use the approved amount within EUR 3,000 a year for formally assigned responsibility without an EQ appointment."
     },
     {
       "id": "seniority_educator_instructor_350",
@@ -1798,10 +1878,13 @@
       },
       "discriminant": "rotating",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands/rules.py; test the monthly rotation eligibility of Art. 25(2)",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Require the employer's monthly rotating roster classification before applying the existing day, night or holiday shift rates."
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_day_shift",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_night_shift"
+      ],
+      "remediation": "Use ShiftWorkEvent only for approved hours in the monthly rotation; an ordinary night or holiday is not a rotating shift."
     },
     {
       "id": "sickness_final_six_months",
@@ -1847,11 +1930,14 @@
         "section": "Art. 52(1)(b)"
       },
       "discriminant": "fixed_term",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/fixed_term identified (checked Art. 52(1)(b)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Scale paid bands to statutory eligible days but reserve the first two months at full pay even for a longer certificate; cap job retention at contract length."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/fixed_term_paid_period",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_preserves_first_two_months_within_the_paid_period[full-pay-floor]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_fixed_term_preserves_first_two_months_within_the_paid_period[term-expiry]"
+      ],
+      "remediation": "Scale the fixed-term pay bands to payable days, preserve the first two calendar months at full rate and stop protection at the term."
     },
     {
       "id": "sickness_lifesaving",
@@ -1931,14 +2017,13 @@
         "section": "Art. 36(1)"
       },
       "discriminant": "ordinary_comporto",
-      "rule": "2022-2024 Art. 36(1), PDF p. 50. The 540-day threshold is tested, but the configured lookback moves each sick day rather than ending at the start of the current episode.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/episode_window_provenance",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[last-half-pay-day]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[unpaid-extension]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_comporto_looks_back_from_the_start_of_the_episode"
       ],
-      "remediation": "Freeze the three-year history window at the start of the current episode so earlier certified days do not drop out during it."
+      "remediation": "Fix the three-year history window at the first day of the current episode and add its days without dropping older qualifying days mid-episode."
     },
     {
       "id": "sickness_part_time_vertical",
@@ -2257,11 +2342,16 @@
         "section": "Art. 57(2)"
       },
       "discriminant": "salary_tranches",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_tfr/salary_tranches identified (checked Art. 57(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply the tabellar tranches already effective at exit to the correct TFS/TFR bases and keep any later increases out."
+      "rule": "2022-2024 Art. 57(2), PDF p. 81 and 2025-2027 Art. 36(2), PDF p. 48: «si considerano solo gli scaglionamenti maturati alla data di cessazione del rapporto.» Resolve salary and the end-of-service contribution basis at the final run.",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_severance_text.py::test_only_tranches_in_force_feed_the_end_of_service_base[tfr-2026]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_severance_text.py::test_only_tranches_in_force_feed_the_end_of_service_base[tfr-2027]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_severance_text.py::test_only_tranches_in_force_feed_the_end_of_service_base[tfs-2026]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_severance_text.py::test_only_tranches_in_force_feed_the_end_of_service_base[tfs-2027]"
+      ],
+      "remediation": "Resolve the salary tranche effective at the end of service in both INADEL regimes; exclude later tabular increases."
     },
     {
       "id": "thirteenth_month_daily_accrual",
@@ -2351,11 +2441,15 @@
         "section": "Art. 57(8)"
       },
       "discriminant": "cap_240_days",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/cap_240_days identified (checked Art. 57(8)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track uninterrupted days at the same mission location and stop the travel treatment after the 240th day."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/mission_expenses/continuous_limit",
+      "calculation": "TravelAllowanceEvent.mission_day",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_continuous_mission_limit_cuts_only_days_after_day_240",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_meal_receipt_is_not_paid_after_the_mission_limit[last]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_meal_receipt_is_not_paid_after_the_mission_limit[past]"
+      ],
+      "remediation": "State the first continuous day of a long stay at one location; cap per-day treatment at 240 and split actual mileage receipts at the cutoff."
     },
     {
       "id": "travel_convenzione",
@@ -2366,11 +2460,13 @@
         "section": "Art. 18(4)"
       },
       "discriminant": "convenzione",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/convenzione identified (checked Art. 18(4)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reimburse the actual declared eligible expenses of the shared assignment under the applicable limits, not a fixed daily allowance."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/documented_refunds/shared_assignment",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_approved_travel_costs[shared-assignment]"
+      ],
+      "remediation": "Use the host authority’s approved actual expense, subject to the mission limits, as a reimbursement in its own run."
     },
     {
       "id": "travel_driver_time",
@@ -2396,11 +2492,13 @@
         "section": "Art. 28(13)"
       },
       "discriminant": "interrupted_leave",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/interrupted_leave identified (checked Art. 28(13)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Link the employer's recall to documented outward, return and wasted prepaid costs, not an automatic travel amount."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/documented_refunds/leave_recall",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_approved_travel_costs[leave-recall]"
+      ],
+      "remediation": "Reimburse the employer-approved cost of returning, resuming the trip and losing prepaid leave on a formal recall."
     },
     {
       "id": "travel_meals_eight_twelve_hours",
@@ -2411,11 +2509,14 @@
         "section": "Art. 57(1)(d)"
       },
       "discriminant": "meals_eight_twelve_hours",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_eight_twelve_hours identified (checked Art. 57(1)(d)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "For the historical band cap the documented cost of one eligible meal at EUR 22.26; don't pay the full limit without a receipt."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/mission_expenses/meal_caps/0/italy",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_meal_receipt_cap[actual-cost]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_meal_receipt_cap[old-one]"
+      ],
+      "remediation": "Cap documented one-meal costs at EUR 22.26 for missions from eight through twelve hours before the October 2026 amendment."
     },
     {
       "id": "travel_meals_eight_twelve_hours_2026",
@@ -2426,11 +2527,13 @@
         "section": "Art. 44(1)"
       },
       "discriminant": "meals_eight_twelve_hours_2026",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_eight_twelve_hours_2026 identified (checked Art. 44(1)).",
-      "calculation": "Bundle travel_allowance=none_in_ccnl; Art. 44 updates reimbursement ceiling to 24.48, distinct from flat allowance.",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use the later EUR 24.48 receipt cap for one meal on an eligible mission after the amendment takes effect."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/mission_expenses/meal_caps/0/italy",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_meal_receipt_cap[new-one]"
+      ],
+      "remediation": "From 29 October 2026 reimburse one approved meal up to EUR 24.48 on the inclusive eight-to-twelve-hour band."
     },
     {
       "id": "travel_meals_over_twelve_hours",
@@ -2441,11 +2544,13 @@
         "section": "Art. 57(1)(c)"
       },
       "discriminant": "meals_over_twelve_hours",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_over_twelve_hours identified (checked Art. 57(1)(c)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply the historical EUR 44.26 aggregate cap to documented meal costs on qualifying longer travel."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/mission_expenses/meal_caps/1/italy",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_meal_receipt_cap[old-two]"
+      ],
+      "remediation": "Apply the historical EUR 44.26 limit once to the total of both meal receipts on longer missions."
     },
     {
       "id": "travel_meals_over_twelve_hours_2026",
@@ -2456,11 +2561,13 @@
         "section": "Art. 44(1)"
       },
       "discriminant": "meals_over_twelve_hours_2026",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/meals_over_twelve_hours_2026 identified (checked Art. 44(1)).",
-      "calculation": "Bundle travel_allowance=none_in_ccnl; Art. 44 updates reimbursement ceiling to 48.68, distinct from flat allowance.",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Replace the aggregate cap for qualifying long missions with EUR 48.68 from the later agreement; keep the receipt total as the payable input."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/mission_expenses/meal_caps/1/italy",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_meal_receipt_cap[new-two]"
+      ],
+      "remediation": "At the October 2026 boundary switch the combined two-meal cap to EUR 48.68; do not treat it as a per-meal rate."
     },
     {
       "id": "travel_remote_flat_rate",
@@ -2471,11 +2578,13 @@
         "section": "Art. 57(5)"
       },
       "discriminant": "remote_flat_rate",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/remote_flat_rate identified (checked Art. 57(5)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay EUR 25.82 per authorised exceptional mission day instead of reimbursing meals/lodging that cannot be obtained."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/mission_expenses/special_daily",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_special_mission"
+      ],
+      "remediation": "Pay the approved EUR 25.82 exceptional mission rate for each day in place of board and lodging receipts."
     },
     {
       "id": "travel_training",
@@ -2486,11 +2595,13 @@
         "section": "Art. 37(7)"
       },
       "discriminant": "training",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for travel/training identified (checked Art. 37(7)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check travel to authorised training against the applicable documented reimbursement rules, without treating it as a wage premium."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/travel_allowance/documented_refunds/training_travel",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_travel_text.py::test_approved_travel_costs[training]"
+      ],
+      "remediation": "Enter the approved documented transport cost of off-site training as a refund, separate from ordinary wages."
     },
     {
       "id": "union_detachment_effective_2027",
@@ -2561,11 +2672,11 @@
         "section": "Art. 27(5)"
       },
       "discriminant": "disability_24_months",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/disability_24_months identified (checked Art. 27(5)).",
+      "rule": "2025-2027 Art. 27(5), PDF p. 36: «Al congedo di cui al presente comma non si applicano le previsioni di cui all’art. 52». The contractual exception removes an HR leave-approval restriction; it does not change the statutory payroll treatment.",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Exclude the contract's ordinary leave restrictions on this statutory leave and address only the contractual exception in the census."
+      "remediation": "Do not enforce the Art. 52 return-to-work waiting period in payroll; this contractual exception governs leave approval by HR."
     },
     {
       "id": "unpaid_leave_doctorate",
@@ -2576,11 +2687,13 @@
         "section": "Art. 51(2)"
       },
       "discriminant": "doctorate",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/doctorate identified (checked Art. 51(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Identify authorised doctorate leave with no salary and keep any separately funded remuneration from being treated as local payroll pay."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/22",
+      "calculation": "AbsenceEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_approved_unpaid_leave_pays_no_salary[doctorate]"
+      ],
+      "remediation": "Record the approved unpaid doctorate interval without importing outside scholarship pay. Declare the exceptional retained pay separately if applicable."
     },
     {
       "id": "unpaid_leave_family_two_years",
@@ -2591,11 +2704,13 @@
         "section": "Art. 51(3)"
       },
       "discriminant": "family_two_years",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/family_two_years identified (checked Art. 51(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Record a granted family absence without salary or seniority, and handle its contractual combination with earlier leave."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/absence_rules/reasons/1",
+      "calculation": "AbsenceEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_approved_unpaid_leave_pays_no_salary[family]"
+      ],
+      "remediation": "Use the documented family-leave reason to stop pay and accrual on the approved dates; the employer certifies any combination with earlier leave."
     },
     {
       "id": "unpaid_leave_training",
@@ -2606,11 +2721,13 @@
         "section": "Art. 47(7)"
       },
       "discriminant": "training",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for unpaid_leave/training identified (checked Art. 47(7)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Separate statutory unpaid training time from the clause's contractual restoration of sickness or service-injury treatment during an interruption."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/23",
+      "calculation": "AbsenceEvent or SicknessEpisode",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_illness_interrupting_training_leave_restores_sick_pay"
+      ],
+      "remediation": "Split the authorised absence at the accepted interruption and submit sickness or service injury for the affected dates, without overlapping unpaid hours."
     },
     {
       "id": "vigilance_allowance_plus_200",
@@ -2636,11 +2753,13 @@
         "section": "Art. 45(1)"
       },
       "discriminant": "employer_program",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for welfare/employer_program identified (checked Art. 45(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Ask for the approved welfare benefit, eligibility and employer-funded value rather than treating a programme budget as individual pay."
+      "rule": "Art. 45(1), PDF p. 61: «la concessione di benefici di natura assistenziale e sociale». WelfareEvent accepts the exempt non-cash benefit value; classify any cash award or taxable benefit separately.",
+      "calculation": "welfare",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_exempt_benefit_is_non_cash"
+      ],
+      "remediation": "Post the value of an approved exempt non-cash welfare benefit; do not infer an individual payment from the programme budget."
     },
     {
       "id": "working_conditions_all",
@@ -2651,11 +2770,14 @@
         "section": "Art. 59(2)(c)"
       },
       "discriminant": "all",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for working_conditions/all identified (checked Art. 59(2)(c)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Identify the locally agreed work-condition exposure and affected days before posting the per-day allowance."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/15",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-working-conditions]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-working-conditions]"
+      ],
+      "remediation": "Post only the approved work-condition award for actual qualifying exposure; days without the exposure add nothing."
     },
     {
       "id": "working_conditions_daily_maximum",
@@ -2666,11 +2788,14 @@
         "section": "Art. 84-bis(1)"
       },
       "discriminant": "daily_maximum",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for working_conditions/daily_maximum identified (checked Art. 84-bis(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Validate the local work-condition daily award against the EUR 15 ceiling and retain zero on days without the stated exposure."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/coverage/notes/16",
+      "calculation": "BonusEvent",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfr-working-conditions-cap]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_awards_text.py::test_approved_duty_allowances_charge_only_the_awarded_pay[tfs-working-conditions-cap]"
+      ],
+      "remediation": "Use the approved work-condition rate up to EUR 15 per eligible day, not EUR 15 on every scheduled day."
     },
     {
       "id": "workplace_injury_all",

@@ -197,7 +197,7 @@ class CumulativeTreatment:
         return min(chained, self.window_days(day))
 
     def window_first(self, day: date) -> date:
-        """Return the first day of the window of the band that ends on ``day``.
+        """Return the lookback start for ``day`` or for the whole episode.
 
         Returns:
             The first day of the treatment chain for a comporto over the
@@ -206,6 +206,8 @@ class CumulativeTreatment:
         """
         if self.cumulation.comporto_over_chain:
             return lim.chain_window_first(self.chain[1], self.band, day)
+        if self.cumulation.episode_window_provenance is not None:
+            day = self.episode.started_on
         if (days := self.band.window_days) is not None:
             return day - timedelta(days=days - 1)
         months = self.band.window_months
@@ -409,9 +411,11 @@ class CumulativeTreatment:
     def _fixed_term_protection_end(self) -> date | None:
         """The contract end when it limits job protection."""
         rule = self.cumulation.fixed_term_paid_period
-        if not self.worker.fixed_term or rule is None or not rule.scale_by_contract:
+        if not self.worker.fixed_term or rule is None:
             return None
-        return self.worker.protection_ends_on()
+        if rule.scale_by_contract or rule.term_caps_protection:
+            return self.worker.protection_ends_on()
+        return None
 
     def paid_rate(self, day: date) -> Decimal:
         """Return the integration rate of ``day`` by the treatment chain.

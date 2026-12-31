@@ -119,6 +119,32 @@ def test_monthly_share_ignores_annual_hours() -> None:
     assert (priced.threshold, priced.hours) == (Decimal(20), Decimal(9))
 
 
+@pytest.mark.parametrize(
+    ("monthly", "annual_when_stated", "month_hours", "expected"),
+    [
+        (False, False, 80, 800),
+        (True, False, None, None),
+        (True, True, None, 800),
+        (True, True, 80, 80),
+    ],
+)
+def test_agreed_hours_select_the_period_of_the_threshold(
+    monthly: bool,
+    annual_when_stated: bool,
+    month_hours: int | None,
+    expected: int | None,
+) -> None:
+    """Annual hours are a fallback only for monthly rules with that variant."""
+    rule = _rule("logistica-trasporto-confetra").model_copy(
+        update={"monthly": monthly, "annual_when_stated": annual_when_stated}
+    )
+    event = replace(
+        _event(Decimal(0), Decimal(800)),
+        agreed_monthly_hours=None if month_hours is None else Decimal(month_hours),
+    )
+    assert rule.agreed_hours(event) == (None if expected is None else Decimal(expected))
+
+
 def test_other_overtime_or_dates_are_not_supplementary() -> None:
     """Weekday overtime, a CCNL without the clause, a day before it."""
     rule = _rule("logistica-trasporto-confetra")
