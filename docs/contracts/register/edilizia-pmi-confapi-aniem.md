@@ -50,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-04-15 |
-| **Ultimo controllo** | 2026-12-27 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-03-01 |
 
 ## Storia dei controlli
@@ -97,6 +97,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-27 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-27 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-14: claude-opus-5-5"
     **Ambito:** Second review of the edilizia group: minimi of the seven levels in the two tranches and the monthly payments, against the testo armonizzato of the renewal of 15 April 2025.
@@ -336,6 +337,11 @@ ritoriale di settore. E.V.R. e percentuale per i riposi annui spettante al lavor
     - NOT ON THE PAGES it had: the rates of INPS, INAIL and of the funds of the law, hashes, dates and addresses of the sources.
     - It holds AGAINST THE WORDS of Art. 11 the 173 of a discontinuous worker on the lettera a): kept for the worker and declared (105.20 a month at level 3); and the TFR without the percentage of the caposquadra, which Art. 24 n. 4 names and the closed list of Art. 33 does not.
     - Written after its last reading, on its own words and not read again: the 13.95 at the divisor 208 in the note on the 4 November.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.
+
+    - PDF page 85: the clause gives the quota "per il mese di novembre", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before.
 
 ## Minimi con descrizione
 

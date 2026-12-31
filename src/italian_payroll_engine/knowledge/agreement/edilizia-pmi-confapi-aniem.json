@@ -5972,7 +5972,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
-    "source_hash": "d19c59cd87f6500a71e8b0b637f69ebede9eeac146a1fa5ef080051b4ff1d6de",
+    "source_hash": "4badbf8d6754f05838c08f7e8987e1733da73f3c71f893fa4fb8b40840cd2257",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -7921,7 +7921,8 @@
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-sunday-holidays"
           }
-        }
+        },
+        "requires_service_on_november_fourth": true
       },
       "provenance": {
         "status": "verified",
@@ -10619,6 +10620,27 @@
           "It holds AGAINST THE WORDS of Art. 11 the 173 of a discontinuous worker on the lettera a): kept for the worker and declared (105.20 a month at level 3); and the TFR without the percentage of the caposquadra, which Art. 24 n. 4 names and the closed list of Art. 33 does not.",
           "Written after its last reading, on its own words and not read again: the 13.95 at the divisor 208 in the note on the 4 November."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-opus-november-fourth",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.sunday_holidays.ex_november_fourth"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
+            "sha256": "25828567c377c4892c46d6e1c47734aef275933f4a3619ee74dc424fd080dcba"
+          }
+        ],
+        "findings": [
+          "PDF page 85: the clause gives the quota \"per il mese di novembre\", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

@@ -187,7 +187,7 @@ Solo per memoria, non sono più limiti.
 ### Senza effetto sugli importi
 
 !!! note ""
-    COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the engine ends the comporto at 240 days. The days past 180 are unpaid either way.
+    COMPORTO OF ONE ILLNESS (Art. 105, PDF p. 51): up to 300 days of the same illness in a calendar year when certified before the worker reaches 240 sick days. State the certificate using SicknessEpisode.same_episode_certified_on; without it the limit is 240 days. The days past 180 are unpaid either way.
 
 ### Di tutto il motore
 
