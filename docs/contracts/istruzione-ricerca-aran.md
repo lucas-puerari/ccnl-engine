@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 172 su 173 |
+| **Clausole con risposta** | 180 su 193 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -35,10 +35,10 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 38 clausole, 22 calcolate"
+??? note "Paga base: 40 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Arretrati dopo la reintegrazione | Art. 28 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Arretrati dopo la reintegrazione | Art. 28(4) (PDF p. 43) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
     | Compenso per attività aggiuntive | Art. 104 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Compenso per attività aggiuntive | Art. 130 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Compenso per attività aggiuntive | Art. 132 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
@@ -56,6 +56,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 58 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Minimo tabellare | Art. 61 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Minimo tabellare | Art. 71 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Art. 76 (PDF p. 69) | non ancora calcolata |
+    | Minimo tabellare | Art. 76 minute (PDF p. 69) | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
     | Minimo tabellare (2 clausole) | Tabella A1 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
@@ -74,7 +76,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Progressione di anzianità | Art. 79 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Scatti di anzianità | Art. 51 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 11 clausole, 11 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 12 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio contrattuale | Art. 30 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -85,6 +87,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Tredicesima | Art. 62 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Tredicesima (2 clausole) | Art. 80 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
+    | Tredicesima | Art. 80(5) (PDF p. 74) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non ancora calcolata |
     | Una tantum contrattuale | Art. 16 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | calcolata |
     | Una tantum contrattuale | Art. 7 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |
 
@@ -95,7 +98,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro notturno | Tabella E1.8 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Orario di lavoro | Art. 55 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Straordinario | Art. 107 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
-    | Straordinario | Art. 14 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Straordinario | Art. 14(3) (PDF p. 25) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
     | Straordinario | Art. 43 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Straordinario | Art. 43 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Straordinario | Art. 45 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -118,9 +121,18 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Festività retribuite | Art. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Festività retribuite | Art. 60 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 22 clausole, 11 calcolate"
+??? note "Ferie, permessi e congedi: 31 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Aspettativa non retribuita | Art. 16(4) (PDF p. 27) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 18(3) (PDF p. 30) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 35(13)-(15) (PDF p. 57) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 35(14)-(15) (PDF p. 57) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 42(4) (PDF p. 46) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 47(3) (PDF p. 68) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 54(2) (PDF p. 56) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 62(10) (PDF p. 81) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 70(3) (PDF p. 89) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Congedo per vittime di violenza | Art. 17 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | ART.14 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
     | Ferie | Art. 105 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
@@ -206,11 +218,23 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Rimborso spese | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Vitto e alloggio (2 clausole) | Art. 21 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 3 clausole, 1 calcolata"
+??? note "Fondi, previdenza e welfare: 7 clausole, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo pensione | March 2001 Espero agreement Art. 11(2) (PDF p. 481) | calcolata |
+    | Fondo pensione | March 2001 Espero agreement Art. 11(2) (PDF p. 481) | non ancora calcolata |
+    | Fondo pensione | March 2001 Espero agreement Art. 11(3) (PDF p. 481) | non ancora calcolata |
+    | Fondo pensione | March 2001 Espero agreement Art. 13(3) (PDF p. 482) | non ancora calcolata |
+    | Fondo pensione | March 2001 Espero agreement Art. 14(1)-(4) (PDF p. 482) | non ancora calcolata |
+    | Fondo pensione | March 2001 Espero agreement Art. 14(3) (PDF p. 482) | non ancora calcolata |
+    | Fondo pensione | March 2001 Espero agreement Art. 16 (PDF p. 484) | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 31 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Permessi sindacali retribuiti | Art. 73 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
+    | Sospensione disciplinare | Art. 26(2) (PDF p. 40) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
     | Trattenuta disciplinare | Art. 93 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
 ??? note "Fine del rapporto e TFR: 8 clausole, 6 calcolate"
