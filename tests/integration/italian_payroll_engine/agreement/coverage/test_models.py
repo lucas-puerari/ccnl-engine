@@ -27,6 +27,9 @@ _MISSING, _NOT_APPLICABLE = SalaryGapKind.MISSING, SalaryGapKind.NOT_APPLICABLE
 #: Declared gaps of the required series: CCNL, gap kind, first date with a
 #: value, and how many series declare it.
 _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
+    # Allowances of arts. 61-63 between the start of the tables, 1 July 2020, and
+    # the signing of 8 October 2020: the text does not date them back (40 rows).
+    ("sanita-privata-aiop-aris", _MISSING, date(2020, 10, 9)): 40,
     # VP1 and VP2 cash-handling allowance before the January 2025 snapshot.
     ("tessile-smi", _MISSING, date(2025, 1, 1)): 2,
     # Renewal of 2024, PDF pp. 2 and 34: the cash allowance of every worker

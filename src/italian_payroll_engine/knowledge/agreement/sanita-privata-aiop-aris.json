@@ -1462,7 +1462,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -1611,7 +1612,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -1760,7 +1762,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -1913,7 +1916,8 @@
           "tfr_relevant": false,
           "excluded_roles": [
             "protected_healthcare_coordinator"
-          ]
+          ],
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "HEALTHCARE_COORDINATION_PROTECTED",
@@ -1959,7 +1963,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "SPECIFIC_D_CARE",
@@ -2005,7 +2010,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -2154,7 +2160,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -2307,7 +2314,8 @@
           "tfr_relevant": false,
           "excluded_roles": [
             "protected_healthcare_coordinator"
-          ]
+          ],
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "HEALTHCARE_COORDINATION_PROTECTED",
@@ -2353,7 +2361,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "SPECIFIC_LEGACY_MIDWIFE",
@@ -2400,7 +2409,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_threshold": 96
+          "service_months_threshold": 96,
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -2549,7 +2559,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -2702,7 +2713,8 @@
           "tfr_relevant": false,
           "excluded_roles": [
             "protected_healthcare_coordinator"
-          ]
+          ],
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "HEALTHCARE_COORDINATION_PROTECTED",
@@ -2748,7 +2760,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "SPECIFIC_QUALIFIED_OFFICE",
@@ -2794,7 +2807,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "SPECIFIC_LEGACY_MIDWIFE",
@@ -2841,7 +2855,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_threshold": 96
+          "service_months_threshold": 96,
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -2990,7 +3005,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -3143,7 +3159,8 @@
           "tfr_relevant": false,
           "excluded_roles": [
             "protected_healthcare_coordinator"
-          ]
+          ],
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "HEALTHCARE_COORDINATION_PROTECTED",
@@ -3189,7 +3206,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "SPECIFIC_LEGACY_MIDWIFE",
@@ -3236,7 +3254,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_threshold": 96
+          "service_months_threshold": 96,
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -3385,7 +3404,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -3538,7 +3558,8 @@
           "tfr_relevant": false,
           "excluded_roles": [
             "protected_healthcare_coordinator"
-          ]
+          ],
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "HEALTHCARE_COORDINATION_PROTECTED",
@@ -3584,7 +3605,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "SPECIFIC_QUALIFIED_OFFICE",
@@ -3630,7 +3652,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "SPECIFIC_LEGACY_MIDWIFE",
@@ -3677,7 +3700,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_threshold": 96
+          "service_months_threshold": 96,
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -3826,7 +3850,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -4079,7 +4104,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_until": 60
+          "service_months_until": 60,
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_ASSISTANT_SENIOR",
@@ -4126,7 +4152,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_threshold": 60
+          "service_months_threshold": 60,
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_ADMIN",
@@ -4173,7 +4200,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_until": 60
+          "service_months_until": 60,
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_ADMIN_SENIOR",
@@ -4220,7 +4248,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_threshold": 60
+          "service_months_threshold": 60,
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -4369,7 +4398,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -4521,7 +4551,8 @@
           },
           "excluded_roles": [
             "classified_hospital_coadjutor"
-          ]
+          ],
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_HOSPITAL_COADJUTOR",
@@ -4567,7 +4598,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_SENIOR_OFFICE",
@@ -4613,7 +4645,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_ADMIN",
@@ -4660,7 +4693,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_until": 60
+          "service_months_until": 60,
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_ADMIN_SENIOR",
@@ -4707,7 +4741,8 @@
               "effective_from": "2020-10-09"
             }
           },
-          "service_months_threshold": 60
+          "service_months_threshold": 60,
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_REHAB_DIRECTOR",
@@ -4753,7 +4788,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -4902,7 +4938,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_MIDSIZE_DIRECTOR",
@@ -4951,7 +4988,8 @@
           },
           "excluded_roles": [
             "large_or_classified_administrative_director"
-          ]
+          ],
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_LARGE_DIRECTOR",
@@ -4997,7 +5035,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "PROFESSIONAL_SCIENTIFIC_DIRECTOR",
@@ -5043,7 +5082,8 @@
               "verification_status": "unverified",
               "effective_from": "2020-10-09"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -5297,7 +5337,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "b34d3a142a3920767a772bb5e4c92d3c2f6696ddf3136abaddced8cbcca7e15c",
+    "source_hash": "f687c0bea0f4e176f308b6b73fc6388bbc841f2b8dea7f88c27ead9320ff9e9d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

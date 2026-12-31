@@ -1160,8 +1160,8 @@ def test_a_gas_acqua_resignation_asks_the_pension_role(
     ("agreement", "level", "cause", "expected"),
     [
         (
-            "funzioni-centrali-aran",
-            "ASSISTENTI",
+            "anas",
+            "C",
             TerminationCause.RESIGNATION,
             ([], ["notice_band_missing"]),
         ),
