@@ -53,6 +53,20 @@ def _validate_certificate(episode: SicknessEpisode) -> None:
         )
 
 
+def _validate_medical_visit(episode: SicknessEpisode) -> None:
+    """Require positive hours on a single dated appointment in the history.
+
+    Raises:
+        InvalidInputError: When the hours or the recorded span are invalid.
+    """
+    name = f"{_OWNER}.medical_visit_hours"
+    hours = episode.medical_visit_hours
+    require_decimal(hours, name, feature=_FEATURE, positive=True, optional=True)
+    if hours is not None and episode.started_on != episode.ended_on:
+        msg = "An hourly medical visit must be recorded on a single date"
+        raise InvalidInputError(msg, field=name, feature=_FEATURE)
+
+
 def validate_episode(episode: SicknessEpisode) -> None:
     """Reject an episode whose fields are malformed or inconsistent.
 
@@ -67,6 +81,7 @@ def validate_episode(episode: SicknessEpisode) -> None:
     require_date(episode.started_on, f"{_OWNER}.started_on", feature=_FEATURE)
     require_date(episode.ended_on, f"{_OWNER}.ended_on", feature=_FEATURE)
     _validate_certificate(episode)
+    _validate_medical_visit(episode)
     require_str(
         episode.relapse_of,
         f"{_OWNER}.relapse_of",

@@ -10,7 +10,7 @@
 | **Lavoratori** | 36.344 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 20 su 127 |
+| **Clausole con risposta** | 20 su 128 |
 
 [← Scheda del contratto](../bcc-credito-cooperativo.md)
 

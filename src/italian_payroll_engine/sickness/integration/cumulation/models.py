@@ -185,6 +185,7 @@ class SicknessCumulation(BaseModel):
     fixed_term_comporto_share: ContractShareComporto | None = None
     restart_after_full_pay_months: int | None = Field(default=None, ge=1)
     periodic_checks_outside_comporto: bool = False
+    medical_visit_hours_per_day: Decimal | None = Field(default=None, gt=0)
     qualifying_kinds: frozenset[SeriousIllnessKind] = frozenset()
     comporto_over_chain: bool = False
     prolonged: ProlongedComporto | None = None
@@ -236,8 +237,10 @@ class SicknessCumulation(BaseModel):
         prior_worked_days: int | None,
         started_on: date,
         certified_until: date,
+        *,
+        contract_days: int | None = None,
     ) -> Self:
-        """Scale the pay tiers to days paid under a fixed-term appointment.
+        """Scale the pay tiers and cap paid days under a fixed-term appointment.
 
         Returns:
             The ordinary bands if no paid-period clause applies; otherwise
@@ -250,7 +253,11 @@ class SicknessCumulation(BaseModel):
             update={
                 "bands": (
                     rule.band(
-                        self.bands[0], prior_worked_days, started_on, certified_until
+                        self.bands[0],
+                        prior_worked_days,
+                        started_on,
+                        certified_until,
+                        contract_days=contract_days,
                     ),
                 )
             }

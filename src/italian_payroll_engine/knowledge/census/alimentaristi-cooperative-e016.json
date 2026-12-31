@@ -3,6 +3,24 @@
   "ccnl_id": "alimentaristi-cooperative-e016",
   "requirements": [
     {
+      "id": "absence_deduction_unpaid_day",
+      "institute": "absence_deduction",
+      "variant": "unpaid_day",
+      "source": {
+        "document_id": "alimentaristi-cooperative-2024-renewal",
+        "section": "Art. 45 A), Chiarimento a verbale b)"
+      },
+      "discriminant": "unpaid_day",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.absence_rules.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-alimentaristi-cooperative-e016]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-alimentaristi-cooperative-e016]"
+      ],
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold each scheduled missed hour at normal monthly pay over 173. The general daily definition is separate."
+    },
+    {
       "id": "annual_leave_accrual",
       "institute": "annual_leave",
       "variant": "accrual",

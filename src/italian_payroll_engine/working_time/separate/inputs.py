@@ -27,11 +27,17 @@ class SeparateWorkKind(StrEnum):
         DETACHED_OVERTIME: Overtime not joined to the normal hours of the day.
         ON_CALL_REMOTE: Work from remote on a call during a standby.
         ON_CALL_ON_SITE: Work at the place of the call during a standby.
+        ADDITIONAL_SERVICE: Approved additional services, distinct from overtime.
+        TEACHING_OUTSIDE_HOURS: Teaching outside the ordinary schedule.
+        TEACHING_INSIDE_HOURS: Teaching in the schedule with eligible preparation.
     """
 
     DETACHED_OVERTIME = "detached_overtime"
     ON_CALL_REMOTE = "on_call_remote"
     ON_CALL_ON_SITE = "on_call_on_site"
+    ADDITIONAL_SERVICE = "additional_service"
+    TEACHING_OUTSIDE_HOURS = "teaching_outside_hours"
+    TEACHING_INSIDE_HOURS = "teaching_inside_hours"
 
 
 class SeparateWorkTime(StrEnum):

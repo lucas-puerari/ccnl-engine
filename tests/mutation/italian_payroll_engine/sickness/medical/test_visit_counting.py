@@ -1,0 +1,148 @@
+"""Direct checks of the opt-in rolling appointment history and hourly pay."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+
+import pytest
+
+from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.allocation.rules import processing_order
+from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.handlers import _span
+from italian_payroll_engine.sickness.medical import services
+from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
+from italian_payroll_engine.sickness.medical.rules import split_visit_days
+from italian_payroll_engine.sickness.medical.validators import (
+    check_medical_visit_overlap,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.term.rules import SicknessTerms
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.absence.inputs import AbsenceEvent
+    from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.sickness.day.models import SickPayRules
+
+_DAY = date(2026, 3, 10)
+_NEXT = date(2026, 3, 11)
+_VISIT = MedicalVisitEvent(_DAY, hours=Decimal(3), used_hours=Decimal(0))
+_SICK = SicknessEpisode("sick", _NEXT, _NEXT)
+
+
+def test_only_completed_visit_days_within_inclusive_dates() -> None:
+    """The dated remainder is pooled, but neither outside date contributes."""
+    visits = [
+        SicknessEpisode(str(i), day, day, medical_visit_hours=Decimal(hours))
+        for i, (day, hours) in enumerate([
+            (date(2026, 3, 9), "8"),
+            (_DAY, "2.5"),
+            (_NEXT, "8.5"),
+            (date(2026, 3, 12), "7"),
+        ])
+    ]
+    illness = SicknessEpisode("ill", date(2026, 3, 8), date(2026, 3, 8))
+    records = [illness, *visits]
+    assert split_visit_days(records, _DAY, _NEXT, None) == (records, 0)
+    assert split_visit_days(records, _DAY, _NEXT, Decimal(6)) == ([illness], 1)
+
+
+def test_only_opted_in_appointments_reorder_and_reject_overlap() -> None:
+    """An earlier visit must reach the history before a later sickness."""
+    assert [i for i, _ in processing_order((_SICK, _VISIT))] == [0, 1]
+    assert [i for i, _ in processing_order((_SICK, _VISIT), count_visits=True)] == [
+        1,
+        0,
+    ]
+    check_medical_visit_overlap((_SICK, _VISIT), count_hours=True)
+    with pytest.raises(InvalidInputError, match="overlaps another absence"):
+        check_medical_visit_overlap((_VISIT, _VISIT), count_hours=True)
+
+
+@pytest.mark.parametrize("hours", [Decimal(0), Decimal(-1), Decimal(3)])
+def test_visit_history_record_requires_positive_hours_on_one_date(
+    hours: Decimal,
+) -> None:
+    """Neither negative measures nor a medical visit span is historical credit."""
+    with pytest.raises(InvalidInputError, match=r"medical_visit_hours|single date"):
+        SicknessEpisode("visit", _DAY, _NEXT, medical_visit_hours=hours)
+
+
+def _base(*_args: object, **_kwargs: object) -> SimpleNamespace:
+    return SimpleNamespace(rate=Decimal(18))
+
+
+def _ctx(employed: tuple[date, date] | None) -> _EventHandlerCtx:
+    return cast(
+        "_EventHandlerCtx",
+        SimpleNamespace(
+            sickness=SicknessTerms(employed=employed),
+            hourly=SimpleNamespace(base=_base),
+        ),
+    )
+
+
+def _rules(rate: Decimal, past: bool) -> SickPayRules:
+    return cast(
+        "SickPayRules",
+        SimpleNamespace(
+            cumulative=lambda *_: SimpleNamespace(
+                day=lambda *_: CcnlDay(past, rate, rate)
+            )
+        ),
+    )
+
+
+@pytest.mark.parametrize(
+    ("rate", "past", "deduction"),
+    [("1", False, None), ("0.9", False, "1.8"), ("0.5", False, "9"), ("1", True, "18")],
+)
+def test_hourly_visit_effect_posts_only_the_unpaid_share(
+    monkeypatch: pytest.MonkeyPatch, rate: str, past: bool, deduction: str | None
+) -> None:
+    """A visit beyond protection receives zero; full pay needs no posting."""
+    withheld = []
+
+    def absence(event: AbsenceEvent, _ctx: _EventHandlerCtx) -> EventEffect:
+        withheld.append(event.hourly_rate)
+        assert event.hours == Decimal(3)
+        return EventEffect()
+
+    monkeypatch.setattr(services, "_handle_absence", absence)
+    result = services.hourly_visit_effect(
+        _VISIT, _ctx((_DAY, _NEXT)), _rules(Decimal(rate), past)
+    )
+    assert withheld == ([] if deduction is None else [Decimal(deduction)])
+    assert result.sickness_episode is not None
+    assert result.sickness_episode.medical_visit_hours == 3
+
+
+@pytest.mark.parametrize("employed", [None, (_NEXT, _NEXT)])
+def test_hourly_visit_requires_employment(employed: tuple[date, date] | None) -> None:
+    """Report a date outside employment rather than posting sick pay."""
+    with pytest.raises(InvalidInputError, match="within the employed month"):
+        services.hourly_visit_effect(_VISIT, _ctx(employed), _rules(Decimal(1), False))
+
+
+def test_opt_in_is_only_the_converted_sickness_model() -> None:
+    """An absent rule or a leave bank alone does not count towards sickness."""
+    assert not services.counts_appointments(SicknessTerms())
+    for hours in (None, Decimal(6)):
+        roll = SimpleNamespace(medical_visit_hours_per_day=hours)
+        rules = cast(
+            "SickPayRules", SimpleNamespace(ccnl=SimpleNamespace(cumulation=roll))
+        )
+        assert services.counts_appointments(SicknessTerms(rules=rules)) is (
+            hours is not None
+        )
+
+
+def test_history_record_is_not_a_current_sickness_event() -> None:
+    """The dated hours belong in opening history, not in the sickness handler."""
+    recorded = SicknessEpisode("visit", _DAY, _DAY, medical_visit_hours=Decimal(3))
+    with pytest.raises(InvalidInputError, match="MedicalVisitEvent"):
+        _span(recorded, SicknessTerms(employed=(_DAY, _NEXT)))

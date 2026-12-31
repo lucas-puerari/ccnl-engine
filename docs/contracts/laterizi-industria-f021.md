@@ -219,7 +219,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Art. 55, assistenza sanitaria | calcolata |
     | Fondo sanitario | Art. 55bis | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 9 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 9 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Permessi sindacali retribuiti | Art. 31(B)(5) | non ancora calcolata |
@@ -228,7 +228,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 40 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 43(5) | non ancora calcolata |
     | Trattenuta disciplinare | Art. 51 | non ancora calcolata |
-    | Trattenuta per assenza | Art. 78 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 78 | calcolata, lettura da confermare |
     | Trattenuta per danni | Art. 27 | non ancora calcolata |
     | Trattenute sindacali | Art. 42 | non ancora calcolata |
 

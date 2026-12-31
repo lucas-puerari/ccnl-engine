@@ -209,14 +209,14 @@ def _with_supplementary_excess(
     excess = excess_rate(event, bands.supplementary_excess)
     if excess is None or event.multiplier is not None or paid.multiplier is None:
         return paid, None, None
+    rule = present(bands.supplementary_excess)
     if excess.unknown:
         fact = (
             "supplementary_hours_before"
             if event.supplementary_hours_before is None
-            else "agreed_annual_hours"
+            else rule.agreed_hours_fact
         )
         return paid, None, missing_fact(SUPPLEMENTARY_UNKNOWN, fact)
-    rule = present(bands.supplementary_excess)
     base = paid.multiplier - 1
     multiplier = paid.multiplier + (excess.rate - base) * excess.hours / event.hours
     paid = replace(paid, multiplier=multiplier)

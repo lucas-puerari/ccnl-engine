@@ -10,7 +10,7 @@
 | **Lavoratori** | 15.290 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 9 su 163 |
+| **Clausole con risposta** | 9 su 164 |
 
 [← Scheda del contratto](../alimentaristi-cooperative-e016.md)
 

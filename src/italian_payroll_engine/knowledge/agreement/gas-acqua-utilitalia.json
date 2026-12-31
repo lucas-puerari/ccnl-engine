@@ -2400,7 +2400,7 @@
     "effective_from": "2022-10-01",
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
-    "source_hash": "bc2ae91092e05479858070bd50954d191cc382d12f0818cfdd690f0478b93939",
+    "source_hash": "ed223c2e57d73ff50e89675de608ed4d866465281e09341c3ef492253c95e385",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3164,7 +3164,36 @@
         },
         "transformation": "Monthly pay divided by 167, times dated full-time weekly hours divided by the working days of the week. Used for insured absence; the general unpaid-day posting remains derived."
       },
-      "weekly_daily_quota": true
+      "weekly_daily_quota": true,
+      "unpaid_day": [
+        {
+          "method": "week_hours",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-gas-acqua-2025-integrale",
+                "title": "CCNL Gas-Acqua 8 maggio 2025, testo integrale",
+                "kind": "associazione",
+                "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+                "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292",
+                "published_on": "2025-05-08"
+              },
+              "page": "118",
+              "section": "Art. 35(5)",
+              "quote": "lavoro diviso per il numero dei giorni lavorativi della settimana."
+            },
+            "transformation": "Use the general daily pay of monthly pay / 167 times contractual weekly hours over working days per week. Keep the existing insured weekly calculation unchanged.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:56:57+00:00",
+              "verification_status": "unverified"
+            }
+          },
+          "divisor": "167"
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",

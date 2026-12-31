@@ -227,7 +227,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo pensione (4 clausole) | Art. 61 | non ancora calcolata |
     | Fondo sanitario | Art. 61 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 12 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 12 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 66 | non ancora calcolata |
@@ -239,7 +239,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 6 A | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 61 | non ancora calcolata |
     | Sospensione disciplinare | Art. 66 | non ancora calcolata |
-    | Trattenuta per assenza | Art. 72 b) | non ancora calcolata |
+    | Trattenuta per assenza | Art. 72 b) | calcolata, lettura da confermare |
     | Trattenute per danni materiali | Art. 64 | non ancora calcolata |
     | Trattenute sindacali | Art. 19 | non ancora calcolata |
 

@@ -90,7 +90,7 @@ class Employment(EntrustedWork, WithheldSums):
         weekly_hours: Contracted weekly hours, required for domestic CCNLs (INPS
             bracket); below ``full_time_weekly_hours`` it scales the pay.
         full_time_weekly_hours: Full-time weekly hours, at least ``weekly_hours``.
-        full_time_week_days: Working days of the full-time week, 5 or 6; a CCNL
+        full_time_week_days: Working days of the full-time week, 4 to 6; a CCNL
             that sets the daily pay by the week (Pulizia art. 34: 22 or 26) uses
             it.  ``None`` keeps the CCNL default divisor.
         qualifying_shifts: Whether the worker is in a rotation of 15 or more weekly

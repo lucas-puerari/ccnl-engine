@@ -102,6 +102,12 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "read by a CCNL whose diaria depends on the overnight stay: unstated, "
         "the event of such a CCNL without daily_amount is rejected"
     ),
+    "TravelAllowanceEvent.eligible_meal_expenses": absence_is_fact(
+        "no request to price documented meals when approved meal cost is unstated"
+    ),
+    "TravelAllowanceEvent.special_mission": absence_is_fact(
+        "ordinary trip unless the caller confirms a special mission instead"
+    ),
     "TravelAllowanceEvent.mileage_reimbursement": absence_is_fact(
         "no mileage refund without an employer-confirmed total expense on the "
         "event; no rate is inferred from distance alone"

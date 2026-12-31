@@ -223,13 +223,15 @@
         "section": "p. 76"
       },
       "discriminant": "unpaid_hour_deduction_1_over_173",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.absence_rules",
-      "calculation": "src/italian_payroll_engine: base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.absence_rules.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_hourly_absence"
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_hourly_absence",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-ceramica-industria-confindustria]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-ceramica-industria-confindustria]"
       ],
-      "remediation": "Second-read the derived hourly method before full-day posting; identify any locally agreed deviation and its explicit deduction clause."
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold each scheduled missed hour at monthly actual pay over 173, including a multi-week roster."
     },
     {
       "id": "board_lodging_company_canteen_existing",

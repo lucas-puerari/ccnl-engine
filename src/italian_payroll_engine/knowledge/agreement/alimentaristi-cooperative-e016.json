@@ -4609,7 +4609,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
-    "source_hash": "9c91c9a4cb504d06de09bbb368407d56f6e641f22a023f157b642cf56053280f",
+    "source_hash": "86dda2604f5fcf93b710b07f7400ac9932f1dc4373f4eb168a6a9fe5000d3db6",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5078,7 +5078,37 @@
           },
           "transformation": "Each missed hour is deducted using the monthly wage divided by 173; a full day stated as hours uses the scheduled hours, not the general daily divisor."
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "alimentaristi-cooperative-2024-renewal",
+                "title": "Accordo di rinnovo 14 maggio 2024",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2024/05/CCNL-cooperazione-alimentare-Accordo-firmato-2023-2027.pdf",
+                "sha256": "b823ac0b7fbc784ab7a49cbbe1e88601b1a0fd926d777a6ef9af45bd23d783c3",
+                "published_on": "2024-05-14"
+              },
+              "page": "49",
+              "section": "Art. 45 A), Chiarimento a verbale b)",
+              "quote": "per 173, le quote relative alle ore normali non lavorate o comunque non retribuibili"
+            },
+            "extraction": {
+              "effective_from": "2023-12-01",
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:56:57+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Withhold each scheduled missed hour at normal monthly pay over 173. The general daily definition is separate."
+          },
+          "divisor": "173"
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
