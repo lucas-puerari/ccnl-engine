@@ -8,7 +8,7 @@
 | **Codice CNEL** | T231 |
 | **Ultimo rinnovo** | 15 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 24 su 128 |
+| **Clausole con risposta** | 26 su 131 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -141,12 +141,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Parte II, Art. 55 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
     | Riposo compensativo | Parte II, Art. 34 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 3 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Parte II, Art. 44 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
-    | Malattia | Parte II, Art. 42 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata, lettura da confermare |
-    | Malattia | Parte II, Art. 42 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Parte II, Art. 44 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Malattia (2 clausole) | Parte II, Art. 42 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | calcolata |
+    | Malattia | Parte II, Art. 43 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -184,10 +184,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Integrazione per contratto di solidarietà | Allegato 2, C.5 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
     | Previdenza complementare (2 clausole) | Art. 10 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Trattenuta disciplinare (2 clausole) | Parte II, Art. 69 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
+    | Trattenuta per assenza | Parte II, Art. 27 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
     | Trattenuta per sciopero | Art. 15 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
     | Trattenute sindacali | Art. 16 [↗](https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf) | non ancora calcolata |
 

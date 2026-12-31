@@ -1972,7 +1972,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-laiche-aninsei",
       "ruleset_version": "2026.2",
-      "source_hash": "19fcd6571fc28e5413cf49275999149ac260988c066489c8be09c2487ff56442",
+      "source_hash": "e7689755b23e62c2323988b6f6178213f7c311167c6d3c6eab2bf48363879135",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/scuole-private-laiche-aninsei.json.gz"
@@ -4718,7 +4718,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d4ce450b34603ca0f942ea8099d226903561eefb9844c76da176798c5d06b8a5",
+      "source_hash": "2a7bda4cf350cb478958f4902d3b625c5d806b1c6fc5b7dbb35379a5686d9857",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/scuole-private-laiche-aninsei.json.gz",
