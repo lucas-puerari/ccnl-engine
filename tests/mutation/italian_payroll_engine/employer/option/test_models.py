@@ -45,6 +45,7 @@ def test_the_engine_knows_the_patron_permits_option() -> None:
             "special_transport",
         }),
         "oil_sector": frozenset({"gpl", "lubricants"}),
+        "inail_advance": frozenset({"authorised", "not_authorised"}),
     }
     assert (PATRON_PERMITS, PATRON_HOLIDAY, PATRON_REPLACED) == (
         "patron_permits",
