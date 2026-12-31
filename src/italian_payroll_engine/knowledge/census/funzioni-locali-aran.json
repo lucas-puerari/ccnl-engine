@@ -1016,11 +1016,13 @@
         "section": "Art. 55(9-bis)(d)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for maternity/part_time_vertical identified (checked Art. 55(9-bis)(d)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model maternity/part_time_vertical from Art. 55(9-bis)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 55(9-bis)(d), PDF p. 78: keep the full calendar span including nonworking dates and pay the worker's contracted fixed amount throughout.",
+      "calculation": "maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_vertical_maternity_keeps_the_whole_contracted_month"
+      ],
+      "remediation": "Pass the entire maternity span without skipping the worker's non-rostered dates, at the contracted part-time pay."
     },
     {
       "id": "military_leave_salary_difference",
@@ -1415,11 +1417,14 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "study",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study identified (checked Art. 34(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model paid_leave/study from Art. 34(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 34(1), PDF p. 47: the approved standard study allowance is 150 hours per calendar year, paid in monthly salary. The authority approves award and cohort eligibility.",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_approved_standard_study_permit_keeps_monthly_pay",
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_study_permit_does_not_exceed_the_approved_bank"
+      ],
+      "remediation": "Use the standard study role only for employer-approved hours within the normal bank; reduced limits are separate variants."
     },
     {
       "id": "paid_leave_study_fixed_term",
@@ -1434,7 +1439,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/study_fixed_term from Art. 34(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Require at least six continuous months on the agreed term, then scale 150 study hours by the time contracted in the reference calendar year."
     },
     {
       "id": "paid_leave_study_part_time_student",
@@ -1449,7 +1454,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/study_part_time_student from Art. 34(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Scale the approved study bank by ordinary degree duration over part-time degree duration, independently of the employee's weekly hours."
     },
     {
       "id": "parental_leave_child_sick",
@@ -1496,26 +1501,32 @@
         "section": "Art. 29(2 bis)"
       },
       "discriminant": "full_thirteenth_accrual",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/full_thirteenth_accrual identified (checked Art. 29(2 bis)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model parental_leave/full_thirteenth_accrual from Art. 29(2 bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2025-2027 Art. 29(2-bis), PDF p. 37: parental leave stays in the ordinary 365ths of service even if cash pay in the month is reduced.",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_reduced_parental_pay_does_not_reduce_the_2027_thirteenth"
+      ],
+      "remediation": "Retain all parental dates in thirteenth accrual while applying the actual reduced leave pay to the monthly salary."
     },
     {
       "id": "parental_leave_hourly",
       "institute": "parental_leave",
       "variant": "hourly",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 35(8)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 29(7), PDF p. 38; previously 2022-2024 Art. 35(8), PDF p. 50"
       },
       "discriminant": "hourly",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/parental_hourly",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 6 hours per day full-time; prorated part-time from 2026-10-29; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_parental_last_full_day_can_be_taken_in_hours[six-hours]",
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_parental_last_full_day_can_be_taken_in_hours[half-time-three-hours]",
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_parental_minimum_is_one_hour_even_for_shorter_schedules"
+      ],
+      "remediation": "Convert six full-time leave hours or their part-time equivalent to one day, but enforce the absolute one-hour minimum."
     },
     {
       "id": "pension_contribution_police_road_fines",
@@ -2293,10 +2304,12 @@
       },
       "discriminant": "part_year",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/accrual_rule",
-      "calculation": "Bundle service_days_365; extra_month/models.py prorates by qualifying service days over 365; no exact contract-specific collected test.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect part-year service-day and exclusion scenarios for this CCNL; check proration against the clause."
+      "calculation": "2019-2021 Art. 75(5), PDF p. 96: multiply the individual monthly base in the last month of service by qualifying service days over 365.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_part_year_thirteenth_is_paid_at_the_exit_rate"
+      ],
+      "remediation": "Pay the earned 365ths at the exit month's individual monthly salary rather than paying a full thirteenth or using the compartment allowance."
     },
     {
       "id": "thirteenth_month_reduced_absence",
@@ -2311,7 +2324,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add thirteenth_month/reduced_absence clause-specific rule to bundle and engine; collect an exact funzioni-locali-aran test."
+      "remediation": "Reduce thirteenth accrual for ordinary reduced-pay dates; add an exception to preserve full accrual for parental leave under the later agreement."
     },
     {
       "id": "travel_between_offices_work_time",

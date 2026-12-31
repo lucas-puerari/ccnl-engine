@@ -1014,9 +1014,9 @@
     {
       "id": "parental_leave",
       "variant": "hourly",
-      "clause": "Art. 35(8)",
-      "text": 0,
-      "page": 50,
+      "clause": "Art. 29(7)",
+      "text": 2,
+      "page": 38,
       "quote": "6\nore di congedo parentale sono convenzionalmente equiparate ad un giorno.",
       "requirement_ids": [
         "parental_leave_hourly"

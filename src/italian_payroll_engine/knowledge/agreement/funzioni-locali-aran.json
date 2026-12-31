@@ -1362,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "9d4506e29519829026638940aef342b6e318e0eb36aadf33f604e538ee6aeaa1",
+    "source_hash": "73c06abc26a83b8031aff090df67155e3472088724862f39f1bb3e5427a0a146",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2394,6 +2394,7 @@
     "parental_hourly": {
       "day_hours": "6",
       "part_time_scaled": true,
+      "minimum_daily_hours": "1",
       "effective_from": "2022-11-17",
       "provenance": {
         "status": "derived",
@@ -2409,7 +2410,14 @@
           "section": "Art. 45 c. 8 (congedi dei genitori)",
           "quote": "Ai fini del computo dei giorni di congedo parentale fruiti da un lavoratore a tempo pieno, 6 ore di congedo parentale sono convenzionalmente equiparate ad un giorno. In caso di part-time il suddetto numero di ore è riproporzionato per tenere conto della minore durata della prestazione lavorativa."
         },
-        "transformation": "Six hours are a day of leave, scaled for part time, from the day after the signature (art. 2 c. 2); the same in CCNL 23 February 2026 art. 35 c. 8 (PDF pp. 49-50) and CCNL 28 October 2026 art. 29 c. 7 (PDF p. 38)."
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:51:21Z",
+          "verification_status": "unverified",
+          "effective_from": "2022-11-17"
+        },
+        "transformation": "Six hours are a day of leave, scaled for part time, from the day after the signature (Art. 2 c. 2). The same paragraph states that leave cannot be taken for less than one hour. Both rules remain in CCNL 23 February 2026 Art. 35 c. 8 (PDF pp. 49-50) and CCNL 28 October 2026 Art. 29 c. 7 (PDF p. 38)."
       }
     },
     "sunday_holidays": {
@@ -2428,6 +2436,37 @@
           "section": "Art. 1 c. 224"
         },
         "transformation": "No statutory extra daily quota under L. 260/1949 art. 5 c. 3. This does not change contractual holidays, pay for work performed, or compensatory rest. Final judgments already formed when L. 266/2005 took effect are saved and are outside the bundled calculation."
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 1,
+        "part_time_proportional": false,
+        "required_role": "standard_study_permit_approved",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23"
+            },
+            "page": "47",
+            "section": "Art. 34 c. 1",
+            "quote": "permessi retribuiti, nella misura massima individuale di 150 ore per ciascun anno solare"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "note": "The later agreement does not replace Art. 34. Declare the role only after the authority grants the standard allowance and checks the 3% cohort cap. Do not select this role for a reduced bank under c. 2 (fixed term), c. 10 (part-time student status), or the part-time employment rules of Art. 55. Those need an approved individual limit."
+        }
       }
     },
     "fine_caps": [
