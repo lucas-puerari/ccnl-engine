@@ -5096,7 +5096,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "5ac9ec0d1d886da712c0b3fc3edb252294cb6b2f451b06f81a9acece5207d2e0",
+    "source_hash": "41d4ff73be485666e7c88fe65a506cce14840d8d22286e9046ceeccb9a917f2d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6076,6 +6076,44 @@
       },
       "week_days_annual_days": [
         {
+          "days": 4,
+          "annual_days": "22.4",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "20.8"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "22.4"
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "40",
+              "section": "Art. 27 c. 4",
+              "quote": "comporta un riproporzionamento delle giornate di ferie annue"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:46:20.026876+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-27"
+            },
+            "note": "Use the five-day equivalent times 4/5, more favourable than 32 or 30 times 4/6 (22.4 vs 21.3333 or 20.8 vs 20; EUR 94.29 or EUR 70.71 difference at EUR 88.3927 a day). The employer confirms the eligible voluntary full-time schedule. Other daily absences except marriage are to be stated after proration."
+          }
+        },
+        {
           "days": 6,
           "annual_days": "32",
           "entitlement_tiers": [
@@ -6209,6 +6247,31 @@
           },
           "transformation": "The hours go to the account and their premium is paid at once ('escluse le maggiorazioni [...] che in rapporto alle ore accantonate vengono pagate il mese successivo alla prestazione lavorativa'). The text does not say what becomes of the hours not used by the end of the next year: they are paid with that December's pay, the reading more favourable to the worker, as hours worked. Hours whose payment the worker asks by 15 November are stated as not banked."
         }
+      },
+      "vertical_week_prorated": true,
+      "vertical_week_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2019-2021",
+            "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "published_on": "2022-11-02",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          "page": "112",
+          "section": "Art. 75 c. 9",
+          "quote": "proporzionato alle giornate di lavoro prestate"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:46:20.026977+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2025-10-27"
+        },
+        "note": "Use a stated repeating vertical schedule and the matching full-time week, never the share of weekly hours for the number of annual leave days. Rotating schedules not represented by a repeating week need a supplied equivalent; this row prices ferie only."
       }
     },
     "sickness_rules": {

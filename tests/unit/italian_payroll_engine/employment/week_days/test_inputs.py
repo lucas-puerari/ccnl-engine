@@ -1,4 +1,4 @@
-"""The working days of the full-time week, five or six."""
+"""The working days of the full-time week, from four through six."""
 
 from __future__ import annotations
 
@@ -10,13 +10,13 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import Permanent
 
 
-@pytest.mark.parametrize("value", [None, 5, 6])
-def test_five_six_or_none_is_accepted(value: int | None) -> None:
+@pytest.mark.parametrize("value", [None, 4, 5, 6])
+def test_supported_weeks_are_accepted(value: int | None) -> None:
     """The weeks a CCNL sets a daily divisor for."""
     assert check_week_days(value) == value
 
 
-@pytest.mark.parametrize("value", [4, 7, 0, True, "5", 5.0])
+@pytest.mark.parametrize("value", [3, 7, 0, True, "5", 5.0])
 def test_any_other_value_is_rejected(value: object) -> None:
     """Neither another number of days nor another type."""
     with pytest.raises(InvalidInputError, match="5 or 6") as error:

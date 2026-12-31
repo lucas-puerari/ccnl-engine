@@ -44,6 +44,8 @@ from italian_payroll_engine.inputs import (
     FixedTerm,
     PublicEndOfService,
     TerminationCause,
+    WeeklyHours,
+    WorkPattern,
     WorkerCategory,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
@@ -123,17 +125,48 @@ def test_fixed_term_resignation_notice() -> None:
 
 @pytest.mark.parametrize(
     ("week_days", "hired", "days"),
-    [(5, 2015, 28), (5, 2024, 26), (6, 2015, 32), (6, 2024, 30)],
-    ids=["five-days", "five-days-first-job", "six-days", "six-days-first-job"],
+    [
+        (5, 2015, "28"),
+        (5, 2024, "26"),
+        (6, 2015, "32"),
+        (6, 2024, "30"),
+        (4, 2015, "22.4"),
+        (4, 2024, "20.8"),
+    ],
+    ids=[
+        "five-days",
+        "five-days-first-job",
+        "six-days",
+        "six-days-first-job",
+        "four-days",
+        "four-days-first-job",
+    ],
 )
-def test_the_ferie_of_the_year(week_days: int, hired: int, days: int) -> None:
-    """A month matures a twelfth of them."""
+def test_the_ferie_of_the_year(week_days: int, hired: int, days: str) -> None:
+    """A month matures a twelfth; Art. 27 c. 4, PDF p. 40 scales 28 or 26 by 4/5."""
     result = _nurse(date(hired, 1, 1), full_time_week_days=week_days)
     (ferie,) = (
         b.accrued for b in result.leave_balances if b.bucket is LeaveBucket.FERIE
     )
 
-    assert round(ferie * 12, 6) == days
+    assert round(ferie * 12, 6) == Decimal(days)
+
+
+def test_vertical_work_prorates_annual_leave_by_days() -> None:
+    """2019–2021 Art. 75 c. 9, PDF p. 112: 28 x 3/5 / 12 = 1.4 days.
+
+    Three six-hour days are half of the full-time hours, but 3/5 of the days.
+    """
+    result = _nurse(
+        date(2018, 1, 1),
+        full_time_week_days=5,
+        weekly_hours=WeeklyHours(Decimal(18)),
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        work_pattern=WorkPattern(weekday_hours=tuple(map(Decimal, (6, 6, 6, 0, 0, 0, 0)))),
+    )
+    (ferie,) = (b.accrued for b in result.leave_balances if b.bucket is LeaveBucket.FERIE)
+
+    assert ferie == Decimal("1.4")
 
 
 def test_the_ferie_of_a_fixed_term_worker() -> None:
