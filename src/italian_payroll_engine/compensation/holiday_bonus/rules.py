@@ -11,7 +11,10 @@ from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthSchedule,
 )
 from italian_payroll_engine.types import present
-from italian_payroll_engine.working_time.hourly.components import cash_pay, individual
+from italian_payroll_engine.working_time.hourly.components.rules import (
+    cash_pay,
+    individual,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain

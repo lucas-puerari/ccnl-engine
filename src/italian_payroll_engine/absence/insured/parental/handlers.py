@@ -19,15 +19,17 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.absence.insured.base.rules import leave_base, run_daily_base
 from italian_payroll_engine.absence.insured.handlers import _decision, _span
 from italian_payroll_engine.absence.insured.issue.rules import no_quota, not_modelled
-from italian_payroll_engine.absence.insured.parental.holiday import (
+from italian_payroll_engine.absence.insured.parental.holiday.rules import (
     covered_parental_holidays,
     parental_holiday_extra,
     parental_holiday_units,
     parental_target,
 )
-from italian_payroll_engine.absence.insured.parental.income import further_days_check
+from italian_payroll_engine.absence.insured.parental.income.rules import (
+    further_days_check,
+)
 from italian_payroll_engine.absence.insured.parental.rules import allocate, indemnity
-from italian_payroll_engine.absence.insured.parental.top_up import (
+from italian_payroll_engine.absence.insured.parental.top_up.rules import (
     sixth_month_days,
     sixth_month_integration,
     top_up_integration,

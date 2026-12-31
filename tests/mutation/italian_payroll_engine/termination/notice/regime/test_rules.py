@@ -19,7 +19,7 @@ from italian_payroll_engine.inputs import (
     TerminationCause,
     WorkerCategory,
 )
-from italian_payroll_engine.termination.notice.selection import _unstated
+from italian_payroll_engine.termination.notice.band.services import _unstated
 from italian_payroll_engine.termination.notice.services import NoticeTerms
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,

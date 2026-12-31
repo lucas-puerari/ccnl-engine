@@ -6,7 +6,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.insured.injury_models import InjuryIntegrationBand
+from italian_payroll_engine.absence.insured.injury.models import InjuryIntegrationBand
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
     from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 

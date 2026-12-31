@@ -7,7 +7,7 @@ from datetime import date
 from decimal import Decimal
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
-from italian_payroll_engine.absence.paid import AbsenceReason, PaidShare
+from italian_payroll_engine.absence.paid.models import AbsenceReason, PaidShare
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.events import AbsenceEvent

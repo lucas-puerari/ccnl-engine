@@ -25,7 +25,7 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.types import ShiftKind
 
 _DAY = date(2026, 3, 10)
 

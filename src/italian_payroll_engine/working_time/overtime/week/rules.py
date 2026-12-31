@@ -26,8 +26,8 @@ from decimal import Decimal
 from itertools import takewhile
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 from italian_payroll_engine.working_time.overtime.day.rules import COUNTED
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from datetime import date

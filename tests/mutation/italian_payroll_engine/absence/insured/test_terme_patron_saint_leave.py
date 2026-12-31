@@ -18,7 +18,7 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.absence.insured.holiday.rules import leave_holidays
-from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import MaternityLeaveEvent

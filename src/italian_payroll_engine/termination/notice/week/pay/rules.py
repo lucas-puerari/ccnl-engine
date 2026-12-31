@@ -6,7 +6,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.termination.notice.workdays import period_months
+from italian_payroll_engine.termination.notice.workdays.rules import period_months
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:

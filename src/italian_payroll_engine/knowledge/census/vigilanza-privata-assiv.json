@@ -469,7 +469,7 @@
         "section": "2023 Assunzione del personale (1)-(3), PDF p. 19"
       },
       "discriminant": "exit",
-      "rule": "src/italian_payroll_engine/employment/period/causes.py#NaspiCase.CONTRACTOR_CHANGE; Employment.individual_elements",
+      "rule": "src/italian_payroll_engine/employment/period/causes/types.py#NaspiCase.CONTRACTOR_CHANGE; Employment.individual_elements",
       "calculation": "The caller states a contractor change without a notice-indemnity event and passes retained personal EUR 40 monthly to the successor; April level 4 pays EUR 1508.88.",
       "state": "implemented",
       "scenarios": [

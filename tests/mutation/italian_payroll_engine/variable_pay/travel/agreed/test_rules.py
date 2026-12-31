@@ -32,7 +32,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.period.results import PeriodResult
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 
 pytestmark = pytest.mark.census("commercio-confcommercio")
 

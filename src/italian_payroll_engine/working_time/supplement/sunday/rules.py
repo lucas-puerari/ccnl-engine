@@ -17,7 +17,7 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.event.facade import NightShiftEvent, ShiftWorkEvent
-from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from italian_payroll_engine.working_time.types import HolidayWorkKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import HolidayWorkEvent

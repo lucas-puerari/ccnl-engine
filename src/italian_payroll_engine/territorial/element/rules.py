@@ -22,7 +22,7 @@ from italian_payroll_engine.agreement.validity.rules import (
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.compensation.presence.models import DailyPresenceAllowance
 from italian_payroll_engine.fund.health.models import ContractualFund, FundAmount
-from italian_payroll_engine.territorial.absence import less_absences
+from italian_payroll_engine.territorial.absence.rules import less_absences
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

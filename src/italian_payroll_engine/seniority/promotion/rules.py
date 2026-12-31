@@ -4,7 +4,7 @@ A worker put on the duties of a higher level for some days goes back to the
 level of the contract.  The return is no promotion: the increments are again
 those of that level, matured on their dates at its amounts, with the promotion
 that was in force on it before, if any.  A CCNL that keeps the increments at the
-amounts of the level left (:class:`~italian_payroll_engine.seniority.definitions.
+amounts of the level left (:class:`~italian_payroll_engine.seniority.definitions.models.
 PromotionRepricing`) would else pay those of the higher level from the return on.
 """
 

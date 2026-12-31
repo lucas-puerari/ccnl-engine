@@ -24,7 +24,7 @@ from italian_payroll_engine.calendar.services import effective_calendar
 from italian_payroll_engine.catalog.services import resolve_ccnl
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.extra_month.leave_share import maternity_share
+from italian_payroll_engine.extra_month.leave_share.rules import maternity_share
 from italian_payroll_engine.extra_month.qualification.services import (
     worker_accrual_rule,
 )

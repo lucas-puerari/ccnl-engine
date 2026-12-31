@@ -2,7 +2,7 @@
 
 An employer that replaces the patron saint holiday with permits (Logistica
 Confetra art. 60 c. 7) is owed hours the leave accrual credits on the
-patron day (:mod:`italian_payroll_engine.leave.accrual.patron`).
+patron day (:mod:`italian_payroll_engine.leave.accrual.patron.rules`).
 
 A CCNL can pay the coincidences of the holidays by the section of the
 employer: Logistica art. 60 c. 2 a 22nd of the pay for a Saturday, a Sunday

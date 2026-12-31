@@ -12,14 +12,14 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.absence.criminal.models import CriminalSuspensionRule
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 from italian_payroll_engine.absence.insured.parental.hourly.models import (
     ParentalHourlyClause,
 )
 from italian_payroll_engine.absence.models import AbsenceRules
 from italian_payroll_engine.agreement.cohort.models import HireCohort
-from italian_payroll_engine.agreement.coverage.basis import CapabilityBasis
+from italian_payroll_engine.agreement.coverage.basis.models import CapabilityBasis
 from italian_payroll_engine.agreement.types import NoteKind
 from italian_payroll_engine.compensation.board.live_in.models import LiveInBoardShares
 from italian_payroll_engine.compensation.board.price.models import BoardPrices

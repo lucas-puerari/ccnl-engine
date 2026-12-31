@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.event.facade import OvertimeEvent
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext

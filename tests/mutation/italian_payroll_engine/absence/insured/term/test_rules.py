@@ -8,7 +8,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.insured.services import InsuredTerms
 from italian_payroll_engine.absence.insured.term.models import FixedTermInjury

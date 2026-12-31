@@ -30,12 +30,14 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.insured.maternity_base import (
+from italian_payroll_engine.absence.insured.maternity.base.rules import (
     maternity_daily_base,
     maternity_offset,
 )
-from italian_payroll_engine.absence.insured.maternity_holiday import holiday_top_up
-from italian_payroll_engine.absence.insured.maternity_variable import (
+from italian_payroll_engine.absence.insured.maternity.holiday.rules import (
+    holiday_top_up,
+)
+from italian_payroll_engine.absence.insured.maternity.variable.rules import (
     top_up,
     variable_target,
 )

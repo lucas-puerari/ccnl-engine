@@ -3623,7 +3623,7 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_hourly.py::test_a_month_of_injury_pays_the_coefficients[cna]"
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/hourly/test_injury_hourly.py::test_a_month_of_injury_pays_the_coefficients[cna]"
       ],
       "remediation": "0.2538 / 0.0574 injury coefficients exercised."
     },

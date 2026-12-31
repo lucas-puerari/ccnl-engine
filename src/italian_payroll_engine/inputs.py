@@ -113,7 +113,7 @@ from italian_payroll_engine.pension_fund.inputs import (
     NoPensionFund,
     PensionFundEnrolment,
 )
-from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.personal_withholding.damage.inputs import (
     DamageClaim,
     DamagedThing,

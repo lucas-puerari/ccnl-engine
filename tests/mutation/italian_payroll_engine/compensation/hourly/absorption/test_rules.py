@@ -10,7 +10,7 @@ import pytest
 from italian_payroll_engine.compensation.hourly.absorption.models import ShiftAbsorption
 from italian_payroll_engine.compensation.hourly.absorption.rules import absorbed_hours
 from italian_payroll_engine.events import ShiftWorkEvent
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.types import ShiftKind
 
 _CLAUSE = ShiftAbsorption(
     role="six", yearly_hours=Decimal(104), weekly_hours=Decimal(36)

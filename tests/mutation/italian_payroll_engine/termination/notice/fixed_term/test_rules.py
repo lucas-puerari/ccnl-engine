@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.employment.period.causes import (
+from italian_payroll_engine.employment.period.causes.types import (
     DismissalGround,
     TerminationCause,
 )

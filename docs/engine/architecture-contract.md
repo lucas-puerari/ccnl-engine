@@ -17,7 +17,7 @@ Il pacchetto è organizzato per concetti come `sickness`, `contribution` e `irpe
 | Tema | Regola |
 |---|---|
 | Radice | `src/italian_payroll_engine/__init__.py` contiene docstring e riesportazioni pubbliche. |
-| API pubblica | La radice e `italian_payroll_engine.inputs`, `italian_payroll_engine.events`, `italian_payroll_engine.results`, `italian_payroll_engine.catalog`, `italian_payroll_engine.repository` mantengono i percorsi fissati da `tests/integration/italian_payroll_engine/api/test_public_exports.py`. |
+| API pubblica | La radice e `italian_payroll_engine.inputs`, `italian_payroll_engine.events`, `italian_payroll_engine.results`, `italian_payroll_engine.catalog`, `italian_payroll_engine.repository.ports` mantengono i percorsi fissati da `tests/integration/italian_payroll_engine/api/test_public_exports.py`. |
 | `catalog` | `catalog/__init__.py` espone il namespace pubblico. Solo questo inizializzatore e quello della radice contengono codice. Accanto stanno `loaders`, `models`, `services`. |
 | Moduli di radice | `api`, `inputs`, `results`, `events`, `errors`, `version`, `types`, `validators`; la convalida delle raccolte sta in `collection/validators.py`. |
 | Import profondi | I percorsi sotto i sei moduli pubblici non sono pubblici. Gli spostamenti non hanno shim né alias di deprecazione. |

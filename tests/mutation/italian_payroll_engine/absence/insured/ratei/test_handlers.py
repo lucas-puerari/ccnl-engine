@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine import PayrollRun
-from italian_payroll_engine.absence.insured.injury_models import InjuryIntegrationBand
+from italian_payroll_engine.absence.insured.injury.models import InjuryIntegrationBand
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.ratei.handlers import with_injury_ratei
 from italian_payroll_engine.absence.insured.rules import InsuredPay

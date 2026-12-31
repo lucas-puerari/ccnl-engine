@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import rule_scope
 from italian_payroll_engine.apprenticeship.cohort.rules import dual_cohort
-from italian_payroll_engine.apprenticeship.completion import completed_contract
+from italian_payroll_engine.apprenticeship.completion.rules import completed_contract
 from italian_payroll_engine.apprenticeship.dual.rules import dual_chain
 from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
 from italian_payroll_engine.compensation.element.rules import _level_chain

@@ -1201,7 +1201,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_suspension_kinds.py::test_the_closure_of_the_school_brings_four_months"
+        "tests/mutation/italian_payroll_engine/termination/notice/absences/test_suspension_kinds.py::test_the_closure_of_the_school_brings_four_months"
       ],
       "remediation": "Recheck the collected test on renewal."
     },
@@ -1218,7 +1218,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_suspension_kinds.py::test_a_sickness_moves_the_notice"
+        "tests/mutation/italian_payroll_engine/termination/notice/absences/test_suspension_kinds.py::test_a_sickness_moves_the_notice"
       ],
       "remediation": "Recheck the collected test on renewal."
     },

@@ -11,10 +11,12 @@ from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.withholding.plan.services import standard_payments
 from italian_payroll_engine.withholding.schedule.models import WithholdingSlot
-from italian_payroll_engine.year.payment.order import validate_competence_order
 from italian_payroll_engine.year.payment.sequence.services import (
     Engine,
     compute_payments,
+)
+from italian_payroll_engine.year.payment.sequence.validators import (
+    validate_competence_order,
 )
 from italian_payroll_engine.year.payment.services import (
     PreparedYear,

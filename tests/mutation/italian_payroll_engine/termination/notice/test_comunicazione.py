@@ -9,7 +9,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.employment.period.causes import DismissalGround
+from italian_payroll_engine.employment.period.causes.types import DismissalGround
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.termination.notice.types import NoticeAbsence, NoticeStart
 

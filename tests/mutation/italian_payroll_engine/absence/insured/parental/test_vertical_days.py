@@ -19,7 +19,7 @@ from italian_payroll_engine.absence.insured.parental.rules import (
     indemnity,
     vertical_leave_days,
 )
-from italian_payroll_engine.absence.insured.parental.top_up import (
+from italian_payroll_engine.absence.insured.parental.top_up.rules import (
     ParentalTopUp,
     top_up_integration,
 )

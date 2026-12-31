@@ -26,10 +26,10 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.event.handlers import EventEffect
+from italian_payroll_engine.termination.notice.band.services import NOTICE, _issue
 from italian_payroll_engine.termination.notice.debt.rules import WITHHELD
-from italian_payroll_engine.termination.notice.selection import NOTICE, _issue
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:

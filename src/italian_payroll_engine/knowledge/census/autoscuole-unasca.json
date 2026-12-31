@@ -845,7 +845,7 @@
       },
       "discriminant": "first_thirty_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.parental",
-      "calculation": "src/italian_payroll_engine/absence/insured/parental/top_up.py",
+      "calculation": "src/italian_payroll_engine/absence/insured/parental/top_up/rules.py",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/leave/test_autoscuole_leave_text.py::test_the_parental_leave_reaches_forty_percent"
@@ -1480,7 +1480,7 @@
       },
       "discriminant": "integration",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.insured_absence.injury",
-      "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
+      "calculation": "src/italian_payroll_engine/absence/insured/injury/services.py",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_autoscuole_monthly_clauses_text.py::test_a_work_injury[first-month]",
@@ -1535,7 +1535,7 @@
       },
       "discriminant": "Employment.work_pattern",
       "rule": "work_rules.insured_absence.injury",
-      "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
+      "calculation": "src/italian_payroll_engine/absence/insured/injury/services.py",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_waiting_days_vertical_text.py::test_the_waiting_days_of_an_injury[autoscuole-unasca-probation-monday]",

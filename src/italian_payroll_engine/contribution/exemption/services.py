@@ -19,13 +19,17 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.contribution.exemption.inputs import EXEMPTION_FEATURE
-from italian_payroll_engine.contribution.exemption.mothers import mothers_decisions
+from italian_payroll_engine.contribution.exemption.mothers.services import (
+    mothers_decisions,
+)
 from italian_payroll_engine.contribution.exemption.rules import (
     measure_rule,
     month_cap,
     months_of,
 )
-from italian_payroll_engine.contribution.exemption.social import social_decisions
+from italian_payroll_engine.contribution.exemption.social.services import (
+    social_decisions,
+)
 from italian_payroll_engine.contribution.results import ContributionComponent
 from italian_payroll_engine.decision.models import (
     CalculationDecision,

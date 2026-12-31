@@ -32,16 +32,18 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.pay_item.rounding.policies import money
-from italian_payroll_engine.termination.notice.protection.rules import (
-    halved_housed_notice,
-)
-from italian_payroll_engine.termination.notice.selection import (
+from italian_payroll_engine.termination.notice.band.services import (
     NOTICE,
     _issue,
     schedule_issue,
 )
+from italian_payroll_engine.termination.notice.protection.rules import (
+    halved_housed_notice,
+)
+from italian_payroll_engine.termination.notice.resignation.rules import (
+    resignation_period,
+)
 from italian_payroll_engine.termination.notice.week.pay.rules import pay_basis
-from italian_payroll_engine.termination.notice.worker import resignation_period
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:

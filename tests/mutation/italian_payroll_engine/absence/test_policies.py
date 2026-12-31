@@ -11,7 +11,7 @@ import pytest
 
 from italian_payroll_engine.absence.decision.rules import absence_decision
 from italian_payroll_engine.absence.models import DailyDivisorMethod
-from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.absence.paid.models import AbsenceReason
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.absence.tfr.rules import tfr_beside_deduction
 from italian_payroll_engine.catalog.loaders import load_ccnl

@@ -44,11 +44,11 @@ from italian_payroll_engine.working_time.hourly.validators import (
     reject_underived,
 )
 from italian_payroll_engine.working_time.inputs import ShiftKind
-from italian_payroll_engine.working_time.supplement.bands import band_for
+from italian_payroll_engine.working_time.supplement.bands.rules import band_for
 from italian_payroll_engine.working_time.supplement.base.rules import band_base
-from italian_payroll_engine.working_time.supplement.daily import day_pay
+from italian_payroll_engine.working_time.supplement.daily.rules import day_pay
 from italian_payroll_engine.working_time.supplement.models import SupplementWork
-from italian_payroll_engine.working_time.supplement.turn import shift_pay
+from italian_payroll_engine.working_time.supplement.turn.rules import shift_pay
 
 if TYPE_CHECKING:
     import datetime as dt
@@ -57,7 +57,7 @@ if TYPE_CHECKING:
         HourlyBase,
         HourlyTerms,
     )
-    from italian_payroll_engine.working_time.supplement.daily import DailyQuota
+    from italian_payroll_engine.working_time.supplement.daily.rules import DailyQuota
     from italian_payroll_engine.working_time.supplement.models import SupplementBand
 
 __all__ = [

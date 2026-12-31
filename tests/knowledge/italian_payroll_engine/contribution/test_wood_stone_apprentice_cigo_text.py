@@ -14,7 +14,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.agreement.facade import TaxSector
-from italian_payroll_engine.contribution.cigo.activity import with_activity_cigo
+from italian_payroll_engine.contribution.cigo.activity.rules import with_activity_cigo
 from italian_payroll_engine.inputs import Apprentice, WorkerCategory
 from italian_payroll_engine.regime.models import EmployerActivity
 from italian_payroll_engine.sector.loaders import load_year_rules

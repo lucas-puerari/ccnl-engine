@@ -37,19 +37,19 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.errors import MissingRuleError
-from italian_payroll_engine.working_time.event_kinds import PREMIUM_ONLY
 from italian_payroll_engine.working_time.models import TimeSupplementKind, WorkKind
 from italian_payroll_engine.working_time.overtime.band.rules import rate_on
-from italian_payroll_engine.working_time.overtime.day.rules import follows_night_shift
-from italian_payroll_engine.working_time.overtime.decisions import (
+from italian_payroll_engine.working_time.overtime.band.services import (
     CCNL_BAND_APPLIED,
     band_decision,
 )
+from italian_payroll_engine.working_time.overtime.day.rules import follows_night_shift
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.overtime.tier.rules import (
     tier_position,
     tier_rate,
 )
+from italian_payroll_engine.working_time.types import PREMIUM_ONLY
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import OvertimeEvent

@@ -41,8 +41,8 @@ from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
 from italian_payroll_engine.variable_pay.travel.handlers import (
     TravelAllowanceAssessment,
 )
+from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.rules import discounted_daily
-from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 from scripts.provenance.rules import KNOWLEDGE_DIR
 from tests.unit.italian_payroll_engine.event.builders import event_context

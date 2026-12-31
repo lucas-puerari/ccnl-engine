@@ -41,8 +41,10 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     TerminationCause,
 )
+from italian_payroll_engine.termination.notice.resignation.rules import (
+    resignation_unworked_days,
+)
 from italian_payroll_engine.termination.notice.services import NoticeTerms
-from italian_payroll_engine.termination.notice.worker import resignation_unworked_days
 
 _POSTE = "poste-italiane-k700"
 

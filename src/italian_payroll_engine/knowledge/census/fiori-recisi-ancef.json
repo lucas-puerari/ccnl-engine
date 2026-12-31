@@ -131,7 +131,7 @@
         "section": "Articolo 17"
       },
       "discriminant": "part_time",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|parameters.hourly_divisor; src/italian_payroll_engine/period/context/request/chain.py#base_chain",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#levels|parameters.hourly_divisor; src/italian_payroll_engine/period/context/request/chain/services.py#base_chain",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],

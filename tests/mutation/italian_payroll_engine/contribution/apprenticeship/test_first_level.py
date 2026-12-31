@@ -17,7 +17,7 @@ from italian_payroll_engine.contribution.apprenticeship.rules import (
 from italian_payroll_engine.contribution.rate.models import ApprenticeRates
 from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from italian_payroll_engine.employment.inputs import Apprentice
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.termination.naspi.rules import is_due
 
 _LARGE = ApprenticeRates(

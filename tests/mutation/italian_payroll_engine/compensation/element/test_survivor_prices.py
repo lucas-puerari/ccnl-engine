@@ -8,7 +8,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Permanent
-from italian_payroll_engine.seniority.definitions import PromotionRepricing
+from italian_payroll_engine.seniority.definitions.models import PromotionRepricing
 from italian_payroll_engine.seniority.inputs import (
     EarnedIncrements,
     SeniorityFact,

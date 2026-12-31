@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
-from italian_payroll_engine.working_time.week.divisor import WeekDivisor
+from italian_payroll_engine.working_time.week.divisor.rules import WeekDivisor
 from italian_payroll_engine.working_time.week.proportion.rules import (
     proportional_element,
     proportional_increments,

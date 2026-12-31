@@ -1,11 +1,10 @@
 """The issues of the seniority of a run: a fact missing, or an amount to check.
 
 A CCNL that keeps the matured increments at the amounts of the level left
-(:class:`~italian_payroll_engine.seniority.definitions.PromotionRepricing`) keeps them
-on a
-move to a lower level too.  A plan that starts while the worker does the duties of
-a higher level cannot tell the return to the level of the contract, which gives the
-increments of that level back, from a move down for good.
+(:class:`~italian_payroll_engine.seniority.definitions.models.PromotionRepricing`)
+keeps them on a move to a lower level too.  A plan that starts while the worker
+does the duties of a higher level cannot tell the return to the level of the
+contract, which gives the increments of that level back, from a move down for good.
 """
 
 from __future__ import annotations

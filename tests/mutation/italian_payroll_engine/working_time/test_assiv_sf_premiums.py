@@ -25,7 +25,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.agreement.coverage.basis import CapabilityBasisKind
+from italian_payroll_engine.agreement.coverage.basis.models import CapabilityBasisKind
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount

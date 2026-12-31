@@ -10,7 +10,7 @@ from italian_payroll_engine.absence.insured.models import InjuryBand, InjuryRate
 from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 
 
 def insured_last(injury_on: date, last: date, rules: InjuryRules | None) -> date:

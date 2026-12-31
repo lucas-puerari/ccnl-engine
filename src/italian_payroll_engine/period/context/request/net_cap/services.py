@@ -13,7 +13,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.apprenticeship.completion import (
+from italian_payroll_engine.apprenticeship.completion.rules import (
     contribution_contract,
     training_end,
 )
@@ -22,7 +22,7 @@ from italian_payroll_engine.compensation.element.types import ApprenticeshipScal
 from italian_payroll_engine.contribution.rate.rules import resolve_rates
 from italian_payroll_engine.employment.contract.types import Permanent
 from italian_payroll_engine.employment.inputs import Apprentice
-from italian_payroll_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.period.context.request.chain.services import base_chain
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain

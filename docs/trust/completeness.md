@@ -78,10 +78,10 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [terziario-confesercenti](../contracts/register/terziario-confesercenti.md#prove) | ai_verified | 256/256 | 0 | 0 | 4 |
 | [scuole-private-laiche-aninsei](../contracts/register/scuole-private-laiche-aninsei.md#prove) | draft | 26/131 | 105 requisiti, 103 esame | 0 | 3 |
 | [elettrico-elettricita-futura](../contracts/register/elettrico-elettricita-futura.md#prove) | draft | 12/246 | 234 requisiti, 235 esame | 0 | 3 |
-| [cooperative-consorzi-agricoli](../contracts/register/cooperative-consorzi-agricoli.md#prove) | draft | 19/141 | 122 requisiti, 124 esame | 0 | 3 |
-| [assicurazioni-ania](../contracts/register/assicurazioni-ania.md#prove) | draft | 11/192 | 181 requisiti, 181 esame | 0 | 3 |
-| [carta-cartone-assocarta](../contracts/register/carta-cartone-assocarta.md#prove) | draft | 10/166 | 156 requisiti, 157 esame | 0 | 3 |
-| [gas-acqua-utilitalia](../contracts/register/gas-acqua-utilitalia.md#prove) | draft | 6/105 | 99 requisiti, 99 esame | 0 | 3 |
+| [cooperative-consorzi-agricoli](../contracts/register/cooperative-consorzi-agricoli.md#prove) | draft | 21/141 | 120 requisiti, 122 esame | 0 | 3 |
+| [assicurazioni-ania](../contracts/register/assicurazioni-ania.md#prove) | draft | 12/193 | 181 requisiti, 181 esame | 0 | 3 |
+| [carta-cartone-assocarta](../contracts/register/carta-cartone-assocarta.md#prove) | draft | 10/166 | 156 requisiti, 155 esame | 0 | 3 |
+| [gas-acqua-utilitalia](../contracts/register/gas-acqua-utilitalia.md#prove) | draft | 10/108 | 98 requisiti, 98 esame | 0 | 3 |
 | [vigilanza-privata-assiv](../contracts/register/vigilanza-privata-assiv.md#prove) | ai_verified | 119/119 | 0 | 0 | 3 |
 | [vigilanza-privata-assiv-sf](../contracts/register/vigilanza-privata-assiv-sf.md#prove) | draft | 24/101 | 77 requisiti, 76 esame | 0 | 3 |
 | [tessile-pmi-uniontessile](../contracts/register/tessile-pmi-uniontessile.md#prove) | draft | 18/186 | 168 requisiti, 169 esame | 0 | 3 |

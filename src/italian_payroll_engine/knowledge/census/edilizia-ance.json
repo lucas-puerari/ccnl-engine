@@ -2361,8 +2361,8 @@
       "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
-        "tests/mutation/italian_payroll_engine/fund/health/test_sanedil.py::test_the_floor_of_120_hours"
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_floor_of_120_hours"
       ],
       "remediation": "Recheck the linked tests against art. 110-bis and the verbale of 18 July 2018 when the text changes.",
       "origin": "text",
@@ -2464,8 +2464,8 @@
       "calculation": "src/italian_payroll_engine: health_fund",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
-        "tests/mutation/italian_payroll_engine/fund/health/test_sanedil.py::test_the_floor_of_120_hours"
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_operaio_share_and_its_solidarity",
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_sanedil.py::test_the_floor_of_120_hours"
       ],
       "remediation": "Recheck the linked tests against art. 110-bis and the verbale of 18 July 2018 when the text changes.",
       "origin": "text",

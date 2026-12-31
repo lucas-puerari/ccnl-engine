@@ -10,7 +10,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.causes.types import NaspiCase
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 
 if TYPE_CHECKING:

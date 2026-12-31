@@ -7,11 +7,11 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.event.facade import ShiftWorkEvent
-from italian_payroll_engine.working_time.hourly.components import on_shift
+from italian_payroll_engine.working_time.hourly.components.rules import on_shift
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import HolidayWorkEvent, NightShiftEvent
-    from italian_payroll_engine.working_time.hourly.base import HourlyBase
+    from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
     from italian_payroll_engine.working_time.supplement.models import SupplementBand
 

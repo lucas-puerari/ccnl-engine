@@ -6,7 +6,7 @@ from datetime import timedelta
 from itertools import groupby
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.insured.injury_models import InjuryIntegrationBand
+from italian_payroll_engine.absence.insured.injury.models import InjuryIntegrationBand
 from italian_payroll_engine.sickness.cumulation.shared.rules import absence_days
 from italian_payroll_engine.sickness.window.rules import window_start
 
@@ -14,7 +14,7 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 _DAY = timedelta(days=1)

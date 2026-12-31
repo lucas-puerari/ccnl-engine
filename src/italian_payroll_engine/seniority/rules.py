@@ -13,7 +13,7 @@ from italian_payroll_engine.seniority.ladder.rules import (
     count_from_tiers,
     resolve_tier_amount,
 )
-from italian_payroll_engine.seniority.maturation import matured_amount
+from italian_payroll_engine.seniority.maturation.rules import matured_amount
 
 if TYPE_CHECKING:
     from datetime import date

@@ -20,7 +20,7 @@ from italian_payroll_engine.period.services import (
     bundled_repository,
     calculate_period,
 )
-from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from italian_payroll_engine.working_time.types import HolidayWorkKind
 from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 

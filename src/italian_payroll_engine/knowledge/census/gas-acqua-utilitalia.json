@@ -152,7 +152,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.hourly_divisor"
+      "remediation": "The hourly divisor 167 is tested. Add a schedule-sensitive hourly daily quota (Art. 35(5), PDF p. 118) using agreed weekly hours and workdays, including the 1 January 2026 hours change (Art. 23(2)); leave unpaid-day posting derived."
     },
     {
       "id": "base_salary_increase_calendar",
@@ -967,6 +967,24 @@
       "remediation": "Implement apprentice sick pay and comporto by contract duration; collect a specific pytest node."
     },
     {
+      "id": "sickness_chain_hospital_exclusion",
+      "institute": "sickness",
+      "variant": "chain_hospital_exclusion",
+      "source": {
+        "document_id": "ccnl-gas-acqua-2025",
+        "section": "Art. 32(2-3)"
+      },
+      "discriminant": "chain_hospital_exclusion",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.sickness_rules",
+      "calculation": "src/italian_payroll_engine/sickness/cumulation/year/count/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_hospital_day_extends_paid_relapse[certified]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_hospital_day_extends_paid_relapse[ordinary]"
+      ],
+      "remediation": "Certified hospital days excluded from the linked chain as well as the separate 36-month window."
+    },
+    {
       "id": "sickness_comporto_disability_serious",
       "institute": "sickness",
       "variant": "comporto_disability_serious",
@@ -984,7 +1002,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_18_months_over_several_illnesses_in_36[day-248]",
         "tests/knowledge/italian_payroll_engine/sickness/test_gas_acqua_sickness_text.py::test_18_months_over_several_illnesses_in_36[day-249]"
       ],
-      "remediation": "12/18 months (365/548 days) and the serious 18/24 (548/730) are encoded and tested. Open: the 15 and 20 months of a worker with a disability (art. 32 c. 4: a disabled_comporto_days for each count) and the hospital stays left out of the 12 continuous months (only the 36-month count leaves them out)."
+      "remediation": "Both ordinary and serious limits and certified hospital exclusions are encoded. Open: separate 15 and 20 month limitations for workers with recognized disability and automatic linking of events within 30 days."
     },
     {
       "id": "sickness_full_pay",
@@ -1580,6 +1598,40 @@
       "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters"
     },
     {
+      "id": "workplace_injury_clinical_retention",
+      "institute": "workplace_injury",
+      "variant": "clinical_retention",
+      "source": {
+        "document_id": "ccnl-gas-acqua-2025",
+        "section": "Art. 32(11)"
+      },
+      "discriminant": "clinical_retention",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Independent employment protection does not change a payslip or a run issue. Ordinary recognized inability is already paid over the event dates; pay exceptions remain separate."
+    },
+    {
+      "id": "workplace_injury_contractual_week_quota",
+      "institute": "workplace_injury",
+      "variant": "contractual_week_quota",
+      "source": {
+        "document_id": "ccnl-gas-acqua-2025",
+        "section": "Art. 35(5), Art. 23(2)"
+      },
+      "discriminant": "contractual_week_quota",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.absence_rules.weekly_daily_quota",
+      "calculation": "src/italian_payroll_engine/absence/weekly/rules.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[five-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[six-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[unstated]"
+      ],
+      "remediation": "Used for insured absence. Art. 35(5) is a daily pay definition; no authority to post a general unpaid day was established."
+    },
+    {
       "id": "workplace_injury_disability_death_insurance",
       "institute": "workplace_injury",
       "variant": "disability_death_insurance",
@@ -1603,11 +1655,15 @@
         "section": "Art. 32"
       },
       "discriminant": "full_pay",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Verify full pay during workplace injury until clinical recovery; collect a specific pytest node."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[five-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[six-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[unstated]"
+      ],
+      "remediation": "Ordinary recognized injury paid on the dated Art. 35 quota. Probation, stabilization and refusal remain open."
     }
   ]
 }

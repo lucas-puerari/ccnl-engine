@@ -16,7 +16,7 @@ from italian_payroll_engine.absence.named.rules import (
     tfr_goes_on,
     with_named_leaves,
 )
-from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.absence.paid.models import AbsenceReason
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError

@@ -114,7 +114,7 @@ def with_territorial_elements(
     """Return ``ccnl`` with the elements of the table of ``province``.
 
     ``absent_days`` are the days of absence of the month not counted as
-    worked (:func:`~italian_payroll_engine.territorial.absence.deducted_days`): an
+    worked (:func:`~italian_payroll_engine.territorial.absence.rules.deducted_days`): an
     element with an ``absence_day_divisor`` loses them.  ``shares`` are the
     shares of its allowances the employer states owed, by code
     (``EmployerProfile.territorial_shares``): an allowance at a share of

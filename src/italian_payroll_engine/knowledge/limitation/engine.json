@@ -943,7 +943,7 @@
       "applies_when": {
         "trigger": "path"
       },
-      "source": "italian_payroll_engine.absence.insured.maternity_base; italian_payroll_engine.sickness.base.rules.daily_base; INPS circ. 10/1980 par. 2.4 (https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.content-fragment-detail.circolari-e-messaggi.1980.01.circolare-numero-10-del-22-1-1980_70.json, sha256 696f273d3aae5b882e2cbf5e97909541d5ed8354fc10f30d001e58508255993d): the maternity base 'è identica a quella da prendere a base per il calcolo dell'indennità giornaliera di malattia'.",
+      "source": "italian_payroll_engine.absence.insured.maternity.base.rules; italian_payroll_engine.sickness.base.rules.daily_base; INPS circ. 10/1980 par. 2.4 (https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.content-fragment-detail.circolari-e-messaggi.1980.01.circolare-numero-10-del-22-1-1980_70.json, sha256 696f273d3aae5b882e2cbf5e97909541d5ed8354fc10f30d001e58508255993d): the maternity base 'è identica a quella da prendere a base per il calcolo dell'indennità giornaliera di malattia'.",
       "remediation": "Resolved: the base of an operaio and of a partial month is the sickness base of the month before."
     },
     {
@@ -1095,7 +1095,7 @@
       "applies_when": {
         "trigger": "path"
       },
-      "source": "italian_payroll_engine.absence.insured.maternity_base; italian_payroll_engine.sickness.base.rules.daily_base; INPS circ. 10/1980 par. 2.4 (https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.content-fragment-detail.circolari-e-messaggi.1980.01.circolare-numero-10-del-22-1-1980_70.json, sha256 696f273d3aae5b882e2cbf5e97909541d5ed8354fc10f30d001e58508255993d): the maternity base 'è identica a quella da prendere a base per il calcolo dell'indennità giornaliera di malattia'.",
+      "source": "italian_payroll_engine.absence.insured.maternity.base.rules; italian_payroll_engine.sickness.base.rules.daily_base; INPS circ. 10/1980 par. 2.4 (https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.content-fragment-detail.circolari-e-messaggi.1980.01.circolare-numero-10-del-22-1-1980_70.json, sha256 696f273d3aae5b882e2cbf5e97909541d5ed8354fc10f30d001e58508255993d): the maternity base 'è identica a quella da prendere a base per il calcolo dell'indennità giornaliera di malattia'.",
       "remediation": "Resolved: the base of an operaio and of a partial month is the sickness base of the month before."
     },
     {
@@ -1247,7 +1247,7 @@
       "applies_when": {
         "trigger": "path"
       },
-      "source": "italian_payroll_engine.absence.insured.maternity_base; italian_payroll_engine.sickness.base.rules.daily_base; INPS circ. 10/1980 par. 2.4 (https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.content-fragment-detail.circolari-e-messaggi.1980.01.circolare-numero-10-del-22-1-1980_70.json, sha256 696f273d3aae5b882e2cbf5e97909541d5ed8354fc10f30d001e58508255993d): the maternity base 'è identica a quella da prendere a base per il calcolo dell'indennità giornaliera di malattia'.",
+      "source": "italian_payroll_engine.absence.insured.maternity.base.rules; italian_payroll_engine.sickness.base.rules.daily_base; INPS circ. 10/1980 par. 2.4 (https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.content-fragment-detail.circolari-e-messaggi.1980.01.circolare-numero-10-del-22-1-1980_70.json, sha256 696f273d3aae5b882e2cbf5e97909541d5ed8354fc10f30d001e58508255993d): the maternity base 'è identica a quella da prendere a base per il calcolo dell'indennità giornaliera di malattia'.",
       "remediation": "Resolved: the base of an operaio and of a partial month is the sickness base of the month before."
     },
     {
@@ -1399,7 +1399,7 @@
       "applies_when": {
         "trigger": "path"
       },
-      "source": "italian_payroll_engine.absence.insured.maternity_base; italian_payroll_engine.sickness.base.rules.daily_base; INPS circ. 10/1980 par. 2.4 (https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.content-fragment-detail.circolari-e-messaggi.1980.01.circolare-numero-10-del-22-1-1980_70.json, sha256 696f273d3aae5b882e2cbf5e97909541d5ed8354fc10f30d001e58508255993d): the maternity base 'è identica a quella da prendere a base per il calcolo dell'indennità giornaliera di malattia'.",
+      "source": "italian_payroll_engine.absence.insured.maternity.base.rules; italian_payroll_engine.sickness.base.rules.daily_base; INPS circ. 10/1980 par. 2.4 (https://www.inps.it/it/it/inps-comunica/atti/circolari-messaggi-e-normativa/dettaglio.content-fragment-detail.circolari-e-messaggi.1980.01.circolare-numero-10-del-22-1-1980_70.json, sha256 696f273d3aae5b882e2cbf5e97909541d5ed8354fc10f30d001e58508255993d): the maternity base 'è identica a quella da prendere a base per il calcolo dell'indennità giornaliera di malattia'.",
       "remediation": "Resolved: the base of an operaio and of a partial month is the sickness base of the month before."
     },
     {
@@ -3511,7 +3511,7 @@
           "termination"
         ]
       },
-      "source": "italian_payroll_engine.apprenticeship.dual.settlement.ratei_apprentice; italian_payroll_engine.period.context.request.chain.ratei_chain",
+      "source": "italian_payroll_engine.apprenticeship.dual.settlement.rules.ratei_apprentice; italian_payroll_engine.period.context.request.chain.services.ratei_chain",
       "remediation": "Resolved: the ratei of the final settlement are weighed by Apprentice.ratei_hours."
     },
     {

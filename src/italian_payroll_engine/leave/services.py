@@ -71,7 +71,7 @@ from italian_payroll_engine.leave.settlement.models import (
     LeaveSettlement,
     SettlementTerms,
 )
-from italian_payroll_engine.leave.settlement.rounding import rounded_ferie
+from italian_payroll_engine.leave.settlement.rounding.rules import rounded_ferie
 from italian_payroll_engine.leave.settlement.services import settle_leave
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.pay_item.rounding.policies import money

@@ -12,7 +12,9 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
+from italian_payroll_engine.surtax.jurisdiction.provinces.validators import (
+    PROVINCE_REGIONS,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.ports import KnowledgeRepository

@@ -548,7 +548,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day4-weekday-30.72]"
+        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day4-weekday-30.72]"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -565,7 +565,7 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day7-night_holiday-40.07]"
+        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day7-night_holiday-40.07]"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },
@@ -582,8 +582,8 @@
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day5-night-34.73]",
-        "tests/mutation/italian_payroll_engine/working_time/overtime/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day6-holiday-34.73]"
+        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day5-night-34.73]",
+        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day6-holiday-34.73]"
       ],
       "remediation": "Recheck bundle value and collected scenario after contract revision."
     },

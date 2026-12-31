@@ -13,8 +13,8 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.absence.insured.base.rules import run_daily_base
 from italian_payroll_engine.absence.insured.days.rules import deducted_days
-from italian_payroll_engine.absence.insured.injury_integration import tops_up
-from italian_payroll_engine.absence.insured.injury_pay import injury_pay
+from italian_payroll_engine.absence.insured.injury.integration.rules import tops_up
+from italian_payroll_engine.absence.insured.injury.services import injury_pay
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.models import (
     InjuryIntegrationBand,

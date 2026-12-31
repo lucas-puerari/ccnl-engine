@@ -26,6 +26,12 @@ from italian_payroll_engine.termination.death.rules import (
     death_service_shortfall,
     survivor_unknown,
 )
+from italian_payroll_engine.termination.notice.band.services import (
+    NOTICE,
+    _issue,
+    _unstated,
+    schedule_issue,
+)
 from italian_payroll_engine.termination.notice.debt.rules import worker_debt_effect
 from italian_payroll_engine.termination.notice.early_end.rules import owed_period
 from italian_payroll_engine.termination.notice.end.validators import checked_end
@@ -48,15 +54,11 @@ from italian_payroll_engine.termination.notice.resignation.handlers import (
     resignation_terms,
     retirement_issues,
 )
-from italian_payroll_engine.termination.notice.selection import (
-    NOTICE,
-    _issue,
-    _unstated,
-    schedule_issue,
+from italian_payroll_engine.termination.notice.resignation.rules import (
+    resignation_period,
 )
 from italian_payroll_engine.termination.notice.week.pay.rules import pay_basis
 from italian_payroll_engine.termination.notice.week.rules import week_issues
-from italian_payroll_engine.termination.notice.worker import resignation_period
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:

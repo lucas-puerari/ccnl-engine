@@ -34,7 +34,9 @@ from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthSchedule,
 )
 from italian_payroll_engine.extra_month.schedule.rules import settlement_payment_date
-from italian_payroll_engine.extra_month.settlement.run import with_advance_adjustment
+from italian_payroll_engine.extra_month.settlement.run.services import (
+    with_advance_adjustment,
+)
 from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
 from italian_payroll_engine.inputs import EmploymentPeriod, PeriodState
 from italian_payroll_engine.period.context.request.services import build_context

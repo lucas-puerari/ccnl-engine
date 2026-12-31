@@ -24,8 +24,8 @@ from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
+from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.rules import capped
-from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )

@@ -13,7 +13,7 @@ import pytest
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
-from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.causes.types import NaspiCase
 from italian_payroll_engine.employment.period.inputs import (
     EmploymentPeriod,
     TerminationCause,

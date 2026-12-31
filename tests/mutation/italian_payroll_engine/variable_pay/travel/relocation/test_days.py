@@ -22,7 +22,7 @@ from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share 
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 
 _CLAUSE = RelocationDays(levels=("OV1",), alone=10, family=20, per_child=1)
 

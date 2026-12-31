@@ -23,7 +23,9 @@ from italian_payroll_engine.termination.notice.ownership.models import Ownership
 from italian_payroll_engine.termination.notice.ownership.rules import (
     after_ownership_change,
 )
-from tests.mutation.italian_payroll_engine.termination.notice.test_worker import _terms
+from tests.mutation.italian_payroll_engine.termination.notice.test_worker import (
+    _terms,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.termination.notice.models import NoticeRules
