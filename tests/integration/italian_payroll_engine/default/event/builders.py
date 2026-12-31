@@ -20,7 +20,11 @@ from italian_payroll_engine.events import (
     StudyPermitEvent,
     StudyPermitKind,
 )
-from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    EmploymentPeriod,
+    FixedTerm,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
@@ -58,7 +62,9 @@ def coop_sickness_cases[C](
             roles=frozenset({"florovivaista"}),
         ),
         # Paid by the hour: without hours the default run would have no pay.
-        facts=replace(base.facts, ordinary_hours_worked=Decimal(120)),
+        facts=replace(
+            base.facts, ordinary_hours_worked=ContributableHours(Decimal(120))
+        ),
     )
     stated = replace(
         default,
