@@ -19,14 +19,18 @@ from italian_payroll_engine.absence.insured.extraordinary.models import (
     ExtraordinaryLeaveRates,
     YearCeiling,
 )
-from italian_payroll_engine.absence.insured.injury_models import (
+from italian_payroll_engine.absence.insured.injury.models import (
     InjuryIntegrationBand,
     InjuryRules,
 )
-from italian_payroll_engine.absence.insured.maternity_holiday import MaternityHoliday
-from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+from italian_payroll_engine.absence.insured.maternity.holiday.rules import (
+    MaternityHoliday,
+)
+from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
 from italian_payroll_engine.absence.insured.parental.models import ParentalRates
-from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+from italian_payroll_engine.absence.insured.parental.top_up.rules import (
+    ParentalTopUp,
+)
 from italian_payroll_engine.absence.insured.paternity.models import PaternityRules
 from italian_payroll_engine.absence.insured.payer.models import InjuryAdvanceShare
 from italian_payroll_engine.absence.insured.permit.models import (

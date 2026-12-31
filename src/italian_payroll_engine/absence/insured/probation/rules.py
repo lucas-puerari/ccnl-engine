@@ -29,7 +29,7 @@ if TYPE_CHECKING:
     from datetime import date
     from decimal import Decimal
 
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
     from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 __all__ = [

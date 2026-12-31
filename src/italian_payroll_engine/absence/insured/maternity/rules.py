@@ -15,7 +15,7 @@ from italian_payroll_engine.employment.fact.category.rules import CATEGORY_FACT
 if TYPE_CHECKING:
     from datetime import date
 
-    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
     from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
     from italian_payroll_engine.employment.category.models import WorkerCategory
 

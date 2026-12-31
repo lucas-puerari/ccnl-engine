@@ -9,7 +9,9 @@ from italian_payroll_engine.absence.insured.base.rules import (
     payments_before,
     run_daily_base,
 )
-from italian_payroll_engine.absence.insured.maternity_base import maternity_daily_base
+from italian_payroll_engine.absence.insured.maternity.base.rules import (
+    maternity_daily_base,
+)
 from italian_payroll_engine.absence.insured.permit.inputs import FEATURE
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.pay_item.rounding.policies import money

@@ -507,7 +507,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle rates 0.40/0.80 are read by working_time/supplement/bands.py, but conventional 10% inclusion in 13th and June bonus is missing. Add that calculation and collect exact autostrade-trafori night-shift, night-holiday and extra-month tests."
+      "remediation": "Bundle rates 0.40/0.80 are read by working_time/supplement/bands/rules.py, but conventional 10% inclusion in 13th and June bonus is missing. Add that calculation and collect exact autostrade-trafori night-shift, night-holiday and extra-month tests."
     },
     {
       "id": "on_call_pre_2026_weekday_weekend",

@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.employment.inputs import FixedTerm
 from italian_payroll_engine.errors import MissingRequiredFactError
-from italian_payroll_engine.working_time.event_kinds import PREMIUM_ONLY
 from italian_payroll_engine.working_time.inputs import OvertimeEvent
+from italian_payroll_engine.working_time.types import PREMIUM_ONLY
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable

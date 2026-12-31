@@ -26,9 +26,13 @@ if TYPE_CHECKING:
     from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
     from italian_payroll_engine.working_time.models import OvertimeBand
     from italian_payroll_engine.working_time.overtime.limit.models import AnnualLimits
-    from italian_payroll_engine.working_time.overtime.multiweek import MultiweekExcess
-    from italian_payroll_engine.working_time.overtime.quota import OvertimeExemptQuota
-    from italian_payroll_engine.working_time.overtime.supplementary import (
+    from italian_payroll_engine.working_time.overtime.multiweek.rules import (
+        MultiweekExcess,
+    )
+    from italian_payroll_engine.working_time.overtime.quota.rules import (
+        OvertimeExemptQuota,
+    )
+    from italian_payroll_engine.working_time.overtime.supplementary.rules import (
         SupplementaryExcess,
     )
 

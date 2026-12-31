@@ -25,7 +25,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from italian_payroll_engine.absence.insured.injury_models import InjuryIntegrationBand
+from italian_payroll_engine.absence.insured.injury.models import InjuryIntegrationBand
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.models import InjuryRules
 from italian_payroll_engine.absence.insured.qualified.rules import injury_month

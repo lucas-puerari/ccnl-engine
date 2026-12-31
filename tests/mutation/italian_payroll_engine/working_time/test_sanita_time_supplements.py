@@ -20,7 +20,7 @@ from italian_payroll_engine.event.facade import (
     OvertimeEvent,
     ShiftWorkEvent,
 )
-from italian_payroll_engine.working_time.hourly.components import rateo
+from italian_payroll_engine.working_time.hourly.components.rules import rateo
 from italian_payroll_engine.working_time.inputs import ShiftKind
 from italian_payroll_engine.working_time.models import TimeSupplements
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run

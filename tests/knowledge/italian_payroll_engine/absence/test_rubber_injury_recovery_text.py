@@ -19,7 +19,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.events import WorkInjuryEvent

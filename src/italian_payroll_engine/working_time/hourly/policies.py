@@ -45,8 +45,8 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 from italian_payroll_engine.variable_pay.piecework.rules import piecework_in_premiums
-from italian_payroll_engine.working_time.hourly.base import HourlyBase
-from italian_payroll_engine.working_time.hourly.components import (
+from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
+from italian_payroll_engine.working_time.hourly.components.rules import (
     base_record,
     components,
     counts_individual,

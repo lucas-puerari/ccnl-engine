@@ -16,7 +16,7 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from italian_payroll_engine.working_time.travel.quotas import share_amount
+from italian_payroll_engine.working_time.travel.rules import share_amount
 from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 

@@ -16,7 +16,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.severance.public.base.rules import tfr_only_codes
-from italian_payroll_engine.working_time.hourly.base import HourlyBase
+from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 

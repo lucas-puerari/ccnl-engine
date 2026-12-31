@@ -23,7 +23,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from italian_payroll_engine.working_time.travel.quotas import share_amount
+from italian_payroll_engine.working_time.travel.rules import share_amount
 
 if TYPE_CHECKING:
     from italian_payroll_engine.working_time.travel.share.models import TravelDailyShare

@@ -44,7 +44,7 @@ import pytest
 from italian_payroll_engine.events import NoticeIndemnityEvent, ShiftWorkEvent
 from italian_payroll_engine.inputs import IndividualElement, TerminationCause
 from italian_payroll_engine.run.models import PayrollRun
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
+from italian_payroll_engine.working_time.types import ShiftKind
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import OPERAIO, run
 from tests.knowledge.italian_payroll_engine.variable_pay import (
     test_unimatica_shift_premiums_text as text,

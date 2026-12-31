@@ -17,7 +17,6 @@ from italian_payroll_engine.event.facade import (
     OvertimeKind,
     ShiftWorkEvent,
 )
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
 from italian_payroll_engine.working_time.overtime.day.rules import (
     DayEvents,
     daily_hours_before,
@@ -25,6 +24,7 @@ from italian_payroll_engine.working_time.overtime.day.rules import (
     follows_night_shift,
     shift_known,
 )
+from italian_payroll_engine.working_time.types import ShiftKind
 
 _DAY = date(2026, 3, 10)
 _SUNDAY = date(2026, 3, 15)

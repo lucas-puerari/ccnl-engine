@@ -14,7 +14,7 @@ import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine.absence.insured.accrual.rules import unaccrued_days
-from italian_payroll_engine.absence.insured.injury_models import (
+from italian_payroll_engine.absence.insured.injury.models import (
     InjuryExtraMonthBand,
     InjuryRules,
 )

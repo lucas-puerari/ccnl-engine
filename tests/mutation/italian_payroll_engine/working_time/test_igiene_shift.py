@@ -22,7 +22,7 @@ from italian_payroll_engine.event.facade import ShiftWorkEvent
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.inputs import ShiftKind
 from italian_payroll_engine.working_time.supplement.models import SupplementBand
-from italian_payroll_engine.working_time.supplement.turn import shift_pay
+from italian_payroll_engine.working_time.supplement.turn.rules import shift_pay
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 pytestmark = pytest.mark.census("igiene-ambientale-utilitalia")

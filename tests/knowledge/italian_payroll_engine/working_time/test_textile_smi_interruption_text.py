@@ -12,7 +12,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import Employment
-from italian_payroll_engine.absence.paid import paid_share
+from italian_payroll_engine.absence.paid.models import paid_share
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent

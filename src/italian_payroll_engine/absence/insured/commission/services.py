@@ -21,12 +21,14 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.count.rules import counted_from
-from italian_payroll_engine.absence.insured.injury_integration import (
+from italian_payroll_engine.absence.insured.injury.integration.rules import (
     tops_up,
     worker_rules,
 )
+from italian_payroll_engine.absence.insured.maternity.base.rules import (
+    maternity_daily_base,
+)
 from italian_payroll_engine.absence.insured.maternity.rules import top_up_of_category
-from italian_payroll_engine.absence.insured.maternity_base import maternity_daily_base
 from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.event.facade import (
     MaternityLeaveEvent,

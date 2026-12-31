@@ -11,8 +11,8 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from pydantic import ValidationError
 
-from italian_payroll_engine.absence.insured.injury_integration import worker_rules
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.integration.rules import worker_rules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.insured.payer.models import InjuryAdvanceShare
 from italian_payroll_engine.absence.insured.payer.rules import (
     advance_line,

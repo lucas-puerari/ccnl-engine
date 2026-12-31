@@ -29,7 +29,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Protocol
 
 from italian_payroll_engine.leave.permit.models import PermitHours
-from italian_payroll_engine.working_time.week.divisor import divisor_for
+from italian_payroll_engine.working_time.week.divisor.rules import divisor_for
 from italian_payroll_engine.working_time.week.long.models import LONG_WEEK_RATE
 from italian_payroll_engine.working_time.week.long.rules import (
     long_week_bands,

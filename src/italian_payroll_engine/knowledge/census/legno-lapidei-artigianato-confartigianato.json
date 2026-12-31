@@ -1397,7 +1397,7 @@
         "section": "Art. 29, last paragraph"
       },
       "discriminant": "wood_unpaid_rest",
-      "rule": "src/italian_payroll_engine/absence/paid.py",
+      "rule": "src/italian_payroll_engine/absence/paid/models.py",
       "calculation": "unpaid_absence",
       "state": "implemented",
       "scenarios": [

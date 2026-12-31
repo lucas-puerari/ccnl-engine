@@ -8,11 +8,11 @@ from typing import TYPE_CHECKING
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
 from italian_payroll_engine.absence.insured.maternity.rules import (
     MATERNITY_CATEGORY_UNKNOWN,
     top_up_of_category,
 )
-from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory

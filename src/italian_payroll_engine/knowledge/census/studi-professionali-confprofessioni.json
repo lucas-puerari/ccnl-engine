@@ -1186,8 +1186,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_studi_leaves_text.py::test_the_month_of_maternity[30-days-and-two-holidays]",
-        "tests/mutation/italian_payroll_engine/absence/insured/test_maternity_holidays.py::test_may_day_reaches_daily_pay[studi-professionali-confprofessioni-232.90]",
-        "tests/mutation/italian_payroll_engine/absence/insured/test_maternity_holidays.py::test_studi_paternity_holiday_offsets_the_full_inps_share"
+        "tests/mutation/italian_payroll_engine/absence/insured/maternity/holiday/test_maternity_holidays.py::test_may_day_reaches_daily_pay[studi-professionali-confprofessioni-232.90]",
+        "tests/mutation/italian_payroll_engine/absence/insured/maternity/holiday/test_maternity_holidays.py::test_studi_paternity_holiday_offsets_the_full_inps_share"
       ],
       "remediation": "Recheck art. 110 c. 8 (PDF p. 102) when the text changes."
     },
@@ -2676,7 +2676,7 @@
       "calculation": "workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_holiday.py::test_studi_ordinary_integration_is_netted_on_each_holiday"
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_studi_ordinary_integration_is_netted_on_each_holiday"
       ],
       "remediation": "Recheck art. 124 (PDF p. 118) when the text changes."
     },

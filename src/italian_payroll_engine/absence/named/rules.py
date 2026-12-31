@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.criminal.rules import REASON
 from italian_payroll_engine.absence.inputs import AbsenceEvent
-from italian_payroll_engine.absence.paid import paid_share
+from italian_payroll_engine.absence.paid.models import paid_share
 from italian_payroll_engine.absence.policies import (
     FEATURE,
     FIELD,
@@ -34,7 +34,7 @@ from italian_payroll_engine.errors import InvalidInputError
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
-    from italian_payroll_engine.absence.paid import AbsenceReason
+    from italian_payroll_engine.absence.paid.models import AbsenceReason
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.event.types import WorkEvent
     from italian_payroll_engine.period.context.services import RunContext

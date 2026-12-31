@@ -14,7 +14,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.insured.maternity_base import (
+from italian_payroll_engine.absence.insured.maternity.base.rules import (
     maternity_daily_base,
     ratei_share,
 )
@@ -22,7 +22,7 @@ from italian_payroll_engine.decision.models import CalculationIssue, Calculation
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
-    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
     from italian_payroll_engine.absence.insured.rules import MonthPay
     from italian_payroll_engine.absence.insured.services import InsuredTerms
     from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase

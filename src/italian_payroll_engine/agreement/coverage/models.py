@@ -12,7 +12,7 @@ from typing import Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.absence.criminal.models import CriminalSuspensionRule
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 from italian_payroll_engine.absence.insured.parental.hourly.models import (
     ParentalHourlyClause,

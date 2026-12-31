@@ -24,7 +24,9 @@ from italian_payroll_engine.absence.insured.parental.hourly.rules import (
     hourly_top_up,
     hours_indemnity,
 )
-from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+from italian_payroll_engine.absence.insured.parental.top_up.rules import (
+    ParentalTopUp,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     HourlyParentalLeaveEvent,

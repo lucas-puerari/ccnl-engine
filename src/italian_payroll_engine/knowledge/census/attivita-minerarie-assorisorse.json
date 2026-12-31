@@ -1921,7 +1921,7 @@
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_impiegato via src/italian_payroll_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_impiegato via src/italian_payroll_engine/working_time/travel/rules.py with the quoted values; no exact node id established."
     },
     {
       "id": "travel_allowance_intermedio",
@@ -1936,7 +1936,7 @@
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_intermedio via src/italian_payroll_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_intermedio via src/italian_payroll_engine/working_time/travel/rules.py with the quoted values; no exact node id established."
     },
     {
       "id": "travel_allowance_operai",
@@ -1951,7 +1951,7 @@
       "calculation": "travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_operai via src/italian_payroll_engine/working_time/travel/quotas.py with the quoted values; no exact node id established."
+      "remediation": "Full-day travel premium is 15% of monthly pay /25; intermediary inherits worker rule. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and travel_allowance_operai via src/italian_payroll_engine/working_time/travel/rules.py with the quoted values; no exact node id established."
     },
     {
       "id": "trial_pay_impiegato",

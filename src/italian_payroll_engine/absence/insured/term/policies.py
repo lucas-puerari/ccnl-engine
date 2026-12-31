@@ -17,7 +17,7 @@ from italian_payroll_engine.employment.fixed_term.continuity.rules import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
     from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 __all__ = ["DAYS_UNKNOWN", "term_issues"]
