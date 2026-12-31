@@ -1071,7 +1071,7 @@
       "clause": "Art. 110",
       "text": 0,
       "page": 141,
-      "quote": "I termini di preavviso, nel caso di licenziamento da parte dell’azienda sono stabiliti come segue, per impiegato che abbia superato il periodo di prova:",
+      "quote": "I termini di preavviso, nel caso di licenziamento da parte dell’azienda sono stabiliti come segue, per impiegato che abbia superato il periodo di prova: […] l’anzianità maturata dal dipendente in qualità di operaio presso la stessa azienda viene riconosciuta al 25%.",
       "requirement_ids": [
         "termination_notice_impiegati_by_level_tenure"
       ]
@@ -1082,7 +1082,7 @@
       "clause": "Art. 99",
       "text": 0,
       "page": 134,
-      "quote": "I termini di preavviso sono stabiliti come segue, per l’intermedio che abbia superato il periodo di prova:",
+      "quote": "I termini di preavviso sono stabiliti come segue, per l’intermedio che abbia superato il periodo di prova: […] l’anzianità maturata dal dipendente in qualità di operaio presso la stessa azienda viene riconosciuta al 40%.",
       "requirement_ids": [
         "termination_notice_intermedi_level5_6_by_tenure"
       ]
