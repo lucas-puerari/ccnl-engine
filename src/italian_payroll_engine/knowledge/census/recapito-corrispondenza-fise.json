@@ -51,18 +51,6 @@
       "remediation": "Confirm the 36-month window over separate absences and model the Art. 25 c. 1 exclusion independently."
     },
     {
-      "id": "sickness_severe_on_request",
-      "institute": "sickness",
-      "variant": "severe_on_request",
-      "source": {
-        "document_id": "recapito-fise-2011-signed",
-        "section": "Art. 46, Norme comuni cc. 5-6, p. 46"
-      },
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Record the documented request separately: exclude listed conditions from ordinary protection and retain pay and protection up to 24 months."
-    },
-    {
       "id": "sickness_requested_unpaid_leave",
       "institute": "sickness",
       "variant": "requested_unpaid_leave",
@@ -73,6 +61,18 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Track approved documented leave for serious illness or repeated lengthy stays: up to four additional months without employer pay."
+    },
+    {
+      "id": "sickness_severe_on_request",
+      "institute": "sickness",
+      "variant": "severe_on_request",
+      "source": {
+        "document_id": "recapito-fise-2011-signed",
+        "section": "Art. 46, Norme comuni cc. 5-6, p. 46"
+      },
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Record the documented request separately: exclude listed conditions from ordinary protection and retain pay and protection up to 24 months."
     },
     {
       "id": "termination_notice_indefinite",
