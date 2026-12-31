@@ -3043,11 +3043,50 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "f641db65776d4f0c66135e9c6b61f37dee9f64e411615012d1717e9312c4046e",
+    "source_hash": "e2616ec3c9efaf82c54c915a8f0d88bfd3b471d463d06106a42a5cb68e5e1afa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
   "work_rules": {
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2024-09-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-accordi-482",
+                  "title": "CCNL signed 28 August 2014 (CNEL 482)",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/482",
+                  "sha256": "3aee8f90e858ba199c32f670709feddf10654b474e761d5018033fafa1885126",
+                  "published_on": "2014-08-28"
+                },
+                "page": "44",
+                "section": "Art. 18",
+                "quote": "dell'1% da calcolare sul minimo tabellare e IPO in vigore al 31 dicembre dell'anno precedente, fatte salve differenti\nmodalità territoriali vigenti.\n\nconto corrente indicato dallo stesso sindacato. Le trattenute 6 i relativi versamenti dovranno essere effettuati\nmensilmente."
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "On an active delegation withhold 1% monthly of the previous December minimum and IPO, using the paid share of the salary. An agreed territorial amount can override this; delegation validity and revocation are caller facts. The series starts with the bundled pay table."
+            }
+          }
+        ]
+      },
+      "reference": "december",
+      "payments": 12,
+      "allowances": [
+        "IPO"
+      ],
+      "reference_allowances": true
+    },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [
