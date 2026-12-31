@@ -36,6 +36,7 @@ from italian_payroll_engine.event.facade import (
     PaternityLeaveEvent,
     SickLeaveEvent,
     SicknessEpisode,
+    WageSupportEvent,
     WeatherStopEvent,
     WorkInjuryEvent,
 )
@@ -65,6 +66,7 @@ _SUSPENSIONS = (
     PaternityLeaveEvent,
     GenderViolenceLeaveEvent,
     MilitaryRecallEvent,
+    WageSupportEvent,
     WeatherStopEvent,
     WorkInjuryEvent,
 )

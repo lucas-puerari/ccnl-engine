@@ -44,6 +44,7 @@ from italian_payroll_engine.absence.insured.recall.models import (
     MilitaryRecallRates,
     MilitaryRecallRules,
 )
+from italian_payroll_engine.absence.insured.support.models import WageSupportRules
 from italian_payroll_engine.absence.insured.violence.models import (
     GenderViolenceRates,
     GenderViolenceRules,
@@ -273,6 +274,7 @@ class InsuredAbsenceRules(BaseModel):
     military_recall: MilitaryRecallRules | None = None
     medical_permit: MedicalPermitRules | None = None
     marriage_leave: MarriageLeaveRules | None = None
+    wage_support: WageSupportRules | None = None
     weather_stop: WeatherStopRules | None = None
     farm_stop: FarmStopRules | None = None
     employer_paid: tuple[EmployerPaidLeave, ...] = ()

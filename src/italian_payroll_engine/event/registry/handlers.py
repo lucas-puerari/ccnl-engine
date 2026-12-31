@@ -51,6 +51,7 @@ from italian_payroll_engine.absence.insured.recall.handlers import (
     _handle_military_recall,
 )
 from italian_payroll_engine.absence.insured.rest.handlers import _handle_nursing_rest
+from italian_payroll_engine.absence.insured.support.handlers import handle_wage_support
 from italian_payroll_engine.absence.insured.violence.handlers import (
     _handle_gender_violence_leave,
 )
@@ -106,6 +107,7 @@ from italian_payroll_engine.event.facade import (
     TfrAdvanceEvent,
     TrainingHoursEvent,
     TravelAllowanceEvent,
+    WageSupportEvent,
     WeatherStopEvent,
     WelfareEvent,
     WorkInjuryEvent,
@@ -194,6 +196,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
         _handle_gender_violence_leave, handle_public_violence
     ),
     MilitaryRecallEvent: _handle_military_recall,
+    WageSupportEvent: handle_wage_support,
     WeatherStopEvent: _handle_weather_stop,
     ParentalLeaveEvent: by_payer(_handle_parental_leave, handle_public_parental),
     DisabilityPermitEvent: by_payer(_handle_disability_permit, handle_public_permit),

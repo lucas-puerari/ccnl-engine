@@ -11,6 +11,7 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.insured.support.inputs import wage_support_errors
 from italian_payroll_engine.absence.insured.weather.validators import (
     weather_stop_errors,
 )
@@ -91,6 +92,7 @@ def check_employment_fit(request: PeriodCalculationRequest) -> None:
     errors = (
         *event_errors(request.events, period),
         *settled_errors(request.events, state.termination),
+        *wage_support_errors(request.events),
         *weather_stop_errors(request.events),
     )
     if errors:
