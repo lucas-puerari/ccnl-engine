@@ -226,6 +226,7 @@ class HourlyTerms:
         method: HourlyBaseMethod | None = None,
         *,
         excluded: tuple[str, ...] | None = None,
+        rateo_excluded: tuple[str, ...] = (),
         supplement: bool = False,
         overtime: bool = False,
     ) -> HourlyBase:
@@ -240,6 +241,7 @@ class HourlyTerms:
                 without the contingenza, leaves the individual elements out.
             excluded: Allowances a band leaves out of its own base; ``None``
                 for those of the CCNL.
+            rateo_excluded: Elements paid monthly but excluded from the rateo.
             supplement: Whether the base is that of a maggiorazione, which a
                 CCNL of :attr:`IndividualInBase.HOUR_ONLY` computes without
                 the individual elements and which holds the minimum profit
@@ -278,7 +280,12 @@ class HourlyTerms:
             state = "included" if included else "not_included"
             parts_of_base += personal if included else ()
         if overtime:
-            parts_of_base += rateo(parts_of_base, supplements, part_time=self.part_time)
+            parts_of_base += rateo(
+                parts_of_base,
+                supplements,
+                part_time=self.part_time,
+                excluded=rateo_excluded,
+            )
         monthly = sum((v for _, v in parts_of_base), Decimal(0))
         rate = monthly / divisor
         base = HourlyBase(rate, monthly, divisor, named, parts_of_base, state)

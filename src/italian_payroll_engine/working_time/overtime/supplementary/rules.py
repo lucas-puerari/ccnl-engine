@@ -78,6 +78,7 @@ class SupplementaryExcess(BaseModel):
         rate: Premium of each supplementary hour past the share, in place
             of the base band, from its decorrenza.
         provenance: Source of the clause.
+        monthly: Apply the share to agreed monthly rather than annual hours.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -86,6 +87,12 @@ class SupplementaryExcess(BaseModel):
     daily_shares: tuple[DailyShare, ...] = ()
     rate: TimeSeries
     provenance: RuleProvenance
+    monthly: bool = False
+
+    @property
+    def agreed_hours_fact(self) -> str:
+        """Name the agreed hours input for the period of the limit."""
+        return "agreed_monthly_hours" if self.monthly else "agreed_annual_hours"
 
     @model_validator(mode="after")
     def _one_measure(self) -> Self:
@@ -171,10 +178,11 @@ def excess_rate(
     if period is None or period.is_gap:
         return None
     rate = rule.rate.value_at(event.event_date)
-    before, annual = event.supplementary_hours_before, event.agreed_annual_hours
-    if before is None or annual is None:
+    before = event.supplementary_hours_before
+    agreed = event.agreed_monthly_hours if rule.monthly else event.agreed_annual_hours
+    if before is None or agreed is None:
         return ExcessRate(rate=rate, unknown=True)
-    threshold = annual * present(rule.share)
+    threshold = agreed * present(rule.share)
     past = max(before + event.hours - max(before, threshold), _ZERO)
     return ExcessRate(hours=past, threshold=threshold, rate=rate)
 
@@ -188,7 +196,7 @@ def missing_fact(code: str, fact: str) -> CalculationIssue:
     return CalculationIssue(
         code=code,
         message=(
-            f"state OvertimeEvent.{fact}: the CCNL rate of the year depends on "
+            f"state OvertimeEvent.{fact}: the CCNL supplementary rate depends on "
             "it, and without it the base band is paid"
         ),
         status=CalculationStatus.INCOMPLETE,

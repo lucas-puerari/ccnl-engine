@@ -103,6 +103,22 @@ def test_without_the_facts_the_split_is_unknown() -> None:
         assert excess.unknown
 
 
+def test_monthly_share_ignores_annual_hours() -> None:
+    """The selected rule requires the agreed hours of its own period."""
+    annual = _rule("logistica-trasporto-confetra")
+    monthly = annual.model_copy(update={"monthly": True, "share": Decimal("0.25")})
+    event = _event(Decimal(19))
+    assert annual.agreed_hours_fact == "agreed_annual_hours"
+    assert monthly.agreed_hours_fact == "agreed_monthly_hours"
+    unknown = excess_rate(event, monthly)
+    assert unknown is not None
+    assert unknown.unknown
+    priced = excess_rate(replace(event, agreed_monthly_hours=Decimal(80)), monthly)
+    assert priced is not None
+    assert not priced.unknown
+    assert (priced.threshold, priced.hours) == (Decimal(20), Decimal(9))
+
+
 def test_other_overtime_or_dates_are_not_supplementary() -> None:
     """Weekday overtime, a CCNL without the clause, a day before it."""
     rule = _rule("logistica-trasporto-confetra")

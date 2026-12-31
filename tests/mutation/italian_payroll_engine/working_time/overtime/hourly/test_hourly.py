@@ -67,6 +67,7 @@ class _Terms(HourlyTerms):
         method: HourlyBaseMethod | None = None,
         *,
         excluded: tuple[str, ...] | None = None,
+        rateo_excluded: tuple[str, ...] = (),
         supplement: bool = False,
         overtime: bool = False,
     ) -> HourlyBase:
@@ -82,6 +83,7 @@ class _Terms(HourlyTerms):
             feature,
             method,
             excluded=excluded,
+            rateo_excluded=rateo_excluded,
             supplement=supplement,
             overtime=overtime,
         )

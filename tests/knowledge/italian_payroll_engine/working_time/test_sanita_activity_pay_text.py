@@ -1,4 +1,4 @@
-"""Fixed activity rates: 2022–2024 Art. 32 c. 2 and 2019–2021 Art. 66 c. 17."""
+"""Fixed activity rates: 2022-2024 Art. 32 c. 2 and 2019-2021 Art. 66 c. 17."""
 
 from __future__ import annotations
 

@@ -45,8 +45,8 @@ from italian_payroll_engine.inputs import (
     PublicEndOfService,
     TerminationCause,
     WeeklyHours,
-    WorkPattern,
     WorkerCategory,
+    WorkPattern,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
 from tests.knowledge.italian_payroll_engine.employment.builders import (
@@ -153,7 +153,7 @@ def test_the_ferie_of_the_year(week_days: int, hired: int, days: str) -> None:
 
 
 def test_vertical_work_prorates_annual_leave_by_days() -> None:
-    """2019–2021 Art. 75 c. 9, PDF p. 112: 28 x 3/5 / 12 = 1.4 days.
+    """2019-2021 Art. 75 c. 9, PDF p. 112: 28 x 3/5 / 12 = 1.4 days.
 
     Three six-hour days are half of the full-time hours, but 3/5 of the days.
     """
@@ -162,9 +162,13 @@ def test_vertical_work_prorates_annual_leave_by_days() -> None:
         full_time_week_days=5,
         weekly_hours=WeeklyHours(Decimal(18)),
         full_time_weekly_hours=WeeklyHours(Decimal(36)),
-        work_pattern=WorkPattern(weekday_hours=tuple(map(Decimal, (6, 6, 6, 0, 0, 0, 0)))),
+        work_pattern=WorkPattern(
+            weekday_hours=tuple(map(Decimal, (6, 6, 6, 0, 0, 0, 0)))
+        ),
     )
-    (ferie,) = (b.accrued for b in result.leave_balances if b.bucket is LeaveBucket.FERIE)
+    (ferie,) = (
+        b.accrued for b in result.leave_balances if b.bucket is LeaveBucket.FERIE
+    )
 
     assert ferie == Decimal("1.4")
 

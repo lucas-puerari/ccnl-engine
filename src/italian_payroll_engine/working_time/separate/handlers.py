@@ -68,7 +68,11 @@ def _rate(event: SeparateWorkEvent, ctx: _EventHandlerCtx) -> SeparateWorkRate:
 def _hourly_terms(
     clause: SeparateWorkRate, event: SeparateWorkEvent, ctx: _EventHandlerCtx
 ) -> tuple[Decimal, Decimal, str]:
-    """Return the base, premium, and display rate for the selected clause."""
+    """Resolve the hourly terms of the selected clause.
+
+    Returns:
+        The hourly base, premium and display rate.
+    """
     with rule_scope(ruleset=ctx.hourly.ruleset, feature=_FEATURE):
         rate = clause.rate.value_at(event.event_date)
     if clause.fixed_per_hour:

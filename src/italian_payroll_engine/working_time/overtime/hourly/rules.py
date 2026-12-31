@@ -36,6 +36,7 @@ def _restated(
     day: date,
     hourly: HourlyTerms,
     excluded: tuple[str, ...] | None,
+    rateo_excluded: tuple[str, ...],
 ) -> Decimal:
     """Return ``multiplier`` restated on the rate of the hour.
 
@@ -48,7 +49,14 @@ def _restated(
         :func:`_on_premium_base` of ``normale / fatto``, unrounded.
     """
     field = "OvertimeEvent.hourly_rate"
-    hour = hourly.base(day, field, "overtime", excluded=excluded, overtime=True)
+    hour = hourly.base(
+        day,
+        field,
+        "overtime",
+        excluded=excluded,
+        rateo_excluded=rateo_excluded,
+        overtime=True,
+    )
     normale = hourly.base(day, field, "overtime", excluded=excluded, supplement=True)
     return _on_premium_base(multiplier, normale.rate / hour.rate)
 
@@ -99,12 +107,14 @@ def hourly_paid(
     if paid.hourly_rate is None:
         band = rate.derived_band
         excluded = None if band is None else band.base_excluded
+        rateo_excluded = () if band is None else band.rateo_base_excluded
         base = hourly.base(
             event.event_date,
             "OvertimeEvent.hourly_rate",
             "overtime",
             None if band is None else band.hour_base,
             excluded=excluded,
+            rateo_excluded=rateo_excluded,
             overtime=True,
         )
         in_shift = event.in_periodic_shift is True
@@ -133,7 +143,9 @@ def hourly_paid(
             and not by_commission
             and _premium_apart(base, event.event_date, hourly, band)
         ):
-            restated = _restated(multiplier, event.event_date, hourly, excluded)
+            restated = _restated(
+                multiplier, event.event_date, hourly, excluded, rateo_excluded
+            )
             paid = replace(paid, multiplier=restated)
             inputs["multiplier_on_hour"] = restated
         decisions.append(

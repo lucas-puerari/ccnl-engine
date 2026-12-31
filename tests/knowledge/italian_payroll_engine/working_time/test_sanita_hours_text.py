@@ -133,6 +133,29 @@ def test_the_supplementary_hour_of_a_clerk() -> None:
 
 
 @pytest.mark.parametrize(
+    ("before", "amount"), [(0, "54.83"), (19, "58.01")], ids=["within", "crossing"]
+)
+def test_supplementary_hours_use_the_month_and_thirteenth_basis(
+    before: int, amount: str
+) -> None:
+    """Arts. 75 and 94, PDF pp. 111-112 and 138.
+
+    At 80 agreed monthly hours the limit is 20. The hour is
+    (2,298.21 + 2,174.27 / 12) / 156. Three hours cost 54.83 at 115%;
+    one at 115% and two at 125% cost 58.01.
+    """
+    event = OvertimeEvent(
+        _DAY,
+        Decimal(3),
+        kind=_KIND.SUPPLEMENTARY,
+        supplementary_hours_before=Decimal(before),
+        agreed_monthly_hours=Decimal(80),
+    )
+
+    assert paid(run(3, event, week=(18, 36)), "_evt0") == Decimal(amount)
+
+
+@pytest.mark.parametrize(
     ("hours", "amount"), [(12, "21.60"), (6, "10.80")], ids=["turn", "half-turn"]
 )
 def test_the_standby_at_1_80_an_hour(hours: int, amount: str) -> None:
@@ -195,7 +218,7 @@ def test_an_unpaid_absence_takes_off_the_whole_pay(
 
 
 def test_unrecovered_permission_hours_reduce_monthly_pay() -> None:
-    """2019–2021 Art. 55 c. 3, PDF p. 81: two hours not recovered.
+    """2019-2021 Art. 55 c. 3, PDF p. 81: two hours not recovered.
 
     State the hours once the recovery window has expired: 2 x 2,298.21 / 156.
     """

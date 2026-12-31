@@ -5096,7 +5096,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "d21b0875e6548c32131d090088114358ce0cf2b28b2144fb7c21a842af256663",
+    "source_hash": "b41da9f45998c1c2790fe9bbd7e4b0654b3bfa4fed111c15482884c26341f1d0",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5326,7 +5326,7 @@
           ],
           "hour_base": "gross_incl_allowances",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-sanita-2019-2021",
@@ -5336,22 +5336,26 @@
                 "published_on": "2022-11-02",
                 "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
               },
-              "page": "112",
-              "section": "Art. 75 c. 5",
-              "quote": "Le ore di lavoro supplementare sono retribuite con un compenso pari alla retribuzione globale di fatto di cui all’art. 94 (Retribuzione e sue definizioni), maggiorata di una percentuale pari al 15 %."
+              "page": "138",
+              "section": "Art. 94 c. 2 lett. d, applied by Art. 75 c. 5 (PDF p. 112)",
+              "quote": "il rateo della tredicesima mensilità per le voci che sono corrisposte anche a tale titolo"
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T19:53:56Z",
-              "verification_status": "verified",
-              "effective_from": "2022-11-03",
-              "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T19:53:56Z",
-              "review_id": "2026-12-24-ai-sanita-aran-clauses"
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:56:47.122556+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-03"
             },
-            "transformation": "The retribuzione globale di fatto (art. 59 c. 2 d of the CCNL 27.10.2025) holds the fixed and continuing elements and the rateo of the tredicesima. The rateo of the run counts every fixed element, those paid twelve times too: up to 0.08 euro an hour more for a nurse."
-          }
+            "note": "Use the full fixed monthly pay and only thirteenth-bearing elements for the rateo. Variable annual pay, where present, must be included in the hourly base stated by the caller."
+          },
+          "rateo_base_excluded": [
+            "IND_POLIZIA_GIUDIZIARIA",
+            "IND_PROFESSIONALE_SPECIFICA",
+            "IND_RISCHIO_RADIOLOGICO",
+            "IND_SPECIFICITA_INFERMIERISTICA",
+            "IND_TUTELA_MALATO"
+          ]
         },
         {
           "code": "OT_ASSORBITO_WEEKDAY",
@@ -5934,6 +5938,43 @@
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           },
           "transformation": "The differenziali economici di professionalità, individual elements the caller states, are in the base of the overtime (art. 47 c. 7 CCNL 2.11.2022) and of the strike (art. 57). The clause does not list the RIA nor an assegno ad personam: a worker with one of them has it in the base too, the reading more favourable on the overtime."
+        }
+      },
+      "supplementary_excess": {
+        "share": "0.25",
+        "monthly": true,
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2022-11-03",
+              "valid_until": null,
+              "value": "0.25"
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "112",
+            "section": "Art. 75 c. 6, referring to c. 2 (PDF p. 111)",
+            "quote": "la maggiorazione di cui al precedente comma 5 è elevata al 25%"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:56:47.122679+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-03"
+          },
+          "note": "Monthly agreed hours and earlier supplementary hours in that month select the threshold. For vertical work active only in some months the text instead uses annual agreed hours; state the applicable blended multiplier explicitly for this variant. Hours beyond ordinary full time are overtime, not supplementary."
         }
       }
     },
@@ -6556,37 +6597,7 @@
         "transformation": "A day of leave is the conventional day of the worker's own week: 7 hours and 12 minutes on five days, 6 hours on six (art. 27 c. 1, PDF p. 39), in proportion for a part-timer (c. 3). The CCNL regulates the leave, so the hours of a day are those the event states (HourlyParentalLeaveEvent.average_daily_hours). The 6 hours for every worker were the equivalence of art. 46 CCNL 21.5.2018, which c. 6 replaces."
       }
     },
-    "capability_basis": {
-      "travel_allowance": {
-        "kind": "none_in_ccnl",
-        "provenance": {
-          "status": "verified",
-          "location": {
-            "source_document": {
-              "document_id": "w-aranagenzia-it-wp-content-uploads-2022-11-2022-11-02-comp-sanita-2019-2021-pdf",
-              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
-              "kind": "amministrazione",
-              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
-              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
-            },
-            "page": "133",
-            "section": "Art. 91 c. 1 lett. a–c",
-            "quote": "al personale inviato, senza prima aver preso servizio in sede, a prestare temporaneamente la propria attività lavorativa in località diversa dalla dimora abituale o dalla ordinaria sede di servizio, per una durata superiore ad otto ore e a oltre 50 km dalla ordinaria sede di lavoro, oltre alla normale retribuzione, compete: a. il rimborso delle spese effettivamente sostenute per i viaggi in ferrovia, aereo, nave ed altri mezzi di trasporto extraurbani, nel limite del costo del biglietto; per i viaggi in aereo la classe di rimborso è quella “economica”; b. il rimborso delle spese per i mezzi di trasporto urbano o, nei casi preventivamente individuati ed autorizzati dall’Azienda o Ente, dei taxi; c. per le trasferte di durata superiore a dodici ore, il rimborso della spesa sostenuta per il pernottamento in un albergo fino a quattro stelle e della spesa per i due pasti giornalieri, nel limite, per i predetti pasti, di complessivi € 44,26;"
-          },
-          "transformation": "The CCNL pays no daily travel allowance: the trasferta is refunded at documented cost",
-          "extraction": {
-            "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-15T00:00:00Z",
-            "effective_from": "2026-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-15T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-15-ai-sanita-aran-time-supplements"
-          }
-        }
-      }
-    },
+    "capability_basis": {},
     "insured_absence": {
       "injury": {
         "carenza_rate": "1",
@@ -7127,6 +7138,121 @@
           }
         }
       ]
+    },
+    "travel_allowance": {
+      "tfr_base": "none",
+      "mission_expenses": {
+        "special_daily": {
+          "periods": [
+            {
+              "valid_from": "2022-11-03",
+              "valid_until": null,
+              "value": "25.82",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-sanita-2019-2021",
+                    "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                    "kind": "amministrazione",
+                    "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                    "published_on": "2022-11-02",
+                    "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                  },
+                  "page": "134",
+                  "section": "Art. 91 c. 3",
+                  "quote": "25,82 lordi giornalieri, in luogo dei rimborsi di cui al comma 1"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T03:01:59.475400+00:00",
+                  "verification_status": "unverified",
+                  "effective_from": "2022-11-03"
+                },
+                "note": "Only approved special activities where facilities are absent. The allowance replaces, rather than adds to, actual expense reimbursement."
+              }
+            }
+          ]
+        },
+        "meal_caps": [
+          {
+            "hours_from": "8",
+            "hours_until": "12",
+            "hours_until_inclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-11-03",
+                  "valid_until": null,
+                  "value": "22.26",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "ccnl-sanita-2019-2021",
+                        "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                        "published_on": "2022-11-02",
+                        "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                      },
+                      "page": "134",
+                      "section": "Art. 91 c. 1 lett. d",
+                      "quote": "per un pasto nel limite di € 22,26"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "gpt-6.2-sol",
+                      "extraction_timestamp": "2026-12-31T03:01:59.475539+00:00",
+                      "verification_status": "unverified",
+                      "effective_from": "2022-11-03"
+                    },
+                    "note": "Use the specific inclusive eight-hour threshold in letter d despite the general statement in c. 1. This favours the worker by up to EUR 22.26 on an approved trip of exactly eight hours. State only approved meal expenses for eligible missions over 50 km."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "hours_from": "12",
+            "hours_from_exclusive": true,
+            "italy": {
+              "periods": [
+                {
+                  "valid_from": "2022-11-03",
+                  "valid_until": null,
+                  "value": "44.26",
+                  "provenance": {
+                    "status": "derived",
+                    "location": {
+                      "source_document": {
+                        "document_id": "ccnl-sanita-2019-2021",
+                        "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                        "kind": "amministrazione",
+                        "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                        "published_on": "2022-11-02",
+                        "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                      },
+                      "page": "133",
+                      "section": "Art. 91 c. 1 lett. c",
+                      "quote": "di complessivi € 44,26"
+                    },
+                    "extraction": {
+                      "method": "ai",
+                      "model": "gpt-6.2-sol",
+                      "extraction_timestamp": "2026-12-31T03:01:59.475544+00:00",
+                      "verification_status": "unverified",
+                      "effective_from": "2022-11-03"
+                    },
+                    "note": "Cap combined documented daily meal expenses. Report eligible lodging and travel costs separately; do not include them in meal receipts."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
     }
   },
   "verification": {
