@@ -774,6 +774,38 @@
           "review_id": "2026-12-04-ai-materiali-costruzione-lapidei-confapi-weak-rules",
           "effective_from": "2019-04-01"
         }
+      },
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2019-04-01",
+            "valid_until": null,
+            "value": "0.00",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "fenealuil-f020-ccnl-materiali-costruzione-2025",
+                  "title": "CCNL Materiali da Costruzione PMI CONFAPI ANIEM testo definitivo 09/09/2025",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
+                  "sha256": "8b7e20601ddae6799292bc6bee96054cdbf136682357837200e823bfac8b983f"
+                },
+                "page": "34",
+                "section": "Art. 8, Apprendistato professionalizzante",
+                "quote": "Al termine del periodo di apprendistato, al lavoratore che abbia conseguito la qualificazione, l'anzianità di servizio maturata durante il periodo stesso sarà considerata utile ai fini della maturazione degli aumenti periodici di anzianità nella categoria conseguita."
+              },
+              "transformation": "No increment during the training: the increments matured are paid from the qualification.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-31T07:05:40Z",
+                "effective_from": "2019-04-01",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
       }
     },
     "accrual_rule": {
@@ -3912,7 +3944,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "96d573ea1b50dd11f60e47168cea0a71ce2735d558e0a2b093a7fff77626410b"
+    "source_hash": "8f3f21282195bd9274848a4e595eed594fd999f225390b09121977c00cecb8db"
   },
   "work_rules": {
     "insured_absence": {

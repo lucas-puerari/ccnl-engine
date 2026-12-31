@@ -758,6 +758,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2025-01-01",
+            "valid_until": null,
+            "value": "0.00",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "consorzi-agrari-ccnl-2024-2027",
+                  "title": "CCNL per i dipendenti dei Consorzi Agrari 2024-2027",
+                  "kind": "associazione",
+                  "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+                  "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+                },
+                "page": "50",
+                "section": "Allegato E, art. 3 c. 3",
+                "quote": "il relativo periodo verrà computato nell'anzianità di servizio utile a tutti gli effetti contrattuali ad eccezione degli aumenti periodici di anzianità."
+              },
+              "transformation": "The training does not count for the increments, so none matures during it.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-31T07:05:40Z",
+                "effective_from": "2025-01-01",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
       }
     },
     "accrual_rule": {
@@ -2808,7 +2840,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "f7460c59e5fdd4e51494beffd7e1f110d6665728a5b9865f78190e0704a4413c",
+    "source_hash": "f9d979be77b77ee9d58f943b4f094d997714bd8103956660d76c604465e1681d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

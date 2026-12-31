@@ -609,6 +609,38 @@
             }
           ]
         }
+      },
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2022-01-01",
+            "valid_until": null,
+            "value": "0.00",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "metalmeccanico-confimi-pmi-src-53af5610",
+                  "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                  "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+                },
+                "page": "75",
+                "section": "Art. 9, Apprendistato professionalizzante",
+                "quote": "ai fini di tutti gli istituti introdotti e disciplinati dal contratto collettivo nazionale di lavoro ad esclusione degli aumenti periodici di anzianità."
+              },
+              "transformation": "The training does not count for the increments, so none matures during it.",
+              "extraction": {
+                "method": "ai",
+                "model": "claude-opus-5-6",
+                "extraction_timestamp": "2026-12-31T07:05:40Z",
+                "effective_from": "2022-01-01",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
       }
     },
     "accrual_rule": {
@@ -2720,7 +2752,7 @@
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "51a4f0a288024919540f15945808ea3acc8bfb89dda7a36c4ee2c272870cbf04",
+    "source_hash": "4850e887563acc62285b408a19a069948a2b3bcce907897cb0b8ca631453b214",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
