@@ -51,11 +51,14 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     ("cooperative-sociali", _NOT_APPLICABLE, date(2025, 1, 1)): 1,
     # Art. 66 CCNL 23.1.2024: the specificità sanitaria from 1 January 2022.
     ("dirigenza-sanitaria-area-sanita-aran", _NOT_APPLICABLE, date(2022, 1, 1)): 1,
-    # Indennità di struttura complessa before 2022 (art. 90 CCNL 2019) not read;
-    # specificità ex II livello, posizione and guarantee of the incarichi professionali
-    # before 2022, esclusività before 2021, posizione of the others before 2024.
-    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2022, 1, 1)): 18,
-    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2021, 1, 1)): 4,
+    # Signed values before the first table read: fixed position pay, its minimum
+    # by service, the complex-structure and role allowances of both bundles.
+    ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2019, 12, 20)): 2,
+    ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2020, 1, 1)): 23,
+    ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2024, 1, 1)): 6,
+    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2019, 12, 20)): 2,
+    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2020, 1, 1)): 27,
+    ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2022, 1, 1)): 1,
     ("dirigenza-sanitaria-medico-veterinaria-aran", _MISSING, date(2024, 1, 1)): 10,
     ("dirigenza-sanitaria-area-sanita-aran", _MISSING, date(2022, 1, 1)): 1,
     # Art. 46: the salario di anzianità from 1 September 2025 (8 levels, 2 groups).
