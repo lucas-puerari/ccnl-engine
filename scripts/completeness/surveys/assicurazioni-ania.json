@@ -2150,6 +2150,17 @@
       "requirement_ids": [
         "workplace_injury_paid_comporto_and_commissions"
       ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "ordinary_full_pay",
+      "clause": "art. 44",
+      "text": 2,
+      "page": 7,
+      "quote": "Per l'intera durata dei periodi suindicati sarà corrisposto un importo pari all'intera retribuzione.",
+      "requirement_ids": [
+        "workplace_injury_ordinary_full_pay"
+      ]
     }
   ],
   "exclusions": [

@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.named.rules import leave_seniority_issue
 from italian_payroll_engine.agreement.cohort.rules import cohort_issue
-from italian_payroll_engine.apprenticeship.completion import benefit_hire_issue
+from italian_payroll_engine.apprenticeship.completion.rules import benefit_hire_issue
 from italian_payroll_engine.apprenticeship.valuation.rules import valuation_issue
 from italian_payroll_engine.compensation.duties.services import duties_issues
 from italian_payroll_engine.compensation.entry.step.rules import (
@@ -59,7 +59,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
 )
 from italian_payroll_engine.employment.fact.category.rules import step_category_issue
-from italian_payroll_engine.employment.fact.cigo import cigo_activity_issue
+from italian_payroll_engine.employment.fact.cigo.validators import cigo_activity_issue
 from italian_payroll_engine.employment.fact.cohort.rules import cohort_allowance_issue
 from italian_payroll_engine.employment.fact.entry_clause.rules import entry_clause_issue
 from italian_payroll_engine.employment.fact.legacy_element.rules import (
@@ -67,13 +67,13 @@ from italian_payroll_engine.employment.fact.legacy_element.rules import (
 )
 from italian_payroll_engine.employment.fact.passage.rules import passage_issues
 from italian_payroll_engine.employment.fact.pay_table.rules import pay_table_issue
-from italian_payroll_engine.employment.fact.premium import premium_issue
-from italian_payroll_engine.employment.fact.province import (
+from italian_payroll_engine.employment.fact.premium.validators import premium_issue
+from italian_payroll_engine.employment.fact.province.validators import (
     province_issues,
     provincial_issue,
 )
 from italian_payroll_engine.employment.fact.reflection.services import reflected_issues
-from italian_payroll_engine.employment.fact.roles import (
+from italian_payroll_engine.employment.fact.roles.validators import (
     ROLES_FACT,
     fixed_term_appointment_issue,
     piecework_issues,
@@ -81,7 +81,7 @@ from italian_payroll_engine.employment.fact.roles import (
     uncommon_role_issue,
 )
 from italian_payroll_engine.employment.fact.section.rules import main_subsector_issue
-from italian_payroll_engine.employment.fact.subsector import (
+from italian_payroll_engine.employment.fact.subsector.validators import (
     SUBSECTOR_FACT,
     sector_issue,
     subsector_issues,

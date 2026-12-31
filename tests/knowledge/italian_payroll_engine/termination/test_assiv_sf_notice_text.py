@@ -20,7 +20,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.causes.types import NaspiCase
 from italian_payroll_engine.inputs import TerminationCause
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,

@@ -6,19 +6,19 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.default.event.board.policies import BOARD_DEFAULTS
 from italian_payroll_engine.default.event.fine.policies import FINE_DEFAULTS
-from italian_payroll_engine.default.event.fund import FUND_DEFAULTS
-from italian_payroll_engine.default.event.hardship import HARDSHIP_DEFAULTS
+from italian_payroll_engine.default.event.fund.policies import FUND_DEFAULTS
+from italian_payroll_engine.default.event.hardship.policies import HARDSHIP_DEFAULTS
 from italian_payroll_engine.default.event.leave.policies import LEAVE_DEFAULTS
 from italian_payroll_engine.default.event.medical.policies import MEDICAL_DEFAULTS
-from italian_payroll_engine.default.event.overtime import (
+from italian_payroll_engine.default.event.overtime.policies import (
     FROM_CCNL,
     OCCASIONAL,
     OVERTIME_DEFAULTS,
     third_shift_week,
 )
-from italian_payroll_engine.default.event.parental import PARENTAL_DEFAULTS
-from italian_payroll_engine.default.event.sickness import SICKNESS_DEFAULTS
-from italian_payroll_engine.default.event.travel import TRAVEL_DEFAULTS
+from italian_payroll_engine.default.event.parental.policies import PARENTAL_DEFAULTS
+from italian_payroll_engine.default.event.sickness.policies import SICKNESS_DEFAULTS
+from italian_payroll_engine.default.event.travel.policies import TRAVEL_DEFAULTS
 from italian_payroll_engine.default.models import (
     FactEnforcement,
     absence_is_fact,

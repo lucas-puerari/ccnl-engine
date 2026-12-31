@@ -1068,8 +1068,8 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[6-last0]",
-        "tests/mutation/italian_payroll_engine/termination/notice/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[5-last1]"
+        "tests/mutation/italian_payroll_engine/termination/notice/workdays/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[6-last0]",
+        "tests/mutation/italian_payroll_engine/termination/notice/workdays/test_maritime_agencies.py::test_non_clerical_staff_count_working_days_from_monday[5-last1]"
       ],
       "remediation": "Recheck six working days from Monday if Art. 40 changes."
     },

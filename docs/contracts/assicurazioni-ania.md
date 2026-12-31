@@ -8,7 +8,7 @@
 | **Codice CNEL** | J121 |
 | **Ultimo rinnovo** | 13 maggio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 192 |
+| **Clausole con risposta** | 12 su 193 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -199,10 +199,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | art. 40 | non ancora calcolata |
     | Permessi retribuiti | art. 54-55 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 14 clausole, 8 calcolate"
+??? note "Malattia e infortunio: 15 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (2 clausole) | art. 44 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | art. 44 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | art. 44 e nota 2 | calcolata |
+    | Infortunio sul lavoro | art. 44 e nota 2 | calcolata, lettura da confermare |
     | Malattia | Art. 44 | calcolata, lettura da confermare |
     | Malattia | Art. 44 | non ancora calcolata |
     | Malattia | Art. 45 | non ancora calcolata |

@@ -1,7 +1,7 @@
 """The service lodging in a run: its fringe benefit and its notices.
 
 The elements of the lodging the month keeps are chosen by
-:mod:`~italian_payroll_engine.employment.lodging.chain`.  A regular run adds the
+:mod:`~italian_payroll_engine.employment.lodging.services`.  A regular run adds the
 fringe benefit of the lodging
 (:attr:`~italian_payroll_engine.employment.lodging.inputs.ServiceLodging.monthly_fringe`)
 as a :class:`~italian_payroll_engine.variable_pay.inputs.FringeEvent`, so it goes
@@ -18,8 +18,8 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
-from italian_payroll_engine.employment.lodging.chain import lodged_share
 from italian_payroll_engine.employment.lodging.inputs import LodgingHeating
+from italian_payroll_engine.employment.lodging.services import lodged_share
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.variable_pay.inputs import FringeEvent
 

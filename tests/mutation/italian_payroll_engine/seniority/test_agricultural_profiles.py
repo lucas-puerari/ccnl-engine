@@ -13,7 +13,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.comparison.ruleset.rules import _seniority_rules
 from italian_payroll_engine.compensation.element.rules import _level_chain
 from italian_payroll_engine.compensation.element.services import _resolve_chain
-from italian_payroll_engine.employment.fact.roles import roles_issue
+from italian_payroll_engine.employment.fact.roles.validators import roles_issue
 from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
 from italian_payroll_engine.seniority.rules import _resolve_seniority_count
 from tests.unit.italian_payroll_engine.compensation.element.builders import (

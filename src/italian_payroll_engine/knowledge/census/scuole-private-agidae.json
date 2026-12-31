@@ -138,8 +138,10 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.absence_rules.daily_divisor_method."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_gated_daily_quota"
+      ],
+      "remediation": "The agreement defines /26 but does not expressly authorize general full-day withholding; retain the derived gate until independent reading."
     },
     {
       "id": "base_salary_hourly_divisors_profiles",
@@ -150,11 +152,13 @@
         "section": "Art. 38"
       },
       "discriminant": "hourly_divisors_profiles",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.time_supplements.week_divisors",
       "calculation": "base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Only 164 (38h) is stored: missing profile-specific 160/147/139/134/130/104/95/78 divisors and a profile-aware test."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_hourly_quota_by_profile"
+      ],
+      "remediation": "Check the nine Art. 38 schedules; require the work schedule from the caller instead of inferring a profile from the level."
     },
     {
       "id": "base_salary_legacy_ex_category",
@@ -1007,8 +1011,10 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules.comporto_windows",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node proving the quoted provision and check its values against work_rules.sickness_rules.comporto_windows."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_continuous_calendar_months"
+      ],
+      "remediation": "Verify the six-month continuous and rolling 365-day protection separately; the requested six-month unpaid extension has no automatic path."
     },
     {
       "id": "sickness_full_net_180_calendar_year",
@@ -1022,8 +1028,11 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "180 days and rate 1 are stored; missing net-pay/INPS offset calculation and an AGIDAE net-180 test."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_net_sickness_target",
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_sickness_pay_cap_accumulates_separate_episodes"
+      ],
+      "remediation": "Verify the stable-wage net target and calendar-year cap. Extend the existing gross-only reference wage option to a net target, and add INPS-specific relapse/year attribution."
     },
     {
       "id": "sickness_lifesaving_excluded_full_pay",
@@ -1037,8 +1046,10 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.sickness_rules",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Ordinary 180-day sickness rule is stored, but no lifesaving-day exclusion or full-pay treatment; implement those and test this CCNL."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_certified_therapy_past_pay_cap"
+      ],
+      "remediation": "Inspect certified dates for the serious-therapy exclusion from both counts; verify payment after the ordinary cap."
     },
     {
       "id": "sunday_holiday_civil_holiday_on_sunday",
@@ -1190,7 +1201,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_suspension_kinds.py::test_the_closure_of_the_school_brings_four_months"
+        "tests/mutation/italian_payroll_engine/termination/notice/absences/test_suspension_kinds.py::test_the_closure_of_the_school_brings_four_months"
       ],
       "remediation": "Recheck the collected test on renewal."
     },
@@ -1207,7 +1218,7 @@
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_suspension_kinds.py::test_a_sickness_moves_the_notice"
+        "tests/mutation/italian_payroll_engine/termination/notice/absences/test_suspension_kinds.py::test_a_sickness_moves_the_notice"
       ],
       "remediation": "Recheck the collected test on renewal."
     },
@@ -1492,11 +1503,13 @@
         "section": "Art. 63.5"
       },
       "discriminant": "full_pay_180",
-      "rule": "ccnl/scuole-private-agidae:workplace_injury",
+      "rule": "ccnl/scuole-private-agidae:workplace_injury | src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause value and executable reader found in the agreement bundle/engine; add the quoted rule, its eligibility and amount, and an AGIDAE-specific collected pytest scenario."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_work_injury"
+      ],
+      "remediation": "Independently verify the gross target reading under Art. 63 alone. Implement separate eligibility for denied INAIL awards and clinical recovery retention, not another wage cap."
     }
   ]
 }

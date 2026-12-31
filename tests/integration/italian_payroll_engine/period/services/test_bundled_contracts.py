@@ -44,7 +44,7 @@ from italian_payroll_engine.inputs import (
     PublicEndOfService,
     WeeklyHours,
 )
-from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.results import BlockerCode, CalculationStatus
 from tests.integration.italian_payroll_engine.surtax.residence.builders import resident
 from tests.knowledge.italian_payroll_engine.contribution.oracles import (

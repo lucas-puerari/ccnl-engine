@@ -17,9 +17,9 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.inputs import Permanent
 from italian_payroll_engine.employment.plan.rules import plan_months
 from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
-from italian_payroll_engine.leave.accrual.ramp import ramp_factor
+from italian_payroll_engine.leave.accrual.ramp.rules import ramp_factor
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.seniority.credit import credited_increment_months
+from italian_payroll_engine.seniority.credit.rules import credited_increment_months
 
 if TYPE_CHECKING:
     from italian_payroll_engine.leave.permit.models import PermitRules

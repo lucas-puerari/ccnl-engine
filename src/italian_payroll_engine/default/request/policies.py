@@ -9,11 +9,13 @@ from italian_payroll_engine.default.models import (
     absence_is_fact,
     requires_fact,
 )
-from italian_payroll_engine.default.request.apprentice_policies import (
+from italian_payroll_engine.default.request.apprentice.policies import (
     APPRENTICE_DEFAULTS,
 )
-from italian_payroll_engine.default.request.period_facts import PERIOD_FACT_DEFAULTS
-from italian_payroll_engine.default.request.role_policies import ROLE_DEFAULTS
+from italian_payroll_engine.default.request.period_facts.policies import (
+    PERIOD_FACT_DEFAULTS,
+)
+from italian_payroll_engine.default.request.role.policies import ROLE_DEFAULTS
 from italian_payroll_engine.default.request.seniority.policies import SENIORITY_DEFAULTS
 from italian_payroll_engine.default.request.week.policies import WEEK_DEFAULTS
 

@@ -15,7 +15,7 @@ from decimal import Decimal
 from typing import final
 
 from italian_payroll_engine.balance.cash.models import TaxCashState
-from italian_payroll_engine.balance.competence.hours import checked_hours
+from italian_payroll_engine.balance.competence.hours.validators import checked_hours
 from italian_payroll_engine.balance.obligation.models import (
     RecoveryObligation,
 )

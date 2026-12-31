@@ -16,7 +16,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.working_time.inputs import NightShiftEvent
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 

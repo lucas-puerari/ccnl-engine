@@ -22,7 +22,7 @@ from italian_payroll_engine.compensation.hardship.inputs import HardshipWorkEven
 from italian_payroll_engine.compensation.polling_duty.validators import (
     polling_duty_errors,
 )
-from italian_payroll_engine.extra_month.days import absence_days
+from italian_payroll_engine.extra_month.days.rules import absence_days
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
 from italian_payroll_engine.leave.study.validators import study_permit_errors

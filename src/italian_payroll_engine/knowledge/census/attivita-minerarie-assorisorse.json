@@ -1711,7 +1711,7 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_impiegato via src/italian_payroll_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_impiegato via src/italian_payroll_engine/termination/notice/band/services.py with the quoted values; no exact node id established."
     },
     {
       "id": "termination_notice_intermedio",
@@ -1726,7 +1726,7 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_intermedio via src/italian_payroll_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_intermedio via src/italian_payroll_engine/termination/notice/band/services.py with the quoted values; no exact node id established."
     },
     {
       "id": "termination_notice_operai",
@@ -1741,7 +1741,7 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_operai via src/italian_payroll_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+      "remediation": "Notice differs by category, level, seniority and resignation/dismissal. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and termination_notice_operai via src/italian_payroll_engine/termination/notice/band/services.py with the quoted values; no exact node id established."
     },
     {
       "id": "termination_tfr_eligible_components",
@@ -2341,7 +2341,7 @@
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Level 1S is assigned category quadro in notice; full classification rule is not encoded. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and worker_category_quadro via src/italian_payroll_engine/termination/notice/selection.py with the quoted values; no exact node id established."
+      "remediation": "Level 1S is assigned category quadro in notice; full classification rule is not encoded. Missing: a collected pytest test exercising attivita-minerarie-assorisorse and worker_category_quadro via src/italian_payroll_engine/termination/notice/band/services.py with the quoted values; no exact node id established."
     },
     {
       "id": "working_time_discontinuous",

@@ -64,8 +64,10 @@ from italian_payroll_engine.extra_month.progress.services import (
 )
 from italian_payroll_engine.extra_month.reduced_pay.validators import reduced_pay_issue
 from italian_payroll_engine.fund.contractual.deferral.rules import deferral_issue
-from italian_payroll_engine.fund.health.run import run_funds
-from italian_payroll_engine.fund.solidarity.coverage import solidarity_coverage_issue
+from italian_payroll_engine.fund.health.run.services import run_funds
+from italian_payroll_engine.fund.solidarity.coverage.rules import (
+    solidarity_coverage_issue,
+)
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.services import _sum_ledger
 from italian_payroll_engine.pension_fund.decision.services import pension_fund_issue

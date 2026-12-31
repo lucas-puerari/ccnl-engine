@@ -6243,7 +6243,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "d9d7a1e4a220355cee377f37efb1205c51723921f6b324c1a5357d33829bf72b",
+    "source_hash": "4790456e3799a8c8e702abf69ed96a0aec317352d69423d836fd68ddceca3d29",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -6328,23 +6328,23 @@
             "status": "derived",
             "location": {
               "source_document": {
-                "document_id": "ccnl-afam-2002-2005",
-                "title": "CCNL AFAM 16 febbraio 2005",
+                "document_id": "ccnl-afam-2006-2009",
+                "title": "CCNL AFAM signed 4 August 2010",
                 "kind": "amministrazione",
-                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/ccnl-2002-2005_AFAM.pdf",
-                "published_on": "2005-02-16",
-                "sha256": "32676c0c9d16f2639a9dd8b6d4506cfa86f9cdf23775520387f71fa3ef3f8f59"
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/AFAM-quadriennio.pdf",
+                "published_on": "2010-08-04",
+                "sha256": "8ac434882c0ceae5887f558babad77cbaaf631dd88eb215adf413db6035bb0ff"
               },
-              "page": "8",
-              "section": "Art. 9 c. 5 (amended by the AFAM CCNL of 4 August 2010, Art. 6, p. 5)",
+              "page": "5",
+              "section": "Art. 6 replacing Art. 9 c. 5 of the 2005 CCNL",
               "quote": "sono ridotti, rispettivamente, a 28 e 26"
             },
             "extraction": {
               "method": "ai",
-              "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-10-12T08:24:13Z",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:24:08Z",
               "verification_status": "unverified",
-              "effective_from": "2005-02-16"
+              "effective_from": "2010-08-04"
             },
             "transformation": "Five scheduled days: 26 days at entry, 28 after three years for all AFAM staff including technical/administrative staff; the 2010 signed amendment deletes the exception."
           }

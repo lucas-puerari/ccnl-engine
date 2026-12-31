@@ -31,11 +31,11 @@ PUBLIC_NAMESPACES = frozenset({
     f"{ROOT_PACKAGE}.events",
     f"{ROOT_PACKAGE}.results",
     f"{ROOT_PACKAGE}.catalog",
-    f"{ROOT_PACKAGE}.repository",
+    f"{ROOT_PACKAGE}.repository.ports",
 })
 
 EXPECTED_PUBLIC: dict[str, frozenset[str]] = {
-    "italian_payroll_engine.repository": frozenset({
+    "italian_payroll_engine.repository.ports": frozenset({
         "CCNL",
         "BundledKnowledgeRepository",
         "FamilyDeductionRules",

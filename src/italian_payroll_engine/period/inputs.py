@@ -37,7 +37,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.change.rules import MonthSegment
     from italian_payroll_engine.employment.contract.types import Permanent
     from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
-    from italian_payroll_engine.extra_month.days import PlanAccrualDays
+    from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
     from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
     from italian_payroll_engine.run.models import PayrollRunId
     from italian_payroll_engine.withholding.schedule.models import WithholdingSchedule

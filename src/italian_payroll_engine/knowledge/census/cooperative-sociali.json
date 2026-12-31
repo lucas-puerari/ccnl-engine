@@ -1341,12 +1341,12 @@
         "section": "L. 381/1991 Art. 4(3–3-bis)"
       },
       "discriminant": "disadvantaged_exempt_and_detained_reduced",
-      "rule": "src/italian_payroll_engine/contribution/exemption/social.py#social_relief",
+      "rule": "src/italian_payroll_engine/contribution/exemption/social/services.py#social_relief",
       "calculation": "social_contributions",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/contribution/exemption/test_social.py::test_both_shares_fall_to_zero",
-        "tests/mutation/italian_payroll_engine/contribution/exemption/test_social.py::test_a_detainee_takes_95_percent_less_the_l_845_rate"
+        "tests/mutation/italian_payroll_engine/contribution/exemption/social/test_social.py::test_both_shares_fall_to_zero",
+        "tests/mutation/italian_payroll_engine/contribution/exemption/social/test_social.py::test_a_detainee_takes_95_percent_less_the_l_845_rate"
       ],
       "remediation": "Recheck L. 381/1991 art. 4 cc. 3 and 3-bis (PDF p. 248) and the decree of the 95%."
     },

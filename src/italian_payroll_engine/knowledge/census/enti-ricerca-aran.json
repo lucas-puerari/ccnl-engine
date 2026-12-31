@@ -1384,6 +1384,23 @@
       "remediation": "2006 art. 10, collection p. 103: \"contrattazione integrativa nazionale di Ente\" defines the 12-month allowance; caller supplies amount."
     },
     {
+      "id": "seniority_awarded_super_iv",
+      "institute": "seniority",
+      "variant": "awarded_super_iv",
+      "source": {
+        "document_id": "ccnl-ir-2016-2018",
+        "section": "Art. 89, comma 2, physical pages 118-119; May 2009 CCNL Table C, physical page 13"
+      },
+      "discriminant": "awarded_super_iv",
+      "rule": "engine: Employment.individual_elements for awarded local position",
+      "calculation": "seniority",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_awarded_super_iv_differential"
+      ],
+      "remediation": "Record only an awarded incremental differential as an individual element. Table C sets the level IV administrative officer differential at EUR 1,198.18 annually across thirteen instalments, or EUR 92.17 per ordinary instalment after rounding. Keep it separate from tabellare."
+    },
+    {
       "id": "seniority_fixed_term_prior_service",
       "institute": "seniority",
       "variant": "fixed_term_prior_service",
@@ -1671,6 +1688,23 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "Art. 141 c. 11 p. 166: \"senza diritto al preavviso\" on expiry or replacement return; nothing owed by payroll."
+    },
+    {
+      "id": "termination_notice_fixed_term_probation",
+      "institute": "termination_notice",
+      "variant": "fixed_term_probation",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 142, comma 2 (p. 171)"
+      },
+      "discriminant": "fixed_term_probation",
+      "rule": "ccnl/enti-ricerca-aran:termination_notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ricerca_selected_notice_text.py::test_fixed_term_exit_in_first_half_of_probation_owes_no_notice"
+      ],
+      "remediation": "Use employer-confirmed probation dates. During fixed-term probation, either party may end the contract without notice or its substitute indemnity, including in the first half. Before expiry and outside probation the ordinary fixed-term rule can apply."
     },
     {
       "id": "termination_notice_ill_health",
@@ -2119,6 +2153,23 @@
         "tests/knowledge/italian_payroll_engine/absence/test_ricerca_unpaid_dues_text.py::test_fixed_term_unpaid_permission_uses_signed_fifteen_day_limit"
       ],
       "remediation": "2024 art. 142 c. 1(d) p. 168: \"massimo di 15 giorni complessivi\" (not ten); the approved 80 hours take off EUR 1,085.07."
+    },
+    {
+      "id": "unpaid_leave_new_public_probation",
+      "institute": "unpaid_leave",
+      "variant": "new_public_probation",
+      "source": {
+        "document_id": "ccnl-ir-2019-2021",
+        "section": "Art. 124, comma 10, physical page 151"
+      },
+      "discriminant": "new_public_probation",
+      "rule": "ccnl/enti-ricerca-aran:unpaid_leave",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ricerca_leave_time_welfare_text.py::test_new_probation_is_unpaid_at_the_originating_institution"
+      ],
+      "remediation": "For a qualifying permanent employee who already passed probation, use approved unpaid absence at the originating institution for the new formal probation. A whole March at level VI deducts EUR 2,170.13 and leaves zero gross pay from that institution."
     },
     {
       "id": "unpaid_leave_personal_twelve_months",

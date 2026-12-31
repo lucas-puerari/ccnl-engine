@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.run.types import RunKind
 from italian_payroll_engine.types import present
 

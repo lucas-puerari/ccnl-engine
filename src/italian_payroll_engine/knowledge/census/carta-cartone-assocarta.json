@@ -2463,7 +2463,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement or verify workplace_injury/apprentice per clause on page 14; collect a variant-specific test."
+      "remediation": "Locate the signed full apprenticeship clause. Verify an apprentice-specific net target on 1/5 or 1/6 of the contractual week and the INAIL temporary award limit before adding a rule."
     },
     {
       "id": "workplace_injury_impiegati_net_topup",
@@ -2474,11 +2474,13 @@
         "section": "Page 90"
       },
       "discriminant": "impiegati_net_topup",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up INAIL to 100% net ordinary pay for impiegati, excluding overtime; preserve injury-day pay."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_carta_injury_text.py::test_net_target_and_manual_advance[clerical]"
+      ],
+      "remediation": "Ordinary net target implemented on an assumed basis from the IPSOA reproduction. Signed full text NOT FOUND. Confirm insured clerical scope and any actual temporary award limits. No advance inferred."
     },
     {
       "id": "workplace_injury_operai_net_topup",
@@ -2489,11 +2491,13 @@
         "section": "Page 69"
       },
       "discriminant": "operai_net_topup",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.injury_rules_by_category.operaio",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Top up INAIL to 100% net ordinary pay from the day after injury through the protected period, plus full injury-day pay."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_carta_injury_text.py::test_net_target_and_manual_advance[manual]"
+      ],
+      "remediation": "Ordinary net target implemented on an assumed basis from the IPSOA reproduction. Signed full text NOT FOUND. Confirm the 5/6-day comparator and delegated temporary award and advance. Clinical retention is distinct."
     },
     {
       "id": "workplace_injury_quadri_insurance",

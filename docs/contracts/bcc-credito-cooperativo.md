@@ -148,10 +148,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 86 | non ancora calcolata |
     | Permessi retribuiti | Art. 94 bis | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 55 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 55 | calcolata, lettura da confermare |
     | Malattia | Art. 30.5 | non ancora calcolata |
     | Malattia | Art. 41 | non ancora calcolata |
     | Malattia | Art. 55 | calcolata, lettura da confermare |

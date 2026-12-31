@@ -29,15 +29,15 @@ from italian_payroll_engine.balance.cash.account.models import (
 )
 from italian_payroll_engine.balance.cash.models import TaxCashState
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
-from italian_payroll_engine.balance.migrations import (
-    FIRST_SCHEMA_VERSION,
-    STATE_MIGRATIONS,
-    StateMigration,
-)
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.balance.obligation.models import (
     EmploymentObligations,
     RecoveryObligation,
+)
+from italian_payroll_engine.balance.persistence.migration.services import (
+    FIRST_SCHEMA_VERSION,
+    STATE_MIGRATIONS,
+    StateMigration,
 )
 from italian_payroll_engine.balance.termination.models import TerminationState
 from italian_payroll_engine.calendar.payment.models import PaymentId

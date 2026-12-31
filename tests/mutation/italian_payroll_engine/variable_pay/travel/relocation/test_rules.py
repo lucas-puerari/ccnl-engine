@@ -17,11 +17,11 @@ import pytest
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
+from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.relocation.rules import (
     _months_paid,
     relocation_assessment,
 )
-from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 from italian_payroll_engine.working_time.travel.relocation.models import (
     RelocationMonths,
 )

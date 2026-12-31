@@ -30,6 +30,12 @@
       "sha256": "eee0861e39b5cb3709d92c3586ba1b7b4033f5d94b787f087be38f13c9cb752d",
       "version": "Ipotesi di accordo 30 maggio 2023 (three-page ASSIV copy)",
       "signed_on": "2023-05-30"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/229029",
+      "sha256": "97aec007982a8bbc0e439f38d12c9422e1104034cc26290981559061cfec8a8e",
+      "version": "Signed renewal of 30 May 2023, shared clauses, CNEL deposit 229029",
+      "signed_on": "2023-05-30"
     }
   ],
   "institutes": [
@@ -663,10 +669,10 @@
     {
       "id": "union_dues",
       "variant": "authorized_one_percent",
-      "clause": "General art. 22; SF art. 33",
-      "text": 2,
-      "page": 28,
-      "quote": "dell’ 1% sulla paga tabellare conglobata per 14 mensilità.",
+      "clause": "Contributi Associativi Sindacali (replacement of Art. 22)",
+      "text": 5,
+      "page": 6,
+      "quote": "Tale contributo non sarà inferiore all’1% della paga base e contingenza in atto al primo gennaio di\nciascun anno e per le mensilità contrattuali di riferimento",
       "requirement_ids": [
         "union_dues_authorized_one_percent"
       ]
@@ -721,7 +727,7 @@
       "clause": "General art. 127; SF art. 33",
       "text": 2,
       "page": 85,
-      "quote": "una indennità pari alla normale retribuzione netta mensile",
+      "quote": "scadenze di paga, una indennità pari alla normale retribuzione netta mensile di cui all’art. 105\ncomprensiva dell’indennità di infortunio a carico dell’INAIL.",
       "requirement_ids": [
         "workplace_injury_full_net_pay"
       ]

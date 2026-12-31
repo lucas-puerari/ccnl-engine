@@ -13,7 +13,7 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.variable_pay.travel.host.rules import host_supplement
 from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _REMEDY = "Pay the indennità territoriale temporanea as an event of its own."

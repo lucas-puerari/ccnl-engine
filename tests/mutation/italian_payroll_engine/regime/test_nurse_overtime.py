@@ -19,7 +19,9 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
-from italian_payroll_engine.balance.migrations import STATE_MIGRATIONS
+from italian_payroll_engine.balance.persistence.migration.services import (
+    STATE_MIGRATIONS,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.handlers import (
     EventEffect,

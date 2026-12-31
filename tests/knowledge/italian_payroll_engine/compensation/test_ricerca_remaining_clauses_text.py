@@ -1,7 +1,10 @@
-"""Research pay: signed 1996, 2002, 2006 and 2024 clauses; 2027 table."""
+"""Research pay: signed 1996, 2002, 2006, 2018 and 2024 clauses."""
+
+from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -12,11 +15,13 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,
     commercio_run,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 pytestmark = pytest.mark.census("enti-ricerca-aran")
 
@@ -133,6 +138,19 @@ def test_awarded_iv_progression_differential() -> None:
         for item in result.pay_items
         if getattr(item, "allowance_code", None) == "iv_position"
     ] == [Decimal(75)]
+
+
+def test_awarded_super_iv_differential() -> None:
+    """April 2018 Art. 89(2), physical pp. 118-119, adds Super IV.
+
+    For a level IV administrative officer, May 2009 Table C (physical
+    p. 13) provides EUR 1,198.18 / 13 = EUR 92.17 per instalment.
+    """
+    result = _run(
+        individual_elements=(IndividualElement("super_iv", Decimal("92.17")),)
+    )
+    assert amounts(result, "base_salary") == [Decimal("2595.74")]
+    assert result.period_gross - _run().period_gross == Decimal("92.17")
 
 
 def test_preserved_ria_is_personal_fixed_pay() -> None:

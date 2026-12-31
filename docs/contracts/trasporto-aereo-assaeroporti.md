@@ -165,10 +165,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | G17 cc. 3-4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
     | Permessi retribuiti | G38 c. 7 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | G14 c. 8 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | non ancora calcolata |
+    | Infortunio sul lavoro | G14 c. 8 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
     | Infortunio sul lavoro | G37 cc. 1,4-5 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
     | Malattia | G14 c. 9 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
     | Malattia | G34 c. 10 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata |

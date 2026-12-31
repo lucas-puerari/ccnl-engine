@@ -1798,7 +1798,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.fabi.it/wp-content/uploads/2025/01/CCNL-BCC-testo-coordinato-19-dicembre-2024.pdf",
-    "source_hash": "4a94338ad8e935fcdbd07f3a2b40bf1e67de3d300ae728f7e1eb6abdad7640a5",
+    "source_hash": "64548167ea0b4408ced5c0f92b1df2bed73656f47411abff41f6bda7a0e7fac4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2460,19 +2460,22 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "bcc-credito-cooperativo",
-            "title": "CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/banche-di-credito-cooperativo---casse-rurali-ed-artigiane"
+            "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+            "title": "CCNL 9 luglio 2024, testo coordinato sottoscritto 19 dicembre 2024",
+            "kind": "associazione",
+            "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+            "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
           },
-          "section": "Divisore giornaliero 26 (settore credito cooperativo)"
+          "section": "Arts. 103 and 114",
+          "page": "116, 126-127",
+          "quote": "calcolando il 90,66% di un dodicesimo dell’ammontare annuo delle seguenti competenze:"
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-07-09"
-        }
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "note": "Do not enable deduction. 90.66% of one-twelfth of listed annual earnings, divided by 21.5 or 26 on five or six days. Professional area hourly divisor is weekly hours times 52/12 rounded down to five; Art. 103 specifies no corresponding quadro hourly formula. By-26 is a fallback, not the contractual comparator."
       }
     },
     "leave_rules": {
@@ -3775,6 +3778,165 @@
           "verified_at": "2026-12-11T21:08:12Z",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-federcasse-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 120,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 156,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 13,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 168,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 14,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 180,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 15,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 192,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 16,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 204,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 17,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 216,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 18,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 300,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 22,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+              "title": "CCNL 9 luglio 2024, testo coordinato sottoscritto 19 dicembre 2024",
+              "kind": "associazione",
+              "url": "https://www.firstcisl.it/creditocooperativo/wp-content/uploads/sites/18/2025/10/20241219-CCNL-Federcasse-Testo-coordinato-AP-QD.pdf",
+              "sha256": "3246e5ed065ca4a53d6369ff751e0b0314c86a8f7cdc685d588e8782dd01a429"
+            },
+            "section": "Art. 55; apprenticeship point 5 (p. 44)",
+            "page": "78-79",
+            "quote": "l'Azienda conserva il posto e l'intero\ntrattamento economico"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "note": "Pay full gross, including waiting, after probation; offset INAIL without advance. Applies calendar months for one uninterrupted injury using completed service years; exact anniversary, mixed 18-month history, extended illness and pension limits remain open. Apprentices have six months for a single injury on trainee pay. Full monthly wage is retained in ordinary cases; distinct Art. 103/114 daily and hourly comparators are not expressible in absence rules."
         }
       }
     }

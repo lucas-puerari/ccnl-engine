@@ -639,7 +639,7 @@
       "calculation": "daily_pay",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle /work_rules/absence_rules/daily_divisor_method: Bundle by_26 disagrees with Art. 103/114 daily divisor; fix formula and add a BCC-specific test."
+      "remediation": "Add an annual-element comparator, the 90.66% factor and the 21.5/26 weekly choice; compute the hour denominator from contractual weekly hours rounded down to five."
     },
     {
       "id": "daily_pay_quadri",
@@ -654,7 +654,7 @@
       "calculation": "daily_pay",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle /work_rules/absence_rules/daily_divisor_method: Bundle by_26 disagrees with Art. 103/114 daily divisor; fix formula and add a BCC-specific test."
+      "remediation": "Add the Art. 103 annual comparator including the vice-director allowance and the weekly daily denominator; a corresponding hourly formula is not stated here."
     },
     {
       "id": "disability_allowance_dependent",
@@ -1543,7 +1543,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine reader for this clause. Implement apprentice sick/injury pay integration to 100%, up to six months. Collect a specific pytest node."
+      "remediation": "Add a combined six-calendar-month balance for sickness and injury of apprentices after probation, independent of ordinary seniority tiers. The serious-disease recommendation is not a guaranteed extension."
     },
     {
       "id": "sickness_ordinary_comporto",
@@ -1558,7 +1558,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle /work_rules/sickness_rules. Bundle has related parameters, but collected tests do not establish the entire variant and all text amounts/conditions; add targeted tests and correct gaps."
+      "remediation": "Keep the shared sickness/injury calendar-month cap separate from the single-event limits; account for previous paid and unpaid absences, exact anniversaries and pension eligibility."
     },
     {
       "id": "sickness_precautionary_suspension",
@@ -1588,7 +1588,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine reader for this clause. Implement 80% extended term, min 12 max 40 months, qualifying diagnoses. Collect exact pytest node."
+      "remediation": "Apply the 80% calendar-month extension for the enumerated diagnoses, with a 12-month floor and 40-month ceiling; tuberculosis requires hospitalization or certified care."
     },
     {
       "id": "solidarity_fund_focc_permanent_employee",
@@ -1964,11 +1964,13 @@
         "section": "Art. 55"
       },
       "discriminant": "inail_offset",
-      "rule": "ccnl/bcc-credito-cooperativo:workplace_injury (no matching bundle value and reader)",
+      "rule": "ccnl/bcc-credito-cooperativo:workplace_injury | src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine reader for this clause. Deduct statutory INAIL/INPS benefits from contractual full-pay entitlement. Collect exact pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_bcc_injury_text.py::test_full_pay_less_direct_inail"
+      ],
+      "remediation": "Review ordinary gross target and direct INAIL offset. Add exact seniority anniversary cutoffs, common 18-month mixed history and qualifying extended or pension-limited injury coverage."
     }
   ]
 }

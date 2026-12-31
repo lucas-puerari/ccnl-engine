@@ -11,9 +11,9 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.apprenticeship.period import period_index
+from italian_payroll_engine.apprenticeship.period.rules import period_index
 from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
-from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.apprenticeship.selection.rules import select_track
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,

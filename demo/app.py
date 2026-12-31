@@ -46,7 +46,7 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.surtax.jurisdiction.provinces import PROVINCE_REGIONS
+from italian_payroll_engine.surtax.jurisdiction.provinces.validators import PROVINCE_REGIONS
 from italian_payroll_engine.surtax.loaders import load_surtax_rules
 from italian_payroll_engine.territorial.loaders import load_territorial_tables
 from italian_payroll_engine.run.types import PeriodId

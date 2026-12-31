@@ -1186,7 +1186,7 @@
       "calculation": "src/italian_payroll_engine: termination_notice",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/termination/notice/test_orafi.py::test_the_band_by_part_and_category[5-operaio-roles0-expected0]"
+        "tests/mutation/italian_payroll_engine/termination/notice/band/test_orafi.py::test_the_band_by_part_and_category[5-operaio-roles0-expected0]"
       ],
       "remediation": "Recheck the linked oracle if signed text changes."
     },

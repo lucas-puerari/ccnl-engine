@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.absence.part_time.services import with_equivalent_weeks
+from italian_payroll_engine.absence.weekly.rules import weekly_divisor
 from italian_payroll_engine.compensation.hourly.absence.rules import contract_week
 from italian_payroll_engine.compensation.proration.rules import month_working_days
 from italian_payroll_engine.compensation.sunday_holiday.absence.rules import (
@@ -29,7 +30,7 @@ from italian_payroll_engine.compensation.sunday_holiday.absence.rules import (
 )
 from italian_payroll_engine.contribution.rate.rules import resolve_rates
 from italian_payroll_engine.employment.inputs import Apprentice
-from italian_payroll_engine.fund.solidarity.coverage import covered_fund
+from italian_payroll_engine.fund.solidarity.coverage.rules import covered_fund
 from italian_payroll_engine.fund.solidarity.services import owed_rates
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.sickness.cumulation.worker.models import worker_of
@@ -109,7 +110,14 @@ def _method(ccnl: CCNL, *, partial: bool = False) -> DailyDivisorMethod | None:
 
 
 def _quota(
-    ccnl: CCNL, day: date, rest_day: int, *, partial: bool = False
+    ccnl: CCNL,
+    day: date,
+    rest_day: int,
+    *,
+    partial: bool = False,
+    level: str = "",
+    weekly_hours: Decimal | None = None,
+    week_days: int | None = None,
 ) -> DailyQuota | None:
     """Return the daily quota of a sick day in force on ``day``.
 
@@ -125,10 +133,13 @@ def _quota(
         return None
     if method is DailyDivisorMethod.BY_MONTH_HOURS:
         return DailyQuota(method, month_working_days(day, rest_day), rest_day=rest_day)
+    rules = None if ccnl.work_rules is None else ccnl.work_rules.absence_rules
+    weekly = weekly_divisor(ccnl, rules, day, level, weekly_hours, week_days)
+    if weekly is not None:
+        return DailyQuota(*weekly, rest_day=rest_day, week_assumed=week_days is None)
     fixed = _FIXED_DIVISORS.get(method)
     if fixed is not None:
         return DailyQuota(method, fixed, rest_day=rest_day)
-    rules = None if ccnl.work_rules is None else ccnl.work_rules.absence_rules
     hours = None if rules is None else rules.daily_hours
     period = ccnl.parameters.hourly_divisor.period_at(day)
     divisor = None if period is None else period.value
@@ -209,6 +220,13 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
             competence,
             ctx.request.weekly_rest_day.number,
             partial=ctx.proration.partial,
+            level=ctx.request.level_code,
+            weekly_hours=(
+                None
+                if ctx.request.full_time_weekly_hours is None
+                else ctx.request.full_time_weekly_hours.value
+            ),
+            week_days=ctx.request.full_time_week_days,
         ),
         ctx,
     )

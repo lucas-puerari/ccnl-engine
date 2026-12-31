@@ -64,7 +64,7 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.working_time.types import OvertimeKind
 from tests.integration.italian_payroll_engine.withholding.builders import paid_before

@@ -7,13 +7,13 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import rule_scope
-from italian_payroll_engine.apprenticeship.ladder import track_level
+from italian_payroll_engine.apprenticeship.ladder.rules import track_level
 from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
 )
-from italian_payroll_engine.apprenticeship.period import period_index
-from italian_payroll_engine.apprenticeship.selection import select_track
-from italian_payroll_engine.apprenticeship.stated import levels_below
+from italian_payroll_engine.apprenticeship.period.rules import period_index
+from italian_payroll_engine.apprenticeship.selection.rules import select_track
+from italian_payroll_engine.apprenticeship.stated.rules import levels_below
 from italian_payroll_engine.compensation.element.rules import (
     _allowance_active,
     _level_chain,

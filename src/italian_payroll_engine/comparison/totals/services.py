@@ -6,7 +6,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.amount.policies import in_engine_context
-from italian_payroll_engine.comparison.totals.items import (
+from italian_payroll_engine.comparison.totals.items.rules import (
     ProviderItem,
     unreconciled_items,
 )

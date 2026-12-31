@@ -56,9 +56,11 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.irpef import rules as _irpef
 from italian_payroll_engine.surtax.disability.rules import regional_due
-from italian_payroll_engine.surtax.jurisdiction.provinces import check_domicile
+from italian_payroll_engine.surtax.jurisdiction.provinces.validators import (
+    check_domicile,
+)
 from italian_payroll_engine.surtax.jurisdiction.types import region_table_name
-from italian_payroll_engine.surtax.stage.rates import rates_status
+from italian_payroll_engine.surtax.stage.rates.rules import rates_status
 from italian_payroll_engine.surtax.table.rules import (
     DEPENDENT_PROVISIONS_ISSUE,
     SPECIFIC_EXEMPTIONS_ISSUE,

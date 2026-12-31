@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 141 su 141 |
+| **Clausole con risposta** | 144 su 144 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -60,13 +60,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Tabelle F-G | non cambia la busta paga |
     | Voci della retribuzione | Art. 38 | calcolata |
 
-??? note "Scatti e premi di anzianità: 4 clausole, 4 calcolate"
+??? note "Scatti e premi di anzianità: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Progressione economica dei ricercatori | Art. 16 / Art. 8 | calcolata |
     | Scatti di anzianità | Art. 142, comma 7 | calcolata |
     | Scatti di anzianità | Art. 38, comma 1(A)(2) | calcolata |
     | Scatti di anzianità | Art. 53, commi 1-2 | calcolata |
+    | Scatti di anzianità | Art. 89, comma 2, physical pages 118-119; May 2009 CCNL Tabella C, physical page 13 | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -97,10 +98,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 34, comma 3(o) | calcolata |
     | Straordinario | Art. 49, commi 1-3 | calcolata |
 
-??? note "Ferie, permessi e congedi: 32 clausole, 22 calcolate"
+??? note "Ferie, permessi e congedi: 33 clausole, 23 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 12, comma 1 | calcolata |
+    | Aspettativa non retribuita | Art. 124, comma 10, physical page 151 | calcolata |
     | Aspettativa non retribuita | Art. 133 | calcolata |
     | Aspettativa non retribuita | Art. 133, comma 1 | calcolata |
     | Aspettativa non retribuita (2 clausole) | Art. 135, comma 3 | calcolata |
@@ -199,13 +201,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta disciplinare | Art. 27, comma 1(c) | calcolata |
     | Trattenute sindacali | Art. 44, commi 1-4 | calcolata |
 
-??? note "Fine del rapporto e TFR: 14 clausole, 9 calcolate"
+??? note "Fine del rapporto e TFR: 15 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Cessazione del rapporto | Art. 13 | non cambia la busta paga |
     | Preavviso | Art. 124, comma 6 | calcolata |
     | Preavviso | Art. 13, comma 2 | calcolata |
     | Preavviso | Art. 141, comma 11 | non cambia la busta paga |
+    | Preavviso | Art. 142, comma 2 (p. 171) | calcolata |
     | Preavviso | Art. 142, comma 4 | calcolata |
     | Preavviso | Art. 15, comma 3 | calcolata |
     | Preavviso | Art. 17, comma 5 | calcolata |

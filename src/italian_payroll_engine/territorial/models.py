@@ -81,8 +81,8 @@ class TerritorialElement(BaseModel):
         absence_day_divisor: Days of the month a monthly allowance paid on
             the days worked is divided into: it loses one of them for each
             day of absence the clause does not count as worked
-            (:mod:`~italian_payroll_engine.territorial.absence`; 26 for the ERT of the
-            CCRL Veneto panificazione, maintainer decision of 2026-12-06);
+            (:mod:`~italian_payroll_engine.territorial.absence.rules`; 26 for the ERT of
+            the CCRL Veneto panificazione, maintainer decision of 2026-12-06);
             ``None`` pays it whole.  An allowance with a divisor is left out
             of the daily quota of an absence, which would deduct it again.
         inps_base_share: Share of a fund rate in the INPS base when its Cassa

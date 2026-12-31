@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.seasonal.rules import seasonal_business
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL

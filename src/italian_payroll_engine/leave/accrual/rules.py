@@ -24,7 +24,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.extra_month.days import week_days
+from italian_payroll_engine.extra_month.days.rules import week_days
 from italian_payroll_engine.leave.accrual.abolished.rules import festivity_twelfths
 from italian_payroll_engine.leave.accrual.credit.rules import (
     month_credit,
@@ -33,7 +33,7 @@ from italian_payroll_engine.leave.accrual.credit.rules import (
 from italian_payroll_engine.leave.accrual.ferie.hire.rules import hire_year_credit
 from italian_payroll_engine.leave.accrual.ferie.rules import leave_year
 from italian_payroll_engine.leave.accrual.models import MonthService
-from italian_payroll_engine.leave.accrual.ramp import ramp_factor
+from italian_payroll_engine.leave.accrual.ramp.rules import ramp_factor
 from italian_payroll_engine.leave.permit.seniority.rules import seniority_hours
 from italian_payroll_engine.leave.qualification.rules import ferie_months
 from italian_payroll_engine.leave.types import LeaveBucket

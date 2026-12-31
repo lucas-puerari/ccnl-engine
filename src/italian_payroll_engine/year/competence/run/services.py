@@ -16,8 +16,8 @@ from italian_payroll_engine.employment.change.services import (
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.balance.models import window_days
 from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
-from italian_payroll_engine.extra_month.days import PlanAccrualDays
-from italian_payroll_engine.extra_month.leave_share import (
+from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
+from italian_payroll_engine.extra_month.leave_share.rules import (
     LeaveShare,
     leave_share,
 )
@@ -35,7 +35,9 @@ from italian_payroll_engine.extra_month.qualification.services import (
 from italian_payroll_engine.extra_month.reduced_pay.services import reduced_shares
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.period.inputs import PeriodInput
-from italian_payroll_engine.period.request.opening_state import with_other_employers
+from italian_payroll_engine.period.request.opening_state.services import (
+    with_other_employers,
+)
 from italian_payroll_engine.sickness.cumulation.worker.models import worker_facts
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 from italian_payroll_engine.year.competence.run.accrual.rules import plan_unpaid_days

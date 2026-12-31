@@ -738,7 +738,7 @@
       "clause": "Art. 62 A",
       "text": 0,
       "page": 36,
-      "quote": "fino ad un massimo di 12 mesi",
+      "quote": "Mantenimento del posto di lavoro per assenza continuativa fino ad un massimo di 6 mesi",
       "requirement_ids": [
         "sickness_comporto_365_days_three_years"
       ]
@@ -749,7 +749,7 @@
       "clause": "Art. 62 B",
       "text": 0,
       "page": 37,
-      "quote": "il 100% della normale retribuzione mensile netta del mese precedente la",
+      "quote": "il 100% della normale retribuzione mensile netta del mese precedente la\nmalattia per un massimo di 180 giorni nell'anno solare",
       "requirement_ids": [
         "sickness_full_net_180_calendar_year"
       ]

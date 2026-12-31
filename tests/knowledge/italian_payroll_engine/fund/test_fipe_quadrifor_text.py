@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
-from italian_payroll_engine.fund.health.default import ON_STATEMENT
+from italian_payroll_engine.fund.health.default.policies import ON_STATEMENT
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
 if TYPE_CHECKING:

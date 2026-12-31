@@ -20,7 +20,7 @@ from italian_payroll_engine.assurance.models import (
 )
 from italian_payroll_engine.capability.requirement.rules import UnresolvedRequirement
 from italian_payroll_engine.capability.results import CapabilityGap, CapabilityScope
-from italian_payroll_engine.comparison.totals.items import (
+from italian_payroll_engine.comparison.totals.items.rules import (
     ProviderItem,
     UnreconciledItem,
 )

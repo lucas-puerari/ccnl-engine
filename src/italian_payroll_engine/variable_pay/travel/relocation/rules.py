@@ -19,7 +19,7 @@ if TYPE_CHECKING:
         TravelAllowanceRules,
     )
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.relocation.models import (
         RelocationMonths,
         RelocationShare,

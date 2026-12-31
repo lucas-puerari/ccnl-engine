@@ -37,7 +37,7 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.events import BilateralFundEvent
-from italian_payroll_engine.fund.health.default import ON_STATEMENT
+from italian_payroll_engine.fund.health.default.policies import ON_STATEMENT
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,

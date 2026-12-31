@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipUnderClassification,
 )
-from italian_payroll_engine.apprenticeship.selection import select_track
+from italian_payroll_engine.apprenticeship.selection.rules import select_track
 from italian_payroll_engine.employment.apprentice.inputs import (
     Apprentice,
     ApprenticeshipProgramme,

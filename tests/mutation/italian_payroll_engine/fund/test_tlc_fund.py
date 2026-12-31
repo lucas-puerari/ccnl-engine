@@ -26,7 +26,7 @@ from italian_payroll_engine import (
 from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.fund.solidarity.coverage import fund_covers
+from italian_payroll_engine.fund.solidarity.coverage.rules import fund_covers
 from italian_payroll_engine.fund.solidarity.models import select_solidarity_fund
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,

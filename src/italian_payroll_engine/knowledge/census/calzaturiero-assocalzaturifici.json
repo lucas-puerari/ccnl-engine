@@ -90,9 +90,9 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-True-1351.35]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-True-1544.40]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-30-True-1737.45]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-True-1351.35]",
+        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-True-1544.40]",
+        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-30-True-1737.45]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },
@@ -124,9 +124,9 @@
       "calculation": "PayrollEngine.bundled() / agreement work_rules, parameters or levels",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-False-1544.40]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-False-1737.45]",
-        "tests/mutation/italian_payroll_engine/apprenticeship/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[6-11-False-1898.36]"
+        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-11-False-1544.40]",
+        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[4-12-False-1737.45]",
+        "tests/mutation/italian_payroll_engine/apprenticeship/area/test_calzaturiero_objective_one.py::test_the_percentage_of_the_area_and_period[6-11-False-1898.36]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },

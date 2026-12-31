@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.event.facade import ParentalLeaveEvent
-from italian_payroll_engine.extra_month.days import absence_days
+from italian_payroll_engine.extra_month.days.rules import absence_days
 from italian_payroll_engine.extra_month.monthly.rules import monthly_days
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 
