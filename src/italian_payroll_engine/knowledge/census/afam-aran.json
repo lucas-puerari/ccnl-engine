@@ -420,11 +420,13 @@
         "section": "Art. 154 c. 3"
       },
       "discriminant": "afam_researcher_four_hours",
-      "rule": "multa di importo pari a quattro ore di retribuzione",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.fine_caps",
       "calculation": "disciplinary_fine",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "January 2024 PDF pp. 183-185: the AFAM code covers researchers as well as teachers, but the configured teacher cap is not available for researchers. Art. 151 sets 350 annual hours for researchers, not the teacher's 324; do not assume the same divisor without a supported calculation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_afam_teacher_fine_text.py::test_four_hours_of_researcher_pay_caps_the_fine"
+      ],
+      "remediation": "January 2024 PDF pp. 183 and 185: Art. 154(3) caps the fine at four paid hours. Derive a divisor for this fine only from the researcher's 350 total annual hours under Art. 151(2), not the 175-hour teaching limit or the teacher's 324 hours."
     },
     {
       "id": "disciplinary_fine_afam_teacher_four_hours",
@@ -689,9 +691,9 @@
       "discriminant": "competition_or_exam",
       "rule": "partecipazione a concorsi od esami: otto giorni complessivi per anno accademico",
       "calculation": "paid_special_leave",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "AFAM 2010 PDF pp. 4-5: documented competition or exam leave for permanent staff, up to eight paid days per academic year including travel. Payroll does not validate this allowance or track the annual balance. The 2024 Art. 168 hours bank is a separate entitlement."
+      "remediation": "AFAM 2010 PDF pp. 4-5: up to eight paid days per academic year for permanent staff, including travel. The employer supplies the approved dates and retains normal monthly pay; payroll neither posts a separate amount nor needs a balance. The 2024 Art. 168 hours bank is a separate entitlement."
     },
     {
       "id": "paid_special_leave_marriage_and_bereavement",
@@ -1136,8 +1138,10 @@
       "rule": "senza obbligo di preavviso né di indennità sostitutiva del preavviso",
       "calculation": "termination",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "AFAM 2010 PDF p. 7: after half the teacher probation period, qualifying withdrawal requires no notice pay; pay through the last day of actual service, earned thirteenth and unused accrued leave. 2024 Art. 167 applies to technical and administrative staff and expressly repeals Art. 11, not Art. 10. The combined teacher-specific exit is not proven."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_teacher_probation_exit_keeps_salary_and_thirteenth_without_notice"
+      ],
+      "remediation": "AFAM 2010 PDF p. 7: after half the teacher probation period, the existing rules verify final salary, the accrued thirteenth and zero notice pay. Art. 10(6) also mentions unused accrued leave; the AFAM settlement basis is not sourced, so this part is not verified. January 2024 Art. 167 repeals Art. 11, not Art. 10."
     },
     {
       "id": "termination_tfr_afam",

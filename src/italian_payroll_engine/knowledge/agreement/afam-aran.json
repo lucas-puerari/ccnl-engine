@@ -6243,7 +6243,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "bd47df36cc278a5df3c37bdb9193d54867c59fac95f064e8d694c41a25da8caa",
+    "source_hash": "d9d7a1e4a220355cee377f37efb1205c51723921f6b324c1a5357d33829bf72b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -7126,6 +7126,30 @@
             "quote": "multa di importo pari a quattro ore di retribuzione"
           },
           "transformation": "For the fine only, divide monthly pay by 324 annual teaching hours / 12, pursuant to CCNL AFAM 4 August 2010 art. 12 p. 8. This does not set an hourly divisor for other pay."
+        }
+      },
+      {
+        "levels": [
+          "RICERCATORE"
+        ],
+        "hours": "4",
+        "derived_annual_hours": "350",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-ir-2019-2021",
+              "title": "CCNL Istruzione e Ricerca 2019-2021, 18 gennaio 2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf",
+              "published_on": "2024-01-18",
+              "sha256": "11814e2d5354a44de155badea1245c14951b08d3177e9c8b98fd3f872e5fa51d"
+            },
+            "page": "185",
+            "section": "Art. 154 c. 3",
+            "quote": "multa di importo pari a quattro ore di retribuzione"
+          },
+          "transformation": "For the fine only, divide monthly pay by the 350 annual hours in Art. 151 c. 2 (p. 183) over 12 months. The 175-hour teaching limit is not the total workload."
         }
       }
     ],

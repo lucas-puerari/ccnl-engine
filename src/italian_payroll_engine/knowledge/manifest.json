@@ -48,7 +48,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/afam-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "bd47df36cc278a5df3c37bdb9193d54867c59fac95f064e8d694c41a25da8caa",
+      "source_hash": "d9d7a1e4a220355cee377f37efb1205c51723921f6b324c1a5357d33829bf72b",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/afam-aran.json.gz"
@@ -2458,7 +2458,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "1705464dd55a3e93d0e184b7bbe10c9490e3a11717d06902c7ca464dd614d212",
+      "source_hash": "3433bd1fb7644e7825cda2202edbc83848d4fac7909d19d564d7db884a1c2f68",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/afam-aran.json.gz",
