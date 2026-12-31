@@ -1181,6 +1181,17 @@
       "requirement_ids": [
         "sickness_hospital_extension"
       ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "conditional_inail_advance",
+      "clause": "Art. 38",
+      "text": 2,
+      "page": 56,
+      "quote": "sotto forma di anticipo, il 100%",
+      "requirement_ids": [
+        "workplace_injury_conditional_inail_advance"
+      ]
     }
   ],
   "exclusions": [
