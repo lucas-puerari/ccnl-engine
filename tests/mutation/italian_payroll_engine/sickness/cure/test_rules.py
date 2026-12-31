@@ -20,6 +20,7 @@ from italian_payroll_engine.sickness.indemnity.models import (
 )
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.types import present
 
 _INPS = InpsSickPayRates(
     carenza_days=3,
@@ -61,6 +62,13 @@ def test_a_ccnl_without_sickness_rules_keeps_its_terms() -> None:
 def test_the_cure_has_its_rate_and_no_history() -> None:
     """90% from the first day to the fourteenth, no count of the absences."""
     terms = _terms()
+    work = present(
+        load_ccnl("istituzioni-servizi-socio-assistenziali-anaste").work_rules
+    )
+    event_pay = present(present(work.sickness_rules).event_pay)
+    pay_rules = present(terms.rules)
+    ordinary = pay_rules.ccnl.model_copy(update={"event_pay": event_pay})
+    terms = replace(terms, rules=replace(pay_rules, ccnl=ordinary))
     cured = cure_terms(terms, _CURE)
     assert cured.rules is not None
     ccnl = cured.rules.ccnl
@@ -82,8 +90,7 @@ def test_a_ccnl_without_the_clause_refuses_the_cure() -> None:
     """The refusal names the feature, the day and what to do."""
     with pytest.raises(MissingRuleError, match="no sourced pay of the thermal") as e:
         cure_terms(replace(_terms(), thermal_cure=None), _CURE)
-    assert "sickness" in str(e.value)
-    assert "2026-06-08" in str(e.value)
+    assert (e.value.feature, e.value.as_of) == ("sickness", date(2026, 6, 8))
     assert e.value.remediation == (
         "State the absence without thermal_cure, or as unpaid."
     )
