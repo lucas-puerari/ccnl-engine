@@ -762,7 +762,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/edilizia-ance",
       "ruleset_version": "2026.2",
-      "source_hash": "0df6646c653b815e47c55eda4ca1f65fc6b2e91e410fd1d112e8fe39900efb1e",
+      "source_hash": "a0944d16f96ba2aa21a39c142ce3d841a3e36d741936c1df71e9f54d90e86572",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/edilizia-ance.json.gz"
