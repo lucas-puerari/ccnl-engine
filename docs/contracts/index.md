@@ -53,7 +53,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | 133.021 | febbraio&nbsp;2026 | 8 su 117 | 📝&nbsp;Bozza |
 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | 132.714 | novembre&nbsp;2025 | 22 su 174 | 📝&nbsp;Bozza |
 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | 129.883 | maggio&nbsp;2024 | 88 su 88 | 🤖&nbsp;AI |
-| [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | 123.298 | dicembre&nbsp;2025 | 11 su 524 | 📝&nbsp;Bozza |
+| [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | 123.298 | dicembre&nbsp;2025 | 16 su 525 | 📝&nbsp;Bozza |
 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | 116.360 | giugno&nbsp;2024 | da leggere | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | 112.376 | settembre&nbsp;2026 | 33 su 267 | 📝&nbsp;Bozza |
 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | 111.699 | dicembre&nbsp;2024 | 20 su 167 | 📝&nbsp;Bozza |

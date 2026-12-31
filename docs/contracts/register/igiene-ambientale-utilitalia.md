@@ -10,7 +10,7 @@
 | **Lavoratori** | 123.298 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 11 su 524 |
+| **Clausole con risposta** | 16 su 525 |
 
 [← Scheda del contratto](../igiene-ambientale-utilitalia.md)
 
