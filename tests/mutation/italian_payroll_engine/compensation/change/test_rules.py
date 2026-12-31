@@ -25,6 +25,7 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
@@ -367,14 +368,25 @@ def test_the_whole_month_is_counted_without_the_rest_day_of_the_worker() -> None
     assert change.share == Decimal(13) / Decimal(26)
 
 
-def test_the_stretches_are_counted_without_the_rest_day_of_the_worker() -> None:
-    """13 of the 26 days to Thursday 15, with two Saturdays, and 13 after it."""
+@pytest.mark.parametrize(
+    ("employment", "days"),
+    [
+        (None, (13, 13)),
+        (EmploymentPeriod(date(2026, 10, 8), date(2026, 10, 20)), (7, 4)),
+    ],
+    ids=["whole-month", "hire-and-end-inside-month"],
+)
+def test_the_stretches_are_counted_without_the_rest_day_of_the_worker(
+    employment: EmploymentPeriod | None, days: tuple[int, int]
+) -> None:
+    """Oct 8-15 counts seven days; Oct 16-20 counts four, excluding Saturdays."""
     stretches = (
         MonthSegment(date(2026, 10, 1), "4", None),
         MonthSegment(date(2026, 10, 16), "5", None),
     )
     shares = segment_shares(
-        _october(month_segments=stretches), load_ccnl("commercio-confcommercio")
+        _october(month_segments=stretches, employment_period=employment),
+        load_ccnl("commercio-confcommercio"),
     )
 
-    assert shares == (Decimal(13) / Decimal(26), Decimal(13) / Decimal(26))
+    assert shares == tuple(Decimal(n) / Decimal(sum(days)) for n in days)
