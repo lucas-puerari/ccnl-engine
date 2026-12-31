@@ -1934,6 +1934,21 @@
       "remediation": "Pay 60 calendar days at area four if applicable; include 13th and 14th ratei in notice indemnity. Verify current signed source and collect pytest node."
     },
     {
+      "id": "termination_notice_statutory_resignation_acceptance",
+      "institute": "termination_notice",
+      "variant": "statutory_resignation_acceptance",
+      "source": {
+        "document_id": "autoferrotranvieri-internavigatori-text-4",
+        "section": "Annex A, Art. 30, PDF p. 180"
+      },
+      "discriminant": "statutory_resignation_acceptance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#coverage.notes",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "A written resignation is effective upon company acceptance, ordinarily within a month; no national period is inferred. Pending disciplinary dismissal can suspend or prevent acceptance. No dismissal notice is inferred."
+    },
+    {
       "id": "termination_tfr_priamo_cohort_share",
       "institute": "termination_tfr",
       "variant": "priamo_cohort_share",
@@ -2548,21 +2563,6 @@
         "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_autoferrotranvieri"
       ],
       "remediation": "Recheck the agreements of 2005 at the next renewal"
-    },
-    {
-      "id": "termination_notice_statutory_resignation_acceptance",
-      "institute": "termination_notice",
-      "variant": "statutory_resignation_acceptance",
-      "source": {
-        "document_id": "autoferrotranvieri-internavigatori-text-4",
-        "section": "Annex A, Art. 30, PDF p. 180"
-      },
-      "discriminant": "statutory_resignation_acceptance",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#coverage.notes",
-      "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "A written resignation is effective upon company acceptance, ordinarily within a month; no national period is inferred. Pending disciplinary dismissal can suspend or prevent acceptance. No dismissal notice is inferred."
     }
   ]
 }

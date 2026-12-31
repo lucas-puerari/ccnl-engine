@@ -33,6 +33,23 @@
       "remediation": "The bundle stores 26 days and leave/services.py reads it, but not the five-day 22-day equivalence or its 15-day fraction. Missing collected Federcasa five/six-day accrual and monthly-fraction tests; add any missing five-day rule."
     },
     {
+      "id": "apprentice_pay_first_level",
+      "institute": "apprentice_pay",
+      "variant": "first_level",
+      "source": {
+        "document_id": "federcasa-text-1",
+        "section": "Point 3, Art. 43"
+      },
+      "discriminant": "first_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#dual_apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_second_search_apprentices.py::test_dual_rates[federcasa-first_level]"
+      ],
+      "remediation": "Apply the four year-specific minima to work hours at the agreed reference level. Employer training is paid at 10% of the applicable rate; external training is unpaid."
+    },
+    {
       "id": "apprentice_pay_professionalising_schedule",
       "institute": "apprentice_pay",
       "variant": "professionalising_schedule",
@@ -46,6 +63,23 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "NOT FOUND: the signed separate Federcasa apprenticeship agreement to be annexed within six months, including professionalising duration and pay. The 18 May 2016 interconfederal Arts. 43 and 45 agreement is also NOT FOUND and would not by itself supply the professionalising schedule."
+    },
+    {
+      "id": "apprentice_pay_third_level",
+      "institute": "apprentice_pay",
+      "variant": "third_level",
+      "source": {
+        "document_id": "federcasa-text-1",
+        "section": "Point 4, Art. 45"
+      },
+      "discriminant": "third_level",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#dual_apprenticeship",
+      "calculation": "base_salary",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_second_search_apprentices.py::test_dual_rates[federcasa-third_level]"
+      ],
+      "remediation": "One lower level on programmes up to one year; otherwise two then one at halfway. Employer training is paid at 10% of the applicable rate; external training is unpaid. Do not invent missing grades at the bottom of a ladder."
     },
     {
       "id": "base_salary_c_d",
@@ -981,40 +1015,6 @@
         "tests/knowledge/italian_payroll_engine/absence/test_extended_injury_text.py::test_federcasa_offsets_the_whole_benefit_until_recovery"
       ],
       "remediation": "Ordinary insured work injury pays full gross pay less INAIL through clinical recovery. Other benefits and uninsured service cases remain open."
-    },
-    {
-      "id": "apprentice_pay_first_level",
-      "institute": "apprentice_pay",
-      "variant": "first_level",
-      "source": {
-        "document_id": "federcasa-text-1",
-        "section": "Point 3, Art. 43"
-      },
-      "discriminant": "first_level",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#dual_apprenticeship",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_second_search_apprentices.py::test_dual_rates[federcasa-first_level]"
-      ],
-      "remediation": "Apply the four year-specific minima to work hours at the agreed reference level. Employer training is paid at 10% of the applicable rate; external training is unpaid."
-    },
-    {
-      "id": "apprentice_pay_third_level",
-      "institute": "apprentice_pay",
-      "variant": "third_level",
-      "source": {
-        "document_id": "federcasa-text-1",
-        "section": "Point 4, Art. 45"
-      },
-      "discriminant": "third_level",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/federcasa.json#dual_apprenticeship",
-      "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/apprenticeship/test_second_search_apprentices.py::test_dual_rates[federcasa-third_level]"
-      ],
-      "remediation": "One lower level on programmes up to one year; otherwise two then one at halfway. Employer training is paid at 10% of the applicable rate; external training is unpaid. Do not invent missing grades at the bottom of a ladder."
     }
   ]
 }

@@ -1108,7 +1108,7 @@
       "page": null,
       "quote": "IMPORTI DI CONTINGENZA CONGLOBATI AL 13 APRILE 2001",
       "requirement_ids": [
-        "piecework_minimum_12_percent"
+        "piecework_mechanized_contingency"
       ]
     }
   ],

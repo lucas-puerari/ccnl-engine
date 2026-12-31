@@ -378,6 +378,29 @@
       "remediation": "Recheck the linked tests against Art. 77 and Allegato A (PDF pp. 102-119, 156) when the text changes. The level of the worker is a fact of the caller."
     },
     {
+      "id": "base_salary_discontinuous_ape_shares",
+      "institute": "base_salary",
+      "variant": "discontinuous_ape_shares",
+      "source": {
+        "document_id": "edilizia-artigianato-cna-text-0",
+        "section": "Annex F, point 3, PDF p. 177"
+      },
+      "discriminant": "discontinuous_ape_shares",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay.role_minimum",
+      "calculation": "First-level hourly base, EDR and territorial sector allowance at 90% without lodging and 80% with lodging, plus the full first-level monthly contingency over 208 in both cases.",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[custode]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[fattorino]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[guardiano]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[inserviente]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[portinaio]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[usciere]",
+        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_resident_custodian_has_the_same_contingency"
+      ],
+      "remediation": "The APE annex corroborates the 90% and 80% order for discontinuous workers. It is not the letter b) wage table and does not determine the split among pay components. Keep the existing declared reading and provincial variants."
+    },
+    {
       "id": "base_salary_higher_duties_impiegati",
       "institute": "base_salary",
       "variant": "higher_duties_impiegati",
@@ -3680,29 +3703,6 @@
         "tests/knowledge/italian_payroll_engine/absence/test_edilizia_cna_operai_sick_pay_text.py::test_an_injury_in_the_probation_keeps_the_percentage_alone"
       ],
       "remediation": "Recheck Art. 28 (PDF p. 58) when the text changes. No coefficient in the probation; the percentage of Art. 21 is paid in the month, a declared reading, and an employer that does not confirm the operaio takes it back."
-    },
-    {
-      "id": "base_salary_discontinuous_ape_shares",
-      "institute": "base_salary",
-      "variant": "discontinuous_ape_shares",
-      "source": {
-        "document_id": "edilizia-artigianato-cna-text-0",
-        "section": "Annex F, point 3, PDF p. 177"
-      },
-      "discriminant": "discontinuous_ape_shares",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/edilizia-artigianato-cna.json#parameters.hourly_pay.role_minimum",
-      "calculation": "First-level hourly base, EDR and territorial sector allowance at 90% without lodging and 80% with lodging, plus the full first-level monthly contingency over 208 in both cases.",
-      "state": "unverified",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[custode]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[fattorino]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[guardiano]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[inserviente]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[portinaio]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_roles_receive_the_letter_b_minimum[usciere]",
-        "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_resident_custodian_has_the_same_contingency"
-      ],
-      "remediation": "The APE annex corroborates the 90% and 80% order for discontinuous workers. It is not the letter b) wage table and does not determine the split among pay components. Keep the existing declared reading and provincial variants."
     }
   ]
 }
