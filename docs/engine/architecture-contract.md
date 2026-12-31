@@ -68,6 +68,7 @@ I sottodomini sono le cartelle sotto ogni concetto nell'[albero dei sorgenti](ht
 | `irpef`, `tax_credit`, `surtax` | IRPEF; crediti nel cedolino e recuperi; addizionali regionali e comunali |
 | `regime`, `variable_pay`, `family` | Imposte sostitutive; retribuzione variabile e benefit; detrazioni art. 12 TUIR |
 | `withholding`, `ledger`, `event` | Trattenute dell'esecuzione; registrazioni contabili e versamenti; eventi di lavoro |
+| `leave` | Maturazione e liquidazione di ferie e permessi; `usage/services.py` registra le fruizioni, `settlement/valuation/services.py` ne determina la base retributiva. |
 | `balance` | Saldi iniziali e finali: competenza, cassa fiscale, conti progressivi annuali, obblighi, saldi importati, codec di stato |
 | `decision`, `assurance`, `reconciliation`, `limitation` | Decisioni di calcolo e dell'esecuzione; pagabilità; invarianti del risultato; limiti del modello |
 | `capability` | Registro delle funzioni, requisiti, tracce, report |

@@ -19,7 +19,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.leave.handlers import LeaveTerms
-from italian_payroll_engine.leave.services import _settlement_terms
+from italian_payroll_engine.leave.settlement.valuation.services import _settlement_terms
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
 from italian_payroll_engine.pay_item.loaders import load_policy_resolver
 from italian_payroll_engine.pay_item.policies import PolicyContext

@@ -17,7 +17,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.handlers import LeaveTerms
-from italian_payroll_engine.leave.services import (
+from italian_payroll_engine.leave.settlement.valuation.services import (
     _exit_hours_shares,
     _proportional_chain,
 )
@@ -38,7 +38,8 @@ def test_exit_pay_floor_does_not_count_an_hours_change_twice(
 ) -> None:
     """Known days get twice closing pay; unknown ones keep 1.5 times closing."""
     monkeypatch.setattr(
-        "italian_payroll_engine.leave.services.run_pay_share", lambda _: _D(0)
+        "italian_payroll_engine.leave.settlement.valuation.services.run_pay_share",
+        lambda _: _D(0),
     )
     half = _FULL.scaled_for_part_time(_D("0.5"))
     whole_week, half_week = WeeklyHours(_D(40)), WeeklyHours(_D(20))
