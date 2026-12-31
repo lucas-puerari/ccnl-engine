@@ -1388,7 +1388,34 @@
           }
         }
       }
-    }
+    },
+    "apprentice_net_cap": {
+      "status": "verified",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+          "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+          "kind": "associazione",
+          "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+          "published_on": "2024-07-16",
+          "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
+        },
+        "page": "94",
+        "section": "Art. 68, point 7 - Retribuzione",
+        "quote": "la retribuzione netta del lavoratore non apprendista di analogo livello. La stessa regola si applica al lavoratore ex apprendista"
+      },
+      "transformation": "Apply the same-level contribution-based net cap during training and after confirmation while reduced contributions still apply.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T00:00:00Z",
+        "effective_from": "2024-07-16",
+        "verified_by": "gpt-6.2-sol",
+        "verified_at": "2026-12-31T00:00:00Z",
+        "verification_status": "verified"
+      }
+    },
+    "net_cap_after_training": true
   },
   "levels": [
     {
@@ -9860,7 +9887,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "9508775b0dd91f7bd743432409a9e9ff053076f9babe9eca53d92a8a5cf88da8",
+    "source_hash": "794b105fd7e6dd7fe96b1e30a7bf555156065ff465d4fe26ce12a24564d95838",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11140,19 +11167,18 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-tessile-moda-artigianato-confartigianato-2022",
-            "title": "CCNL Moda Artigianato – Tessile, Abbigliamento e Affini (Confartigianato) 2022",
-            "kind": "tabella_retributiva",
-            "url": "https://www.kitech.it/ccnl/tessile-abbigliamento-artigianato"
+            "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+            "title": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, Roma 16 luglio 2024, stesura definitiva firmata (Confartigianato Vicenza; scanned, read by OCR)",
+            "kind": "associazione",
+            "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+            "published_on": "2024-07-16",
+            "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310"
           },
-          "section": "Art. orario di lavoro"
+          "page": "74",
+          "section": "Art. 37 - Determinazione della retribuzione oraria",
+          "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-09-07"
-        }
+        "transformation": "Hourly share: monthly pay divided by 173, or 156 on the Art. 46 36-hour team schedule. A candidate absence deduction is the hourly share times missed scheduled hours. No general daily deduction quota is specified; retain the derived 1/26 comparator for other calculations pending review. The travel-only 1/25 and holiday shares do not establish an unpaid-day deduction."
       }
     },
     "leave_rules": {
@@ -11198,7 +11224,8 @@
         {
           "day_from": 4,
           "day_until": 8,
-          "integration_rate": "0.8"
+          "integration_rate": "0.8",
+          "gross_basis": true
         },
         {
           "day_from": 8,
@@ -11235,8 +11262,8 @@
           "section": "Art. 97 (Conservazione del posto, Area Tessile/Moda), Art. 109 (Trattamento economico per malattia, operai Tessile/Moda)",
           "quote": "Per il Settore Tessile, Abbigliamento, Calzaturiero: - l'80% della retribuzione normale di fatto dal 1° al 7° giorno d'assenza. Tale trattamento non verrà corrisposto nei primi 3 giorni d'assenza per malattia di durata inferiore a 8 giorni di calendario; - il 100% della retribuzione normale di fatto netta dall'8° al 180° giorno d'assenza. Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario. [...] Al lavoratore ammalato, non in prova, sarà conservato il posto, con decorrenza dell'anzianità a tutti gli effetti contrattuali, per un periodo di 12 (dodici) mesi."
         },
-        "transformation": "Art. 109, operai of Tessile, Abbigliamento, Calzaturiero: 80% for days 1-7 (the carenza days 1-3 at 80% only when the illness lasts 8 days or more: carenza_min_days 7), 100% of the net pay for days 8-180 (net_basis), no integration from day 181; Art. 97: the job is kept for 12 months of one illness (365 days, months of 365/12 days). The file had a flat 80% and no carenza. Read on 2026-10-31 on the OCR of the signed scan, checked on the page images.",
-        "note": "Not modelled: 'Tale trattamento verrà corrisposto dal 1° giorno d'assenza qualora la malattia superi i 21 giorni di calendario': an illness of more than 21 days is paid 100% net from day 1, the engine pays days 1-7 at 80% (underpaid); the 80% of days 1-7 is of the gross 'retribuzione normale di fatto', the engine takes every rate on the net basis, so the INPS share of days 4-7 is grossed up. Art. 97 sums several illnesses over a window: 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months, review of 2026-11-28 and the SICKNESS WINDOW note); the pay bands of arts. 109 and 118 name no window across episodes and are counted on the episode and its relapses. The bundle holds one rule: the impiegati, intermedi and quadri of Art. 118 (the whole pay for 3 months and half for 3 more up to 10 years of seniority, 4 and 6 above; Occhialeria 100% for days 1-180) and the operai of Pulitintolavanderia (80% days 1-8, 100% net days 9-180) and Occhialeria (80% days 1-20, 100% net days 21-180, from day 1 past 28 days) are paid as the operai of Tessile, Abbigliamento, Calzaturiero. The 12 more months of an oncological illness or grave infermità in 24 months and the 90 more days of a disability certified under L. 68/1999.",
+        "transformation": "Art. 109: 80% of gross for the reduced band, no waiting pay for episodes shorter than eight calendar days, and full net from day 8 to 180. Read the retroactive full-pay clause in the worker’s favour: a certified episode over 21 days earns full net from day 1 through day 180. Art. 97 provides 12 months of retention over a 21-month window.",
+        "note": "Art. 97 sums several illnesses over a window: 'ove nell'arco di 21 mesi si raggiunga il limite predetto anche con più malattie' (sickness_rules.comporto_windows: 365 days over 21 months, review of 2026-11-28 and the SICKNESS WINDOW note); the pay bands of arts. 109 and 118 name no window across episodes and are counted on the episode and its relapses. The bundle holds one rule: the impiegati, intermedi and quadri of Art. 118 (the whole pay for 3 months and half for 3 more up to 10 years of seniority, 4 and 6 above; Occhialeria 100% for days 1-180) and the operai of Pulitintolavanderia (80% days 1-8, 100% net days 9-180) and Occhialeria (80% days 1-20, 100% net days 21-180, from day 1 past 28 days) are paid as the operai of Tessile, Abbigliamento, Calzaturiero. The 12 more months of an oncological illness or grave infermità in 24 months and the 90 more days of a disability certified under L. 68/1999. Art. 97 repeats the 12-month retention with both 21- and 24-month lookbacks. Keep 21 months, the worker-favourable reading because it counts fewer prior absences. Add the certified-disability 90-day extension (455 days in the existing day-count convention).",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
@@ -11247,7 +11274,10 @@
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-pay-texts"
         }
-      }
+      },
+      "full_from_first_day_over": 21,
+      "full_from_first_day_until": 180,
+      "disabled_comporto_days": 455
     },
     "parental_hourly": {
       "regulated": true,

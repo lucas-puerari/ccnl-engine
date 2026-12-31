@@ -46,7 +46,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | 157.917 | novembre&nbsp;2024 | 232 su 232 | 🤖&nbsp;AI |
 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | 146.397 | ottobre&nbsp;2020 | 28 su 185 | 📝&nbsp;Bozza |
-| [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | 143.396 | luglio&nbsp;2024 | da leggere | 📝&nbsp;Bozza |
+| [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | 143.396 | luglio&nbsp;2024 | 6 su 14 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | 134.985 | gennaio&nbsp;2025 | 192 su 192 | 🤖&nbsp;AI |
 | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | 133.775 | marzo&nbsp;2025 | 16 su 64 | 📝&nbsp;Bozza |
 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Sanitari: psicologi, farmacisti, biologi, fisici, chimici)](dirigenza-sanitaria-area-sanita-aran.md) | 133.021 | febbraio&nbsp;2026 | 13 su 101 | 📝&nbsp;Bozza |

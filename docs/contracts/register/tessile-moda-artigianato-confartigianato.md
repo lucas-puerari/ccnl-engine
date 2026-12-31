@@ -10,7 +10,7 @@
 | **Lavoratori** | 143.396 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | da leggere |
+| **Clausole con risposta** | 6 su 14 |
 
 [← Scheda del contratto](../tessile-moda-artigianato-confartigianato.md)
 
@@ -307,7 +307,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 ## Prove { #prove }
 
 - [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/tessile-moda-artigianato-confartigianato.json): requisiti, regole, limiti e casi di prova.
-- Esame del testo: assente: testo esaminato, clausole ed esclusioni.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/tessile-moda-artigianato-confartigianato.json): testo esaminato, clausole ed esclusioni.
 
 ### Confronti { #confronti }
 

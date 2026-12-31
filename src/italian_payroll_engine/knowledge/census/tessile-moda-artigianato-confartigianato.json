@@ -1,5 +1,222 @@
 {
   "schema_version": 1,
   "ccnl_id": "tessile-moda-artigianato-confartigianato",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_daily_quota",
+      "institute": "absence_deduction",
+      "variant": "daily_quota",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 37 - Determinazione della retribuzione oraria"
+      },
+      "discriminant": "daily_quota",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Review hourly share times missed scheduled hours independently of the 1/26 pay comparator. EUR 1,730 / 173 x 8 = EUR 80, versus EUR 66.54 at 1/26. Full-day posting stays gated."
+    },
+    {
+      "id": "apprenticeship_confirmed_net_cap",
+      "institute": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 68, point 7 - Retribuzione"
+      },
+      "discriminant": "confirmed_net_cap",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#parameters.net_cap_after_training",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_confirmed_apprentice_net_cap"
+      ]
+    },
+    {
+      "id": "sickness_certified_disability_comporto",
+      "institute": "sickness",
+      "variant": "certified_disability_comporto",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 97"
+      },
+      "discriminant": "certified_disability_comporto",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_certified_disability_retention"
+      ]
+    },
+    {
+      "id": "sickness_clerical_tiers",
+      "institute": "sickness",
+      "variant": "clerical_tiers",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 118"
+      },
+      "discriminant": "clerical_tiers",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use category and seniority tiers with calendar-month bounds; apply the longer tier strictly above ten years. Illustration: month four of a five-month illness, EUR 100 gross daily comparator, EUR 50 target rather than full net."
+    },
+    {
+      "id": "sickness_eyewear_clerical",
+      "institute": "sickness",
+      "variant": "eyewear_clerical",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 118"
+      },
+      "discriminant": "eyewear_clerical",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.occhialeria",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bind the gross 180-day treatment separately for eyewear clerical workers. A single EUR 100 day increases from zero waiting pay to EUR 100."
+    },
+    {
+      "id": "sickness_eyewear_operai",
+      "institute": "sickness",
+      "variant": "eyewear_operai",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 109"
+      },
+      "discriminant": "eyewear_operai",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.subsector_rules.occhialeria",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bind Art. 109 gross 80% through day 20 and full net thereafter; retroactive only over 28 days. On day 10 of a 20-day episode at EUR 100 comparator, target EUR 80 gross instead of full net."
+    },
+    {
+      "id": "sickness_laundry_sector",
+      "institute": "sickness",
+      "variant": "laundry_sector",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 109"
+      },
+      "discriminant": "laundry_sector",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Bind laundry operai separately from the textile base. On day 8 of a short illness at EUR 100 gross comparator, target EUR 80 gross instead of the full-net comparator. A reliable payroll subsector input is required."
+    },
+    {
+      "id": "sickness_serious_illness_retention",
+      "institute": "sickness",
+      "variant": "serious_illness_retention",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 97"
+      },
+      "discriminant": "serious_illness_retention",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track a separately limited 12-month unpaid extension for certified serious illness over 24 months, without changing ordinary pay or lookback. Example: the first extra qualifying day is protected with EUR 0 additional contractual pay."
+    },
+    {
+      "id": "sickness_textile_operai_gross_band",
+      "institute": "sickness",
+      "variant": "textile_operai_gross_band",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 109"
+      },
+      "discriminant": "textile_operai_gross_band",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_textile_operai_gross_band"
+      ]
+    },
+    {
+      "id": "sickness_textile_operai_retroactive_full_pay",
+      "institute": "sickness",
+      "variant": "textile_operai_retroactive_full_pay",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 109"
+      },
+      "discriminant": "textile_operai_retroactive_full_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_textile_operai_retroactive_full_pay"
+      ]
+    },
+    {
+      "id": "sickness_textile_operai_waiting_days",
+      "institute": "sickness",
+      "variant": "textile_operai_waiting_days",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 109"
+      },
+      "discriminant": "textile_operai_waiting_days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_moda_artigianato_gaps_text.py::test_textile_operai_waiting_days"
+      ]
+    },
+    {
+      "id": "workplace_injury_clinical_retention",
+      "institute": "workplace_injury",
+      "variant": "clinical_retention",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 97"
+      },
+      "discriminant": "clinical_retention",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track retention and seniority to the definitive fitness-to-return certificate independently of employer top-up. One day after the clerical top-up expires: EUR 0 employer pay, but one more protected day."
+    },
+    {
+      "id": "workplace_injury_textile_mutual_fund",
+      "institute": "workplace_injury",
+      "variant": "textile_mutual_fund",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 110"
+      },
+      "discriminant": "textile_mutual_fund",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Optional mutual-fund payer election and settlement for the same top-up. A EUR 100 net target less EUR 60 INAIL leaves EUR 40 worker entitlement regardless of payer."
+    },
+    {
+      "id": "workplace_injury_textile_operai_net_topup",
+      "institute": "workplace_injury",
+      "variant": "textile_operai_net_topup",
+      "source": {
+        "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
+        "section": "Art. 110"
+      },
+      "discriminant": "textile_operai_net_topup",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-moda-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_full_pay_text.py::test_tessile_moda_operai"
+      ]
+    }
+  ]
 }
