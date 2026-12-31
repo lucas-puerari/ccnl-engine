@@ -16,7 +16,13 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import EmploymentPeriod, NoPensionFund, Permanent
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    NoPensionFund,
+    Permanent,
+    WeeklyHours,
+)
 
 _MEDICAL = "dirigenza-sanitaria-medico-veterinaria-aran"
 _HEALTH = "dirigenza-sanitaria-area-sanita-aran"
@@ -91,6 +97,10 @@ def test_monthly_salary_and_allowance(
     )
     items = {item.item_id: item.amount for item in result.pay_items}
     assert items["base_salary_2026-03-regular"] == Decimal("3846.60")
+    # Art. 2(6) continues the 1% renewal advance in March: 3,846.60 / 100.
+    assert items["allowance_ANTICIPAZIONE_2025_2027_2026-03-regular"] == Decimal(
+        "38.47"
+    )
     assert items[f"allowance_{allowance}_2026-03-regular"] == Decimal(expected)
     if allowance == "SPECIFICITA_EX_SECONDO_LIVELLO":
         assert "allowance_SPECIFICITA_MEDICO_VETERINARIA_2026-03-regular" not in items
@@ -125,3 +135,67 @@ def test_ordinary_salary_2020_and_2021(agreement: str) -> None:
     assert rate.value_at(date(2020, 1, 1)) == Decimal("3610.60")
     assert rate.value_at(date(2020, 12, 31)) == Decimal("3610.60")
     assert rate.value_at(date(2021, 1, 1)) == Decimal("3616.60")
+
+
+@pytest.mark.census("dirigenza-sanitaria-medico-veterinaria-aran")
+@pytest.mark.parametrize(
+    ("level", "current", "historical"),
+    [
+        ("MEDICO_AD_ESAURIMENTO", "2195.85", "2061.85"),
+        ("VETERINARIO_AD_ESAURIMENTO", "2803.58", "2631.58"),
+        ("EX_MEDICO_CONDOTTO", "683.83", "641.83"),
+    ],
+)
+def test_closed_nonexclusive_salary(level: str, current: str, historical: str) -> None:
+    """Art. 12: 28,546.03, 36,446.59 or 8,889.81 divided by thirteen.
+
+    In 2020: 25,842.03 / 13 + 74; 32,988.59 / 13 + 94; and 8,044.81 / 13 + 23.
+    The extra amounts are the Art. 62 retroactive increases on the Art. 86 bases.
+    """
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id=_MEDICAL,
+                level_code=level,
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(date(1999, 1, 1), None),
+                pension_fund=NoPensionFund(),
+                roles=frozenset({"rapporto_non_esclusivo"}),
+            ),
+            employer=EmployerProfile(headcount=Headcount(500)),
+        )
+    )
+    (base,) = (
+        i.amount for i in result.pay_items if i.item_id == "base_salary_2026-03-regular"
+    )
+    assert base == Decimal(current)
+    assert load_ccnl(_MEDICAL).level_by_code(level).base_salary.value_at(
+        date(2020, 3, 1)
+    ) == Decimal(historical)
+
+
+@pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
+def test_trainee_salary_uses_thirty_two_over_thirty_eight(agreement: str) -> None:
+    """Arts. 27(2) and 86(4), (7): 3,846.60 x 32/38 gives 3,239.24."""
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id=agreement,
+                level_code="DIRIGENTE",
+                contract_type=FixedTerm(term_ends_on=date(2026, 9, 30)),
+                employment_period=EmploymentPeriod(date(2026, 3, 1), None),
+                pension_fund=NoPensionFund(),
+                full_time_weekly_hours=WeeklyHours(Decimal(38)),
+                weekly_hours=WeeklyHours(Decimal(32)),
+            ),
+            employer=EmployerProfile(headcount=Headcount(500)),
+        )
+    )
+    (base,) = (
+        i.amount for i in result.pay_items if i.item_id == "base_salary_2026-03-regular"
+    )
+    assert base == Decimal("3239.24")

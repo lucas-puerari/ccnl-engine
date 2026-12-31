@@ -2565,6 +2565,10 @@
       {
         "kind": "info",
         "text": "For vertical reduced hours, state the actual WorkPattern and the full-time rota so only the scheduled-day share of the leave accrues. For the entry entitlement state recognised service across public employers. Exit cashout requires affirmative eligibility; the stored exit rate is not a reconstruction of a different vintage of unused leave."
+      },
+      {
+        "kind": "info",
+        "text": "For a specializzando covered by Art. 86(4) and (7), agreement signed 23 January 2024, PDF p. 124, state 32 weekly hours and a 38-hour full-time reference: EUR 3,846.60 x 32/38 gives EUR 3,239.24 of monthly tabellare. The training contract stipend is not added."
       }
     ]
   },
@@ -2574,7 +2578,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "e4baa4abedff59eb97cf15e3321459100e49dbeb6af03202301355f76252b89f",
+    "source_hash": "ffe9d536a800d6deb66d04ca3036b626fad76ddab10feec3f05e2c058ac9ab9f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

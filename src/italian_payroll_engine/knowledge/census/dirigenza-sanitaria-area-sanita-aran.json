@@ -168,11 +168,13 @@
         "section": "Art. 86(7)"
       },
       "discriminant": "trainee_prorated",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:base_salary",
+      "rule": "repo/src/italian_payroll_engine/employment/full_time/rules.py",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_trainee_salary_uses_thirty_two_over_thirty_eight[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "For a qualifying specializzando, prorate the standard monthly salary by the stated 32/38 hours to EUR 3,239.24."
     },
     {
       "id": "bilingualism_allowance_special_region",
@@ -1491,9 +1493,11 @@
       "discriminant": "days_365",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[False-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price the March exit on thirty-one 365ths of the monthly elements, not as one twelfth."
     },
     {
       "id": "thirteenth_month_unpaid_absence",
@@ -1506,9 +1510,12 @@
       "discriminant": "unpaid_absence",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 365-day service-accrual rule is encoded, but unpaid-absence exclusion is not proven. Collect a CCNL-specific unpaid-absence accrual test and correct any mismatch."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[False-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[True-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Exclude one certified unpaid calendar day from the March thirteenth accrual, leaving thirty 365ths."
     },
     {
       "id": "travel_reimbursement_advance",
