@@ -103,7 +103,8 @@
             "effective_from": "2027-01-01"
           },
           "remediation": "Resolved: art. 37 read on 2026-11-15; the 4% share is enforced by tests/knowledge/italian_payroll_engine/seniority/test_domestic_seniority_share.py.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -125,7 +126,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: the effective hourly pay and rate selection match the published 2026 worked quarters of CCNL signatory DOMINA.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         },
         "provenance": {
           "status": "verified",
@@ -175,7 +177,8 @@
             ]
           },
           "remediation": "Resolved: BoardLodgingEvent states the days without board and lodging of the month; the engine pays the value in kind over 30 times the days (Art. 36 c. 3).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -191,7 +194,8 @@
             ]
           },
           "remediation": "Resolved: an extra-month run charges no INPS and no Cas.Sa.Colf hours; the regular runs of the year carry them (review of 2026-11-16).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -209,7 +213,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: the bands carry the comporto of an oncological illness (serious_comporto_days 15, 68 and 270 days, the periods of c. 4 raised by 50%), applied when the episode states SicknessEpisode.serious_illness; 45 x 1.5 = 67.5 is read as 68, the 68th day being still in part within the period.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -223,7 +228,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: the sick pay leaves the value in kind out, and BoardLodgingEvent pays it for the sick days outside hospital and the employer's home.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -260,7 +266,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: the allowances of art. 34 are paid while the caller states the role (Employment.roles: baby_sitter_under_6 until the child is six, assistenza_piu_non_autosufficienti, certificazione_uni_11766 while valid and communicated in writing), facts of the employment the engine cannot see; the individual elements of the worker absorb them: the absorbable superminimi for cc. 3-4 (\"assorbibile da eventuali superminimi individuali di miglior favore\", c. 5 keeping whole the treatment \"ad personam non assorbibile\"), every better treatment for c. 7 (\"assorbibile da eventuali trattamenti retributivi di miglior favore complessivamente percepiti\") (review of 2026-11-16).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         },
         "provenance": {
           "status": "verified",
@@ -3345,7 +3352,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://associazionedomina.it/wp-content/uploads/2026/02/TABELLA-minimi-retributivi-2026.pdf",
-    "source_hash": "0c389ffd97b39deba856241e82a0e3a698cbcbc4a2b711372fafe75e2daeb5e2",
+    "source_hash": "5967a9b4e1628a21259d88e2cdc4a96295d1597bf198265e6f1d3d359071f3e8",
     "published_at": "2026-10-07",
     "source_type": "commercial_secondary"
   },

@@ -98,7 +98,8 @@
             "effective_from": "2027-10-01"
           },
           "remediation": "Resolved: union table of the renewal read on 2026-11-15, no cent differs.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5011,7 +5012,7 @@
     "effective_from": "2026-05-01",
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
-    "source_hash": "2b4398125b3363cd19b7409c4abf92521b5bdc2e3b957065d3a409aa5d7f29f4",
+    "source_hash": "09bb18d83962e75810143e67da4229a5f5e6b0bb620ea2c81eb4216af8b118e5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

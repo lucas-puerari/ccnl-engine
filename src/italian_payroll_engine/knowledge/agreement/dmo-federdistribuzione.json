@@ -96,7 +96,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: work_rules.commission_guarantee with CommissionFacts.fixed_part (review of 2026-11-28).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -110,7 +111,8 @@
             "trigger": "owed"
           },
           "remediation": "Resolved: parameters.health_funds ebidim, fondo_est and quas, read on 2026-11-05.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5338,7 +5340,7 @@
     "effective_from": "2023-04-01",
     "effective_until": null,
     "source": "https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf",
-    "source_hash": "3094feffd73e9889e4cc9f68ca74deba930895222af0d2aaf56e64ea504da971",
+    "source_hash": "85636c2f4bbd76c6efbe756860e66db331c6558e1879614a2f1ae60d59ee629b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

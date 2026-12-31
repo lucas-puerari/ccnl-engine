@@ -4153,7 +4153,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: art. 59 c. 4 read on 2026-11-15, divisor 156.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -4167,7 +4168,8 @@
             "effective_until": "2022-01-01"
           },
           "remediation": "Resolved: art. 90 bis of the CCNL 19.12.2019 read (review of 2026-12-04).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -4181,7 +4183,8 @@
             "effective_until": "2024-01-01"
           },
           "remediation": "Resolved: RGS IVC 2022 table (review of 2026-12-04).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -4230,7 +4233,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "bf1d3114cbfe60d2dd6f9b0ef9ae4a0f004874241ad1f128ea74c7cb7abeaed8",
+    "source_hash": "8b08fdb263d3384d7c732f9ac17eef3bd2fc214956720e299610f14779119d3f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

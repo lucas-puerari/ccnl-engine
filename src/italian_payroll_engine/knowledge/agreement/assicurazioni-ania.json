@@ -93,7 +93,8 @@
         "limitation": {
           "variant": "inps_credit_rate_unverified",
           "remediation": "The earlier review closed this duplicate by decision. The 2026 rate was not confirmed by an INPS source for 2026.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -19513,7 +19514,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
-    "source_hash": "8463b3408fa7bce68b081be8c13be7d2d89229b8bc2c39f380efd2fd3b015182",
+    "source_hash": "47c40da52275ace222b8966602c1b81e48941071e85981300f9c25531fcd675c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

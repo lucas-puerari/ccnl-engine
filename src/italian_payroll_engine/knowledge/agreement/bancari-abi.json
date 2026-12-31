@@ -99,7 +99,8 @@
         "limitation": {
           "variant": "inps_credit_rate_unverified",
           "remediation": "The earlier review closed this duplicate by decision. The 2026 rate was not confirmed by an INPS source for 2026.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -19465,7 +19466,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "42582d7fe86a1fb2a8f1553a28a434448029fc8ad35924e7fc1ab2e2ef15470a",
+    "source_hash": "09d4b296e34c68cee8c06256bb2bdc4ede8743796b6a3a3262e16d68df3a5dc5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

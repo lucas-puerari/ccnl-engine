@@ -87,7 +87,8 @@
         "limitation": {
           "variant": "seniority_cadence_unconfirmed",
           "remediation": "Resolved: six triennial increments (art. 114); read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -119,7 +120,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: the employer option seasonal_business selects the 15 days of art. 331 (notice.seasonal_bands).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -14417,7 +14419,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html",
-    "source_hash": "2825f86148903dfe76c506d7e7bca086289ff55e4c7c5644f209a5e58b751edf",
+    "source_hash": "7d103e8cc3c895747f5b0fce4839b8c49937ea58ae5dc532c92653820c3ac3e4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

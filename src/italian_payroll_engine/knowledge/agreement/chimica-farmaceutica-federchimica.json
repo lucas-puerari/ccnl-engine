@@ -131,7 +131,8 @@
             ]
           },
           "remediation": "Resolved: a track by halves at the minimo of the category without IPO nor EDR (text of 19 July 2018, pp. 16-17, review of 2026-12-26).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -145,7 +146,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: overtime_bank_share 1; the multi-period 10% by the role orario_pluriperiodale (reviews of 2026-12-07 and 2026-12-26).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -159,7 +161,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: multi-period bands; the premio presenza abolished from 31/12/2016 (review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -173,7 +176,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: added band CHIM_TURNO_NOTTURNO_CIFRA, per hour of night shift, outside the TFR base (review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -187,7 +191,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: neither Easter nor the ex 4 November pays anything more (review of 2026-12-24).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -201,7 +206,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: elemento perequativo by category, replaced by a second-level premium (review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -215,7 +221,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: stated as a PersonalWithholding (payment_delegation, 25 EUR) on the July 2025 run (review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -233,7 +240,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: EDR absence_relevant false on the 15 levels (review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -247,7 +255,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: absence_rules verified, by_hourly on the scheduled hours of the event (review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -261,7 +270,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: term bands, disability increase, therapy cap, hospital stays per event and the restart of an exhausted treatment (review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -275,7 +285,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: Ceramica is outside the scope of the signed renewals (2022 and 2025, p. 1) and has CCNLs of its own in the bundle; Abrasivi divisor 173 and Lubrificanti/GPL quattordicesima modelled.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -295,7 +306,8 @@
             ]
           },
           "remediation": "The engine pays a fourteenth month for the lubricants and LPG subsector only.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -313,7 +325,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: extra hours of the role turno_semicontinuo, no ROL for turno_3x7 and turno_2x7 (review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -331,7 +344,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: injury top-up by seniority band, full then half, apart from the sickness (insured_absence.injury.seniority_bands, review of 2026-12-07).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -15994,7 +16008,7 @@
     "effective_from": "2022-06-13",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf",
-    "source_hash": "31577f4bdce61e4eb6db321d50b7c4cb4ec81fbc9dfc72d7337075e9693ffcc0",
+    "source_hash": "e088c5d977aab237765c96f6420a02b307184fcfb45726ab81c94b538f12c4ab",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

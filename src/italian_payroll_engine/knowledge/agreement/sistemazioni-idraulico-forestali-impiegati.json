@@ -91,7 +91,8 @@
             ]
           },
           "remediation": "Resolved: art. 36 of the 2025 renewal dates the 120.00 from 1 August 2026, read on 2026-11-15.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -102,7 +103,8 @@
         "limitation": {
           "variant": "structural_rules_from_2021_text",
           "remediation": "Resolved: renewal of 4 December 2025 read on 2026-11-15; arts. 7, 35 and 41 unchanged.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -1768,7 +1770,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/?c=9",
     "published_at": "2026-09-11",
-    "source_hash": "ed2493d28e60632121acc9c882c7fe52c3c82147f22cd48286d762d53ec15a2f",
+    "source_hash": "271e1780d1f57d0bd7f5c6daba509e85e9d9b58b751a6d77a8729f5fe78bc03d",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

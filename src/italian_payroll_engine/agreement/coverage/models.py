@@ -152,6 +152,7 @@ class CoverageNote(BaseModel):
             summary=self.text,
             monetary_impact=self.monetary_impact,
             status=spec.status,
+            resolved_by=spec.resolved_by,
             rulesets=(ccnl_id,),
             applies_when=spec.applies_when,
             totals=spec.totals,

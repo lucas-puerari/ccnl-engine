@@ -8,6 +8,7 @@
       "summary": "Midpoint pay averages the base salaries and active fixed allowances of both levels. An allowance missing from one level counts as zero there.",
       "monetary_impact": "yes",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "aziende-termali-federterme",
         "legno-arredamento-federlegno"
@@ -28,6 +29,7 @@
       "summary": "Apprentices receive the declared apprentice increment in full. Without a declared amount, no apprentice increment is paid.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "agenti-immobiliari-fiaip",
@@ -145,6 +147,7 @@
       "summary": "A percentage apprenticeship reduces every fixed allowance whose apprenticeship_pct_relevant flag the data leaves at its default, together with the base salary. Whether the CCNL applies the percentage to that allowance (an EDR, a contingenza, a function allowance) was not sourced. The run is affected when such an allowance is in the apprentice's pay.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "lapidei-industria"
       ],
@@ -164,6 +167,7 @@
       "summary": "The INPS share of a sick day is computed on the INPS daily base of the episode, on the days INPS pays (the weekdays of an operaio, every day but the national holidays on a Sunday of an impiegato, points 7.2.1 and 7.2.2 of INPS circ. 134368/1981): the retribuzione media globale giornaliera of the month before the illness (INPS circ. 134368/1981 point 11; circ. 55/2024 Allegato 1), whole or partial month, impiegato or operaio, or for the lavoratori dello spettacolo the average pay of the last 40 daily contributions, capped for a fixed-term worker (INPS circ. 132/2021 par. 2.4). The base is a fact of the payroll history the episode states (SicknessEpisode.inps_base).",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -303,6 +307,7 @@
       "summary": "The CCNL tier and the comporto are counted on the days of one episode and the relapses it continues. A CCNL that sums the sickness of separate episodes over a window (a calendar year, the last three years) can reach a lower tier or the end of the comporto earlier than the engine shows. The run is affected when an earlier episode outside the relapse chain is recorded. A CCNL whose comporto the engine counts over the calendar year (Commercio Art. 186 and the others with comporto_calendar_year) is not affected.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "edilizia-pmi-confapi-aniem"
       ],
@@ -319,6 +324,7 @@
       "summary": "The CCNL sets the comporto (180 days, arts. 61-62 of the operai agricoli e florovivaisti) without saying whether separate episodes are summed or over which window, and the law gives no default: art. 2110 c. 2 c.c. leaves the period to the law, the usages or equity, and Cass. 23596/2018 has the judge set both limits of the comporto per sommatoria by equity. The engine counts the comporto over one episode and its relapses; a judge may sum separate episodes. The run is affected when an earlier episode outside the relapse chain is recorded. The comporto counted over one episode and its relapses is the rule where the CCNL does not sum separate episodes (maintainer decision of 2026-12-05).",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "operai-agricoli-florovivaisti",
         "tabacco-apti"
@@ -648,6 +654,7 @@
       "summary": "An apprentice whose TFR goes to a pension fund or to the Fondo Tesoreria takes the 0.28-point relief of D.L. 203/2005 art. 8 and no Fondo di garanzia exemption: the 10% apprentice rate of L. 296/2006 art. 1 c. 773 is split by the D.M. 28 marzo 2007 among FPLD 9.01, CUAF 0.11, malattia 0.53, maternità 0.05 and INAIL 0.30, with no Fondo di garanzia share to exempt.",
       "monetary_impact": "yes",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "agenti-immobiliari-fiaip",
@@ -777,6 +784,7 @@
       "summary": "D.L. 463/1983 art. 7 c. 5 keeps the operai agricoli out of the 9.50% minimum daily base, and the run applies no minimum to them. Tabella A of INPS circ. 6/2026 still lists 51.70 for the operai agricoli, 'non soggetto all'adeguamento' of art. 7 c. 1; no source found says whether it is a floor of their contribution base. A base below it may understate the contributions.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "consorzi-agrari-assocap",
         "consorzi-di-bonifica-snebi",
@@ -801,6 +809,7 @@
       "summary": "The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -953,6 +962,7 @@
       "summary": "The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -1105,6 +1115,7 @@
       "summary": "The INPS indemnity of the gender-violence leave is computed on the pay of the month before, its fixed and continuous items, as the maternity base (art. 24 c. 4 D.Lgs. 80/2015; art. 23 D.Lgs. 151/2001 by INPS circ. 65/2016 par. 1): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -1257,6 +1268,7 @@
       "summary": "The INPS indemnity of the leave is computed on the pay of the month before, as the sickness base (art. 23 D.Lgs. 151/2001): an operaio's pay over the days worked or paid with the monthly share of the extra months over 25, a month not worked in full over its days worked or paid; the pay of the month before, its days and the pay of a whole month are facts of the leave, missing when not stated. The run keeps its own pay only when the category or the monthly payments of the CCNL are unknown.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -1565,6 +1577,7 @@
       "summary": "When a rate band or the indemnified months of the parental leave end inside a calendar month, the days of that month are paid in order at the rate of the period each falls in, one day of counter each, the last day what is left of the thirty. INPS attributes the rates to the periods of leave by day, within a month too: circ. 57/2024, example A, gives 30% to 21-31 December 2023 and 80% to 1-20 January 2024, and counts '10 giorni residui' of the further month after 20 days taken.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -1717,6 +1730,7 @@
       "summary": "The days of parental leave accrue the 13th and the other extra months in full at the employer's charge: the leave does not reduce them (art. 34 c. 5 D.Lgs. 151/2001), and no source sets a netting of the share the INPS indemnity holds in its base (art. 23 c. 2); by the maintainer's decision of 2026-11-15 the employer pays the whole rateo, as the text reads.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -1869,6 +1883,7 @@
       "summary": "A parental leave by the hour follows the national CCNL rule on the hours of a day of leave (art. 32 c. 1-bis D.Lgs. 151/2001, work_rules.parental_hourly), or without one the general criterion of art. 32 c. 1-ter: half the average daily hours a day, two such days a day of leave, no cumulation with the nursing rests on the same day (INPS circ. 152/2015 par. 2.1-2.2). Every bundled CCNL records its rule (the last, Tessile PMI Uniontessile, the accordo of 24 January 2020, PDF p. 13); the run records this limitation only for a CCNL without one. A company or territorial agreement is the fact local_hourly_agreement of the event.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "tessile-pmi-uniontessile"
       ],
@@ -1885,6 +1900,7 @@
       "summary": "The days of permit under L. 104/1992 art. 33 c. 3 keep the TFR base. Art. 33 c. 4 refers to art. 43 D.Lgs. 151/2001, which applies art. 34 c. 5: the days are paid and counted in the seniority; no primary source states their TFR base, and by the maintainer's decision of 2026-11-15 they stay in it, as payroll practice holds.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -2037,6 +2053,7 @@
       "summary": "A notice partly worked pays the share of its calendar days left of the indemnity the CCNL band gives in monthly pays; the CCNL clause read (Federmeccanica Sez. Quarta Tit. VIII Art. 1) states the indemnity of the whole notice only, and practice also measures the rest by 30ths or 26ths of the monthly pay.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -2189,6 +2206,7 @@
       "summary": "The indemnity is the monthly pays of the CCNL band on the monthly pay of art. 2121 c.c.; the 13th and 14th the notice would have accrued are not added, although art. 2121 counts 'ogni altro compenso di carattere continuativo', so the indemnity may be understated.",
       "monetary_impact": "yes",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -2341,6 +2359,7 @@
       "summary": "The notice indemnity enters the TFR base only when the CCNL puts it there: the Cassazione holds that it is out of it, being referable to a period not worked after the end of the employment, and art. 2120 c. 2 c.c. leaves a different rule to the collective agreement.",
       "monetary_impact": "yes",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -2493,6 +2512,7 @@
       "summary": "A notice in calendar days is paid at the monthly pay over 30 for each calendar day ('la retribuzione che sarebbe spettata', art. 2118 c. 2 c.c.): no law sets a daily measure, and by the maintainer's decision of 2026-11-15 a calendar day is a thirtieth of the month unless the CCNL sets its own. A CCNL whose daily quota differs records its own limitation.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -2645,6 +2665,7 @@
       "summary": "The daily indemnity of the extraordinary leave is the last monthly pay of fixed and continuous items times the monthly payments of a year, over 365 days (366 in a leap year), as INPS circ. 64/2001 par. 4 sets for a month worked full time; for a vertical part time the circular divides the pay of the month by its paid days, rest days included, which ExtraordinaryLeaveEvent.last_month_paid_days states. A vertical or mixed part time that does not state them is paid on the full-time measure, so its indemnity may be misstated.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -2797,6 +2818,7 @@
       "summary": "The NASpI contribution of the end of an employment that does not state its case (EmploymentPeriod.naspi_case) is read from the cause, the just cause and the contract type alone: a resignation in the protected period of maternity and a mutual agreement before the labour office or on a transfer over 50 km would owe it (INPS circ. 44/2013 par. 1), a collective dismissal would owe 82% for an employer owing the CIGS contribution (L. 205/2017 art. 1 c. 137) and three times without union agreement (L. 92/2012 art. 2 c. 35), the changes of contractor with a social clause and the closures of a construction site of c. 34 would leave it out. The service counts the fixed-term periods before the open-ended contract and leaves out the leave of art. 42 c. 5 D.Lgs. 151/2001 only through EmploymentPeriod.started_on.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -2952,6 +2974,7 @@
       "summary": "Two garnishments of the same kind, or two salary assignments, share the measure of their kind (a fifth, or the tenth or seventh of the agente della riscossione) in the order of notification: art. 545 c. 4 c.p.c. sets 'un quinto per i tributi ... ed in eguale misura per ogni altro credito' and art. 5 DPR 180/1950 a cessione 'fino al quinto', but no text read says how two orders of the same kind split the measure, so the later order may be under- or overstated.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -3104,6 +3127,7 @@
       "summary": "INPS pays an operaio agricolo a tempo determinato for as many days as the registration in the elenchi of the year before (at most 180 a calendar year) when they are 51, else 30 days with 51 days of the current year before the illness, else none. An episode that does not state SicknessEpisode.agricultural_days is paid by INPS up to the 180 days a year, the 51-day requirements unchecked.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "operai-agricoli-florovivaisti"
       ],
@@ -3123,6 +3147,7 @@
       "summary": "A promotion on a day other than the first of a month splits the monthly pay of the run between the level before and the new level by the payable days of the CCNL daily quota on each side of the promotion, component by component, as a month of hire or termination; the hourly quotas of the month read the same split chain. No source sets the split (art. 2103 c.c. gives the higher pay from the assignment): by the maintainer's decision of 2026-11-15 the partial-month rule of the CCNL applies.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -3275,6 +3300,7 @@
       "summary": "The engine computes the rate of the separate taxation of arrears from PriorYearTaxFacts.net_income_biennio (art. 21 cc. 1, 3 TUIR) and reduces the tax by ArrearsEvent.unused_deductions, the deductions of artt. 12 and 13 cc. 1-2 the worker did not use in the years the arrears refer to (art. 21 c. 4). An arrears event that does not state them, among which the una tantum the engine pays itself, is taxed without the reduction, so the tax may be overstated.",
       "monetary_impact": "yes",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -3430,6 +3456,7 @@
       "summary": "The una tantum of a renewal is paid from the CCNL data with readings no text read settles in full: a month of service in the covered period counts with the days of the una tantum (15 when the text is silent), over the months of the period; the absences of a month do not reduce it, though a text may pay the months 'di effettiva prestazione'; a part time is paid in proportion to its hours; a run without the employment period is paid none; the share of the covered months of earlier years is taxed apart as arrears.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "legno-arredamento-federlegno"
       ],
@@ -3446,6 +3473,7 @@
       "summary": "L. 260/1949 art. 5 pays the workers with a fixed salary a further daily quota only for the civil holidays (25 April, 1 May, 2 June) falling on a Sunday; the other holidays of art. 2 (1 January, 6 January, Easter Monday, 15 August, 4 October, 1 November, 8 December, 25 and 26 December) give it only by CCNL clause, and the payment of 4 November is a CCNL institute. A run of a month with such a holiday on a Sunday, in a CCNL whose clause is not sourced (work_rules.sunday_holidays), pays the statutory holidays only; a public employment is paid as a private one (art. 5 names the \"Stato, enti pubblici e datori privati\").",
       "monetary_impact": "yes",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "edilizia-ance"
       ],
@@ -3466,6 +3494,7 @@
       "summary": "A first- or third-level apprentice (D.Lgs. 81/2015 artt. 43 and 45) is paid by the CCNL dual_apprenticeship tracks. The INPS contributions of a third-level apprentice are those of the professionalising one (L. 296/2006 art. 1 c. 773); a first-level one pays the employer 5% (D.Lgs. 150/2015 art. 32 c. 1 lett. b, made structural by L. 205/2017 art. 1 c. 110), the 1.5% and 3% of a firm with up to nine employees staying in the first two years, with no NASpI, no 0.30% (lett. c) and no dismissal contribution (lett. a): INPS circ. 108/2018 par. 3.4 (HTML sha256 6704846f...).",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "alimentari-federalimentare",
         "commercio-confcommercio",
@@ -3492,6 +3521,7 @@
       "summary": "A final-settlement run of a first- or third-level apprentice pays its month at Apprentice.hours and the ratei of the extra months at Apprentice.ratei_hours, the hours of the period they accrued over; a run liquidating ratei without them raises a missing-fact error.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "alimentari-federalimentare",
         "commercio-confcommercio",
@@ -3521,6 +3551,7 @@
       "summary": "A worker first employed after D.Lgs. 252/2005 came into force may deduct, in the twenty years after the fifth year of membership, the contributions above the annual cap within the room the first five years left, up to half the annual cap (art. 8 c. 6). The withholding agent applies it (AdE circ. 70/E/2007: the employer excludes the deductible contributions from the income of the ritenute): the worker states the deduction of the year as PensionFundEnrolment.extra_deduction, and contributions above the cap left with none stated carry the missing fact extra_deduction.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "source",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "afam-aran",
@@ -3673,6 +3704,7 @@
       "summary": "In a pay period without any hour worked (a month wholly of sickness or injury), the Allegato on the withholdings of the edilizia CCNLs (point 4: 'Il sistema convenzionale previsto dai punti precedenti non si applica per i periodi di paga nei quali non vi sia retribuzione diretta a carico del datore di lavoro per lavoro prestato per l'intero periodo (malattia e infortunio). Pertanto in tali casi le imposte ed i contributi effettivi sugli accantonamenti sono detratti dall'impresa dagli accantonamenti stessi.') accrues with the Cassa Edile the gross percentage less the real contributions and taxes on it, not the conventional net rate. The engine sets each accrual of such a run, once its contributions and IRPEF are known, to the gross percentage less its pro rata share of the employee contributions (over their base) and of the IRPEF of the period (over its taxable income), by maintainer decision of 2026-12-07; the worker's net pay keeps the rest.",
       "monetary_impact": "yes",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "edilizia-ance",
         "edilizia-artigianato-cna",
@@ -3692,6 +3724,7 @@
       "summary": "A thirteenth or a fourteenth paid by a run of its own is contributed on its pay, and the ordinary run of the same month is still raised to the minimum daily pay of D.L. 463/1983 art. 7 c. 1 when it is below it. No source found says for every employee whether the extra month counts toward the minimum of the month it is paid in. Reading not taken: it counts, as INPS circ. 196/1995 says for the Fondo Volo, so all or part of the raise of the ordinary run is not due and the contributions shown are too high. The same holds for the ratei paid with a month, by consent or at the end of the employment, for the leave left and for the notice indemnity: they are added to the month raised by itself, and the notice of the run states the base of the other reading (full-time workers who leave on 31 March 2026, at every level of every CCNL whose full month is below the minimum: from 0.09 to 38.81 euros for the worker, the most at level I1 of sistemazioni-idraulico-forestali-impiegati, and from 0.30 to 116.88 for the employer, the most at level VI of vigilanza-privata-federdat-gpg; in the files of tier production at most 26.00 and 81.17, at level 1 of autoscuole-unasca). Two texts lean toward the reading not taken for the ratei paid every month and do not settle it: the UniEmens technical document 4.33 of 29 September 2026, pp. 46 and 54, lets RetribTeorica, brought up to the minimum, hold the extra months already in the monthly pay, for the unemployment benefits; INAIL circ. 25/2026, p. 14, counts the extra months in the contractual hourly pay of a part-timer, compared with the hourly minimum, for the INAIL premium. The base of the run of the extra month is the same in both readings. Largest difference measured in 2026 (full time, no apprentices): sistemazioni-idraulico-forestali-impiegati level I1, June and December, 438 euros of base each, 38.72 for the worker and 112.26 for the employer.",
       "monetary_impact": "unknown",
       "status": "resolved",
+      "resolved_by": "decision",
       "rulesets": [
         "acconciatura-estetica-confartigianato",
         "agenzie-viaggio-fiavet",

@@ -67,7 +67,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: leave_rules.rota_annual_days with Employment.rota, read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -1355,7 +1356,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-    "source_hash": "ab8406087199017f596985d96713421ac0b17355ec6e51df6e100dec9fc4b69e",
+    "source_hash": "5ba5697247ad952451f2608e609f2c1fb9f70341aa3e9d2ad7f5dae0e29dddcc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -3172,7 +3172,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: art. 59 c. 4 read on 2026-11-15, divisor 156.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -3224,7 +3225,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "93e5537bcab10f5c28840d4b7888638a94d424bbd1a0008970d6dd8519a2f1bd",
+    "source_hash": "3c06b0ec42b364d72b10862096510f6bd1221466765e76a9982f377792ef8e34",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

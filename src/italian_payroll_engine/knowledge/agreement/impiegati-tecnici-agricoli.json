@@ -109,7 +109,8 @@
             "trigger": "owed"
           },
           "remediation": "Resolved: art. 7, 43 and 67 of the CCNL, the ENPAIA manual of October 2025 and the ENPAIA-Agrifondo circular of 15 June 2022 read on 2026-11-28.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -134,7 +135,8 @@
             ]
           },
           "remediation": "Resolved: the first-level tracks are keyed by the course and the school year attended (Apprentice.school_year), read on 2026-11-28.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -3158,7 +3160,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
-    "source_hash": "6eb57b729548d737f12380981f12a1ec1c2785c0b9296727a7bd40792ff61834",
+    "source_hash": "1de0aed7995abe4ad1ae5cf824e8e228727c0addb43cbbc76844e34daaa9faeb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

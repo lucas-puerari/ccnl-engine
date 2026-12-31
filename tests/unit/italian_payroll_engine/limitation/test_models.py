@@ -174,7 +174,13 @@ def test_holding_monetary_limitations_block(
 ) -> None:
     """An open or unsourced limitation that can move an amount blocks."""
     searched = _SEARCHED if status is LimitationStatus.UNSOURCED else ()
-    limitation = _limitation(monetary_impact=impact, status=status, searched=searched)
+    resolved_by = "decision" if status is LimitationStatus.RESOLVED else None
+    limitation = _limitation(
+        monetary_impact=impact,
+        status=status,
+        searched=searched,
+        resolved_by=resolved_by,
+    )
 
     assert limitation.blocks is blocks
 

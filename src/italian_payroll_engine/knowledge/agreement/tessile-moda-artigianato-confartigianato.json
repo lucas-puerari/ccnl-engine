@@ -120,7 +120,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (review of 2026-12-07): the four other sector tables are modelled from the page images, checked against the printed increases, and the levels a table lacks are rejected.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -166,7 +167,8 @@
             ]
           },
           "remediation": "Resolved (review of 2026-12-07): the administrative track, the chimica quadri allowance and the occhialeria quadri allowance are modelled; the category stays a fact of the worker.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -9885,7 +9887,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "6b9401b5cb9631212b8e7ce3170a03ec5b08ed0116ac9981dff2ea249e7e11d0",
+    "source_hash": "cc05a1cc1d7bf52aa1cde75b21fd32aad9ba4f1d14f30ccb70afe2d4dad6869a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

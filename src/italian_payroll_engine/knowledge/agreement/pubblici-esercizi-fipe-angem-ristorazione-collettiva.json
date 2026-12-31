@@ -117,7 +117,8 @@
             "trigger": "owed"
           },
           "remediation": "Resolved: parameters.health_funds fondo_est, read on 2026-11-05.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -4353,7 +4354,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.fipe.it/wp-content/uploads/2025/02/Tabelle-retributive-2024.pdf",
-    "source_hash": "7d273b894b7e9adbb3c200d499138ea9d1d8777e03f5294c27877d7fd42ee56b",
+    "source_hash": "977bb3467f4492b0747a67870c9ef1a27dd8466778b7d94118e257e20c30f4fa",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

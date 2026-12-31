@@ -228,7 +228,8 @@
         "limitation": {
           "variant": "terziario_tax_sector_unverified",
           "remediation": "Resolved: INPS classification manual read on 2026-11-14.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -6310,7 +6311,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf",
-    "source_hash": "d9025afb105c62ea34c9487015fc1189723c01f9129d046a9bdd7146a41460e2",
+    "source_hash": "3918408eaa5ef47085688d826c7286498a08c28376e82c82a3581180b2c57e1a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

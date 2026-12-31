@@ -4999,7 +4999,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: rol annual_hours tier of 108 hours for the sub-sector stabilimenti_balneari, read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -5050,7 +5051,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://intranet.federalberghi.it/pubblicazioni/CCNL%20Turismo/CCNL%20Turismo%205%20luglio%202024/ccnl%20turismo%20-%20ipotesi%20di%20accordo%205%20luglio%202024.pdf",
-    "source_hash": "c899d56823f781e35a4b03e7822ac7010a9acb9e5f6b5860354e1c37e94e26cf",
+    "source_hash": "f6c57e7fb4eb9bdef1a76e9e0169c763b07f8958c9e489baf74a400dc15e21b4",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },

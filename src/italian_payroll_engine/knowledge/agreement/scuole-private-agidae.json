@@ -82,7 +82,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-11-28): Art. 32 sets no CCNL amount, only the balance the worker accrued on 31/12/2005; that balance, and its restatement on a change of level (Art. 43), is a worker fact stated by Employment.individual_elements (IndividualElement, not absorbable, in the extra months and the TFR).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         },
         "provenance": {
           "status": "verified",
@@ -1778,7 +1779,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "source_hash": "111b03e9c80c3dfecd8ac00e507cc52ef8834c784d46437b372c0cad420dd44c",
+    "source_hash": "6d9479692baf4eb1d9f0c9982da4991743175953ed1984c5bbd292dc21e347ac",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

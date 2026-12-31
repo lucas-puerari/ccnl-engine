@@ -125,7 +125,8 @@
             "effective_until": "2026-06-01"
           },
           "remediation": "Resolved: art. 69 read on 2026-11-15, one table for every tranche.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       }
     ]
@@ -3277,7 +3278,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "366b74015cdbbe5587f5725cc405984d3c5479dc8f7c2ec0af27b40d52278977",
+    "source_hash": "2e60600ca88c9f36cc30ad65f144df3fff3e45beb92f442b6ba5d64fe29cda45",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -67,7 +67,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Eligible legacy-section injury holidays reach full actual daily pay. The coincident holiday quota is separate and uses the stated local patron day where covered.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -121,7 +122,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: EDR_2021 has absence_relevant false (renewal of 18 May 2021 read on 2026-11-15).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -143,7 +145,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: the sixth-day overtime is the saturday kind with its 50% band (2026-11-15).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -161,7 +164,8 @@
             "trigger": "owed"
           },
           "remediation": "Resolved: parameters.health_funds sanilog and ebilog, read on 2026-11-05.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -172,7 +176,8 @@
         "limitation": {
           "variant": "inps_employer_class_unconfirmed",
           "remediation": "Resolved: the employer states its INPS sector (EmployerProfile.inps_sector, industria or terziario by the CSC of its ATECO in the INPS manual); without it the run has a missing_fact inps_sector blocker. Tested in tests/integration/italian_payroll_engine/api/test_engine_modes.py.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -195,7 +200,8 @@
             "effective_from": "2025-01-01"
           },
           "remediation": "Resolved: Level.transition_apprentice_months 24 promotes the 6J apprentice on Apprentice.months_elapsed; the standard track covers 6J (2026-11-28).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -209,7 +215,8 @@
             "trigger": "path"
           },
           "remediation": "Resolved (2026-11-15): the supplementary hours without the earlier hours or the agreed annual hours have a missing_fact supplementary_hours_before or agreed_annual_hours (overtime_supplementary_share_unknown).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -9744,7 +9751,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-    "source_hash": "a56e2829e50484aaf5cc983c931985deb79637e6d2a6f5912b370e1c1164b95d",
+    "source_hash": "69fb17ffe72ce0b4a056154a21ccfaa46449126c9433590cbc70ff68e73df52d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

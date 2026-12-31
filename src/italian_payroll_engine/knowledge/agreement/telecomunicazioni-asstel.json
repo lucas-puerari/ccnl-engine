@@ -91,7 +91,8 @@
             ]
           },
           "remediation": "Resolved: art. 41 and capitolo D of the testo coordinato 2025 read on 2026-11-14.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -2321,7 +2322,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "8325625283abbf938addea8249ba68d033ac1191cd6fb17400aa114993d3ecb8",
+    "source_hash": "7a9579817a28318835d2941c6666f6ae3b45ee2c91b7dd0c30b0799e788a9f9f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

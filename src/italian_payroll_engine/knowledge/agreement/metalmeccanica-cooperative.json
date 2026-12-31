@@ -109,7 +109,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved on 2026-11-28: L. 88/1989 art. 49 (normattiva, sha256 085dc633f326ca01dd65909aef9dbfab34cbb63b14174ee747e2e083993746ea) and D.Lgs. 148/2015 art. 10 (sha256 d3e317cebf7dc4fa8a683b3b1182ca0dc9616d546e518e1991744be89a668f1b): the industria rates apply.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -2563,7 +2564,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://geps.it/rinnovo-ccnl-metalmeccanica-cooperative-2025-2028-10377/",
-    "source_hash": "ff6c104725596fd8900a9557616900417deee92f6e24bd1b9a331ba524fd6959",
+    "source_hash": "eb14dd107dfe6fff14b8b7ba1506b7639c2291b7adc745075617f3adc74de3c6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

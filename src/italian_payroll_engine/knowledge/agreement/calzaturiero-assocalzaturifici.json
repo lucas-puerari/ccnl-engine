@@ -71,7 +71,8 @@
         "limitation": {
           "variant": "seniority_secondary_source",
           "remediation": "Resolved: cadence and amounts read in art. 46 of the 2024 text on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -2063,7 +2064,7 @@
     "effective_from": "2024-08-01",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
-    "source_hash": "987c470f95c1853eca097fb3f2f0e70efdf46a53afa6c63a696d0161c93e4304",
+    "source_hash": "a96a96d110f240b642be3c8492866278c2b32413868824baaec695ea12a65776",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

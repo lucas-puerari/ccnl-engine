@@ -98,7 +98,8 @@
             "effective_from": "2023-01-01"
           },
           "remediation": "Resolved: art. 45 read on 2026-11-15; the qualifying days are a caller fact (meal_benefit_days).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -114,7 +115,8 @@
             ]
           },
           "remediation": "Resolved: 85% and 90% over 24 months, art. 32 of the 2022 text, read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -132,7 +134,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: art. 68 and 79 read on 2026-11-28; the pay base is the INPS one the 80% raises, adoption and foster care are counted from entered_family_on, the administrative hours are shares of the daily hours, and the earlier topped-up days are a caller fact.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -4438,7 +4441,7 @@
     "effective_from": "2025-12-09",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
-    "source_hash": "1b93a8385beea8622abe620a0765f0b6398615d0251095cc2e814a0ac2f9b63e",
+    "source_hash": "9c87ccaaac05f07671c7aa55fc75d588521073c69dcffb4fb45889a95b82b864",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

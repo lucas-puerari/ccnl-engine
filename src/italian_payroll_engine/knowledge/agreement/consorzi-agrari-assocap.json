@@ -98,7 +98,8 @@
         "limitation": {
           "variant": "filcoop_health_fund_missing",
           "remediation": "Resolved: FILCOOP SANITARIO of art. 37, read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -2705,7 +2706,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "4301b0a6824ac82bddcef7338a79d35d4696b7321d6da76d0d8ccdb85a070af0",
+    "source_hash": "35095458e9cf45582dff2ab9ae211074f2003f61497fbf6e754521ae073e4273",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

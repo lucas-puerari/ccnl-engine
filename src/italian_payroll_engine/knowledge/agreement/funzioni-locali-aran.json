@@ -1339,7 +1339,8 @@
             "effective_from": "2025-01-01"
           },
           "remediation": "Resolved: the definitive CCNL 2025-2027, read on 2026-11-07.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -1362,7 +1363,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "57e4b1ff89a3bcf68a4c08914b0815c9dda29302c014d9cf9222f1821f0ff6df",
+    "source_hash": "481e29532ab738e96c7e4c26c09d96a119b1b48000142689fde303265a597f4a",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

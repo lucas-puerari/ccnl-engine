@@ -109,7 +109,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: day-exact 365-day lookback (window_days), read on 2026-11-10.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -136,7 +137,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved on 2026-11-28: work_rules.intermittent_availability, paid by IntermittentAvailabilityEvent.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -154,7 +156,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: rol entry_ramp of art. 91 c.4 for the contratto di reimpiego (Permanent.entry_pay), read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -180,7 +183,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved on 2026-11-28: 4 October is covered from 2026 and a Sunday holiday is topped up to one daily quota (work_rules.insured_absence.maternity.holiday), as decided on 2026-11-17.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -4214,7 +4218,7 @@
     "effective_from": "2024-02-16",
     "effective_until": null,
     "source": "https://confprofessioni.eu/wp-content/uploads/2025/11/CCNL-Studi-2024-integrale-definitivo.pdf",
-    "source_hash": "fcd73e9da5053fcf7110df71be22e8af7dbddc77a3f9ddb720419202bb52e559",
+    "source_hash": "3627d5990150dc349a38ca6ce11f40d39bb2aff485ecb62979f1a10decafc1ad",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

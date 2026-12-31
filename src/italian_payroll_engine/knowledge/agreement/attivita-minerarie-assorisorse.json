@@ -76,7 +76,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: 13 months, art. 11 (operai) and art. 8 (impiegati) of the 2000 text, no national fourteenth in the renewals; read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -87,7 +88,8 @@
         "limitation": {
           "variant": "ocr_salary_values",
           "remediation": "Resolved: the 36 minimi were checked on the page image of Art. 17 (review 2026-10-17-ai-minimi); level 8 at 1-1-2022 was corrected to 1.557,23.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -3416,7 +3418,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
-    "source_hash": "40a131296c59ccc36eb5fbf9d55e1bf52e592c11c3fa90f4013551305635298a",
+    "source_hash": "596cbc79ca4762037b7d46333b38f818334d537049dfd452fcd6299e8d3099de",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
