@@ -237,14 +237,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Festività del 4 novembre | Art. 20 | non ancora calcolata |
     | Lavoro domenicale | Art. 27, PDF p. 18 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 25 clausole, 1 calcolata"
+??? note "Ferie, permessi e congedi: 25 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedi familiari e formativi | Art. 33 | non ancora calcolata |
     | Congedo per vittime di violenza (2 clausole) | Art. 33 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
     | Ferie | Art. 124 | non ancora calcolata |
-    | Ferie | Art. 32 | calcolata, lettura da confermare |
-    | Ferie (2 clausole) | Art. 32 | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 32 | calcolata, lettura da confermare |
+    | Ferie | Art. 32 | non ancora calcolata |
     | Ferie | Art. 49 | non ancora calcolata |
     | Permessi RLS (2 clausole) | Art. 8.2.1 | non ancora calcolata |
     | Permessi RLS | Art. 8.2.1 [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |

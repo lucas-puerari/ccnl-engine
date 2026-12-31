@@ -68,7 +68,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 15 clausole, 5 calcolate"
+??? note "Paga base: 15 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo della retribuzione | Art. 9 E | non ancora calcolata |
@@ -82,7 +82,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 44 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 78; Art. 44 | calcolata |
     | Retribuzione a cottimo | Art. 82 b | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 82 d | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 82 d | calcolata, lettura da confermare |
     | Retribuzione durante la sospensione | Art. 102 | non ancora calcolata |
     | Retribuzione durante la sospensione | Art. 92 | non ancora calcolata |
 
@@ -242,11 +242,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 74 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 74; Allegato n. 1 legge 297/1982 art. 1 | non ancora calcolata |
 
-??? note "Altro: 3 clausole, 0 calcolate"
+??? note "Altro: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Lavoro a domicilio (2 clausole) | Art. 77 e | non ancora calcolata |
-    | Lavoro a domicilio | Art. 77 f | non ancora calcolata |
+    | Lavoro a domicilio | Art. 77 f | calcolata, lettura da confermare |
 
 ## Limiti chiusi
 

@@ -93,7 +93,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 56 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | 72.740 | 2024 | ✅ | — | 28 / 47 / 0 / 0 | 4 su 77 | 📝 |
 | 57 | I320 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | trasporto | 71.518 | 2025 | ✅ | — | 59 / 28 / 0 / 0 | 13 su 152 | 📝 |
 | 58 | F018 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | Edilizia | 69.707 | 2025 | ✅ | — | 95 / 17 / 0 / 0 | 126 su 126 | 🤖 |
-| 59 | G011 | [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | grafica-editoria | 65.528 | 2023 | ✅ | termination_notice | 11 / 113 / 0 / 0 | 22 su 167 | 📝 |
+| 59 | G011 | [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | grafica-editoria | 65.528 | 2023 | ✅ | termination_notice | 11 / 114 / 0 / 0 | 22 su 167 | 📝 |
 | 60 | H012 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | Terziario distribuzione e servizi | 65.227 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 129 / 7 / 0 / 0 | 256 su 256 | 🤖 |
 | 61 | T231 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | istruzione privata laica | 63.999 | 2024 | ✅ | — | 46 / 66 / 0 / 0 | 26 su 131 | 📝 |
 | 62 | K051 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | industria | 60.735 | 2025 | ✅ | — | 123 / 1 / 0 / 0 | 12 su 246 | 📝 |
@@ -108,7 +108,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 71 | B018 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | chimica | 50.006 | 2026 | ⚠️ | base_salary | 89 / 4 / 0 / 0 | 94 su 94 | 🤖 |
 | 72 | I810 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | trasporto aereo | 46.026 | 2025 | ✅ | — | 67 / 39 / 0 / 0 | 15 su 104 | 📝 |
 | 73 | E023 | [CCNL Panificazione e Settori Affini — Industria (Assipan/Fiesa)](panificazione-assipan.md) | alimentare | 43.149 | 2025 | ✅ | — | 39 / 16 / 0 / 0 | 8 su 72 | 📝 |
-| 74 | D121 | [CCNL per i lavoratori addetti all'industria delle calzature](calzaturiero-assocalzaturifici.md) | industria | 42.620 | 2024 | ✅ | termination_notice | 53 / 2 / 0 / 0 | 21 su 137 | 📝 |
+| 74 | D121 | [CCNL per i lavoratori addetti all'industria delle calzature](calzaturiero-assocalzaturifici.md) | industria | 42.620 | 2024 | ✅ | termination_notice | 53 / 3 / 0 / 0 | 21 su 137 | 📝 |
 | 75 | T271 | [CCNL Scuole Materne — FISM](scuole-materne-fism.md) | istruzione privata cattolica per l'infanzia | 39.233 | 2026 | ✅ | — | 106 / 1 / 0 / 0 | 112 su 112 | 🤖 |
 | 76 | H401 | [CCNL Dipendenti da Proprietari di Fabbricati (Confedilizia)](portieri-fabbricati-confedilizia.md) | portieri e custodi di condominio | 38.063 | 2025 | ✅ | — | 129 / 3 / 0 / 0 | 93 su 93 | 🤖 |
 | 77 | J271 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | credito | 36.344 | 2024 | ✅ | — | 43 / 9 / 0 / 0 | 20 su 128 | 📝 |
