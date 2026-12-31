@@ -59,7 +59,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | Ambito | native | caller_supplied | partial | unsupported |
 |---|---:|---:|---:|---:|
 | core | 34 | 0 | 0 | 0 |
-| scenario | 28 | 11 | 0 | 0 |
+| scenario | 29 | 11 | 0 | 0 |
 | outside_input | 0 | 0 | 0 | 0 |
 
 | Funzione | Descrizione | Ambito | Livello | Attuazione | Quando si applica | Gestore | Dati | Varianti | Etichetta | Regole (v / d / a / m) |
@@ -76,6 +76,7 @@ incluse: calcola con le formule del motore o gli importi dichiarati.
 | `paternity_leave` | Congedo di paternità obbligatorio: indennità INPS al 100% anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `gender_violence_leave` | Congedo delle donne vittime di violenza di genere (art. 24 D.Lgs. 80/2015): indennità INPS al 100% anticipata dal datore, giornaliera o oraria, e giorni aggiunti dal CCNL a carico del datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `military_recall` | Richiamo alle armi (L. 653/1940; CCNL): giorni trattenuti e tenuti nella base del TFR, ferie e mensilità aggiuntive sospese, indennità INPS anticipata dal datore alle categorie che l'INPS non paga direttamente | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
+| `wage_support` | Ordinary bilateral fund allowance advanced for certified unworked hours, with dated ceilings and a general wage-guarantee floor. | scenario | work_rules | native | event | event | nessuno | ordinary_fund_allowance | attuato | nessuna regola inclusa |
 | `weather_stop` | Sosta per cause meteorologiche in cantiere: integrazione salariale ordinaria anticipata dal datore (D.Lgs. 148/2015) e differenza a carico dell'impresa per le ore di permanenza in cantiere (CCNL edilizia artt. 8-9) | scenario | work_rules | native | event | event | nessuno | inps_indemnity, ccnl_top_up | attuato | 0 / 2 / 0 / 0 |
 | `parental_leave` | Congedo parentale: indennità INPS al 30% o all'80% anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
 | `disability_permits` | Permessi L. 104/1992: indennità INPS pari all'intera retribuzione dei giorni, anticipata dal datore | scenario | work_rules | native | event | event | nessuno | inps_indemnity | attuato | 0 / 1 / 0 / 0 |
