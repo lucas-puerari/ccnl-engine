@@ -1003,7 +1003,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/formazione-professionale",
       "ruleset_version": "2026.1",
-      "source_hash": "1bc588b77e84d4a72eeed0c2f5f12e5e8e6f290030510b97374077ef09dcb276",
+      "source_hash": "576c041729540cf1a6d8bf3afcf599495cad267dc52ebd7a6219076f4186b5b4",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/formazione-professionale.json.gz"
@@ -3578,7 +3578,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "e6af6c8067ce14bba37cac45fac505a025b942bfef9cf93d8447d94da27267fd",
+      "source_hash": "a15034100055e4c4117d590ba2814bef726f4d613db41eec7676bff14dd3638e",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/formazione-professionale.json.gz",
