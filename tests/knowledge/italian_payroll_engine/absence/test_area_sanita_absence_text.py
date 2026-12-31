@@ -69,30 +69,37 @@ def test_an_absence_takes_off_the_whole_pay(
     assert item.amount == Decimal(off)
 
 
-@pytest.mark.census(_SANITARIA)
+@pytest.mark.census(_SANITARIA, _MEDICA)
 @pytest.mark.parametrize(
-    ("last", "deduction", "waiting", "top_up"),
+    ("ccnl", "last", "deduction", "waiting", "top_up"),
     [
-        (2, "0", "0", "0"),
-        (3, "154.21", "154.21", "0"),
-        (5, "462.61", "462.61", "0"),
-        (6, "616.81", "462.61", "48.41"),
+        (_SANITARIA, 2, "0", "0", "0"),
+        (_SANITARIA, 3, "154.21", "154.21", "0"),
+        (_SANITARIA, 5, "462.61", "462.61", "0"),
+        (_SANITARIA, 6, "616.81", "462.61", "48.41"),
+        (_MEDICA, 2, "0", "0", "0"),
+        (_MEDICA, 3, "215.65", "215.65", "0"),
+        (_MEDICA, 5, "646.92", "646.92", "0"),
+        (_MEDICA, 6, "862.54", "646.92", "67.70"),
     ],
 )
 def test_health_manager_injury(
-    last: int, deduction: str, waiting: str, top_up: str
+    ccnl: str, last: int, deduction: str, waiting: str, top_up: str
 ) -> None:
     """Art. 40, PDF p. 69; Art. 59, pp. 95-96: round the 1/26 per item.
 
     Day one: 3846.60/26 + 124.19/26 + 38.47/26 gives 147.95 + 4.78 + 1.48.
     On March 6 INAIL is 4009.26/156 x 38/6 x 13/12 x 60% = 105.80
     after rounding; the fourth day quota is 616.81 - 462.61 = 154.20.
-    The engine rounds the unrounded target minus INAIL to 48.41.
+    The engine rounds the fourth day separately for the 48.41 top-up.
+    Medical: the items 3846.60, 728.15, 993.33 and 38.47 over 26 give
+    147.95 + 28.01 + 38.21 + 1.48. On day four the insurer pays 5606.55/156
+    x 38/6 x 13/12 x 60% = 147.95; 215.65 - 147.95 gives 67.70.
     """
     hours = WeeklyHours(Decimal(38))
     result = commercio_run(
         WorkInjuryEvent(_DAY, date(2026, 3, last)),
-        ccnl_id=_SANITARIA,
+        ccnl_id=ccnl,
         level_code="DIRIGENTE",
         category=WorkerCategory.DIRIGENTE,
         weekly_hours=hours,
@@ -108,10 +115,11 @@ def test_health_manager_injury(
     assert items.get("intg", Decimal(0)) == Decimal(top_up)
 
 
-@pytest.mark.census(_SANITARIA)
-def test_health_manager_injury_outer_cap() -> None:
+@pytest.mark.census(_SANITARIA, _MEDICA)
+@pytest.mark.parametrize("ccnl", [_SANITARIA, _MEDICA])
+def test_health_manager_injury_outer_cap(ccnl: str) -> None:
     """Art. 40 c. 1: the additional 18 months are the outer limit."""
-    insured = load_ccnl(_SANITARIA).work_rules.insured_absence
+    insured = load_ccnl(ccnl).work_rules.insured_absence
     assert insured is not None
     assert insured.injury is not None
     full, stopped = insured.injury.integration_bands

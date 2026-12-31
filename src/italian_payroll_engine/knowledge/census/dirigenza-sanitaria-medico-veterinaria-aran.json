@@ -1768,11 +1768,11 @@
         "section": "Art. 40 c. 1"
       },
       "discriminant": "full_pay",
-      "rule": "No executable bundle field for Art. 40 c. 1 (workplace_injury_full_pay); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
-      "calculation": "src/italian_payroll_engine: workplace_injury",
+      "rule": "Art. 40 c. 1, PDF p. 69: work_rules.insured_absence.injury pays full fixed items in the waiting days and tops up ordinary INAIL after them, with a 36-month outside cap.",
+      "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model Art. 40 c. 1 (workplace_injury_full_pay) with 'al dirigente spetta la retribuzione di cui di cui all’art. 59, comma', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "The fixed-pay cases are covered by test_area_sanita_absence_text.py. Model the distinct injury protection clock and granted grave-case extension at month 18, Art. 59(2)(c) result pay and legacy service cause. A day without an extension after month 18 has up to EUR 215.65 at stake before the insurer offset on EUR 5,606.55 monthly pay, plus any eligible result pay."
     }
   ]
 }
