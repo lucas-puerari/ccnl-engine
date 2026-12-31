@@ -389,6 +389,27 @@
           "The half pay of the second six months topped up INPS: it is owed on the days INPS does not pay.",
           "The sha256 of the renewal of 2021 in the review of 31 October 2026 was not that of the decoded PDF: corrected."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day-hour",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause used to withhold an unpaid day, read on the page text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+            "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d"
+          }
+        ],
+        "findings": [
+          "Art. 99 of the consolidated text of 30 November 2016: for all workers, contractual effects included, the hourly amount is the monthly one over 173. The renewal of 28 July 2021 lists art. 99 among the articles replaced by a common one, whose text prints no divisor: keeping 173, and charging the hours missed, is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3404,7 +3425,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
-    "source_hash": "7eadc6ba6a14d27c4a36be65bd3cf28fdc389a9f7459d1e4c4c6d07969c48de1",
+    "source_hash": "e7161d46097e7e196e7114bcc4a8e68f6f722749a7dd3d4a5b9e8dfdd7c2570f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3964,25 +3985,30 @@
           "method": "hours",
           "divisor": 173,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
-                "document_id": "carta-cartone-assocarta-ipsoa-2021",
-                "title": "Carta, aziende industriali, CCNL 28 July 2021 (IPSOA text)",
-                "kind": "altro",
-                "url": "https://tuttolavoro.ipsoa.it/index.php"
+                "document_id": "cnel-80715",
+                "title": "CCNL carta e cartotecnica, testo definitivo 30 novembre 2016",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/80715",
+                "sha256": "26172a507581fa62ad2904c3c37a972dae09039abc316430625c309855152a9d",
+                "published_on": "2016-11-30"
               },
               "section": "Art. 99",
-              "page": "92",
-              "quote": "Agli effetti contrattuali, previdenziali e fiscali, la conversione degli importi da mensili a orari verrà determinata, per tutti i lavoratori, dividendo gli importi mensili stessi per 173."
+              "page": "137",
+              "quote": "la conversione degli importi da\nmensili a orari verrà determinata, per tutti i lavoratori, dividendo gli importi mensili\nstessi per 173."
             },
             "extraction": {
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T08:15:35+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T18:52:51+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day-hour"
             },
-            "transformation": "General monthly-to-hourly conversion for all workers."
+            "transformation": "General monthly-to-hourly conversion for all workers. The renewal of 28 July 2021 lists art. 99 among the articles replaced by a common one, whose new text prints no divisor: keeping 173 is our reading. The text sets no separate amount for a missed day: charging the hours missed at this hourly pay is our reading."
           }
         }
       ]

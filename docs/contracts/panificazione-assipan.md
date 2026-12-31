@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 26 febbraio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 10 su 72 |
-| **Ultimo controllo** | 23 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -160,10 +160,10 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Enti bilaterali (2 clausole) | Art. 4 ter | non ancora calcolata |
     | Previdenza complementare (2 clausole) | Art. 4 quinquies | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenuta per assenza | Art. 50 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 50 | calcolata, lettura da confermare |
     | Trattenute sindacali | Art. 18 | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 8 clausole, 3 calcolate"

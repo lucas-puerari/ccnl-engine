@@ -381,6 +381,27 @@
           "Overtime on a Sunday was 30%, and on the rest day 55%: 75% for bread, 55% for the other products.",
           "Overtime on a holiday at night had no rate and was refused: 55%."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day-hour",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause used to withhold an unpaid day, read on the page text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+            "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+          }
+        ],
+        "findings": [
+          "The common part (p. 34) calls 173 the hourly divisor of the agreement, and art. 31 bis (p. 51) uses it too; art. 50 (p. 63) states it for artisan bakeries, art. 50 bis prints none. The text sets no separate amount for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2335,7 +2356,7 @@
     "effective_from": "2023-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.assipan.it/contratto-collettivo-nazionale-lavoro/",
-    "source_hash": "e11792c1ebca06ba34617c89aeade0f562d028a3e1a96ed3160d01fb92553616",
+    "source_hash": "ea5924844eb5db3bb5f94553ad889cf3e383f175c5b74199a91fde85d0da9ebc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2764,7 +2785,39 @@
           "quote": "La quota oraria si ricava dividendo le retribuzioni per 173."
         },
         "transformation": "Monthly pay divided by 173 is the artisan hourly share, not authority for an industrial or whole-day deduction. Keep the existing derived daily comparator; no posting authorized."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": "173",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-panificazione-2025.pdf",
+                "title": "Art. 52",
+                "kind": "associazione",
+                "url": "https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf",
+                "sha256": "8533abbd8719e1de2e7f3fa2f228ebe44e62154d27b2e9a3120bd47ab31e1abf"
+              },
+              "page": "34",
+              "section": "On-call work, with art. 50",
+              "quote": "Per la determinazione delle quote orarie si assume come divisore orario 173, previsto dall'art. 50 del presente\ncontratto."
+            },
+            "transformation": "The common part refers to 173 as the hourly divisor of the whole agreement, so it is used for industrial bakeries too, whose pay article 50 bis prints no divisor. The text sets no separate amount for a missed day: charging the hours missed at this hourly pay is our reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-sonnet-5-6",
+              "extraction_timestamp": "2026-12-31T18:52:51+01:00",
+              "effective_from": "2025-02-26",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T18:52:51+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day-hour"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",

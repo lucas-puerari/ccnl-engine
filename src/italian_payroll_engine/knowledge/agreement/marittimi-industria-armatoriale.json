@@ -471,6 +471,27 @@
           "The Sunday and holiday bands named the levels 1 to 6, which the file calls I to VI: no level matched and every such event was refused. They now pay the 50% of the hourly quota of c. 11.",
           "Overtime on a Sunday took the weekday 30%: c. 6 counts Sunday work as festive, 50%, and 60% at night."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day-hour",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause used to withhold an unpaid day, read on the page text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+            "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+          }
+        ],
+        "findings": [
+          "Art. 10 paragraph 8, shore staff: hourly pay is the monthly pay over 173, written for overtime. The divisor 26 appears only for holidays and leave not taken. The text sets no separate amount for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2988,7 +3009,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
-    "source_hash": "cbb6918fe050dc6a8148a02c669fae35cf307013228f2a9a5ae123e0129c0f16",
+    "source_hash": "df762458baedfea38779d68d6cab08b87fba593261ac69bfd729299435dcabd8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3695,7 +3716,39 @@
           "verification_status": "unverified",
           "effective_from": "2024-07-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": "173",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "15-sezione-personale-di-terra.pdf",
+                "title": "Art. 17, comma 2",
+                "kind": "associazione",
+                "url": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
+                "sha256": "747f2eb3af9ec92581cd21f2dfe746554ef4336495cc1738d23579c284088cc3"
+              },
+              "page": "12",
+              "section": "Art. 10, paragraph 8",
+              "quote": "per la determinazione della retribuzione oraria, si divide la retribuzione\nmensile per 173."
+            },
+            "transformation": "Shore staff. The hourly pay is defined for overtime on a week of 40 hours; the 26 of the same text is for holidays and leave not taken. The text sets no separate amount for a missed day: charging the hours missed at this hourly pay is our reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-sonnet-5-6",
+              "extraction_timestamp": "2026-12-31T18:52:51+01:00",
+              "effective_from": "2024-07-01",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T18:52:51+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day-hour"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",

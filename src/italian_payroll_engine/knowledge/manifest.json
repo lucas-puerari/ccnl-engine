@@ -354,7 +354,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/carta-cartone-assocarta",
       "ruleset_version": "2026.2",
-      "source_hash": "7eadc6ba6a14d27c4a36be65bd3cf28fdc389a9f7459d1e4c4c6d07969c48de1",
+      "source_hash": "e7161d46097e7e196e7114bcc4a8e68f6f722749a7dd3d4a5b9e8dfdd7c2570f",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/carta-cartone-assocarta.json.gz"
@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "8589d9a4e7ce62fe31e6fc29cc1f637e3893e77ac42cc19548f1d9c634c39862",
+      "source_hash": "d6b9df13ced49eba6f58fa053e4c9635438b17fdd67066ac79aa15123f35ec52",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -1275,7 +1275,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/laterizi-industria-f021",
       "ruleset_version": "2026.2",
-      "source_hash": "939b2055b35865f7adbd92115eb539c0fd9e19b55444517a886e055b545440f1",
+      "source_hash": "54ee55223a96ec11c907706943a22339f34ba94b6d3cccd90ff0bbba3c643f7c",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/laterizi-industria-f021.json.gz"
@@ -1428,7 +1428,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/marittimi-industria-armatoriale",
       "ruleset_version": "2026.2",
-      "source_hash": "cbb6918fe050dc6a8148a02c669fae35cf307013228f2a9a5ae123e0129c0f16",
+      "source_hash": "df762458baedfea38779d68d6cab08b87fba593261ac69bfd729299435dcabd8",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/marittimi-industria-armatoriale.json.gz"
@@ -1666,7 +1666,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "17c7da19b4dbdf314db1efadb0d666061849f0a80f87b8c9fd2644e746d48862",
+      "source_hash": "801d0d4f3f48f21a66237b4b5c74c277fdb759b1561f8f34faeb79ff64d121a5",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -1717,7 +1717,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/panificazione-assipan",
       "ruleset_version": "2026.2",
-      "source_hash": "e11792c1ebca06ba34617c89aeade0f562d028a3e1a96ed3160d01fb92553616",
+      "source_hash": "ea5924844eb5db3bb5f94553ad889cf3e383f175c5b74199a91fde85d0da9ebc",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/panificazione-assipan.json.gz"
@@ -3898,7 +3898,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b5d9387bea738c83cbfa0ac2772e7bc41baf35aec15836c06e4bdf2db6551a6e",
+      "source_hash": "524d928eb1098667ddac079e62adf116529c5e0a09c0698b57c1370983e42569",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/laterizi-industria-f021.json.gz",
@@ -4418,7 +4418,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "fa003c761a19679f7db9880892e781c780734841fb3a749c5d75e93d74bf0077",
+      "source_hash": "1cec2f7167626b7e2a224ce5a713baa3d56032d9f0a12b652f971cbe5725295e",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/panificazione-assipan.json.gz",

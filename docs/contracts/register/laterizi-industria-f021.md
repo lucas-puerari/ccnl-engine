@@ -82,6 +82,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -209,6 +210,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
 
     - art. 23: the hour is the month divided by 174 for all contract purposes. Art. 78, for the operai, has its own coefficient and stays apart.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause used to withhold an unpaid day, read on the page text.
+
+    - Art. 78 b), operai: the hours missed without right to pay are multiplied by 174 over the contractual hours of the month, counted as if there were no absences. With the hourly pay of art. 23 the 174 cancels: monthly pay times hours missed over the hours of the month.
 
 ## Minimi con descrizione
 

@@ -415,12 +415,16 @@ def test_one_day_on_a_round_base(
     assert resolve_absence(event, terms).amount == Decimal(new)
 
 
-def test_a_clause_without_its_original_text_is_not_used() -> None:
-    """Carta art. 99 was read in a reproduction: the day stays unpriced."""
+def test_a_clause_read_only_once_is_not_used() -> None:
+    """The day stays unpriced until a second model reads the clause."""
     work = load_ccnl("carta-cartone-assocarta").work_rules
     assert work is not None
     rules = work.absence_rules
     assert rules is not None
-    assert rules.unpaid_day
+    (clause,) = rules.unpaid_day
     event = AbsenceEvent(_DAY, Decimal(8), working_days=1)
+    assert unpaid_day(event, rules, frozenset()) == clause
+    once = clause.provenance.model_copy(update={"status": ProvenanceStatus.DERIVED})
+    unread = clause.model_copy(update={"provenance": once})
+    rules = rules.model_copy(update={"unpaid_day": (unread,)})
     assert unpaid_day(event, rules, frozenset()) is None

@@ -51,7 +51,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-12-12 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-09-01 |
 
 ## Storia dei controlli
@@ -75,6 +75,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -166,6 +167,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** The working week and the hourly divisor, PDF pages 25 and 31, on the page images.
 
     - The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause used to withhold an unpaid day, read on the page text.
+
+    - Art. 15: hourly pay is the monthly pay over the average hours due in a month, written for overtime. The divisor 26 appears only for Sunday holidays and leave left at the end. The text sets no separate amount for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

@@ -11,7 +11,6 @@ import pytest
 from italian_payroll_engine import Employment
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, PieceworkEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import Permanent
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
@@ -35,13 +34,15 @@ def _run(event: AbsenceEvent | PieceworkEvent | WorkInjuryEvent) -> PeriodResult
     return regular_period(employment=_WORKER, month=3, events=(event,))
 
 
-def test_ordinary_hour_and_unverified_day() -> None:
-    """Derived rule: 2077.70 / 174 = 11.94 hourly; whole-day posting stays gated."""
+def test_ordinary_hour_and_unpaid_day() -> None:
+    """2,077.70 / 174 = 11.94 an hour; the day of art. 78: 2,088.03 x 8 / 176."""
     assert _run(AbsenceEvent(_DAY, Decimal(1))).unpaid_absence_deduction == Decimal(
         "11.94"
     )
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        _run(AbsenceEvent(_DAY, Decimal(8), working_days=1))
+    day = AbsenceEvent(
+        _DAY, Decimal(8), working_days=1, contract_month_hours=Decimal(176)
+    )
+    assert _run(day).unpaid_absence_deduction == Decimal("94.91")
 
 
 def test_piecework_minimum() -> None:

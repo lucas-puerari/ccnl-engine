@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-05-21 |
-| **Ultimo controllo** | 2026-12-16 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-01-01 |
 
 ## Storia dei controlli
@@ -71,6 +71,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-10 | claude-opus-5-5 (ai) | corrected |
 | 2026-12-10 | gpt-6-sol (ai) | corrected |
 | 2026-12-16 | claude-opus-5-5 (ai) | confirmed |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-31: claude-opus-5-5"
     **Ambito:** The sick pay and the comporto of the CCNL (work_rules.sickness_rules), read on the signed text.
@@ -147,6 +148,11 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - Art. 115 (PDF pp. 106-107): the three ladders by area and function; norma transitoria of two further months for 10 to 20 years of service on 31 July 1994.
     - Art. 109 (PDF p. 104): 'rispettando i termini di preavviso di cui al successivo art. 115, ridotti a metà'.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause used to withhold an unpaid day, read on the page text.
+
+    - Art. 80 defines the hourly value of the monthly pay as the pay over the ordinary hours due in the month; the average month of 38 weekly hours is the reading already used for overtime. The text sets no separate amount for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

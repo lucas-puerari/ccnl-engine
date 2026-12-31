@@ -473,6 +473,27 @@
           "work_rules.notice",
           "coverage.notes"
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day-hour",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause used to withhold an unpaid day, read on the page text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          }
+        ],
+        "findings": [
+          "Art. 80 defines the hourly value of the monthly pay as the pay over the ordinary hours due in the month; the average month of 38 weekly hours is the reading already used for overtime. The text sets no separate amount for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5374,7 +5395,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
-    "source_hash": "8589d9a4e7ce62fe31e6fc29cc1f637e3893e77ac42cc19548f1d9c634c39862",
+    "source_hash": "d6b9df13ced49eba6f58fa053e4c9635438b17fdd67066ac79aa15123f35ec52",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5843,7 +5864,39 @@
           "verification_status": "unverified",
           "effective_from": "2025-01-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": "164.67",
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "flai-ccnl-2026.pdf",
+                "title": "Art. 76 - Retribuzione annua",
+                "kind": "associazione",
+                "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+                "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+              },
+              "page": "84",
+              "section": "Art. 80",
+              "quote": "Il valore orario della retribuzione si ottiene dividendo l’importo della\nretribuzione mensile per il numero effettivo di ore ordinarie di lavoro che\nil dipendente è tenuto ad eseguire mensilmente."
+            },
+            "transformation": "The clause defines the hourly value of the monthly pay in the article on overtime. The hours of an average month of 38 hours a week, 164.67, are those already used for overtime. The text sets no separate amount for a missed day: charging the hours missed at this hourly pay is our reading.",
+            "extraction": {
+              "method": "ai",
+              "model": "claude-sonnet-5-6",
+              "extraction_timestamp": "2026-12-31T18:52:51+01:00",
+              "effective_from": "2025-05-21",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T18:52:51+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day-hour"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
