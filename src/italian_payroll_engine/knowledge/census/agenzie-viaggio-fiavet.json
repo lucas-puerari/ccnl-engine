@@ -1471,11 +1471,13 @@
         "section": "Allegato accordo telelavoro art. 6"
       },
       "discriminant": "regular telework actual communication costs",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: telework_expenses",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement reimbursement for actual telework communications costs subject to agreement; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.documented_refunds.telework_communication",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_refunds_text.py::test_approved_receipts_are_repaid_in_full_without_a_daily_cap[telework]"
+      ],
+      "remediation": "Repay approved direct communication costs of regular telework; use the actual work-related portion agreed with the employer."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -1781,11 +1783,13 @@
         "section": "Articolo 184 comma 2"
       },
       "discriminant": "mission_expenses",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support documented travel, necessary board and lodging, and authorized, proven mission costs as refunds separate from the diaria."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.documented_refunds.mission_expenses",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_refunds_text.py::test_approved_receipts_are_repaid_in_full_without_a_daily_cap[mission]"
+      ],
+      "remediation": "Repay actual fares, necessary board and lodging, and authorized proven incidentals separately from the diaria."
     },
     {
       "id": "travel_reimbursement_probation_out_of_province",
@@ -1796,11 +1800,13 @@
         "section": "Articolo 105 comma 8"
       },
       "discriminant": "probation_out_of_province",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement reimburse round-trip travel for out-of-province dismissal during probation; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.documented_refunds.probation_out_of_province",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_refunds_text.py::test_approved_receipts_are_repaid_in_full_without_a_daily_cap[probation]"
+      ],
+      "remediation": "Repay both legs to the place of origin when the worker was hired outside the province and dismissed in or at the end of probation."
     },
     {
       "id": "travel_reimbursement_recalled_from_leave",
@@ -1811,11 +1817,13 @@
         "section": "Articolo 125 comma 13"
       },
       "discriminant": "recalled_from_leave",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Price actual documented early return and any second trip back to the holiday location separately from vacation pay."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.documented_refunds.recalled_from_leave",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_refunds_text.py::test_approved_receipts_are_repaid_in_full_without_a_daily_cap[recall]"
+      ],
+      "remediation": "Repay the cost of the early return from annual leave and the second trip back to the holiday location when taken."
     },
     {
       "id": "travel_reimbursement_transfer_return",
@@ -1826,11 +1834,13 @@
         "section": "Articolo 186"
       },
       "discriminant": "transfer_return",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Provide a separate documented return-cost refund when a dismissed transferee returns within six months, or later in force majeure."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.documented_refunds.transfer_return",
+      "calculation": "travel_allowance",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_refunds_text.py::test_approved_receipts_are_repaid_in_full_without_a_daily_cap[transfer]"
+      ],
+      "remediation": "Repay the transferee and family’s return costs after dismissal within six months, or later when force majeure prevented the return."
     },
     {
       "id": "union_contributions_covelco",

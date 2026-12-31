@@ -5463,7 +5463,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "a18d35b4810cafc5fa7dd3501ae8b2b230f2fb154b8146ea9f1c8b63d03b750b",
+    "source_hash": "7c6ea8aa6bdc65e24dc57f67cb6d78f3d879a0af240d6cc4649963319efe3ccc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -6988,6 +6988,123 @@
         "alone": "0.5",
         "family": "1",
         "superminimi": true
+      },
+      "documented_refunds": {
+        "mission_expenses": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "71",
+            "section": "Articolo 184 comma 2",
+            "quote": "il rimborso delle spese di viaggio effettivamente sostenute"
+          },
+          "transformation": "Repay actual fares, necessary board and lodging, and authorized proven incidentals separately from the diaria. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        },
+        "probation_out_of_province": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "45",
+            "section": "Articolo 105 comma 8",
+            "quote": "il datore di lavoro dovrà rimborsare l'importo del viaggio di andata e ritorno"
+          },
+          "transformation": "Repay both legs to the place of origin when the worker was hired outside the province and dismissed in or at the end of probation. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        },
+        "recalled_from_leave": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "51",
+            "section": "Articolo 125 comma 13",
+            "quote": "al rimborso delle spese sostenute sia per l'anticipato rientro"
+          },
+          "transformation": "Repay the cost of the early return from annual leave and the second trip back to the holiday location when taken. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        },
+        "transfer_return": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "72",
+            "section": "Articolo 186",
+            "quote": "al rimborso delle spese per il ritorno suo e della sua famiglia nel luogo di provenienza"
+          },
+          "transformation": "Repay the transferee and family’s return costs after dismissal within six months, or later when force majeure prevented the return. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        },
+        "telework_communication": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "89",
+            "section": "Allegato accordo interconfederale telelavoro, art. 6",
+            "quote": "il datore di lavoro provvede alla compensazione o copertura dei costi direttamente derivanti dal lavoro"
+          },
+          "transformation": "Repay approved direct communication costs of regular telework; use the actual work-related portion agreed with the employer. The caller verifies the documents, eligibility and tax treatment; pay the approved amount once without including it in the overtime or TFR base.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:10:31",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
       }
     },
     "notice": {

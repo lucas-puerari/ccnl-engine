@@ -174,6 +174,8 @@ class CcnlTravelAllowance(BaseModel):
         host_element: The hourly element of the provincial tables the pay of a
             trasferta is kept up to, less the diaria, in the province of the
             work (Edilizia ANCE art. 21 A: "indennità territoriale temporanea").
+        documented_refunds: Clauses that repay approved actual expenses,
+            by the caller's refund code, separately from any daily allowance.
         provenance: Source and status of the amounts.
     """
 
@@ -230,6 +232,7 @@ class CcnlTravelAllowance(BaseModel):
     relocation_share: RelocationShare | None = None
     relocation_months: RelocationMonths | None = None
     host_element: str | None = None
+    documented_refunds: dict[str, RuleProvenance] = Field(default_factory=dict)
     provenance: RuleProvenance | None = None
 
     @property

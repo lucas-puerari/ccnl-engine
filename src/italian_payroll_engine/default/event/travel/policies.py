@@ -106,6 +106,10 @@ TRAVEL_DEFAULTS: Mapping[str, FieldDefault] = {
         "no mileage refund without an employer-confirmed total expense on the "
         "event; no rate is inferred from distance alone"
     ),
+    "TravelAllowanceEvent.documented_refund": absence_is_fact(
+        "no repayment of an actual expense without an approved cost, its "
+        "contractual clause and the exempt portion established by the caller"
+    ),
     "TravelAllowanceEvent.documented_expenses": absence_is_fact(
         "read only by a CCNL that pays a share of the documented board and "
         "lodging (Tabacco art. 36): there, unstated on a day with an "
