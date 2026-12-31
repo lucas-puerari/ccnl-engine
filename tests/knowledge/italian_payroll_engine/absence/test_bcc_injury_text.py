@@ -19,7 +19,11 @@ pytestmark = pytest.mark.census("bcc-credito-cooperativo")
 
 
 def _injury(first: date, last: date) -> CalculationDecision:
-    """Return the decision for an ordinary recognized uninterrupted injury."""
+    """Price an ordinary recognized uninterrupted injury.
+
+    Returns:
+        The injury decision for the month containing the last day.
+    """
     result = regular_period(
         ccnl_id=_AGREEMENT,
         level_code="3AP3",

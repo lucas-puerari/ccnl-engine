@@ -20,7 +20,11 @@ pytestmark = pytest.mark.census("vigilanza-privata-assiv-sf")
 
 
 def _dues(result: PeriodResult) -> list[Decimal]:
-    """Return the ledger amounts withheld on the signed delegation."""
+    """Find the withholdings on the signed delegation.
+
+    Returns:
+        The amounts posted to the ledger for union dues.
+    """
     return [
         e.amount
         for e in result.ledger_entries

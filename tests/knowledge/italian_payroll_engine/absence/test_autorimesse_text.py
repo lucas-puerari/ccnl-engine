@@ -21,7 +21,11 @@ pytestmark = pytest.mark.census("autorimesse-ic35")
 
 
 def _july_sickness(*excluded: date) -> CalculationDecision:
-    """Return the July 1 result of an illness starting on January 1."""
+    """Calculate an illness starting on January 1.
+
+    Returns:
+        The sickness decision on July 1.
+    """
     result = commercio_run(
         SicknessEpisode(
             "s",

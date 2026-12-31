@@ -21,7 +21,11 @@ pytestmark = pytest.mark.census("trasporto-aereo-assaeroporti")
 
 
 def _injury_on(day: int) -> CalculationDecision:
-    """Return the March injury decision including the stated end day."""
+    """Price the March injury through the stated end day.
+
+    Returns:
+        The injury decision for March.
+    """
     result = regular_period(
         ccnl_id=_AGREEMENT,
         month=3,

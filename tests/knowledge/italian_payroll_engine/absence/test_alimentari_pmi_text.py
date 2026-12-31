@@ -23,7 +23,11 @@ pytestmark = pytest.mark.census("alimentari-pmi-unionalimentari")
 
 
 def _injury(level: str, subsector: str | None = None) -> CalculationDecision:
-    """Return the recognized injury after a documented end of probation."""
+    """Price a recognized injury after a documented end of probation.
+
+    Returns:
+        The July injury decision for the selected worker.
+    """
     result = commercio_run(
         WorkInjuryEvent(date(2026, 7, 6), date(2026, 7, 10)),
         ccnl_id=_AGREEMENT,

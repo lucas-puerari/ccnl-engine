@@ -26,7 +26,11 @@ pytestmark = pytest.mark.census("scuole-private-agidae")
 
 
 def _sickness(first: date, last: date, *excluded: date) -> CalculationDecision:
-    """Return the sickness decision with stated previous-month insured pay."""
+    """Calculate an episode with stated previous-month insured pay.
+
+    Returns:
+        The sickness decision for the month containing the last day.
+    """
     base = InpsSicknessBase(
         theoretical_pay=Decimal("1821.30"), recurring_annual=Decimal(0)
     )
