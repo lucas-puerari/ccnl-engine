@@ -111,6 +111,16 @@ class TestDecemberPaidInJanuary:
             "2026-12-regular@2027-01-12",
         ]
 
+    def test_citations_follow_payment_date_even_in_the_previous_tax_year(self) -> None:
+        """The last 2026 tax run uses the citations in force on 12 January."""
+        prior, january = _tax_year_2026(date(2027, 1, 12)).period_results[-2:]
+
+        before = {item.name: item.fonte for item in prior.tax_computation.components}
+        after = {item.name: item.fonte for item in january.tax_computation.components}
+        assert before["irpef_gross"] == "Art. 11 TUIR"
+        assert after["irpef_gross"] == "Art. 11 D.Lgs. 117/2026"
+        assert after["work_deduction"] == "Art. 13 c. 1 D.Lgs. 117/2026"
+
     def test_the_two_dates_differ_by_the_december_gross_in_2026(self) -> None:
         """Differential: 2026 income differs by exactly the December salary."""
         inside = _tax_year_2026(date(2027, 1, 12))
