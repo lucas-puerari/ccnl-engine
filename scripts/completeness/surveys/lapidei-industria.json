@@ -1643,6 +1643,17 @@
       "requirement_ids": [
         "workplace_interruption_paid_within_sixty_minutes"
       ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "clause": "Apprendistato professionalizzante, trattamento economico",
+      "text": 3,
+      "page": 35,
+      "quote": "per tutto il periodo agevolato, la retribuzione netta del",
+      "requirement_ids": [
+        "apprenticeship_confirmed_net_cap"
+      ]
     }
   ],
   "exclusions": [

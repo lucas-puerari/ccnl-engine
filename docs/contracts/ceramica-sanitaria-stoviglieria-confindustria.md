@@ -8,7 +8,7 @@
 | **Codice CNEL** | B122 |
 | **Ultimo rinnovo** | 22 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 21 su 225 |
+| **Clausole con risposta** | 20 su 225 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -68,7 +68,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 20 clausole, 8 calcolate"
+??? note "Paga base: 20 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Art. 6 | non ancora calcolata |
@@ -87,7 +87,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Tabella Ceramica Sanitaria p. 1 | calcolata, lettura da confermare |
     | Minimo tabellare | Tabella Ceramica Sanitaria p. 2 | calcolata, lettura da confermare |
     | Minimo tabellare | Tabella Ceramica Sanitaria p. 3 | calcolata |
-    | Retribuzione a cottimo (3 clausole) | Art. 26 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 26 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo (2 clausole) | Art. 26 | non ancora calcolata |
     | Retribuzione di fatto | Art. 64 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 3 clausole, 3 calcolate"
@@ -150,12 +151,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Capitolo VII Art. 34 | calcolata, lettura da confermare |
     | Maggiorazione per festività | Art. 44 | calcolata |
 
-??? note "Ferie, permessi e congedi: 24 clausole, 1 calcolata"
+??? note "Ferie, permessi e congedi: 24 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Ferie (2 clausole) | Art. 36 | non cambia la busta paga |
-    | Ferie | Capitolo VII Art. 36 | calcolata |
-    | Ferie | Parte V | non ancora calcolata |
+    | Ferie | Capitolo VII Art. 36 | calcolata, lettura da confermare |
+    | Ferie | Parte V | calcolata, lettura da confermare |
     | Permessi ROL | Art. 21 §20 | non ancora calcolata |
     | Permessi ROL (2 clausole) | Art. 35 | non ancora calcolata |
     | Permessi ROL | Capitolo VII Art. 35 | non ancora calcolata |
@@ -172,10 +173,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Capitolo VII Art. 14 | non ancora calcolata |
     | Permessi retribuiti (3 clausole) | Capitolo VII Art. 2 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (2 clausole) | Art. 38 | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 38 | calcolata, lettura da confermare |
     | Malattia (3 clausole) | Art. 37 | calcolata |
     | Malattia | Art. 37 amended 2024 | calcolata |
     | Malattia | Parte V | non ancora calcolata |

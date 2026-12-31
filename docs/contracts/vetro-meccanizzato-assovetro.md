@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 9 aprile 2026 |
 | **Scadenza** | 31 dicembre 2028 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 3 su 96 |
+| **Clausole con risposta** | 3 su 99 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -139,7 +139,7 @@ Uno scatto ogni 24 mesi, al massimo 5.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 16 clausole, 6 calcolate"
+??? note "Paga base: 16 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Minimo tabellare | Allegato 1, elemento aggiuntivo quadri [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
@@ -150,8 +150,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare (2 clausole) | Tabella A [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata, lettura da confermare |
     | Minimo tabellare | Tabella A, categoria F posizione 1, colonna 1/1/26 [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata |
     | Minimo tabellare | Tabella A, nota [↗](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf) | calcolata, lettura da confermare |
-    | Retribuzione a cottimo | Art. 31 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 31, punto 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 31 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Art. 31, punto 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 31, punto 22 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Retribuzione a cottimo | Art. 31, punto 4 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Retribuzione per interruzione del lavoro | Art. 44 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
@@ -218,10 +218,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 62, B [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Permessi retribuiti | Capitolo III, previdenza complementare [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (3 clausole) | Art. 53, C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 53 C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
+    | Infortunio sul lavoro (2 clausole) | Art. 53, C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 53, C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
+    | Malattia | Art. 52 B [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Malattia (2 clausole) | Art. 52, C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Malattia | Art. 59 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 
@@ -253,10 +256,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Allegato 7, punto 5 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Fondo sanitario | Capitolo III, Assistenza sanitaria integrativa [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Trattenuta disciplinare | Art. 71 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
+    | Trattenuta per assenza | Art. 29 b | calcolata, lettura da confermare |
     | Trattenute sindacali | Art. 6 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 11 clausole, 3 calcolate"

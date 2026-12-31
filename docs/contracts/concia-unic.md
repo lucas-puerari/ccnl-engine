@@ -75,7 +75,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 29 clausole, 16 calcolate"
+??? note "Paga base: 29 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Art. 12 | non ancora calcolata |
@@ -89,8 +89,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 50 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 51-52 | non ancora calcolata |
     | Minimo tabellare | Rinnovo parte economica | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 48-49 | non ancora calcolata |
-    | Retribuzione a cottimo (3 clausole) | Art. 49 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 48-49 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | Art. 49 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo (2 clausole) | Art. 49 | non ancora calcolata |
     | Retribuzione durante la sospensione | Art. 33 | non ancora calcolata |
     | Retribuzione nel periodo di prova (2 clausole) | Art. 21 | non ancora calcolata |
     | Retribuzione per interruzione del lavoro | Art. 32 | non ancora calcolata |
@@ -170,10 +171,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 16 | non ancora calcolata |
     | Permessi sindacali retribuiti (2 clausole) | Art. 88 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 11 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (2 clausole) | Art. 60 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 60 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 60 | non ancora calcolata |
     | Malattia | Art. 22 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 60 | calcolata, lettura da confermare |
     | Malattia (5 clausole) | Art. 60 | non ancora calcolata |
@@ -208,7 +210,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Enti bilaterali | Art. 56 | non ancora calcolata |
     | Enti bilaterali (3 clausole) | Art. 57 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 7 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 7 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 79-80 | non ancora calcolata |
@@ -217,7 +219,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per assenza | Art. 74 | non ancora calcolata |
     | Trattenuta per danni | Art. 75 | non ancora calcolata |
     | Trattenuta per danni | Art. 79-80 | non ancora calcolata |
-    | Trattenute sindacali | Art. 19 | non ancora calcolata |
+    | Trattenute sindacali | Art. 19 | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 13 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

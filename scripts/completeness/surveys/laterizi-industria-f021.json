@@ -1270,7 +1270,7 @@
       "clause": "Art. 9",
       "text": 0,
       "page": 25,
-      "quote": "In caso di infortunio sul lavoro è corrisposta la stessa integrazione spettante ai lavoratori di cui agli articoli 77 e\n93 del vigente CCNL",
+      "quote": "dell’indennità di invalidità temporanea nei limiti di durata dell’apprendistato.",
       "requirement_ids": [
         "workplace_injury_apprentice"
       ]
@@ -1281,7 +1281,7 @@
       "clause": "Art. 32",
       "text": 0,
       "page": 49,
-      "quote": "fino al\nraggiungimento della normale retribuzione netta, per un periodo massimo di diciotto mesi",
+      "quote": "raggiungimento della normale retribuzione netta, per un periodo massimo di diciotto mesi",
       "requirement_ids": [
         "workplace_injury_normal_net_18_months"
       ]

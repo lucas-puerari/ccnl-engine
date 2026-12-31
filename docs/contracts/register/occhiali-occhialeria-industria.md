@@ -10,7 +10,7 @@
 | **Lavoratori** | 20.640 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 9 su 59 |
+| **Clausole con risposta** | 9 su 61 |
 
 [← Scheda del contratto](../occhiali-occhialeria-industria.md)
 

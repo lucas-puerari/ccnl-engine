@@ -146,11 +146,13 @@
         "section": "Art. 45 A"
       },
       "discriminant": "daily_divisor",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.absence_rules.daily_divisor_method",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.absence_rules",
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.absence_rules.daily_divisor_method is read by the engine; collect an exact E016 clause-specific payroll pytest node for all quoted values, eligibility and 2026–27 dates (none established for the complete variant)."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_food_coop_gaps_text.py::test_hourly_absence_and_day_gate"
+      ],
+      "remediation": "Verify the /26 daily definition separately from scheduled hours at /173. Enable a day of unpaid absence only after verifying the distinction and its scope."
     },
     {
       "id": "base_salary_frozen_1991",
@@ -2410,7 +2412,7 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/apprentice_100 (Art. 24); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "remediation": "Add a separate apprentice injury rule with its own gross comparator and apprenticeship-end fact. At EUR 100 gross and EUR 60 INAIL the top-up is EUR 40, not the smaller net-target gross payment."
     },
     {
       "id": "workplace_injury_operai_100",
@@ -2421,11 +2423,13 @@
         "section": "Art. 42"
       },
       "discriminant": "operai_100",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.injury_rules_by_category.operaio",
       "calculation": "src/italian_payroll_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/operai_100 (Art. 42); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_food_coop_gaps_text.py::test_ordinary_net_injury"
+      ],
+      "remediation": "Add independent job protection for fixed-term staff (four months or contract expiry if earlier), including the exact certification/end-of-indemnity facts."
     },
     {
       "id": "workplace_injury_salespeople_insurance",
@@ -2440,7 +2444,7 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/salespeople_insurance (Protocollo V.P. art. 11); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "remediation": "Record the qualifying salesperson policy and death or disability award separately from pay; the EUR 38000 death capital cannot be posted as ordinary injury wages."
     },
     {
       "id": "workplace_injury_sugar_impiegati_100",
@@ -2451,11 +2455,13 @@
         "section": "Saccarifero 15"
       },
       "discriminant": "sugar_impiegati_100",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.subsector_rules.saccarifero.injury_rules_by_category.impiegato",
       "calculation": "src/italian_payroll_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/sugar_impiegati_100 (Saccarifero 15); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_food_coop_gaps_text.py::test_sugar_gross_injury[impiegato]"
+      ],
+      "remediation": "Track a declaration of permanent disability independently of the end of payroll-reported absences and confirm the absence of an insurer advance."
     },
     {
       "id": "workplace_injury_sugar_impiegati_insurance",
@@ -2470,7 +2476,7 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/sugar_impiegati_insurance (Saccarifero 29); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "remediation": "Keep insurance capital out of wages and price it only from a separately declared insured salary and award event (five EUR 30000 annual salaries give EUR 150000)."
     },
     {
       "id": "workplace_injury_sugar_operai_100",
@@ -2481,11 +2487,13 @@
         "section": "Saccarifero 15"
       },
       "discriminant": "sugar_operai_100",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#[clause-specific rule not encoded]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json#work_rules.subsector_rules.saccarifero.injury_rules_by_category.operaio",
       "calculation": "src/italian_payroll_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and applicable engine calculation in repo/src/italian_payroll_engine/knowledge/agreement/alimentaristi-cooperative-e016.json for workplace_injury/sugar_operai_100 (Saccarifero 15); encode the quoted value, eligibility and effective dates, wire the engine path, and collect an E016 clause-specific payroll test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_food_coop_gaps_text.py::test_sugar_gross_injury[operaio]"
+      ],
+      "remediation": "Add the preplanned 48-hour, six-day, non-flexible beet campaign comparator; at EUR 12/hour, one 48-hour week values EUR 96 more than a 40-hour comparator."
     }
   ]
 }

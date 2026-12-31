@@ -10,6 +10,28 @@
   ],
   "institutes": [
     {
+      "id": "absence_deduction",
+      "variant": "cemento_month_hours",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 95,
+      "quote": "si moltiplica 1/175 degli elementi come",
+      "requirement_ids": [
+        "absence_deduction_cemento_month_hours"
+      ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "laterizi_month_hours",
+      "clause": "Art. 24",
+      "text": 0,
+      "page": 92,
+      "quote": "retribuzione proporzionale alle ore non lavorate.",
+      "requirement_ids": [
+        "absence_deduction_laterizi_month_hours"
+      ]
+    },
+    {
       "id": "annual_leave",
       "variant": "apprentice",
       "clause": "Art. 8",
@@ -703,6 +725,17 @@
       ]
     },
     {
+      "id": "piecework",
+      "variant": "minimum_unlocated",
+      "clause": "Art. 18",
+      "text": 0,
+      "page": 81,
+      "quote": "la percentuale minima di cottimo",
+      "requirement_ids": [
+        "piecework_minimum_unlocated"
+      ]
+    },
+    {
       "id": "probation",
       "variant": "notice_exemption",
       "clause": "Art. 7",
@@ -832,6 +865,17 @@
       "quote": "La mezz’ora di pausa, se non goduta, sarà retribuita in aggiunta",
       "requirement_ids": [
         "shift_work_paid_break"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "cemento_hospital_restart",
+      "clause": "Art. 51",
+      "text": 0,
+      "page": 149,
+      "quote": "dal 30° giorno\ndi ricovero ospedaliero",
+      "requirement_ids": [
+        "sickness_cemento_hospital_restart"
       ]
     },
     {
@@ -1390,9 +1434,20 @@
       "clause": "Art. 50",
       "text": 0,
       "page": 143,
-      "quote": "fino al raggiungimento dell'intera retribuzione globale netta di fatto",
+      "quote": "raggiungimento dell'intera retribuzione globale netta di fatto",
       "requirement_ids": [
         "workplace_injury_lapidei_12_months"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "laterizi_cemento_18_months",
+      "clause": "Art. 50",
+      "text": 0,
+      "page": 143,
+      "quote": "18 mesi per\nil settore dei laterizi e del cemento.",
+      "requirement_ids": [
+        "workplace_injury_laterizi_cemento_18_months"
       ]
     }
   ],
