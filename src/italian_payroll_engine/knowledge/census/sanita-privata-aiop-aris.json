@@ -1261,11 +1261,13 @@
         "section": "Art. 34(4)"
       },
       "discriminant": "disability_accruals",
-      "rule": "ccnl/sanita-privata-aiop-aris:paid_leave",
+      "rule": "src/italian_payroll_engine/absence/insured/permit/handlers.py",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid_leave/disability_accruals from Art. 34(4) and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_disability_permits_keep_ferie_and_the_thirteenth_accrual"
+      ],
+      "remediation": "Keep the ordinary ferie and thirteenth accruals when statutory disability permits replace the days’ pay."
     },
     {
       "id": "paid_leave_marriage_15_days",
@@ -1501,11 +1503,13 @@
         "section": "Art. 34(3)"
       },
       "discriminant": "hourly_use",
-      "rule": "ccnl/sanita-privata-aiop-aris:parental_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.parental_hourly",
       "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement parental_leave/hourly_use from Art. 34(3) and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_family_text.py::test_two_half_daily_parental_absences"
+      ],
+      "remediation": "Use each half of the stated prior-month average day and price two half-days as one INPS day."
     },
     {
       "id": "parental_leave_optional_30_percent",
