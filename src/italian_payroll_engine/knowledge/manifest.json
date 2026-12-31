@@ -2295,7 +2295,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "ee7668d26084315d9aebf61cc7645805f2527e0479feea7f9ce2d64ed0127b6c",
+      "source_hash": "4b7973ab8fdf3cd8a6122356402f5a3c29e81d78209aec2ff7a6df0d3080e5c9",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"

@@ -20043,7 +20043,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "ee7668d26084315d9aebf61cc7645805f2527e0479feea7f9ce2d64ed0127b6c"
+    "source_hash": "4b7973ab8fdf3cd8a6122356402f5a3c29e81d78209aec2ff7a6df0d3080e5c9"
   },
   "work_rules": {
     "parental_hourly": {
@@ -21736,8 +21736,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-vetro-meccanizzato-assovetro-seniority-threshold"
           }
-        },
-        "daily_divisor_method": "by_26"
+        }
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -21804,8 +21803,7 @@
             "verification_status": "verified",
             "review_id": "2026-12-22-ai-vetro-meccanizzato-assovetro-seniority-threshold"
           }
-        },
-        "daily_divisor_method": "by_26"
+        }
       }
     },
     "notice": {
