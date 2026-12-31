@@ -83,7 +83,7 @@ def test_night_and_festivo(kind: OvertimeKind, amount: str) -> None:
 def test_ordinary_night_premium() -> None:
     """Art. 19 c. 12, 2022 p. 85 and consolidated p. 82: four hours at 33%.
 
-    Already paid in the monthly salary: 2148.77 / 169 × 4 × .33 = 16.78 extra.
+    Already paid in the monthly salary: 2148.77 / 169 x 4 x .33 = 16.78 extra.
     """
     ccnl = ("igiene-ambientale-utilitalia", "C1")
     baseline = _run(ccnl=ccnl)
@@ -94,7 +94,7 @@ def test_ordinary_night_premium() -> None:
 def test_public_holiday_night_pay() -> None:
     """Art. 19 c. 7, consolidated p. 81: four holiday night hours at 75%.
 
-    Pay the hours separately: 2148.77 / 169 × 4 × 1.75 = 89.00 extra.
+    Pay the hours separately: 2148.77 / 169 x 4 x 1.75 = 89.00 extra.
     """
     ccnl = ("igiene-ambientale-utilitalia", "C1")
     event = HolidayWorkEvent(_DAY, hours=Decimal(4), kind=HolidayWorkKind.NIGHT_HOLIDAY)

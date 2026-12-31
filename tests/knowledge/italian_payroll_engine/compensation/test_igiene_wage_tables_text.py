@@ -31,7 +31,24 @@ from italian_payroll_engine.inputs import (
 )
 
 _AGREEMENT = "igiene-ambientale-utilitalia"
-_ORDER = "Q A1 A2s A2 B1s B1 B2s B2 C1s C1 C2s C2 D1s D1 D2s D2".split()
+_ORDER = (
+    "Q",
+    "A1",
+    "A2s",
+    "A2",
+    "B1s",
+    "B1",
+    "B2s",
+    "B2",
+    "C1s",
+    "C1",
+    "C2s",
+    "C2",
+    "D1s",
+    "D1",
+    "D2s",
+    "D2",
+)
 _TABLES = {
     "2026-01-01": "3526.29 3137.93 2827.28 2688.56 2557.91 2440.06 2319.53 2220.95 "
     "2124.51 2059.93 1994.19 1901.13 1893.61 1703.52 1533.16 1355.01",
@@ -49,7 +66,11 @@ _TABLES = {
 
 
 def _month(level: str, day: date, hired: date) -> PeriodResult:
-    """Run the ordinary full-time month with the stated hire date."""
+    """Run the ordinary full-time month with the stated hire date.
+
+    Returns:
+        The payroll result for the specified month.
+    """
     return PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(day.year, day.month),
@@ -68,7 +89,7 @@ def _month(level: str, day: date, hired: date) -> PeriodResult:
     )
 
 
-@pytest.mark.census(_AGREEMENT)
+@pytest.mark.census("igiene-ambientale-utilitalia")
 @pytest.mark.parametrize("effective", _TABLES)
 def test_general_monthly_minima(effective: str) -> None:
     """Assert every printed amount, including the October-only changes."""
@@ -84,7 +105,7 @@ def test_general_monthly_minima(effective: str) -> None:
         ] == [amount], code
 
 
-@pytest.mark.census(_AGREEMENT)
+@pytest.mark.census("igiene-ambientale-utilitalia")
 def test_c2s_renewal_increases() -> None:
     """The former 3A earns 1994.19 + 86 + 36 + 40 + 40 = 2196.19."""
     level = next(level for level in load_ccnl(_AGREEMENT).levels if level.code == "C2s")
