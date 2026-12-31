@@ -1469,8 +1469,8 @@
       ]
     },
     {
-      "id": "researcher_direction",
-      "variant": "agreement_1998",
+      "id": "role_allowance",
+      "variant": "researcher_direction_1998",
       "clause": "Art. 9 cc. 2-4",
       "text": 7,
       "quote": "40.000.000 annui lordi.",
@@ -1479,8 +1479,8 @@
       ]
     },
     {
-      "id": "researcher_professional_responsibility",
-      "variant": "agreement_1998",
+      "id": "responsibility_allowance",
+      "variant": "researcher_professional_responsibility_1998",
       "clause": "Art. 10 c. 1",
       "text": 7,
       "quote": "per cui e' richiesta l'iscrizione ad albi professionali.",
