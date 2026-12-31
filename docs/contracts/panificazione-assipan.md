@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | E023 |
 | **Ultimo rinnovo** | 26 febbraio 2025 |
-| **Scadenza** | 31 dicembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 10 su 72 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° novembre 2025 | Dal 1° settembre 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -26,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **V** | 1.608,58 € | 1.664,67 € | +56,09 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Panificazione+e+Settori+Affini+%E2%80%94+Industria+%28Assipan%2FFiesa%29&level=V&shown=1608.58+from+2025-11-01%3B+1664.67+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **VI** | 1.434,02 € | 1.481,15 € | +47,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Panificazione+e+Settori+Affini+%E2%80%94+Industria+%28Assipan%2FFiesa%29&level=VI&shown=1434.02+from+2025-11-01%3B+1481.15+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [panificazione-assipan: tabelle retributive (ccnl-2025.pdf)](https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf), p. 64.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -44,26 +41,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **V** | 20,27 € | 1° gennaio 2023 |
 | **VI** | 17,14 € | 1° gennaio 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli I, II, IIIA, IIIB, IV: panif track a"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | fine | 90% del livello finale |
+## Ferie
 
-??? note "Per il livello V: panif track b"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | fine | 80% del livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2026.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -178,7 +175,28 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 55 dichiarazione | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 56 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/panificazione-assipan.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli I, II, IIIA, IIIB, IV: panif track a"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+    ??? note "Per il livello V: panif track b"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | fine | 80% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [panificazione-assipan: tabelle retributive (ccnl-2025.pdf)](https://assipan.it/wp-content/uploads/2025/03/CCNL-della-Panificazione-26-febbraio-2025.pdf), p. 64.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/panificazione-assipan.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

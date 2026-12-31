@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -28,13 +28,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **3** | 2.013,98 € | 2.063,18 € | 2.103,44 € | +40,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=3&shown=2013.98+from+2026-06-01%3B+2063.18+from+2027-06-01%3B+2103.44+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 | **2** | 1.816,13 € | 1.860,50 € | 1.896,80 € | +36,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28CONFIMI+IMPRESA+MECCANICA%29&level=2&shown=1816.13+from+2026-06-01%3B+1860.50+from+2027-06-01%3B+1896.80+from+2028-06-01&details=contract+page%2C+rules+2025.1) |
 
-**Fonte dei minimi:** [CCNL Metalmeccanici CONFIMI — Tabelle 2026-2028 (consulentidellavoro.ts.it, agosto 2026)](https://www.consulentidellavoro.ts.it/index.php/circolari-e-news/172-tabelle-stipendi-ccnl-metalmeccanica-confimi-pmi-aggiornamento-2026-2027-2028); [metalmeccanico-confimi-pmi: rinnovo-2026.pdf](https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf), p. 3.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -49,41 +47,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **9** | 45,96 € | 1° gennaio 2022 |
 | **9Q** | 45,96 € | 1° gennaio 2022 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per il livello 3: professional category three"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 90% del livello finale |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
 
-??? note "Per i livelli 4, 5, 6: professional categories four to six"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 7, 9: professional categories seven and nine"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 20 | un livello sotto |
-    | 20 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per il livello 8: professional category eight"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 20 | un livello sotto |
-    | 20 | fine | come il livello finale |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 55 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -316,13 +299,48 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 39 | non ancora calcolata |
     | Trattamento di fine rapporto (8 clausole) | Art. 70 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `overtime_shift_column`: chiuso con una fonte
+    ??? note "Per il livello 3: professional category three"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 90% del livello finale |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/metalmeccanico-confimi-pmi.md#voci-chiuse).
+    ??? note "Per i livelli 4, 5, 6: professional categories four to six"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli 7, 9: professional categories seven and nine"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
 
-- [Registro tecnico](register/metalmeccanico-confimi-pmi.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 8: professional category eight"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Metalmeccanici CONFIMI — Tabelle 2026-2028 (consulentidellavoro.ts.it, agosto 2026)](https://www.consulentidellavoro.ts.it/index.php/circolari-e-news/172-tabelle-stipendi-ccnl-metalmeccanica-confimi-pmi-aggiornamento-2026-2027-2028); [metalmeccanico-confimi-pmi: rinnovo-2026.pdf](https://www.confimimeccanica.it/images/CCNL%202026/Ipotesi_di_rinnovo_CIM_FIM_060826-.pdf), p. 3.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `overtime_shift_column`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/metalmeccanico-confimi-pmi.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/metalmeccanico-confimi-pmi.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

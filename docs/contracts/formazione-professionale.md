@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2024 | Dal 1° settembre 2025 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -27,13 +27,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **II** | 1.697,07 € | 1.730,71 € | +33,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=II&shown=1697.07+from+2024-06-01%3B+1730.71+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
 | **I** | 1.604,19 € | 1.635,99 € | +31,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Formazione+Professionale+%28CNOS-FAP%2FCIOFS-FP%2FFORMA%2FCNF%29&level=I&shown=1604.19+from+2024-06-01%3B+1635.99+from+2025-09-01&details=contract+page%2C+rules+2026.1) |
 
-**Fonte dei minimi:** [CCNL Formazione Professionale 2024-2027](https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/).
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 48 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -47,20 +45,26 @@ Uno scatto ogni 48 mesi, al massimo 5.
 | **VIII** | 60,00 € | 1° gennaio 2024 |
 | **IX** | 60,00 € | 1° gennaio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli I, II, III, IV, V, VI: professional annex twelve"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | fine | 80% del livello finale |
+## Ferie
+
+36 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 10 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -224,7 +228,22 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 60 c.2 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 60 c.7 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/formazione-professionale.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli I, II, III, IV, V, VI: professional annex twelve"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | fine | 80% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Formazione Professionale 2024-2027](https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/formazione-professionale.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

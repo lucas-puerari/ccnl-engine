@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | A011 |
 | **Ultimo rinnovo** | 28 maggio 2026 |
-| **Scadenza** | 31 dicembre 2029 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 148 su 148 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 169.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2025 | Dal 1° giugno 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -26,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
     | **Area2** | 1.367,21 € | 1.436,94 € | +69,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Operai+Agricoli+e+Florovivaisti+%E2%80%94+Coldiretti%2FConfagricoltura%2FCIA%2C+florovivaisti&level=Area2&shown=1367.21+from+2025-01-01%3B+1436.94+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
     | **Area3** | 1.284,40 € | 1.349,90 € | +65,50 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Operai+Agricoli+e+Florovivaisti+%E2%80%94+Coldiretti%2FConfagricoltura%2FCIA%2C+florovivaisti&level=Area3&shown=1284.40+from+2025-01-01%3B+1349.90+from+2026-06-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Verbale di accordo di rinnovo del CCNL per gli operai agricoli e florovivaisti, 28 maggio 2026 (testo firmato)](https://www.confagricolturaragusa.it/rinnovo-del-ccnl-per-gli-operai-agricoli-e-florovivaisti-2026-2029/verbale-di-accordo-ccnl-operai-agricoli-e-florovivaisti-28-maggio-2026/), p. 52.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -40,18 +37,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **Area2** | 11,36 € | 1° giugno 2022 |
 | **Area3** | 9,89 € | 1° giugno 2022 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli Area1, Area2, Area3: apprendistato professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+## Ferie
+
+26 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2029.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 20 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -234,7 +239,20 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 58 (CCNL del 23 maggio 2022, p. 57) | non cambia la busta paga |
     | Trattamento di fine rapporto (3 clausole) | Art. 58 (rinnovo del 28 maggio 2026, p. 35) | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/operai-agricoli-florovivaisti.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli Area1, Area2, Area3: apprendistato professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 169.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Verbale di accordo di rinnovo del CCNL per gli operai agricoli e florovivaisti, 28 maggio 2026 (testo firmato)](https://www.confagricolturaragusa.it/rinnovo-del-ccnl-per-gli-operai-agricoli-e-florovivaisti-2026-2029/verbale-di-accordo-ccnl-operai-agricoli-e-florovivaisti-28-maggio-2026/), p. 52.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/operai-agricoli-florovivaisti.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

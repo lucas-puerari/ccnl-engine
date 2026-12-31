@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° dicembre 2026 | Dal 1° luglio 2027 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -27,13 +27,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **A2** | 1.596,04 € | 1.631,58 € | 1.701,25 € | +69,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A2&shown=1596.04+from+2026-12-01%3B+1631.58+from+2027-07-01%3B+1701.25+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.429,80 € | 1.459,92 € | 1.518,96 € | +59,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Telecomunicazioni+%E2%80%94+Assotelecomunicazioni+%28Asstel%29&level=A1&shown=1429.80+from+2026-12-01%3B+1459.92+from+2027-07-01%3B+1518.96+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)](https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf), p. 154.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 7.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -47,20 +45,31 @@ Uno scatto ogni 24 mesi, al massimo 7.
 | **C4** | 30,73 € | 1° gennaio 2026 |
 | **D1** | 30,73 € | 1° gennaio 2026 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli B1, B2, C1, C2, C3: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | 36 | un livello sotto |
-    | 36 | fine | come il livello finale |
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 24 |
+| Dopo 10 anni | 25 |
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 37 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -221,13 +230,27 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 32 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 51 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `seniority_adjacent_level_amounts`: chiuso con una fonte
+    ??? note "Per i livelli B1, B2, C1, C2, C3: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/telecomunicazioni-asstel.md#voci-chiuse).
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
 
-## Per saperne di più
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [telecomunicazioni-asstel: tabelle retributive (2026-coordinato.pdf)](https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf), p. 154.
 
-- [Registro tecnico](register/telecomunicazioni-asstel.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Casi limite del calcolo già chiusi"
+    - `seniority_adjacent_level_amounts`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/telecomunicazioni-asstel.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/telecomunicazioni-asstel.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

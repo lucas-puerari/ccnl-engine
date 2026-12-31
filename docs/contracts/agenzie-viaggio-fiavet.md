@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | H052 |
 | **Ultimo rinnovo** | 26 luglio 2024 |
-| **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 119 su 119 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 172.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -41,13 +40,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
     | **6** | 1.482,76 € | 1.509,43 € | 1.544,99 € | +35,56 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio%2C+agenzie+minori&level=6&shown=1482.76+from+2026-09-01%3B+1509.43+from+2027-06-01%3B+1544.99+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
     | **7** | 1.389,25 € | 1.414,24 € | 1.447,56 € | +33,32 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+di+Viaggio+e+Turismo+%E2%80%94+Fiavet%2FConfcommercio%2C+agenzie+minori&level=7&shown=1389.25+from+2026-09-01%3B+1414.24+from+2027-06-01%3B+1447.56+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646), p. 29.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 6.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -62,37 +59,26 @@ Uno scatto ogni 36 mesi, al massimo 6.
 | **6** | 30,99 € | 1° giugno 2024 |
 | **7** | 30,47 € | 1° giugno 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 1, 2, 3, 4, 5, 6S, 7: standard"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 95% del livello finale |
+## Ferie
 
-??? note "Per il livello 6: level 6"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 95% del livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 3: reservations operator"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 95% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2027.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 16 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -266,7 +252,39 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 198 comma 3 | non cambia la busta paga |
     | Trattamento di fine rapporto | Articolo 78 comma 5 | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/agenzie-viaggio-fiavet.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 1, 2, 3, 4, 5, 6S, 7: standard"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 95% del livello finale |
+
+    ??? note "Per il livello 6: level 6"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 95% del livello finale |
+
+    ??? note "Per il livello 3: reservations operator"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 95% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 172.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL imprese di viaggi e turismo, ipotesi di accordo di rinnovo 26 luglio 2024 (FIAVET, Confcommercio, Filcams, Fisascat, Uiltucs), scansione firmata](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194646), p. 29.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/agenzie-viaggio-fiavet.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2026 | Dal 1° luglio 2027 | Dal 1° luglio 2028 | Dal 1° luglio 2029 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -29,13 +29,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.643,37 € | 1.673,77 € | 1.696,57 € | 1.719,37 € | +22,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=5&shown=1643.37+from+2026-10-01%3B+1673.77+from+2027-07-01%3B+1696.57+from+2028-07-01%3B+1719.37+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.643,37 € | 1.673,77 € | 1.696,57 € | 1.719,37 € | +22,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+delle+Farmacie+Municipalizzate+%28ASSOFARM%29&level=6&shown=1643.37+from+2026-10-01%3B+1673.77+from+2027-07-01%3B+1696.57+from+2028-07-01%3B+1719.37+from+2029-07-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Ipotesi di accordo di rinnovo CCNL Farmacie comunali 2027-2029, 15 settembre 2026](https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf), p. 21.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 15.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -51,24 +49,26 @@ Uno scatto ogni 24 mesi, al massimo 15.
 | **5** | 20,14 € | 1° luglio 2022 |
 | **6** | 19,63 € | 1° luglio 2022 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 1: farmacista collaboratore"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello 4: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | un livello sotto |
+26 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 4 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -158,7 +158,26 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 43 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Art. 44 c. 2 [↗](https://www.assofarm.it/wp-content/uploads/2024/12/CCNL2022.2024.signedcorrect.pdf) | calcolata, lettura da confermare |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/farmacie-municipalizzate-assofarm.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 1: farmacista collaboratore"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+    ??? note "Per il livello 4: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo di rinnovo CCNL Farmacie comunali 2027-2029, 15 settembre 2026](https://www.assofarm.it/wp-content/uploads/2026/09/CCNL-Assofarm-2027-2029-firmato.pdf), p. 21.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/farmacie-municipalizzate-assofarm.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

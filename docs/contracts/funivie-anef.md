@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2025 | Dal 1° marzo 2027 | Dal 1° marzo 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -26,15 +26,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **6** | 1.245,53 € | 1.303,46 € | 1.377,94 € | +74,48 € | 514,67 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=6&shown=1245.53+from+2025-10-01%3B+1303.46+from+2027-03-01%3B+1377.94+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.038,00 € | 1.086,28 € | 1.148,35 € | +62,07 € | 511,21 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+a+Fune+%28Funivie+Terrestri+ed+Aeree%29+-+ANEF&level=7&shown=1038.00+from+2025-10-01%3B+1086.28+from+2027-03-01%3B+1148.35+from+2028-03-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [funivie-anef: tabelle retributive (coordinated.pdf)](https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf), p. 49.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -47,19 +45,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **6** | 40,00 € | 1° maggio 2025 |
 | **7** | 35,00 € | 1° maggio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 1, 2, 3, 4, 5, 6: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
+
+26 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 25 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -204,13 +209,26 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 35 B | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 8 c. 3 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `pre_2016_seniority_cohort`: chiuso con una fonte
+    ??? note "Per i livelli 1, 2, 3, 4, 5, 6: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/funivie-anef.md#voci-chiuse).
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
 
-## Per saperne di più
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [funivie-anef: tabelle retributive (coordinated.pdf)](https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf), p. 49.
 
-- [Registro tecnico](register/funivie-anef.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Casi limite del calcolo già chiusi"
+    - `pre_2016_seniority_cohort`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/funivie-anef.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/funivie-anef.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

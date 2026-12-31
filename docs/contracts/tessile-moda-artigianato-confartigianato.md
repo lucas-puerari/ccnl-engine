@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2025 | Dal 1° ottobre 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -97,13 +97,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
     | **2** | 1.576,67 € | 1.640,68 € | +64,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+vetro&level=2&shown=1576.67+from+2025-10-01%3B+1640.68+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.473,01 € | 1.532,83 € | +59,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Area+Tessile-Moda+e+Chimica-Ceramica+%E2%80%94+Artigianato%2C+vetro&level=1&shown=1473.01+from+2025-10-01%3B+1532.83+from+2026-10-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive](https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf), p. 6; [CCNL Area Tessile-Moda, Chimica-Ceramica per i dipendenti delle aziende artigiane (14 dicembre 2017), testo CNA](https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf), p. 115.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 4.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -115,123 +113,32 @@ Uno scatto ogni 24 mesi, al massimo 4.
 | **6** | 12,91 € | 1° luglio 2024 |
 | **6S** | 15,49 € | 1° luglio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 4, 5, 6, 6S: gruppo 1 abb"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | 36 | 85% del livello finale |
-    | 36 | 42 | 88% del livello finale |
-    | 42 | 54 | 93% del livello finale |
-    | 54 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per il livello 3: gruppo 2 abb"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 75% del livello finale |
-    | 24 | 36 | 91% del livello finale |
-    | 36 | 42 | 96% del livello finale |
-    | 42 | fine | 100% del livello finale |
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-??? note "Per il livello 2: gruppo 3 abb"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 96% del livello finale |
-    | 24 | fine | 100% del livello finale |
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 10 anni | 22 |
+| Dopo 15 anni | 23 |
 
-??? note "Per i livelli 5s, 6, 7: gruppo 1 chimica"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 75% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 85% del livello finale |
-    | 36 | 42 | 90% del livello finale |
-    | 42 | 48 | 90% del livello finale |
-    | 48 | 54 | 95% del livello finale |
-    | 54 | fine | 100% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli 4, 5: gruppo 2 chimica"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 75% del livello finale |
-    | 24 | 30 | 80% del livello finale |
-    | 30 | 36 | 80% del livello finale |
-    | 36 | 42 | 90% del livello finale |
-    | 42 | fine | 100% del livello finale |
+## Scadenza del contratto
 
-??? note "Per i livelli 2, 3: gruppo 3 chimica"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 75% del livello finale |
-    | 24 | 30 | 80% del livello finale |
-    | 30 | fine | 100% del livello finale |
+La data di scadenza non è nei dati di questa pagina.
 
-??? note "Per i livelli A, B: gruppo 1 ceramica"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 75% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 85% del livello finale |
-    | 36 | 42 | 85% del livello finale |
-    | 42 | 48 | 85% del livello finale |
-    | 48 | 54 | 95% del livello finale |
-    | 54 | fine | 100% del livello finale |
-
-??? note "Per i livelli C, D: gruppo 2 ceramica"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 75% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 85% del livello finale |
-    | 36 | 42 | 90% del livello finale |
-    | 42 | fine | 100% del livello finale |
-
-??? note "Per il livello E: gruppo 3 ceramica"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 75% del livello finale |
-    | 24 | 30 | 80% del livello finale |
-    | 30 | fine | 100% del livello finale |
-
-??? note "Per i livelli 2, 3, 4, 5, 5s, 6, 6S, 7, A, B, C, D, E: impiegati amministrativi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 80% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -255,14 +162,131 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Trattenuta per assenza | Art. 37 - Determinazione della retribuzione oraria | calcolata, lettura da confermare |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `chimica_ceramica_subsectors`: chiuso con una fonte
-- `chimica_ceramica_level_rules`: chiuso con una fonte
+    ??? note "Per i livelli 4, 5, 6, 6S: gruppo 1 abb"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 36 | 85% del livello finale |
+        | 36 | 42 | 88% del livello finale |
+        | 42 | 54 | 93% del livello finale |
+        | 54 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/tessile-moda-artigianato-confartigianato.md#voci-chiuse).
+    ??? note "Per il livello 3: gruppo 2 abb"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 75% del livello finale |
+        | 24 | 36 | 91% del livello finale |
+        | 36 | 42 | 96% del livello finale |
+        | 42 | fine | 100% del livello finale |
 
-## Per saperne di più
+    ??? note "Per il livello 2: gruppo 3 abb"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 96% del livello finale |
+        | 24 | fine | 100% del livello finale |
 
-- [Registro tecnico](register/tessile-moda-artigianato-confartigianato.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 5s, 6, 7: gruppo 1 chimica"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 85% del livello finale |
+        | 36 | 42 | 90% del livello finale |
+        | 42 | 48 | 90% del livello finale |
+        | 48 | 54 | 95% del livello finale |
+        | 54 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 4, 5: gruppo 2 chimica"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 80% del livello finale |
+        | 30 | 36 | 80% del livello finale |
+        | 36 | 42 | 90% del livello finale |
+        | 42 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 2, 3: gruppo 3 chimica"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 80% del livello finale |
+        | 30 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli A, B: gruppo 1 ceramica"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 85% del livello finale |
+        | 36 | 42 | 85% del livello finale |
+        | 42 | 48 | 85% del livello finale |
+        | 48 | 54 | 95% del livello finale |
+        | 54 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli C, D: gruppo 2 ceramica"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 85% del livello finale |
+        | 36 | 42 | 90% del livello finale |
+        | 42 | fine | 100% del livello finale |
+
+    ??? note "Per il livello E: gruppo 3 ceramica"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 75% del livello finale |
+        | 24 | 30 | 80% del livello finale |
+        | 30 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 2, 3, 4, 5, 5s, 6, 6S, 7, A, B, C, D, E: impiegati amministrativi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 80% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Verbale integrativo dell'Ipotesi di accordo per il rinnovo del CCNL Area Tessile-Moda e Chimica-Ceramica del 16 luglio 2024 (Roma, 22 luglio 2024), con tabelle retributive](https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf), p. 6; [CCNL Area Tessile-Moda, Chimica-Ceramica per i dipendenti delle aziende artigiane (14 dicembre 2017), testo CNA](https://www.cna.it/wp-content/uploads/2021/01/CCNL-Area-Tessile-Moda-Chimica-Ceramica.pdf), p. 115.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `chimica_ceramica_subsectors`: chiuso con una fonte
+    - `chimica_ceramica_level_rules`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/tessile-moda-artigianato-confartigianato.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/tessile-moda-artigianato-confartigianato.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

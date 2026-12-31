@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
-| **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 180 su 194 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -27,13 +26,35 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **OPERATORE** | 1.551,31 € | 1.615,41 € | +64,10 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN&level=OPERATORE&shown=1551.31+from+2026-01-01%3B+1615.41+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **COLLABORATORE SCOLASTICO** | 1.514,59 € | 1.540,49 € | +25,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Istruzione+e+Ricerca+2022-2024+e+2025-2027+%28trattamento+economico%29+-+ARAN&level=COLLABORATORE_SCOLASTICO&shown=1514.59+from+2026-01-01%3B+1540.49+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf), p. 18.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 30 |
+| Dopo 3 anni | 32 |
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2027.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 40 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -250,7 +271,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 82 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 83 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
 
-- [Registro tecnico](register/istruzione-ricerca-aran.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL sui principali aspetti del trattamento economico, Comparto Istruzione e Ricerca 2025-2027, 1 luglio 2026](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf), p. 18.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/istruzione-ricerca-aran.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

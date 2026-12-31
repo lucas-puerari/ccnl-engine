@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 169.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -24,36 +24,30 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.720,14 € | 1.751,00 € | +30,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=5&shown=1720.14+from+2026-06-01%3B+1751.00+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.466,56 € | 1.489,42 € | +22,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Agromeccaniche+%28Contoterzismo%29+CAI+Agromec-FAI-FLAI-UILA&level=6&shown=1466.56+from+2026-06-01%3B+1489.42+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [contoterzismo-caiagromec: ccnl-2024-2027.pdf](https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf), p. 49.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
+
+## Ferie
+
+22 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per il livello 2: professional level two"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
-
-??? note "Per il livello 3: professional level three"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 20 | un livello sotto |
-    | 20 | fine | come il livello finale |
-
-??? note "Per i livelli 4, 5: professional levels four and five"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -163,7 +157,34 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 19 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 35 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/contoterzismo-caiagromec.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 2: professional level two"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello 3: professional level three"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
+
+    ??? note "Per i livelli 4, 5: professional levels four and five"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 169.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [contoterzismo-caiagromec: ccnl-2024-2027.pdf](https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf), p. 49.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/contoterzismo-caiagromec.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

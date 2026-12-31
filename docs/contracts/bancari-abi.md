@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | J241 |
 | **Ultimo rinnovo** | 23 novembre 2023 |
-| **Scadenza** | 31 marzo 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 286 su 286 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 204,92.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2025 | Dal 1° marzo 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -28,13 +27,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **3A1** | 2.715,28 € | 2.742,34 € | +27,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+dalle+aziende+di+credito+%28ABI%29&level=3A1&shown=2715.28+from+2025-06-01%3B+2742.34+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 | **1e2A** | 2.454,98 € | 2.479,45 € | +24,47 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+dalle+aziende+di+credito+%28ABI%29&level=1e2A&shown=2454.98+from+2025-06-01%3B+2479.45+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Signed ABI renewal, 23 November 2023](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022), p. 43.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 8.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -48,19 +45,37 @@ Uno scatto ogni 36 mesi, al massimo 8.
 | **3A1** | 49,54 € | 1° luglio 2023 |
 | **1e2A** | 34,66 € | 1° luglio 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 3A1, 3A2, 3A3, 3A4: terza area"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | un livello sotto |
-    | 18 | fine | 96,4397% del livello finale |
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 61 mesi | 22 |
+| Dopo 121 mesi | 25 |
+
+Alcuni gruppi hanno regole diverse:
+
+- Categoria quadro: 26 giorni.
+- Livello 3A4: all'inizio 22 giorni, dopo 121 mesi 25 giorni.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 marzo 2026.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 35 clausole, 28 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -384,13 +399,26 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 90 comma 2 | calcolata |
     | Trattamento di fine rapporto | Art. 90 transitory norma, PDF p. 220 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `inps_credit_rate_unverified`: chiuso con una nostra scelta
+    ??? note "Per i livelli 3A1, 3A2, 3A3, 3A4: terza area"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | un livello sotto |
+        | 18 | fine | 96,4397% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/bancari-abi.md#voci-chiuse).
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 204,92.
 
-## Per saperne di più
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Signed ABI renewal, 23 November 2023](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022), p. 43.
 
-- [Registro tecnico](register/bancari-abi.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Casi limite del calcolo già chiusi"
+    - `inps_credit_rate_unverified`: chiuso con una nostra scelta
+
+    [Note di chiusura nel registro tecnico](register/bancari-abi.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/bancari-abi.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

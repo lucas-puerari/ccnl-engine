@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 174.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° settembre 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -34,15 +34,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **AE2** | 1.540,24 € | 1.574,87 € | +34,63 € | 525,12 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE2&shown=1540.24+from+2026-09-01%3B+1574.87+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **AE1** | 1.301,59 € | 1.330,69 € | +29,10 € | 522,49 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dell%27industria+del+legno%2C+del+sughero%2C+del+mobile%2C+dell%27arredamento+e+delle+industrie+affini+%28Federlegno-Arredo%29&level=AE1&shown=1301.59+from+2026-09-01%3B+1330.69+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf), p. 52-53.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -63,61 +61,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **AD2** | 17,72 € | 1° gennaio 2027 |
 | **AD3** | 17,72 € | 1° gennaio 2027 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli AE3, AE4: professionalizzante 1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | 36 | a metà tra il livello di partenza e quello finale |
-    | 36 | fine | come il livello finale |
+## Ferie
 
-??? note "Per i livelli AS1, AC1: professionalizzante 2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 3 livelli sotto |
-    | 12 | 24 | 2 livelli sotto |
-    | 24 | 36 | a metà tra il livello di partenza e quello finale |
-    | 36 | fine | come il livello finale |
+20 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli AS2, AC4: professionalizzante 3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 4 livelli sotto |
-    | 12 | 24 | 3 livelli sotto |
-    | 24 | 36 | a metà tra il livello di partenza e quello finale |
-    | 36 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli AS3, AC3: professionalizzante 4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 4 livelli sotto |
-    | 12 | 24 | 2 livelli sotto |
-    | 24 | 36 | a metà tra il livello di partenza e quello finale |
-    | 36 | fine | come il livello finale |
+## Scadenza del contratto
 
-??? note "Per il livello AC2: professionalizzante 5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 3 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | 36 | a metà tra il livello di partenza e quello finale |
-    | 36 | fine | come il livello finale |
+La data di scadenza non è nei dati di questa pagina.
 
-??? note "Per il livello AS4: professionalizzante 6"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 5 livelli sotto |
-    | 12 | 24 | 3 livelli sotto |
-    | 24 | 36 | a metà tra il livello di partenza e quello finale |
-    | 36 | fine | come il livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 29 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -399,7 +362,63 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro a domicilio (2 clausole) | Art. 70 | calcolata |
     | Lavoro a domicilio | Art. 70 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/legno-arredamento-federlegno.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli AE3, AE4: professionalizzante 1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | 36 | a metà tra il livello di partenza e quello finale |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per i livelli AS1, AC1: professionalizzante 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 3 livelli sotto |
+        | 12 | 24 | 2 livelli sotto |
+        | 24 | 36 | a metà tra il livello di partenza e quello finale |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per i livelli AS2, AC4: professionalizzante 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 4 livelli sotto |
+        | 12 | 24 | 3 livelli sotto |
+        | 24 | 36 | a metà tra il livello di partenza e quello finale |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per i livelli AS3, AC3: professionalizzante 4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 4 livelli sotto |
+        | 12 | 24 | 2 livelli sotto |
+        | 24 | 36 | a metà tra il livello di partenza e quello finale |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello AC2: professionalizzante 5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 3 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | 36 | a metà tra il livello di partenza e quello finale |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello AS4: professionalizzante 6"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 5 livelli sotto |
+        | 12 | 24 | 3 livelli sotto |
+        | 24 | 36 | a metà tra il livello di partenza e quello finale |
+        | 36 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 174.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Legno arredamento industria, ipotesi di accordo di rinnovo 3 settembre 2026](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf), p. 52-53.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/legno-arredamento-federlegno.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

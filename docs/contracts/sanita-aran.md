@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | S205 |
 | **Ultimo rinnovo** | 27 ottobre 2025 |
-| **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 161 su 174 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2023 | Dal 1° gennaio 2024 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -26,13 +25,38 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **OPERATORI** | 1.675,45 € | 1.795,45 € | +120,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=OPERATORI&shown=1675.45+from+2023-01-01%3B+1795.45+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 | **SUPPORTO** | 1.586,59 € | 1.701,59 € | +115,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Sanit%C3%A0+2022-2024+%E2%80%94+ARAN&level=SUPPORTO&shown=1586.59+from+2023-01-01%3B+1701.59+from+2024-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL Comparto Sanità 2022-2024, 27 ottobre 2025](https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf), p. 107.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 26 |
+| Dopo 3 anni | 28 |
+
+- Con la settimana di 4 giorni: all'inizio 20,8 giorni, dopo 3 anni 22,4 giorni.
+- Con la settimana di 6 giorni: all'inizio 30 giorni, dopo 3 anni 32 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2024.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 29 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -246,7 +270,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 8 c. 6 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Trattamento di fine rapporto | Art. 62 c. 1 | calcolata |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
 
-- [Registro tecnico](register/sanita-aran.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Comparto Sanità 2022-2024, 27 ottobre 2025](https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf), p. 107.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/sanita-aran.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

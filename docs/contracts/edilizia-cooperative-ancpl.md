@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° marzo 2026 | Dal 1° marzo 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -26,15 +26,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 1.297,72 € | 1.354,72 € | +57,00 € | 526,96 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=2&shown=1297.72+from+2026-03-01%3B+1354.72+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
 | **1** | 1.135,21 € | 1.185,21 € | +50,00 € | 524,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Cooperative+%28ANCPL%2FLegacoop%2FConfcooperative%2FAGCI%29&level=1&shown=1135.21+from+2026-03-01%3B+1185.21+from+2027-03-01&details=contract+page%2C+rules+2026.1) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657); [CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate](https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf), p. 33; [edilizia-cooperative-ancpl: accordo2025.pdf](https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf), p. 33.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -48,37 +46,31 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **8** | 16,53 € | 1° febbraio 2025 |
 | **8Q** | 16,53 € | 1° febbraio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 2, 3, 4, 5, 6, 7: standard"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 72% del livello finale |
-    | 6 | 12 | 72% del livello finale |
-    | 12 | 18 | 78% del livello finale |
-    | 18 | 24 | 78% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+Per la categoria operaio: 12.
 
-??? note "Per i livelli 2, 3, 4: lavorazioni artistiche"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 72% del livello finale |
-    | 6 | 12 | 72% del livello finale |
-    | 12 | 18 | 78% del livello finale |
-    | 18 | 24 | 78% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 90% del livello finale |
-    | 36 | 42 | 90% del livello finale |
-    | 42 | 48 | 90% del livello finale |
-    | 48 | fine | 100% del livello finale |
+## Ferie
+
+Giorni di ferie all'anno, solo per questi gruppi:
+
+- Categoria impiegato: 20 giorni.
+- Categoria quadro: 20 giorni.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 15 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -233,7 +225,39 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 72 | calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 36 | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/edilizia-cooperative-ancpl.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 2, 3, 4, 5, 6, 7: standard"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 72% del livello finale |
+        | 6 | 12 | 72% del livello finale |
+        | 12 | 18 | 78% del livello finale |
+        | 18 | 24 | 78% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 2, 3, 4: lavorazioni artistiche"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 72% del livello finale |
+        | 6 | 12 | 72% del livello finale |
+        | 12 | 18 | 78% del livello finale |
+        | 18 | 24 | 78% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 90% del livello finale |
+        | 36 | 42 | 90% del livello finale |
+        | 42 | 48 | 90% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657); [CCNL Edilizia cooperative (ANCPL, Legacoop, Confcooperative, AGCI con Fillea, Filca, Feneal): testi e tabelle firmate](https://www.filleacgil.net/images/DAL-2024/ARCHIVIO-PRECEDENTE/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/20250221_Verbale_accordo_rinnovo-CCNL_EDILIZIA_INDUSTRIA_E_COOPERATIVE_2025_compressed-compresso.pdf), p. 33; [edilizia-cooperative-ancpl: accordo2025.pdf](https://www.filcacisl.it/sindacato/wp-content/uploads/2025/02/20250221_Verbale-accordo-rinnovo-c-1-1.pdf), p. 33.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/edilizia-cooperative-ancpl.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

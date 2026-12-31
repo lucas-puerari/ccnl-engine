@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 164,67.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -43,24 +43,30 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **D104** | 1.561,40 € | 1.595,53 € | +34,13 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D104&shown=1561.40+from+2025-07-01%3B+1595.53+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **D100** | 1.501,35 € | 1.534,16 € | +32,81 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=D100&shown=1501.35+from+2025-07-01%3B+1534.16+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 
-Per chi è stato assunto prima di una certa data alcuni livelli hanno un minimo diverso: è nel file dei dati, collegato dal registro tecnico.
+## Scatti di anzianità
 
-**Fonte dei minimi:** [consorzi-di-bonifica-snebi: tabelle retributive (flai-ccnl-2026.pdf)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf), p. 159; [consorzi-di-bonifica-snebi](https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/).
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
+
+## Ferie
+
+22 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per il livello D116: professional specialized worker"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 23 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -284,14 +290,28 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 57 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 99 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `higher_tier_scatto_amounts`: chiuso con una fonte
-- `quadri_function_allowance`: chiuso con una fonte
+    ??? note "Per il livello D116: professional specialized worker"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
 
-[Note di chiusura nel registro tecnico](register/consorzi-di-bonifica-snebi.md#voci-chiuse).
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 164,67.
 
-## Per saperne di più
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [consorzi-di-bonifica-snebi: tabelle retributive (flai-ccnl-2026.pdf)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf), p. 159; [consorzi-di-bonifica-snebi](https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/).
 
-- [Registro tecnico](register/consorzi-di-bonifica-snebi.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    Per chi è stato assunto prima di una certa data alcuni livelli hanno un minimo diverso: è nel file dei dati, collegato dal registro tecnico.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `higher_tier_scatto_amounts`: chiuso con una fonte
+    - `quadri_function_allowance`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/consorzi-di-bonifica-snebi.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/consorzi-di-bonifica-snebi.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

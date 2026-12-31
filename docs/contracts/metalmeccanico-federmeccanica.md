@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | C011 |
 | **Ultimo rinnovo** | 22 novembre 2025 |
-| **Scadenza** | 30 giugno 2028 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 104 su 104 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -25,13 +24,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **D2** | 1.979,37 € | 2.032,70 € | 2.090,76 € | +58,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+e+Installatori+di+Impianti+%28Federmeccanica-Assistal%29&level=D2&shown=1979.37+from+2026-06-01%3B+2032.70+from+2027-06-01%3B+2090.76+from+2028-06-01&details=contract+page%2C+rules+2026.3) |
 | **D1** | 1.784,94 € | 1.833,02 € | 1.885,37 € | +52,35 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+e+Installatori+di+Impianti+%28Federmeccanica-Assistal%29&level=D1&shown=1784.94+from+2026-06-01%3B+1833.02+from+2027-06-01%3B+1885.37+from+2028-06-01&details=contract+page%2C+rules+2026.3) |
 
-**Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL industria metalmeccanica privata e installazione di impianti, 22 novembre 2025 (siglata)](https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf), p. 2.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -45,37 +42,34 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **B3** | 40,96 € | 1° giugno 2021 |
 | **A1** | 40,96 € | 1° giugno 2021 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 85% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | 36 | 95% del livello finale |
-    | 36 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 30"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 85% del livello finale |
-    | 10 | 20 | 90% del livello finale |
-    | 20 | 30 | 95% del livello finale |
-    | 30 | fine | 100% del livello finale |
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-??? note "Per il livello D2: professionalizzante 24"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 8 | 85% del livello finale |
-    | 8 | 16 | 90% del livello finale |
-    | 16 | 24 | 95% del livello finale |
-    | 24 | fine | 100% del livello finale |
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 10 anni | 21 (fino al 31 dicembre 2026) |
+| Dopo 18 anni | 25 (fino al 31 dicembre 2026) |
+
+Dal 1° gennaio 2027: 20 giorni. I giorni in più per anzianità diventano permessi: 8 ore dopo 10 anni, 40 ore dopo 18 anni.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 30 giugno 2028.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 15 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -226,16 +220,47 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Sez. IV Tit. VI art. 1, p. 157 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Preavviso | Sez. IV Tit. VIII art. 1, p. 192 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `overtime_exempt_quota_supplement`: chiuso con una nostra scelta
-- `part_time_supplementary_rate`: chiuso con una fonte
-- `elemento_perequativo`: chiuso con una nostra scelta
-- `part_time_elastic_clauses`: chiuso con una fonte
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 85% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | 36 | 95% del livello finale |
+        | 36 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/metalmeccanico-federmeccanica.md#voci-chiuse).
+    ??? note "Per i livelli D2, C1, C2, C3, B1, B2, B3: professionalizzante 30"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 85% del livello finale |
+        | 10 | 20 | 90% del livello finale |
+        | 20 | 30 | 95% del livello finale |
+        | 30 | fine | 100% del livello finale |
 
-## Per saperne di più
+    ??? note "Per il livello D2: professionalizzante 24"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 8 | 85% del livello finale |
+        | 8 | 16 | 90% del livello finale |
+        | 16 | 24 | 95% del livello finale |
+        | 24 | fine | 100% del livello finale |
 
-- [Registro tecnico](register/metalmeccanico-federmeccanica.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL industria metalmeccanica privata e installazione di impianti, 22 novembre 2025 (siglata)](https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf), p. 2.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `overtime_exempt_quota_supplement`: chiuso con una nostra scelta
+    - `part_time_supplementary_rate`: chiuso con una fonte
+    - `elemento_perequativo`: chiuso con una nostra scelta
+    - `part_time_elastic_clauses`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/metalmeccanico-federmeccanica.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/metalmeccanico-federmeccanica.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

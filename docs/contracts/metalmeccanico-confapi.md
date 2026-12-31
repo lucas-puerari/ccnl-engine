@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2026 | Dal 1° giugno 2027 | Dal 1° giugno 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -24,15 +24,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **2** | 1.811,11 € | 1.847,40 € | 1.891,75 € | +44,35 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=2&shown=1811.11+from+2026-06-01%3B+1847.40+from+2027-06-01%3B+1891.75+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.639,96 € | 1.672,82 € | 1.712,98 € | +40,16 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanici+Piccola+Industria+%28Unionmeccanica-Confapi%29&level=1&shown=1639.96+from+2026-06-01%3B+1672.82+from+2027-06-01%3B+1712.98+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL Unionmeccanica-Confapi 2025-2028, Roma 4 giugno 2026 (signed; ratified 23 July 2026)](https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf), p. 5.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -46,34 +44,34 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **8** | 40,95 € | 1° giugno 2021 |
 | **9** | 45,96 € | 1° giugno 2021 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 3, 4, 5, 6, 7, 8, 9: professionalizzante 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
 
-??? note "Per i livelli 3, 4, 5, 6, 7, 8, 9: professionalizzante 30"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 20 | un livello sotto |
-    | 20 | fine | come il livello finale |
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-??? note "Per il livello 3: professionalizzante 24"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 8 | 2 livelli sotto |
-    | 8 | 16 | un livello sotto |
-    | 16 | fine | come il livello finale |
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 10 anni | 21 |
+| Dopo 18 anni | 25 |
+
+- Con la settimana di 6 giorni: all'inizio 24 giorni, dopo 10 anni 25 giorni, dopo 18 anni 30 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 30 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -303,25 +301,53 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 77, p. 172 | non cambia la busta paga |
     | Trattamento di fine rapporto | Art. 77, p. 173 | non cambia la busta paga |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `elemento_perequativo`: chiuso con una nostra scelta
-- `standby_and_travel`: chiuso con una fonte
-- `ordinary_hours_premiums`: chiuso con una fonte
-- `sunday_holiday_and_ex_operai`: chiuso con una nostra scelta
-- `six_day_leave`: chiuso con una fonte
-- `sickness_rules`: chiuso con una fonte
-- `child_sickness_and_oncological_permits`: chiuso con una fonte
-- `apprentice_seniority_credit`: chiuso con una nostra scelta
-- `par_sector_shift_and_renewal_hours`: chiuso con una nostra scelta
-- `par_conto_ore_payout`: chiuso con una nostra scelta
-- `flexibility_and_hours_bank`: chiuso con una fonte
-- `holiday_outside_calendar`: chiuso con una fonte
-- `par_2027_large_units`: chiuso con una fonte
+    ??? note "Per i livelli 3, 4, 5, 6, 7, 8, 9: professionalizzante 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/metalmeccanico-confapi.md#voci-chiuse).
+    ??? note "Per i livelli 3, 4, 5, 6, 7, 8, 9: professionalizzante 30"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per il livello 3: professionalizzante 24"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 8 | 2 livelli sotto |
+        | 8 | 16 | un livello sotto |
+        | 16 | fine | come il livello finale |
 
-- [Registro tecnico](register/metalmeccanico-confapi.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL Unionmeccanica-Confapi 2025-2028, Roma 4 giugno 2026 (signed; ratified 23 July 2026)](https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf), p. 5.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `elemento_perequativo`: chiuso con una nostra scelta
+    - `standby_and_travel`: chiuso con una fonte
+    - `ordinary_hours_premiums`: chiuso con una fonte
+    - `sunday_holiday_and_ex_operai`: chiuso con una nostra scelta
+    - `six_day_leave`: chiuso con una fonte
+    - `sickness_rules`: chiuso con una fonte
+    - `child_sickness_and_oncological_permits`: chiuso con una fonte
+    - `apprentice_seniority_credit`: chiuso con una nostra scelta
+    - `par_sector_shift_and_renewal_hours`: chiuso con una nostra scelta
+    - `par_conto_ore_payout`: chiuso con una nostra scelta
+    - `flexibility_and_hours_bank`: chiuso con una fonte
+    - `holiday_outside_calendar`: chiuso con una fonte
+    - `par_2027_large_units`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/metalmeccanico-confapi.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/metalmeccanico-confapi.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

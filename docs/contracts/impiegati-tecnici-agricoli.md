@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | A021 |
 | **Ultimo rinnovo** | 18 giugno 2024 |
-| **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 74 su 74 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 169.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2024 | Errore? |
 |---|---:|---|
@@ -23,13 +22,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.278,60 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impiegati+e+Tecnici+Agricoli+%E2%80%94+Confagricoltura%2FCIA%2FColdiretti&level=5&shown=1278.60+from+2024-07-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.217,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Impiegati+e+Tecnici+Agricoli+%E2%80%94+Confagricoltura%2FCIA%2FColdiretti&level=6&shown=1217.23+from+2024-07-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf), p. 35.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 12.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -41,45 +38,26 @@ Uno scatto ogni 24 mesi, al massimo 12.
 | **5** | 23,76 € | 1° luglio 2024 |
 | **6** | 22,21 € | 1° luglio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 3: seasonal third"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
 
-??? note "Per i livelli 1Q, 1, 2: seasonal upper"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+30 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 4: seasonal fourth"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli 1Q, 1, 2, 3, 4: professional 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Scadenza del contratto
 
-??? note "Per il livello 5: professional 24"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | fine | come il livello finale |
+Il contratto indica come scadenza il 31 dicembre 2027.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 7 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -193,14 +171,53 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Contributi ENPAIA (5 clausole) | 11. Aliquote, printed p. 8 | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `eban_agrifondo_missing`: chiuso con una fonte
-- `dual_apprenticeship_school_year`: chiuso con una fonte
+    ??? note "Per il livello 3: seasonal third"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/impiegati-tecnici-agricoli.md#voci-chiuse).
+    ??? note "Per i livelli 1Q, 1, 2: seasonal upper"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per il livello 4: seasonal fourth"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
 
-- [Registro tecnico](register/impiegati-tecnici-agricoli.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 1Q, 1, 2, 3, 4: professional 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello 5: professional 24"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 169.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL per i Quadri e gli Impiegati Agricoli 18 giugno 2024 (1 gennaio 2024 - 31 dicembre 2027), testo firmato (copia FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf), p. 35.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `eban_agrifondo_missing`: chiuso con una fonte
+    - `dual_apprenticeship_school_year`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/impiegati-tecnici-agricoli.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/impiegati-tecnici-agricoli.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

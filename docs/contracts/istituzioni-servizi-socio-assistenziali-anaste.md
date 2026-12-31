@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 164.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -27,13 +27,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **2** | 1.425,72 € | 1.447,97 € | 1.470,22 € | +22,25 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=2&shown=1425.72+from+2026-10-01%3B+1447.97+from+2027-01-01%3B+1470.22+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.328,60 € | 1.349,33 € | 1.370,06 € | +20,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+e+Servizi+Socio-Assistenziali+%28ANASTE%29&level=1&shown=1328.60+from+2026-10-01%3B+1349.33+from+2027-01-01%3B+1370.06+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026](https://www.anaste.com/download/?wpdmdl=11171), p. 64.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 10.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -50,27 +48,26 @@ Uno scatto ogni 36 mesi, al massimo 10.
 | **2** | 26,86 € | 1° gennaio 2023 |
 | **1** | 25,31 € | 1° gennaio 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 5, 4, 3S, 3, 2, 1: professionalizzante 12"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 90% del livello finale |
-    | 6 | 12 | 95% del livello finale |
-    | 12 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli 10, 9, 8, 7, 6: professionalizzante 32"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 28 | 90% del livello finale |
-    | 28 | 32 | 95% del livello finale |
-    | 32 | fine | 100% del livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 14 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -221,7 +218,29 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 99(3-4) [↗](https://www.anaste.com/download/?wpdmdl=11171) | calcolata |
     | Trattamento di fine rapporto | Art. 99(5) [↗](https://www.anaste.com/download/?wpdmdl=11171) | non cambia la busta paga |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/istituzioni-servizi-socio-assistenziali-anaste.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 5, 4, 3S, 3, 2, 1: professionalizzante 12"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 90% del livello finale |
+        | 6 | 12 | 95% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 10, 9, 8, 7, 6: professionalizzante 32"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 28 | 90% del livello finale |
+        | 28 | 32 | 95% del livello finale |
+        | 32 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 164.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL ANASTE 2026-2028, testo sottoscritto il 9 ottobre 2026](https://www.anaste.com/download/?wpdmdl=11171), p. 64.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/istituzioni-servizi-socio-assistenziali-anaste.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

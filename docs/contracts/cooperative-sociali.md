@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13,5 all'anno. Per la paga oraria si divide per 165.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2024 | Dal 1° ottobre 2025 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -31,13 +31,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13,5 all'ann
 | **A2** | 1.345,95 € | 1.372,53 € | +26,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=A2&shown=1345.95+from+2024-10-01%3B+1372.53+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.333,54 € | 1.359,85 € | +26,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+Sociali+%28Confcooperative%2FLegacoop%2FAGCI%29&level=A1&shown=1333.54+from+2024-10-01%3B+1359.85+from+2025-10-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf), p. 106.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -58,41 +56,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **F2** | 46,48 € | 1° febbraio 2024 |
 | **F2Q** | 46,48 € | 1° febbraio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13,5 all'anno.
 
-??? note "Per i livelli A2, C2: professionalizzante 18m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 9 | 85% del livello finale |
-    | 9 | 18 | 90% del livello finale |
-    | 18 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli B, C1, C3: professionalizzante 24m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 85% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | fine | 100% del livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli D1, D2, D3, E1, E2: professionalizzante 36m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 85% del livello finale |
-    | 18 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per il livello D2: professionalizzante educatore titolato 24m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 85% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | fine | 100% del livello finale |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 15 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -255,7 +238,43 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributi previdenziali | L. 142/2001 Art. 4(2) [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | non cambia la busta paga |
     | Contributi previdenziali | L. 381/1991 Art. 4(3–3-bis) [↗](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf) | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/cooperative-sociali.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli A2, C2: professionalizzante 18m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 9 | 85% del livello finale |
+        | 9 | 18 | 90% del livello finale |
+        | 18 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli B, C1, C3: professionalizzante 24m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 85% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli D1, D2, D3, E1, E2: professionalizzante 36m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 85% del livello finale |
+        | 18 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per il livello D2: professionalizzante educatore titolato 24m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 85% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 165.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Cooperative sociali 2023-2025, testo completo (edizione Legacoopsociali 2025)](https://www.legacoopsociali.it/wp-content/uploads/low-LEGACOOP-Contratto-Collettivo-2025-COMPLETO.pdf), p. 106.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/cooperative-sociali.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

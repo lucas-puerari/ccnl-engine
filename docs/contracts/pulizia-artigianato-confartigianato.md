@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2026 | Dal 1° febbraio 2027 | Dal 1° luglio 2027 | Dal 1° febbraio 2028 | Dal 1° novembre 2028 | Dal 1° dicembre 2029 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -22,13 +22,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **5** | 1.329,97 € | 1.354,97 € | 1.389,97 € | 1.429,97 € | 1.469,97 € | 1.479,97 € | +10,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+delle+imprese+artigiane+esercenti+servizi+di+pulizia%2C+disinfezione%2C+disinfestazione%2C+derattizzazione+e+sanificazione&level=5&shown=1329.97+from+2026-07-01%3B+1354.97+from+2027-02-01%3B+1389.97+from+2027-07-01%3B+1429.97+from+2028-02-01%3B+1469.97+from+2028-11-01%3B+1479.97+from+2029-12-01&details=contract+page%2C+rules+2025.1) |
 | **6** | 1.281,15 € | 1.305,23 € | 1.338,95 € | 1.377,48 € | 1.416,01 € | 1.425,64 € | +9,63 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+delle+imprese+artigiane+esercenti+servizi+di+pulizia%2C+disinfezione%2C+disinfestazione%2C+derattizzazione+e+sanificazione&level=6&shown=1281.15+from+2026-07-01%3B+1305.23+from+2027-02-01%3B+1338.95+from+2027-07-01%3B+1377.48+from+2028-02-01%3B+1416.01+from+2028-11-01%3B+1425.64+from+2029-12-01&details=contract+page%2C+rules+2025.1) |
 
-**Fonte dei minimi:** [Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025 (scansione firmata, copia informaimpresa.it)](https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf), p. 9.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -40,42 +38,28 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **5** | 17,04 € | 1° novembre 2022 |
 | **6** | 15,49 € | 1° novembre 2022 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per il livello 5: 1-gruppo-4anni-L5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli 3S, 3: 2-gruppo-3anni-L3S-L3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | fine | 90% del livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 4, 5: 3-gruppo-18mesi-L4-L5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 65% del livello finale |
-    | 6 | 12 | 80% del livello finale |
-    | 12 | fine | 90% del livello finale |
+- Con la settimana di 6 giorni: 26 giorni.
 
-??? note "Per i livelli 4, 3, 2: 4-gruppo-impiegati-30mesi-L4-L2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | fine | 90% del livello finale |
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 17 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -216,7 +200,44 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 61 | calcolata |
     | Trattamento di fine rapporto | Art. 51 | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/pulizia-artigianato-confartigianato.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 5: 1-gruppo-4anni-L5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3S, 3: 2-gruppo-3anni-L3S-L3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+    ??? note "Per i livelli 4, 5: 3-gruppo-18mesi-L4-L5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 65% del livello finale |
+        | 6 | 12 | 80% del livello finale |
+        | 12 | fine | 90% del livello finale |
+
+    ??? note "Per i livelli 4, 3, 2: 4-gruppo-impiegati-30mesi-L4-L2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese artigiane dei servizi di pulizia, 17 dicembre 2025 (scansione firmata, copia informaimpresa.it)](https://www.informaimpresa.it/wp-content/uploads/2025/12/Rinnovo-CCNL-servizi-di-pulizie_17.12.2025.pdf), p. 9.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/pulizia-artigianato-confartigianato.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

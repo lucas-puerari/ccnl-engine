@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173,33.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° giugno 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -24,15 +24,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 971,64 € | 1.002,82 € | +31,18 € | 523,64 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=5&shown=971.64+from+2026-06-01%3B+1002.82+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
 | **6** | 852,62 € | 879,97 € | +27,35 € | 521,21 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+lavoratori+dipendenti+delle+aziende+termali&level=6&shown=852.62+from+2026-06-01%3B+879.97+from+2026-12-01&details=contract+page%2C+rules+2024.1) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [Contratto collettivo nazionale di lavoro per i lavoratori dipendenti delle aziende termali - Codice CNEL K461 - 8 ottobre 2024](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf), p. 69.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -46,37 +44,28 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **5** | 11,36 € | 1° ottobre 2024 |
 | **6** | 10,58 € | 1° ottobre 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 5: L5-terme-18m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 9 | un livello sotto |
-    | 9 | fine | a metà tra il livello di partenza e quello finale |
+## Ferie
 
-??? note "Per il livello 4: L4-terme-24m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | un livello sotto |
+20 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 4S: L4S-terme-24m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 3 livelli sotto |
-    | 12 | fine | 2 livelli sotto |
+- Con la settimana di 6 giorni: 24 giorni.
 
-??? note "Per il livello 3: L3-terme-36m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 3 livelli sotto |
-    | 18 | fine | 2 livelli sotto |
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -209,7 +198,39 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 43 II [↗](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 43 norma transitoria [↗](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf) | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/aziende-termali-federterme.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 5: L5-terme-18m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 9 | un livello sotto |
+        | 9 | fine | a metà tra il livello di partenza e quello finale |
+
+    ??? note "Per il livello 4: L4-terme-24m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
+
+    ??? note "Per il livello 4S: L4S-terme-24m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 3 livelli sotto |
+        | 12 | fine | 2 livelli sotto |
+
+    ??? note "Per il livello 3: L3-terme-36m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 3 livelli sotto |
+        | 18 | fine | 2 livelli sotto |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173,33.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Contratto collettivo nazionale di lavoro per i lavoratori dipendenti delle aziende termali - Codice CNEL K461 - 8 ottobre 2024](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf), p. 69.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/aziende-termali-federterme.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

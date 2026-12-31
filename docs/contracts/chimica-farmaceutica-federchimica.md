@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 175.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° giugno 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -41,7 +41,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **E4** | 1.905,04 € | 1.947,04 € | 1.959,04 € | +12,00 € | 19,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=E4&shown=1905.04+from+2026-07-01%3B+1947.04+from+2027-07-01%3B+1959.04+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.821,46 € | 1.861,46 € | 1.873,46 € | +12,00 € | 18,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29&level=F&shown=1821.46+from+2026-07-01%3B+1861.46+from+2027-07-01%3B+1873.46+from+2028-06-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ??? note "Minimi del settore: abrasivi"
     | Livello | Dal 1° dicembre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
@@ -83,47 +83,39 @@ La paga base del mese è il minimo più contingenza ed EDR.
     |---|---:|---:|---:|---|
     | **F** | 2.076,00 € | 2.123,00 € | +47,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Chimica+e+Farmaceutica+%28Federchimica-Farmindustria-Assistal%29%2C+lubrificanti&level=F&shown=2076.00+from+2025-12-01%3B+2123.00+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Tabelle minimi e IPO, luglio 2026, Federchimica](https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf), p. 2; [Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf), p. 48.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 10 anni | 25 |
+
+Alcuni gruppi hanno regole diverse:
+
+- Settore lubrificanti: all'inizio 20 giorni, dopo 10 anni 23 giorni, dopo 18 anni 27 giorni.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per i livelli E4, E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A3, A2, A1: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-    | 0 | fine | come il livello finale |
-
-??? note "Per i livelli E4, E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A3, A2, A1: professionalizzante fibre"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-    | 0 | fine | come il livello finale |
-
-??? note "Per i livelli E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A1: professionalizzante abrasivi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-    | 0 | fine | come il livello finale |
-
-??? note "Per i livelli G, F, E, D, C, B, A, Q2, Q1: professionalizzante lubrificanti"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
-    | 0 | fine | un livello sotto |
-
-??? note "Per il livello H: professionalizzante lubrificanti h"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 16 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -327,26 +319,63 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art.42 | calcolata |
     | Trattamento di fine rapporto | Art.42 | non cambia la busta paga |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `apprenticeship_minimo_without_ipo`: chiuso con una nostra scelta
-- `excess_hours`: chiuso con una fonte
-- `ordinary_hours_premiums`: chiuso con una nostra scelta
-- `night_shift_indemnity`: chiuso con una nostra scelta
-- `easter_and_sunday_holiday`: chiuso con una fonte
-- `participation_premiums`: chiuso con una nostra scelta
-- `una_tantum_withholding_2025`: chiuso con una nostra scelta
-- `edr_absences`: chiuso con una fonte
-- `absence_hours`: chiuso con una fonte
-- `sickness_scales_and_comporto`: chiuso con una nostra scelta
-- `other_sector_tables`: chiuso con una fonte
-- `lubrificanti_fourteenth_month`: chiuso con una fonte
-- `rol_shift_workers`: chiuso con una fonte
-- `injury_full_pay_periods`: chiuso con una nostra scelta
+    ??? note "Per i livelli E4, E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A3, A2, A1: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+        | 0 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/chimica-farmaceutica-federchimica.md#voci-chiuse).
+    ??? note "Per i livelli E4, E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A3, A2, A1: professionalizzante fibre"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+        | 0 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli E3, E2, E1, D3, D2, D1, C2, C1, B2, B1, A1: professionalizzante abrasivi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+        | 0 | fine | come il livello finale |
 
-- [Registro tecnico](register/chimica-farmaceutica-federchimica.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli G, F, E, D, C, B, A, Q2, Q1: professionalizzante lubrificanti"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
+        | 0 | fine | un livello sotto |
+
+    ??? note "Per il livello H: professionalizzante lubrificanti h"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 175.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Tabelle minimi e IPO, luglio 2026, Federchimica](https://confindustriatoscanacentroecosta.it/wp-content/uploads/2026/05/All.-Tabelle-minimi_ipo_luglio-2026.pdf), p. 2; [Ipotesi di accordo di rinnovo CCNL addetti industria chimica, chimico-farmaceutica, fibre chimiche, abrasivi, lubrificanti e GPL, 15 aprile 2025 (scansione firmata, FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/chimico_farmaceutico/250415-_CHIMICO-FARMACEUTICO_RINNOVO%20CCNL_%201-7-2025__30-6-2028.pdf), p. 48.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `apprenticeship_minimo_without_ipo`: chiuso con una nostra scelta
+    - `excess_hours`: chiuso con una fonte
+    - `ordinary_hours_premiums`: chiuso con una nostra scelta
+    - `night_shift_indemnity`: chiuso con una nostra scelta
+    - `easter_and_sunday_holiday`: chiuso con una fonte
+    - `participation_premiums`: chiuso con una nostra scelta
+    - `una_tantum_withholding_2025`: chiuso con una nostra scelta
+    - `edr_absences`: chiuso con una fonte
+    - `absence_hours`: chiuso con una fonte
+    - `sickness_scales_and_comporto`: chiuso con una nostra scelta
+    - `other_sector_tables`: chiuso con una fonte
+    - `lubrificanti_fourteenth_month`: chiuso con una fonte
+    - `rol_shift_workers`: chiuso con una fonte
+    - `injury_full_pay_periods`: chiuso con una nostra scelta
+
+    [Note di chiusura nel registro tecnico](register/chimica-farmaceutica-federchimica.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/chimica-farmaceutica-federchimica.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

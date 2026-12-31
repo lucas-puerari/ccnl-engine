@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° aprile 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -22,13 +22,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.393,87 € | 1.450,44 € | +56,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28GPG%29&level=5&shown=1393.87+from+2026-04-01%3B+1450.44+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.293,87 € | 1.350,44 € | +56,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28GPG%29&level=6&shown=1293.87+from+2026-04-01%3B+1350.44+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf](https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf), p. 1.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 6.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -40,37 +38,30 @@ Uno scatto ogni 36 mesi, al massimo 6.
 | **5** | 20,52 € | 1° giugno 2023 |
 | **6** | 19,66 € | 1° giugno 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 4, 3: professionalizzante 3 4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello 5: professionalizzante 5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | fine | come il livello finale |
+25 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 6: professionalizzante 6"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+- Con il turno 5 + 1: 25 giorni.
+- Con il turno 6 + 1 + 1: 23 giorni.
+- Con il turno 5 + 2: 22 giorni.
 
-??? note "Per il livello 2: professionalizzante 2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 17 | un livello sotto |
-    | 17 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 8 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -229,13 +220,44 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 141 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | calcolata |
     | Trattamento di fine rapporto | Art. 141 [↗](https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf) | non cambia la busta paga |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `terziario_tax_sector_unverified`: chiuso con una fonte
+    ??? note "Per i livelli 4, 3: professionalizzante 3 4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/vigilanza-privata-assiv.md#voci-chiuse).
+    ??? note "Per il livello 5: professionalizzante 5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per il livello 6: professionalizzante 6"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
 
-- [Registro tecnico](register/vigilanza-privata-assiv.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 2: professionalizzante 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 17 | un livello sotto |
+        | 17 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [vigilanza-privata-assiv: Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf](https://www.univigilanza.it/download.aspx?file=/public/ccnl/Tabelle_Retributive_Accordo_Integrativo_Filcams_Fisascat_UILTuCS_16_Febbraio_2024.pdf), p. 1.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `terziario_tax_sector_unverified`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/vigilanza-privata-assiv.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/vigilanza-privata-assiv.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

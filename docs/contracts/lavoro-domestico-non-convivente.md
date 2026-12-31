@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173,33.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Errore? |
 |---|---:|---|
@@ -29,13 +29,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **AS** | 1.171,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoro+Domestico+%E2%80%94+DOMINA%2FFIDALDO%2FASSINDATCOLF+%28non+conviventi%29&level=AS&shown=1171.73+from+2026-01-01&details=contract+page%2C+rules+2026.3) |
 | **A** | 1.128,40 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Lavoro+Domestico+%E2%80%94+DOMINA%2FFIDALDO%2FASSINDATCOLF+%28non+conviventi%29&level=A&shown=1128.40+from+2026-01-01&details=contract+page%2C+rules+2026.3) |
 
-**Fonte dei minimi:** [CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)](https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf), p. 26, 59.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 7.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -54,9 +52,26 @@ Uno scatto ogni 24 mesi, al massimo 7.
 | **CS_RIPOSI** | 61,78 € | 1° gennaio 2026 |
 | **DS_RIPOSI** | 74,53 € | 1° gennaio 2026 |
 
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+26 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 16 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -165,15 +180,19 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 41 c. 1 | calcolata |
     | Trattamento di fine rapporto | Art. 41 c. 2 | calcolata |
 
-## Limiti chiusi
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173,33.
 
-- `seniority_frozen_at_2026`: chiuso con una fonte
-- `extra_month_hours`: chiuso con una fonte
-- `oncological_comporto`: chiuso con una nostra scelta
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL sulla disciplina del rapporto di lavoro domestico, 28 ottobre 2025 (testo Assindatcolf)](https://lavorodomestico.assindatcolf.it/wp-content/uploads/2026/04/CCNL.pdf), p. 26, 59.
 
-[Note di chiusura nel registro tecnico](register/lavoro-domestico-non-convivente.md#voci-chiuse).
+??? note "Casi limite del calcolo già chiusi"
+    - `seniority_frozen_at_2026`: chiuso con una fonte
+    - `extra_month_hours`: chiuso con una fonte
+    - `oncological_comporto`: chiuso con una nostra scelta
 
-## Per saperne di più
+    [Note di chiusura nel registro tecnico](register/lavoro-domestico-non-convivente.md#voci-chiuse).
 
-- [Registro tecnico](register/lavoro-domestico-non-convivente.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/lavoro-domestico-non-convivente.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

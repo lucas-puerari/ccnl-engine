@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 174,5.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -41,35 +41,35 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5-0** | 2.325,31 € | 2.382,32 € | +57,01 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=5-0&shown=2325.31+from+2026-07-01%3B+2382.32+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **6-0** | 2.022,90 € | 2.072,49 € | +49,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Energia+e+Petrolio+%28Confindustria+Energia%29&level=6-0&shown=2022.90+from+2026-07-01%3B+2072.49+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL Energia e Petrolio, testo definitivo 2025-2027 (CNEL accordo 239758)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758), p. 97.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 10 anni | 25 |
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per i livelli 2-1, 2-2, 2-3, 2-4, 3-1, 3-2, 3-3, 3-4: livelli 2 3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 90% del livello finale |
-    | 12 | fine | 95% del livello finale |
-
-??? note "Per i livelli 4-1, 4-2, 4-3, 4-4: livello 4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 90% del livello finale |
-    | 12 | fine | 95% del livello finale |
-
-??? note "Per i livelli 5-0, 5-1, 5-2, 5-3, 5-4: livello 5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | fine | 90% del livello finale |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 13 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -181,7 +181,33 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 42-bis | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 52 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/energia-petrolio-confindustria.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 2-1, 2-2, 2-3, 2-4, 3-1, 3-2, 3-3, 3-4: livelli 2 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 90% del livello finale |
+        | 12 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 4-1, 4-2, 4-3, 4-4: livello 4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 90% del livello finale |
+        | 12 | fine | 95% del livello finale |
+
+    ??? note "Per i livelli 5-0, 5-1, 5-2, 5-3, 5-4: livello 5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | fine | 90% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 174,5.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Energia e Petrolio, testo definitivo 2025-2027 (CNEL accordo 239758)](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758), p. 97.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/energia-petrolio-confindustria.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

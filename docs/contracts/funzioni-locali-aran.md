@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | S105 |
 | **Ultimo rinnovo** | 23 febbraio 2026 |
-| **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 109 su 169 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -23,13 +22,40 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **OPERATORI ESPERTI** | 1.796,60 € | 1.828,80 € | +32,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=OPERATORI_ESPERTI&shown=1796.60+from+2026-01-01%3B+1828.80+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **OPERATORI** | 1.724,21 € | 1.755,04 € | +30,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comparto+Funzioni+Locali+2022-2024+%E2%80%94+ARAN&level=OPERATORI&shown=1724.21+from+2026-01-01%3B+1755.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL comparto Funzioni locali 2025-2027, sottoscritto il 28 ottobre 2026](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf), p. 55.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 26 (fino al 31 dicembre 2026) |
+| Dopo 3 anni | 28 |
+
+Dal 1° gennaio 2027: 28 giorni.
+
+- Con la settimana di 6 giorni: all'inizio 30 giorni (fino al 31 dicembre 2026), dopo 3 anni 32 giorni. Dal 1° gennaio 2027: 32 giorni.
+- Con la settimana di 4 giorni: all'inizio 20,8 giorni (fino al 31 dicembre 2026), dopo 3 anni 22,4 giorni. Dal 1° gennaio 2027: 22,4 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2024.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 11 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -245,13 +271,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | 2022-2024 Art. 55(9-ter), (9-quater), PDF p. 78 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 57(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf) | calcolata |
 
-## Limiti chiusi
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
 
-- `renewal_2025_2027_missing`: chiuso con una fonte
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL comparto Funzioni locali 2025-2027, sottoscritto il 28 ottobre 2026](https://www.aranagenzia.it/wp-content/uploads/2026/10/CCNL-comparto-FL-25-27-_-firmato-2.pdf), p. 55.
 
-[Note di chiusura nel registro tecnico](register/funzioni-locali-aran.md#voci-chiuse).
+??? note "Casi limite del calcolo già chiusi"
+    - `renewal_2025_2027_missing`: chiuso con una fonte
 
-## Per saperne di più
+    [Note di chiusura nel registro tecnico](register/funzioni-locali-aran.md#voci-chiuse).
 
-- [Registro tecnico](register/funzioni-locali-aran.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/funzioni-locali-aran.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

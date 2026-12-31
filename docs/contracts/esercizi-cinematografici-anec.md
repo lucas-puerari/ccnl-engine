@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -33,13 +33,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **A** | 1.170,00 € | 1.186,72 € | +16,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=A&shown=1170.00+from+2025-07-01%3B+1186.72+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.170,00 € | 1.186,72 € | +16,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Esercizi+Cinematografici+e+Cinema-Teatrali+%28ANEC%29&level=1&shown=1170.00+from+2025-07-01%3B+1186.72+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [esercizi-cinematografici-anec: tabelle retributive (ipca.pdf)](https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf), p. 3.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -59,20 +57,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **QB** | 24,82 € | 1° gennaio 2023 |
 | **QA** | 26,75 € | 1° gennaio 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 1, A, 2, B, 3, C, D, 4, E, 5, 5S, F, Q, QB, QA: standard"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 24 | 80% del livello finale |
-    | 24 | fine | 90% del livello finale |
+## Ferie
+
+24 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 13 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -190,7 +194,22 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 48 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Art. 49 [↗](https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf) | calcolata, lettura da confermare |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/esercizi-cinematografici-anec.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 1, A, 2, B, 3, C, D, 4, E, 5, 5S, F, Q, QB, QA: standard"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 24 | 80% del livello finale |
+        | 24 | fine | 90% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [esercizi-cinematografici-anec: tabelle retributive (ipca.pdf)](https://anec.it/wp-content/uploads/2026/02/VerbaleTabelle-aggiornate-12-.02.2026.pdf), p. 3.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/esercizi-cinematografici-anec.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

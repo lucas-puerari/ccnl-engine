@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173,33.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° marzo 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -27,24 +27,28 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **7** | 1.924,72 € | 1.992,87 € | 2.053,35 € | +60,48 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Minerarie+%28ASSORISORSE%29&level=7&shown=1924.72+from+2026-03-01%3B+1992.87+from+2027-01-01%3B+2053.35+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
 | **8** | 1.764,64 € | 1.823,90 € | 1.876,49 € | +52,59 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Attivita+Minerarie+%28ASSORISORSE%29&level=8&shown=1764.64+from+2026-03-01%3B+1823.90+from+2027-01-01%3B+1876.49+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
 
-**Fonte dei minimi:** [Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf), p. 8.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+I giorni di ferie non sono nei dati di questa pagina.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per i livelli 1S, 1, 2, 3, 4, 5, 6, 7, 8: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 85% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | fine | 95% del livello finale |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 27 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -256,14 +260,28 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Parte operai art. 21 c. 1 a-c | non ancora calcolata |
     | Trattamento di fine rapporto | Parte operai art. 21 c. 1 d | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `additional_months_unconfirmed`: chiuso con una fonte
-- `ocr_salary_values`: chiuso con una fonte
+    ??? note "Per i livelli 1S, 1, 2, 3, 4, 5, 6, 7, 8: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 85% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | fine | 95% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/attivita-minerarie-assorisorse.md#voci-chiuse).
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173,33.
 
-## Per saperne di più
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di rinnovo CCNL Attività Minerarie 2025-2028, 11 luglio 2025 (ASSORISORSE, FILCTEM, FEMCA, UILTEC), scansione firmata, copia FILCTEM-CGIL](https://www.filctemcgil.it/images/download/CONTRATTI/miniere/250711_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202025-2028.pdf), p. 8.
 
-- [Registro tecnico](register/attivita-minerarie-assorisorse.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Casi limite del calcolo già chiusi"
+    - `additional_months_unconfirmed`: chiuso con una fonte
+    - `ocr_salary_values`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/attivita-minerarie-assorisorse.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/attivita-minerarie-assorisorse.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

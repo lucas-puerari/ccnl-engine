@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | I100 |
 | **Ultimo rinnovo** | 6 dicembre 2024 |
-| **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 119 su 119 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 168.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -26,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **6** | 1.625,41 € | 1.625,41 € | 1.633,67 € | +8,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=6&shown=1625.41+from+2026-01-01%3B+1625.41+from+2027-01-01%3B+1633.67+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **6J** | 1.625,41 € | 1.625,41 € | 1.633,67 € | +8,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Logistica%2C+Trasporto+Merci+e+Spedizione+%28Confetra%29&level=6J&shown=1625.41+from+2026-01-01%3B+1625.41+from+2027-01-01%3B+1633.67+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf), p. 80; [CCNL Logistica, Trasporto Merci e Spedizione, consolidated text 2025](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf), p. 81.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -47,27 +44,28 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **6** | 20,66 € | 1° gennaio 2025 |
 | **6J** | - | 1° gennaio 2026 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 1, 2, 3, 3S, 4, 4J, 5, 6, 6J: standard"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 75% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli 1, 2, 3, 3S, 4, 4J, 5, 6: profili artigiani"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 90% del livello finale |
-    | 12 | 24 | 95% del livello finale |
-    | 24 | fine | 100% del livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
+
+- Con la settimana di 6 giorni: 26 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2027.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 14 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -226,19 +224,40 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 37 norma transitoria [↗](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf) | non cambia la busta paga |
     | Trattamento di fine rapporto | Art. 43 c. 7 [↗](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf) | non cambia la busta paga |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `holiday_during_injury`: chiuso con una fonte
-- `edr_2021_in_daily_base`: chiuso con una fonte
-- `sixth_day_overtime`: chiuso con una fonte
-- `health_and_bilateral_funds`: chiuso con una fonte
-- `inps_employer_class_unconfirmed`: chiuso con una fonte
-- `level_6j_apprenticeship`: chiuso con una fonte
-- `part_time_supplementary_rate`: chiuso con una fonte
+    ??? note "Per i livelli 1, 2, 3, 3S, 4, 4J, 5, 6, 6J: standard"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 75% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/logistica-trasporto-confetra.md#voci-chiuse).
+    ??? note "Per i livelli 1, 2, 3, 3S, 4, 4J, 5, 6: profili artigiani"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 90% del livello finale |
+        | 12 | 24 | 95% del livello finale |
+        | 24 | fine | 100% del livello finale |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 168.
 
-- [Registro tecnico](register/logistica-trasporto-confetra.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Logistica, Trasporto Merci e Spedizione 6 dicembre 2024, testo unico (Verbale di accordo 25 settembre 2025)](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf), p. 80; [CCNL Logistica, Trasporto Merci e Spedizione, consolidated text 2025](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf), p. 81.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `holiday_during_injury`: chiuso con una fonte
+    - `edr_2021_in_daily_base`: chiuso con una fonte
+    - `sixth_day_overtime`: chiuso con una fonte
+    - `health_and_bilateral_funds`: chiuso con una fonte
+    - `inps_employer_class_unconfirmed`: chiuso con una fonte
+    - `level_6j_apprenticeship`: chiuso con una fonte
+    - `part_time_supplementary_rate`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/logistica-trasporto-confetra.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/logistica-trasporto-confetra.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

@@ -78,6 +78,18 @@ def month(iso: str | None) -> str:
     return f"{_MONTHS[value.month - 1]}&nbsp;{value.year}"
 
 
+def collapsed(title: str, lines: list[str], kind: str = "note") -> list[str]:
+    """Return lines inside a closed block that the reader opens by its title.
+
+    Returns:
+        The block, its content indented, then a blank line.
+    """
+    body = [f"    {line}".rstrip() for line in lines]
+    while body and not body[-1]:
+        body.pop()
+    return [f'??? {kind} "{title}"', *body, ""]
+
+
 def cell(text: str) -> str:
     """Return a text that fits in one cell of a Markdown table.
 

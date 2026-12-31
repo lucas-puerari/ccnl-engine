@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -39,13 +39,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **D2** | 1.543,15 € | 1.578,32 € | +35,17 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=D2&shown=1543.15+from+2025-10-01%3B+1578.32+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **E** | 1.415,50 € | 1.446,08 € | +30,58 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Grafici+editoriali+e+affini+industria+%28Assografici%2C+AIE%2C+ANES%29&level=E&shown=1415.50+from+2025-10-01%3B+1446.08+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf), p. 19; [Ipotesi di accordo 19 dicembre 2023 and CCNL 19 gennaio 2021 (authorized printed edition)](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf), p. 17, 19, 172, 173, 176.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -71,35 +69,29 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **ED7** | 11,88 € | 1° luglio 2026 |
 | **ED8** | 10,33 € | 1° luglio 2026 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli C2, C1, B3, B2, B1, B1S, A, AS, Q: triennale"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 85% del livello finale |
-    | 24 | 30 | 90% del livello finale |
-    | 30 | 36 | 95% del livello finale |
-    | 36 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli D2, D1: biennale"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 4 | 70% del livello finale |
-    | 4 | 8 | 75% del livello finale |
-    | 8 | 12 | 80% del livello finale |
-    | 12 | 16 | 85% del livello finale |
-    | 16 | 20 | 90% del livello finale |
-    | 20 | 24 | 95% del livello finale |
-    | 24 | fine | 100% del livello finale |
+27 giorni di ferie all'anno, a tempo pieno.
+
+- Con la settimana di 6 giorni: 27 giorni.
+- Con la settimana di 5 giorni: 22,5 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 18 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -299,7 +291,37 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro a domicilio | Art. 47 d | calcolata, lettura da confermare |
     | Lavoro a domicilio | Art. 47 e | calcolata, lettura da confermare |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/grafica-editoria-aieg.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli C2, C1, B3, B2, B1, B1S, A, AS, Q: triennale"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 85% del livello finale |
+        | 24 | 30 | 90% del livello finale |
+        | 30 | 36 | 95% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli D2, D1: biennale"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 4 | 70% del livello finale |
+        | 4 | 8 | 75% del livello finale |
+        | 8 | 12 | 80% del livello finale |
+        | 12 | 16 | 85% del livello finale |
+        | 16 | 20 | 90% del livello finale |
+        | 20 | 24 | 95% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL grafici editoriali 2024-2026: ipotesi di accordo 19 dicembre 2023 (scansione firmata) con tabelle degli incrementi e testo a stampa del CCNL 19 gennaio 2021 (FISTel-CISL Veneto)](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf), p. 19; [Ipotesi di accordo 19 dicembre 2023 and CCNL 19 gennaio 2021 (authorized printed edition)](https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf), p. 17, 19, 172, 173, 176.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/grafica-editoria-aieg.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

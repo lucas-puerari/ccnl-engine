@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2026 | Dal 1° giugno 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -30,13 +30,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **E2** | 1.738,53 € | 1.783,43 € | +44,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria-Assopiastrelle%29&level=E2&shown=1738.53+from+2026-07-01%3B+1783.43+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 | **F** | 1.625,62 € | 1.666,45 € | +40,83 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Ceramica+Industria+%28Confindustria-Assopiastrelle%29&level=F&shown=1625.62+from+2026-07-01%3B+1666.45+from+2027-06-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [ceramica-industria-confindustria: tabelle retributive (240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf)](https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf), p. 3.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -53,18 +51,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **E2** | 8,78 € | 1° settembre 2024 |
 | **F** | 7,75 € | 1° settembre 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli A, B1, B2, C1, C2, C3, D1, D2, D3, E1, E2, F: qualificazione professionale"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 95% del livello finale |
+## Ferie
+
+20 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 16 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -208,13 +214,25 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | p. 64 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | p. 77 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `apprentice_seniority_amount`: chiuso con una nostra scelta
+    ??? note "Per i livelli A, B1, B2, C1, C2, C3, D1, D2, D3, E1, E2, F: qualificazione professionale"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 95% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/ceramica-industria-confindustria.md#voci-chiuse).
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
 
-## Per saperne di più
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [ceramica-industria-confindustria: tabelle retributive (240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf)](https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf), p. 3.
 
-- [Registro tecnico](register/ceramica-industria-confindustria.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Casi limite del calcolo già chiusi"
+    - `apprentice_seniority_amount`: chiuso con una nostra scelta
+
+    [Note di chiusura nel registro tecnico](register/ceramica-industria-confindustria.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/ceramica-industria-confindustria.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

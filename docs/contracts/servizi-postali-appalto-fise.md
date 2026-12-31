@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2025 | Dal 1° dicembre 2025 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -25,42 +25,32 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **4** | 1.381,24 € | 1.409,19 € | +27,95 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=4&shown=1381.24+from+2025-01-01%3B+1409.19+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 | **5** | 1.300,28 € | 1.325,69 € | +25,41 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+Postali+in+Appalto+%28ASSOPOSTE%29&level=5&shown=1300.28+from+2025-01-01%3B+1325.69+from+2025-12-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
-**Fonte dei minimi:** [servizi-postali-appalto-fise: tabelle retributive (ccnl-servizi-postali-versione-stampa-250624.pdf)](https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf), p. 84.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
+
+## Ferie
+
+22 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per il livello 1: professionalizzante - dest livello 1"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 3 livelli sotto |
-    | 18 | fine | un livello sotto |
-
-??? note "Per il livello 2: professionalizzante - dest livello 2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 4 livelli sotto |
-    | 18 | fine | 2 livelli sotto |
-
-??? note "Per il livello 3: professionalizzante - dest livello 3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 3 livelli sotto |
-    | 18 | fine | 2 livelli sotto |
-
-??? note "Per il livello 4: professionalizzante - dest livello 4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Malattia e infortunio: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -68,7 +58,38 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Infortunio sul lavoro | Art. 25 c. 18 [↗](https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf) | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 25 c. 22 [↗](https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf) | calcolata, lettura da confermare |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/servizi-postali-appalto-fise.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 1: professionalizzante - dest livello 1"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 3 livelli sotto |
+        | 18 | fine | un livello sotto |
+
+    ??? note "Per il livello 2: professionalizzante - dest livello 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 4 livelli sotto |
+        | 18 | fine | 2 livelli sotto |
+
+    ??? note "Per il livello 3: professionalizzante - dest livello 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 3 livelli sotto |
+        | 18 | fine | 2 livelli sotto |
+
+    ??? note "Per il livello 4: professionalizzante - dest livello 4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [servizi-postali-appalto-fise: tabelle retributive (ccnl-servizi-postali-versione-stampa-250624.pdf)](https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf), p. 84.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/servizi-postali-appalto-fise.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

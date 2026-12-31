@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | B132 |
 | **Ultimo rinnovo** | 9 aprile 2026 |
-| **Scadenza** | 31 dicembre 2028 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 3 su 101 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2026 | Dal 1° gennaio 2027 | Dal 1° giugno 2027 | Dal 1° luglio 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -79,13 +78,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
     | **TR 2** | 1.319,72 € | 1.344,79 € | 1.365,69 € | 1.428,38 € | +62,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29%2C+trasformazione+vetro+piano&level=TR_2&shown=1319.72+from+2026-10-01%3B+1344.79+from+2027-01-01%3B+1365.69+from+2027-06-01%3B+1428.38+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
     | **TR 1** | 1.177,29 € | 1.199,68 € | 1.218,34 € | 1.274,31 € | +55,97 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Vetro+%28Industrie%29+%E2%80%94+Settori+Meccanizzati+%28Prime+Lavorazioni%29%2C+trasformazione+vetro+piano&level=TR_1&shown=1177.29+from+2026-10-01%3B+1199.68+from+2027-01-01%3B+1218.34+from+2027-06-01%3B+1274.31+from+2028-07-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL vetro e lampade, rinnovo 9 aprile 2026 (Assovetro, Filctem, Femca, Uiltec), tabelle retributive firmate](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf), p. 4.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -135,31 +132,24 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **LD_I** | 10,33 € | 1° marzo 2023 |
 | **LD_L** | 8,26 € | 1° marzo 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli E2, E3, D, D2, D3, C, C2, B, B2, A, A2, TR_3, TR_4, TR_5, TR_5A, TR_6, TR_6A, TR_7, TR_8, TR_8A, SO_3, SO_4, SO_5, SO_6, SO_7, SO_8, SO_8A, SO_9, SO_9A, LD_H, LD_G, LD_F, LD_E, LD_D, LD_C, LD_B, LD_A: professional two positions available"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 1 | 2 livelli sotto |
-    | 1 | fine | un livello sotto |
+## Ferie
 
-??? note "Per i livelli E, TR_2, SO_2, LD_I: professional one position available"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 1 | un livello sotto |
-    | 1 | fine | un livello sotto |
+I giorni di ferie non sono nei dati di questa pagina.
 
-??? note "Per i livelli F, TR_1, SO_1, LD_L: professional bottom position"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 1 | come il livello finale |
-    | 1 | fine | come il livello finale |
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2028.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 17 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -299,7 +289,33 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 74 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 75 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/vetro-meccanizzato-assovetro.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli E2, E3, D, D2, D3, C, C2, B, B2, A, A2, TR_3, TR_4, TR_5, TR_5A, TR_6, TR_6A, TR_7, TR_8, TR_8A, SO_3, SO_4, SO_5, SO_6, SO_7, SO_8, SO_8A, SO_9, SO_9A, LD_H, LD_G, LD_F, LD_E, LD_D, LD_C, LD_B, LD_A: professional two positions available"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 1 | 2 livelli sotto |
+        | 1 | fine | un livello sotto |
+
+    ??? note "Per i livelli E, TR_2, SO_2, LD_I: professional one position available"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 1 | un livello sotto |
+        | 1 | fine | un livello sotto |
+
+    ??? note "Per i livelli F, TR_1, SO_1, LD_L: professional bottom position"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 1 | come il livello finale |
+        | 1 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL vetro e lampade, rinnovo 9 aprile 2026 (Assovetro, Filctem, Femca, Uiltec), tabelle retributive firmate](https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf), p. 4.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/vetro-meccanizzato-assovetro.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

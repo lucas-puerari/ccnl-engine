@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 168.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° maggio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -25,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **V** | 1.666,82 € | 1.704,22 € | 1.750,97 € | +46,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+agenti+immobiliari+professionali+e+mandatari+a+titolo+oneroso&level=V&shown=1666.82+from+2026-01-01%3B+1704.22+from+2027-01-01%3B+1750.97+from+2027-05-01&details=contract+page%2C+rules+2026.2) |
 | **VI** | 1.549,75 € | 1.582,39 € | 1.623,19 € | +40,80 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+agenti+immobiliari+professionali+e+mandatari+a+titolo+oneroso&level=VI&shown=1549.75+from+2026-01-01%3B+1582.39+from+2027-01-01%3B+1623.19+from+2027-05-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese di mediazione immobiliare FIAIP, 19 maggio 2025 (scansione firmata, copia FIAIP)](https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf), p. 7.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 10.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -43,47 +41,28 @@ Uno scatto ogni 36 mesi, al massimo 10.
 | **V** | 22,21 € | 1° maggio 2025 |
 | **VI** | 21,17 € | 1° maggio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello II: II-agenti-immobiliari-36m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | 36 | un livello sotto |
-    | 36 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello III: III-agenti-immobiliari-36m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | 36 | un livello sotto |
-    | 36 | fine | come il livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello III: III-mediazione-specialistico-24m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+I giorni sono contati su una settimana di 6 giorni lavorativi.
 
-??? note "Per il livello IV: IV-agenti-immobiliari-36m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | 36 | un livello sotto |
-    | 36 | fine | come il livello finale |
+In casi particolari i giorni possono essere diversi.
 
-??? note "Per il livello V: V-agenti-immobiliari-36m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 36 | un livello sotto |
-    | 36 | fine | come il livello finale |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 18 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -209,7 +188,49 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 178 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 180 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/agenti-immobiliari-fiaip.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello II: II-agenti-immobiliari-36m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello III: III-agenti-immobiliari-36m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello III: III-mediazione-specialistico-24m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello IV: IV-agenti-immobiliari-36m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello V: V-agenti-immobiliari-36m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 168.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo di rinnovo del CCNL per i dipendenti delle imprese di mediazione immobiliare FIAIP, 19 maggio 2025 (scansione firmata, copia FIAIP)](https://www.fiaip.it/wp-content/uploads/2025/06/250519-Ipotesi-di-accordo-Fiaip-OOSS-firmata-1.pdf), p. 7.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/agenti-immobiliari-fiaip.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)
