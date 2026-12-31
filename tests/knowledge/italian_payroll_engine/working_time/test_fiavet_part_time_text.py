@@ -32,7 +32,8 @@ pytestmark = pytest.mark.census(_AGREEMENT)
 def _require_review(code: str, rate: str) -> None:
     """Check the draft rate; posting only opens after an independent review."""
     work = load_ccnl(_AGREEMENT).work_rules
-    assert work is not None and work.time_supplements is not None
+    assert work is not None
+    assert work.time_supplements is not None
     band = next(b for b in work.time_supplements.overtime_bands if b.code == code)
     assert band.rate.value_at(date(2026, 3, 10)) == Decimal(rate)
     if band.provenance is None or band.provenance.status != "verified":

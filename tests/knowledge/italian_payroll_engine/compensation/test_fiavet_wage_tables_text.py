@@ -53,7 +53,10 @@ def test_renewal_table_adds_each_printed_tranche(
 
 def test_june_2024_starting_minima() -> None:
     """The baseline is the national table as of 30 June 2024, not 2019 rates."""
-    printed = "2210.16 2046.20 1906.44 1742.47 1643.37 1550.69 1454.28 1398.37 1378.55 1291.81"
+    printed = (
+        "2210.16 2046.20 1906.44 1742.47 1643.37 "
+        "1550.69 1454.28 1398.37 1378.55 1291.81"
+    )
     assert {
         level.code: level.base_salary.value_at(date(2024, 6, 30))
         for level in load_ccnl(_AGREEMENT).levels

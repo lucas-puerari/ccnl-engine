@@ -1,6 +1,6 @@
 """Fiavet paid leave and permits at level 4, monthly minimum EUR 1640.69.
 
-2019 pp. 45-46 art. 108: "riduzione dell’orario annuale pari a 104 ore";
+2019 pp. 45-46 art. 108: annual reduction of 104 hours;
 32 former-holiday hours are included; leftovers are payable or carry to
 June. The 2024 renewal PDF p. 22 protects permit accrual on parental leave.
 2019 p. 50 art. 124: "ferie nella misura di ventisei giorni".

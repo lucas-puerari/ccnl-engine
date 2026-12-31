@@ -3,7 +3,7 @@
 Christmas pays a month's current wages; July pays June 30 wages for a
 July-June window. Art. 157 c. 4 protects maternity, both paternity leaves
 and parental leave; Art. 158 c. 6 protects maternity and paternity from
-signature but parental leave only "A far data dall’1.12.2027".
+signature but parental leave only from 1 December 2027.
 """
 
 from __future__ import annotations

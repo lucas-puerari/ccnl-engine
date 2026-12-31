@@ -52,7 +52,8 @@ def _regular_notice(
 def test_notice_table_has_all_three_tenure_bands_for_both_causes() -> None:
     """The signed table groups levels; 60 and 120 months are inclusive."""
     work = load_ccnl(_AGREEMENT).work_rules
-    assert work is not None and work.notice is not None
+    assert work is not None
+    assert work.notice is not None
     groups = {b.levels for b in work.notice.bands}
     assert groups == {("QA", "QB"), ("1",), ("2", "3"), ("4", "5"), ("6S", "6", "7")}
     expected = [

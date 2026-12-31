@@ -50,9 +50,7 @@ def _paid(result: PeriodResult, kind: str) -> list[Decimal]:
     return [i.amount for i in result.pay_items if i.kind == kind]
 
 
-def test_five_calendar_months_are_topped_up_for_maternity_or_alternative_paternity() -> (
-    None
-):
+def test_five_month_top_up_for_maternity_or_alternative_paternity() -> None:
     """May: 1300 x 14 / 360 x 31 x .8 = 1253.78; gross it up and add 251.36."""
     may = _maternity(5)
     assert _paid(may, "maternity_item") == [Decimal("1253.78")]
