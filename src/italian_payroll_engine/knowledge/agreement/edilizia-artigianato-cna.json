@@ -1499,7 +1499,31 @@
             "extraction_timestamp": "2026-12-31T11:19:01Z",
             "effective_from": "2025-05-01",
             "verification_status": "unverified"
-          }
+          },
+          "corroboration": [
+            {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
+                  "title": "CCNL dipendenti delle imprese artigiane e delle PMI industriali dell'edilizia e affini, testo integrale armonizzato 20 maggio 2025 (FENEAL-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
+                  "sha256": "0c6e4b8d8ade933714625ae443c2fce283ad503acf121c22bd5177dfe7bc5d94"
+                },
+                "section": "Annex F, point 3",
+                "quote": "rispettivamente al 90% ed all’80% di quello dell’operaio comune.",
+                "page": "177"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T12:10:45Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "The APE annex corroborates the 90% and 80% order for discontinuous workers. It is not the letter b) wage table and does not determine the split among pay components. Keep the existing declared reading and provincial variants."
+            }
+          ]
         },
         "divisor_provenance": {
           "status": "derived",
@@ -6670,7 +6694,7 @@
     "effective_from": "2025-05-01",
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-    "source_hash": "add3f307f4655f2b272ae734324a73e8648bdb6507967bcc4124e04b7e27e457",
+    "source_hash": "46bece5d73dcafe5f5825fd50af6202f396edcc21e702854aee9f82da2d782a8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
