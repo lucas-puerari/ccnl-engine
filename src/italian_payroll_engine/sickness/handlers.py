@@ -52,10 +52,9 @@ from italian_payroll_engine.sickness.holiday.category.rules import (
 )
 from italian_payroll_engine.sickness.holiday.rules import legacy_section_issue
 from italian_payroll_engine.sickness.issue.handlers import (
-    CUMULATION_LIMITATION,
     episode_decision,
     episode_issues,
-    episode_limitations,
+    episode_window_notices,
 )
 from italian_payroll_engine.sickness.notice.rules import episode_terms
 from italian_payroll_engine.sickness.owed.rules import kept_share
@@ -75,7 +74,6 @@ if TYPE_CHECKING:
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
 __all__ = [
-    "CUMULATION_LIMITATION",
     "EpisodePay",
     "_handle_sickness_episode",
     "episode_pay",
@@ -279,9 +277,12 @@ def _handle_sickness_episode(
         issues = (*issues, asked)
     effect = EventEffect(
         decisions=[episode_decision(event, span, pay, terms, issues)],
-        issues=[*issues, *quota_week_issues(terms.quota, "sickness")],
+        issues=[
+            *issues,
+            *quota_week_issues(terms.quota, "sickness"),
+            *episode_window_notices(event, pay, terms),
+        ],
         sickness_episode=None if event.thermal_cure else event.through(span[1]),
-        limitations=episode_limitations(event, pay, terms),
     )
     if pay is None:
         return effect

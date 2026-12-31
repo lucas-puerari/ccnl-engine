@@ -18,8 +18,8 @@ from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.sunday_holiday.rules import divisor as _divisor
 from italian_payroll_engine.compensation.sunday_holiday.services import (
+    _QUOTA_NOTICE,
     CAPABILITY,
-    CLAUSE_LIMITATION,
     SundayHoliday,
 )
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
@@ -121,7 +121,12 @@ def _decisions(result: PeriodResult) -> list[tuple[str, Decimal | None]]:
 
 
 def _limited(result: PeriodResult) -> bool:
-    return CLAUSE_LIMITATION in {lim.id for lim in result.limitations}
+    """Check whether the run carries an unresolved holiday quota notice.
+
+    Returns:
+        Whether the notice is present.
+    """
+    return _QUOTA_NOTICE in result.issues
 
 
 def _quota(result: PeriodResult) -> Decimal:
@@ -241,15 +246,16 @@ def test_the_ccnl_clause_pays_its_own_holidays() -> None:
     ],
     ids=["no-clause", "november-fourth", "no-divisor"],
 )
-def test_an_unsourced_holiday_records_the_limitation(
+def test_an_unsourced_holiday_records_a_notice(
     ccnl: tuple[str, str], year: int, month: int, days: str
 ) -> None:
-    """Nothing is paid, and the run records the limitation of the clause."""
+    """Nothing is paid; the run explains that without adding a blocker."""
     result = _run(ccnl, year, month, repo=_NoHolidayHours())
 
     assert _decisions(result) == [("not_paid", Decimal(0))]
     assert _quota(result) == 0
     assert _limited(result)
+    assert not _QUOTA_NOTICE.blocks
     (decision,) = (d for d in result.decisions if d.capability == CAPABILITY)
     assert dict(decision.inputs) == {"days": days}
 
@@ -348,7 +354,7 @@ def test_the_quota_adds_to_the_bases_it_is_taxed_in(
         limitations=frozenset({"other"}),
     )
     added = SundayHoliday(
-        amount=Decimal(3), taxed=taxed, limitations=frozenset({CLAUSE_LIMITATION})
+        amount=Decimal(3), taxed=taxed, issues=(_QUOTA_NOTICE,)
     ).added_to(totals)
 
     assert [added.inps_base, added.tfr_base, added.irpef_base] == [
@@ -356,7 +362,8 @@ def test_the_quota_adds_to_the_bases_it_is_taxed_in(
         Decimal(20 + bases[1]),
         Decimal(30 + bases[2]),
     ]
-    assert added.limitations == {"other", CLAUSE_LIMITATION}
+    assert added.issues == (_QUOTA_NOTICE,)
+    assert added.limitations == {"other"}
 
 
 @pytest.mark.parametrize(("in_base", "tfr"), [(True, "26.75"), (False, "20")])
@@ -508,8 +515,9 @@ def test_a_part_year_ex_holiday_records_the_limitation(
     """Paid "in ragione annua": the share of a part year is not sourced."""
     result = _run(_CERAMICA, 2026, 8, employment_period=employment_period)
 
-    assert [reason for reason, _ in _decisions(result)] == ["ex_november_fourth"]
-    assert _limited(result)
+    assert _decisions(result) == [("ex_november_fourth", Decimal("96.17"))]
+    (notice,) = (i for i in result.issues if i.code == "ex_november_fourth_full_quota")
+    assert not notice.blocks
 
 
 @pytest.mark.parametrize(
@@ -523,7 +531,7 @@ def test_a_whole_year_ex_holiday_records_nothing(
     """An employment from 1 January to 31 December is paid in full."""
     result = _run(_CERAMICA, 2026, 8, employment_period=employment_period)
 
-    assert not _limited(result)
+    assert "ex_november_fourth_full_quota" not in {i.code for i in result.issues}
 
 
 def test_a_public_employment_takes_the_ex_holiday_of_its_ccnl() -> None:

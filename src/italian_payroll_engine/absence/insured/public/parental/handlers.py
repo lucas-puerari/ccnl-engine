@@ -29,7 +29,7 @@ from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
     HOURS_UNDERIVED,
     _day_hours,
     _deduction,
-    _limitations,
+    _hourly_conditions,
 )
 from italian_payroll_engine.absence.insured.parental.hourly.rules import allocate_hours
 from italian_payroll_engine.absence.insured.parental.income.rules import (
@@ -195,7 +195,7 @@ def handle_public_parental(
     effect = post_public_leave(
         PARENTAL, pay, span, clause.provenance.location, terms, ctx
     )
-    effect.limitations, income = _parental_limitations((), days, [*in_span], event)
+    effect.limitations, income = _parental_limitations(days, [*in_span], event)
     effect.issues += [
         *_fact_issues(
             before is None, missing_sixth_end=False, cohort_unknown=days.cohort_unknown
@@ -263,8 +263,10 @@ def handle_public_parental_hours(
         days.rates(), [*in_span], event.individual_income, PARENTAL
     )
     local = agreement_issue(event.local_hourly_agreement, PARENTAL)
+    effect.limitations, notices = _hourly_conditions(rule, unpublished=unpublished)
     effect.issues += [
         *issues,
+        *notices,
         *(i for i in (income, local) if i is not None),
         *_floor_notice(
             event.parental_base_pay,
@@ -272,5 +274,4 @@ def handle_public_parental_hours(
             paid_back(deduction, _reduced(in_span, clause), taken),
         ),
     ]
-    effect.limitations = _limitations((), rule, unpublished=unpublished)
     return effect

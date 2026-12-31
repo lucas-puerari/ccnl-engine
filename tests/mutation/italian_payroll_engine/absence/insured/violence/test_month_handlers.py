@@ -15,7 +15,6 @@ import pytest
 
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.insured.violence.handlers import (
-    VIOLENCE_BASE_LIMITATION,
     _clause_pay,
 )
 from italian_payroll_engine.absence.insured.violence.rules import DayShare
@@ -125,7 +124,7 @@ def test_a_closing_deduction_only_adjusts_the_ordinary_employer_target(
 def test_the_pay_before_is_asked_for_a_day_of_inps(
     ccnl_id: str, before: str, asked: bool
 ) -> None:
-    """The base of the indemnity: no day of INPS, no fact and no limitation."""
+    """The base of the indemnity: without an INPS day the base is not read."""
     leave = GenderViolenceLeaveEvent(
         days=_days(date(2026, 3, 2), date(2026, 3, 6)),
         days_taken_before=Decimal(before),
@@ -133,4 +132,4 @@ def test_the_pay_before_is_asked_for_a_day_of_inps(
     result = _run(leave, ccnl_id, 3)
     named = {b.detail.split("/")[-1] for b in result.blockers}
 
-    assert bool(named & {"violence_base_pay", VIOLENCE_BASE_LIMITATION}) is asked
+    assert ("violence_base_pay" in named) is asked

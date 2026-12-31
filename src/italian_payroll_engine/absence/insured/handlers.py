@@ -114,8 +114,6 @@ __all__ = [
 MATERNITY = "maternity_leave"
 #: Capability of a work injury.
 INJURY = "workplace_injury"
-#: Maternity paid on the pay of the run: the base of art. 23 is not computed.
-MATERNITY_BASE_LIMITATION = "maternity_daily_base"
 #: INPS pays a maternity indemnity and the leave states no base.
 MATERNITY_BASE_UNKNOWN = "maternity_base_pay_unknown"
 _INTEGRATION = "absence_integration_item"
@@ -213,7 +211,6 @@ def _handle_maternity_leave(
         capability=MATERNITY,
         field="MaternityLeaveEvent.maternity_base_pay",
         code=MATERNITY_BASE_UNKNOWN,
-        limitation=MATERNITY_BASE_LIMITATION,
     )
     holidays, asked = leave_holidays(rules, span, terms.employer, terms.category)
     pay = maternity_pay(
@@ -245,7 +242,7 @@ def _handle_maternity_leave(
     effect.issues.extend(
         first_day_notice(event, rules, topped_up=bool(pay.integration))
     )
-    effect.limitations, effect.cover = base.limitations, day_cover(pay)
+    effect.cover = day_cover(pay)
     effect.insurer_ratei = pay.insurer_ratei
     days = span_days(*span, since, 0)
     post_absence(effect, terms.absence, "maternity", days, None, ctx)

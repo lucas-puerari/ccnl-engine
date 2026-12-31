@@ -49,8 +49,7 @@ from italian_payroll_engine.provenance.source.rule.models import (
 from italian_payroll_engine.run.models import PayrollRun, RunKind
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness.issue.handlers import (
-    CUMULATION_LIMITATION,
-    episode_limitations,
+    episode_window_notices,
 )
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 from tests.integration.italian_payroll_engine.sickness.builders import (
@@ -540,7 +539,7 @@ def _after_january_and_february() -> PeriodState:
         ("marittimi-industria-armatoriale", "IV", False),
     ],
 )
-def test_earlier_episode_outside_the_chain_is_a_limitation(
+def test_bundled_cumulation_does_not_need_a_fallback_notice(
     slug: str, level: str, limited: bool
 ) -> None:
     """A March relapse chain after an unrelated January episode.
@@ -557,7 +556,7 @@ def test_earlier_episode_outside_the_chain_is_a_limitation(
     result = calculate_period(
         request, repo=bundled_repository(), resolver=bundled_policies()
     )
-    found = "sickness_cumulation_window" in {lim.id for lim in result.limitations}
+    found = "sickness_earlier_episodes_not_counted" in {i.code for i in result.issues}
     assert found is limited
 
 
@@ -566,10 +565,10 @@ def test_earlier_episode_outside_the_chain_is_a_limitation(
     [((), None, True), ((), "j", False), (("window",), None, False)],
     ids=["per-episode", "relapse", "windows"],
 )
-def test_a_per_episode_comporto_records_the_window_limitation(
+def test_a_per_episode_fallback_explains_which_episodes_are_not_counted(
     windows: tuple[str, ...], relapse: str | None, limited: bool
 ) -> None:
-    """A per-episode CCNL with an earlier episode outside the chain is limited.
+    """An earlier episode outside the relapse chain raises only a notice.
 
     No bundled CCNL counts its comporto on the episode alone any more: the
     rule is checked on terms built for it.
@@ -586,8 +585,9 @@ def test_a_per_episode_comporto_records_the_window_limitation(
         rules=SimpleNamespace(ccnl=ccnl),
         history=SicknessHistory((january, march)),
     )
-    found = episode_limitations(march, None, terms)  # type: ignore[arg-type]
-    assert (CUMULATION_LIMITATION in found) is limited
+    found = episode_window_notices(march, None, terms)  # type: ignore[arg-type]
+    assert bool(found) is limited
+    assert all(not issue.blocks for issue in found)
 
 
 @pytest.mark.parametrize(

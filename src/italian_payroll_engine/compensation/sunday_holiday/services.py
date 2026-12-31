@@ -12,8 +12,7 @@ treatment; a CCNL may pay 4 November in another month instead.  The quota
 is the monthly pay of a full month (:func:`~.rules.monthly_pay`) over the
 daily divisor of the clause or, without one, of the CCNL absences.  A run
 of a month with another holiday on a Sunday, 4 November included, in a
-CCNL that names none, records the engine limitation of the clause not
-sourced.
+CCNL that names none, records a notice when a quota could not be determined.
 """
 
 from __future__ import annotations
@@ -56,6 +55,11 @@ from italian_payroll_engine.compensation.sunday_holiday.rules import (
 from italian_payroll_engine.compensation.sunday_holiday.suspension.rules import (
     owed_days,
 )
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.variable_pay.reflection.services import run_holiday_pay
@@ -71,14 +75,33 @@ if TYPE_CHECKING:
 
 __all__ = [
     "CAPABILITY",
-    "CLAUSE_LIMITATION",
     "SundayHoliday",
     "no_quota",
     "sunday_holiday",
 ]
 
-#: Engine limitation of a holiday on a Sunday the CCNL clause is not sourced for.
-CLAUSE_LIMITATION = "sunday_holiday_ccnl_clause"
+_QUOTA_NOTICE = CalculationIssue(
+    code="sunday_holiday_quota_unresolved",
+    message=(
+        "The contract rule or daily divisor could not be determined for a holiday; "
+        "only the holiday quotas that could be calculated are included."
+    ),
+    status=CalculationStatus.FINAL,
+    capability=CAPABILITY,
+    cause=IssueCause.CONDITION,
+    blocks=False,
+)
+_PART_YEAR_NOTICE = CalculationIssue(
+    code="ex_november_fourth_full_quota",
+    message=(
+        "The full 4 November quota is included even though the employment "
+        "does not cover the whole year. Check whether the quota should be prorated."
+    ),
+    status=CalculationStatus.FINAL,
+    capability=CAPABILITY,
+    cause=IssueCause.CONDITION,
+    blocks=False,
+)
 _ZERO = Decimal(0)
 _MONTHS = 12
 
@@ -187,8 +210,7 @@ def _ex_november_fourth(
 
     Returns:
         Nothing in another month; the share of the monthly pay in its
-        month, with the limitation of an employment that does not cover
-        the whole year (the CCNL pays it "in ragione annua").
+        month, with a notice when employment does not cover the whole year.
     """
     ex = None if clause is None else clause.ex_november_fourth
     if clause is None or ex is None or ctx.request.period_id.month != ex.month:
@@ -211,7 +233,7 @@ def _ex_november_fourth(
     found = _less_outside(ctx, found, monthly)
     if _whole_year(ctx):
         return found
-    return replace(found, limitations=frozenset({CLAUSE_LIMITATION}))
+    return replace(found, issues=(_PART_YEAR_NOTICE,))
 
 
 def _permits(ctx: RunContext, days: list[tuple[str, dt.date]]) -> SundayHoliday:
@@ -262,7 +284,7 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
         "in aggiunta alla retribuzione mensile", with the payslip of the
         month, once), without such a holiday, when the CCNL pays none of
         them in the month, or for a worker whose holidays are paid as hours
-        (``holidays_by_the_hour``), but its former holidays; the limitation of a
+        (``holidays_by_the_hour``), but its former holidays; a notice for a
         holiday the CCNL clause is not sourced for (and of a CCNL without a daily
         divisor the engine applies), with a nil decision when nothing is paid; the
         earning, entry and decision of the paid holidays at the CCNL daily
@@ -306,5 +328,6 @@ def sunday_holiday(ctx: RunContext) -> SundayHoliday:
     else:
         # No holiday, or all paid apart or not at all.
         return ex
-    limitations = frozenset({CLAUSE_LIMITATION} if open_clause else ())
-    return replace(result, limitations=limitations).plus(ex)
+    if open_clause:
+        result = replace(result, issues=(_QUOTA_NOTICE,))
+    return result.plus(ex)

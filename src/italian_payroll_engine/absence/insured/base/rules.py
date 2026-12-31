@@ -4,7 +4,7 @@ Both leaves are paid on the pay of the month before the leave (art. 23
 D.Lgs. 151/2001, which art. 29 applies to the paternity leave).  When the
 engine can compute that base and the leave does not state it, the fact is
 missing; when it cannot (an operaia, a month not worked in full), the run
-keeps the pay of its own month under an open engine limitation.
+keeps the pay of its own month and records a non-blocking notice.
 """
 
 from __future__ import annotations
@@ -18,7 +18,11 @@ from italian_payroll_engine.absence.insured.maternity.base.rules import (
     maternity_daily_base,
     ratei_share,
 )
-from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.inputs import MaternityLeaveEvent
@@ -44,14 +48,11 @@ class LeaveBase:
 
     Attributes:
         rmgg: The daily base, ``None`` when the run takes its own pay.
-        issues: The missing-fact issue of a base the leave did not state.
-        limitations: The engine limitation of a base the engine cannot
-            compute.
+        issues: The missing-fact issue or the notice explaining the fallback.
     """
 
     rmgg: Decimal | None
     issues: tuple[CalculationIssue, ...] = ()
-    limitations: tuple[str, ...] = ()
 
 
 def payments_before(terms: InsuredTerms, started_on: date) -> Decimal | None:
@@ -74,9 +75,8 @@ def leave_base(
     capability: str,
     field: str,
     code: str,
-    limitation: str,
 ) -> LeaveBase:
-    """Return the daily base of a leave and the issue or limitation it raises.
+    """Return the daily base of a leave and the issue or notice it raises.
 
     Args:
         base: The pay of the month before, as the leave states it.
@@ -85,11 +85,10 @@ def leave_base(
         capability: Capability of the leave.
         field: Public field the leave states the base in.
         code: Code of the missing-fact issue.
-        limitation: Engine limitation of a base the engine cannot compute.
 
     Returns:
         The base; an issue when it is computable but not stated, the
-        limitation when the engine cannot compute it; zero, so that the run
+        notice when the engine cannot compute it; zero, so that the run
         posts no indemnity, when INPS pays the worker directly.
     """
     if terms.inps_direct:
@@ -100,7 +99,18 @@ def leave_base(
     if rmgg is not None:
         return LeaveBase(rmgg)
     if not computable:
-        return LeaveBase(None, limitations=(limitation,))
+        notice = CalculationIssue(
+            code=f"{capability}_run_pay_fallback",
+            message=(
+                f"The prior month's INPS base for this leave ({field}) could not "
+                "be determined. The indemnity uses this run's pay instead."
+            ),
+            status=CalculationStatus.FINAL,
+            capability=capability,
+            cause=IssueCause.CONDITION,
+            blocks=False,
+        )
+        return LeaveBase(None, issues=(notice,))
     issue = CalculationIssue(
         code=code,
         message=(

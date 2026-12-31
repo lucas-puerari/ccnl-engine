@@ -75,7 +75,6 @@ if TYPE_CHECKING:
     type _Days = Callable[[MonthPay, tuple[date, ...]], tuple[Decimal, Decimal]]
 
 __all__ = [
-    "VIOLENCE_BASE_LIMITATION",
     "VIOLENCE_BASE_UNKNOWN",
     "VIOLENCE_HOURS_UNDERIVED",
     "_handle_gender_violence_leave",
@@ -83,8 +82,6 @@ __all__ = [
 
 #: INPS pays the indemnity and the leave states no base.
 VIOLENCE_BASE_UNKNOWN = "violence_base_pay_unknown"
-#: The leave paid on the pay of the run: the base of art. 23 is not computed.
-VIOLENCE_BASE_LIMITATION = "gender_violence_daily_base"
 #: Hours of an hourly day whose CCNL hourly base the engine cannot derive.
 VIOLENCE_HOURS_UNDERIVED = "gender_violence_hours_underived"
 _INTEGRATION = "absence_integration_item"
@@ -202,7 +199,6 @@ def _handle_gender_violence_leave(
         capability=FEATURE,
         field="GenderViolenceLeaveEvent.violence_base_pay",
         code=VIOLENCE_BASE_UNKNOWN,
-        limitation=VIOLENCE_BASE_LIMITATION,
     )
     daily = base.rmgg
     if daily is None:
@@ -266,5 +262,4 @@ def _handle_gender_violence_leave(
     ]
     effect.cover = day_cover(pay)
     effect.issues = issues
-    effect.limitations = base.limitations if inps_days else ()
     return effect

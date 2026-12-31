@@ -7,12 +7,15 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine.absence.insured.base.rules import (
     LeaveBase,
     leave_base,
     payments_before,
 )
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
 
 if TYPE_CHECKING:
@@ -61,7 +64,18 @@ def test_without_payments_before_the_series_none_is_known() -> None:
     assert payments_before(_terms(series), date(2026, 3, 1)) is None
 
 
-def _base(category: WorkerCategory | None, *, inps_direct: bool) -> LeaveBase:
+def _base(
+    category: WorkerCategory | None,
+    *,
+    inps_direct: bool,
+    capability: str = "maternity_leave",
+    field: str = "MaternityLeaveEvent.maternity_base_pay",
+) -> LeaveBase:
+    """Exercise the daily-base selection without the posting pipeline.
+
+    Returns:
+        The base and issues for a leave without a stated base.
+    """
     series = TimeSeries(
         periods=(
             ValidityPeriod(
@@ -76,10 +90,9 @@ def _base(category: WorkerCategory | None, *, inps_direct: bool) -> LeaveBase:
         None,
         cast("InsuredTerms", terms),
         date(2026, 3, 1),
-        capability="maternity_leave",
-        field="MaternityLeaveEvent.maternity_base_pay",
+        capability=capability,
+        field=field,
         code="maternity_base_unknown",
-        limitation="maternity_base",
     )
 
 
@@ -93,12 +106,27 @@ def test_a_base_the_leave_does_not_state_names_its_field() -> None:
     base = _base(WorkerCategory.IMPIEGATO, inps_direct=False)
 
     assert base.rmgg is None
-    assert base.limitations == ()
     assert [i.fact for i in base.issues] == ["maternity_base_pay"]
 
 
-def test_a_base_the_engine_cannot_compute_names_its_limitation() -> None:
-    """No category: the run keeps its own pay under the limitation of the leave."""
-    base = _base(None, inps_direct=False)
-
-    assert base == LeaveBase(None, limitations=("maternity_base",))
+@pytest.mark.parametrize(
+    ("capability", "field"),
+    [
+        ("maternity_leave", "MaternityLeaveEvent.maternity_base_pay"),
+        ("paternity_leave", "PaternityLeaveEvent.paternity_base_pay"),
+        ("parental_leave", "ParentalLeaveEvent.parental_base_pay"),
+        ("parental_leave", "HourlyParentalLeaveEvent.parental_base_pay"),
+        ("gender_violence_leave", "GenderViolenceLeaveEvent.violence_base_pay"),
+    ],
+)
+def test_a_base_the_engine_cannot_compute_explains_the_fallback(
+    capability: str, field: str
+) -> None:
+    """Unknown category: the run uses its own pay without adding a blocker."""
+    base = _base(None, inps_direct=False, capability=capability, field=field)
+    assert base.rmgg is None
+    (notice,) = base.issues
+    assert notice.code == f"{capability}_run_pay_fallback"
+    assert field in notice.message
+    assert notice.status is CalculationStatus.FINAL
+    assert not notice.blocks

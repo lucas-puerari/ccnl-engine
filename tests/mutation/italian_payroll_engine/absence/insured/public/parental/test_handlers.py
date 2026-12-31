@@ -380,7 +380,11 @@ def test_a_ccnl_whose_rule_on_the_hours_is_not_recorded() -> None:
         handle_public_parental_hours, _hours("0"), _RULE, hourly_clause=None
     )
 
-    assert effect.limitations == ("parental_hourly_ccnl_rule",)
+    assert not effect.limitations
+    (notice,) = (
+        i for i in effect.issues if i.code == "parental_hourly_general_criterion"
+    )
+    assert not notice.blocks
 
 
 @pytest.mark.parametrize("by_the_hour", [False, True], ids=["days", "hours"])
