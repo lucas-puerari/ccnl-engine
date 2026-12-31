@@ -52,7 +52,7 @@ _TABLE = (
     ("E2", "46207.05", "3554.39"),
 )
 
-pytestmark = pytest.mark.census(_CCNL)
+pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
 
 
 @pytest.mark.parametrize(
@@ -116,13 +116,13 @@ def test_thirteenth_combines_tabellare_and_frozen_ria() -> None:
 def test_frozen_ria_is_the_held_amount_not_a_new_increment() -> None:
     """Art. 56 (p. 88): 100 held at 31 Dec 1993, still 100 over the A1 minimum."""
     period = EmploymentPeriod(date(1990, 1, 1))
-    fields: dict[str, object] = {
-        "ccnl_id": _CCNL,
-        "level_code": "A1",
-        "employment_period": period,
-    }
     ria = IndividualElement(code="frozen_ria", monthly=Decimal(100), absorbable=False)
-    assert commercio_run(**fields).period_gross == Decimal("1506.44")
-    assert commercio_run(**fields, individual_elements=(ria,)).period_gross == Decimal(
-        "1606.44"
+    without = commercio_run(ccnl_id=_CCNL, level_code="A1", employment_period=period)
+    with_ria = commercio_run(
+        ccnl_id=_CCNL,
+        level_code="A1",
+        employment_period=period,
+        individual_elements=(ria,),
     )
+    assert without.period_gross == Decimal("1506.44")
+    assert with_ria.period_gross == Decimal("1606.44")

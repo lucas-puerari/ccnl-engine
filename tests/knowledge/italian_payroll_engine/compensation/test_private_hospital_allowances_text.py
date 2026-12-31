@@ -21,7 +21,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import (
 from tests.knowledge.italian_payroll_engine.termination.builders import tfr_quota
 
 _CCNL = "sanita-privata-aiop-aris"
-pytestmark = pytest.mark.census(_CCNL)
+pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
 
 
 def _run(level: str, role: str, hired: date, *, extra: bool = False) -> PeriodResult:

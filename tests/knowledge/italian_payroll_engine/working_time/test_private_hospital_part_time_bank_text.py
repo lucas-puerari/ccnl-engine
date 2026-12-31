@@ -24,7 +24,7 @@ _CCNL = "sanita-privata-aiop-aris"
 _DAY = date(2026, 3, 10)
 _HALF = WeeklyHours(Decimal(18))
 _FULL = WeeklyHours(Decimal(36))
-pytestmark = pytest.mark.census(_CCNL)
+pytestmark = pytest.mark.census("sanita-privata-aiop-aris")
 
 
 def test_ordinary_half_time_salary() -> None:
