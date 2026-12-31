@@ -17,12 +17,21 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.holiday_bonus.services import (
+    HolidayBonusSettlement,
+)
+from italian_payroll_engine.compensation.season_end.models import SeasonEndRate
+from italian_payroll_engine.compensation.season_end.services import season_end_bonus
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.facade import FixedAllowanceEarning
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from tests.knowledge.italian_payroll_engine.support import ENGINE
 
 if TYPE_CHECKING:
@@ -37,17 +46,24 @@ _WORKER = Employment(
 )
 
 
-def _run(worker: Employment = _WORKER, *events: AbsenceEvent) -> PeriodResult:
-    return ENGINE.calculate_period(
-        PeriodInput(
-            run=PayrollRun.regular(2026, 6),
-            payment_date=date(2026, 6, 26),
-            employment=worker,
-            employer=EmployerProfile(headcount=Headcount(20)),
-            facts=PeriodFacts(events=events),
-            opening_state=PeriodState.zero(),
-        )
+def _input(worker: Employment, *events: AbsenceEvent) -> PeriodInput:
+    """Use the closing month of the seasonal worker.
+
+    Returns:
+        The payroll input for the season-end run.
+    """
+    return PeriodInput(
+        run=PayrollRun.regular(2026, 6),
+        payment_date=date(2026, 6, 26),
+        employment=worker,
+        employer=EmployerProfile(headcount=Headcount(20)),
+        facts=PeriodFacts(events=events),
+        opening_state=PeriodState.zero(),
     )
+
+
+def _run(worker: Employment = _WORKER, *events: AbsenceEvent) -> PeriodResult:
+    return ENGINE.calculate_period(_input(worker, *events))
 
 
 def _item(result: PeriodResult) -> FixedAllowanceEarning:
@@ -121,6 +137,59 @@ def test_the_days_absent_are_no_presence(
 )
 def test_nothing_is_paid(changes: dict[str, object]) -> None:
     """Without the end, the season or the clause."""
-    result = _run(replace(_WORKER, **changes))  # type: ignore[arg-type]
+    worker = replace(_WORKER, **changes)  # type: ignore[arg-type]
+    ctx = build_context(
+        _input(worker).calculation_request(), bundled_repository(), bundled_policies()
+    )
+    assert season_end_bonus(ctx) == HolidayBonusSettlement()
 
-    assert not [i for i in result.pay_items if i.item_id.startswith("season_end")]
+
+@pytest.mark.parametrize("listed", [False, True])
+def test_termination_day_selects_the_level_rate(*, listed: bool) -> None:
+    """Two whole months and six working days over 25: 2.24 x 5.70 = 12.77."""
+    events = (
+        AbsenceEvent(date(2026, 6, 3), Decimal(8), no_pay_due=True),
+        AbsenceEvent(date(2026, 6, 4), Decimal(8), suspends_accrual=True),
+        AbsenceEvent(date(2026, 6, 5), Decimal(1), suspends_accrual=False),
+    )
+    ctx = build_context(
+        _input(_WORKER, *events).calculation_request(),
+        bundled_repository(),
+        bundled_policies(),
+    )
+    ccnl = ctx.contract.ccnl
+    clause = ccnl.parameters.season_end_bonus
+    assert clause is not None
+    series = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1), valid_until=_ENDED, value=Decimal(5)
+            ),
+            ValidityPeriod(valid_from=_ENDED, valid_until=None, value=Decimal("5.70")),
+        )
+    )
+    rates = (SeasonEndRate(levels=("5" if listed else "4",), monthly=series),)
+    terms = clause.model_copy(update={"rates": rates, "day_divisor": Decimal(25)})
+    params = ccnl.parameters.model_copy(update={"season_end_bonus": terms})
+    ccnl = ccnl.model_copy(update={"parameters": params, "ruleset": None})
+    result = season_end_bonus(replace(ctx, contract=replace(ctx.contract, ccnl=ccnl)))
+    if not listed:
+        assert result == HolidayBonusSettlement()
+        return
+    (item,) = result.items
+    (decision,) = result.decisions
+    assert (item.quantity, result.amount, decision.amount) == (
+        Decimal("2.24"),
+        Decimal("12.77"),
+        Decimal("12.77"),
+    )
+    assert result.taxed == (True, False, True)
+    assert (decision.rule, decision.rule_version, decision.status) == (
+        "ccnl/aziende-termali-federterme:parameters.season_end_bonus",
+        "2026",
+        CalculationStatus.FINAL,
+    )
+    assert dict(decision.inputs) == {
+        "months": Decimal("2.24"),
+        "monthly": Decimal("5.70"),
+    }

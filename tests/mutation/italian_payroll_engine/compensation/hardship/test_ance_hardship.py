@@ -12,7 +12,7 @@ Genova is in situazione extra: 28% and 5%, 23.61 and 4.22.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -27,8 +27,8 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.hardship.inputs import HardshipWorkEvent
 from italian_payroll_engine.errors import InvalidInputError, MissingRequiredFactError
-from italian_payroll_engine.events import HardshipWorkEvent
 from italian_payroll_engine.inputs import (
     ContributableHours,
     NoPensionFund,
@@ -302,18 +302,26 @@ def test_a_ccnl_without_hardship_rejects_the_event() -> None:
 @pytest.mark.parametrize(
     ("kwargs", "field"),
     [
+        ({"event_date": datetime(2026, 3, 10, tzinfo=UTC)}, "event_date"),
         ({"hours": Decimal(0)}, "hours"),
+        ({"hours": 8}, "hours"),
         ({"hours": Decimal(745)}, "hours"),
         ({"conditions": ()}, "conditions"),
         ({"conditions": ("a", "a")}, "conditions"),
         ({"conditions": ("Acqua",)}, "conditions"),
+        ({"conditions": ("a-b",)}, "conditions"),
+        ({"conditions": (1,)}, "conditions"),
         ({"conditions": "acqua"}, "conditions"),
         ({"local_rates": {"b": Decimal("0.1")}}, "local_rates"),
         ({"local_rates": {"a": Decimal(0)}}, "local_rates"),
         ({"local_rates": {"a": Decimal("2.01")}}, "local_rates"),
         ({"local_rates": {"a": 0.1}}, "local_rates"),
+        ({"local_rates": {"a": Decimal("NaN")}}, "local_rates"),
+        ({"local_rates": {"a": Decimal("Infinity")}}, "local_rates"),
         ({"local_rates": [("a", Decimal("0.1"))]}, "local_rates"),
         ({"dives": 0}, "dives"),
+        ({"dives": True}, "dives"),
+        ({"dive_hours": Decimal(0)}, "dive_hours"),
         ({"dive_hours": Decimal(25)}, "dive_hours"),
     ],
 )
@@ -329,21 +337,34 @@ def test_the_event_rejects_invalid_fields(
     with pytest.raises(InvalidInputError) as error:
         HardshipWorkEvent(**values)  # type: ignore[arg-type]
 
-    assert error.value.field == f"HardshipWorkEvent.{field}"
+    assert (error.value.code, error.value.field, error.value.feature) == (
+        "invalid_input",
+        f"HardshipWorkEvent.{field}",
+        "hardship_allowance",
+    )
 
 
 def test_the_event_keeps_its_valid_fields() -> None:
     """A list of conditions is stored as a tuple, the rates frozen."""
+    rates = {"a": Decimal(2)}
     event = HardshipWorkEvent(
         _DAY,
         Decimal(744),
         ["a", "b"],  # type: ignore[arg-type]
-        {"a": Decimal(2)},
+        rates,
         dives=1,
         dive_hours=Decimal(24),
     )
 
+    rates["a"] = Decimal(1)
+    assert (event.hours, event.dives, event.dive_hours) == (
+        Decimal(744),
+        1,
+        Decimal(24),
+    )
     assert event.conditions == ("a", "b")
     assert event.local_rates == {"a": Decimal(2)}
     with pytest.raises(TypeError):
         event.local_rates["a"] = Decimal(1)  # type: ignore[index]
+    plain = _event("a")
+    assert (plain.local_rates, plain.dives, plain.dive_hours) == ({}, None, None)

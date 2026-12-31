@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 
@@ -35,6 +36,7 @@ from italian_payroll_engine.compensation.board.live_in.rules import (
     free_board_value,
     live_in_value,
 )
+from italian_payroll_engine.compensation.board.live_in.validators import live_in_errors
 from italian_payroll_engine.compensation.board.price.handlers import (
     BOARD_PRICE,
     LIVE_IN_TFR,
@@ -332,6 +334,25 @@ def test_a_ccnl_without_the_shares_or_a_run_without_pay_asks_for_the_value() -> 
     commercio = HourlyTerms(ccnl=load_ccnl("commercio-confcommercio"))
     with pytest.raises(InvalidInputError, match="no pay to value"):
         live_in_value(event, commercio)
+
+
+@pytest.mark.parametrize("count", [0, 1, 2, 3])
+def test_only_live_in_events_count_towards_the_limit(count: int) -> None:
+    """One monthly valuation is allowed beside counted or unrelated events."""
+    kinds = ("two_meals", "board_and_lodging", "one_meal")[:count]
+    boards = tuple(BoardTakenEvent(_DAY, live_in=kind) for kind in kinds)
+    events = (
+        BoardTakenEvent(_DAY, meals=2),
+        SimpleNamespace(live_in="unrelated"),
+        *boards,
+    )
+    errors = live_in_errors(event for event in events)
+    if count < 2:
+        assert errors == ()
+    else:
+        (reason,) = errors
+        assert reason.split()[0] == str(count)
+        assert reason.partition("(")[2].partition(")")[0].split(", ") == list(kinds)
 
 
 def _series(value: str | None) -> dict[str, object]:
