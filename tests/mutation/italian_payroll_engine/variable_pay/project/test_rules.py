@@ -7,6 +7,8 @@ from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.variable_pay.inputs import BonusEvent
 from italian_payroll_engine.variable_pay.project.rules import (
@@ -116,6 +118,7 @@ def test_unknown_year_paid_does_not_assume_zero() -> None:
     assert issue.fact == "project_paid_ytd"
 
 
+@pytest.mark.census("dirigenza-funzioni-locali-aran")
 def test_secretary_fee_cap() -> None:
     """One fifth of certified EUR 50,000 less EUR 2,500 leaves EUR 7,500."""
     ctx = _ctx(paid=Decimal(2500))

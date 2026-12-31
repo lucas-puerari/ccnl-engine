@@ -85,6 +85,9 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
     # Tabella 4 CCNL 27.10.2025: the tutela del malato of the assistente
     # infermiere, a profile absent from Tabella I of the 2022 text.
     ("sanita-aran", _NOT_APPLICABLE, date(2024, 1, 1)): 1,
+    # Bilingual fallback: pre-2024 national rates and local schedules not inferred.
+    ("sanita-aran", _MISSING, date(2024, 1, 1)): 20,
+    ("dirigenza-funzioni-locali-aran", _MISSING, date(2024, 1, 1)): 4,
     # L. 207/2024 art. 1 c. 128: the advance of 2025-2027 from April 2025, by levels.
     ("dirigenza-funzioni-centrali-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 3,
     ("dirigenza-funzioni-locali-aran", _NOT_APPLICABLE, date(2025, 4, 1)): 2,

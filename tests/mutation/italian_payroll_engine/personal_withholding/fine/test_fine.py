@@ -62,6 +62,7 @@ _EMPLOYMENT = Employment(
 )
 
 
+@pytest.mark.census("forze-polizia-ordinamento-civile")
 @pytest.mark.parametrize("has_pay", [True, False])
 def test_police_fine_is_capped_on_fixed_monthly_pay(has_pay: bool) -> None:
     """The limit on EUR 3,000 is EUR 500 without any hourly divisor."""

@@ -546,7 +546,7 @@ def _check_page(built: report.Report) -> None:
     assert [line.split("]", 1)[0][3:] for line in rows] == [
         row.ccnl_id for row in built.rows
     ]
-    assert "[anas](../contracts/register/anas.md#prove) | draft | 4/108 |" in page
+    assert "[anas](../contracts/register/anas.md#prove) | draft | 4/110 |" in page
     assert "{ #declared-window }" in page
     assert "{ #contracts }" in page
     assert len(page.split()) <= 2800

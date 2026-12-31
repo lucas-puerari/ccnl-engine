@@ -218,7 +218,7 @@
       "calculation": "disciplinary_fine",
       "state": "unverified",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_fine.py::test_police_fine_is_capped_on_fixed_monthly_pay"
+        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_fine.py::test_police_fine_is_capped_on_fixed_monthly_pay[True]"
       ],
       "remediation": "The special statutory ceiling is five thirtieths of actual fixed monthly salary and other fixed continuous allowances, not the general four-hour fine cap or the daily divisor for absences."
     },
