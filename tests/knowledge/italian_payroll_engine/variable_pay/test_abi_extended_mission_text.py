@@ -49,5 +49,6 @@ def test_extended_mission_discounts_only_after_written_notice(
             if item.kind == "travel_allowance_item"
         )
 
-    assert per_diem(False) == Decimal(ordinary)
-    assert per_diem(True) == Decimal(reduced)
+    days = 1 if grade.startswith("QD") else 6
+    assert per_diem(False) == Decimal(ordinary) * days
+    assert per_diem(True) == Decimal(reduced) * days

@@ -36,29 +36,35 @@ def _short(event: TravelAllowanceEvent, cutoff: Decimal) -> bool:
     return event.distance_km is not None and event.distance_km <= cutoff
 
 
-def _prior_days(
+def _month_days(
     event: TravelAllowanceEvent,
     events: tuple[TravelAllowanceEvent, ...],
     cutoff: Decimal,
-) -> int:
-    """Count qualifying days before this block.
+) -> tuple[int, int]:
+    """Count the qualifying mission days of the calendar month of a block.
 
     Returns:
-        Earlier domestic, non-short-range days in the same calendar month.
+        The days before the block, and those of the whole month with it.
     """
-    used = 0
+    before = after = 0
+    reached = False
     day = event.event_date
     for other in events:
         if other is event:
-            break
+            reached = True
+            continue
         when = other.event_date
         if (
-            (when.year, when.month) == (day.year, day.month)
-            and _domestic(other)
-            and not _short(other, cutoff)
+            (when.year, when.month) != (day.year, day.month)
+            or not _domestic(other)
+            or _short(other, cutoff)
         ):
-            used += other.days
-    return used
+            continue
+        if reached:
+            after += other.days
+        else:
+            before += other.days
+    return before, before + event.days + after
 
 
 def monthly_receipts(
@@ -69,6 +75,8 @@ def monthly_receipts(
     The run supplies the month's chronologically ordered mission blocks.
     Caller-settled daily amounts are not repriced. Short-range missions
     neither consume the quota nor pay board or lodging under this rule.
+    Past the quota the diaria covers every day of the month, except for the
+    categories the rule never pays it on the first days.
 
     Returns:
         The number of days without a diaria and the capped refund per day.
@@ -86,5 +94,8 @@ def monthly_receipts(
     cutoff = term.short_range_km
     if _short(event, cutoff):
         return event.days, _ZERO
-    left = max(0, term.receipt_days - _prior_days(event, terms.events, cutoff))
+    before, month = _month_days(event, terms.events, cutoff)
+    if month > term.receipt_days and terms.category not in term.always_for:
+        return 0, _ZERO
+    left = max(0, term.receipt_days - before)
     return min(event.days, left), min(event.documented_expenses or _ZERO, diaria)

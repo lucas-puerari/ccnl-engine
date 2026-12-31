@@ -25,7 +25,7 @@ from italian_payroll_engine.variable_pay.travel.hours.rules import (
     travel_wage,
     unstated_hours,
 )
-from italian_payroll_engine.variable_pay.travel.monthly import monthly_receipts
+from italian_payroll_engine.variable_pay.travel.monthly.rules import monthly_receipts
 from italian_payroll_engine.variable_pay.travel.relocation.rules import (
     RelocationAssessment,
     relocated,
