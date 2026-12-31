@@ -52,7 +52,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-07-09 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-01-01 |
 
 ## Storia dei controlli
@@ -73,6 +73,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-14: claude-opus-5-5"
     **Ambito:** Second review of the credito group: stipendio of the eleven levels in the three tranches, scatti, number of monthly payments, against the testo coordinato signed on 19 December 2024.
@@ -154,6 +155,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - Overtime on a free Saturday took the 25% of a weekday: art. 128 has 30%. The 30% stood on the holidays, for which the article has no such rate: 25%, one premium for the day and the overtime.
     - Ordinary hours on the weekly rest day took the 25% alone: art. 127 gives the time off 'oltre che al compenso di cui all'art. 128', which is the hour with the 25%.
     - The bands were read from a secondary table: now from the signed text. 25%, 55% and 65% match.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Arts. 103 and 114: 90.66% of a twelfth of the listed yearly items, divided by the weekly days times 52 over 12 rounded down to a half.
 
 ## Minimi con descrizione
 

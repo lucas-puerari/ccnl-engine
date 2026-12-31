@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 28 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 111 |
+| **Clausole con risposta** | 11 su 112 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -87,10 +87,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 73 c. 1 | non ancora calcolata |
     | Domeniche e festività | Art. 73 c. 2 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 11 clausole, 3 calcolate"
+??? note "Ferie, permessi e congedi: 12 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 22 c. 1 | non ancora calcolata |
+    | Assenze dal lavoro | Comparto Funzioni Centrali, Art. 29(4) (per analogia) | calcolata, lettura da confermare |
     | Congedo per vittime di violenza | Congedi per le donne vittime di violenza cc. 1-4 | calcolata |
     | Ferie | Art. 15 c. 11 | non ancora calcolata |
     | Ferie | Art. 15 cc. 2, 5 | calcolata, lettura da confermare |

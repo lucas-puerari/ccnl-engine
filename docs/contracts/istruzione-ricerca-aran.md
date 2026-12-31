@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 180 su 193 |
+| **Clausole con risposta** | 180 su 194 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -121,7 +121,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Festività retribuite | Art. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Festività retribuite | Art. 60 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 31 clausole, 20 calcolate"
+??? note "Ferie, permessi e congedi: 32 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 16(4) (PDF p. 27) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
@@ -133,6 +133,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Aspettativa non retribuita | Art. 54(2) (PDF p. 56) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Aspettativa non retribuita | Art. 62(10) (PDF p. 81) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Aspettativa non retribuita | Art. 70(3) (PDF p. 89) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Assenze dal lavoro | Comparto Funzioni Centrali, Art. 29(4) (per analogia) | calcolata, lettura da confermare |
     | Congedo per vittime di violenza | Art. 17 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | ART.14 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
     | Ferie | Art. 105 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |

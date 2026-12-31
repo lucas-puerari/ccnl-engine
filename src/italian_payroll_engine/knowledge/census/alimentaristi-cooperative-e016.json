@@ -168,7 +168,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_food_coop_gaps_text.py::test_hourly_absence_and_day_gate"
+        "tests/knowledge/italian_payroll_engine/absence/test_food_coop_gaps_text.py::test_hourly_absence_and_day"
       ],
       "remediation": "Verify the /26 daily definition separately from scheduled hours at /173. Enable a day of unpaid absence only after verifying the distinction and its scope."
     },

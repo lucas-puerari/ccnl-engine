@@ -13674,7 +13674,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "6bcb3998f4bb6979a31200eeea1b7bfb524dcfdd2ee8da06257d628ab23bf6db",
+    "source_hash": "0779c9a52907f73f04fa43cf8adb4dc450c620c26d94682c1d245a1307b30bda",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -14598,9 +14598,16 @@
           "section": "Art. 29 c. 4 (retribuzione giornaliera)",
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata); no official source (MEF, NoiPA, ARAN) fixing it was found. By the maintainer's decision of 2026-11-15 the deduction takes the 1/30 of the monthly pay of the public payroll practice, the rule the ARAN states for the comparto Funzioni Centrali (art. 29 c. 4, quoted).",
-        "note": "Open point: an ordinary absence stays refused without a rate, since no text prices a day of absence. Art. 364 R.D. 827/1924 counts every month of the State's fixed payments as thirty days, but it is about closing a payment, not about an absence."
-      }
+        "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata). The maintainer chose 1/30 of monthly pay, taking the daily quota from the Comparto Funzioni Centrali (art. 29 c. 4, quoted). Declared reading by analogy. ARAN guidance CIRU31 (30 September 2020, quoting opinion 2/2009 of the Dipartimento della Funzione pubblica) counts sickness deductions in thirtieths because weekends inside the absence count as absence. A weekend day is charged only when the stated absence covers it.",
+        "note": "Without a caller rate, an ordinary whole-day absence now deducts 1/30 of monthly pay per stated day, with a non-blocking notice. Art. 364 R.D. 827/1924 counts every month of the State's fixed payments as thirty days, but it is about closing a payment, not about an absence.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T08:57:23+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "declared_reading": true
     },
     "leave_rules": {
       "default_annual_days": "32",

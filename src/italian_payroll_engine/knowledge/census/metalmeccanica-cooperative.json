@@ -15,7 +15,7 @@
       "calculation": "absence_deduction",
       "state": "absent",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_hourly_quota_and_day_gate"
+        "tests/knowledge/italian_payroll_engine/absence/test_metal_coop_gaps_text.py::test_hourly_quota_and_day"
       ],
       "remediation": "Verify the legal whole-day deduction separately from /173 hourly pay; no fixed daily source has been established."
     },

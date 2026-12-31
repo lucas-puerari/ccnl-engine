@@ -5686,7 +5686,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "source_hash": "20725efa02cae7dcc1514944a332b3674cafac23102c63d192928b58149262b2",
+    "source_hash": "9637c9275dfee67e2856f4d5cb67aa9c1b6b15b76011cdb9d556ccb7828fcf91",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6322,6 +6322,35 @@
             "window_days": 547
           }
         ]
+      },
+      "hospital_daily_allowance": {
+        "amount": "2.58",
+        "role": "canteen_replacement",
+        "stay_day": 6,
+        "ordinary_day": 31,
+        "continuation_share": "0.80",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "autostrade-2023-07-18",
+              "title": "CCNL di filiera Autostrade 18 luglio 2023",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5",
+              "published_on": "2023-07-18"
+            },
+            "page": "173",
+            "section": "Art. 82(23, 30–32)",
+            "quote": "dal sesto giorno di ricovero"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Post the EUR 2.58 meal replacement separately for eligible daily-paid allowance recipients, declared by the canteen_replacement role, for absence workdays from hospital day six at full rate, then at 80% after discharge or for an ordinary illness from day 31. Other Art. 82 allowances require their distinct site or duty rates; hourly part-time eligibility, schedules beyond the declared week and travel overlaps require separate facts and are not presumed."
+        }
       }
     },
     "sunday_holidays": {

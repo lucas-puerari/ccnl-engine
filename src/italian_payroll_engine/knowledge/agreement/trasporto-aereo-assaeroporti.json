@@ -500,6 +500,27 @@
           "Art. G27 (p. 42): the worker 'la cui normale mansione consista nel maneggio di denaro'. The cassiere is at levels 6, 5 and 4 and the cassiere operativo at 7 and 6 (pp. 16-17, notes 8 and 13 of p. 19); the addetti di scalo of level 3 do 'operazioni di cassa' (p. 15). The block stays there.",
           "At the levels 9, 8, 2B, 2A, 1, 1S a run without the roles has a notice in place of a block. No amount changes."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+          }
+        ],
+        "findings": [
+          "Art. G28: the day is the monthly pay of art. G19 point 1 divided by 26."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5307,7 +5328,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
-    "source_hash": "564a8b8c711a1c96312e8d195ee0b507ab1850d286fa0f2435c32db5e12503e4",
+    "source_hash": "585b8777443c99e2ff21bd647f3cec6b847de14bd558c0e4dce4ee1074e5f668",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5916,7 +5937,43 @@
           "verification_status": "unverified"
         },
         "note": "The G19(1) monthly comparator is divided by 26 or 173 respectively. This defines quotas; a general clause expressly authorizing an unpaid-day deduction was not found. Keep daily posting gated pending independent reading."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 26,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-trasporto-aereo-assaeroporti-2025",
+                "title": "CCNL Parte Specifica Gestori Aeroportuali 2025-2027",
+                "kind": "associazione",
+                "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+                "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+              },
+              "section": "Arts. G28(1) and G19(1)",
+              "page": "40",
+              "quote": "1. Per calcolare la quota giornaliera della retribuzione, la retribuzione mensile di cui al punto 1) dell'art. G19 viene divisa per 26."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Actual salary including seniority, merit and excess above minimum, plus contingency; no Art. G19(2) additional allowances."
+          },
+          "base_excluded": [
+            "CONTRIBUTO_DPI",
+            "EDR",
+            "IND_MANEGGIO_DENARO"
+          ]
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",

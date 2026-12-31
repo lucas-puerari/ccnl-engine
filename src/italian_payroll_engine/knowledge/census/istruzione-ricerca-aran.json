@@ -1561,6 +1561,24 @@
       "remediation": "Art. 80 c. 3 PDF p. 96: \"Le indennità di lavoro notturno e/o festivo\" are paid per eligible educational or special-school turn at E1.8 rates."
     },
     {
+      "id": "ordinary_unpaid_day_declared_quota",
+      "institute": "absence",
+      "variant": "whole_unpaid_day",
+      "source": {
+        "document_id": "ccnl-funzioni-centrali-2022-2024",
+        "section": "Comparto Funzioni Centrali, Art. 29(4) (per analogia)"
+      },
+      "discriminant": "AbsenceEvent.working_days without a caller rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#work_rules.absence_rules",
+      "calculation": "absence",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[friday-istruzione-ricerca-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[through_monday-istruzione-ricerca-aran]"
+      ],
+      "remediation": "No ordinary unpaid-day quota is stated. The engine deducts 1/30 of monthly cash pay per stated day with a non-blocking notice. A caller rate wins. Independently review the analogy and confirm the scope of the reading."
+    },
+    {
       "id": "overtime_ata_rates",
       "institute": "overtime",
       "variant": "ata_rates",

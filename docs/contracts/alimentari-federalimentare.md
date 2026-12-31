@@ -310,7 +310,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Garanzia della retribuzione | Allegato 52, oil sector tabella (15 maggio 2024) [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Integrazione della cassa integrazione | Sugar fixed-term protocol [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 17 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 17 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita | Allegato 8 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
@@ -326,9 +326,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per danni | Art. 3 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Trattenuta per danni | Oil Art. 61-bis [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Trattenuta per danni | Sugar Art. 50 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
-    | Trattenute sindacali | Art. 12 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
-    | Trattenute sindacali | Sugar Allegato 1 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
-    | Trattenute sindacali | Sugar special Art. 12 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Trattenute sindacali | Art. 12 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata, lettura da confermare |
+    | Trattenute sindacali | Sugar Allegato 1 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata, lettura da confermare |
+    | Trattenute sindacali | Sugar special Art. 12 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 40 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |

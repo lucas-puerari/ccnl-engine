@@ -742,6 +742,24 @@
       "remediation": "Art. 16 2005 p. 16, \"3 mesi per dipendenti con anzianità di servizio fino a 10 anni\": the 61-120 month band selects three months between two and four."
     },
     {
+      "id": "ordinary_unpaid_day_declared_quota",
+      "institute": "absence",
+      "variant": "whole_unpaid_day",
+      "source": {
+        "document_id": "ccnl-funzioni-centrali-2022-2024",
+        "section": "Comparto Funzioni Centrali, Art. 29(4) (per analogia)"
+      },
+      "discriminant": "AbsenceEvent.working_days without a caller rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/afam-aran.json#work_rules.absence_rules",
+      "calculation": "absence",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[friday-afam-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[through_monday-afam-aran]"
+      ],
+      "remediation": "No ordinary unpaid-day quota is stated. The engine deducts 1/30 of monthly cash pay per stated day with a non-blocking notice. A caller rate wins. Independently review the analogy and confirm the scope of the reading."
+    },
+    {
       "id": "overtime_authorized_work_or_compensatory_rest",
       "institute": "overtime",
       "variant": "authorized_work_or_compensatory_rest",

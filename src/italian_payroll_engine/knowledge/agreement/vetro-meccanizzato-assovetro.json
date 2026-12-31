@@ -20211,6 +20211,34 @@
           "The overtime on the Sunday of who rests on another day was paid as festive overtime, 65%. Art. 19 counts as festive the Sunday 'senza riposo compensativo' only: out of the shifts the rate of a weekday, 18%, 22% and 30%, at night 50%; in the shifts 38%, at night 58%, the higher premium absorbing the lower.",
           "The ordinary hours of that Sunday had no rate and stopped the run: 10%, and 38% in shifts."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]",
+          "work_rules.absence_rules.unpaid_day[1]",
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[0]",
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[1]"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+            "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+          }
+        ],
+        "findings": [
+          "Art. 28: divisor 173; art. 29: for group 3 the hours not worked are withheld at one hundred and seventy-third; the unpaid short leave is one twenty-fifth a day. For the other groups charging the hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -20222,7 +20250,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "82693990e069213d4acee8605b38f2683511b5a124aa4735851b5e34edd315cc"
+    "source_hash": "cc4e8bf23b56afbf95d97d4a8f1a6f05337106dc29be44fa87c65f35334343ec"
   },
   "work_rules": {
     "parental_hourly": {
@@ -21784,7 +21812,7 @@
         {
           "method": "fixed_days",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "cnel-b132-135749",
@@ -21803,11 +21831,58 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
             }
           },
           "divisor": "25",
           "reason": "unpaid_permit"
+        },
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b132-135749",
+                "title": "CCNL vetro, lampade e display, testo coordinato sottoscritto (deposito CNEL, accordo 135749)",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f",
+                "pages": [
+                  "63",
+                  "64",
+                  "69",
+                  "71",
+                  "72",
+                  "79",
+                  "80",
+                  "109",
+                  "110",
+                  "111",
+                  "159",
+                  "161"
+                ],
+                "jurisdiction": "it"
+              },
+              "section": "Art. 28 (PDF page)",
+              "page": "100",
+              "quote": "la retribuzione oraria si ottiene dividendo la retribuzione mensile per 173."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:17:57+00:00",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "For ordinary missed hours use the minimum (including organizational allowance where applicable), seniority, individual element, superminimum and contingency where applicable. Keep Art. 48 for unpaid permits only."
+          }
         }
       ]
     },
@@ -21849,7 +21924,36 @@
             "full_pay_days": 240,
             "comporto_days": 480
           }
-        ]
+        ],
+        "hospital_comporto": {
+          "more_than_days": 19,
+          "max_days": 60,
+          "once_from_onset": true,
+          "therapy_from_onset_days": 360,
+          "pay_as_other_days": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-b132-135749",
+                "title": "CCNL 19 giugno 2020, testo sottoscritto depositato nel 2021",
+                "kind": "associazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f",
+                "published_on": "2020-06-19"
+              },
+              "page": "121",
+              "section": "Art. 52 B",
+              "quote": "sospende per una sola volta nell'arco temporale di 36 mesi"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Only the first qualifying sickness event in 36 months suspends job protection. Count hospital days of stays of at least 20 days and through day 60 from onset, merging contiguous stay certificates. Through day 360 from onset also leave out qualified certified therapy dates as stated in excluded_comporto_days. No second suspension within the same window and no restart of the economic bands."
+          }
+        }
       },
       "provenance": {
         "status": "verified",
@@ -21918,7 +22022,36 @@
               "full_pay_days": 240,
               "comporto_days": 480
             }
-          ]
+          ],
+          "hospital_comporto": {
+            "more_than_days": 19,
+            "max_days": 60,
+            "once_from_onset": true,
+            "therapy_from_onset_days": 360,
+            "pay_as_other_days": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-b132-135749",
+                  "title": "CCNL 19 giugno 2020, testo sottoscritto depositato nel 2021",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f",
+                  "published_on": "2020-06-19"
+                },
+                "page": "121",
+                "section": "Art. 52 B",
+                "quote": "sospende per una sola volta nell'arco temporale di 36 mesi"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Only the first qualifying sickness event in 36 months suspends job protection. Count hospital days of stays of at least 20 days and through day 60 from onset, merging contiguous stay certificates. Through day 360 from onset also leave out qualified certified therapy dates as stated in excluded_comporto_days. No second suspension within the same window and no restart of the economic bands."
+            }
+          }
         },
         "provenance": {
           "status": "verified",
@@ -21985,7 +22118,36 @@
               "full_pay_days": 240,
               "comporto_days": 480
             }
-          ]
+          ],
+          "hospital_comporto": {
+            "more_than_days": 19,
+            "max_days": 60,
+            "once_from_onset": true,
+            "therapy_from_onset_days": 360,
+            "pay_as_other_days": true,
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-b132-135749",
+                  "title": "CCNL 19 giugno 2020, testo sottoscritto depositato nel 2021",
+                  "kind": "associazione",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+                  "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f",
+                  "published_on": "2020-06-19"
+                },
+                "page": "121",
+                "section": "Art. 52 B",
+                "quote": "sospende per una sola volta nell'arco temporale di 36 mesi"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Only the first qualifying sickness event in 36 months suspends job protection. Count hospital days of stays of at least 20 days and through day 60 from onset, merging contiguous stay certificates. Through day 360 from onset also leave out qualified certified therapy dates as stated in excluded_comporto_days. No second suspension within the same window and no restart of the economic bands."
+            }
+          }
         },
         "provenance": {
           "status": "verified",
@@ -22910,7 +23072,7 @@
           {
             "method": "fixed_days",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "cnel-b132-135749",
@@ -22929,7 +23091,10 @@
                 "method": "ai",
                 "model": "gpt-6.2-sol",
                 "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
               }
             },
             "divisor": "25",
@@ -22937,8 +23102,9 @@
           },
           {
             "method": "hours",
+            "divisor": 173,
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "cnel-b132-192160",
@@ -22947,20 +23113,21 @@
                   "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
                   "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
                 },
+                "section": "Art. 29(b), group 3 (PDF page)",
                 "page": "96",
-                "section": "Art. 29 b), group 3",
-                "quote": "retribuzione oraria ottenuta applicando il coefficiente orario 1/173 di cui al precedente art. 28."
+                "quote": "Le quote relative alle ore normali non lavorate, o comunque non retribuibili, nell'ambito dell'orario contrattuale, saranno calcolate in base alla retribuzione oraria ottenuta applicando il coefficiente orario 1/173 di cui al precedente art. 28."
               },
-              "transformation": "Withhold monthly pay over 173 per missed scheduled hour for group 3. The specific Art. 48 permit precedes the general clause.",
               "extraction": {
-                "effective_from": "2023-01-01",
                 "method": "ai",
                 "model": "gpt-6.2-sol",
-                "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-                "verification_status": "unverified"
-              }
+                "extraction_timestamp": "2026-12-31T08:17:57+00:00",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
+              },
+              "transformation": "Group 3 ordinary hours not worked or paid are deducted at the Art. 28 hourly rate, on the monthly elements. Do not infer this group for an unknown role or the special classification. Keep Art. 48 for unpaid permits only."
             },
-            "divisor": "173",
             "excluded_roles": [
               "qualifica_speciale"
             ]

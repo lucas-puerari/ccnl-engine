@@ -1,20 +1,9 @@
 """CCNL sick pay counted over the sickness of several episodes.
 
-A CCNL with a
-:class:`~italian_payroll_engine.sickness.integration.cumulation.models.SicknessCumulation`
-(Federmeccanica, Sez. IV Tit. VI Art. 2) counts, for each sick day:
-
-- the treatment chain: the sick days of the episode and of the earlier
-  episodes it follows with fewer than ``reset_after_days`` calendar days of
-  work between them, or, without ``reset_after_days``, the sick days within
-  the window of the comporto (CCNL lavoro domestico Art. 27 c. 7).  The
-  days of the chain up to the full-pay days of the seniority band are paid
-  in full, the later ones at the rate of the step of the band holding them
-  (PA comparti: 90%, then 50%), else at the reduced rate;
-- the comporto: the sick days of the band's window that end on the day; a
-  day past it, or past the comporto of one illness, is not integrated;
-- the short absences of the year: from the ``from_event``-th, their first
-  days are paid at the reduced rate of their rank.
+Count the economic progression on the treatment chain when ``reset_after_days``
+links episodes, otherwise on the dates in the window. The band sets full pay,
+then steps or a reduced rate. Job protection is a separate rolling count.
+An agreement may also reduce pay for short events by their rank in the year.
 
 The band is the one of the first day of the episode; what the days before
 :attr:`SicknessWorker.known_from` could change is reported by
@@ -33,6 +22,9 @@ from italian_payroll_engine.sickness.cumulation.events import rules as events
 from italian_payroll_engine.sickness.cumulation.exclusions.rules import excluded_days
 from italian_payroll_engine.sickness.cumulation.extended import rules as ext
 from italian_payroll_engine.sickness.cumulation.limits import rules as lim
+from italian_payroll_engine.sickness.cumulation.restart.annual.rules import (
+    annual_restart_counts,
+)
 from italian_payroll_engine.sickness.cumulation.restart.rules import (
     chain_after_restart,
     restart_day,
@@ -139,6 +131,11 @@ class CumulativeTreatment:
             start = previous.started_on
         return chain_after_restart(self, linked, start)
 
+    @cached_property
+    def _annual_counts(self) -> dict[date, int]:
+        """The dated economic progression with an annual full-pay cap."""
+        return annual_restart_counts(self)
+
     def chain_days(self, day: date) -> int:
         """Return the days of the treatment chain up to ``day``.
 
@@ -148,6 +145,8 @@ class CumulativeTreatment:
             limits.counter`) and at most the sick days of the band's own
             ``window_days``; a window's sick days without a chain.
         """
+        if self.band.annual_full_pay_days is not None:
+            return self._annual_counts.get(day, 0)
         if self.cumulation.reset_after_days is None:
             return ext.pay_count(self, day, self._pay_window_days(day))
         if lim.pays_over_comporto(self.cumulation):
@@ -157,7 +156,11 @@ class CumulativeTreatment:
         if restart is not None:
             return count(restart, day)
         earlier = lim.paid_before(self.cumulation, self.chain[0])
-        return self._within_window(earlier + count(self.episode.started_on, day), day)
+        first = self.episode.started_on
+        excluded = self.cumulation.excluded_from_counts
+        if excluded is not None and excluded.certified_hospital:
+            return self._sick_days_from(first, day, for_pay=True)
+        return self._within_window(earlier + count(first, day), day)
 
     def _pay_window_days(self, day: date) -> int:
         """Count the sickness and any shared injury days for the pay band.
@@ -236,18 +239,14 @@ class CumulativeTreatment:
             )
         return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 
-    def window_days(self, day: date, months: int | None = None) -> int:
+    def window_days(self, day: date) -> int:
         """Return the sick days within the window that ends on ``day``.
 
         Returns:
-            The recorded sick days from the start of the window (of
-            ``months`` when given, the pay window), plus the episode up to
-            ``day``.
+            The recorded sick days from the start of the window, plus the
+            episode up to ``day``.
         """
-        first = (
-            self.window_first(day) if months is None else window_start(day, 0, months)
-        )
-        return self._sick_days_from(first, day)
+        return self._sick_days_from(self.window_first(day), day)
 
     def comporto_count(self, day: date) -> int:
         """Return the sick days the comporto counts on ``day``.
@@ -386,14 +385,18 @@ class CumulativeTreatment:
             )
         single = self._single_limit()
         rate = self.paid_rate(day)
-        extra = self.band.extra_rate(self.comporto_count(day))
+        count, limit = self.comporto_count(day), self.comporto_limit()
+        extra = self.band.extra_rate(count)
         rate = rate if extra is None else extra
+        extension = ext.continuous_extension(self, day, limit) if count > limit else 0
+        if limit < count <= limit + extension and not ext.pay_excluded(self, day):
+            rate = self.cumulation.reduced_integration_rate
         short = self.cumulation.short_absences
         first_days = 0 if short is None else short.first_days
         if (day - self.episode.started_on).days < first_days:
             rate = min(rate, self.short.rate)
         treated = CcnlDay(
-            beyond_comporto=self.comporto_count(day) > self.comporto_limit()
+            beyond_comporto=count > limit + extension
             or (single is not None and index > single),
             rate=rate,
             carenza_rate=min(self.rules.carenza_integration_rate, rate),

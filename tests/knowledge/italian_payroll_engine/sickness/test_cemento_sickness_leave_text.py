@@ -44,14 +44,15 @@ def _first_day(earlier_days: int) -> tuple[Decimal, bool]:
     sick = _CCNL.work_rules.sickness_rules
     assert sick is not None
     assert sick.cumulation is not None
+    earlier_end = _NEW.started_on - timedelta(days=2)
     earlier = (
         ()
         if not earlier_days
         else (
             SicknessEpisode(
                 "earlier",
-                date(2024, 6, 1),
-                date(2024, 6, 1) + timedelta(days=earlier_days - 1),
+                earlier_end - timedelta(days=earlier_days - 1),
+                earlier_end,
             ),
         )
     )
@@ -79,5 +80,5 @@ def _first_day(earlier_days: int) -> tuple[Decimal, bool]:
 def test_eight_months_in_full_four_at_half(
     earlier: int, expected: tuple[Decimal, bool]
 ) -> None:
-    """The episodes summed: full pay, then half, then none, then past the job."""
+    """Without a restart, summed days pay full, half, then none."""
     assert _first_day(earlier) == expected

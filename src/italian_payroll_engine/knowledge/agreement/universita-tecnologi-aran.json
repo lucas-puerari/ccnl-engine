@@ -862,7 +862,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "54204a03f85ee438d63ecfb5860200216b3b97de275a64b0646ed701a86a1ceb",
+    "source_hash": "243706731bc76850afb7dac1100e073a109c9953813c31a00544d1eb52aba7e9",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -917,7 +917,13 @@
           "section": "Art. 29 c. 4 (retribuzione giornaliera)",
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata); no official source (MEF, NoiPA, ARAN) fixing it was found. By the maintainer's decision of 2026-11-15 the deduction takes the 1/30 of the monthly pay of the public payroll practice, the rule the ARAN states for the comparto Funzioni Centrali (art. 29 c. 4, quoted)."
+        "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata). The maintainer chose 1/30 of monthly pay, taking the daily quota from the Comparto Funzioni Centrali (art. 29 c. 4, quoted). Declared reading by analogy. ARAN guidance CIRU31 (30 September 2020, quoting opinion 2/2009 of the Dipartimento della Funzione pubblica) counts sickness deductions in thirtieths because weekends inside the absence count as absence. A weekend day is charged only when the stated absence covers it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T08:57:23+00:00",
+          "verification_status": "unverified"
+        }
       },
       "hours": {
         "method": "up_to_day",
@@ -984,7 +990,8 @@
             "transformation": "The caller reports the approved leave, one day at the monthly sequence pay / 30; no university-area allowance."
           }
         }
-      ]
+      ],
+      "declared_reading": true
     },
     "leave_rules": {
       "default_annual_days": "28",

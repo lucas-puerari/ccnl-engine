@@ -1707,7 +1707,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "18531b3791ed6f82bebf860efaad7f7754e6c1a8751b3fe9b5bf52148c44a6e1",
+    "source_hash": "f707aaee1d5abc3d9623eb22f5fbc4b070f50e6ffd55dbd88edb64d68937867d",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -2302,7 +2302,13 @@
           "section": "Art. 29 c. 4 (retribuzione giornaliera)",
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata); no official source (MEF, NoiPA, ARAN) fixing it was found. By the maintainer's decision of 2026-11-15 the deduction takes the 1/30 of the monthly pay of the public payroll practice, the rule the ARAN states for the comparto Funzioni Centrali (art. 29 c. 4, quoted)."
+        "transformation": "The CCNL of the comparto Istruzione e Ricerca (2019-2021, 2022-2024, 2025-2027) states no daily pay for the deduction of an unpaid absence (aspettativa, sciopero, assenza ingiustificata). The maintainer chose 1/30 of monthly pay, taking the daily quota from the Comparto Funzioni Centrali (art. 29 c. 4, quoted). Declared reading by analogy. ARAN guidance CIRU31 (30 September 2020, quoting opinion 2/2009 of the Dipartimento della Funzione pubblica) counts sickness deductions in thirtieths because weekends inside the absence count as absence. A weekend day is charged only when the stated absence covers it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T08:57:23+00:00",
+          "verification_status": "unverified"
+        }
       },
       "hours": {
         "method": "up_to_day",
@@ -2325,7 +2331,8 @@
           },
           "transformation": "Each hour of a short strike takes its hourly quota, not a whole day; the hourly divisor is 156."
         }
-      }
+      },
+      "declared_reading": true
     },
     "leave_rules": {
       "default_annual_days": "28",

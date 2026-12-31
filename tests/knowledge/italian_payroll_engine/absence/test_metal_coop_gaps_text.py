@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     AbsenceEvent,
     AbsentTeammateEvent,
@@ -50,13 +49,13 @@ def test_injury_waiting_and_net_target() -> None:
     assert injury.inputs["indemnity_advanced"] == "no"
 
 
-def test_hourly_quota_and_day_gate() -> None:
-    """EUR 2173.17/173 = EUR 12.56; no separately sourced whole-day deduction."""
+def test_hourly_quota_and_day() -> None:
+    """EUR 2173.17/173 = EUR 12.56; a day of eight hours is EUR 100.49."""
     assert _run(AbsenceEvent(_DAY, Decimal(1))).unpaid_absence_deduction == Decimal(
         "12.56"
     )
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        _run(AbsenceEvent(_DAY, Decimal(8), working_days=1))
+    day = _run(AbsenceEvent(_DAY, Decimal(8), working_days=1))
+    assert day.unpaid_absence_deduction == Decimal("100.49")
 
 
 def test_no_national_piecework_floor() -> None:

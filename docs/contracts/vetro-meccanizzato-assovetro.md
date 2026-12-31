@@ -10,7 +10,7 @@
 | **Scadenza** | 31 dicembre 2028 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 3 su 100 |
-| **Ultimo controllo** | 23 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -240,13 +240,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 62, B [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
     | Permessi retribuiti | Capitolo III, previdenza complementare [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 8 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 53 C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Infortunio sul lavoro (2 clausole) | Art. 53, C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 53, C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
-    | Malattia | Art. 52 B [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
+    | Malattia | Art. 52 B [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 52, C [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | calcolata, lettura da confermare |
     | Malattia | Art. 59 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749) | non ancora calcolata |
 

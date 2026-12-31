@@ -291,14 +291,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Previdenza complementare | Priamo punto 3 | non ancora calcolata |
     | Previdenza complementare | Priamo verbale 18 dicembre 2000 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 11 comma 2 | non ancora calcolata |
     | Trattenuta disciplinare | Allegato A art. 14 | non ancora calcolata |
     | Trattenuta disciplinare | Art. 66 | non ancora calcolata |
     | Trattenuta per danni | Art. 34 lettera A | non ancora calcolata |
-    | Trattenute sindacali | Art. 6 comma 5 | non ancora calcolata |
+    | Trattenute sindacali | Art. 6 comma 5 | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 5 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

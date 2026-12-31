@@ -12,6 +12,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.criminal.rules import named, price
+from italian_payroll_engine.absence.day.results import declared_day_notices
 from italian_payroll_engine.absence.decision.rules import absence_decision
 from italian_payroll_engine.absence.hour.services import hour_notices
 from italian_payroll_engine.absence.inputs import AbsenceEvent
@@ -293,7 +294,11 @@ def priced_absence(
     if event.hourly_rate is not None:
         return unpaid_part(event, terms, event.hourly_rate), (), ()
     found = terms.deduction
-    notices = (*absence_notices(event, terms), *hour_notices(event, terms))
+    notices = (
+        *absence_notices(event, terms),
+        *hour_notices(event, terms),
+        *declared_day_notices(event, terms),
+    )
     if found is not None and found.amount is not None:
         settled = replace(event, hourly_rate=found.amount / event.hours)
         gross = -money(event.hours * present(settled.hourly_rate))

@@ -624,7 +624,7 @@
       },
       {
         "kind": "info",
-        "text": "Assenza non retribuita: prassi PA divisore 30 (mensile/30 per giorno di assenza). Modellato con by_30, coerente con le altre aree ARAN dirigenza."
+        "text": "Without a caller rate, an ordinary whole-day absence now deducts 1/30 of monthly pay per stated day, with a non-blocking notice."
       },
       {
         "kind": "info",
@@ -651,7 +651,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/",
-    "source_hash": "c0c886bf4874d61fb10e4f4abb8597a4678133dc98086b719feaa961e2a5db4a",
+    "source_hash": "4856fc228a200d3f5f0291689477a818d500df0aac6a805236ca7dcbd2b21ee8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -678,8 +678,15 @@
           "section": "Art. 29 c. 4 (retribuzione giornaliera)",
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "transformation": "The CCNL of the Area Istruzione e Ricerca (2016-2018, 2019-2021 and 2022-2024) states no daily pay and no deduction for a day without pay. The day takes the 1/30 of the comparto Funzioni Centrali (art. 29 c. 4, quoted), as the staff of the comparto Istruzione e Ricerca does. For the managers of the State schools, art. 364 R.D. 827/1924 counts the months of the fixed payments of the State \"tutti di trenta giorni\"."
-      }
+        "transformation": "The CCNL of the Area Istruzione e Ricerca (2016-2018, 2019-2021 and 2022-2024) states no daily pay and no deduction for a day without pay. The day takes the 1/30 of the comparto Funzioni Centrali (art. 29 c. 4, quoted), as the staff of the comparto Istruzione e Ricerca does. For the managers of the State schools, art. 364 R.D. 827/1924 counts the months of the fixed payments of the State \"tutti di trenta giorni\". Declared reading by analogy. A weekend day is charged only when the stated absence covers it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T08:57:23+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "declared_reading": true
     },
     "leave_rules": {
       "default_annual_days": "28",

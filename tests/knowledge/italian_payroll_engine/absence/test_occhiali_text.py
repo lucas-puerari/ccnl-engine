@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
     AbsenceEvent,
     PieceworkEvent,
@@ -17,6 +19,9 @@ from italian_payroll_engine.events import (
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 _AGREEMENT = "occhiali-occhialeria-industria"
 _JULY = date(2026, 7, 6)
@@ -68,8 +73,8 @@ def test_inail_advance_if_declared() -> None:
 def test_hourly_absence() -> None:
     """Art. 75 b p. 91: 2,126.94/184 x 4 = EUR 46.24 with a stated rate.
 
-    The derived quota records the mobile method but automatic posting falls
-    back to the hourly divisor: 2,126.94/173 x 4 = EUR 49.18 until verified.
+    Hours alone use the hourly divisor: 2,126.94/173 x 4 = EUR 49.18.  A day
+    needs the hours of the month: 2,126.94/184 x 8 = EUR 92.48.
     """
     rules = load_ccnl(_AGREEMENT).work_rules
     assert rules is not None
@@ -87,15 +92,22 @@ def test_hourly_absence() -> None:
             employment_period=_EMPLOYMENT,
         )
         assert result.unpaid_absence_deduction == Decimal(expected)
-    with pytest.raises(MissingRuleError, match="status derived"):
-        commercio_run(
-            AbsenceEvent(_JULY, Decimal(8), end_date=_JULY, working_days=1),
-            ccnl_id=_AGREEMENT,
-            level_code="4S",
-            month=7,
-            category=WorkerCategory.OPERAIO,
-            employment_period=_EMPLOYMENT,
-        )
+    day = AbsenceEvent(_JULY, Decimal(8), end_date=_JULY, working_days=1)
+    with pytest.raises(InvalidInputError, match="contractual month hours are unknown"):
+        _absent(day)
+    stated = replace(day, contract_month_hours=Decimal(184))
+    assert _absent(stated).unpaid_absence_deduction == Decimal("92.48")
+
+
+def _absent(event: AbsenceEvent) -> PeriodResult:
+    return commercio_run(
+        event,
+        ccnl_id=_AGREEMENT,
+        level_code="4S",
+        month=7,
+        category=WorkerCategory.OPERAIO,
+        employment_period=_EMPLOYMENT,
+    )
 
 
 def test_piecework() -> None:

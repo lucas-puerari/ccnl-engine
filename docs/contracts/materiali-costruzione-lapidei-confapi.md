@@ -155,14 +155,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 76 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 77 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 10 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 10 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 50 | calcolata, lettura da confermare |
     | Infortunio sul lavoro (2 clausole) | Art. 50 | non ancora calcolata |
     | Malattia | Art. 12 | non ancora calcolata |
-    | Malattia (4 clausole) | Art. 51 | calcolata, lettura da confermare |
-    | Malattia | Art. 51 | non ancora calcolata |
+    | Malattia (5 clausole) | Art. 51 | calcolata, lettura da confermare |
     | Permessi per visite mediche | Art. 56 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"

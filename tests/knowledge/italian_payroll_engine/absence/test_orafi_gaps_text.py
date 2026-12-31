@@ -15,7 +15,6 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, PieceworkEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import HomeWorkFacts, Permanent
 from tests.knowledge.italian_payroll_engine.federmeccanica_cases import paid
@@ -44,13 +43,13 @@ def test_injury_waiting_and_net_target() -> None:
     assert injury.inputs["integration"] == Decimal("19.47")
 
 
-def test_hourly_quota_and_day_gate() -> None:
-    """Ordinary hour 1804.87/173 = EUR 10.43; scheduled eight-hour day stays gated."""
+def test_hourly_quota_and_day() -> None:
+    """Ordinary hour 1804.87/173 = EUR 10.43; a scheduled eight-hour day is 83.46."""
     assert _run(AbsenceEvent(_DAY, Decimal(1))).unpaid_absence_deduction == Decimal(
         "10.43"
     )
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        _run(AbsenceEvent(_DAY, Decimal(8), working_days=1))
+    day = _run(AbsenceEvent(_DAY, Decimal(8), working_days=1))
+    assert day.unpaid_absence_deduction == Decimal("83.46")
 
 
 def test_piecework_floor() -> None:

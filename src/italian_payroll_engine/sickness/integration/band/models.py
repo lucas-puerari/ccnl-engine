@@ -106,6 +106,7 @@ class SicknessSeniorityBand(BaseModel):
 
     seniority_months_from: int = Field(ge=0)
     full_pay_days: int = Field(ge=1)
+    annual_full_pay_days: int | None = Field(default=None, ge=1)
     comporto_days: int = Field(ge=1)
     serious_comporto_days: int | None = Field(default=None, ge=1)
     serious_full_pay_days: int | None = Field(default=None, ge=1)
