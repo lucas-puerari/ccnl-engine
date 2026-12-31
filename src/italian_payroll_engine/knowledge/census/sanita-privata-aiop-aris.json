@@ -914,11 +914,13 @@
         "section": "Art. 62"
       },
       "discriminant": "fixed_129_11_thirteen",
-      "rule": "ccnl/sanita-privata-aiop-aris:coordination_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "coordination_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement coordination_allowance/fixed_129_11_thirteen from Art. 62 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_fixed_coordination_in_march_and_thirteenth"
+      ],
+      "remediation": "Pay €129.11 in thirteen runs on assigned coordination; include only the protected legacy assignment in TFR."
     },
     {
       "id": "coordination_allowance_variable_up_to_129_11",
@@ -1619,11 +1621,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e1_coadjutor_5438_29",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e1_coadjutor_5438_29 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[coadjutor]"
+      ],
+      "remediation": "Pay a qualifying E1 coadjutor €453.19 a month unless the classified hospital bracket applies."
     },
     {
       "id": "professional_allowance_e1_coadjutor_hospital_7194_24",
@@ -1634,11 +1638,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e1_coadjutor_hospital_7194_24",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e1_coadjutor_hospital_7194_24 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[hospital-coadjutor]"
+      ],
+      "remediation": "Use €599.52 per regular month for E1 coadjutors in the listed classified institutions."
     },
     {
       "id": "professional_allowance_e1_e2_office_5877_28",
@@ -1649,11 +1655,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e1_e2_office_5877_28",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e1_e2_office_5877_28 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[senior-office]"
+      ],
+      "remediation": "Price the qualifying E1/E2 office head or deputy director at €489.77 per regular month."
     },
     {
       "id": "professional_allowance_e2_director_4141_98",
@@ -1664,11 +1672,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e2_director_4141_98",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e2_director_4141_98 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[midsize-director]"
+      ],
+      "remediation": "Assign €345.17 monthly to an E2 administrative director of a 251 to 500 bed facility outside the higher bracket."
     },
     {
       "id": "professional_allowance_e2_director_6765_58",
@@ -1679,11 +1689,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e2_director_6765_58",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e2_director_6765_58 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[large-director]"
+      ],
+      "remediation": "Assign €563.80 monthly to an E2 director of a classified facility or a facility above 500 beds."
     },
     {
       "id": "professional_allowance_e2_scientific_director_7571_26",
@@ -1694,11 +1706,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e2_scientific_director_7571_26",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e2_scientific_director_7571_26 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-director]"
+      ],
+      "remediation": "Pay the E2 scientific director €630.94 in each ordinary month."
     },
     {
       "id": "professional_allowance_e_assistant_4018_03",
@@ -1709,11 +1723,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e_assistant_4018_03",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e_assistant_4018_03 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant]"
+      ],
+      "remediation": "Use the €334.84 monthly scientific assistant rate before five years of credited service."
     },
     {
       "id": "professional_allowance_e_assistant_senior_4901_17",
@@ -1724,11 +1740,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e_assistant_senior_4901_17",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e_assistant_senior_4901_17 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[scientific-assistant-five-years]"
+      ],
+      "remediation": "Replace the assistant starting rate with €408.43 from five credited years."
     },
     {
       "id": "professional_allowance_e_e1_administrative_2003_85",
@@ -1739,11 +1757,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e_e1_administrative_2003_85",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e_e1_administrative_2003_85 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[admin-lead]"
+      ],
+      "remediation": "Pay €166.99 to the qualifying administrative lead at E or E1 before five years."
     },
     {
       "id": "professional_allowance_e_e1_administrative_senior_2871_50",
@@ -1754,11 +1774,13 @@
         "section": "Art. 64"
       },
       "discriminant": "e_e1_administrative_senior_2871_50",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/e_e1_administrative_senior_2871_50 from Art. 64 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[admin-lead-five-years]"
+      ],
+      "remediation": "Move the qualifying administrative lead to €239.29 monthly at five credited years."
     },
     {
       "id": "professional_allowance_rehab_center_director_e1_5438_29",
@@ -1769,11 +1791,13 @@
         "section": "Allegato 6"
       },
       "discriminant": "rehab_center_director_e1_5438_29",
-      "rule": "ccnl/sanita-privata-aiop-aris:professional_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "professional_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement professional_allowance/rehab_center_director_e1_5438_29 from Allegato 6 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[rehab-director]"
+      ],
+      "remediation": "Add €453.19 in regular months for the E1 director of the full-service rehabilitation centre."
     },
     {
       "id": "risk_allowance_radiation_1239_50_year",
@@ -2110,11 +2134,13 @@
         "section": "Art. 63"
       },
       "discriminant": "administrative_87_79",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/administrative_87_79 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-office]"
+      ],
+      "remediation": "Pay €7.32 over 12 months to eligible D2/D4/DS4 administrative, systems or rehabilitation profiles."
     },
     {
       "id": "specific_allowance_c_nursing_516_45",
@@ -2125,11 +2151,13 @@
         "section": "Art. 63"
       },
       "discriminant": "c_nursing_516_45",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/c_nursing_516_45 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-c-care]"
+      ],
+      "remediation": "Pay €43.04 monthly in regular runs to the listed care profiles at C through C4."
     },
     {
       "id": "specific_allowance_d1_d4_legacy_midwife_1239_50",
@@ -2140,11 +2168,13 @@
         "section": "Art. 63"
       },
       "discriminant": "d1_d4_legacy_midwife_1239_50",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/d1_d4_legacy_midwife_1239_50 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[legacy-midwife]"
+      ],
+      "remediation": "Pay €103.29 a month at D1 to D4 after eight years for a midwife in the protected signing cohort."
     },
     {
       "id": "specific_allowance_d_nursing_428_66",
@@ -2155,11 +2185,13 @@
         "section": "Art. 63"
       },
       "discriminant": "d_nursing_428_66",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/d_nursing_428_66 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-d-care]"
+      ],
+      "remediation": "Pay €35.72 in regular runs for the listed nursing, health assistant and newer midwife profiles at D."
     },
     {
       "id": "specific_allowance_ds_nursing_428_66",
@@ -2170,11 +2202,13 @@
         "section": "Art. 63"
       },
       "discriminant": "ds_nursing_428_66",
-      "rule": "ccnl/sanita-privata-aiop-aris:specific_allowance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#levels[*].fixed_allowances",
       "calculation": "specific_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement specific_allowance/ds_nursing_428_66 from Art. 63 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_private_hospital_allowances_text.py::test_annual_allowance_paid_in_twelve_months[specific-ds-lead]"
+      ],
+      "remediation": "Add €35.72 per regular month for nursing and midwifery leadership at DS, DS1 or DS2."
     },
     {
       "id": "sunday_holiday_holiday_half_shift_8_91",

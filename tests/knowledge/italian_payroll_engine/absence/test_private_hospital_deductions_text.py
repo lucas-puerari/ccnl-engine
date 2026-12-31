@@ -21,7 +21,11 @@ _DAY = date(2026, 3, 10)
 
 
 def _deduction(*events: AbsenceEvent, level: str = "A1") -> Decimal:
-    """Return the March deduction for the chosen level."""
+    """Calculate a regular March payroll with the stated unpaid events.
+
+    Returns:
+        The sum of the absence deductions in that run.
+    """
     result = commercio_run(*events, ccnl_id=_CCNL, level_code=level)
     return sum(
         (item.amount for item in result.pay_items if item.kind == "absence_deduction"),
