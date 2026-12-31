@@ -95,6 +95,10 @@ class TestEpisode:
             ({"prior_worked_days": -1}, "SicknessEpisode.prior_worked_days"),
             ({"prior_worked_days": 367}, "SicknessEpisode.prior_worked_days"),
             (
+                {"continuous_work_days_before": -1},
+                "SicknessEpisode.continuous_work_days_before",
+            ),
+            (
                 {"serious_illness_kind": "unspecified"},
                 "SicknessEpisode.serious_illness_kind",
             ),
@@ -174,7 +178,7 @@ class TestEpisode:
                 certified_until=_LAST,
                 same_episode_certified_on=_FIRST,
                 hospital_stays=((_FIRST, _MIDDLE), (_LAST, _LAST)),
-                convalescence=((date(2026, 2, 6), _LAST),),
+                convalescence=((date(2026, 2, 6), date(2026, 2, 6)),),
                 checked_until=_FIRST,
                 missed_check_on=_LAST,
                 excluded_comporto_days=(_FIRST, _LAST),
