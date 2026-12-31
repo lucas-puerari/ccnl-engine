@@ -2517,7 +2517,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted sickness/child_under_4_2027 amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "remediation": "Art. 51 bis p. 20: from 2027, extend paid first-three-day leave to the stated child age and cap it at one certified event, not just an annual days bank."
     },
     {
       "id": "sickness_comporto_short_long",
@@ -2532,7 +2532,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle contains work_rules.sickness_rules.cumulation.prolonged (engine reads this field); collect an exact pytest node for metalmeccanico-confimi-pmi and sickness_comporto_short_long comparing the quoted amounts, thresholds and eligibility. No collected clause-specific node establishes this full variant."
+      "remediation": "Art. 48 printed p. 171: test all three routes to prolonged protection; the clause anchors the three-year window to onset, not each paid day."
     },
     {
       "id": "sickness_disabled_extended_2027",
@@ -2602,7 +2602,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted sickness/oncology_exam_hours amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "remediation": "Art. 48 bis p. 19: distinguish the contractual employer normal-pay top-up and qualifying dependent-child visits from statutory hours."
     },
     {
       "id": "sickness_paid_122_153_214_then_80",
@@ -2672,7 +2672,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted sickness/unpaid_leave_24_month amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "remediation": "Art. 48 printed pp. 172, 174: require a documented request, track the once-per-three-year unpaid leave and allow the stated serious-illness exceptions."
     },
     {
       "id": "special_allowances_high_mountain_underground",
