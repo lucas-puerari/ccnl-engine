@@ -4527,7 +4527,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
-    "source_hash": "941c3ce4fca5cf31a6007b37cdc8d82fa2ffe90ad2fd8f1f8260d07eba94aa3b",
+    "source_hash": "206b8b21632390b951719df2dfa1b9a1d62da0dff8ae5ad621d14c1f8a0d4da1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16466,6 +16466,59 @@
           "apprentice_end_days": 15
         }
       }
+    },
+    "higher_duties": {
+      "minimum_allowances": [
+        "CONTINGENZA",
+        "EDR"
+      ],
+      "replacement_wait_days": 20,
+      "passage_terms": {
+        "default": {
+          "months": 1,
+          "extra_days": 15,
+          "within_months": 3
+        },
+        "2": {
+          "months": 2,
+          "within_months": 4
+        },
+        "1": {
+          "months": 3,
+          "within_months": 6
+        },
+        "1S": {
+          "months": 3,
+          "within_months": 9
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-industria-alimentare-2024-03-01",
+            "title": "CCNL per i lavoratori dell'industria alimentare 2023-2027, Roma 1 marzo 2024 (testo integrale, FLAI-CGIL)",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf",
+            "published_on": "2024-03-01",
+            "sha256": "11792ad3df71999684bae85fea8aaf1e3d492d477043eecc78545b5f41db842c"
+          },
+          "page": "74,116",
+          "section": "Art. 27 and Art. 51 A",
+          "quote": "percepita e quella minima del predetto livello superiore."
+        },
+        "transformation": "Art. 27 is the general rule. The sugar and oil sections have their own: declare the role sugar_industry or oil_industry and the run refuses the difference instead of paying the general one. A replacement of a worker who keeps the post is paid from day 21; an assignment that does not say so is an ordinary one, paid from day one. The higher minimum is the tabular minimum, the contingency allowance and the EDR (Art. 51 A). A month and a half is one calendar month plus fifteen days; the run gives notice when the time at one level reaches the threshold, and the caller records the promotion.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      },
+      "excluded_roles": [
+        "sugar_industry",
+        "oil_industry"
+      ]
     }
   },
   "verification": {

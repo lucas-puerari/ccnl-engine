@@ -88,9 +88,12 @@
       "discriminant": "confirmed_net_cap",
       "rule": "src/italian_payroll_engine/knowledge/agreement/tessile-pmi-uniontessile.json#parameters.net_cap_after_training",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply the same-final-level and similar-company-seniority contribution net cap after qualification. The bundle has no apprenticeship tracks; the public run rejects the apprentice before the cap can execute. Encode the signed apprenticeship progression and verify completion, or accept an independently evidenced completed-apprenticeship fact. On EUR 2,000 with 5.84% versus 9.19% contributions, gross falls to EUR 1,928.84."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_uniontessile_confirmed_cap.py::test_confirmed_net_cap[last_reduced_month]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_uniontessile_confirmed_cap.py::test_confirmed_net_cap[ordinary_rates]"
+      ],
+      "remediation": "Independently verify the signed clause and qualified-worker comparator. The caller must state the actual training end; the training progression is tracked separately."
     },
     {
       "id": "apprenticeship_three_stage_pay",

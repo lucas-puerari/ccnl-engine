@@ -464,6 +464,27 @@
           "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50%, at night 66%.",
           "The overtime at night on a festive day had no rate: row 9 of art. 50 pays 66%."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          }
+        ],
+        "findings": [
+          "art. 52: monthly pay divided by 26 for the day and by 169 for the hour."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1354,7 +1375,7 @@
     "effective_until": null,
     "source": "https://redigo.info/",
     "published_at": "2026-09-11",
-    "source_hash": "cf03bcd28178145bad1a2d9502bc482ec9ec02402a3526ea5c0b27d1461fd773",
+    "source_hash": "790a8824903064a6912e82b9f4eebb9e50e69f23cde192eaa4897ccaf14a72fb",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1866,22 +1887,30 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "sistemazioni-idraulico-forestali-operai",
-            "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)",
-            "kind": "tabella_retributiva",
-            "url": "https://redigo.info/"
+            "document_id": "sistemazioni-idraulico-forestali-operai-quota-flai2023",
+            "title": "sistemazioni-idraulico-forestali-operai: flai2023.txt",
+            "kind": "altro",
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "section": "Art. 52 -- Retribuzione (paga giornaliera = mensile / 26; oraria = mensile / 169)"
+          "page": "87",
+          "section": "Art. 52, permanent workers",
+          "quote": "giornaliera si ottiene dividendo quella mensile per 26; quella oraria per 169."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-11T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2021-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "The daily quota for permanent operai is monthly pay divided by 26. The same article excludes unpaid days of voluntary absence from monthly pay.",
+        "note": "Local text: clause--apprenticeship_duration_mappin/text/flai2023.txt. Text SHA-256: aeef841dde40456500c1022eb9e954634aaff4fd52f1c93808a0d1d0272150ad."
       }
     },
     "leave_rules": {

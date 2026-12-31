@@ -191,6 +191,26 @@ def test_ordinary_injury_to_recovery(
     ] == Decimal(last_top_up)
 
 
+@pytest.mark.census("servizi-postali-appalto-fise")
+def test_postal_manual_worker_excludes_edr_from_target() -> None:
+    """EUR 1650.74/26 x 3 waiting, then EUR 63.49 less the full insurer pay.
+
+    EDR 10.33 still counts for the absence deduction and insurer base.
+    The first insurer day pays 44.81; day 91 pays 56.01 instead.
+    """
+    agreement = "servizi-postali-appalto-fise"
+    category = WorkerCategory.OPERAIO
+    day = _MARCH.injury_on
+    first = _injury(agreement, category, WorkInjuryEvent(day, day), level="2")
+    assert first.inputs["deduction"] == 0
+    initial = _injury(agreement, category, _MARCH, level="2")
+    assert initial.inputs["carenza"] == Decimal("190.47")
+    assert initial.inputs["integration"] == Decimal("18.68")
+    assert _injury(agreement, category, _DAY_91, level="2").inputs[
+        "integration"
+    ] == Decimal("7.48")
+
+
 @pytest.mark.census("fiori-recisi-ancef")
 def test_flower_apprentice_injury_bands() -> None:
     """EUR 1478.65/26 x 3 x 60%; of 56.87 take 80% then 90%, less 40.59."""

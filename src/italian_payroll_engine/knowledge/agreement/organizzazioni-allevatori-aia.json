@@ -745,7 +745,44 @@
           }
         }
       }
-    ]
+    ],
+    "occupational_fund": {
+      "pension_employer": "0.025",
+      "pension_employee": "0.015",
+      "injury_employer": "0.005",
+      "injury_employee": "0.005",
+      "tfr_employer": "0.06",
+      "surcharge": "0.04",
+      "pension_until_age": 65,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "enpaia-manuale-contributi-2025-10",
+            "title": "Fondazione ENPAIA, Manuale contributi per aziende, iscritti e consulenti, ottobre 2025",
+            "kind": "altro",
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "published_on": "2025-11-01",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          },
+          "page": "10",
+          "section": "11. Aliquote (printed p. 8); 12. Denunce mensili (printed p. 9)",
+          "quote": "Impiegati e quadri 6% 4% 1% 11%"
+        },
+        "transformation": "Art. 39, PDF p. 41 of aia.txt identifies direct fund payment for enrolled workers. Require a declaration of ENPAIA coverage; do not infer enrollment from the CCNL. Apply the manual rates to actual contributable cash pay independently of the INPS minimum; stop provident contributions on the 65th birthday. Employer surcharge is 4% of fund shares.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      },
+      "categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "required_role": "enpaia_enrolled"
+    }
   },
   "apprenticeship": [
     {
@@ -2557,7 +2594,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "fe1f3065e634066a7dde7111d8cda9d5082a25c5eb6e5937c7504b6b9307186f",
+    "source_hash": "d3c7db9c5fd3f9fcc9f65112178b1f69abeb7abab949f24b15de8d1995048548",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

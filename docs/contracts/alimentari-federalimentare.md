@@ -8,7 +8,7 @@
 | **Codice CNEL** | E012 |
 | **Ultimo rinnovo** | 1° marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 64 su 330 |
+| **Clausole con risposta** | 65 su 330 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -112,12 +112,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Oil Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Scatti di anzianità (2 clausole) | Sugar Art. 53 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
 
-??? note "Inquadramento e apprendistato: 12 clausole, 4 calcolate"
+??? note "Inquadramento e apprendistato: 12 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | Art. 26 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Categoria di inquadramento | Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
-    | Mansioni superiori | Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
+    | Mansioni superiori | Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |
     | Mansioni superiori | Oil Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Mansioni superiori (3 clausole) | Sugar Art. 27 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | non ancora calcolata |
     | Retribuzione degli apprendisti (4 clausole) | Art. 21 [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Industria-Alimentare-2023-2027.pdf) | calcolata |

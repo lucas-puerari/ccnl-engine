@@ -10,7 +10,7 @@
 | **Lavoratori** | 53.767 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 23 su 191 |
+| **Clausole con risposta** | 24 su 191 |
 
 [← Scheda del contratto](../tessile-pmi-uniontessile.md)
 

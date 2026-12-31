@@ -59,7 +59,10 @@ from italian_payroll_engine.absence.insured.probation.rules import (
 )
 from italian_payroll_engine.absence.insured.qualified.rules import injury_month
 from italian_payroll_engine.absence.insured.ratei.handlers import with_injury_ratei
-from italian_payroll_engine.absence.insured.reference.rules import on_february_wage
+from italian_payroll_engine.absence.insured.reference.rules import (
+    on_february_wage,
+    on_prior_net_pay,
+)
 from italian_payroll_engine.absence.insured.rules import InsuredPay, maternity_pay
 from italian_payroll_engine.absence.insured.shared.rules import shared_injury_rules
 from italian_payroll_engine.absence.insured.term.policies import term_issues
@@ -283,6 +286,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     )
     held = replace(terms.pay, agreed_share=terms.pay.agreed_share + terms.shift_average)
     held = with_percentages(rules, held, terms.percentages)
+    rules, historical_issues = on_prior_net_pay(rules, held, event)
     pay = injury_month(event, span, terms, held, rules, holidays)
     paid = paid_span(rules, event, span)
     left_open = disease_notice(rules, event, span[1])
@@ -305,7 +309,13 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.issues.extend(injury_issues(rules, terms, span, event.injury_on))
     effect.issues.extend((*asked, *probation_issues(rules, terms, event.injury_on)))
     effect.issues.extend((*left_open, *insurer_issues(clause, rules, pay.indemnity)))
-    effect.issues.extend((*asked_days, *asked_wage, *comporto_issues, *payer_issues))
+    effect.issues.extend((
+        *asked_days,
+        *asked_wage,
+        *historical_issues,
+        *comporto_issues,
+        *payer_issues,
+    ))
     effect.issues.extend(quota_week_issues(held.quota, INJURY))
     effect.sickness_episode = recorded
     with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)

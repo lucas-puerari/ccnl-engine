@@ -50,7 +50,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-04-16 |
-| **Ultimo controllo** | 2026-12-29 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-07-01 |
 
 ## Storia dei controlli
@@ -73,6 +73,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-29 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-29 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-07: claude-opus-5-5"
     **Ambito:** Values a primary-text verification found different from the printed tables (text layer).
@@ -161,6 +162,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** The E.D.R. IPCA in the pay useful for the TFR: art. 34 point 2 (p. 95) and art. 51 (p. 109).
 
     - The TFR counted the E.D.R. IPCA: art. 34 gives it no effect on other institutes, "ivi compreso il trattamento di fine rapporto", and the closed list of art. 51 leaves it out. At level 4-1 it is 51.00 a month.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 33: monthly pay divided by 21 for the day; art. 34 keeps the IPCA element whole unless the whole month is unpaid.
 
 ## Minimi con descrizione
 

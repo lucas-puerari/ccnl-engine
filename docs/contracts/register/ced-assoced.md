@@ -42,7 +42,7 @@ Semplificazioni documentate: 6. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 66 verified / 4 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 67 verified / 3 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -50,7 +50,7 @@ Semplificazioni documentate: 6. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-07-28 |
-| **Ultimo controllo** | 2026-12-25 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-01-01 |
 
 ## Storia dei controlli
@@ -94,6 +94,7 @@ Semplificazioni documentate: 6. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-25 | gpt-6-sol (ai) | flagged |
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | gpt-6-sol (ai) | flagged |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-08: claude-opus-5-5"
     **Ambito:** Arts. 178-181 of the 2022 agreement and the 2025 renewal, cached primary PDFs pp. 112 and 32, plus effective dates.
@@ -303,6 +304,11 @@ Semplificazioni documentate: 6. Funzioni mancanti: 0. Vedi le [note di questo co
     - OPEN: the EASI, 'utile ai fini di tutti gli istituti contrattuali', is for the reader in the maggiorazione too, 0.35 on ten hours; the file leaves that part out and says so.
     - OPEN: the dates of the two new amounts. The reader finds better September 2025 for the 30.00 and October 2025 for the 40.00; the file reads 'dal mese successivo alla stipulazione', August, and the start of the renewal, September, the readings better for the worker.
     - OPEN: the clause of the EASI is silent on the part time, 40.00 whole for the reader; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 199: as many daily quotas of the actual pay as the days of unjustified absence, with the divisor 26 of art. 170.
 
 ## Minimi con descrizione
 

@@ -119,6 +119,25 @@ def test_a_stated_end_closes_a_track_of_no_set_length() -> None:
     assert completed_contract(ccnl, level, unstated, _JANUARY, _START) is unstated
 
 
+def test_stated_completion_with_only_a_qualified_pay_rule() -> None:
+    """An undated or named training track still cannot be inferred."""
+    ccnl = load_ccnl("tessile-pmi-uniontessile")
+    level = ccnl.level_by_code("2")
+    end = date(2025, 12, 31)
+    stated = Apprentice(36, training_ends_on=end)
+    assert training_end(ccnl, level, stated, _START) == end
+    assert training_end(ccnl, level, Apprentice(36), _START) is None
+    assert training_end(ccnl, level, replace(stated, track="unknown"), _START) is None
+    no_cap = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={"net_cap_after_training": False}
+            ),
+        }
+    )
+    assert training_end(no_cap, level, stated, _START) is None
+
+
 def test_unknown_end_blocks_before_repeating_apprentice_pay() -> None:
     """The missing suspension history cannot silently produce EUR 1,522.17."""
     with pytest.raises(MissingRequiredFactError, match="training end"):
