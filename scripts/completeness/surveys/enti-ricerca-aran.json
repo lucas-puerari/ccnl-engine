@@ -949,6 +949,17 @@
     },
     {
       "id": "termination_notice",
+      "variant": "fixed_term_probation",
+      "clause": "Art. 142, comma 2",
+      "text": 2,
+      "page": 171,
+      "quote": "in qualunque\n   momento del periodo di prova, ciascuna delle parti può recedere dal rapporto senza\n   obbligo di preavviso né di indennità sostitutiva del preavviso",
+      "requirement_ids": [
+        "termination_notice_fixed_term_probation"
+      ]
+    },
+    {
+      "id": "termination_notice",
       "variant": "ill_health",
       "clause": "Art. 17, comma 5",
       "text": 3,

@@ -12,7 +12,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | 2.353.179 | marzo&nbsp;2024 | 130 su 130 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | 1.584.560 | novembre&nbsp;2025 | 104 su 104 | 🤖&nbsp;AI |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | 1.254.737 | luglio&nbsp;2026 | 81 su 83 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 143 su 143 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 144 su 144 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 172 su 173 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | 1.254.737 | luglio&nbsp;2026 | 146 su 148 | 📝&nbsp;Bozza |
 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | 1.254.737 | luglio&nbsp;2026 | 136 su 137 | 📝&nbsp;Bozza |

@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 143 su 143 |
+| **Clausole con risposta** | 144 su 144 |
 
 [← Scheda del contratto](../enti-ricerca-aran.md)
 

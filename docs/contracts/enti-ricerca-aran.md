@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 143 su 143 |
+| **Clausole con risposta** | 144 su 144 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -201,13 +201,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta disciplinare | Art. 27, comma 1(c) | calcolata |
     | Trattenute sindacali | Art. 44, commi 1-4 | calcolata |
 
-??? note "Fine del rapporto e TFR: 14 clausole, 9 calcolate"
+??? note "Fine del rapporto e TFR: 15 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Cessazione del rapporto | Art. 13 | non cambia la busta paga |
     | Preavviso | Art. 124, comma 6 | calcolata |
     | Preavviso | Art. 13, comma 2 | calcolata |
     | Preavviso | Art. 141, comma 11 | non cambia la busta paga |
+    | Preavviso | Art. 142, comma 2 (p. 171) | calcolata |
     | Preavviso | Art. 142, comma 4 | calcolata |
     | Preavviso | Art. 15, comma 3 | calcolata |
     | Preavviso | Art. 17, comma 5 | calcolata |
