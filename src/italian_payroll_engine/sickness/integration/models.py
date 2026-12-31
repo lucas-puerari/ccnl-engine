@@ -71,6 +71,8 @@ class SicknessRules(BaseModel):
         entitlement: From when the CCNL pays, by service and length.
         serious_day_bands: Rates of the added days of a serious illness.
         excluded_treatment_days: Stated treatment days are out of the comporto.
+        comporto_chain_hospital_excluded: Hospital stays do not use days of
+            the episode and its relapses, independently of any rolling window.
         comporto_calendar_year: Whether ``max_duration_days`` counts the
             sick days of every episode of the calendar year of the day
             (Commercio Art. 186: 180 days "in un anno solare") instead of
@@ -222,6 +224,7 @@ class SicknessRules(BaseModel):
     other_serious_provenance: RuleProvenance | None = None
     serious_therapy_provenance: RuleProvenance | None = None
     excluded_treatment_days: bool = False
+    comporto_chain_hospital_excluded: bool = False
     comporto_calendar_year: bool = False
     integration_year_days: int | None = Field(default=None, ge=1)
     integration_year_hospital_exempt: bool = False

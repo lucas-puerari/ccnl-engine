@@ -4,14 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.decision.models import (
-    CalculationIssue,
-    CalculationStatus,
-    IssueCause,
-)
 from italian_payroll_engine.termination.notice.selection import NOTICE
+from italian_payroll_engine.working_time.week.assumed.policies import assumed_week_issue
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.termination.notice.band.models import NoticeBand
     from italian_payroll_engine.termination.notice.services import NoticeTerms
 
@@ -35,14 +32,9 @@ def _week_assumed() -> CalculationIssue:
         ``Employment.full_time_week_days``: the amount stands, and a five-day
         week would pay the working days over 22, not 26.
     """
-    return CalculationIssue(
-        code="notice_week_days_assumed",
-        message=(
-            "the notice is in working days and the week is not stated "
-            "(Employment.full_time_week_days): a six-day week is assumed; a "
-            "five-day week pays the working days over 22, not 26"
-        ),
-        status=CalculationStatus.PROVISIONAL,
-        capability=NOTICE,
-        cause=IssueCause.CONDITION,
+    return assumed_week_issue(
+        NOTICE,
+        "notice_week_days_assumed",
+        "the notice is in working days",
+        "; a five-day week pays the working days over 22, not 26",
     )
