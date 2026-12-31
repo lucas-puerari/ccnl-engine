@@ -1,0 +1,136 @@
+{
+  "_description": "ABI level 3A1, 2026: March overtime pricing only. The replay cannot represent a separate adjustment paid in April as required by art. 114(16).",
+  "artifact": {
+    "id": "engine-provisional/bancari-abi/variable",
+    "kind": "engine_provisional",
+    "sha256": null
+  },
+  "provenance": {
+    "source": "Snapshot computed by italian-payroll-engine with synthetic inputs; awaiting payroll provider output.",
+    "obtained_on": "2026-12-30",
+    "independence": "None. Engine output only.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "Kept in the repository under its licence."
+  },
+  "inputs": {
+    "scenario": "variable",
+    "ccnl_id": "bancari-abi",
+    "level_code": "3A1",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2026-01-01",
+    "weekly_hours": 37,
+    "full_time_weekly_hours": 37,
+    "regione": "IT-25",
+    "comune_belfiore": "F205",
+    "prior_year_employment_income": "0.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "events": [
+      {
+        "type": "OvertimeEvent",
+        "event_date": "2026-03-10",
+        "hours": "2",
+        "kind": "weekday",
+        "annual_overtime_hours_before": "100"
+      }
+    ],
+    "seniority_months": 2,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": [
+      "prosolidar"
+    ],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "0.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "inail_rate": "5.00",
+    "leave_carried": "none",
+    "second_level_premium": false
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "2742.34",
+      "perimeter": "Paga base (minimo tabellare) of the month, before any other element",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "gross",
+      "value": "2797.56",
+      "perimeter": "Gross pay of the run: every earning of the run before contributions and taxes",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employee_contributions",
+      "value": "259.01",
+      "perimeter": "INPS contributions withheld from the worker in the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_contributions",
+      "value": "766.45",
+      "perimeter": "INPS contributions due by the employer for the run (INAIL excluded)",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tax",
+      "value": "391.40",
+      "perimeter": "IRPEF and surtaxes withheld in the run net of refunds, before tax credits",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "net",
+      "value": "2147.15",
+      "perimeter": "Net pay of the run, before advances and deductions unrelated to payroll",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "tfr",
+      "value": "189.15",
+      "perimeter": "TFR accrued in the run, kept by the employer or paid to a fund",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    },
+    {
+      "output": "employer_cost",
+      "value": "3753.16",
+      "perimeter": "Gross pay, employer contributions, TFR accrual and employer fund contributions of the run",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending"
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2026-12-30",
+    "owner": "maintainer",
+    "review_by": "2027-06-30"
+  },
+  "versions": {
+    "engine": "0.1.0",
+    "bundle": "bundled"
+  }
+}

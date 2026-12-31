@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 140 su 140 |
+| **Clausole con risposta** | 141 su 143 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -31,7 +31,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 22 clausole, 13 calcolate"
+??? note "Paga base: 23 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno di perequazione AOU | Art. 64 cc. 1-3 | calcolata |
@@ -44,6 +44,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 113 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Minimo tabellare | Art. 16 c. 3 | calcolata |
     | Minimo tabellare | Art. 18 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Art. 2 cc. 1, 3 | non ancora calcolata |
     | Minimo tabellare | Art. 68 | calcolata |
     | Minimo tabellare | Art. 78 c. 7 | calcolata |
     | Minimo tabellare | Art. 8 | calcolata |
@@ -154,7 +155,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 31 c. 4 | calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 23 clausole, 17 calcolate"
+??? note "Indennità, trasferte e rimborsi: 24 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per incarico aggiuntivo | Art. 75 c. 9 | calcolata |
@@ -171,6 +172,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di responsabilità | Art. 117 c. 1 | calcolata |
     | Indennità di responsabilità | Art. 91 cc. 2-4 | calcolata |
     | Indennità di rischio radiologico | Art. 92 | calcolata |
+    | Indennità fissa contrattuale | Art. 2 cc. 2, 3 | non ancora calcolata |
     | Indennità lavoratori somministrati | Art. 106 c. 4 | calcolata |
     | Retribuzione di posizione | Art. 75 cc. 5-6 | calcolata |
     | Retribuzione di posizione | Art. 76 cc. 1-2 | calcolata |
@@ -201,10 +203,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 17 | calcolata |
     | Trattenute sindacali | Art. 13 | calcolata |
 
-??? note "Fine del rapporto e TFR: 10 clausole, 10 calcolate"
+??? note "Fine del rapporto e TFR: 11 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati per reintegro | Art. 28 c. 4 | calcolata |
+    | Cessazione del rapporto | Art. 9 | non cambia la busta paga |
     | Preavviso | Art. 105 c. 4 | calcolata |
     | Preavviso | Art. 35 c. 4 | calcolata |
     | Preavviso | Art. 42 c. 3 | calcolata |

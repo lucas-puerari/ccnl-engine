@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -24,6 +25,7 @@ from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     FixedTerm,
+    IndividualElement,
     NoPensionFund,
     PensionFundEnrolment,
     Permanent,
@@ -160,6 +162,34 @@ def test_school_cia_tfr_split() -> None:
     assert decision.inputs["base"] == Decimal("1786.13")
     assert decision.inputs["quota"] == Decimal("123.42")
     assert "public_end_of_service_assumed" in {i.code for i in result.issues}
+
+
+@pytest.mark.parametrize("regime", [_TFS, _INPS, _DIRECT])
+def test_research_ente_allowance_enters_common_base(regime: PublicEndOfService) -> None:
+    """EUR 100 enters common pay; it adds EUR 80 to the INPS funding base."""
+    hire = _OLD if regime is _TFS else _NEW
+    inp = _input(hire, regime, agreement="enti-ricerca-aran", level="VI")
+    allowance = IndividualElement(
+        "ind_ente", Decimal(100), extra_months=False, tfr_relevant=False
+    )
+    employment = replace(inp.employment, individual_elements=(allowance,))
+    result = PayrollEngine.bundled().calculate_period(
+        replace(inp, employment=employment)
+    )
+    parts = _parts(result)
+    assert "tfr_only_employer" not in parts
+    if regime is _TFS:
+        assert parts["tfs_employee"] == Decimal("45.40")
+        assert parts["tfs_employer"] == Decimal("128.94")
+    else:
+        (decision,) = (d for d in result.decisions if d.capability == "tfr")
+        assert decision.inputs["base"] == Decimal("2270.13")
+        if regime is _INPS:
+            assert decision.inputs["quota"] == Decimal("156.87")
+            assert parts["tfr_employer"] == Decimal("174.35")
+        else:
+            assert decision.inputs["quota"] == Decimal("168.16")
+            assert "tfr_employer" not in parts
 
 
 def test_school_cia_stays_out_of_tfs() -> None:
