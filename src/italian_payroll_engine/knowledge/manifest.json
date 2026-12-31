@@ -1122,7 +1122,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/grafica-editoria-aieg",
       "ruleset_version": "2026.2",
-      "source_hash": "67f60b0cfe7a957d10796519cf6e8d98017cbefdbcd4a3bfd3f3642ed90af34e",
+      "source_hash": "2d24946c1316ba5632f8ac865e4e9a37617a07e68649dc79ccc1f338d97f98b3",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/grafica-editoria-aieg.json.gz"
