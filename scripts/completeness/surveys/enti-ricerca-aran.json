@@ -36,9 +36,26 @@
       "sha256": "e71227f907cf2292f4994e535c2b431bb2961221ad16eae12c803d8bf911757d",
       "version": "CCNL scuola 2006-2009, signed 29 November 2007 (other-sector reference)",
       "signed_on": "2007-11-29"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL_-ISTR-RICERCA-SIGLATO-19_4_2018-DEF_PUBB_2.pdf",
+      "sha256": "e3e567d838c91749a194acedf737b06c676bd6fcfc39007c3d7077641fb18341",
+      "version": "CCNL 2016-2018",
+      "signed_on": "2018-04-19"
     }
   ],
   "institutes": [
+    {
+      "id": "seniority",
+      "variant": "awarded_super_iv",
+      "clause": "Art. 89, comma 2",
+      "text": 6,
+      "page": 118,
+      "quote": "Posizione economica Super IV",
+      "requirement_ids": [
+        "seniority_awarded_super_iv"
+      ]
+    },
     {
       "id": "annual_leave",
       "variant": "donated_days",
@@ -1159,6 +1176,17 @@
       "quote": "possono essere concessi permessi non retribuiti per motivate esigenze fino a un massimo di 15 giorni complessivi",
       "requirement_ids": [
         "unpaid_leave_fixed_term_ten_days"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "new_public_probation",
+      "clause": "Art. 124, comma 10",
+      "text": 2,
+      "page": 151,
+      "quote": "durante il nuovo periodo di prova ha diritto alla conservazione del posto, senza retribuzione, presso l’ente di provenienza",
+      "requirement_ids": [
+        "unpaid_leave_new_public_probation"
       ]
     },
     {
@@ -2303,5 +2331,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All six signed texts read page by page; the unsigned compilation was not reviewed clause by clause and the legacy clauses the texts keep in force are not all acquired, so the perimeter is not certified."
+  "perimeter_reason": "The signed ASI CCNL of 4 August 2010 is NOT FOUND locally; its Article 9 is expressly preserved in later renewals. The article-by-article map of the surviving legacy texts is not complete."
 }

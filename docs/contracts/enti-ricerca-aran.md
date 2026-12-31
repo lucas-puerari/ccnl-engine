@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 141 su 141 |
+| **Clausole con risposta** | 143 su 143 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -60,13 +60,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Tabelle F-G | non cambia la busta paga |
     | Voci della retribuzione | Art. 38 | calcolata |
 
-??? note "Scatti e premi di anzianità: 4 clausole, 4 calcolate"
+??? note "Scatti e premi di anzianità: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Progressione economica dei ricercatori | Art. 16 / Art. 8 | calcolata |
     | Scatti di anzianità | Art. 142, comma 7 | calcolata |
     | Scatti di anzianità | Art. 38, comma 1(A)(2) | calcolata |
     | Scatti di anzianità | Art. 53, commi 1-2 | calcolata |
+    | Scatti di anzianità | Art. 89, comma 2, physical pages 118-119; May 2009 CCNL Tabella C, physical page 13 | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -97,10 +98,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 34, comma 3(o) | calcolata |
     | Straordinario | Art. 49, commi 1-3 | calcolata |
 
-??? note "Ferie, permessi e congedi: 32 clausole, 22 calcolate"
+??? note "Ferie, permessi e congedi: 33 clausole, 23 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 12, comma 1 | calcolata |
+    | Aspettativa non retribuita | Art. 124, comma 10, physical page 151 | calcolata |
     | Aspettativa non retribuita | Art. 133 | calcolata |
     | Aspettativa non retribuita | Art. 133, comma 1 | calcolata |
     | Aspettativa non retribuita (2 clausole) | Art. 135, comma 3 | calcolata |

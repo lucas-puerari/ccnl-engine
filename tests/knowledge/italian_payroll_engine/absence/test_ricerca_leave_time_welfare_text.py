@@ -53,6 +53,21 @@ def test_approved_unpaid_research_leave(reason: str) -> None:
     assert result.paid_gross == Decimal(0)
 
 
+def test_new_probation_is_unpaid_at_the_originating_institution() -> None:
+    """January 2024 Art. 124(10), physical p. 151: the old post is unpaid."""
+    result = _run(
+        AbsenceEvent(
+            date(2026, 3, 1),
+            Decimal(160),
+            end_date=date(2026, 3, 31),
+            no_pay_due=True,
+            reason="new_public_probation",
+        )
+    )
+    assert result.unpaid_absence_deduction == Decimal("2170.13")
+    assert result.paid_gross == Decimal(0)
+
+
 def test_unrecovered_short_leave_is_deducted() -> None:
     """2024 art. 135 c. 3 p. 159: unrecovered hours reduce salary.
 
