@@ -2463,7 +2463,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement or verify workplace_injury/apprentice per clause on page 14; collect a variant-specific test."
+      "remediation": "Locate the signed full apprenticeship clause. Verify an apprentice-specific net target on 1/5 or 1/6 of the contractual week and the INAIL temporary award limit before adding a rule."
     },
     {
       "id": "workplace_injury_impiegati_net_topup",
@@ -2478,7 +2478,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Top up INAIL to 100% net ordinary pay for impiegati, excluding overtime; preserve injury-day pay."
+      "remediation": "Locate the signed Art. 91. Verify the insured clerical scope and use the net basis with overtime excluded, conditional on the INAIL temporary award. Do not infer an advance from the manual-worker clause."
     },
     {
       "id": "workplace_injury_operai_net_topup",
@@ -2493,7 +2493,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Top up INAIL to 100% net ordinary pay from the day after injury through the protected period, plus full injury-day pay."
+      "remediation": "Locate signed Art. 70(b). Verify a net target on 1/5 or 1/6 of the contractual week, excluding overtime, and employer advance against the delegated temporary INAIL award. Keep protected employment distinct from payment."
     },
     {
       "id": "workplace_injury_quadri_insurance",
