@@ -1744,9 +1744,15 @@
       "discriminant": "international",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.abroad_rate",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Full non-habitual days pay 20%; partial and habitual trips abroad still need a foreign-rate override instead of the domestic 10%."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[abroad-full]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[abroad-partial]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[abroad-habitual-full]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[abroad-habitual-partial]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[abroad-six-hours]"
+      ],
+      "remediation": "Apply the 20% foreign rate above six hours even when the trip is partial or habitual; preserve the six-hour exclusion."
     },
     {
       "id": "travel_reimbursement_mission_expenses",

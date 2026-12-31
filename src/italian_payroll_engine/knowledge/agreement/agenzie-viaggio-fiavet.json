@@ -5429,7 +5429,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "e0ff8c0cf32988552a5a46d5957fd2ead630e86ae2f23c95b921f903a462decc",
+    "source_hash": "cb85e198ebc383b59d4e5cdcc2daf25a180b1435962a0ce785ad8bd30923b860",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -6764,7 +6764,8 @@
         "abroad_rate": "0.20",
         "partial_from_hours": "6",
         "partial_rate": "0.10",
-        "habitual_rate": "0.10"
+        "habitual_rate": "0.10",
+        "abroad_rate_overrides": true
       },
       "provenance": {
         "status": "derived",
@@ -6780,7 +6781,7 @@
           "section": "Art. 184 cc. 2-6; Art. 185",
           "quote": "la misura dell'indennità di trasferta sarà in ogni caso pari al dieci per cento calcolato come sopra. [Art. 185, p. 72] ad una indennità pari ad una mensilità della normale retribuzione (esclusi gli assegni familiari). [...] la indennità di cui al punto d) sarà ridotta al cinquanta per cento."
         },
-        "transformation": "A whole domestic day takes 15% of monthly pay / 26. More than six and fewer than 24 hours takes 10%; habitual domestic trips also take 10%, not a discount on the partial rate. A whole non-habitual day abroad takes 20%. For overlapping abroad and habitual or partial travel, use a stated daily amount at 20% if over six hours (worker-favourable reading) until the rate can be configured. Company alternatives and TFR treatment are caller facts. Residence transfer pays one month for the head of household with dependants; otherwise half a month. Refunds under Arts. 184-185 are separate from these allowances.",
+        "transformation": "A whole domestic day takes 15% of monthly pay / 26. More than six and fewer than 24 hours takes 10%; habitual domestic trips also take 10%, not a discount on the partial rate. Art. 184 c. 6 p. 71: \"la stessa resta stabilita nel venti per cento\" overrides the domestic habitual or partial rate above six hours. This worker-favourable reading adds EUR 6.31 per overlapping day at March 2026 level 4 (EUR 12.62 instead of EUR 6.31). Company alternatives and TFR treatment are caller facts. Residence transfer pays one month for the head of household with dependants; otherwise half a month. Refunds under Arts. 184-185 are separate from these allowances.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
