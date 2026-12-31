@@ -6,6 +6,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
@@ -20,6 +21,8 @@ class OccupationalFund(BaseModel):
         tfr_employer: Employer TFR fund rate at every age.
         surcharge: Employer surcharge on all fund contributions.
         pension_until_age: Age at whose birthday pension contributions stop.
+        categories: Covered categories, or all if empty.
+        required_role: Caller declaration of fund membership, if required.
         provenance: Located source of the rates, when supplied.
     """
 
@@ -32,4 +35,6 @@ class OccupationalFund(BaseModel):
     tfr_employer: Decimal = Field(ge=0, le=1)
     surcharge: Decimal = Field(ge=0, le=1)
     pension_until_age: int = Field(gt=0)
+    categories: frozenset[WorkerCategory] = frozenset()
+    required_role: str | None = None
     provenance: RuleProvenance | None = None

@@ -2309,11 +2309,12 @@
       "discriminant": "full_net",
       "rule": "ccnl/trasporto-ferroviario-agens:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_injury_stays_statutory_pending_three_month_net_base"
+        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_injury_uses_the_average_or_reports_the_fallback[None-233.70-12.64-305.41]",
+        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_injury_uses_the_average_or_reports_the_fallback[history1-298.31-34.17-391.55]"
       ],
-      "remediation": "Accept three preceding payroll net comparators excluding overtime, travel, transfer and individual mobility indemnities. Pay 100% of that average through clinically certified recovery or statutory occupational-disease entitlement; coordinate accident and waiting days and advance INAIL under DPR 1124/1965 Art. 70. At EUR 75 net daily comparator minus EUR 59.07 INAIL the residual is EUR 15.93 net; EUR 59.07 additional payroll cash is an advance, not employer cost."
+      "remediation": "The caller supplies the eligible historical net-pay average. Without it, current ordinary pay is used with a notice. Independent extraction review remains open."
     }
   ]
 }

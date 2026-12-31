@@ -1253,6 +1253,42 @@
           "verification_status": "unverified"
         }
       }
+    },
+    "occupational_fund": {
+      "pension_employer": "0.025",
+      "pension_employee": "0.015",
+      "injury_employer": "0.005",
+      "injury_employee": "0.005",
+      "tfr_employer": "0",
+      "surcharge": "0.04",
+      "pension_until_age": 65,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "enpaia-manuale-contributi-2025-10",
+            "title": "Fondazione ENPAIA, Manuale contributi per aziende, iscritti e consulenti, ottobre 2025",
+            "kind": "altro",
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "published_on": "2025-11-01",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          },
+          "page": "10",
+          "section": "11. Aliquote (printed p. 8); 12. Denunce mensili (printed p. 9)",
+          "quote": "Impiegati e quadri 4% 1% 5%"
+        },
+        "transformation": "The Bonifica rates do not include TFR. The hiring letter of the CCNL (p. 199) enrols every worker with ENPAIA except the operai, so the fund applies to impiegati and quadri with no statement by the caller. The separate ENPAIA TFR convention is not modelled. The rates apply to the cash pay, not to the INPS minimum; the provident share stops on the 65th birthday; the employer surcharge is 4% of the shares.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      },
+      "categories": [
+        "impiegato",
+        "quadro"
+      ]
     }
   },
   "apprenticeship": [],
@@ -5289,7 +5325,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
-    "source_hash": "5d52b6b910cb07690d58f4e25e4684af4f2b4945af5c29bf1a1d8c5415be27a0",
+    "source_hash": "4c7fd75ebd1475ec52cdd8924217849e8dcaafd9c9896a3475052bfe236ddc76",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6453,6 +6489,36 @@
           "verified_at": "2026-12-16T14:50:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-snebi-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-2026",
+              "title": "CCNL per i Dipendenti dai Consorzi di Bonifica e di Miglioramento Fondiario",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+              "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+            },
+            "page": "96, 99",
+            "section": "Art. 99 lett. a and art. 102",
+            "quote": "l’intera retribuzione percepita all’atto del verificarsi della malattia o\n    dell’infortunio."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-05-21"
+          },
+          "transformation": "Recognised service injury: full gross pay throughout temporary inability, less the insurer indemnity, ordinarily advanced on payroll. Current ordinary pay is used; changes after the injury, other insurer payments and uninsured service cases are not represented."
         }
       }
     }

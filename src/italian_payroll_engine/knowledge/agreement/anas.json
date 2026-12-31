@@ -2398,7 +2398,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-    "source_hash": "cd3ef73078e8d97b7cebc4404468ac97482de54bfcd000fec1116c97ef86526c",
+    "source_hash": "848ea7cec3eeb14074121e1a482559bc84daf0f49dc6ed35cceb8c374de9308f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3209,6 +3209,35 @@
           "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-anas-travel"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "stradeanas-it-sites-default-files-azienda-lavora_con_noi-ccnl-2025-2027-pdf",
+              "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+              "kind": "altro",
+              "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+              "published_on": "2025-12-18"
+            },
+            "page": "124",
+            "section": "Art. 91 cc. 1 and 4",
+            "quote": "la retribuzione fissa e variabile, ivi compresa quella assegnata dal secondo\n     livello o territoriale, con esclusione dello straordinario."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-12-18"
+          },
+          "transformation": "Recognised work injury: full ordinary fixed and regularly payable variable pay, excluding overtime, through recovery. Deduct INAIL to reach that wage; no advance specified by this article. Uninsured service-related cases and separately calculated variable elements are not represented."
         }
       }
     }

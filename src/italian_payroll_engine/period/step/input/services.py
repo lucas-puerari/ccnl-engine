@@ -29,6 +29,7 @@ from italian_payroll_engine.contribution.domestic.services import _domestic_hour
 from italian_payroll_engine.contribution.enam.services import enam_stipendio
 from italian_payroll_engine.contribution.fpls.services import fpls_days
 from italian_payroll_engine.contribution.occupational_fund.services import (
+    occupational_fund,
     occupational_terms,
 )
 from italian_payroll_engine.contribution.special_fund.services import uplift_excluded
@@ -325,7 +326,7 @@ def amounts_input(
         tfr_treasury_fund=tfr_treasury_fund(ctx),
         public=_public_terms(ctx, totals),
         assistance=assistance_terms(contract.ccnl, contract.tctx.competence),
-        occupational_fund=contract.ccnl.parameters.occupational_fund,
+        occupational_fund=occupational_fund(ctx),
         occupational_pension_fraction=occupational_terms(ctx),
         solidarity_fund=covered_fund(ctx),
         solidarity_fixed=permanent_amount(ctx),

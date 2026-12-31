@@ -2096,7 +2096,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
-    "source_hash": "89936c584aaef8ff91b2c4241218d8b5b2bec27c543e074740beac8339b0e599",
+    "source_hash": "cc5be8297f88d539c704943d57a200fac8211a144501c9f129a7f437ed82ab4e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2998,6 +2998,50 @@
         },
         "transformation": "Art. 34 c. 1: 60, 30 and 15 calendar days for levels I super and I, II and III, IV to VII, for either cause, 'salvo quanto previsto diversamente dall'art. 10 del RDL 13 novembre 1924 n. 1825'. RDL art. 10 (Normattiva) sets the notice of a dismissed impiegato by three categories and the service: 2, 3 and 4 months for the first (direttori tecnici ed amministrativi, institori, procuratori), 1 month, 45 days and 2 months for the second (capi di speciali servizi, impiegati di concetto), 15, 30 and 45 days for the third (impiegati di grado comune), below 5 years, from 5 to 10 and from 10 of service ('non hanno raggiunto i 5 anni': completed months), running 'dalla metà o dalla fine di ciascun mese'. Below 5 years the RDL terms equal the three CCNL groups, so the groups are read as the three categories: I super and I the first, II and III the second, IV to VII the third. A dismissed impiegato or quadro takes the RDL band, which is never shorter; an operaio and every resignation the CCNL one, from the day after; a dismissal of an unstated category asks it (Employment.category). Maintainer decision of 2026-12-17: worker-favourable reading, derived until the legal check.",
         "note": "Not modelled: art. 34 c. 2 exempts from notice a worker who resigns during or at the end of a job-protected absence (sickness, injury, pregnancy, puerperium, call to arms); the caller states NoticeIndemnityEvent.withheld_from_worker False then. Art. 34 does not state the indemnity or its TFR treatment: the indemnity is the pay of the notice."
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 180,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "funivie-anef-testo-unico-coordinato",
+              "title": "CCNL Impianti a fune, testo unico coordinato (Fit-Cisl, 2025)",
+              "kind": "associazione",
+              "url": "https://www.fitcisl.org/wp-content/uploads/2025/10/CCNL-Impianti-a-Fune-testo-unico-coordinato.pdf",
+              "sha256": "24f5d87b3468ae8a25bb494f42cf3431764d1740e4cf4b5b3525c573cee62482"
+            },
+            "page": "33",
+            "section": "Arts. 11 c. 17 and 31 c. 7",
+            "quote": "100 per cento della retribuzione ordinaria sin dal\nprimo giorno di infortunio e fino al 180° giorno di assenza complessivamente verificatesi nei ventiquattro mesi"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-05-16"
+          },
+          "transformation": "Recognised injury: full ordinary gross pay including waiting, after statutory indemnity is set off, through day 180 counting the injury day. Current calculation covers one episode; earlier injuries in the 24-month lookback are not counted. A refused INAIL claim does not earn this supplement. Apprentices have the separate full-pay treatment through temporary indemnity within the apprenticeship."
+        },
+        "apprentice_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          }
+        ]
       }
     }
   },

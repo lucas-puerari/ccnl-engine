@@ -1770,7 +1770,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/?c=9",
     "published_at": "2026-09-11",
-    "source_hash": "271e1780d1f57d0bd7f5c6daba509e85e9d9b58b751a6d77a8729f5fe78bc03d",
+    "source_hash": "0995a91b9a076ec78482c9b2529b5542150446ab2cda5d55fc483a656546efe5",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2504,6 +2504,51 @@
             "verification_status": "verified",
             "review_id": "2026-12-04-ai-sistemazioni-idraulico-forestali-impiegati-time-supplements"
           }
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "insurer_waiting_days": 2,
+        "insurer_bands": [
+          {
+            "day_from": 3,
+            "rate": "0.8"
+          },
+          {
+            "day_from": 90,
+            "rate": "1"
+          }
+        ],
+        "insurer_daily_divisor": 26,
+        "average_pay": true,
+        "advanced": true,
+        "advanced_to_recovery": true,
+        "insurer_until_months": 24,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-idraulico-forestale-2021-2024",
+              "title": "CCNL Idraulico Forestale 2021-2024",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+              "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+            },
+            "page": "77",
+            "section": "Art. 44 B, ENPAIA replacement",
+            "quote": "2) dal 4° al 90° giorno di assenza, l’indennità giornaliera è per l’80% a\n    carico del Fondo ENPAIA e per il restante 20% a carico del datore di\n    lavoro;"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-12-04"
+          },
+          "transformation": "ENPAIA replaces the original seniority pay table. Count the injury as the first day of absence, like the agricultural staff ENPAIA clause. The employer covers days 1 to 3, adds 20% to the ENPAIA benefit on days 4 to 90 and advances 100% ENPAIA from day 91 while protected, up to 24 months for one continuous injury. Use the monthly wage over 26 plus the extra months. The earlier-episode job-protection history and later pay increases are not modelled."
         }
       }
     }

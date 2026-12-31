@@ -302,6 +302,28 @@
           "review_id": "2026-10-15-ai-leave-sickness"
         }
       }
+    },
+    "monthly_duty_hours": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "ccnl-sanita-privata-2020",
+          "title": "CCNL private healthcare, non-medical staff, 8 October 2020",
+          "kind": "associazione",
+          "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+          "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+        },
+        "page": "19",
+        "section": "Art. 16, Cumulo delle mansioni",
+        "quote": "per le ore di lavoro in dette mansioni eccezionalmente effettuate, oltre la retribuzione percepita dovrà essere corrisposta al lavoratore la differenza tra il trattamento economico goduto e quello relativo alla mansione superiore."
+      },
+      "transformation": "Add the difference in hourly cash pay for actual exceptional non-prevalent higher-duty hours, without replacing monthly pay or reclassifying the worker.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T12:00:00Z",
+        "verification_status": "unverified"
+      }
     }
   },
   "levels": [
@@ -5341,7 +5363,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "90c9af592e74079c2dd3512848ae4a89d6628cac7f8fe8b7848c87b89f38f34e",
+    "source_hash": "472f8eed475f89836ede90146879917c988e2e23d662c9262b624ed252c70739",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -3418,7 +3418,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
-    "source_hash": "596cbc79ca4762037b7d46333b38f818334d537049dfd452fcd6299e8d3099de",
+    "source_hash": "b1b0b109bf7ef3ddffa6614fc35798346b366e748005471ab18462fe0925c98a",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4778,6 +4778,237 @@
           "effective_from": "2004-07-06"
         },
         "note": "The caller states the service: the 70% count of operaia service before 1 October 1979 (intermedi art. 6 c. 3) and the conventional seniority kept by impiegati (art. 14 c. 9) are applied by stating the converted service. Not modelled: no overlap with ferie, the receiving party ending the employment at once, job-search permits."
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "requires_advance_authorisation": true,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 61,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-556-minerarie",
+              "title": "CNEL B282, accordo 556, CCNL Attività minerarie",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/556",
+              "sha256": "54106f1b954bcb76cce1f8da52353c4c8eef9da3ef47dede97e8de4c660f777e"
+            },
+            "page": "42",
+            "section": "Art. 41 A",
+            "quote": "avrebbe percepito nello stesso periodo"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:18:25+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-07-11"
+          },
+          "transformation": "Manual workers: current ordinary net pay for four months, then half for four or eight months, less insurer payments. Use the first completed month beyond five years for the higher tier. Insurer advance requires prior agreement. The separately earned underground allowance and other pay dependent on actual work need individual facts."
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 37,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 73,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-556-minerarie",
+              "title": "CNEL B282, accordo 556, CCNL Attività minerarie",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/556",
+              "sha256": "54106f1b954bcb76cce1f8da52353c4c8eef9da3ef47dede97e8de4c660f777e"
+            },
+            "page": "40, 42",
+            "section": "Arts. 40 c. 13 and 41 B",
+            "quote": "corresponsione di una indennità pari all'intera retribuzione globale netta di fatto, per i primi 3 mesi e"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:18:25+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-07-11"
+          },
+          "transformation": "Clerical and intermediate workers: ordinary net full/half bands of the cross-referenced sickness treatment, offset by the insurer. The separately calculated underground allowance, cumulation and special incentive history are not represented. Higher bands start with the first completed month beyond each threshold."
+        }
+      },
+      "quadro": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 37,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 73,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-556-minerarie",
+              "title": "CNEL B282, accordo 556, CCNL Attività minerarie",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/556",
+              "sha256": "54106f1b954bcb76cce1f8da52353c4c8eef9da3ef47dede97e8de4c660f777e"
+            },
+            "page": "40, 42",
+            "section": "Arts. 40 c. 13 and 41 B",
+            "quote": "corresponsione di una indennità pari all'intera retribuzione globale netta di fatto, per i primi 3 mesi e"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:18:25+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-07-11"
+          },
+          "transformation": "Clerical and intermediate workers: ordinary net full/half bands of the cross-referenced sickness treatment, offset by the insurer. The separately calculated underground allowance, cumulation and special incentive history are not represented. Higher bands start with the first completed month beyond each threshold."
+        }
       }
     }
   }

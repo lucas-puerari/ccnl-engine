@@ -171,10 +171,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | artt. 43-44 | non ancora calcolata |
     | Permessi retribuiti | artt. 45-46 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 32 point 3 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 32 point 3 | calcolata, lettura da confermare |
     | Malattia | Art. 31 point 6 | calcolata |
     | Malattia | Art. 31 point 6 | non ancora calcolata |
     | Malattia | Art. 31 point 8 | non ancora calcolata |

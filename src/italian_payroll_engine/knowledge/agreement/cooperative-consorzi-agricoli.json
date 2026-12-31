@@ -1799,6 +1799,41 @@
         ]
       },
       "overtime_tfr_second_level": true
+    },
+    "occupational_fund": {
+      "pension_employer": "0.025",
+      "pension_employee": "0.015",
+      "injury_employer": "0.005",
+      "injury_employee": "0.005",
+      "tfr_employer": "0.06",
+      "surcharge": "0.04",
+      "pension_until_age": 65,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "enpaia-manuale-contributi-2025-10",
+            "title": "Fondazione ENPAIA, Manuale contributi per aziende, iscritti e consulenti, ottobre 2025",
+            "kind": "altro",
+            "url": "https://www.enpaia.it/wp-content/uploads/2025/11/Manuale-Contributi-per-aziende-iscritti-consulenti-ottobre-2025.pdf",
+            "published_on": "2025-11-01",
+            "sha256": "6954efa5ae4bab40aa77f43071555eb84e0adfb295534aa66beedf60c37390ea"
+          },
+          "page": "10",
+          "section": "11. Aliquote (printed p. 8); 12. Denunce mensili (printed p. 9)",
+          "quote": "Impiegati e quadri 6% 4% 1% 11%"
+        },
+        "transformation": "Art. 51, PDF p. 70 of stesura-2022.txt mandates ENPAIA for clerks. This setting covers clerks, not manual workers. Apply the manual rates to actual contributable cash pay independently of the INPS minimum; stop provident contributions on the 65th birthday. Employer surcharge is 4% of fund shares.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "verification_status": "unverified"
+        }
+      },
+      "categories": [
+        "impiegato"
+      ]
     }
   },
   "apprenticeship": [
@@ -2071,7 +2106,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "8dc85414962764f97e368f5c7d9a696d5ecb497c5e0dca74dbdd7d23728ee521",
+    "source_hash": "97fa20c44c4bf56027b07d5abc579362c13c86bbd50fbb447c63a651e96bbe0e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

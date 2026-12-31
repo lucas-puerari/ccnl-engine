@@ -64,16 +64,37 @@ def test_hourly_deduction() -> None:
     assert result.unpaid_absence_deduction == Decimal("12.66")
 
 
-def test_injury_stays_statutory_pending_three_month_net_base() -> None:
-    """2025.40/26 x 3 x 60% = 140.22; day 4 INAIL 59.07 paid directly."""
+@pytest.mark.parametrize(
+    ("history", "waiting", "top_up", "total"),
+    [(None, "233.70", "12.64", "305.41"), (Decimal(2340), "298.31", "34.17", "391.55")],
+)
+def test_injury_uses_the_average_or_reports_the_fallback(
+    history: Decimal | None, waiting: str, top_up: str, total: str
+) -> None:
+    """Three quotas at 77.90 or 2340/26/0.9051; offset 59.07/0.9051.
+
+    INAIL of 59.07 is advanced in both cases. Statutory-only employer pay
+    previously was 140.22 for the three waiting days.
+    """
     result = regular_period(
         ccnl_id=_AGREEMENT,
         level_code="C2",
         month=3,
-        events=(WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 13)),),
+        events=(
+            WorkInjuryEvent(
+                date(2026, 3, 9),
+                date(2026, 3, 13),
+                prior_average_net_monthly_pay=history,
+            ),
+        ),
     )
     (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
-    assert decision.reason_code == "statutory_only"
-    assert decision.amount == Decimal("140.22")
+    assert decision.reason_code == "ccnl_treatment_applied"
+    assert decision.amount == Decimal(total)
+    assert decision.inputs["carenza"] == Decimal(waiting)
+    assert decision.inputs["integration"] == Decimal(top_up)
     assert decision.inputs["indemnity"] == Decimal("59.07")
-    assert decision.inputs["indemnity_advanced"] == "no"
+    assert decision.inputs["indemnity_advanced"] == "yes"
+    notices = [i for i in result.issues if i.code == "injury_prior_net_pay_fallback"]
+    assert len(notices) == int(history is None)
+    assert all(not issue.blocks for issue in notices)

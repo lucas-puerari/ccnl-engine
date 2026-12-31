@@ -961,9 +961,11 @@
       "discriminant": "until_recovery",
       "rule": "ccnl/federcasa:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Employer integration to full pay until clinical recovery excluding sickness comporto; test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_extended_injury_text.py::test_federcasa_offsets_the_whole_benefit_until_recovery"
+      ],
+      "remediation": "Ordinary insured work injury pays full gross pay less INAIL through clinical recovery. Other benefits and uninsured service cases remain open."
     }
   ]
 }

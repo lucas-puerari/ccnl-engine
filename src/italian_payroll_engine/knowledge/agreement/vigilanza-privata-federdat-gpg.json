@@ -1356,7 +1356,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-    "source_hash": "f2964dda774025db7a87ae4f3340cf47efb8904eef4527f2ce1d6e28d564e865",
+    "source_hash": "1669f476042ecd6a49071bc57831b932f74304d7b519238f0673204efebe5ad1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2368,6 +2368,37 @@
           "verified_at": "2026-12-22T21:45:01Z",
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-federdat-gpg-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-hv51-245848-ccnl-2026",
+              "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+              "published_on": "2026-07-09"
+            },
+            "page": "52",
+            "section": "Art. 106",
+            "quote": "normale retribuzione netta mensile comprensiva\ndell'indennità di infortunio a carico dell'INAIL."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-07-09"
+          },
+          "transformation": "Full ordinary net pay through clinical recovery, including waiting days; employer advances the INAIL indemnity with payroll reconciliation. Recognised temporary injury only: refusal and conversion to total permanent disability end the contractual treatment. The excess when INAIL alone exceeds normal pay belongs to the worker. Direct settlement of that excess by INAIL is not split out by the engine."
         }
       }
     }

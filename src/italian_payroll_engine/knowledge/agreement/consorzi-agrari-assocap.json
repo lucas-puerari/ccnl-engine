@@ -2840,7 +2840,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "f9d979be77b77ee9d58f943b4f094d997714bd8103956660d76c604465e1681d",
+    "source_hash": "23fbb519e2ecdc7370bfaeffdc98a503fd63d16f4b4235eae67a6f30fe8e5ae4",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3815,6 +3815,167 @@
             "verification_status": "verified",
             "review_id": "2026-11-16-ai-consorzi-agrari-assocap-time-supplements"
           }
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 91,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 181,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 48,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 121,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 181,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 151,
+                "rate": "0.5"
+              },
+              {
+                "day_from": 181,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 181,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 84,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 211,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 96,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 241,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 108,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 271,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 180,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 301,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 240,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "day_from": 361,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-consorzi-agrari-2024-2027",
+              "title": "CCNL per i dipendenti dei consorzi agrari 2024–2027",
+              "kind": "associazione",
+              "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+              "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+            },
+            "page": "37",
+            "section": "Art. 36 cc. 4, 7 and 10-12",
+            "quote": "Il Consorzio recupererà le somme corrisposte"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-12-12"
+          },
+          "transformation": "Apply the ordinary seniority pay table to a single recognised injury, with the full insurer indemnity advanced and offset. The rolling lookback, enhanced illness bands, third-party amounts and short fixed-term exceptions are not represented."
         }
       }
     }
