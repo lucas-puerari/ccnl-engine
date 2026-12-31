@@ -34,6 +34,7 @@ def _week_assumed() -> CalculationIssue:
     """
     return assumed_week_issue(
         NOTICE,
+        "notice_week_days_assumed",
         "the notice is in working days",
         "; a five-day week pays the working days over 22, not 26",
     )

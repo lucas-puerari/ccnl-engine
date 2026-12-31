@@ -64,4 +64,10 @@ def test_assumed_week_notice() -> None:
     (issue,) = quota_week_issues(assumed, "sickness")
     assert issue.code == "sickness_week_days_assumed"
     assert not issue.blocks
-    assert assumed_week_issue("notice", "the notice is in working days").blocks
+    notice = assumed_week_issue(
+        "termination_notice",
+        "notice_week_days_assumed",
+        "the notice is in working days",
+    )
+    assert notice.blocks
+    assert notice.code == "notice_week_days_assumed"

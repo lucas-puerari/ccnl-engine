@@ -12,7 +12,12 @@ SIX_DAY_WEEK = 6
 
 
 def assumed_week_issue(
-    capability: str, reason: str, alternative: str = "", *, blocks: bool = True
+    capability: str,
+    code: str,
+    reason: str,
+    alternative: str = "",
+    *,
+    blocks: bool = True,
 ) -> CalculationIssue:
     """Report the working-day assumption used when the week is unstated.
 
@@ -20,7 +25,7 @@ def assumed_week_issue(
         The provisional issue for the calculation using the assumed week.
     """
     return CalculationIssue(
-        code=f"{capability}_week_days_assumed",
+        code=code,
         message=(
             f"{reason} and the week is not stated "
             "(Employment.full_time_week_days): a six-day week is assumed"

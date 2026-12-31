@@ -2875,6 +2875,23 @@
       "remediation": "Add the quoted provision (including its eligibility, amounts and dates) to the agreement bundle and implement an engine consumer; collect a CCNL-specific pytest node."
     },
     {
+      "id": "workplace_injury_ordinary_full_pay",
+      "institute": "workplace_injury",
+      "variant": "ordinary_full_pay",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 44 and note 2"
+      },
+      "discriminant": "ordinary_full_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_ania_full_pay_without_advance"
+      ],
+      "remediation": "Commission bases and combined Art. 46 count remain open."
+    },
+    {
       "id": "workplace_injury_ordinary_serious_and_hospital",
       "institute": "workplace_injury",
       "variant": "ordinary_serious_and_hospital",
@@ -2903,23 +2920,6 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Commission bases and combined Art. 46 count remain open. Add their distinct comparators and history rules."
-    },
-    {
-      "id": "workplace_injury_ordinary_full_pay",
-      "institute": "workplace_injury",
-      "variant": "ordinary_full_pay",
-      "source": {
-        "document_id": "ania-2026-intesa",
-        "section": "art. 44 and note 2"
-      },
-      "discriminant": "ordinary_full_pay",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.insured_absence.injury",
-      "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
-      "state": "implemented",
-      "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_ania_full_pay_without_advance"
-      ],
-      "remediation": "Commission bases and combined Art. 46 count remain open."
     }
   ]
 }

@@ -60,6 +60,9 @@ def quota_week_issues(
         return ()
     return (
         assumed_week_issue(
-            capability, "the daily quota uses working days", blocks=False
+            capability,
+            f"{capability}_week_days_assumed",
+            "the daily quota uses working days",
+            blocks=False,
         ),
     )
