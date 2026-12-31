@@ -1,4 +1,6 @@
-"""AFAM teacher fine, CCNL 2018 Art. 101(3) p. 128 and 2010 Art. 12 p. 8."""
+"""AFAM teaching and research staff disciplinary fines."""
+
+from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
@@ -6,8 +8,11 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.events import DisciplinaryFineEvent
-from italian_payroll_engine.inputs import WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import march_run
+from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
+    march_run,
+)
 
 pytestmark = pytest.mark.census("afam-aran")
 
@@ -37,3 +42,18 @@ def test_below_cap_preserves_actual_fine() -> None:
     assert [
         item.amount for item in result.pay_items if "disciplinary_fine" in item.item_id
     ] == [Decimal(100)]
+
+
+def test_four_hours_of_researcher_pay_caps_the_fine() -> None:
+    """Arts. 151 and 154: (EUR 2,020.14 + 147.72) x 4 x 12 / 350 = 297.31."""
+    result = commercio_run(
+        DisciplinaryFineEvent(date(2026, 3, 10), Decimal(500)),
+        ccnl_id="afam-aran",
+        level_code="RICERCATORE",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert [
+        item.amount for item in result.pay_items if "disciplinary_fine" in item.item_id
+    ] == [Decimal("297.31")]
+    assert "disciplinary_fine_derived_hour" in {issue.code for issue in result.issues}
