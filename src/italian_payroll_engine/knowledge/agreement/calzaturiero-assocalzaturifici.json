@@ -557,7 +557,35 @@
           }
         }
       }
-    ]
+    ],
+    "home_work": {
+      "role": "lavorante_a_domicilio",
+      "indirect_share": "0.225",
+      "tfr_share": "0.074",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "calzaturiero-ccnl-2024",
+            "title": "CCNL Calzaturiero, testo del 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "published_on": "2024-07-17",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "120",
+          "section": "Art. 77 f",
+          "quote": "una maggiorazione del 22,50%"
+        },
+        "transformation": "Use approved full-tariff earnings; pay 22.50% instead of the listed indirect pay and reserve 7.40% in place of TFR. Do not post the 3% exempt expense refund as a taxable allowance. Locally agreed timing, absorption and indispensable night or holiday work are not calculated here.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:47:41.296744+00:00",
+          "verification_status": "unverified"
+        }
+      }
+    }
   },
   "levels": [
     {
@@ -2064,7 +2092,7 @@
     "effective_from": "2024-08-01",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
-    "source_hash": "a96a96d110f240b642be3c8492866278c2b32413868824baaec695ea12a65776",
+    "source_hash": "f451da46838b8814e00a530e1993dfc82271e9b248ecdaaac0065dccacdcea4e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

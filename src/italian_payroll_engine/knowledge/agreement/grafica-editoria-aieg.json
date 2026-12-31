@@ -1449,6 +1449,34 @@
           "review_id": "2026-10-18-ai-accrual-rule"
         }
       }
+    },
+    "home_work": {
+      "role": "lavorante_a_domicilio",
+      "minimum_gain": "0.07",
+      "indirect_share": "0.18",
+      "tfr_share": "0.06",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "grafici-ccnl-2021-01-19",
+            "title": "CCNL Grafici editoriali, 19 gennaio 2021",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+            "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+          },
+          "page": "78",
+          "section": "Art. 47 c-e",
+          "quote": "misura del 18% della retribuzione;"
+        },
+        "transformation": "Pay on approved full-tariff earnings: 18% substitutes holidays, leave and Christmas pay. The 6% combined notice and TFR substitute goes into the home-work reserve; the text does not split it. Compare the measured hours with 107% of comparable inside workers’ pay; do not infer missing comparable supplements.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:47:41.294194+00:00",
+          "verification_status": "unverified"
+        }
+      }
     }
   },
   "levels": [
@@ -5456,7 +5484,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "e10153a8bd46ac9b0487a5dc47188c0c04e573fa18e5253dfc60d9cf4e649f3e",
+    "source_hash": "813b4cd789d9cf7ba628a5381762158f23d4c45190dfe237246aff831966d2a1",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
