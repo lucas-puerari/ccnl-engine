@@ -146,8 +146,11 @@ def test_the_issue_of_a_missing_rate() -> None:
     assert "InailCoverage.NOT_APPLICABLE" in issue.message
 
 
-@pytest.mark.parametrize("rate", [_NOT_APPLICABLE, "not_applicable"])
-def test_not_applicable_rules_the_premium_out(rate: InailCoverage | str) -> None:
+@pytest.mark.parametrize(
+    "rate",
+    [_NOT_APPLICABLE, "not_applicable", InailCoverage.STATE_MANAGED, "state_managed"],
+)
+def test_the_stated_coverage_rules_the_premium_out(rate: InailCoverage | str) -> None:
     """A final decision without an amount, no premium, no issue, no blocker."""
     result = _agent(rate)
 
@@ -156,7 +159,7 @@ def test_not_applicable_rules_the_premium_out(rate: InailCoverage | str) -> None
     assert decision.reason_code == "inail_not_applicable"
     assert decision.rule == "dpr-1124-1965-art29"
     assert decision.rule_version == "2026"
-    assert dict(decision.inputs) == {"inail_position": "not_applicable"}
+    assert dict(decision.inputs) == {"inail_position": str(rate)}
     assert decision.amount is None
     assert _premium(result) == []
     assert INAIL_RATE_UNKNOWN not in result.issues

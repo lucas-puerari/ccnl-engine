@@ -102,10 +102,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 18 cc. 1-5 | non ancora calcolata |
     | Richiamo alle armi | Art. 17 cc. 1-2 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 21 cc. 1-2, 5 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 21 c. 2 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 21 c. 5 | calcolata |
+    | Infortunio sul lavoro | Art. 21 cc. 1-2, 5 | calcolata |
     | Infortunio sul lavoro | Art. 21 cc. 3-4 | non ancora calcolata |
     | Malattia | Assenze per malattia c. 10 | calcolata, lettura da confermare |
     | Malattia | Assenze per malattia cc. 1-2 | calcolata, lettura da confermare |

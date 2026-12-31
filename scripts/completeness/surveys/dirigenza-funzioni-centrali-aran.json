@@ -1183,7 +1183,7 @@
       "clause": "Art. 21 cc. 1-2, 5",
       "text": 2,
       "page": 28,
-      "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 19, comma 10, lett. a)",
+      "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 19, comma 10, lett. a)\n(Assenze per malattia).",
       "requirement_ids": [
         "workplace_injury_full_pay"
       ]
@@ -1194,12 +1194,13 @@
       "clause": "Art. 21 cc. 3-4",
       "text": 2,
       "page": 28,
-      "quote": "solo al personale che ha avuto il riconoscimento della causa di servizio prima\ndell’entrata in vigore delle citate disposizioni.",
+      "quote": "ha diritto alla conservazione del posto per i periodi indicati dall’art. 19\n(Assenze per malattia) e alla corresponsione dell’intera retribuzione di cui al medesimo\narticolo, per tutto il periodo di conservazione del posto.",
       "requirement_ids": [
         "workplace_injury_prior_service_cause"
       ]
     },
     {
+<<<<<<< HEAD
       "id": "termination_notice",
       "variant": "area_i",
       "clause": "Art. 37(1)-(4)",
@@ -1220,6 +1221,28 @@
         "termination_notice_area_vi"
       ],
       "text": 4
+=======
+      "id": "workplace_injury",
+      "variant": "distinct_comporto",
+      "clause": "Art. 21 c. 5",
+      "text": 2,
+      "page": 28,
+      "quote": "Le assenze di cui al comma 1 del presente articolo non sono cumulabili ai fini del\ncalcolo del periodo di comporto con le assenze per malattia di cui all’art. 19",
+      "requirement_ids": [
+        "workplace_injury_distinct_comporto"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "evaluable_result_pay",
+      "clause": "Art. 21 c. 2",
+      "text": 2,
+      "page": 28,
+      "quote": "La retribuzione di risultato compete nella misura in cui l’attività\nsvolta risulti comunque valutabile a tal fine.",
+      "requirement_ids": [
+        "workplace_injury_evaluable_result_pay"
+      ]
+>>>>>>> feature/gaps-public
     }
   ],
   "exclusions": [
