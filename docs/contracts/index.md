@@ -41,7 +41,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | 210.296 | marzo&nbsp;2024 | 40 su 331 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
-| [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | 192.966 | agosto&nbsp;2026 | 16 su 168 | 📝&nbsp;Bozza |
+| [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | 192.966 | agosto&nbsp;2026 | 66 su 167 | 📝&nbsp;Bozza |
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | 157.917 | novembre&nbsp;2024 | 232 su 232 | 🤖&nbsp;AI |
