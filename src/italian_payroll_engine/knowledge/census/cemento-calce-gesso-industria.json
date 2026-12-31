@@ -15,7 +15,7 @@
       "calculation": "src/italian_payroll_engine/absence/day/rules.py",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_cemento_gaps_text.py::test_hourly_quota_and_day_gate",
+        "tests/knowledge/italian_payroll_engine/absence/test_cemento_gaps_text.py::test_hourly_quota_and_day",
         "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-cemento-calce-gesso-industria-operaio]",
         "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-cemento-calce-gesso-industria-operaio]"
       ],

@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.absence.day.notices import DECLARED_DAILY_QUOTA
+from italian_payroll_engine.absence.day.results import DECLARED_DAILY_QUOTA
 from italian_payroll_engine.absence.month.room.rules import deduction_order
 from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount

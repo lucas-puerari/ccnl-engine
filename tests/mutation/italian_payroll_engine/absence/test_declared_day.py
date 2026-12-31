@@ -8,7 +8,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.day.notices import (
+from italian_payroll_engine.absence.day.results import (
     DECLARED_DAILY_QUOTA,
     declared_day_notices,
 )

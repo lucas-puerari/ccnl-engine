@@ -60,7 +60,7 @@ from italian_payroll_engine.sickness.notice.rules import episode_terms
 from italian_payroll_engine.sickness.owed.rules import kept_share
 from italian_payroll_engine.sickness.pay.guarantee.rules import within_wage_guarantee
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay, episode_pay
-from italian_payroll_engine.sickness.pay.site_allowance.hospital import (
+from italian_payroll_engine.sickness.pay.site_allowance.hospital.rules import (
     hospital_daily_allowance,
 )
 from italian_payroll_engine.sickness.short.rules import (

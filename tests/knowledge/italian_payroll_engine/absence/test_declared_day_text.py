@@ -7,7 +7,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.day.notices import DECLARED_DAILY_QUOTA
+from italian_payroll_engine.absence.day.results import DECLARED_DAILY_QUOTA
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import WorkerCategory

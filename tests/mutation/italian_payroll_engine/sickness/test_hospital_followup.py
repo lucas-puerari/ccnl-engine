@@ -20,7 +20,7 @@ from italian_payroll_engine.sickness.cumulation.exclusions.rules import (
 from italian_payroll_engine.sickness.cumulation.extended.rules import (
     continuous_extension,
 )
-from italian_payroll_engine.sickness.cumulation.restart.annual import (
+from italian_payroll_engine.sickness.cumulation.restart.annual.rules import (
     annual_restart_counts,
 )
 from italian_payroll_engine.sickness.cumulation.restart.rules import (
@@ -47,7 +47,7 @@ from italian_payroll_engine.sickness.integration.cumulation.models import (
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay
-from italian_payroll_engine.sickness.pay.site_allowance.hospital import (
+from italian_payroll_engine.sickness.pay.site_allowance.hospital.rules import (
     hospital_daily_allowance,
 )
 from italian_payroll_engine.sickness.pay.site_allowance.models import (

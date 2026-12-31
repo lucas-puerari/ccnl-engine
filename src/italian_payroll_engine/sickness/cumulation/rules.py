@@ -22,7 +22,7 @@ from italian_payroll_engine.sickness.cumulation.events import rules as events
 from italian_payroll_engine.sickness.cumulation.exclusions.rules import excluded_days
 from italian_payroll_engine.sickness.cumulation.extended import rules as ext
 from italian_payroll_engine.sickness.cumulation.limits import rules as lim
-from italian_payroll_engine.sickness.cumulation.restart.annual import (
+from italian_payroll_engine.sickness.cumulation.restart.annual.rules import (
     annual_restart_counts,
 )
 from italian_payroll_engine.sickness.cumulation.restart.rules import (

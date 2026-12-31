@@ -38,7 +38,7 @@ def test_injury_waiting_and_gross_target() -> None:
     assert injury.inputs["integration"] == Decimal("31.92")
 
 
-def test_hourly_quota_and_day_gate() -> None:
+def test_hourly_quota_and_day() -> None:
     """Standard hour EUR 2330.47/175 = EUR 13.32; special Art. 72 ratio is gated."""
     day = date(2026, 3, 10)
     assert _run(AbsenceEvent(day, Decimal(1))).unpaid_absence_deduction == Decimal(

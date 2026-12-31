@@ -20223,8 +20223,7 @@
           "work_rules.absence_rules.unpaid_day[0]",
           "work_rules.absence_rules.unpaid_day[1]",
           "work_rules.absence_rules_by_category.operaio.unpaid_day[0]",
-          "work_rules.absence_rules_by_category.operaio.unpaid_day[1]",
-          "work_rules.absence_rules_by_category.operaio.unpaid_day[2]"
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[1]"
         ],
         "sources": [
           {
@@ -20251,7 +20250,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "63b44dcb17c3d8e386c8689798fbc546248b26f4f88dc3dcc8aad043332a55bc"
+    "source_hash": "cc4e8bf23b56afbf95d97d4a8f1a6f05337106dc29be44fa87c65f35334343ec"
   },
   "work_rules": {
     "parental_hourly": {
@@ -23100,39 +23099,6 @@
             },
             "divisor": "25",
             "reason": "unpaid_permit"
-          },
-          {
-            "method": "hours",
-            "provenance": {
-              "status": "verified",
-              "location": {
-                "source_document": {
-                  "document_id": "cnel-b132-192160",
-                  "title": "CCNL Vetro, signed coordinated text 21 May 2024 (CNEL 192160)",
-                  "kind": "cnel",
-                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
-                  "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
-                },
-                "page": "96",
-                "section": "Art. 29 b), group 3",
-                "quote": "retribuzione oraria ottenuta applicando il coefficiente orario 1/173 di cui al precedente art. 28."
-              },
-              "transformation": "Withhold monthly pay over 173 per missed scheduled hour for group 3. The specific Art. 48 permit precedes the general clause.",
-              "extraction": {
-                "effective_from": "2023-01-01",
-                "method": "ai",
-                "model": "gpt-6.2-sol",
-                "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-                "verification_status": "verified",
-                "verified_by": "claude-opus-5-6",
-                "verified_at": "2026-12-31T09:49:54+01:00",
-                "review_id": "2026-12-31-ai-opus-unpaid-day"
-              }
-            },
-            "divisor": "173",
-            "excluded_roles": [
-              "qualifica_speciale"
-            ]
           },
           {
             "method": "hours",

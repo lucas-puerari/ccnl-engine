@@ -55,12 +55,14 @@ _D = Decimal
 _HIRED = date(2015, 1, 1)
 _COMMERCIO, _LOGISTICA = "commercio-confcommercio", "logistica-trasporto-confetra"
 _METAL = "metalmeccanico-federmeccanica"
+_CARTA = "carta-cartone-assocarta"
 _FIPE = "pubblici-esercizi-fipe-angem"
 _COMMERCIO_CCNL = load_ccnl(_COMMERCIO)
 _LEVELS = {
     _COMMERCIO: "4",
     _LOGISTICA: "3S",
     _METAL: "C3",
+    _CARTA: "C1",
     _FIPE: "4",
     "pubblici-esercizi-fipe-angem-ristorazione-collettiva": "4",
     "terziario-confesercenti": "IV",
@@ -166,11 +168,11 @@ def test_a_month_without_pay_deducts_all_of_it(days: int | None) -> None:
 
 
 def test_a_whole_month_needs_no_verified_quota() -> None:
-    """Metalmeccanici have no clause on a day of absence: the month has none."""
-    result = _run(_METAL, _off(1, 31, 23, unpaid=True))
+    """The clause of Carta on a day is not read twice: the month needs none."""
+    result = _run(_CARTA, _off(1, 31, 23, unpaid=True))
     assert _deducted(result) == result.period_gross > 0
     with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        _run(_METAL, _off(1, 30, 22, unpaid=True))
+        _run(_CARTA, _off(1, 30, 22, unpaid=True))
 
 
 _REFUSED = (
@@ -183,9 +185,9 @@ _REFUSED = (
 def test_the_refusal_says_how_to_state_a_whole_month() -> None:
     """From Monday 3 August 2026, Saturday 1 is left out: refused, with the way."""
     with pytest.raises(MissingRuleError, match="absence rule is not verified") as error:
-        _run(_METAL, _off(3, 31, 21, month=8, unpaid=True), month=8)
+        _run(_CARTA, _off(3, 31, 21, month=8, unpaid=True), month=8)
     assert error.value.remediation == _REFUSED
-    result = _run(_METAL, _off(1, 31, 21, month=8, unpaid=True), month=8)
+    result = _run(_CARTA, _off(1, 31, 21, month=8, unpaid=True), month=8)
     assert _deducted(result) == result.period_gross > 0
 
 
@@ -246,7 +248,7 @@ def test_a_month_that_may_be_paid_keeps_the_count(unpaid: bool | None) -> None:
 
 
 def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
-    """Child sickness paid at 50%: never in the rule, even if stated so."""
+    """Child sickness paid at 50%: its hours, never the whole month."""
     ccnl = load_ccnl("metalmeccanico-confapi")
     chain = MonthlyPayChain(base=_D("2600.00"), seniority=_D(0), allowances=())
     span = (date(2027, 3, 1), date(2027, 3, 31))
@@ -255,8 +257,7 @@ def test_a_share_the_employer_pays_is_not_a_month_without_pay() -> None:
         span[0], _D(8), end_date=span[1], no_pay_due=True, working_days=23
     )
     assert _month_deductions((event,), terms)[0].amount == _D("2600.00")
-    with pytest.raises(MissingRuleError, match="not verified"):
-        _month_deductions((replace(event, reason="child_sickness"),), terms)
+    assert not _month_deductions((replace(event, reason="child_sickness"),), terms)
 
 
 @pytest.mark.parametrize(

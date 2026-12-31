@@ -12,7 +12,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.criminal.rules import named, price
-from italian_payroll_engine.absence.day.notices import declared_day_notices
+from italian_payroll_engine.absence.day.results import declared_day_notices
 from italian_payroll_engine.absence.decision.rules import absence_decision
 from italian_payroll_engine.absence.hour.services import hour_notices
 from italian_payroll_engine.absence.inputs import AbsenceEvent

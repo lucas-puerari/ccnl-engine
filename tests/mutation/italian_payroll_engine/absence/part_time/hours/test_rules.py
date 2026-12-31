@@ -46,9 +46,7 @@ def _terms(
     )
 
 
-_BY_ANALOGY = replace(
-    _terms("metalmeccanico-federmeccanica"), full_time_weekly_hours=_D(40)
-)
+_BY_ANALOGY = replace(_terms("carta-cartone-assocarta"), full_time_weekly_hours=_D(40))
 
 
 def _event(days: int | None = None) -> AbsenceEvent:
@@ -132,7 +130,7 @@ def test_the_notice_names_the_pattern_and_the_first_absence() -> None:
 def test_who_has_the_notice(
     terms: HourlyTerms, days: int | None, noticed: bool
 ) -> None:
-    """Days at a daily quota have their own; Metalmeccanico has the hour alone."""
+    """Days at a daily quota have their own; Carta has the hour alone."""
     found = hours_notices({0: _event(days)}, terms, _D(60), _D(100))
     assert bool(found) is noticed
 
