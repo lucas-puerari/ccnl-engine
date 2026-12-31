@@ -1916,6 +1916,21 @@
       "remediation": "Art. 40 c. 3 p. 45: \"Le domeniche, le festività infrasettimanali e il giorno libero ... sono retribuite\" in monthly pay."
     },
     {
+      "id": "paid_study_leave_recovery_without_certification",
+      "institute": "paid_study_leave",
+      "variant": "recovery_without_certification",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 37 c. 5 (p. 60)"
+      },
+      "discriminant": "recovery_without_certification",
+      "rule": "vengono considerati come aspettativa senza assegni per motivi personali con relativo recupero delle somme indebitamente corrisposte.",
+      "calculation": "paid_study_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "When required certification is missing, recategorize leave already taken as unpaid and recover the amount actually overpaid. The smallest input is the employer-confirmed original gross overpayment, not a guessed daily divisor or an automatic clawback of all study leave. If the confirmed gross overpayment for one worker was EUR 100, recover EUR 100 gross rather than EUR 0."
+    },
+    {
       "id": "paid_study_leave_school_150_hours",
       "institute": "paid_study_leave",
       "variant": "school_150_hours",

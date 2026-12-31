@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 172 su 172 |
+| **Clausole con risposta** | 172 su 173 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -118,7 +118,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Festività retribuite | Art. 40 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Festività retribuite | Art. 60 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 21 clausole, 11 calcolate"
+??? note "Ferie, permessi e congedi: 22 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per vittime di violenza | Art. 17 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -139,6 +139,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti (2 clausole) | Art. 124 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | calcolata |
     | Permessi retribuiti per formazione | Art. 36 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Permessi retribuiti per studio | Art. 37 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
+    | Permessi retribuiti per studio | Art. 37 c. 5 (p. 60) [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non ancora calcolata |
 
 ??? note "Malattia e infortunio: 12 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |

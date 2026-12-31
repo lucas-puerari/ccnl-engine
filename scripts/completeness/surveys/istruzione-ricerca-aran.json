@@ -1261,6 +1261,17 @@
     },
     {
       "id": "paid_study_leave",
+      "variant": "recovery_without_certification",
+      "clause": "Art. 37 c. 5",
+      "text": 2,
+      "page": 60,
+      "quote": "vengono considerati come aspettativa senza assegni per motivi personali con\n   relativo recupero delle somme indebitamente corrisposte.",
+      "requirement_ids": [
+        "paid_study_leave_recovery_without_certification"
+      ]
+    },
+    {
+      "id": "paid_study_leave",
       "variant": "school_150_hours",
       "clause": "Art. 37",
       "text": 2,
