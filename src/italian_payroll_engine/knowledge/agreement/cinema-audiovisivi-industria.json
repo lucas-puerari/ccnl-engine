@@ -65,7 +65,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: Art. 21 pays destination level 2 at level 1 throughout training; state the actual training end, accounting for recognized prior training. Destinations 3 through 7S still refuse: the text gives two pay stages but not their boundary. No separate end-of-training notice duration is stated in Art. 21.",
+        "text": "SIMPLIFICATION: Art. 21 pays destination level 2 at level 1 throughout training; state the actual training end, accounting for recognized prior training. For destinations 3 through 7S, name the pay stage from the hiring letter; the CCNL does not give a stage boundary. No separate end-of-training notice duration is stated in Art. 21.",
         "monetary_impact": "no"
       },
       {
@@ -781,6 +781,96 @@
           "quote": "Il periodo di apprendistato professionalizzante è da esplicarsi"
         },
         "transformation": "For destination 2, pay the level 1 classification for the entire stated training term. Prior training with the same activities and gaps no longer than one year counts if documented. Apply the level's ordinary biennial increment and the Art. 35 sickness rule to apprentices outside probation. Training length and actual end follow the hiring terms within statutory limits; there is no separate Art. 21 notice duration.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-07-23",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_first_period",
+      "destination_levels": [
+        "3",
+        "4",
+        "4S",
+        "5",
+        "5S",
+        "6",
+        "6S",
+        "7",
+        "7S"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cinema-audiovisivi-industria-src-2fa6b989",
+            "title": "CCNL Cineaudiovisivo 23 luglio 2025, testo definitivo",
+            "kind": "associazione",
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          },
+          "page": "19,20,21",
+          "section": "Art. 21, Assunzione; Inquadramento e retribuzione",
+          "quote": "qualifica professionale oggetto del contratto di apprendistato, la progressione secondo quanto previsto\ndal presente contratto e la categoria di destinazione.\n\n- nel secondo periodo di apprendistato professionalizzante, un livello di inquadramento sotto\nquello di destinazione."
+        },
+        "transformation": "The hiring letter states the progression. Name the first or second period that applies to the payroll run; no transition date is inferred. The first is two levels below and the second one below. State the actual training end and recognize eligible earlier service. Use the same seniority, sickness, injury and extra-month rules as the existing professional level 2 track.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-07-23",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_second_period",
+      "destination_levels": [
+        "3",
+        "4",
+        "4S",
+        "5",
+        "5S",
+        "6",
+        "6S",
+        "7",
+        "7S"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cinema-audiovisivi-industria-src-2fa6b989",
+            "title": "CCNL Cineaudiovisivo 23 luglio 2025, testo definitivo",
+            "kind": "associazione",
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          },
+          "page": "19,20,21",
+          "section": "Art. 21, Assunzione; Inquadramento e retribuzione",
+          "quote": "qualifica professionale oggetto del contratto di apprendistato, la progressione secondo quanto previsto\ndal presente contratto e la categoria di destinazione.\n\n- nel secondo periodo di apprendistato professionalizzante, un livello di inquadramento sotto\nquello di destinazione."
+        },
+        "transformation": "The hiring letter states the progression. Name the first or second period that applies to the payroll run; no transition date is inferred. The first is two levels below and the second one below. State the actual training end and recognize eligible earlier service. Use the same seniority, sickness, injury and extra-month rules as the existing professional level 2 track.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -2757,7 +2847,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
-    "source_hash": "3794a95b8675b73f352f8097840189f789ef21252d3833432d240da8f7054da2",
+    "source_hash": "f03283c848119368464c850bdaeabae3560db7113086fcd0f23b11f942422449",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },

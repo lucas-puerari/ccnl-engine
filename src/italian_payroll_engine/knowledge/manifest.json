@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "3794a95b8675b73f352f8097840189f789ef21252d3833432d240da8f7054da2",
+      "source_hash": "f03283c848119368464c850bdaeabae3560db7113086fcd0f23b11f942422449",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
