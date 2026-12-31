@@ -133,7 +133,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-pmi-unionalimentari",
       "ruleset_version": "2026.2",
-      "source_hash": "8e3a754125ea24c863eb5742c70c17d6f92d87723cfb0fa19c9e8ce110643dd9",
+      "source_hash": "95eddbaf9c4dbfc9b9d0d93404053923ce1b71757cdfc7752499cd20422f2497",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/alimentari-pmi-unionalimentari.json.gz"
@@ -2558,7 +2558,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "c90d1d98f8a5d01a2f522674d36039e0dfe8a0d07d7812e30c07531bb209e994",
+      "source_hash": "2b283d2e7b571ba6bc18b90cae0291cd9a706708b98a3d3a84d32619a8143cc9",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/alimentari-pmi-unionalimentari.json.gz",

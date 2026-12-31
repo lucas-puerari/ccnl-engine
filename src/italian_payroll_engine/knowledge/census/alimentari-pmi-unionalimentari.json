@@ -1952,7 +1952,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the signed-text workplace injury apprentice inail full topup eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "remediation": "Add the Art. 14 apprenticeship pay track and an independent gross comparator frozen to the first day; route in-probation and training-end status without borrowing the non-apprentice net provision."
     },
     {
       "id": "workplace_injury_full_net_inail_topup",
@@ -1963,11 +1963,13 @@
         "section": "art. 37"
       },
       "discriminant": "full_net_inail_topup",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the signed-text workplace injury full net inail topup eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_pmi_text.py::test_net_injury_and_advance"
+      ],
+      "remediation": "Independently verify the full net top-up and ordinary recoverable advance. Model settlement guarantee/refusal, documented recovery and four-month fixed-term job protection separately."
     },
     {
       "id": "workplace_injury_salespeople_death_or_invalidity_capital",
@@ -1982,7 +1984,41 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the signed-text workplace injury salespeople death or invalidity capital eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "remediation": "Record a separately funded death or total permanent disability award for eligible sales workers; do not pay these policy capitals as temporary-injury wages."
+    },
+    {
+      "id": "absence_rules_unworked_hours",
+      "institute": "absence_rules",
+      "variant": "unworked_hours",
+      "source": {
+        "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+        "section": "art. 45 b"
+      },
+      "discriminant": "unworked_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.absence_rules",
+      "calculation": "absence_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_pmi_text.py::test_unworked_hours"
+      ],
+      "remediation": "Verify the derived scheduled-hour deduction and accessory-pay perimeter before enabling the whole-day posting. Do not infer the hours of an unpaid shift."
+    },
+    {
+      "id": "workplace_injury_industrial_bakery",
+      "institute": "workplace_injury",
+      "variant": "industrial_bakery",
+      "source": {
+        "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+        "section": "art. 36, panificazione industriale"
+      },
+      "discriminant": "industrial_bakery",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.subsector_rules.panificazione_industriale.injury_rules",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_pmi_text.py::test_bakery_injury"
+      ],
+      "remediation": "Verify the statutory-only reading for ordinary bakery injuries; add the specific Art. 14 apprentice comparator and exception to the conditional advance."
     }
   ]
 }
