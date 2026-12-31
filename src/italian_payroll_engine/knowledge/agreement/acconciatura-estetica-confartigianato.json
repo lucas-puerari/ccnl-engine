@@ -576,10 +576,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-02-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -606,10 +606,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -636,10 +636,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -666,10 +666,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -696,10 +696,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -810,10 +810,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-02-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -840,10 +840,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -870,10 +870,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -900,10 +900,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -930,10 +930,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1043,10 +1043,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-02-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1073,10 +1073,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1103,10 +1103,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1133,10 +1133,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1163,10 +1163,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1276,10 +1276,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-02-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1306,10 +1306,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-05-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1336,10 +1336,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1366,10 +1366,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1396,10 +1396,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-acconciatura-estetica-confartigianato-double-read"
               }
@@ -1794,7 +1794,7 @@
     "effective_from": "2023-02-01",
     "effective_until": null,
     "source": "https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/05/CCNL-AREA-BENESSERE-22.5.2024-NR.9-H515.pdf",
-    "source_hash": "05173e7ee80ec7999689db0b8d0c197b42d827469f9d54e23efa30253ad54909",
+    "source_hash": "1de9f31739d3abe7bdd7965420d24f5c1e1228593dbd4c40940581a55ca8cb95",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

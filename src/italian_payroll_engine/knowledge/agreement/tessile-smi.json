@@ -808,7 +808,7 @@
           "effective_from": "2024-11-11",
           "verification_status": "verified",
           "verified_by": "gpt-6-sol",
-          "verified_at": "2026-12-29T12:00:00Z",
+          "verified_at": "2026-12-29T00:00:00Z",
           "review_id": "2026-12-29-gpt-6-sol-b4-b6"
         }
       },
@@ -843,10 +843,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -874,10 +874,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -904,10 +904,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -934,10 +934,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -2549,10 +2549,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -2580,10 +2580,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -2610,10 +2610,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -2640,10 +2640,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -4020,10 +4020,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -4051,10 +4051,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -4081,10 +4081,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -4111,10 +4111,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -4301,7 +4301,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4345,7 +4345,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4389,7 +4389,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4433,7 +4433,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4477,7 +4477,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4519,7 +4519,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4560,7 +4560,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4603,7 +4603,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4647,7 +4647,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4691,7 +4691,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4735,7 +4735,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4779,7 +4779,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4821,7 +4821,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -4865,7 +4865,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -4909,7 +4909,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -4953,7 +4953,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -4997,7 +4997,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -5040,7 +5040,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -5216,10 +5216,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -5247,10 +5247,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -5277,10 +5277,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -5307,10 +5307,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -6645,10 +6645,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -6676,10 +6676,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -6706,10 +6706,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -6736,10 +6736,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -6926,7 +6926,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -6970,7 +6970,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7014,7 +7014,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7058,7 +7058,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7102,7 +7102,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7144,7 +7144,7 @@
               "extraction_timestamp": "2026-12-28T22:11:54.034451+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7185,7 +7185,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7228,7 +7228,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7272,7 +7272,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7316,7 +7316,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7360,7 +7360,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7404,7 +7404,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7446,7 +7446,7 @@
               "extraction_timestamp": "2026-12-28T22:18:07.175542+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             },
@@ -7490,7 +7490,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -7534,7 +7534,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -7578,7 +7578,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -7622,7 +7622,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -7665,7 +7665,7 @@
               "extraction_timestamp": "2026-12-29T04:51:09+01:00",
               "effective_from": "2022-01-31",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-29T12:00:00Z",
+              "verified_at": "2026-12-29T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-29-gpt-6-sol-b4-b6"
             }
@@ -7871,10 +7871,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -7902,10 +7902,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -7932,10 +7932,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -7962,10 +7962,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -9055,10 +9055,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -9086,10 +9086,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -9116,10 +9116,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -9146,10 +9146,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -10149,10 +10149,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -10180,10 +10180,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -10210,10 +10210,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -10240,10 +10240,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -11211,10 +11211,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -11242,10 +11242,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -11272,10 +11272,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -11302,10 +11302,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -12055,10 +12055,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -12086,10 +12086,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-12-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -12116,10 +12116,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -12146,10 +12146,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-tessile-smi-double-read"
               }
@@ -13906,7 +13906,7 @@
     "effective_from": "2024-11-11",
     "effective_until": null,
     "source": "https://www.sistemamodaitalia.com/",
-    "source_hash": "37031f79272ed5a37fb6a6d651fcbab4862f8fdba638cae31402eb704d5395cc",
+    "source_hash": "aa1c97cc72f9bcc30e3ebfc12d96f93e8748b06829bc4d3ce2b7fa6cb202e2a0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16916,7 +16916,7 @@
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "extraction_timestamp": "2026-11-07T00:00:00Z",
             "effective_from": null,
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-11-08T09:00:00Z",
@@ -17120,10 +17120,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T16:00:00Z",
+                "extraction_timestamp": "2026-12-18T00:00:00Z",
                 "effective_from": "2024-11-11",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T16:00:00Z",
+                "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-18-ai"
               },
@@ -25723,6 +25723,27 @@
           "The 2026 amount can be used within the following 12 months, so also in 2027."
         ],
         "outcome": "flagged"
+      },
+      {
+        "id": "2026-12-31-claude-opus-tfr-base",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/187819",
+            "sha256": "77c269b3fa0d3d87efeb86e44ecd7b344f55cb3d125205d283e6ac58b97fb2b1"
+          }
+        ],
+        "findings": [
+          "Art. 13 points 2.1 and 2.2: the additional elements (shift, night, Sunday, flexibility and any other extra pay of the national contract) do not count for the severance pay."
+        ],
+        "outcome": "confirmed"
       }
     ],
     "generated_cases": 1,

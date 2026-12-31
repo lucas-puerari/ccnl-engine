@@ -914,10 +914,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2024-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         },
@@ -4174,7 +4174,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "69beb3afb89c6ffce44a52fe6c7b296355d941650a6c337a5addd4830456430b",
+    "source_hash": "d137eece9a34b3eb7d05c5290bda8600bfaabffe0379146ec330b827a8017814",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

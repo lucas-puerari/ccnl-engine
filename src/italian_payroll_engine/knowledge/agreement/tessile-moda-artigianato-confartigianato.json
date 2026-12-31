@@ -993,10 +993,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
+          "extraction_timestamp": "2026-11-08T00:00:00Z",
           "effective_from": "2023-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "verified_at": "2026-11-08T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-tessile-moda-artigianato-confartigianato-fsba"
         }
@@ -1105,9 +1105,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-08T09:00:00Z",
+                  "extraction_timestamp": "2026-11-08T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-08T09:00:00Z",
+                  "verified_at": "2026-11-08T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
                 }
@@ -1134,9 +1134,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T09:00:00Z",
+            "extraction_timestamp": "2026-11-08T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T09:00:00Z",
+            "verified_at": "2026-11-08T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
           }
@@ -1235,9 +1235,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-08T09:00:00Z",
+                  "extraction_timestamp": "2026-11-08T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-08T09:00:00Z",
+                  "verified_at": "2026-11-08T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
                 }
@@ -1264,9 +1264,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T09:00:00Z",
+            "extraction_timestamp": "2026-11-08T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T09:00:00Z",
+            "verified_at": "2026-11-08T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
           }
@@ -1374,9 +1374,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-08T09:00:00Z",
+                  "extraction_timestamp": "2026-11-08T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-08T09:00:00Z",
+                  "verified_at": "2026-11-08T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
                 }
@@ -1403,9 +1403,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-08T09:00:00Z",
+            "extraction_timestamp": "2026-11-08T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-08T09:00:00Z",
+            "verified_at": "2026-11-08T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
           }
@@ -1620,10 +1620,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -1651,10 +1651,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -1682,10 +1682,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -1713,10 +1713,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -1749,10 +1749,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -1781,10 +1781,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -1813,10 +1813,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -1845,10 +1845,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -1881,10 +1881,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -1913,10 +1913,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -1945,10 +1945,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -1977,10 +1977,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2013,10 +2013,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2045,10 +2045,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2077,10 +2077,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2109,10 +2109,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2145,10 +2145,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2177,10 +2177,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2209,10 +2209,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2241,10 +2241,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2276,10 +2276,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -2307,10 +2307,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -2338,10 +2338,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -2369,10 +2369,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -2566,10 +2566,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -2597,10 +2597,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -2628,10 +2628,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -2659,10 +2659,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -2695,10 +2695,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2727,10 +2727,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2759,10 +2759,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2791,10 +2791,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2827,10 +2827,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2859,10 +2859,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2891,10 +2891,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2923,10 +2923,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2959,10 +2959,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -2991,10 +2991,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3023,10 +3023,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3055,10 +3055,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3091,10 +3091,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3123,10 +3123,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3155,10 +3155,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3187,10 +3187,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3222,10 +3222,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -3253,10 +3253,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -3284,10 +3284,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -3315,10 +3315,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -3512,10 +3512,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -3543,10 +3543,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -3574,10 +3574,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -3605,10 +3605,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -3641,10 +3641,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3673,10 +3673,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3705,10 +3705,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3737,10 +3737,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3773,10 +3773,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3805,10 +3805,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3837,10 +3837,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3869,10 +3869,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3905,10 +3905,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3937,10 +3937,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -3969,10 +3969,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4001,10 +4001,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4037,10 +4037,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4069,10 +4069,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4101,10 +4101,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4133,10 +4133,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4168,10 +4168,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -4199,10 +4199,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -4230,10 +4230,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -4261,10 +4261,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -4458,10 +4458,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -4489,10 +4489,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -4520,10 +4520,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -4551,10 +4551,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -4587,10 +4587,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4619,10 +4619,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4651,10 +4651,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4683,10 +4683,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4719,10 +4719,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4751,10 +4751,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4783,10 +4783,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4815,10 +4815,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4851,10 +4851,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4883,10 +4883,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4915,10 +4915,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4947,10 +4947,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -4983,10 +4983,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5015,10 +5015,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5047,10 +5047,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5079,10 +5079,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5114,10 +5114,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -5145,10 +5145,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -5176,10 +5176,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -5207,10 +5207,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -5404,10 +5404,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -5435,10 +5435,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -5466,10 +5466,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -5497,10 +5497,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -5533,10 +5533,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5565,10 +5565,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5597,10 +5597,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5629,10 +5629,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5665,10 +5665,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5697,10 +5697,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5729,10 +5729,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5761,10 +5761,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5797,10 +5797,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5829,10 +5829,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5861,10 +5861,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5893,10 +5893,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5929,10 +5929,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5961,10 +5961,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -5993,10 +5993,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6025,10 +6025,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6060,10 +6060,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -6091,10 +6091,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -6122,10 +6122,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -6153,10 +6153,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -6197,10 +6197,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -6229,10 +6229,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -6260,10 +6260,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -6291,10 +6291,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -6322,10 +6322,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -6507,7 +6507,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2024-07-01",
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-24T10:23:56Z",
@@ -6561,10 +6561,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -6592,10 +6592,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -6623,10 +6623,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -6654,10 +6654,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -6690,10 +6690,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6722,10 +6722,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6754,10 +6754,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6786,10 +6786,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6822,10 +6822,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6854,10 +6854,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6886,10 +6886,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6918,10 +6918,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6954,10 +6954,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -6986,10 +6986,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7018,10 +7018,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7050,10 +7050,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7086,10 +7086,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7118,10 +7118,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7150,10 +7150,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7182,10 +7182,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7217,10 +7217,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -7248,10 +7248,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -7279,10 +7279,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -7310,10 +7310,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-chimica-ceramica-tables"
                 }
@@ -7496,10 +7496,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7528,10 +7528,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7560,10 +7560,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7592,10 +7592,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7628,10 +7628,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7660,10 +7660,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7692,10 +7692,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7724,10 +7724,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7760,10 +7760,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7792,10 +7792,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7824,10 +7824,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7856,10 +7856,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-10-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
                 }
@@ -7919,10 +7919,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2024-07-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
             }
@@ -7948,10 +7948,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -7980,10 +7980,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8011,10 +8011,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8042,10 +8042,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8073,10 +8073,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8112,10 +8112,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -8144,10 +8144,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8175,10 +8175,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8206,10 +8206,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8237,10 +8237,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8276,10 +8276,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -8308,10 +8308,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8339,10 +8339,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8370,10 +8370,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8401,10 +8401,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8440,10 +8440,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -8472,10 +8472,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8503,10 +8503,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8534,10 +8534,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8565,10 +8565,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8604,10 +8604,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -8636,10 +8636,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8667,10 +8667,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8698,10 +8698,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8729,10 +8729,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8768,10 +8768,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -8800,10 +8800,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8831,10 +8831,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8862,10 +8862,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8893,10 +8893,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8932,10 +8932,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -8964,10 +8964,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -8995,10 +8995,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -9026,10 +9026,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -9057,10 +9057,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -9096,10 +9096,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-chimica-ceramica-tables"
         }
@@ -9128,10 +9128,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -9159,10 +9159,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -9190,10 +9190,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -9221,10 +9221,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-chimica-ceramica-tables"
               }
@@ -9423,9 +9423,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
+          "extraction_timestamp": "2026-11-08T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "verified_at": "2026-11-08T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
         }
@@ -9503,9 +9503,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
+          "extraction_timestamp": "2026-11-08T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "verified_at": "2026-11-08T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
         }
@@ -9573,9 +9573,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
+          "extraction_timestamp": "2026-11-08T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "verified_at": "2026-11-08T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
         }
@@ -9662,9 +9662,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
+          "extraction_timestamp": "2026-11-08T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "verified_at": "2026-11-08T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
         }
@@ -9741,9 +9741,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
+          "extraction_timestamp": "2026-11-08T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "verified_at": "2026-11-08T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
         }
@@ -9809,9 +9809,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T09:00:00Z",
+          "extraction_timestamp": "2026-11-08T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T09:00:00Z",
+          "verified_at": "2026-11-08T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-ai-tessile-moda-artigianato-chimica-ceramica"
         }
@@ -9892,10 +9892,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T17:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2024-07-16",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T17:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-tessile-moda-artigianato-sector-tables"
         }
@@ -9908,7 +9908,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "2f6e614535db38703f2e33efc05cd9c9160fa7fde974e30c9e614677b628c439",
+    "source_hash": "02088dc75c0a21c09a17551d6b085323eab3773f51a8f2ec664e213e31cde4e0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11356,10 +11356,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T18:00:00Z",
+          "extraction_timestamp": "2026-10-31T00:00:00Z",
           "effective_from": "2024-07-16",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-31T18:00:00Z",
+          "verified_at": "2026-10-31T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-pay-texts"
         }
@@ -11444,10 +11444,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T19:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2023-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T19:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-moda-artigianato-sunday-holidays"
             }
@@ -11472,10 +11472,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T19:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2023-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T19:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-tessile-moda-artigianato-sunday-holidays"
         }
@@ -11546,10 +11546,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T18:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-16",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T18:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
                 },
@@ -11593,10 +11593,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T18:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-07-16",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T18:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
                 },
@@ -11622,10 +11622,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T18:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2024-07-16",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T18:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
             },
@@ -11651,10 +11651,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T18:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2024-07-16",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T18:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-tessile-moda-artigianato-trasferta"
         },

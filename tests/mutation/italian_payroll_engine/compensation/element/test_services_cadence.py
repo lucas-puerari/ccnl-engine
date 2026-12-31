@@ -83,6 +83,19 @@ def test_the_fourth_increment_matures_in_march_2026(month: date, amount: str) ->
     assert _seniority(_SINCE_2012, month) == Decimal(amount)
 
 
+def test_zero_increment_months_do_not_fall_back_to_service_months() -> None:
+    """Zero increment months pay nothing, despite 48 months of service."""
+    chain, _ = _resolve_chain(
+        _PE,
+        _PE.level_by_code("4"),
+        Permanent(),
+        date(2026, 3, 1),
+        worker=CHAIN_WORKER,
+        service=replace(CHAIN_SENIORITY, months=48, increment_months=0),
+    )
+    assert chain.seniority == Decimal(0)
+
+
 @pytest.mark.parametrize(
     ("month", "amount"),
     [(date(2026, 2, 1), "99.15"), (date(2026, 3, 1), "132.20")],

@@ -21,7 +21,7 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
 
     from italian_payroll_engine.employment.inputs import FixedTerm, Permanent
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 
 __all__ = ["ratei_apprentice"]
 

@@ -1397,11 +1397,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -1789,11 +1789,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -2214,11 +2214,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -2572,11 +2572,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -2930,11 +2930,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -3289,11 +3289,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -3648,11 +3648,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -4007,11 +4007,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -4504,11 +4504,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-11T12:00:00Z",
+              "extraction_timestamp": "2026-12-11T00:00:00Z",
               "effective_from": "1993-01-01",
               "verification_status": "verified",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-11T12:00:00Z"
+              "verified_at": "2026-12-11T00:00:00Z"
             }
           }
         },
@@ -4875,7 +4875,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
-    "source_hash": "4ca086b3d7801aed7f556cefc686768193ee548f920254d6f576d41a29c5f6bb",
+    "source_hash": "2c6aee9941e49614cb9eeedee7560f9705a2a102a7c517ff311af60e32e85cde",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4931,9 +4931,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-10-20T21:00:00Z",
+            "extraction_timestamp": "2026-10-20T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-10-20T21:00:00Z",
+            "verified_at": "2026-10-20T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-10-20-ai-individual-hourly-base",
             "effective_from": "2021-06-01"

@@ -830,10 +830,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -3944,7 +3944,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/CCNL_MaterialiCostruzione_testo-completo.pdf",
     "source_type": "contracting_party",
-    "source_hash": "008d954a38b93da953ec4872dfca1db5250070b9b0c2777625044fb9471d6ac8"
+    "source_hash": "ca16dd5b72e4a48df9fe23493599eed39db050b84291debca8235f8cf5389ba5"
   },
   "work_rules": {
     "insured_absence": {
@@ -5160,9 +5160,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T23:00:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T23:00:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-materiali-confapi-notice"
         }

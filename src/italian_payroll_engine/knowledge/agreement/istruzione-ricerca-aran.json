@@ -7462,10 +7462,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-15T00:50:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2003-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-15T00:50:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-15-ai-istruzione-enam-iis"
               }
@@ -10081,10 +10081,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10111,10 +10111,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10141,10 +10141,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10171,10 +10171,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10200,10 +10200,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -10237,10 +10237,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10267,10 +10267,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10297,10 +10297,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10327,10 +10327,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10357,10 +10357,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -10394,10 +10394,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10424,10 +10424,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10454,10 +10454,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10484,10 +10484,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10513,10 +10513,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -10968,10 +10968,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -10998,10 +10998,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11028,10 +11028,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11058,10 +11058,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11087,10 +11087,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -11124,10 +11124,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11154,10 +11154,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11184,10 +11184,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11214,10 +11214,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11244,10 +11244,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -11281,10 +11281,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11311,10 +11311,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11341,10 +11341,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11371,10 +11371,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11400,10 +11400,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -11808,10 +11808,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11838,10 +11838,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11868,10 +11868,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11898,10 +11898,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11927,10 +11927,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -11964,10 +11964,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -11994,10 +11994,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12024,10 +12024,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12054,10 +12054,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12084,10 +12084,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -12121,10 +12121,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12151,10 +12151,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12181,10 +12181,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12211,10 +12211,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12240,10 +12240,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -12648,10 +12648,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12678,10 +12678,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12708,10 +12708,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12738,10 +12738,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12767,10 +12767,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -12804,10 +12804,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12834,10 +12834,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12864,10 +12864,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12894,10 +12894,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12924,10 +12924,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -12961,10 +12961,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -12991,10 +12991,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2024-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -13021,10 +13021,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -13051,10 +13051,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-15T02:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2027-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-15T02:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-15-ai-istruzione-rpd"
                   }
@@ -13080,10 +13080,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-15T02:30:00Z",
+              "extraction_timestamp": "2026-11-14T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-15T02:30:00Z",
+              "verified_at": "2026-11-14T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-15-ai-istruzione-rpd"
             }
@@ -13674,7 +13674,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "0779c9a52907f73f04fa43cf8adb4dc450c620c26d94682c1d245a1307b30bda",
+    "source_hash": "59ce599e93edff9ccabe9d410df3a96e800748a1361f8e4a64ae5395bfc4cec1",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

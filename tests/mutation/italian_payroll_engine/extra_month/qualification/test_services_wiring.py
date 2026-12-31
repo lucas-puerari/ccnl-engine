@@ -24,8 +24,8 @@ from italian_payroll_engine.compensation.models import (
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.decision.services import REASON_CODE
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.qualification.services import (
     MISSING_ACCRUAL_PROVENANCE,
     month_accrual_rule,

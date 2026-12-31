@@ -9,13 +9,13 @@ from decimal import Decimal
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
 from italian_payroll_engine.extra_month.balance.rules import (
     reconciled_scale,
     window_matured,
     with_weighted_balance,
 )
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.services import run_schedule
 

@@ -55,7 +55,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-03-05 |
-| **Ultimo controllo** | 2026-12-30 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-10-01 |
 
 ## Storia dei controlli
@@ -196,6 +196,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-30 | claude-opus-5-6 (ai) | confirmed |
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-30 | gpt-6-sol (ai) | corrected |
+| 2026-12-31 | deepseek-v4.1-flash-free (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -998,6 +999,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - Art. 99 of 2024 does not decide what is owed when the employer ends the notice of a resignation early.
     - The rate after the last printed band, while the training is extended, is not printed; the three years of the office apprentices are printed for administrative staff.
     - The EUR 153.80 of the January ROL needed the age of the three steps: stated after the reading.
+
+??? note "Controllo 2026-12-31: deepseek-v4.1-flash-free"
+    **Ambito:** Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule. The quotes were compared with the text by a script.
+
+    - Continuous pay ("elementi retributivi a carattere continuativo") is the criterion: overtime and premiums count when regular.
 
 ## Minimi con descrizione
 

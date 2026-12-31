@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.employment.fact.inputs import WorkPattern
     from italian_payroll_engine.event.facade import WorkEvent
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 
 __all__ = ["LeaveShare", "leave_share", "maternity_share", "with_leave_share"]
 

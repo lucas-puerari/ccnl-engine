@@ -50,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-11-11 |
-| **Ultimo controllo** | 2026-12-30 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-01-01 |
 
 ## Storia dei controlli
@@ -284,6 +284,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-30 | gpt-6-sol (ai) | flagged |
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-30 | gpt-6-sol (ai) | flagged |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-07: claude-opus-5-5"
     **Ambito:** The monthly values of the levels against the primary tables (text layer).
@@ -1479,6 +1480,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     - The clause states EUR 200 by 31 December 2024, 2025 and 2026 and no amount for 2027 or later.
     - CHOICE: the text leaves the 2027 amount unstated and does not declare it zero; Art. 8 renews the agreement year by year without notice. The reading of no new amount is ours and is declared.
     - The 2026 amount can be used within the following 12 months, so also in 2027.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule.
+
+    - Art. 13 points 2.1 and 2.2: the additional elements (shift, night, Sunday, flexibility and any other extra pay of the national contract) do not count for the severance pay.
 
 ## Minimi con descrizione
 

@@ -835,10 +835,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2025-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -892,10 +892,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-06T20:00:00Z",
+            "extraction_timestamp": "2026-11-06T00:00:00Z",
             "effective_from": "2024-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-06T20:00:00Z",
+            "verified_at": "2026-11-06T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
           }
@@ -1076,10 +1076,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               },
@@ -1108,10 +1108,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               },
@@ -1140,10 +1140,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               },
@@ -1248,10 +1248,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -1305,10 +1305,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1336,10 +1336,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1367,10 +1367,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1474,10 +1474,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -1531,10 +1531,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1562,10 +1562,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1593,10 +1593,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1700,10 +1700,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -1757,10 +1757,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1788,10 +1788,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1819,10 +1819,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1894,10 +1894,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -1951,10 +1951,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -1982,10 +1982,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2013,10 +2013,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2088,10 +2088,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -2145,10 +2145,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2176,10 +2176,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2207,10 +2207,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2283,10 +2283,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -2340,10 +2340,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2371,10 +2371,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2402,10 +2402,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2477,10 +2477,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -2534,10 +2534,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2565,10 +2565,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2596,10 +2596,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2672,10 +2672,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -2729,10 +2729,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2760,10 +2760,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2791,10 +2791,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T17:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T17:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
               }
@@ -2867,10 +2867,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-06T17:00:00Z",
+              "extraction_timestamp": "2026-11-06T00:00:00Z",
               "effective_from": "2024-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-06T17:00:00Z",
+              "verified_at": "2026-11-06T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-06-ai-consorzi-agrari-allegato-a"
             }
@@ -2903,7 +2903,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "dc7a90341123adaa01789f4c070c4ce7325fb7d95ad9a285e80d9191542a8d54",
+    "source_hash": "6218f7d0fbdb268198b3018330e4a558cb21466af2a605f47af626105d35da91",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

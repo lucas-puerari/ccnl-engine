@@ -53,7 +53,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-11-18 |
-| **Ultimo controllo** | 2026-12-26 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-11-01 |
 
 ## Storia dei controlli
@@ -86,6 +86,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | gpt-6-sol (ai) | flagged |
 | 2026-12-26 | gpt-6-sol (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-08: gpt-6-sol"
     **Ambito:** Monthly values on scanned pages, each read twice from the page image by two independent sessions of another model, the second without being told the expected value.
@@ -270,6 +271,11 @@ termine del periodo di apprendistato al lordo delle ritenute previdenziali.
     - Note 19: 12 months as 365 days is a reading. Note 6: the months of an apprenticeship before 2025 are left out of the increments alone; for the other rights art. 36 n. 16 counts them.
     - INPS RATES, read blind: the tables of 2007 (circ. 136/2007, p. 14) and of 2014 (circ. 194/2014, Tabella 4.1) give the same figures: worker 9.19, employer 26.93 for an operaio and 24.71 for an impiegato; Fondo di garanzia 0.20 (circ. 70/2023). The second model finds no table of the sector after 2014: the continuity to 2026 is our decision, not on a page. The words of the note were corrected, no value changed.
     - Note 22, read blind on the texts of 2018 and of 2024: in force until 31 December 2026 and after it until the renewal; the later pages are as cited. One measure differs, art. 62: 90 days more of comporto for a certified disability, which the note did not say and now says. Not compared by the second model, for gaps in the copy of 2018 or in the machine reading: arts. 32 and 71 beyond their first part, the levels of the table of art. 63.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule.
+
+    - Art. 50 computes the severance pay under Law 297/1982: overtime and premiums count when regular.
 
 ## Minimi con descrizione
 

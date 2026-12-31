@@ -230,9 +230,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-08T07:00:00Z",
+              "extraction_timestamp": "2026-11-08T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-08T07:00:00Z",
+              "verified_at": "2026-11-08T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-08-ai-edilizia-pmi-premio-annuo"
             }
@@ -353,10 +353,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -596,9 +596,9 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-08T00:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-08T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-edilizia-pmi-premio-annuo"
               }
@@ -631,9 +631,9 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T07:00:00Z",
+                "extraction_timestamp": "2026-11-08T00:00:00Z",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T07:00:00Z",
+                "verified_at": "2026-11-08T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-edilizia-pmi-premio-annuo"
               }
@@ -666,10 +666,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T21:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2025-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T21:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
               }
@@ -799,10 +799,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T21:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2025-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T21:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
               }
@@ -928,10 +928,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T21:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2025-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T21:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
               }
@@ -1024,10 +1024,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T21:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
         }
@@ -1398,7 +1398,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-08T12:00:00Z",
+              "extraction_timestamp": "2026-12-08T00:00:00Z",
               "effective_from": "1998-01-01",
               "verified_by": "claude-opus-5-5",
               "verified_at": "2026-12-10T19:43:44Z",
@@ -5972,7 +5972,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
-    "source_hash": "4badbf8d6754f05838c08f7e8987e1733da73f3c71f893fa4fb8b40840cd2257",
+    "source_hash": "db117f118cc23d9f9798e8648510794c49ecb0da5c1cb489ea9f1c2d8432ae9e",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -6037,10 +6037,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T21:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
           }
@@ -6082,10 +6082,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6129,10 +6129,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6177,10 +6177,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6221,10 +6221,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6265,10 +6265,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6471,10 +6471,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6516,10 +6516,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6559,10 +6559,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6605,10 +6605,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6653,10 +6653,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6698,10 +6698,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6743,10 +6743,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6789,10 +6789,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6835,10 +6835,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6881,10 +6881,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6927,10 +6927,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -6973,10 +6973,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2025-04-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-supplements"
             }
@@ -7188,10 +7188,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T21:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
         }
@@ -7332,7 +7332,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T21:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2025-04-01",
           "verified_by": "claude-opus-5-6",
           "verified_at": "2026-12-24T09:58:38Z",
@@ -7438,10 +7438,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T21:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-cassa-edile"
           }
@@ -7567,7 +7567,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-24T09:58:38Z",
@@ -7690,7 +7690,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-6",
             "verified_at": "2026-12-24T09:58:38Z",
@@ -7914,10 +7914,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "effective_from": "2025-04-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T21:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-sunday-holidays"
           }
@@ -8439,9 +8439,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T17:20:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T17:20:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-aniem-notice"
         }

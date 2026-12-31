@@ -279,10 +279,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -311,10 +311,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -343,10 +343,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -375,10 +375,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -416,10 +416,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -446,10 +446,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -630,10 +630,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -662,10 +662,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -694,10 +694,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -726,10 +726,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -767,10 +767,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -797,10 +797,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -838,10 +838,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -870,10 +870,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -902,10 +902,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -934,10 +934,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -966,10 +966,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1007,10 +1007,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -1037,10 +1037,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -1066,10 +1066,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T04:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T04:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
         }
@@ -1105,10 +1105,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1137,10 +1137,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1169,10 +1169,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1201,10 +1201,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1233,10 +1233,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1274,10 +1274,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -1304,10 +1304,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -1333,10 +1333,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T04:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T04:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
         }
@@ -1515,10 +1515,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -1547,10 +1547,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -1579,10 +1579,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -1611,10 +1611,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -1652,10 +1652,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -1682,10 +1682,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -1723,10 +1723,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1755,10 +1755,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1787,10 +1787,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1819,10 +1819,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1851,10 +1851,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -1892,10 +1892,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -1922,10 +1922,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -1951,10 +1951,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T04:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T04:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
         }
@@ -1990,10 +1990,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2022,10 +2022,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2054,10 +2054,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2086,10 +2086,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2118,10 +2118,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2159,10 +2159,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -2189,10 +2189,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -2218,10 +2218,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T04:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T04:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
         }
@@ -2400,10 +2400,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -2432,10 +2432,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -2464,10 +2464,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -2496,10 +2496,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -2537,10 +2537,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -2567,10 +2567,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -2608,10 +2608,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2640,10 +2640,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2672,10 +2672,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2704,10 +2704,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2736,10 +2736,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -2777,10 +2777,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -2807,10 +2807,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -2836,10 +2836,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T04:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T04:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
         }
@@ -3018,10 +3018,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -3050,10 +3050,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -3082,10 +3082,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -3114,10 +3114,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -3155,10 +3155,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -3185,10 +3185,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -3226,10 +3226,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3258,10 +3258,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3290,10 +3290,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3322,10 +3322,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3354,10 +3354,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3395,10 +3395,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -3425,10 +3425,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -3454,10 +3454,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T04:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T04:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
         }
@@ -3636,10 +3636,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -3668,10 +3668,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -3700,10 +3700,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -3732,10 +3732,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T03:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T03:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-tranches"
               }
@@ -3773,10 +3773,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -3803,10 +3803,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -3844,10 +3844,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3876,10 +3876,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2026-10-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3908,10 +3908,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3940,10 +3940,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -3972,10 +3972,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T04:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2028-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T04:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
               }
@@ -4013,10 +4013,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T04:00:00Z",
+                    "extraction_timestamp": "2026-11-13T00:00:00Z",
                     "effective_from": "2023-03-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T04:00:00Z",
+                    "verified_at": "2026-11-13T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
                   }
@@ -4043,10 +4043,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-14T04:00:00Z",
+              "extraction_timestamp": "2026-11-13T00:00:00Z",
               "effective_from": "2023-03-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-14T04:00:00Z",
+              "verified_at": "2026-11-13T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
             }
@@ -4072,10 +4072,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T04:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T04:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
         }
@@ -18053,10 +18053,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T04:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2023-03-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T04:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-vetro-meccanizzato-assovetro-positions"
         }
@@ -20250,7 +20250,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "cc4e8bf23b56afbf95d97d4a8f1a6f05337106dc29be44fa87c65f35334343ec"
+    "source_hash": "bd00d07fe8f2ed371c8d578d2c7a08bc372807c6dd534d36921cdaefb7f995ee"
   },
   "work_rules": {
     "parental_hourly": {
@@ -22708,7 +22708,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-17T17:30:00Z",
+          "extraction_timestamp": "2026-12-17T00:00:00Z",
           "effective_from": "2023-02-10",
           "verification_status": "unverified",
           "review_id": "2026-12-17-ai-vetro-notice"

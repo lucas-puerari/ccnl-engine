@@ -686,10 +686,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2025-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -736,10 +736,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T22:30:00Z",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
             "effective_from": "2023-11-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T22:30:00Z",
+            "verified_at": "2026-12-19T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-aia-agrifondo"
           }
@@ -773,7 +773,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       },
@@ -958,10 +958,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -989,10 +989,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1020,10 +1020,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1121,10 +1121,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1152,10 +1152,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1183,10 +1183,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1284,10 +1284,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1315,10 +1315,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1346,10 +1346,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1405,10 +1405,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1436,10 +1436,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1467,10 +1467,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1526,10 +1526,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1557,10 +1557,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1588,10 +1588,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1647,10 +1647,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1678,10 +1678,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1709,10 +1709,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1768,10 +1768,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1799,10 +1799,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1830,10 +1830,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1889,10 +1889,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1920,10 +1920,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -1951,10 +1951,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2010,10 +2010,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2041,10 +2041,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2072,10 +2072,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2131,10 +2131,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2162,10 +2162,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2193,10 +2193,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2252,10 +2252,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2283,10 +2283,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2314,10 +2314,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2373,10 +2373,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2404,10 +2404,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2435,10 +2435,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2494,10 +2494,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2525,10 +2525,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2556,10 +2556,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-06T18:00:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-06T18:00:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-aia-accordo-2024"
               }
@@ -2594,7 +2594,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "e160f6e87719870249771e42c3f4009d0f6b724487225628ad760e0b1a51cb59",
+    "source_hash": "17c7da19b4dbdf314db1efadb0d666061849f0a80f87b8c9fd2644e746d48862",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2636,10 +2636,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T20:00:00Z",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
               "effective_from": "2023-11-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T20:00:00Z",
+              "verified_at": "2026-12-19T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             }
@@ -2692,10 +2692,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T20:00:00Z",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
               "effective_from": "2023-11-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T20:00:00Z",
+              "verified_at": "2026-12-19T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             }
@@ -2749,10 +2749,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T20:00:00Z",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
               "effective_from": "2023-11-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T20:00:00Z",
+              "verified_at": "2026-12-19T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             },
@@ -2807,10 +2807,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T20:00:00Z",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
               "effective_from": "2023-11-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T20:00:00Z",
+              "verified_at": "2026-12-19T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-overtime-rates"
             },
@@ -3236,10 +3236,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T21:00:00Z",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
               "effective_from": "2023-11-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T21:00:00Z",
+              "verified_at": "2026-12-19T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-ferie-week-days"
             }
@@ -3266,10 +3266,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T21:00:00Z",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
               "effective_from": "2023-11-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T21:00:00Z",
+              "verified_at": "2026-12-19T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-aia-ferie-week-days"
             }
@@ -3296,10 +3296,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T21:00:00Z",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
             "effective_from": "2023-11-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T21:00:00Z",
+            "verified_at": "2026-12-19T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-19-ai-aia-ferie-week-days"
           }
@@ -3326,7 +3326,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T17:00:00Z",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
           "effective_from": "2021-11-22",
           "verification_status": "unverified"
         },
@@ -4296,7 +4296,7 @@
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-13T09:08:28Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-13T12:00:00Z",
+          "verified_at": "2026-12-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-13-ai-aia-notice",
           "effective_from": "2023-01-01"
@@ -4339,7 +4339,7 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T22:00:00Z",
+            "extraction_timestamp": "2026-12-19T00:00:00Z",
             "effective_from": "2023-11-01",
             "verification_status": "unverified",
             "review_id": "2026-12-19-ai-aia-injury"

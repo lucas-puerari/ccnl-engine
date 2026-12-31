@@ -4247,10 +4247,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T00:30:00Z",
+                "extraction_timestamp": "2026-11-06T00:00:00Z",
                 "effective_from": "2023-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T00:30:00Z",
+                "verified_at": "2026-11-06T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-06-ai-gomma-plastica-apprentice-seniority"
               }
@@ -8510,7 +8510,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "7f3296639279e1e824953fa6cea0e95ab8040b92650ec4cd7e3d2af07007437a",
+    "source_hash": "6feb306b5144e31cae8a52d5cab80b5b895c0244a96af7e563baa497a7c3dbfc",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

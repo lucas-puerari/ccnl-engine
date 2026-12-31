@@ -1265,10 +1265,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -1375,7 +1375,7 @@
     "effective_until": null,
     "source": "https://redigo.info/",
     "published_at": "2026-09-11",
-    "source_hash": "790a8824903064a6912e82b9f4eebb9e50e69f23cde192eaa4897ccaf14a72fb",
+    "source_hash": "c5e8d8cbed065e2fd402c145d85f2f9ca7543f18beb034bbcf15e2d1cc6e29f3",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

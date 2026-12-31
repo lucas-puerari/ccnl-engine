@@ -301,10 +301,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-14T21:00:00Z",
+                "extraction_timestamp": "2026-11-14T00:00:00Z",
                 "effective_from": "2021-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-14T21:00:00Z",
+                "verified_at": "2026-11-14T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-14-ai-dirigenza-medica-tabellare"
               }
@@ -4233,7 +4233,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "8b08fdb263d3384d7c732f9ac17eef3bd2fc214956720e299610f14779119d3f",
+    "source_hash": "3f995c03878ca83bc721abece0db45a3742bfd64ec4afdcd4de61522b6f715e6",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

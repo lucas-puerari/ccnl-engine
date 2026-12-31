@@ -862,7 +862,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "243706731bc76850afb7dac1100e073a109c9953813c31a00544d1eb52aba7e9",
+    "source_hash": "75751c25213fe49dafce86b4940b25381d745836734672ecf098122a023b0770",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1473,7 +1473,7 @@
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-16T09:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T20:20:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-tecnologi-notice",
           "effective_from": "2026-02-24"

@@ -548,9 +548,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
               "effective_from": "2024-04-01"
@@ -580,9 +580,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T16:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T16:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
           "effective_from": "2024-04-01"
@@ -701,9 +701,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T16:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
           }
@@ -753,9 +753,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T16:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2026-01-01"
@@ -963,9 +963,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
             }
@@ -989,9 +989,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T16:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
@@ -1088,9 +1088,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
             }
@@ -1114,9 +1114,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T16:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
@@ -1222,9 +1222,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
             }
@@ -1248,9 +1248,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T16:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
@@ -1356,9 +1356,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
             }
@@ -1382,9 +1382,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T16:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
@@ -1611,9 +1611,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
             }
@@ -1637,9 +1637,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T16:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
             "effective_from": "2024-04-01"
@@ -1696,7 +1696,7 @@
       "extraction": {
         "method": "ai",
         "model": "gpt-6.2-sol",
-        "extraction_timestamp": "2026-12-31T12:00:00Z",
+        "extraction_timestamp": "2026-12-31T00:00:00Z",
         "verification_status": "unverified"
       }
     },
@@ -1756,7 +1756,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -1814,7 +1814,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -1884,7 +1884,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -1941,7 +1941,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2008,7 +2008,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2065,7 +2065,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2132,7 +2132,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2190,7 +2190,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2259,7 +2259,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2317,7 +2317,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2386,7 +2386,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2446,7 +2446,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2506,7 +2506,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2578,7 +2578,7 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T12:00:00Z",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
           "verification_status": "unverified"
         }
       }
@@ -2701,10 +2701,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -2732,10 +2732,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -2767,10 +2767,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -2798,10 +2798,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -2829,10 +2829,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -2864,10 +2864,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -2895,10 +2895,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -2930,10 +2930,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -2961,10 +2961,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -2997,9 +2997,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -3029,9 +3029,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -3061,9 +3061,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -3093,9 +3093,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -3284,10 +3284,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -3315,10 +3315,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -3346,10 +3346,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -3377,10 +3377,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -3412,10 +3412,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3443,10 +3443,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3474,10 +3474,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3505,10 +3505,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3540,10 +3540,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3571,10 +3571,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3602,10 +3602,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3633,10 +3633,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3668,10 +3668,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3699,10 +3699,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3730,10 +3730,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3761,10 +3761,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -3797,9 +3797,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -3829,9 +3829,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -3861,9 +3861,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -3893,9 +3893,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -4084,10 +4084,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -4115,10 +4115,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -4146,10 +4146,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -4177,10 +4177,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -4368,10 +4368,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -4399,10 +4399,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -4430,10 +4430,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -4461,10 +4461,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -4496,10 +4496,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4527,10 +4527,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4558,10 +4558,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4589,10 +4589,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4624,10 +4624,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4655,10 +4655,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4686,10 +4686,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4717,10 +4717,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4752,10 +4752,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4783,10 +4783,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4814,10 +4814,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4845,10 +4845,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -4881,9 +4881,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -4913,9 +4913,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -4945,9 +4945,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -4977,9 +4977,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -5168,10 +5168,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -5199,10 +5199,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -5230,10 +5230,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -5261,10 +5261,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -5452,10 +5452,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -5483,10 +5483,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -5514,10 +5514,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -5545,10 +5545,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -5580,10 +5580,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5611,10 +5611,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5642,10 +5642,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5673,10 +5673,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5708,10 +5708,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5739,10 +5739,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5770,10 +5770,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5801,10 +5801,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5836,10 +5836,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5867,10 +5867,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5898,10 +5898,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5929,10 +5929,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -5965,9 +5965,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -5997,9 +5997,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -6029,9 +6029,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -6061,9 +6061,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -6103,10 +6103,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-07T15:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-07T15:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
         }
@@ -6135,10 +6135,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
               }
@@ -6166,10 +6166,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
               }
@@ -6197,10 +6197,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
               }
@@ -6228,10 +6228,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
               }
@@ -6265,10 +6265,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6296,10 +6296,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6327,10 +6327,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6358,10 +6358,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6393,10 +6393,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6424,10 +6424,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6455,10 +6455,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6486,10 +6486,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6521,10 +6521,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6552,10 +6552,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6583,10 +6583,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6614,10 +6614,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -6650,9 +6650,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -6682,9 +6682,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -6714,9 +6714,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -6746,9 +6746,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -6937,10 +6937,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -6968,10 +6968,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -6999,10 +6999,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -7030,10 +7030,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -7065,10 +7065,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7096,10 +7096,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7127,10 +7127,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7158,10 +7158,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7193,10 +7193,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7224,10 +7224,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7255,10 +7255,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7286,10 +7286,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7321,10 +7321,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7352,10 +7352,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7383,10 +7383,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7414,10 +7414,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7450,9 +7450,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -7482,9 +7482,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -7514,9 +7514,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -7546,9 +7546,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -7737,10 +7737,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -7768,10 +7768,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -7799,10 +7799,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -7830,10 +7830,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -7865,10 +7865,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7896,10 +7896,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7927,10 +7927,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7958,10 +7958,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -7993,10 +7993,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8024,10 +8024,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8055,10 +8055,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8086,10 +8086,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8121,10 +8121,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8152,10 +8152,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8183,10 +8183,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8214,10 +8214,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8250,9 +8250,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -8282,9 +8282,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -8314,9 +8314,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -8346,9 +8346,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -8537,10 +8537,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -8568,10 +8568,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -8599,10 +8599,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -8630,10 +8630,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -8665,10 +8665,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8696,10 +8696,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8727,10 +8727,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8758,10 +8758,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T15:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T15:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-subsector-levels"
                 }
@@ -8794,9 +8794,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -8826,9 +8826,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -8858,9 +8858,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -8890,9 +8890,9 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T16:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T16:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
                   "effective_from": "2024-04-01"
@@ -9086,9 +9086,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T16:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
               "effective_from": "2024-04-01"
@@ -9121,10 +9121,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2024-04-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -9152,10 +9152,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2025-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -9183,10 +9183,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2026-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -9214,10 +9214,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-07T12:00:00Z",
+                  "extraction_timestamp": "2026-11-07T00:00:00Z",
                   "effective_from": "2027-01-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-11-07T12:00:00Z",
+                  "verified_at": "2026-11-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-11-07-ai-uniontessile-calzature"
                 }
@@ -9236,7 +9236,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
-    "source_hash": "cce6125f54b3fcb5409f84f0d6ad6187e814214097eedb5f58176055e3b3ae85"
+    "source_hash": "01bc59784abece618405302dce36ae81d7fddb7af07e496fa59c474276c45d36"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -9629,7 +9629,7 @@
             "transformation": "The weekly threshold counts the hours already worked in the week (OvertimeEvent.weekly_hours_before): the 40 contractual hours (art. 37: 'L'orario normale contrattuale di lavoro è di 40 ore settimanali') plus the first five overtime hours, 45; the hours after it take 45%, which replaces the 35% of the first tier.",
             "extraction": {
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T16:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness",
               "verification_status": "verified",
               "method": "ai",
@@ -9819,9 +9819,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T16:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T16:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
         }
@@ -9848,10 +9848,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T16:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2024-04-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T16:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
         }
@@ -9878,10 +9878,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T16:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "effective_from": "2024-04-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T16:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-tessile-pmi-uniontessile-completeness"
           }

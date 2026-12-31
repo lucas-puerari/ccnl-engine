@@ -24,7 +24,7 @@ from italian_payroll_engine.leave.models import (
     LeaveRules,
 )
 from italian_payroll_engine.leave.permit.models import PermitHours, PermitRules
-from italian_payroll_engine.leave.services import RunLeave
+from italian_payroll_engine.leave.run.models import RunLeave
 from italian_payroll_engine.leave.settlement.basis.models import LeaveTermination
 from italian_payroll_engine.leave.settlement.models import SettlementTerms
 from italian_payroll_engine.leave.settlement.services import settle_leave

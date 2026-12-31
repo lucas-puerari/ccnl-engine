@@ -19,7 +19,7 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.event.total.handlers import _EventTotals
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import (
     AccrualWindow,
     ExtraMonthKind,

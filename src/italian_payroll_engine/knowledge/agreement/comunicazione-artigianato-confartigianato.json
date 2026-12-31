@@ -975,10 +975,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1006,10 +1006,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1037,10 +1037,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1068,10 +1068,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1103,10 +1103,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1134,10 +1134,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1165,10 +1165,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1196,10 +1196,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1475,10 +1475,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1506,10 +1506,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1537,10 +1537,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1568,10 +1568,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1603,10 +1603,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1634,10 +1634,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1665,10 +1665,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1696,10 +1696,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -1975,10 +1975,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2006,10 +2006,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2037,10 +2037,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2068,10 +2068,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2103,10 +2103,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2134,10 +2134,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2165,10 +2165,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2196,10 +2196,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2441,10 +2441,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2472,10 +2472,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2503,10 +2503,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2534,10 +2534,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2569,10 +2569,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2600,10 +2600,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2631,10 +2631,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2662,10 +2662,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2907,10 +2907,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2938,10 +2938,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -2969,10 +2969,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3000,10 +3000,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3035,10 +3035,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3066,10 +3066,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3097,10 +3097,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3128,10 +3128,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3373,10 +3373,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3404,10 +3404,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3435,10 +3435,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3466,10 +3466,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3501,10 +3501,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3532,10 +3532,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3563,10 +3563,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3594,10 +3594,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3839,10 +3839,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3870,10 +3870,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3901,10 +3901,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3932,10 +3932,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3967,10 +3967,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -3998,10 +3998,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4029,10 +4029,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4060,10 +4060,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4263,10 +4263,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-12-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-comunicazione-artigianato-confartigianato-double-read"
                   }
@@ -4405,10 +4405,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4436,10 +4436,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4467,10 +4467,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4498,10 +4498,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4533,10 +4533,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2024-12-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4564,10 +4564,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4595,10 +4595,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-03-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -4626,10 +4626,10 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-12-07T17:00:00Z",
+                  "extraction_timestamp": "2026-12-07T00:00:00Z",
                   "effective_from": "2026-11-01",
                   "verified_by": "claude-opus-5-5",
-                  "verified_at": "2026-12-07T17:00:00Z",
+                  "verified_at": "2026-12-07T00:00:00Z",
                   "verification_status": "verified",
                   "review_id": "2026-12-07-ai-comunicazione-artigianato-completeness"
                 }
@@ -5447,7 +5447,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
-    "source_hash": "4f0d5dca703faddb3967cb9c8bd1fc80c2ac34cf327f38cf9027dd56e95413de",
+    "source_hash": "ff3f4a967c674e855f5d59ee433376d431ad6a19a66c36e31207b784ecc82a50",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -9551,6 +9551,27 @@
           "INPS RATES, read blind: the tables of 2007 (circ. 136/2007, p. 14) and of 2014 (circ. 194/2014, Tabella 4.1) give the same figures: worker 9.19, employer 26.93 for an operaio and 24.71 for an impiegato; Fondo di garanzia 0.20 (circ. 70/2023). The second model finds no table of the sector after 2014: the continuity to 2026 is our decision, not on a page. The words of the note were corrected, no value changed.",
           "Note 22, read blind on the texts of 2018 and of 2024: in force until 31 December 2026 and after it until the renewal; the later pages are as cited. One measure differs, art. 62: 90 days more of comporto for a certified disability, which the note did not say and now says. Not compared by the second model, for gaps in the copy of 2018 or in the machine reading: arts. 32 and 71 beyond their first part, the levels of the table of art. 63."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-opus-tfr-base",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2020/09/CCNL-Area-Comunicazione.pdf",
+            "sha256": "0dd7c5250635b270cc064115d5288679d3cb1af6619f76c26a42ce9d91a13513"
+          }
+        ],
+        "findings": [
+          "Art. 50 computes the severance pay under Law 297/1982: overtime and premiums count when regular."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },

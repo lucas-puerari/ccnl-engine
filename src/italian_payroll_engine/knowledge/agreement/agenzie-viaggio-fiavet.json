@@ -759,7 +759,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2024-07-01",
           "verification_status": "unverified"
         }
@@ -1223,10 +1223,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -1517,10 +1517,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -1811,10 +1811,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -2248,10 +2248,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -2684,10 +2684,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -3120,10 +3120,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -3556,10 +3556,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -3992,10 +3992,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -4428,10 +4428,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -4865,10 +4865,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T23:30:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-06-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-07T23:30:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-gpt-agenzie-viaggio-fiavet-double-read"
               }
@@ -5550,7 +5550,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "44d663e68d7f55e1cd0ae663d137bf212d5be906f80f99a8fe33920068f05bf4",
+    "source_hash": "3a3254acb38f43507117538d0729bff7fb0142676e81004fac23b21887d50548",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

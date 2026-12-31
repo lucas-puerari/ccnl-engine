@@ -431,10 +431,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -462,10 +462,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -493,10 +493,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -524,10 +524,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -583,10 +583,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -614,10 +614,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -645,10 +645,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -676,10 +676,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -735,10 +735,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -766,10 +766,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -797,10 +797,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -828,10 +828,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -887,10 +887,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -918,10 +918,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -949,10 +949,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -980,10 +980,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1039,10 +1039,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1070,10 +1070,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1101,10 +1101,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1132,10 +1132,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1191,10 +1191,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1222,10 +1222,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1253,10 +1253,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1284,10 +1284,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1343,10 +1343,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1374,10 +1374,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1405,10 +1405,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1436,10 +1436,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1495,10 +1495,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1526,10 +1526,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1557,10 +1557,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1588,10 +1588,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1647,10 +1647,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1678,10 +1678,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1709,10 +1709,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1740,10 +1740,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1799,10 +1799,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1830,10 +1830,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1861,10 +1861,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-11-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -1892,10 +1892,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T00:10:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-04-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T00:10:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-panificazione-artigianato-err-dropped"
               }
@@ -2176,7 +2176,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "f14b8daf4e9395e2299198b7a2303b045756e44c3c1f72d69c9661066a52af0f",
+    "source_hash": "48dbe888b4f63f60dee7f36ee568c6e9df3233c5665d239e0189f2e8ed7a9b21",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3221,9 +3221,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T23:45:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T23:45:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-panificazione-notice"
         }

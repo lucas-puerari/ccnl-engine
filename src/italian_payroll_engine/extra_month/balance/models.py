@@ -27,7 +27,7 @@ from italian_payroll_engine.validators import require_date
 if TYPE_CHECKING:
     from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
     from italian_payroll_engine.balance.models import PeriodState
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.run.models import PayrollRunId
 
 __all__ = [

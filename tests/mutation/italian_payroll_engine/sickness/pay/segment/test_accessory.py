@@ -15,7 +15,7 @@ from italian_payroll_engine.sickness.day.rules import (
     _same_accessory_window,
 )
 from italian_payroll_engine.sickness.owed.rules import is_accessory
-from italian_payroll_engine.sickness.pay import handlers
+from italian_payroll_engine.sickness.pay.segment.rules import _without_accessory
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -150,9 +150,7 @@ def _cut(
     rules: SickPayRules,
     paid: Amounts = _PAID,
 ) -> tuple[Decimal | int, ...]:
-    return handlers._without_accessory(
-        paid, segment, episode, rules, _QUOTA, _CHAIN, _UNIT
-    )
+    return _without_accessory(paid, segment, episode, rules, _QUOTA, _CHAIN, _UNIT)
 
 
 @pytest.mark.parametrize(

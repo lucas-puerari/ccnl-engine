@@ -14,8 +14,12 @@ from italian_payroll_engine.employment.fact.inputs import WeeklyHours
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.handlers import LeaveTerms
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
-from italian_payroll_engine.leave.services import _event_parts, _leave_period, _taken
 from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.leave.usage.services import (
+    _event_parts,
+    _leave_period,
+    _taken,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.leave.models import LeaveRules
@@ -130,7 +134,7 @@ def test_the_difference_is_measured_part_by_part(
         ferie = [(a.balances[0].taken, ratio) for a, ratio in after]
         seen.extend((ferie, *rest))
 
-    module = "italian_payroll_engine.leave.services."
+    module = "italian_payroll_engine.leave.usage.services."
     monkeypatch.setattr(module + "_settlement_terms", lambda *_: "terms")
     monkeypatch.setattr(module + "taken_difference", difference)
     rules = cast(

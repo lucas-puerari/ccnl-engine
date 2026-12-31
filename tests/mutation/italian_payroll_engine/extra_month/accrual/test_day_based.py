@@ -28,10 +28,8 @@ from italian_payroll_engine.compensation.accrual_rule.models import (
 )
 from italian_payroll_engine.compensation.models import AccrualComparison
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.extra_month.models import (
-    ExtraMonthAccrual,
-    MonthAccrualRule,
-)
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.models import MonthAccrualRule
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,
