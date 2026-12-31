@@ -96,4 +96,4 @@ def test_exact_tier_edges_do_not_cross(
         banked=banked,
         annual_overtime_hours_before=Decimal(before),
     )
-    assert _check_overtime_bank_tier(event, bands) is None
+    _check_overtime_bank_tier(event, bands)

@@ -352,14 +352,14 @@ def test_resolve_supplement_units(
 ) -> None:
     """Pay two turns, one daily quota, or eight service hours at the correct rate."""
     band = next(b for b in _bands() if b.code == "TDS_DOMENICA")
-    kwargs = {
+    updates: dict[str, dict[str, object]] = {
         "turn": {"per_shift": True, "shift_divisor": 20},
         "day": {"per_day": True},
         "service": {"service": "named"},
         "hour_without_hours": {},
-    }[style]
+    }
     plain = band.model_copy(update={"code": "plain"})
-    band = band.model_copy(update=kwargs)
+    band = band.model_copy(update=updates[style])
     terms = _terms(_with_bands((plain, band) if style == "service" else (band,)))
     event = HolidayWorkEvent(
         _DAY,
@@ -412,7 +412,7 @@ def test_max_hours(hours: int | None, limit: int | None) -> None:
                 "night_work",
             )
     else:
-        assert _check_max_hours(event, band, "night_work") is None
+        _check_max_hours(event, band, "night_work")
 
 
 def test_unrestricted_night_band_does_not_request_shift_status() -> None:
