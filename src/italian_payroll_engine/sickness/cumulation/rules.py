@@ -171,7 +171,7 @@ class CumulativeTreatment:
             first = window_start(day, 0, months)
         else:
             first = self.window_first(day)
-        sick = self._sick_days_from(first, day)
+        sick = self._sick_days_from(first, day, for_pay=True)
         if not self.cumulation.share_with_injury:
             return sick
         injuries = tuple(
@@ -210,7 +210,7 @@ class CumulativeTreatment:
             return window_start(day, self.cumulation.window_years)
         return window_start(day, 0, months)
 
-    def _sick_days_from(self, first: date, day: date) -> int:
+    def _sick_days_from(self, first: date, day: date, *, for_pay: bool = False) -> int:
         """Count sick days from a fixed date.
 
         Returns:
@@ -226,7 +226,13 @@ class CumulativeTreatment:
         if other is not None:
             hospital = self.cumulation.hospital_excluded_from_counts
             return sick - excluded_days(
-                episodes, first, day, hospital=hospital, other=other, days=days
+                episodes,
+                first,
+                day,
+                hospital=hospital,
+                other=other,
+                days=days,
+                for_pay=for_pay,
             )
         return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 

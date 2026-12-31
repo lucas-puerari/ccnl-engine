@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 16 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 6 su 14 |
-| **Ultimo controllo** | 24 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -250,10 +250,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 97 | calcolata |
     | Malattia | Art. 97 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenuta per assenza | Art. 37 - Determinazione della retribuzione oraria | non ancora calcolata |
+    | Trattenuta per assenza | Art. 37 - Determinazione della retribuzione oraria | calcolata, lettura da confermare |
 
 ## Limiti chiusi
 

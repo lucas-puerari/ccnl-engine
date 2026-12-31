@@ -398,6 +398,27 @@
         "findings": [
           "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
+            "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
+          }
+        ],
+        "findings": [
+          "art. 58 IV: monthly pay divided by 26 for the day."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1541,7 +1562,7 @@
     "effective_from": "2023-01-19",
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
-    "source_hash": "9a48052622272977755022a15808b0d0208e1b68e81cbbf816edf3aa0aa1b206",
+    "source_hash": "0b826fd7a8a5dd2c09693ad0199766382e4390c42347ead1d9247854e7ffa123",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1904,22 +1925,30 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-ooss-unsic-confsal-2023",
-            "title": "CCNL OOSS — Organizzazioni Sindacali (UNSIC / CONFSAL) 2023",
-            "kind": "tabella_retributiva",
-            "url": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf"
+            "document_id": "ooss-unsic-confsal-quota-cnel-v925-2026-p34-ocr",
+            "title": "ooss-unsic-confsal: CNEL-V925-2026-p34-ocr.txt",
+            "kind": "altro",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
+            "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "34",
+          "section": "Art. 58(IV)",
+          "quote": "La quota giornaliera della retribuzione si ottiene dividendo l’importo della retribuzione mensile per il divisore convenzionale pari a 26."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "General daily quota, monthly pay divided by 26 (170 for an hour).",
+        "note": "Local text: pay-tables-check/CNEL-V925-2026-p34-ocr.txt. Text SHA-256: 61b5702666ded6311264ebf0401b0706c086b26d45499e38f0edaef2240ab91b."
       }
     },
     "leave_rules": {
@@ -2029,16 +2058,18 @@
                 },
                 "section": "Articles 51-52; Appendix 1",
                 "page": "31-32, 49",
-                "quote": "dal 4° al 20° giorno di assenza"
+                "quote": "dal 4° al 20° giorno di assenza\n\nretribuzione giornaliera, a prescindere dal numero di giorni di assenza e dal numero di eventi"
               },
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "method": "ai",
+                "extraction_timestamp": "2026-12-31T08:02:58.822249+00:00",
                 "effective_from": "2026-01-01",
-                "verification_status": "unverified"
+                "verification_status": "unverified",
+                "model": "gpt-6.2-sol"
               },
-              "transformation": "Ordinary gross waiting pay for the first four calendar-year events; net targets of 75% for days 4-20 and 100% for days 21-180, less INPS. Do not treat statutory waiting as a denial. No ordinary top-up from day 181; protect 200 days in 730. Apprentices take the same rule. Caller supplies certified protection exclusions not represented by the hospital dates. The full-pay override for certified events and the count of intervening non-work days between certificates remain open. Article 52 restricts protection during probation; it does not explicitly deny pay."
-            }
+              "transformation": "Ordinary gross waiting pay for the first four calendar-year events; net targets of 75% for days 4-20 and 100% for days 21-180, less INPS. Do not treat statutory waiting as a denial. No ordinary top-up from day 181; protect 200 days in 730. Apprentices take the same rule. Caller supplies certified protection exclusions not represented by the hospital dates. The full-pay override for certified events and the count of intervening non-work days between certificates remain open. Article 52 restricts protection during probation; it does not explicitly deny pay. Ordinary gross waiting pay for the first four calendar-year events; net targets of 75% for days 4-20 and 100% for days 21-180, less INPS. Do not treat statutory waiting as a denial. No ordinary top-up from day 181; protect 200 days in 730. Apprentices take the same rule. Caller supplies certified protection exclusions not represented by the hospital dates. Article 52 restricts protection during probation; it does not explicitly deny pay. Apply the full wage target during a certified event, including waiting days and days past the ordinary pay bands, without extending job protection or overriding the INPS conditions. Read Art. 51 II as covering the whole certified event and use the same net target convention as the ordinary integration. State hospital and day-hospital dates or a certified serious illness. For certified dialysis, recognized disability and pregnancy conditions not already represented by these facts, use short_absence_exempt. The count of non-work days between certificates remains open."
+            },
+            "full_pay_certified_events": true
           }
         }
       ]

@@ -52,6 +52,7 @@ from italian_payroll_engine.inputs import (
 )
 from italian_payroll_engine.results import BlockerCode
 from italian_payroll_engine.run.types import PeriodId, RunKind
+from tests.knowledge.italian_payroll_engine.anaste_cases import CCNL as ANASTE
 from tests.knowledge.italian_payroll_engine.period.sector.oracles import (
     ALIMENTARI_JUNE,
     ALIMENTARI_YEAR,
@@ -99,6 +100,9 @@ from tests.knowledge.italian_payroll_engine.period.sector.oracles import (
     TURISMO_JUNE,
     TURISMO_YEAR,
     SectorYear,
+)
+from tests.knowledge.italian_payroll_engine.period.sector.test_anaste_cost import (
+    SCENARIO as ANASTE_SCENARIO,
 )
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
@@ -891,8 +895,10 @@ def test_the_scenarios_are_described_for_the_validation_matrix() -> None:
     described = json.loads(path.read_text(encoding="utf-8"))
 
     assert {name: d["ccnl"] for name, d in described.items()} == {
-        name: s.ccnl for name, s in SCENARIOS.items()
+        ANASTE_SCENARIO: ANASTE,
+        **{name: s.ccnl for name, s in SCENARIOS.items()},
     }
-    for name, d in described.items():
-        assert ("termination" in d["cycles"]) == SCENARIOS[name].terminated
-        assert ("overtime" in d["variables"]) == SCENARIOS[name].overtime
+    for name, scenario in SCENARIOS.items():
+        d = described[name]
+        assert ("termination" in d["cycles"]) == scenario.terminated
+        assert ("overtime" in d["variables"]) == scenario.overtime

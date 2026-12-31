@@ -1,4 +1,4 @@
-"""The top-up of an injury measured on the contractual wage of 1 February.
+"""Work-injury top-ups measured on pay outside the current run.
 
 Operai florovivaisti art. 62: "una indennità giornaliera pari alla differenza
 tra la indennità di legge e il salario giornaliero contrattuale relativo al
@@ -25,9 +25,10 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
     from italian_payroll_engine.absence.insured.injury.models import InjuryRules
+    from italian_payroll_engine.absence.insured.rules import MonthPay
     from italian_payroll_engine.absence.insured.services import InsuredTerms
 
-__all__ = ["WAGE_UNKNOWN", "on_february_wage", "paid_by_fund"]
+__all__ = ["WAGE_UNKNOWN", "on_february_wage", "on_prior_net_pay", "paid_by_fund"]
 
 #: The wage of 1 February the top-up is measured on is not known.
 WAGE_UNKNOWN = "injury_reference_wage_unknown"
@@ -104,3 +105,35 @@ def on_february_wage(
         for band in rules.integration_bands
     )
     return rules.model_copy(update={"integration_bands": bands}), issues
+
+
+def on_prior_net_pay(
+    rules: InjuryRules | None, pay: MonthPay, event: WorkInjuryEvent
+) -> tuple[InjuryRules | None, tuple[CalculationIssue, ...]]:
+    """Use a historical net monthly target without changing the insurer base.
+
+    Returns:
+        The target expressed on the current payable units, or current rules
+        and a non-blocking notice if the historical target is not known.
+    """
+    if rules is None or not rules.prior_net_pay or rules.integration_rate is None:
+        return rules, ()
+    net = event.prior_average_net_monthly_pay
+    current = pay.monthly + pay.agreed_share
+    if net is None or not current:
+        return rules, (
+            CalculationIssue(
+                code="injury_prior_net_pay_fallback",
+                message="Historical net pay could not be used. The injury target "
+                "uses current ordinary pay; state "
+                "WorkInjuryEvent.prior_average_net_monthly_pay when available.",
+                status=CalculationStatus.FINAL,
+                capability="workplace_injury",
+                cause=IssueCause.CONDITION,
+                blocks=False,
+            ),
+        )
+    share = pay.grossed(net, net_basis=True) / current
+    return rules.model_copy(
+        update={"integration_rate": share, "carenza_rate": share}
+    ), ()

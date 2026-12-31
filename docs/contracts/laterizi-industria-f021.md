@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 31 ottobre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 27 su 116 |
-| **Ultimo controllo** | 23 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -160,12 +160,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 67 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 80 | calcolata, lettura da confermare |
 
-??? note "Ferie, permessi e congedi: 14 clausole, 2 calcolate"
+??? note "Ferie, permessi e congedi: 14 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per vittime di violenza (2 clausole) | Art. 35bis(B1) | non ancora calcolata |
     | Ferie | Art. 81 | calcolata |
-    | Ferie | Art. 81 | non ancora calcolata |
+    | Ferie | Art. 81 | calcolata, lettura da confermare |
     | Ferie | Art. 88 | calcolata |
     | Ferie | Art. 88 | non ancora calcolata |
     | Permessi per studio (3 clausole) | Art. 37 | non ancora calcolata |

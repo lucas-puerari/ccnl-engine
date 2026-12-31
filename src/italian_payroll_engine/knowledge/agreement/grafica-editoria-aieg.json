@@ -355,6 +355,28 @@
           "Overtime on a Sunday with the rest on another day took the weekday 35%: the Sunday is festivo, 60%.",
           "35% and 60% match the text."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.absence_rules_by_category"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          }
+        ],
+        "findings": [
+          "part II art. 3: divisor 173 for operai; part III art. 3: 170 for impiegati, 156 on the night shift. The text states no separate rule for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1447,6 +1469,34 @@
           "verified_at": "2026-10-18T13:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
+        }
+      }
+    },
+    "home_work": {
+      "role": "lavorante_a_domicilio",
+      "minimum_gain": "0.07",
+      "indirect_share": "0.18",
+      "tfr_share": "0.06",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "grafici-ccnl-2021-01-19",
+            "title": "CCNL Grafici editoriali, 19 gennaio 2021",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+            "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+          },
+          "page": "78",
+          "section": "Art. 47 c-e",
+          "quote": "misura del 18% della retribuzione;"
+        },
+        "transformation": "Pay on approved full-tariff earnings: 18% substitutes holidays, leave and Christmas pay. The 6% combined notice and TFR substitute goes into the home-work reserve; the text does not split it. Compare the measured hours with 107% of comparable inside workers’ pay; do not infer missing comparable supplements.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:47:41.294194+00:00",
+          "verification_status": "unverified"
         }
       }
     }
@@ -5456,7 +5506,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "e10153a8bd46ac9b0487a5dc47188c0c04e573fa18e5253dfc60d9cf4e649f3e",
+    "source_hash": "67f60b0cfe7a957d10796519cf6e8d98017cbefdbcd4a3bfd3f3642ed90af34e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5966,7 +6016,39 @@
           "verification_status": "unverified",
           "effective_from": "2022-05-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
+                "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                "kind": "altro",
+                "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+              },
+              "page": "76",
+              "section": "Part II, Art. 3",
+              "quote": "orari verrà determinata per gli operai dividendo gli importi mensili stessi per 173."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Our reading for operai: deduct missed hours at the ordinary monthly pay divided by 173. Part III separately prices clerks at 170 or 156 for the night shift.",
+            "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "27",
@@ -6572,10 +6654,129 @@
             "verification_status": "unverified",
             "effective_from": "2024-01-01"
           },
-          "transformation": "For INAIL-insured clerks, employer pays the injury day and brings ordinary pay excluding overtime to 100% net from the next day, including waiting, until temporary indemnity entitlement ends. Offset the entire indemnity. Article 12 gives no advance. The separate apprentice and manual-worker hourly rules are not represented by this override."
+          "transformation": "For INAIL-insured clerks, employer pays the injury day and brings ordinary pay excluding overtime to 100% net from the next day, including waiting, until temporary indemnity entitlement ends. Offset the entire indemnity. Article 12 gives no advance. The manual-worker payroll treatment uses a separate category rule."
+        }
+      },
+      "operaio": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "grafici-ccnl-2021-01-19",
+              "title": "CCNL Grafici editoriali, 19 gennaio 2021",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+              "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+            },
+            "page": "47, 91",
+            "section": "Parte prima, apprendistato; parte terza, operai, punto B",
+            "quote": "raggiungere il 100% della retribuzione giornaliera normale di fatto netta"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-12-19"
+          },
+          "transformation": "Manual workers and apprentices: full ordinary net pay excluding overtime, including the waiting days, through temporary indemnity. Manual workers receive the insurer advance by delegation; the apprentice clause does not separately mandate it. Ordinary work-pattern quota is used; separate hourly fifth/sixth calculations are not represented."
         }
       }
     },
-    "insured_absence": {}
+    "insured_absence": {},
+    "absence_rules_by_category": {
+      "impiegato": {
+        "daily_divisor_method": "by_26",
+        "daily_hours": null,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-grafica-editoria-industria-2022",
+              "title": "CCNL Grafica ed Editoria — Industria (AIEG) 2022",
+              "kind": "tabella_retributiva",
+              "url": "https://www.lexplain.it/tabelle-retributive-grafici-editoriali-industria-2024-2026/"
+            },
+            "section": "Art. orario — divisore mensile standard"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-09-08T00:00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-05-01"
+          }
+        },
+        "unpaid_day": [
+          {
+            "method": "hours",
+            "divisor": 156,
+            "required_role": "night_shift",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
+                  "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                  "kind": "altro",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "88",
+                "section": "Part III, Art. 3",
+                "quote": "e per l’orario collegato al turno notturno per 156 (centocinquantasei)."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T08:40:20+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
+              },
+              "transformation": "Our reading: when the missed clerical day is tied to the night shift, deduct each scheduled hour at monthly pay divided by 156.",
+              "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+            }
+          },
+          {
+            "method": "hours",
+            "divisor": 170,
+            "excluded_roles": [
+              "night_shift"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
+                  "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                  "kind": "altro",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "88",
+                "section": "Part III, Art. 3",
+                "quote": "Per il computo della retribuzione normale oraria si dividerà la retribuzione mensile per 170 (centosettanta), e per l’orario collegato al turno notturno per 156 (centocinquantasei)."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T08:40:20+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
+              },
+              "transformation": "Our reading: deduct missed clerical hours at 170 when they are not tied to a night shift. Do not select this clause when the role is not stated.",
+              "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+            }
+          }
+        ]
+      }
+    }
   }
 }

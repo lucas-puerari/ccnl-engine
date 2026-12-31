@@ -72,20 +72,21 @@ def on_injury_base(rules: InjuryRules, pay: MonthPay | None) -> InjuryRules:
         pay in the monthly pay, for a ``normal_pay`` rule, or to that of the
         elements it does not leave out, after its ``excluded_after_days``.
     """
-    if pay is None or not (rules.normal_pay or rules.excluded):
+    if pay is None or not (rules.normal_pay or rules.excluded or rules.base_pay_only):
         return rules
-    share = (
-        normal_share(pay.chain)
-        if rules.normal_pay
-        else share_without(pay.chain, rules.excluded)
-    )
+    if rules.base_pay_only:
+        share = pay.chain.base / pay.monthly if pay.monthly else Decimal(1)
+    elif rules.normal_pay:
+        share = normal_share(pay.chain)
+    else:
+        share = share_without(pay.chain, rules.excluded)
     if rules.excluded_after_days:
         bands = _lowered_after(
             rules.integration_bands, share, rules.excluded_after_days
         )
         return rules.model_copy(update={"integration_bands": bands})
     carenza = rules.carenza_rate
-    if rules.excluded and carenza is not None:
+    if (rules.excluded or rules.base_pay_only) and carenza is not None:
         carenza *= share
     return rules.model_copy(
         update={

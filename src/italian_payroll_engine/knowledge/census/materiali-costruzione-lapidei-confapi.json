@@ -1646,11 +1646,13 @@
         "section": "Art. 28"
       },
       "discriminant": "pieceworkers",
-      "rule": "ccnl/materiali-costruzione-lapidei-confapi:thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.piecework.guarantees",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use last two fortnights/four weeks of piecework earnings."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[materiali-costruzione-lapidei-confapi]"
+      ],
+      "remediation": "Declare the hourly profit and eligible hours based on the last two fortnights or four weeks for Christmas pay. Separately allocate months worked at piece rate and time rate for mixed years. No national floor located."
     },
     {
       "id": "thirteenth_month_sickness_injury_accrual",

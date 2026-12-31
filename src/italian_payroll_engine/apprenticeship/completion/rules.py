@@ -78,8 +78,9 @@ def training_end(
 
     Returns:
         The stated end, also on a track of no set length (Commercio art. 53:
-        the caller knows the end of the plan), or the end of the training
-        months from the hire moved by the qualifying suspensions; ``None``
+        the caller knows the end of the plan) or when only the qualified
+        worker's cap is modelled and no track is named. Otherwise the end
+        follows the hire, duration and qualifying suspensions; ``None``
         while the months are within the training and no end is stated, or
         when no single track covers the level.
 
@@ -88,6 +89,8 @@ def training_end(
             unknown, or the contract is older than the tracks and names none.
     """
     require_cohort(ccnl, level, apprentice, hired_on)
+    if _can_use_declared_completion(ccnl, apprentice):
+        return apprentice.training_ends_on
     tracks = [
         t
         for t in ccnl.apprenticeship
@@ -137,6 +140,19 @@ def training_end(
     end = _add_months(hired_on, track.training_months) - timedelta(days=1)
     end += timedelta(days=_extension(track, apprentice.suspension_days or ()))
     return None if below_term and end.replace(day=1) != competence else end
+
+
+def _can_use_declared_completion(ccnl: CCNL, apprentice: Apprentice) -> bool:
+    """Check whether only the qualified pay rule is modelled.
+
+    Returns:
+        Whether a dated completion can be used without a training track.
+    """
+    return (
+        not ccnl.apprenticeship
+        and ccnl.parameters.net_cap_after_training
+        and apprentice.track is None
+    )
 
 
 def _extension(

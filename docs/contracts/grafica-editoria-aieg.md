@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 19 dicembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 22 su 167 |
-| **Ultimo controllo** | 23 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -292,12 +292,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Allegato 9 art. 23 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 44 | calcolata, lettura da confermare |
 
-??? note "Altro: 3 clausole, 0 calcolate"
+??? note "Altro: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro a domicilio | Art. 47 c | non ancora calcolata |
-    | Lavoro a domicilio | Art. 47 d | non ancora calcolata |
-    | Lavoro a domicilio | Art. 47 e | non ancora calcolata |
+    | Lavoro a domicilio | Art. 47 c | calcolata, lettura da confermare |
+    | Lavoro a domicilio | Art. 47 d | calcolata, lettura da confermare |
+    | Lavoro a domicilio | Art. 47 e | calcolata, lettura da confermare |
 
 ## Per saperne di più
 

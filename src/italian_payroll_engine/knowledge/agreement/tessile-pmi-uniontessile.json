@@ -1670,7 +1670,31 @@
           "verification_status": "unverified"
         }
       }
-    }
+    },
+    "apprentice_net_cap": {
+      "status": "derived",
+      "location": {
+        "source_document": {
+          "document_id": "uniontessile-renewal-2016",
+          "title": "Uniontessile Confapi renewal of 13 October 2016",
+          "kind": "associazione",
+          "url": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/161013_UNIONTESSILE%20RINNOVO%20CCNL%202016-2019.pdf",
+          "published_on": "2016-10-13",
+          "sha256": "101ccadce96a68de76e099ff6e54f1d9772ed75e3e804cd98a531fa25ee2742c"
+        },
+        "page": "6",
+        "section": "Art. 31, Apprenticeship",
+        "quote": "e di analoga anzianità aziendale; la stessa regola vale per il lavoratore ex apprendista che continui a godere del più favorevole regime contributivo per un periodo successivo alla qualificazione."
+      },
+      "transformation": "Compare with the qualified worker at the same final level and company seniority while lower contributions last. Only independently dated completion is supported; training pay progression remains unmodelled.",
+      "extraction": {
+        "method": "ai",
+        "model": "gpt-6.2-sol",
+        "extraction_timestamp": "2026-12-31T12:00:00Z",
+        "verification_status": "unverified"
+      }
+    },
+    "net_cap_after_training": true
   },
   "apprenticeship": [],
   "levels": [
@@ -8325,7 +8349,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
-    "source_hash": "94b71ac91a1364cec347fbe5c0804fa7c48651195c8e5a7d3260412030d1fc12"
+    "source_hash": "8be3a34d03687565998217e6289713d23959ba624980b3bf53269196144c9204"
   },
   "work_rules": {
     "sunday_holidays": {

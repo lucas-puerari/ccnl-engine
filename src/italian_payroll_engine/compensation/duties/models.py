@@ -8,7 +8,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
-__all__ = ["HigherDutiesPay", "ReplacementRetention", "SplitPassage"]
+__all__ = ["HigherDutiesPay", "PassageTerm", "ReplacementRetention", "SplitPassage"]
 
 
 class ReplacementRetention(BaseModel):
@@ -35,6 +35,16 @@ class SplitPassage(BaseModel):
     within_months: int = Field(ge=2)
 
 
+class PassageTerm(BaseModel):
+    """Qualifying time, continuous or accumulated within a calendar window."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    months: int = Field(ge=1)
+    extra_days: int = Field(default=0, ge=0, le=30)
+    within_months: int = Field(ge=2)
+
+
 class HigherDutiesPay(BaseModel):
     """The difference between the pay of the worker and the higher minimum.
 
@@ -52,7 +62,12 @@ class HigherDutiesPay(BaseModel):
             to the worker's entire own pay, without subtracting seniority.
         passage_months: Months in a row after which the worker acquires the
             level.
-        split_passage: The same for periods added up.
+        split_passage: The same for periods added up under the ordinary rule.
+        minimum_allowances: Fixed allowance codes included in the higher minimum.
+        replacement_wait_days: Unpaid calendar days at the start of a protected
+            replacement, for the premium only.
+        excluded_roles: Roles that a special section of the agreement covers instead.
+        passage_terms: Exact thresholds by destination, with a default term.
         provenance: Source of the clause.
     """
 
@@ -60,6 +75,10 @@ class HigherDutiesPay(BaseModel):
 
     left_out: tuple[str, ...] = ()
     difference_between_minimums: bool = False
-    passage_months: int = Field(ge=1)
-    split_passage: SplitPassage
+    passage_months: int | None = Field(default=None, ge=1)
+    split_passage: SplitPassage | None = None
+    minimum_allowances: frozenset[str] = frozenset()
+    replacement_wait_days: int = Field(default=0, ge=0)
+    excluded_roles: frozenset[str] = frozenset()
+    passage_terms: dict[str, PassageTerm] = Field(default_factory=dict)
     provenance: RuleProvenance

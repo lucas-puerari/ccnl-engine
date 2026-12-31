@@ -126,6 +126,25 @@ def test_the_days_of_a_serious_illness_go_together(
         )
 
 
+def test_certified_days_can_stay_in_the_pay_count() -> None:
+    """The option protects a therapy day without removing it from the pay count."""
+    assert _OTHER is not None
+    only_comporto = _OTHER.model_copy(update={"therapy_comporto_only": True})
+    day = date(2026, 3, 6)
+    episodes = (_episode(day, day, therapy=(day,)),)
+    assert excluded_days(episodes, day, day, hospital=False, other=only_comporto) == 1
+    assert (
+        excluded_days(
+            episodes, day, day, hospital=False, other=only_comporto, for_pay=True
+        )
+        == 0
+    )
+    assert (
+        excluded_days(episodes, day, day, hospital=False, other=_OTHER, for_pay=True)
+        == 1
+    )
+
+
 def test_a_therapy_day_in_full_needs_the_clause_and_the_day() -> None:
     """Only a stated day of a CCNL that pays it whole."""
     assert _OTHER is not None

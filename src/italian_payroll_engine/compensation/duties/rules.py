@@ -39,11 +39,13 @@ if TYPE_CHECKING:
     from italian_payroll_engine.compensation.change.rules import MonthChange
     from italian_payroll_engine.compensation.duties.models import HigherDutiesPay
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.compensation.models import Level
     from italian_payroll_engine.employment.duties.inputs import HigherDuties
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 __all__ = [
     "HIGHER_DUTIES",
+    "clause_in_scope",
     "clause_of",
     "duties_on",
     "duties_rules",
@@ -109,6 +111,26 @@ def clause_of(ccnl: CCNL) -> HigherDutiesPay | None:
     return None if ccnl.work_rules is None else ccnl.work_rules.higher_duties
 
 
+def clause_in_scope(clause: HigherDutiesPay, request: PeriodCalculationRequest) -> bool:
+    """Check that the worker is in the scope stated for the clause.
+
+    Returns:
+        Whether no special section covers the declared roles instead.
+    """
+    return clause.excluded_roles.isdisjoint(request.roles or ())
+
+
+def _paid_from(clause: HigherDutiesPay | None, duty: HigherDuties) -> date:
+    """Find the first day that can earn a duty premium.
+
+    Returns:
+        The start of the assignment or the day after a replacement wait.
+    """
+    if clause is None or duty.replaces_absent is not True:
+        return duty.started_on
+    return duty.started_on + timedelta(days=clause.replacement_wait_days)
+
+
 def _touched(request: PeriodCalculationRequest) -> bool:
     first, last = _span(request)
     return any(
@@ -169,13 +191,11 @@ def _with_segments(
     if kind not in _PAYING or not _touched(request):
         return request
     first, last = _span(request)
+    clause = clause_of(ccnl)
     days = {
         day
         for d in request.higher_duties
-        for day in (
-            d.started_on,
-            None if d.ended_on is None else d.ended_on + timedelta(days=1),
-        )
+        for day in _duty_boundaries(d, clause)
         if day is not None and first < day <= last
     }
     segments = request.month_segments or _own_segments(request, ccnl, kind)
@@ -188,6 +208,23 @@ def _with_segments(
     if len(ordered) == 1:
         return request
     return replace(request, month_segments=tuple(ordered))
+
+
+def _duty_boundaries(
+    duty: HigherDuties, clause: HigherDutiesPay | None
+) -> tuple[date | None, ...]:
+    """Find the points where assignment or premium eligibility changes.
+
+    Returns:
+        Assignment start, first paid date if reached, and day after its end.
+    """
+    end = duty.ended_on
+    paid = _paid_from(clause, duty)
+    return (
+        duty.started_on,
+        paid if end is None or paid <= end else None,
+        None if end is None else end + timedelta(days=1),
+    )
 
 
 def split_month(
@@ -259,14 +296,16 @@ def with_duties(
         )
     if isinstance(request.contract_type, Apprentice):
         _reject("an apprentice is paid by the level of the training")
-    minimum = _higher_minimum(duties, request, ccnl)
+    minimum = _eligible_minimum(duties, request, ccnl, clause, day)
+    if minimum is None:
+        return chain
     if part_time:
         minimum = money(
             minimum * hourly_ratio(request.weekly_hours, request.full_time_weekly_hours)
         )
     if clause.difference_between_minimums:
         own = next(level for level in ccnl.levels if level.code == request.level_code)
-        paid = own.base_salary.value_at(day)
+        paid = _minimum_with_allowances(own, day, clause.minimum_allowances)
         if part_time:
             paid = money(
                 paid
@@ -360,8 +399,29 @@ def _retained_difference(
     return replace(chain, allowances=(*chain.allowances, (line, difference)))
 
 
+def _eligible_minimum(
+    duties: HigherDuties,
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    clause: HigherDutiesPay,
+    day: date,
+) -> Decimal | None:
+    """Check eligibility before comparing pay, including replacement waiting.
+
+    Returns:
+        The higher minimum or ``None`` for an unpaid waiting day.
+    """
+    if not clause_in_scope(clause, request):
+        _reject("a special section of the agreement covers this worker")
+    minimum = _higher_minimum(duties, request, ccnl, clause.minimum_allowances)
+    return None if day < _paid_from(clause, duties) else minimum
+
+
 def _higher_minimum(
-    duties: HigherDuties, request: PeriodCalculationRequest, ccnl: CCNL
+    duties: HigherDuties,
+    request: PeriodCalculationRequest,
+    ccnl: CCNL,
+    minimum_allowances: frozenset[str],
 ) -> Decimal:
     """Return the monthly minimum of the level of the duties, at full time.
 
@@ -382,7 +442,19 @@ def _higher_minimum(
             f"level {duties.level_code} is not above level {request.level_code} of "
             "the contract; end the period where a promotion reaches the level"
         )
-    return minimum
+    return _minimum_with_allowances(higher, day, minimum_allowances)
+
+
+def _minimum_with_allowances(level: Level, day: date, codes: frozenset[str]) -> Decimal:
+    """Add the elements that the agreement includes in contractual minima.
+
+    Returns:
+        Tabular pay and the specified fixed allowances at the level.
+    """
+    return level.base_salary.value_at(day) + sum(
+        (a.monthly.value_at(day) for a in level.fixed_allowances if a.code in codes),
+        _ZERO,
+    )
 
 
 def _line(amount: Decimal, duties: HigherDuties, clause: HigherDutiesPay) -> Allowance:

@@ -2032,6 +2032,17 @@
       "requirement_ids": [
         "workplace_injury_inail_advance_60_percent"
       ]
+    },
+    {
+      "id": "sickness",
+      "variant": "certified_therapy_days",
+      "clause": "Art. 41",
+      "text": 0,
+      "page": 59,
+      "quote": "In tali giornate il dipendente ha diritto all'intero trattamento economico",
+      "requirement_ids": [
+        "sickness_certified_therapy_days"
+      ]
     }
   ],
   "exclusions": [

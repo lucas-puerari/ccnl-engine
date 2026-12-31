@@ -10,7 +10,7 @@
 | **Lavoratori** | 8.038 |
 | **Versione delle regole** | `2025.1` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 19 su 75 |
+| **Clausole con risposta** | 19 su 76 |
 
 [← Scheda del contratto](../cinema-audiovisivi-industria.md)
 

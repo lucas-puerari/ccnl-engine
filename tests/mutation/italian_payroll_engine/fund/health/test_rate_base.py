@@ -11,7 +11,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.fund.health.rules import fund_rate_base
+from italian_payroll_engine.fund.health.rules import _fund_minimum, fund_rate_base
 from italian_payroll_engine.run.models import RunKind
 
 if TYPE_CHECKING:
@@ -97,6 +97,42 @@ def test_the_floor_reads_the_full_time_hourly_elements() -> None:
         cast("RunContext", ctx), _fund("edilizia-ance", "sanedil"), ratei=True
     )
     assert base == Decimal("1823.74") / 173 * 120
+
+
+@pytest.mark.parametrize(
+    ("day", "expected"),
+    [(date(2027, 12, 31), "1014.175"), (date(2028, 1, 1), "819.23")],
+)
+def test_frozen_minimum_keeps_paid_fraction_and_current_allowances(
+    day: date, expected: str
+) -> None:
+    """Half of level 3's minimum, with half the current contingenza."""
+    ccnl = load_ccnl("edilizia-cooperative-ancpl")
+    fund = _fund(ccnl.meta.ccnl_id, "fondo_incentivo_occupazione")
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(
+                level=next(level for level in ccnl.levels if level.code == "3"),
+                tctx=SimpleNamespace(competence=day),
+            ),
+            chain=_chain("754.405", "259.77"),
+            proration=SimpleNamespace(hourly=None),
+        ),
+    )
+    # Current minimum 1508.81, frozen 1118.92, both on half the paid hours.
+    assert _fund_minimum(ctx, fund, ctx.chain.base) == Decimal(expected) - Decimal(
+        "259.77"
+    )
+    assert fund_rate_base(ctx, fund, ratei=True) == Decimal(expected)
+
+
+def test_frozen_minimum_without_a_current_minimum() -> None:
+    """A zero reference denominator leaves the paid amount unchanged."""
+    fund = _fund("edilizia-cooperative-ancpl", "fondo_incentivo_occupazione")
+    frozen = fund.frozen_minimum
+    assert frozen is not None
+    assert frozen.paid_amount(date(2028, 1, 1), "3", Decimal(0), Decimal(9)) == 9
 
 
 def _whole_month(kind: RunKind, months: int) -> RunContext:

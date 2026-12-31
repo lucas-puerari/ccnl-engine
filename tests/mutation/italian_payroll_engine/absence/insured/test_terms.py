@@ -83,9 +83,10 @@ def _page(terms: InsuredTerms) -> tuple[str | None, str | None]:
         ("impianti-sportivi-sport", "IV", ("84-85", "84-85")),
         ("laterizi-industria-f021", "A", ("10", "25, 49-50")),
         ("concia-unic", "D2", ("76-77", "76-77")),
-        ("attivita-minerarie-assorisorse", "4", (None, None)),
+        ("attivita-minerarie-assorisorse", "4", ("42", "42")),
+        ("sistemazioni-idraulico-forestali-operai", "O4", (None, None)),
     ],
-    ids=["both", "injury_only", "laterizi_both", "concia_injury", "none"],
+    ids=["both", "injury_only", "laterizi_both", "concia_injury", "mining", "none"],
 )
 def test_each_capability_cites_its_own_clause(
     ccnl: str, level: str, pages: tuple[str | None, str | None]

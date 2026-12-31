@@ -6603,7 +6603,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2025/08/06/tabelle-retributive-ccnl-energia-e-petrolio/",
-    "source_hash": "4d21bd973d0f959e2db360adddf422cf3350b1dd195f4bed44933bf186f5159f",
+    "source_hash": "bdfcee8b375c785586908686ea420f87a4e3647c871427979b4a842b85e5603a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7616,6 +7616,41 @@
     "absence_rules": {
       "daily_divisor_method": "by_26",
       "daily_hours": null,
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 21,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "energia-petrolio-confindustria-quota-cnel-definitivo",
+                "title": "energia-petrolio-confindustria: cnel-definitivo.txt",
+                "kind": "altro",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+                "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+              },
+              "page": "94",
+              "section": "Art. 33",
+              "quote": "La quota oraria è determinata dividendo la retribuzione globale mensile per 174,5. La quota giornaliera è determinata dividendo la retribuzione stessa per 21, ove non diversamente indicato."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "The independent fixed-days rule uses 21. The existing 26 comparator is not sourced to Art. 33 and is not the proposed full-day deduction. The IPCA EDR is paid regardless of absence except when no pay is due for the entire month (Art. 34, p. 95).",
+            "note": "Local text: notice/cnel-definitivo.txt. Text SHA-256: c03746ca2f87d2f376530be56d99e6f08600fccd50f404e954eaf0be911d7ea2."
+          },
+          "base_excluded": [
+            "EDR_IPCA"
+          ]
+        }
+      ],
       "provenance": {
         "status": "derived",
         "location": {
@@ -9039,6 +9074,27 @@
         "findings": [
           "The TFR counted the E.D.R. IPCA: art. 34 gives it no effect on other institutes, \"ivi compreso il trattamento di fine rapporto\", and the closed list of art. 51 leaves it out. At level 4-1 it is 51.00 a month."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239758",
+            "sha256": "129ad0c91a836a05cdcdbcb8a8f1d4a7a920521459adc98f6995bab0c4af12de"
+          }
+        ],
+        "findings": [
+          "art. 33: monthly pay divided by 21 for the day; art. 34 keeps the IPCA element whole unless the whole month is unpaid."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

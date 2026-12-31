@@ -68,6 +68,9 @@ class WorkInjuryEvent:
             topped up for earlier injuries, read for a fixed-term worker it tops
             up for some days a year (art. 62: 45); ``None`` when not stated.
 
+        prior_average_net_monthly_pay: Average eligible monthly pay before
+            the injury, net of employee contributions, for a CCNL that
+            measures its top-up on that period. Omit for current ordinary pay.
         serious_illness_kind: Certified diagnosis for a contractual comporto
             extension. This does not change the INAIL indemnity.
 
@@ -85,12 +88,14 @@ class WorkInjuryEvent:
     contractual_wage_by_year: dict[int, Decimal] | None = None
     top_up_days_in_year: int | None = None
     serious_illness_kind: SeriousIllnessKind | None = None
+    prior_average_net_monthly_pay: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in (
             "inail_extra_months_pay",
             "inail_ferie_pay",
             "unjustified_absence_hours_before",
+            "prior_average_net_monthly_pay",
         ):
             path, value = f"WorkInjuryEvent.{name}", getattr(self, name)
             require_decimal(value, path, feature=_INJURY, minimum=_ZERO, optional=True)

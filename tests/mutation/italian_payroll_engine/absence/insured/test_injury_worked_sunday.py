@@ -43,7 +43,7 @@ _HIRED = date(2025, 1, 1)
         ("turismo-federalberghi", "4", Weekday.SUNDAY, ["19.21"]),
         ("turismo-federalberghi", "4", Weekday.MONDAY, ["38.43"]),
         ("laterizi-industria-f021", "C", Weekday.MONDAY, ["67.26"]),
-        ("attivita-minerarie-assorisorse", "4", Weekday.MONDAY, []),
+        ("sistemazioni-idraulico-forestali-operai", "O4", Weekday.MONDAY, []),
     ],
     ids=["rest-on-sunday", "rest-on-monday", "laterizi-net", "no-injury-clause"],
 )

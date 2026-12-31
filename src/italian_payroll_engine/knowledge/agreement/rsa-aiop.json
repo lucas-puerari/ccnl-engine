@@ -5282,7 +5282,7 @@
     "effective_from": "2012-04-01",
     "effective_until": null,
     "source": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf",
-    "source_hash": "c34543f7c1c6580829d3907567b7a6448a81d114aa6a17e56a383516a22386fb",
+    "source_hash": "e0dfaa3f9c56f10e41a6028965328ad7ecff8f12f693fb53613b62139d7884e2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5840,22 +5840,30 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-rsa-aiop-2012",
-            "title": "CCNL RSA – AIOP 2012",
-            "kind": "tabella_retributiva",
-            "url": "https://acopnazionale.it/wp-content/uploads/2022/03/ccnl-rsa-aiop-2012.pdf"
+            "document_id": "rsa-aiop-quota-2026",
+            "title": "rsa-aiop: 2026.txt",
+            "kind": "altro",
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
           },
-          "section": "Art. orario di lavoro"
+          "page": "37",
+          "section": "Arts. 54 and 56",
+          "quote": "La paga di una giornata lavorativa è determinata sulla base di 1/26 delle sotto elencate competenz e della retribuzione: - retribuzione come da relativa posizione."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2012-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "The article expressly applies the daily divisor of 26 and the hourly divisor of 165 to unpaid absence, using the pay of the relevant position. Art. 54 excludes the collective superminimum from daily and hourly pay.",
+        "note": "Local text: renewal-2026/2026.txt. Text SHA-256: 95030c1ddeccfc3806544025c8d123ad50e7d9a5cbe273675d0d5f19818ccbb3."
       }
     },
     "leave_rules": {
@@ -6895,6 +6903,27 @@
         "findings": [
           "The INAIL daily base of a run that states no week took 40 hours over the divisor of a shorter week: 38 hours."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.aiop.it/Portals/0/documenti/CCNL/CCNL_SS_AIOP_UGL_FIALS.pdf",
+            "sha256": "67225dad1b0773f9d9dabe7fb8ac2bd7409084834682342c397a6bc6a28efbd9"
+          }
+        ],
+        "findings": [
+          "art. 56: one twenty-sixth for a day and one hundred and sixty-fifth for an hour, also for unpaid absences."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }
