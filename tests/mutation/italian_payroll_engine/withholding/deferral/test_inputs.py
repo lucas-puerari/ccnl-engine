@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -39,8 +40,9 @@ class TestRequest:
 
     def test_rejects_a_value_that_is_not_a_date(self) -> None:
         """The signature date is a date."""
-        with pytest.raises(InvalidInputError, match="signed_on"):
+        with pytest.raises(InvalidInputError, match="signed_on") as error:
             ShortfallDeferralRequest(signed_on="2026-12-10")  # type: ignore[arg-type]
+        assert error.value.feature == "shortfall_deferral"
 
     @pytest.mark.parametrize(
         "signed_on", [date(2026, 1, 1), date(2026, 12, 31), date(2027, 2, 28)]
@@ -58,8 +60,11 @@ class TestRequest:
     @pytest.mark.parametrize("signed_on", [date(2025, 12, 31), date(2027, 3, 1)])
     def test_rejects_a_date_outside_the_window(self, signed_on: date) -> None:
         """Before N or after the deadline of the conguaglio."""
-        with pytest.raises(InvalidInputError, match=r"art\. 23 c\. 3 DPR 600/1973"):
+        with pytest.raises(
+            InvalidInputError, match=r"art\. 23 c\. 3 DPR 600/1973"
+        ) as error:
             ShortfallDeferralRequest(signed_on).check_for(2026)
+        assert error.value.feature == "shortfall_deferral"
 
     def test_rejection_from_2027_cites_the_testo_unico(self) -> None:
         """From 2027 the rule is art. 33 c. 4 D.Lgs. 33/2025 (art. 243 c. 1)."""
@@ -77,16 +82,32 @@ class TestDeferredShortfall:
 
     def test_rejects_a_tax_year_before_2020(self) -> None:
         """The engine models no tax year before 2020."""
-        with pytest.raises(InvalidInputError, match="tax_year"):
+        with pytest.raises(InvalidInputError, match="tax_year") as error:
             _deferred(tax_year=2019)
+        assert error.value.feature == "shortfall_deferral"
 
     @pytest.mark.parametrize(
         "start", [date(2024, 12, 1), date(2026, 3, 1), date(2027, 1, 1)]
     )
     def test_rejects_a_start_outside_the_conguaglio(self, start: date) -> None:
         """The conguaglio of 2025 is in 2025 or January-February 2026."""
-        with pytest.raises(InvalidInputError, match="deferred_from"):
+        with pytest.raises(InvalidInputError, match="deferred_from") as error:
             DeferredShortfall(2025, date(2025, 12, 10), start, Decimal(1))
+        assert error.value.feature == "shortfall_deferral"
+
+    @pytest.mark.parametrize("field", ["signed_on", "deferred_from"])
+    def test_deferral_rejects_non_date_fields(self, field: str) -> None:
+        """The request and start must be dates, not serialized ISO strings."""
+        values: dict[str, Any] = {
+            "tax_year": 2025,
+            "signed_on": date(2025, 12, 10),
+            "deferred_from": _DECEMBER,
+            "irpef": Decimal(300),
+        }
+        values[field] = "2025-12-10"
+        with pytest.raises(InvalidInputError) as error:
+            DeferredShortfall(**values)
+        assert error.value.feature == "shortfall_deferral"
 
     def test_accepts_a_conguaglio_of_february(self) -> None:
         """A conguaglio made on the February pay of N+1 is in time."""
@@ -98,8 +119,9 @@ class TestDeferredShortfall:
     @pytest.mark.parametrize("irpef", ["0", "-1", "Infinity"])
     def test_rejects_an_amount_that_is_not_positive(self, irpef: str) -> None:
         """Only a positive finite amount is deferred."""
-        with pytest.raises(InvalidInputError, match="irpef"):
+        with pytest.raises(InvalidInputError, match="irpef") as error:
             _deferred(irpef)
+        assert error.value.feature == "shortfall_deferral"
 
     def test_months_and_window(self) -> None:
         """December 2025 to March 2026 is 3 months; the window is 2026."""
