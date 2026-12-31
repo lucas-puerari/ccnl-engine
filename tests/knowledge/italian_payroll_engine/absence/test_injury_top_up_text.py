@@ -152,6 +152,7 @@ def test_chimica() -> None:
     assert _injury(_CHIMICA) == ("244.00", "302.10", "104.57", "no")
 
 
+@pytest.mark.census("panificazione-artigianato-confartigianato")
 def test_panificazione_artigianato() -> None:
     """1,883.17 / 26 = 72.430: 3 days 217.29; 5 days 362.15 less the INAIL net.
 

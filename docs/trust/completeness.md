@@ -61,7 +61,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 21/174 | 153 requisiti, 153 esame | 0 | 3 |
 | [acconciatura-estetica-confartigianato](../contracts/register/acconciatura-estetica-confartigianato.md#prove) | ai_verified | 88/88 | 0 | 0 | 3 |
 | [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 11/524 | 513 requisiti, 513 esame | 0 | 3 |
-| [panificazione-artigianato-confartigianato](../contracts/register/panificazione-artigianato-confartigianato.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
+| [panificazione-artigianato-confartigianato](../contracts/register/panificazione-artigianato-confartigianato.md#prove) | draft | 6/9 | 3 requisiti, 4 esame | 0 | 3 |
 | [legno-arredamento-federlegno](../contracts/register/legno-arredamento-federlegno.md#prove) | draft | 33/267 | 234 requisiti, 293 esame | 0 | 4 |
 | [autoferrotranvieri-internavigatori](../contracts/register/autoferrotranvieri-internavigatori.md#prove) | draft | 20/167 | 147 requisiti, 148 esame, 1 funzioni | 0 | 3 |
 | [poste-italiane-k700](../contracts/register/poste-italiane-k700.md#prove) | draft | 7/156 | 149 requisiti, 149 esame | 0 | 3 |

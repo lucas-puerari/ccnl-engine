@@ -54,7 +54,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | 132.714 | novembre&nbsp;2025 | 21 su 174 | 📝&nbsp;Bozza |
 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | 129.883 | maggio&nbsp;2024 | 88 su 88 | 🤖&nbsp;AI |
 | [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | 123.298 | dicembre&nbsp;2025 | 11 su 524 | 📝&nbsp;Bozza |
-| [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | 116.360 | giugno&nbsp;2024 | da leggere | 📝&nbsp;Bozza |
+| [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | 116.360 | giugno&nbsp;2024 | 6 su 9 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | 112.376 | settembre&nbsp;2026 | 33 su 267 | 📝&nbsp;Bozza |
 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | 111.699 | dicembre&nbsp;2024 | 20 su 167 | 📝&nbsp;Bozza |
 | [CCNL Poste Italiane S.p.A. (personale non dirigente)](poste-italiane-k700.md) | 109.180 | luglio&nbsp;2024 | 7 su 156 | 📝&nbsp;Bozza |

@@ -10,7 +10,7 @@
 | **Lavoratori** | 116.360 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | da leggere |
+| **Clausole con risposta** | 6 su 9 |
 
 [← Scheda del contratto](../panificazione-artigianato-confartigianato.md)
 
@@ -45,7 +45,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 11 verified / 51 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 12 verified / 50 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -242,7 +242,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 ## Prove { #prove }
 
 - [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/panificazione-artigianato-confartigianato.json): requisiti, regole, limiti e casi di prova.
-- Esame del testo: assente: testo esaminato, clausole ed esclusioni.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/panificazione-artigianato-confartigianato.json): testo esaminato, clausole ed esclusioni.
 
 ### Confronti { #confronti }
 
