@@ -14,6 +14,7 @@ from italian_payroll_engine.absence.weekly.rules import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.week.assumed.policies import assumed_week_issue
 
 
@@ -55,6 +56,25 @@ def test_weekly_divisor_needs_option_and_hours() -> None:
         assert weekly_divisor(altered, enabled, day, "5", None, None) is None
 
 
+def test_a_level_week_overrides_the_general_week() -> None:
+    """The level works 40 hours, so 167 times 6/40 gives 25.05 days."""
+    ccnl = load_ccnl("gas-acqua-utilitalia")
+    work = present(ccnl.work_rules)
+    supplements = present(work.time_supplements)
+    normal = present(supplements.normal_week).model_copy(
+        update={"level_hours": {"5": Decimal(40)}}
+    )
+    work = work.model_copy(
+        update={
+            "time_supplements": supplements.model_copy(update={"normal_week": normal})
+        }
+    )
+    scoped = ccnl.model_copy(update={"work_rules": work})
+    assert weekly_divisor(
+        scoped, work.absence_rules, date(2026, 1, 1), "5", None, None
+    ) == (DailyDivisorMethod.BY_26, Decimal("25.05"))
+
+
 def test_assumed_week_notice() -> None:
     """An assumed week warns without blocking the absence payment."""
     quota = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))
@@ -63,7 +83,8 @@ def test_assumed_week_notice() -> None:
     assumed = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26), week_assumed=True)
     (issue,) = quota_week_issues(assumed, "sickness")
     assert issue.code == "sickness_week_days_assumed"
-    assert not issue.blocks
+    assert issue.capability == "sickness"
+    assert issue.blocks is False
     notice = assumed_week_issue(
         "termination_notice",
         "notice_week_days_assumed",

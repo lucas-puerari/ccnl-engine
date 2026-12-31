@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_UP, Decimal, localcontext
 from typing import TYPE_CHECKING
 
 import pytest
@@ -163,8 +163,13 @@ def test_month_hours_must_be_stated() -> None:
     assert day_units(_EVENT, terms, clause, _BASE) == Unstated(
         "AbsenceEvent.contract_month_hours", "contractual month hours are unknown"
     )
-    with pytest.raises(InvalidInputError, match="contractual month hours are unknown"):
+    with pytest.raises(InvalidInputError) as rejected:
         resolve_absence(_EVENT, terms)
+    assert (rejected.value.field, rejected.value.feature) == (
+        "AbsenceEvent.contract_month_hours",
+        "absence",
+    )
+    assert "AbsenceEvent.hourly_rate" in (rejected.value.remediation or "")
     irregular = replace(_EVENT, contract_month_hours=Decimal(152))
     assert day_units(irregular, terms, clause, _BASE) == (
         Decimal(8),
@@ -177,37 +182,46 @@ def test_week_facts_must_be_stated() -> None:
     """Neither the days nor the hours of the week are supplied by a default."""
     clause = _clause(UnpaidDayMethod.WEEK_HOURS, 167)
     terms = _terms(clause)
-    assert isinstance(
-        day_units(_EVENT, replace(terms, full_time_week_days=None), clause, _BASE),
-        Unstated,
-    )
-    assert isinstance(
-        day_units(_EVENT, replace(terms, full_time_weekly_hours=None), clause, _BASE),
-        Unstated,
-    )
+    for field, adjusted in (
+        ("full_time_week_days", replace(terms, full_time_week_days=None)),
+        ("full_time_weekly_hours", replace(terms, full_time_weekly_hours=None)),
+    ):
+        missing = day_units(_EVENT, adjusted, clause, _BASE)
+        assert isinstance(missing, Unstated)
+        assert missing.field == f"Employment.{field}"
     six_days = replace(terms, full_time_week_days=6)
     quota = resolve_absence(_EVENT, six_days)
     assert quota.amount == Decimal("79.84")
 
 
-def test_annual_pay_uses_listed_earnings_and_six_days() -> None:
-    """A 26th of EUR 26,000 / 12 at 90.66% is EUR 75.55, not EUR 76.92."""
+@pytest.mark.parametrize(
+    ("week_days", "divisor", "amount"), [(5, "21.5", "91.36"), (6, "26", "75.55")]
+)
+def test_annual_pay_uses_listed_earnings_and_completed_half_days(
+    week_days: int, divisor: str, amount: str
+) -> None:
+    """Annual EUR 26,000 at 90.66%, divided by 12 and 21.5 or 26 days."""
     clause = _clause(UnpaidDayMethod.ANNUAL_WEEK_DAYS).model_copy(
         update={"multiplier": Decimal("0.9066")}
     )
-    terms = replace(_terms(clause), full_time_week_days=6)
-    assert isinstance(day_units(_EVENT, terms, clause, _BASE), Unstated)
+    terms = replace(_terms(clause), full_time_week_days=week_days)
+    missing = day_units(_EVENT, terms, clause, _BASE)
+    assert isinstance(missing, Unstated)
+    assert missing.field == "AbsenceEvent.listed_annual_pay"
     event = replace(_EVENT, listed_annual_pay=Decimal(26000))
-    quota = resolve_absence(event, terms)
-    assert (quota.divisor, quota.amount) == (Decimal(26), Decimal("75.55"))
+    with localcontext(rounding=ROUND_UP):
+        quota = resolve_absence(event, terms)
+    assert (quota.divisor, quota.amount) == (Decimal(divisor), Decimal(amount))
 
 
 def test_fixed_day_cannot_price_vertical_part_time() -> None:
     """The contractual daily fraction is not that of a vertical part timer."""
     clause = _clause(UnpaidDayMethod.FIXED_DAYS, 25)
     terms = replace(_terms(clause), part_time=True, vertical=True, month_chain=_CHAIN)
-    with pytest.raises(MissingRuleError, match="vertical part time"):
+    with pytest.raises(MissingRuleError, match="vertical part time") as rejected:
         resolve_absence(_EVENT, terms)
+    assert (rejected.value.as_of, rejected.value.feature) == (_DAY, "absence")
+    assert "no_pay_due=True" in (rejected.value.remediation or "")
 
 
 @pytest.mark.parametrize("excluded", [None, ()])
@@ -229,11 +243,53 @@ def test_whole_day_has_independent_rule_and_source(
     assert decision.source == clause.provenance.location
     assert decision.inputs["unpaid_day_pay"] == _BASE
     assert decision.inputs["unpaid_day_multiplier"] == Decimal(1)
+    assert decision.inputs["unpaid_day_method"] == "hours"
+    assert decision.inputs["daily_divisor_method"] == "by_hourly"
     base_rule = decision.inputs["hourly_base_rule"]
     assert base_rule == terms.rule_of(
         "work_rules.time_supplements.hourly_base_method"
         if excluded is None
         else "work_rules.absence_rules.unpaid_day.base_excluded"
+    )
+
+
+@pytest.mark.parametrize(
+    ("method", "convention", "divisor", "units", "amount"),
+    [
+        (UnpaidDayMethod.HOURS, DailyDivisorMethod.BY_HOURLY, 160, 16, 200),
+        (UnpaidDayMethod.WEEK_HOURS, DailyDivisorMethod.BY_22, 25, 2, 80),
+    ],
+)
+def test_role_clause_selects_its_own_pay_and_count(
+    method: UnpaidDayMethod,
+    convention: DailyDivisorMethod,
+    divisor: int,
+    units: int,
+    amount: int,
+) -> None:
+    """Sixteen hours of the hourly base, or two days of the part-time month."""
+    clause = _clause(
+        method, 160 if method is UnpaidDayMethod.HOURS else 200
+    ).model_copy(update={"required_role": "night", "base_excluded": ("seniority",)})
+    terms = replace(
+        _terms(clause),
+        roles=frozenset({"night"}),
+        part_time=True,
+        chain=replace(_CHAIN, seniority=Decimal(100)),
+        month_chain=MonthlyPayChain(Decimal(1000), Decimal(50), ()),
+    )
+    event = replace(
+        _EVENT, hours=Decimal(16), end_date=date(2026, 3, 11), working_days=2
+    )
+    rules = applied_rules(event, terms)
+    assert isinstance(rules, AbsenceRules)
+    assert rules.daily_hours == Decimal(8)
+    quota = resolve_absence(event, terms)
+    assert quota.method is convention
+    assert (quota.divisor, quota.units, quota.amount) == (
+        Decimal(divisor),
+        Decimal(units),
+        Decimal(amount),
     )
 
 

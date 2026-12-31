@@ -7,9 +7,11 @@ marriage leave.  A PMI impiegato of level 1 in March 2026 has
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 import pytest
 from pydantic import ValidationError
@@ -23,7 +25,9 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.absence.insured.handlers import _decision
 from italian_payroll_engine.absence.insured.issue.rules import NOT_MODELLED
+from italian_payroll_engine.absence.insured.permit.allowance import handlers
 from italian_payroll_engine.absence.insured.permit.allowance.handlers import (
     MARRIAGE_CATEGORY_UNKNOWN,
     MEDICAL_HOURS_UNDERIVED,
@@ -31,8 +35,10 @@ from italian_payroll_engine.absence.insured.permit.allowance.handlers import (
 from italian_payroll_engine.absence.insured.permit.models import MarriageLeaveRules
 from italian_payroll_engine.agreement.types import TaxSector
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.events import (
     DisabilityPermitEvent,
     InsuredPermitKind,
@@ -53,6 +59,9 @@ from tests.knowledge.italian_payroll_engine.compensation.building_payslips impor
 from tests.mutation.italian_payroll_engine.absence.insured.permit.test_handlers import (
     NO_HOURLY_BASE,
     NoHourlyBase,
+)
+from tests.mutation.italian_payroll_engine.absence.insured.public.builders import (
+    context,
 )
 
 if TYPE_CHECKING:
@@ -108,8 +117,8 @@ def _posted(result: PeriodResult) -> dict[str, Decimal]:
     }
 
 
-def _codes(result: PeriodResult) -> set[str]:
-    return {issue.code for issue in result.issues}
+def _issues(result: PeriodResult) -> set[tuple[str, str | None, CalculationStatus]]:
+    return {(issue.code, issue.capability, issue.status) for issue in result.issues}
 
 
 def test_a_medical_permit_without_a_rule_has_the_inps_share_alone() -> None:
@@ -124,7 +133,11 @@ def test_a_medical_permit_without_a_rule_has_the_inps_share_alone() -> None:
         "abshours": Decimal("37.03"),
         "inpshours": Decimal("20.89"),
     }
-    assert NOT_MODELLED in _codes(result)
+    assert (
+        NOT_MODELLED,
+        "disability_permits",
+        CalculationStatus.PROVISIONAL,
+    ) in _issues(result)
 
 
 def test_inps_does_not_pay_part_of_an_hour() -> None:
@@ -150,7 +163,11 @@ def test_the_hours_of_an_unsourced_base_post_nothing() -> None:
     result = _run(_MEDICAL, repo=NoHourlyBase())
 
     assert _posted(result) == {}
-    assert MEDICAL_HOURS_UNDERIVED in _codes(result)
+    assert (
+        MEDICAL_HOURS_UNDERIVED,
+        "disability_permits",
+        CalculationStatus.INCOMPLETE,
+    ) in _issues(result)
 
 
 def test_a_marriage_leave_without_a_rule_is_not_offset() -> None:
@@ -158,7 +175,11 @@ def test_a_marriage_leave_without_a_rule_is_not_offset() -> None:
     result = _run(_MARRIAGE, _ANCE_CLERKS)
 
     assert _posted(result) == {}
-    assert NOT_MODELLED in _codes(result)
+    assert (
+        NOT_MODELLED,
+        "disability_permits",
+        CalculationStatus.PROVISIONAL,
+    ) in _issues(result)
 
 
 def test_a_marriage_leave_asks_for_the_category() -> None:
@@ -166,7 +187,11 @@ def test_a_marriage_leave_asks_for_the_category() -> None:
     result = _run(_MARRIAGE, _FEDERMECCANICA, category=None)
 
     assert _posted(result) == {}
-    assert MARRIAGE_CATEGORY_UNKNOWN in _codes(result)
+    assert (
+        MARRIAGE_CATEGORY_UNKNOWN,
+        "disability_permits",
+        CalculationStatus.INCOMPLETE,
+    ) in _issues(result)
 
 
 def test_a_marriage_leave_is_offset_by_the_sector() -> None:
@@ -205,6 +230,102 @@ def test_the_hours_of_the_leave_are_in_the_month_or_apart() -> None:
         MarriageLeaveRules.model_validate(both)
     assert not rule.hours_in_month
     assert MarriageLeaveRules.model_validate({**both, "paid_hours": None})
+
+
+@pytest.mark.parametrize("modelled", [True, False])
+def test_medical_top_up_starts_on_the_clause_date(
+    monkeypatch: pytest.MonkeyPatch, *, modelled: bool
+) -> None:
+    """Of EUR 30 - 10, two of three hours qualify: EUR 13.33."""
+    ctx = context()
+    terms = present(ctx.insured)
+    contract = load_ccnl(_FEDERMECCANICA[0])
+    rules = present(present(contract.work_rules).insured_absence)
+    first, last = date(2026, 3, 3), date(2026, 3, 4)
+    medical = present(rules.medical_permit).model_copy(update={"from_day": last})
+    event = replace(
+        _MEDICAL,
+        hours=(
+            LeaveHours(first, Decimal(1)),
+            LeaveHours(last, Decimal(2)),
+            LeaveHours(date(2026, 3, 5), Decimal(4)),
+        ),
+    )
+    monkeypatch.setattr(handlers, "hours_pay", Mock(return_value=Decimal(30)))
+    monkeypatch.setattr(handlers, "medical_base", Mock(return_value=(Decimal(5), ())))
+    effect = handlers.handle_medical_permit(
+        event,
+        ctx,
+        replace(
+            terms,
+            rules=rules.model_copy(update={"medical_permit": medical})
+            if modelled
+            else None,
+        ),
+        present(terms.pay),
+        (first, last),
+    )
+    expected = [("abshours", Decimal(30)), ("inpshours", Decimal(10))]
+    if modelled:
+        expected.append(("intg", Decimal("13.33")))
+    assert [
+        (item.item_id.rsplit("_", 1)[-1], item.amount) for item in effect.items
+    ] == expected
+    (decision,) = effect.decisions
+    assert decision.status is (
+        CalculationStatus.FINAL if modelled else CalculationStatus.PROVISIONAL
+    )
+    assert decision.inputs["deduction"] == Decimal(30)
+    assert decision.amount == Decimal("23.33" if modelled else "10")
+
+
+@pytest.mark.parametrize("insured", [False, True])
+def test_hourly_marriage_preserves_posting_and_composes_tfr(
+    monkeypatch: pytest.MonkeyPatch, *, insured: bool
+) -> None:
+    """The EUR 420 advance and EUR 140 top-up add to the posting's EUR 2."""
+    ctx = context()
+    terms = present(ctx.insured)
+    contract = load_ccnl("edilizia-pmi-confapi-aniem")
+    rules = present(present(contract.work_rules).insured_absence)
+    adjusted = replace(
+        terms,
+        rules=rules if insured else None,
+        category=WorkerCategory.OPERAIO,
+        sector=TaxSector.INDUSTRIA,
+        paid_by_the_hour=True,
+    )
+    post = Mock(return_value=EventEffect(tfr_delta=Decimal(2)))
+    hourly_pay = Mock(return_value=(Decimal(7), Decimal(420), Decimal(140)))
+    decide = Mock(wraps=_decision)
+    monkeypatch.setattr(handlers, "post_lines", post)
+    monkeypatch.setattr(handlers, "hourly_marriage_pay", hourly_pay)
+    monkeypatch.setattr(handlers, "_decision", decide)
+    span = (date(2026, 3, 1), date(2026, 3, 31))
+    effect = handlers.handle_marriage_leave(
+        _MARRIAGE, ctx, adjusted, present(terms.pay), span
+    )
+    (decision,) = effect.decisions
+    if insured:
+        hourly_pay.assert_called_once_with(
+            ctx.hourly,
+            adjusted,
+            terms.rates.marriage_leave,
+            Decimal(104),
+            date(2026, 3, 2),
+        )
+        assert effect.tfr_delta == Decimal(562)
+        assert decision.amount == Decimal(560)
+        assert decide.call_args.args[3].days == 7
+        assert not effect.issues
+    else:
+        hourly_pay.assert_not_called()
+        assert effect.tfr_delta == Decimal(2)
+        assert decision.status is CalculationStatus.PROVISIONAL
+        assert [(issue.code, issue.capability) for issue in effect.issues] == [
+            (NOT_MODELLED, "disability_permits")
+        ]
+    assert post.call_args.kwargs == {"hours_in_month": False}
 
 
 def _marriage_rule() -> MarriageLeaveRules:

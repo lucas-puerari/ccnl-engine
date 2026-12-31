@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
+from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -72,6 +75,32 @@ def test_a_counter_is_a_non_negative_int(name: str) -> None:
 
 def test_a_leave_of_the_birth_day_alone_is_valid() -> None:
     """One day, the day of the birth, is a leave of one day."""
-    leave = ParentalLeaveEvent(_BORN, _BORN, _BORN, ParentalLeaveTaken(0, 0, 0))
+    leave = ParentalLeaveEvent(
+        _BORN,
+        _BORN,
+        _BORN,
+        ParentalLeaveTaken(0, 0, 0),
+        entered_family_on=_BORN,
+        individual_income=Decimal(0),
+    )
 
     assert leave.within(_BORN, _BORN) == (_BORN, _BORN)
+    assert leave.individual_income == Decimal(0)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("entered_family_on", date(2025, 5, 31)), ("individual_income", Decimal("-0.01"))],
+)
+def test_entry_and_income_rejection_identify_the_fact(
+    field: str, value: object
+) -> None:
+    """Family entry cannot precede birth, and income cannot be negative."""
+    leave = ParentalLeaveEvent(_BORN, _BORN, _BORN, ParentalLeaveTaken(0, 0, 0))
+    changes: dict[str, Any] = {field: value}
+    with pytest.raises(InvalidInputError) as rejected:
+        replace(leave, **changes)
+    assert (rejected.value.field, rejected.value.feature) == (
+        f"ParentalLeaveEvent.{field}",
+        "parental_leave",
+    )

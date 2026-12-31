@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING, Any
 
 import pytest
 
@@ -13,6 +15,10 @@ from italian_payroll_engine.absence.insured.inputs import (
     PaternityLeaveEvent,
 )
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))
 
@@ -47,34 +53,82 @@ def test_an_injury_is_dated_by_the_injury_day() -> None:
 
 
 @pytest.mark.parametrize(
-    ("build", "field"),
+    ("build", "field", "feature"),
     [
         (
             lambda: MaternityLeaveEvent(date(2026, 3, 2), date(2026, 3, 1)),
             "MaternityLeaveEvent.ended_on",
+            "maternity_leave",
         ),
         (
             lambda: MaternityLeaveEvent("2026-03-01", date(2026, 3, 1)),  # type: ignore[arg-type]
             "MaternityLeaveEvent.started_on",
+            "maternity_leave",
         ),
         (
             lambda: WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 1)),
             "WorkInjuryEvent.ended_on",
+            "workplace_injury",
         ),
         (
             lambda: WorkInjuryEvent(date(2026, 3, 2), None),  # type: ignore[arg-type]
             "WorkInjuryEvent.ended_on",
+            "workplace_injury",
         ),
     ],
 )
 def test_an_event_ending_before_it_starts_is_rejected(
-    build: object, field: str
+    build: Callable[[], object], field: str, feature: str
 ) -> None:
     """A day must be a date, and the absence must not end before it starts."""
     with pytest.raises(InvalidInputError) as info:
-        build()  # type: ignore[operator]
+        build()
 
-    assert info.value.field == field
+    assert (info.value.field, info.value.feature) == (field, feature)
+
+
+def test_a_single_maternity_day_has_inclusive_bounds() -> None:
+    """The last day can coincide with the start, but pay needs a typed base."""
+    first = _MARCH[0]
+    leave = MaternityLeaveEvent(first, first)
+    assert leave.within(*_MARCH) == (first, first)
+    changes: dict[str, Any] = {"maternity_base_pay": Decimal(1800)}
+    with pytest.raises(InvalidInputError) as rejected:
+        replace(leave, **changes)
+    assert (rejected.value.field, rejected.value.feature) == (
+        "MaternityLeaveEvent.maternity_base_pay",
+        "maternity_leave",
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("days", ()),
+        ("days", ("2026-03-01",)),
+        ("days", (_MARCH[0], _MARCH[0])),
+        ("paternity_base_pay", Decimal(1800)),
+        ("multiple_birth", 1),
+        ("days_taken_before", 25),
+    ],
+)
+def test_paternity_rejection_identifies_the_fact(field: str, value: object) -> None:
+    """Twenty-five days already used leave no room for another day."""
+    leave = PaternityLeaveEvent((_MARCH[0],))
+    changes: dict[str, Any] = {field: value}
+    with pytest.raises(InvalidInputError) as rejected:
+        replace(leave, **changes)
+    assert (rejected.value.field, rejected.value.feature) == (
+        f"PaternityLeaveEvent.{field}",
+        "paternity_leave",
+    )
+
+
+def test_paternity_accepts_twenty_five_distinct_days() -> None:
+    """The input ceiling includes day 25, even if a rule pays fewer days."""
+    days = tuple(date(2026, 3, day) for day in range(1, 26))
+    leave = PaternityLeaveEvent(days, multiple_birth=True)
+    assert leave.days_within(*_MARCH) == days
 
 
 @pytest.mark.parametrize("days", [-1, "3", 1.5], ids=["negative", "text", "float"])
@@ -122,6 +176,17 @@ def test_the_wages_of_the_years_are_amounts(wages: object) -> None:
     assert info.value.field is not None
     assert info.value.field.startswith("WorkInjuryEvent.contractual_wage_by_year")
     assert info.value.feature == "workplace_injury"
-    stated = {2026: Decimal("52.59")}
-    event = WorkInjuryEvent(first, last, contractual_wage_by_year=stated)
+
+
+def test_wage_year_lower_bound_and_diagnosis_normalization() -> None:
+    """The input accepts the first calendar year and normalizes a diagnosis code."""
+    first, last = _MARCH
+    stated = {1: Decimal("52.59"), 2026: Decimal("52.60")}
+    event = WorkInjuryEvent(
+        first,
+        last,
+        contractual_wage_by_year=stated,
+        serious_illness_kind="oncological",  # type: ignore[arg-type]
+    )
     assert event.contractual_wage_by_year == stated
+    assert event.serious_illness_kind is SeriousIllnessKind.ONCOLOGICAL

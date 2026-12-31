@@ -5,18 +5,23 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import call, patch
 
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.month.room import rules
 from italian_payroll_engine.absence.month.room.rules import (
     absence_method,
     absent_days,
     deduction_order,
+    quota_days,
     quota_per_absent_day,
     suspended_days,
     whole_days,
 )
+from italian_payroll_engine.absence.month.rules import payable
+from italian_payroll_engine.absence.policies import verified_rules
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.allocation.rules import processing_order
 from italian_payroll_engine.events import (
@@ -29,6 +34,7 @@ from italian_payroll_engine.events import (
     WorkInjuryEvent,
 )
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from tests.mutation.italian_payroll_engine.absence.month.test_services import _terms
 
 _JULY = date(2026, 7, 1), date(2026, 7, 31)
 
@@ -56,8 +62,9 @@ _OFF = AbsenceEvent(
 _RATED = AbsenceEvent(date(2026, 7, 9), Decimal(8), Decimal(10))
 _PATERNITY = PaternityLeaveEvent((
     date(2026, 6, 30),
-    date(2026, 7, 2),
+    date(2026, 7, 1),
     date(2026, 7, 6),
+    date(2026, 7, 31),
 ))
 _INJURY = WorkInjuryEvent(date(2026, 7, 1), date(2026, 7, 3))
 _BONUS = BonusEvent(date(2026, 7, 1), Decimal(100), "bonus")
@@ -68,7 +75,7 @@ _BONUS = BonusEvent(date(2026, 7, 1), Decimal(100), "bonus")
     [
         (_sick(1, 3), 0, _d(1, 2, 3)),
         (_INJURY, 1, _d(2, 3)),
-        (_PATERNITY, 1, _d(2, 6)),
+        (_PATERNITY, 1, _d(1, 6, 31)),
         (_parental(30, 31), 2, _d(30, 31)),
         (_OFF, 3, _d()),
         (_BONUS, None, _d()),
@@ -85,7 +92,7 @@ def test_order_and_days(
 
 def test_the_days_beside_a_sickness() -> None:
     """The leave and the absence at the quota; not the sick days nor a rate."""
-    events = (_sick(1, 3), _RATED, _OFF, _parental(30, 31))
+    events = (_sick(1, 3), replace(_RATED, working_days=1), _OFF, _parental(30, 31))
     assert absent_days(events, _JULY) == _d(6, 7, 30, 31)
     assert absent_days(events, None) == frozenset()
 
@@ -133,6 +140,22 @@ def test_the_clause_of_one_quota_for_each_day(ccnl_id: str, expected: bool) -> N
     assert quota_per_absent_day(terms) is expected
     assert not quota_per_absent_day(replace(terms, employed=None))
     assert not quota_per_absent_day(HourlyTerms(employed=_JULY))
+
+
+def test_the_quota_counts_saturday_of_the_six_day_week() -> None:
+    """The opening employment date selects the rule; Friday and Saturday count."""
+    terms = replace(_terms(DailyDivisorMethod.BY_22), full_time_week_days=6)
+    event = replace(_OFF, event_date=date(2026, 7, 3), end_date=date(2026, 7, 5))
+    with (
+        patch.object(rules, "verified_rules", wraps=verified_rules) as verified,
+        patch.object(rules, "payable", wraps=payable) as counted,
+    ):
+        assert quota_days(event, terms) == (date(2026, 7, 3), date(2026, 7, 4))
+        assert not quota_per_absent_day(terms)
+    assert verified.call_args_list == [call(terms, _JULY[0])] * 2
+    assert counted.call_args_list == [
+        call((day,), DailyDivisorMethod.BY_26, 6) for day in event.days
+    ]
 
 
 def test_an_absence_of_hours_holds_no_whole_day() -> None:

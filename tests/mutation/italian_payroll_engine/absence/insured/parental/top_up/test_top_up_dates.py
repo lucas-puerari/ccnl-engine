@@ -5,22 +5,38 @@ On a daily base of 100 with 30 paid by INPS: 50% leaves 20, 60% leaves 30.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
-from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
 
 import pytest
 from pydantic import ValidationError
 
+from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
+from italian_payroll_engine.absence.insured.parental.inputs import (
+    ParentalLeaveEvent,
+    ParentalLeaveTaken,
+)
 from italian_payroll_engine.absence.insured.parental.top_up.rules import (
     ParentalTopUp,
+    sixth_month_days,
+    sixth_month_integration,
+    top_up_integration,
 )
+from italian_payroll_engine.absence.insured.rules import MonthPay
+from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.sickness.term.rules import DailyQuota
 
-if TYPE_CHECKING:
-    from italian_payroll_engine.absence.insured.rules import MonthPay
-
-_PAY = cast("MonthPay", SimpleNamespace(monthly=Decimal(3000)))
+_PAY = MonthPay(
+    MonthlyPayChain(Decimal(3000), Decimal(0), ()),
+    DailyQuota(DailyDivisorMethod.BY_30, Decimal(30)),
+    0,
+    Decimal(0),
+)
 
 
 def _rule(*steps: tuple[str, str], start: str | None = "2024-01-01") -> ParentalTopUp:
@@ -103,3 +119,45 @@ def test_a_step_sets_its_own_cap_and_months() -> None:
         True,
     ]
     assert not rule.covers(last, None, standard)
+    restricted = rule.later_rates[-1].model_copy(update={"only_standard_rate": True})
+    own = rule.model_copy(
+        update={"only_standard_rate": False, "later_rates": (restricted,)}
+    )
+    assert own.covers(middle, enhanced, standard)
+    assert not own.covers(last, enhanced, standard)
+
+
+@pytest.mark.parametrize(("age", "needed"), [(180, True), (181, False)])
+def test_protection_end_is_needed_through_day_180(age: int, *, needed: bool) -> None:
+    """The missing protection end matters at 180 days, not one day later."""
+    born = date(2026, 1, 1)
+    day = born + timedelta(days=age)
+    event = ParentalLeaveEvent(day, day, born, ParentalLeaveTaken(0, 0, 0))
+    record = RuleProvenance(status=ProvenanceStatus.MISSING)
+    rules = MaternityRules(provenance=record)
+    assert sixth_month_days(event, [day], rules) == ([], needed)
+
+
+@pytest.mark.parametrize(("rate", "expected"), [(None, 0), (Decimal("0.5"), 50)])
+def test_sixth_month_nets_no_insurer_payment_when_rate_is_unstated(
+    rate: Decimal | None, expected: int
+) -> None:
+    """With no INPS payment, 50% of EUR 3000/30 is EUR 50; no clause rate gives zero."""
+    day = date(2026, 3, 5)
+    record = RuleProvenance(status=ProvenanceStatus.MISSING)
+    rules = MaternityRules(provenance=record)
+    if rate is not None:
+        rules = MaternityRules(
+            integration_rate=Decimal(1),
+            integration_days=150,
+            next_integration_rate=rate,
+            next_integration_days=30,
+            parental_sixth_month=True,
+            provenance=record,
+        )
+    assert sixth_month_integration(
+        [day], {day: None}, Decimal(100), rules, _PAY, None, None
+    ) == Decimal(expected)
+    assert top_up_integration(
+        [day], {day: None}, Decimal(100), _rule(), _PAY
+    ) == Decimal(50)

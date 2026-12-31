@@ -13,11 +13,14 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.absence.named.rules import (
     leave_seniority_issue,
+    paid_share_of,
+    suspending_leave,
     tfr_goes_on,
     with_named_leaves,
 )
 from italian_payroll_engine.absence.paid.models import AbsenceReason
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent, BonusEvent, WorkEvent
@@ -33,7 +36,11 @@ from italian_payroll_engine.provenance.source.rule.models import (
     RuleProvenance,
 )
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 from italian_payroll_engine.year.competence.services import calculate_competence_year
+from tests.mutation.italian_payroll_engine.absence.test_policies import _with_base
 from tests.unit.italian_payroll_engine.builders import year_plan
 
 if TYPE_CHECKING:
@@ -75,6 +82,63 @@ def test_the_named_leave_suspends_the_accrual() -> None:
     events = with_named_leaves((bonus, _LEAVE, other, hours, stated), _CCNL)
 
     assert events == (bonus, stated, other, hours, stated)
+
+
+@pytest.mark.parametrize("stated", [None, True])
+def test_criminal_suspensions_keep_explicit_flags_and_following_events(
+    *, stated: bool | None
+) -> None:
+    """Only a named criminal rule supplies defaults, without trimming the run."""
+    ccnl = load_ccnl("istruzione-ricerca-aran")
+    event = replace(
+        _LEAVE,
+        reason="criminal_case_suspension",
+        suspends_accrual=stated,
+        no_pay_due=stated,
+    )
+    other = replace(_LEAVE, reason="other")
+    events = (event, other)
+    expected = replace(event, suspends_accrual=bool(stated), no_pay_due=bool(stated))
+    assert with_named_leaves(events, ccnl) == (expected, other)
+    assert (
+        with_named_leaves(events, ccnl.model_copy(update={"work_rules": None}))
+        == events
+    )
+    assert suspending_leave(None, event) is None
+
+
+@pytest.mark.parametrize(
+    ("base", "expected"), [(None, "0.5"), (HourlyBaseMethod.MINIMO_TABELLARE, "0.4")]
+)
+def test_paid_share_can_apply_to_only_part_of_the_deducted_pay(
+    base: HourlyBaseMethod | None, expected: str
+) -> None:
+    """Half of EUR 1600 is 40% of EUR 2000; half of the full pay is 50%."""
+    ccnl = _with_base((), HourlyBaseMethod.GROSS_INCL_ALLOWANCES)
+    work = present(ccnl.work_rules)
+    rules = present(work.absence_rules)
+    reason = AbsenceReason.model_validate({
+        "reason": "child_sickness",
+        "shares": [{"valid_from": "2026-01-01", "share": "0.5", "base": base}],
+        "provenance": present(rules.provenance),
+    })
+    terms = HourlyTerms(
+        ccnl=ccnl.model_copy(
+            update={
+                "work_rules": work.model_copy(
+                    update={
+                        "absence_rules": rules.model_copy(
+                            update={"reasons": (reason,)}
+                        ),
+                    }
+                )
+            }
+        ),
+        chain=MonthlyPayChain(Decimal(1600), Decimal(400), ()),
+    )
+    assert paid_share_of(replace(_LEAVE, reason="child_sickness"), terms) == Decimal(
+        expected
+    )
 
 
 def test_a_leave_paid_in_part_suspends_nothing() -> None:

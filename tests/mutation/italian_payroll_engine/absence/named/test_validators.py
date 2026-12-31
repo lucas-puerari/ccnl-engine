@@ -12,6 +12,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent, BonusEvent, WorkEvent
 from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.types import present
 
 _CCNL = load_ccnl("multiservizi-anip")
 _OPERAIO, _IMPIEGATO = WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO
@@ -72,3 +73,46 @@ def test_an_absence_past_its_clause_is_refused(
     )
     assert refused.value.field == "AbsenceEvent.reason"
     assert refused.value.feature == "absence"
+
+
+@pytest.mark.parametrize(
+    ("roles", "last", "rejected"),
+    [
+        (frozenset({"site"}), 10, False),
+        (frozenset(), 10, True),
+        (frozenset({"site"}), 11, True),
+    ],
+)
+def test_role_and_expiry_apply_after_earlier_accepted_events(
+    roles: frozenset[str], last: int, *, rejected: bool
+) -> None:
+    """The role qualifies through March 10; the March 11 expiry is exclusive."""
+    work = present(_CCNL.work_rules)
+    rules = present(work.absence_rules)
+    clause = next(rule for rule in rules.reasons if rule.reason == _REASON)
+    scoped = clause.model_copy(
+        update={
+            "roles": frozenset({"site"}),
+            "longest_days": None,
+            "valid_until": date(2026, 3, 11),
+        }
+    )
+    ccnl = _CCNL.model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={
+                    "absence_rules": rules.model_copy(update={"reasons": (scoped,)}),
+                }
+            )
+        }
+    )
+    events = (_away("other"), _away(), _away(last=last))
+    if rejected:
+        with pytest.raises(InvalidInputError) as refused:
+            within_their_clause(events, ccnl, _OPERAIO, roles)
+        assert (refused.value.field, refused.value.feature) == (
+            "AbsenceEvent.reason",
+            "absence",
+        )
+    else:
+        assert within_their_clause(events, ccnl, _OPERAIO, roles) == events

@@ -25,6 +25,7 @@ from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
 from italian_payroll_engine.sickness.window.rules import day_after_months
+from italian_payroll_engine.types import present
 
 #: Categories whose seniority bands a CCNL states: executives have their own.
 _BANDED = (WorkerCategory.OPERAIO, WorkerCategory.IMPIEGATO, WorkerCategory.QUADRO)
@@ -62,7 +63,7 @@ class InjuryIntegrationBand(BaseModel):
         """
         if self.month_from is not None:
             return day_after_months(injury_on + timedelta(days=1), self.month_from)
-        return injury_on + timedelta(days=self.day_from or 0)
+        return injury_on + timedelta(days=present(self.day_from))
 
 
 class InjurySeniorityBands(BaseModel):
