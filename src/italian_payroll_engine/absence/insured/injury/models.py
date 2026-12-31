@@ -148,6 +148,8 @@ class InjuryRules(BaseModel):
         advanced_from: First day of an injury it advances (Portieri art. 112 c. 2:
             "Dagli infortuni verificatisi a partire dal 1° gennaio 2026").
         advanced_permanent_only: Whether to permanent workers only.
+        requires_advance_authorisation: Whether the employer must state
+            INAIL authorisation before advancing the indemnity.
         advanced_shares: The share it advances by day, in place of the whole.
         advanced_to_recovery: Whether it goes on advancing it after the last
             band, at ``0``, which else ends the advance too (Gomma art. 39,
@@ -214,6 +216,7 @@ class InjuryRules(BaseModel):
     advanced: bool = False
     advanced_from: date | None = None
     advanced_permanent_only: bool = False
+    requires_advance_authorisation: bool = False
     advanced_shares: tuple[InjuryAdvanceShare, ...] = ()
     advanced_to_recovery: bool = False
     not_fixed_term: bool = False

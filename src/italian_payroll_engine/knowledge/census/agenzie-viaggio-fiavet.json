@@ -2050,13 +2050,15 @@
         "section": "Articolo 168"
       },
       "discriminant": "inail_advance",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.injury",
-      "calculation": "src/italian_payroll_engine: workplace_injury",
-      "state": "absent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.injury.requires_advance_authorisation",
+      "calculation": "workplace_injury",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_employer_waiting_pay_and_insurer_advance[13-113.59-44.51]"
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_employer_waiting_pay_and_insurer_advance[13-113.59-44.51]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_without_inail_authorisation_the_insurer_pays_the_indemnity",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_refused_inail_advance_is_recovered_in_instalments_and_at_exit"
       ],
-      "remediation": "Permanent-staff advancement exists; INAIL authorization and recovery of refused amounts are still open (one refused March day: EUR 44.51)."
+      "remediation": "Advance the permanent worker’s indemnity only after INAIL authorises it; recover a refusal in instalments and the remaining balance at termination."
     },
     {
       "id": "workplace_injury_shared_retention",

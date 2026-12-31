@@ -1156,6 +1156,36 @@
             "effective_from": "2019-07-24"
           }
         }
+      },
+      "inail_advance": {
+        "choices": [
+          "not_authorised",
+          "authorised"
+        ],
+        "default": "not_authorised",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-fiavet-2019",
+              "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "65",
+            "section": "Art. 168 c. 5",
+            "quote": "la pratica attuazione di quanto previsto dal presente articolo è soggetta all’autorizzazione dell’INAIL"
+          },
+          "transformation": "The employer confirms authorisation before advancing the permanent worker’s benefit. Without confirmation it remains payable by the insurer, not on the payslip.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:15:29",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
       }
     }
   },
@@ -5463,7 +5493,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "7c6ea8aa6bdc65e24dc57f67cb6d78f3d879a0af240d6cc4649963319efe3ccc",
+    "source_hash": "879320c50825a86736d16666a7242e532aea8e7780709057d4a4f1161ce1f6ad",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -7361,9 +7391,10 @@
             "page": "65",
             "quote": "l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)."
           },
-          "note": "Art. 168: “al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l’indennità per inabilità temporanea assoluta”. The 60% is solely employer waiting pay. Advance the full INAIL indemnity for permanent workers, conditional on INAIL authorization; no contractual top-up from the fourth day after injury. Refused advance recovery is not modelled. Art. 169 cc. 1-3 p. 66: \"i relativi periodi di assenza sono cumulabili\" in the 180-day calendar-year pool. Record the work injury for the sickness count but do not change its independent waiting pay or INAIL treatment. The fixed-term contract still ends on its own date."
+          "note": "Art. 168: “al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l’indennità per inabilità temporanea assoluta”. The 60% is solely employer waiting pay. Advance the full INAIL indemnity for permanent workers, conditional on INAIL authorization; no contractual top-up from the fourth day after injury. A refused advance is recovered using EmployerAdvance personal withholding with whole_at_end, at the employer-stated instalment amount (Art. 168 cc. 3-4). Art. 169 cc. 1-3 p. 66: \"i relativi periodi di assenza sono cumulabili\" in the 180-day calendar-year pool. Record the work injury for the sickness count but do not change its independent waiting pay or INAIL treatment. The fixed-term contract still ends on its own date."
         },
-        "shared_comporto": true
+        "shared_comporto": true,
+        "requires_advance_authorisation": true
       },
       "maternity": {
         "integration_rate": "1",
