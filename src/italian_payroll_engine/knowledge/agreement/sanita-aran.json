@@ -5972,7 +5972,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "06233d96985eb5129aa0478e19ffe2b70e29ac91f9b36f44ee00c41f6e786cd6",
+    "source_hash": "d94bb52eca33cfb93c1dd51f1d0f89bb9dfcd6951623ebff5d5680a61142b06a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7397,6 +7397,51 @@
         }
       ],
       "hourly_base_yearly_payments": 13,
+      "overtime_assignment_absorption": {
+        "level": "PROFESSIONISTI",
+        "role": "incarico_medio",
+        "valid_from": "2025-10-28",
+        "fixed_annual": "4000",
+        "variable_code": "assignment_variable",
+        "payments": 13,
+        "annual_threshold": "5000",
+        "kinds": [
+          "weekday",
+          "night",
+          "holiday",
+          "holiday_compensatory_rest",
+          "rest_day",
+          "night_holiday",
+          "night_holiday_compensatory_rest",
+          "night_sunday",
+          "saturday",
+          "sunday"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "34",
+            "section": "Art. 23 c. 6",
+            "quote": "L'indennità relativa agli incarichi di funzione di valore superiore a 5.000 euro annui assorbe il compenso per il lavoro straordinario"
+          },
+          "transformation": "For a medium assignment add the local monthly variable award (IndividualElement code assignment_variable, payable 13 times) to the EUR 4,000 fixed award on an annual basis. Absorb cash overtime only above EUR 5,000; the local award is not tabular or DEP and stays out of that hourly basis. Existing higher assignment exclusions are unchanged. Declare certified standby call-outs with the applicable explicit multiplier under Art. 22 c. 7 and Art. 31 c. 6 (PDF pp. 31 and 48).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:32:06+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
+          }
+        }
+      },
       "overtime_bank_share": "1",
       "individual_elements": {
         "in_hourly_base": "included",

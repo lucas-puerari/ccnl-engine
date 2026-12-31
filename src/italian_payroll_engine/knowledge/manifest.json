@@ -1904,7 +1904,7 @@
       "valid_to": "2024-12-31",
       "ruleset_id": "ccnl/sanita-aran",
       "ruleset_version": "2026.2",
-      "source_hash": "06233d96985eb5129aa0478e19ffe2b70e29ac91f9b36f44ee00c41f6e786cd6",
+      "source_hash": "d94bb52eca33cfb93c1dd51f1d0f89bb9dfcd6951623ebff5d5680a61142b06a",
       "source_type": "commercial_secondary",
       "owner": "maintainer",
       "wheel_resource": "agreement/sanita-aran.json.gz"
@@ -4638,7 +4638,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "dbc4771520bbfdf4c780ff722f11aa731b59942171f6345a9660187e0cee25d8",
+      "source_hash": "ad2f3faefad703702d119109d67a79275592ceb842e5019f521d41b1b5eaa05c",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/sanita-aran.json.gz",

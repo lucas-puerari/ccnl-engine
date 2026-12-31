@@ -879,11 +879,15 @@
         "section": "Art. 23 c. 6"
       },
       "discriminant": "function_absorption_over_5000",
-      "rule": "ccnl/sanita-aran:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_assignment_absorption",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use the actual fixed-plus-variable function allowance for overtime absorption and keep standby call-out pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[4910-a-year]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[5300-a-year]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[certified-standby-call]"
+      ],
+      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately."
     },
     {
       "id": "overtime_night_holiday_30",
