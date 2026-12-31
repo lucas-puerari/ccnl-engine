@@ -38,10 +38,18 @@ def _sickness(first: date, last: date) -> CalculationDecision:
 
 
 def test_waiting_days_at_six_and_seven_days() -> None:
-    """Six days pay zero waiting days; seven pay 3 x 1883.17/26 = 217.29."""
+    """Art. 46 p. 59: both events have three payable insured days.
+
+    EUR 1883.17/26 x 3 = EUR 217.29 gross. INPS pays EUR 108.65; employer
+    tops up EUR 217.29 less the contribution-equivalent EUR 108.65/.9056.
+    Only the seven-day event adds three waiting quotas, EUR 217.29.
+    """
     first = date(2026, 3, 2)
-    assert _sickness(first, date(2026, 3, 7)).inputs["carenza_pay"] == Decimal(0)
-    assert _sickness(first, date(2026, 3, 8)).inputs["carenza_pay"] == Decimal("217.29")
+    for last, waiting in ((7, "0.00"), (8, "217.29")):
+        decision = _sickness(first, date(2026, 3, last))
+        assert decision.inputs["carenza_pay"] == Decimal(waiting)
+        assert decision.inputs["inps_indemnity"] == Decimal("108.65")
+        assert decision.inputs["employer_integration"] == Decimal("97.31")
 
 
 def test_pay_stops_before_retention() -> None:

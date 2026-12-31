@@ -49,7 +49,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
       ],
-      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+      "remediation": "Confirm that 90 additional protected days follow certification under L. 68/99 without extending the 180-day pay tier."
     },
     {
       "id": "sickness_duration_split",
@@ -66,7 +66,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_waiting_days_at_six_and_seven_days"
       ],
-      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+      "remediation": "Independently verify that a seven-day spell reinstates the first three waiting quotas but a six-day spell does not."
     },
     {
       "id": "sickness_pay_limit",
@@ -83,7 +83,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
       ],
-      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+      "remediation": "Recheck the net treatment on day 180 and the end of employer integration on day 181, before job protection ends."
     },
     {
       "id": "sickness_retention",
@@ -100,7 +100,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
       ],
-      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+      "remediation": "Confirm the 12-in-24 month retention accounting for separate spells and the clause’s non-probationary scope."
     },
     {
       "id": "sickness_serious_illness_unpaid_leave",
