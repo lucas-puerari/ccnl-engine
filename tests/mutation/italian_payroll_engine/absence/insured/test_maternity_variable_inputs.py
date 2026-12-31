@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -13,28 +14,32 @@ from italian_payroll_engine.events import MaternityLeaveEvent, MaternityVariable
 _PAY = MaternityVariablePay("work_performed", Decimal(100))
 
 
-def test_an_unknown_kind_is_refused() -> None:
-    """Only the kinds a clause names are accepted."""
-    with pytest.raises(InvalidInputError, match="unknown maternity variable pay"):
-        MaternityVariablePay("bonus", Decimal(100))  # type: ignore[arg-type]
+@pytest.mark.parametrize(
+    ("field", "value"), [("kind", "bonus"), ("monthly_amount", Decimal("-0.01"))]
+)
+def test_variable_pay_rejection_identifies_the_fact(field: str, value: object) -> None:
+    """Only named kinds and nonnegative amounts are accepted."""
+    with pytest.raises(InvalidInputError) as rejected:
+        replace(_PAY, **{field: value})
+    assert (rejected.value.field, rejected.value.feature) == (
+        f"MaternityVariablePay.{field}",
+        "maternity_leave",
+    )
 
 
 @pytest.mark.parametrize(
-    ("variable_pay", "match"),
-    [
-        ([_PAY], "must be a tuple of MaternityVariablePay"),
-        (("work_performed",), "must be a tuple of MaternityVariablePay"),
-        ((_PAY, _PAY), "kinds must be unique"),
-    ],
+    "variable_pay",
+    [[_PAY], ("work_performed",), (_PAY, _PAY)],
     ids=["a_list", "not_the_type", "a_kind_twice"],
 )
 def test_the_variable_pay_is_a_tuple_of_distinct_kinds(
-    variable_pay: object, match: str
+    variable_pay: object,
 ) -> None:
     """A tuple of MaternityVariablePay, one per kind."""
-    with pytest.raises(InvalidInputError, match=match):
-        MaternityLeaveEvent(
-            date(2026, 3, 1),
-            date(2026, 7, 31),
-            variable_pay=variable_pay,  # type: ignore[arg-type]
-        )
+    leave = MaternityLeaveEvent(date(2026, 3, 1), date(2026, 7, 31))
+    with pytest.raises(InvalidInputError) as rejected:
+        replace(leave, **{"variable_pay": variable_pay})
+    assert (rejected.value.field, rejected.value.feature) == (
+        "MaternityLeaveEvent.variable_pay",
+        "maternity_leave",
+    )
