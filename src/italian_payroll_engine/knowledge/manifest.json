@@ -1275,7 +1275,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/laterizi-industria-f021",
       "ruleset_version": "2026.2",
-      "source_hash": "26f80623aef3ca07910757e5aaf3bd81d2e7389e5ee92d454197c40026dea8f3",
+      "source_hash": "19451ed19a29a74c7ff6623c9490c8a60c5d42bc7b18c3d680ed1af17af19673",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/laterizi-industria-f021.json.gz"
@@ -3898,7 +3898,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "ce2728dc3ba6d4bb6f14882174d0d0d40a86ebbc4be4a565bcd1dd9df05acddd",
+      "source_hash": "31c183c11c87dfacb59093be5a20619c92a7165455a523a0626d17b6f6ded99a",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/laterizi-industria-f021.json.gz",
