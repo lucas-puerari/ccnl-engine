@@ -253,8 +253,8 @@ def _schema_version(payload: dict[str, Any]) -> int:
         )
     if found < FIRST_SCHEMA_VERSION:
         reject_state(
-            f"schema_version {found}, older than {FIRST_SCHEMA_VERSION}: the "
-            "state is recomputed or imported as opening balances, not read"
+            f"schema_version {found}; oldest readable version is "
+            f"{FIRST_SCHEMA_VERSION}: recompute the state or import opening balances"
         )
     return found
 
