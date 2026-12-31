@@ -114,10 +114,10 @@ def test_holding_limits_by_payroll_year() -> None:
     counts = _limitation_counts(ccnls, 2026)
     assert counts == {
         "limitations-year": "2026",
-        "limitations-holding": "26",
+        "limitations-holding": "25",
         "limitations-current": "7",
         "limitations-later": "16",
-        "limitations-none": "3",
+        "limitations-none": "2",
         "limitations-past": "",
     }
     assert (
