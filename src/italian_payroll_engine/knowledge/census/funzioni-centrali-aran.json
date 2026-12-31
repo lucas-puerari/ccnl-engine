@@ -2025,9 +2025,11 @@
       "discriminant": "first_nine_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[last-full-day]"
+      ],
+      "remediation": "Confirm full fixed pay at day 270 on the thirtieth basis; retain the separately configured first-ten-day accessory exclusion."
     },
     {
       "id": "sickness_fixed_term",
@@ -2053,11 +2055,13 @@
         "section": "Art. 27(1)"
       },
       "discriminant": "life_saving",
-      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation/excluded_from_counts",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude qualifying lifesaving treatment and adverse effects from comporto and pay full salary. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_certified_life_saving_day_does_not_consume_comporto"
+      ],
+      "remediation": "Pay certified treatment or adverse-effect dates whole outside the count, even after 540 ordinary sickness days."
     },
     {
       "id": "sickness_next_six_months",
@@ -2070,9 +2074,13 @@
       "discriminant": "next_six_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[first-at-50]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[last-at-50]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[beyond-protected-days]"
+      ],
+      "remediation": "Pay 50% from day 361 to day 540, with no ordinary sickness pay on the next day."
     },
     {
       "id": "sickness_next_three_months",
@@ -2085,9 +2093,12 @@
       "discriminant": "next_three_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[first-at-90]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[last-at-90]"
+      ],
+      "remediation": "Pay 90% on both boundaries of the three-month tier, days 271 through 360."
     },
     {
       "id": "sickness_part_time_vertical",
@@ -2113,11 +2124,13 @@
         "section": "Art. 39(4)"
       },
       "discriminant": "recognized_service_cause",
-      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/service_cause_full_pay",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Full pay for previously recognised service-cause illness over comporto. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_recognized_service_cause_pays_full_within_the_comporto"
+      ],
+      "remediation": "Pay full salary within the protected period once the employer states a qualifying legacy service cause."
     },
     {
       "id": "sickness_rolling_comporto",
@@ -2128,11 +2141,13 @@
         "section": "Art. 24(1)"
       },
       "discriminant": "rolling_comporto",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation/window_years",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_rolling_window_counts_the_three_year_cutoff_not_the_day_before"
+      ],
+      "remediation": "Count previous certificates inside the three-year window and leave out the corresponding anniversary day."
     },
     {
       "id": "special_responsibility_assistants",

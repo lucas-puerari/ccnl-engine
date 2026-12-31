@@ -1834,7 +1834,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "76d707bdfceabd2b2b53e37c14ac59432f1a970727f61695f01e12ec1924a3f1",
+    "source_hash": "160e8da0c2ee10d500f5f5307cd68dc92d62ab58888b2ea22652ab444a9dde19",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2942,7 +2942,34 @@
               }
             ]
           }
-        ]
+        ],
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "therapy_in_full": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c246097",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "38",
+              "section": "Art. 27(1-4)",
+              "quote": "giornate il dipendente ha diritto all’intero trattamento economico previsto dai rispettivi\nCCNL."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:39:30.531176+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "State medically certified qualifying treatment and adverse-effect dates in excluded_comporto_days. These days do not consume ordinary sickness limits and pay in full. Earlier text: c209278 art. 25."
+          }
+        }
       },
       "provenance": {
         "status": "derived",
@@ -2969,7 +2996,31 @@
         "note": "Job kept 18 months within the three years before the day (the CCNL sums 'le assenze per malattia verificatesi nel triennio precedente' the last episode): 540 days of 30-day months over a window of 3 years; 9 months (270 days) in full, 3 (days 271-360) at 90%, 6 (days 361-540) at 50%. The window ends on the sick day, not on the start of the last episode. D.L. 112/2008 art. 71(1) removes classified accessory pay on ordinary days 1 to 10 of each illness, including linked certificates. CCNL 2019-2021 arts. 44-46 and CCNL 27 January 2025 art. 24(10): the bundle supplies tabular pay, including built-in differentials, but no separate fixed allowance to classify or cut. CCNL 27 January 2025 art. 24(10)-(11) treats certified post-hospital convalescence as protected for pay."
       },
       "first_days_without_accessory_pay": 10,
-      "hospital_convalescence_preserves_accessory": true
+      "hospital_convalescence_preserves_accessory": true,
+      "service_cause_full_pay": true,
+      "service_cause_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-c84769",
+            "title": "CCNL Comparto Funzioni Centrali 2016-2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/84769",
+            "sha256": "c444895c6bce9a26cfe3f9defc5a753c50626fd31dbd618e16f8646b754e26fa",
+            "published_on": "2018-02-12"
+          },
+          "page": "45",
+          "section": "Art. 39(3-4)",
+          "quote": "alla corresponsione dell'intera retribuzione di cui al medesimo articolo, per tutto il\nperiodo di conservazione del posto."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:39:30.531994+00:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "The stated service cause must qualify under paragraph 3, including recognition before the end of the former statutory coverage. Pay the full salary during the protected period, not the ordinary 90% or 50%."
+      }
     },
     "notice": {
       "bands": [
