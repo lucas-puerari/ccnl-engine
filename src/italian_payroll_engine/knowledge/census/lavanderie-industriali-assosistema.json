@@ -101,11 +101,13 @@
         "section": "Art. 110"
       },
       "discriminant": "piecework_team_basis",
-      "rule": "ccnl/lavanderie-industriali-assosistema:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.piecework.guarantees",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual_leave/piecework_team_basis under Art. 110, including its conditions and values; add an exact collected CCNL-specific pytest test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[lavanderie]"
+      ],
+      "remediation": "Declare the applicable piecework average; this does not compute the distinct annual team-work factor."
     },
     {
       "id": "base_salary_absence_actual_hours",
@@ -1245,11 +1247,13 @@
         "section": "Art. 69"
       },
       "discriminant": "shift_break",
-      "rule": "ccnl/lavanderie-industriali-assosistema:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.piecework.guarantees",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/shift_break from Art. 69 including amounts and eligibility; collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_shift_break"
+      ],
+      "remediation": "Declare the actual working-hour profit and half an hour for a qualifying break."
     },
     {
       "id": "reimbursements_home_materials",
@@ -2050,11 +2054,13 @@
         "section": "Art. 111"
       },
       "discriminant": "operai_team_piecework",
-      "rule": "ccnl/lavanderie-industriali-assosistema:thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lavanderie-industriali-assosistema.json#work_rules.piecework.guarantees",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the monthly 1.05% team premium accrual and the piecework December/last-four-weeks choice under Art. 111; add an exact CCNL-specific test. The bundle's generic additional_months=13 does not calculate either rule."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[lavanderie]"
+      ],
+      "remediation": "Declare the applicable December or prior four-week profit; this does not calculate the distinct team-work factor."
     },
     {
       "id": "thirteenth_month_probation_accrual",

@@ -1170,13 +1170,13 @@
         "section": "Art. 26"
       },
       "discriminant": "operai_minimum",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.piecework.base_allowances",
       "calculation": "piecework",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_sanitaria_text.py::test_piecework"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_tabular_floor[sanitaria]"
       ],
-      "remediation": "Add a piecework base that includes IPO. An hourly minimum of EUR 10 with EUR 1 of IPO yields EUR 3.52 for 8 hours, not EUR 3.20."
+      "remediation": "The floor now includes IPO for qualifying workers; caller attests uncontrollable shortfall."
     },
     {
       "id": "relocation_transfer",

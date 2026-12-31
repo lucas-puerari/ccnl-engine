@@ -12,6 +12,7 @@ from pydantic import ValidationError
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.events import PieceworkEvent
 from italian_payroll_engine.variable_pay.piecework.models import (
@@ -21,6 +22,7 @@ from italian_payroll_engine.variable_pay.piecework.models import (
 from italian_payroll_engine.variable_pay.piecework.rules import (
     piecework_floor,
     piecework_in_premiums,
+    piecework_monthly_base,
     piecework_rules,
 )
 from italian_payroll_engine.working_time.hourly.policies import PIECEWORK, HourlyTerms
@@ -71,6 +73,35 @@ def test_one_share_for_every_level() -> None:
     assert floor.share == Decimal("0.08")
     assert floor.hourly_minimum == Decimal(10)
     assert floor.guaranteed is None
+
+
+def test_only_named_allowances_enter_the_floor_base() -> None:
+    """The base is 1,730 + 173 IPO - 10 deduction, not including EDR or seniority."""
+    rules = _rules(
+        minimum=_series("0.04"), base_allowances={"IPO"}, base_deduction={"C3": 10}
+    )
+    chain = replace(
+        _CHAIN,
+        allowances=(
+            (
+                Allowance(code="IPO", description="Position", monthly=_series("173")),
+                Decimal(173),
+            ),
+            (
+                Allowance(code="EDR", description="Fixed", monthly=_series("10.33")),
+                Decimal("10.33"),
+            ),
+        ),
+    )
+    assert piecework_monthly_base(rules, chain, "C3") == Decimal(1893)
+    assert piecework_monthly_base(rules, _CHAIN, "C3") == Decimal(1720)
+
+
+def test_a_guarantee_need_not_invent_a_national_minimum() -> None:
+    """There is no minimum; the settling guarantee still pays 80% of 2 times 100."""
+    rules = _rules(guarantees={"settling": PieceworkGuarantee(share=Decimal("0.8"))})
+    assert piecework_floor(_EVENT, rules, _terms()).share is None
+    assert piecework_floor(_SETTLING, rules, _terms()).amount == Decimal(160)
 
 
 def test_a_level_outside_the_table_has_no_minimum() -> None:

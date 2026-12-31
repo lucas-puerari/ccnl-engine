@@ -86,11 +86,13 @@
         "section": "Art. 30"
       },
       "discriminant": "global_pay_piecework",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.piecework.guarantees",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted annual_leave/global_pay_piecework amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[confimi]"
+      ],
+      "remediation": "Declare the prior quarter average and qualified holiday hours."
     },
     {
       "id": "annual_leave_holidays_excluded",
@@ -2201,11 +2203,13 @@
         "section": "Art. 33"
       },
       "discriminant": "adjustment_quarter",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.piecework.guarantees",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted piecework/adjustment_quarter amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_confimi_settling"
+      ],
+      "remediation": "Caller declares the settled eligibility and prior quarter profit."
     },
     {
       "id": "piecework_chain",
@@ -2246,11 +2250,13 @@
         "section": "Art. 33"
       },
       "discriminant": "minimum_percent_categories",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.piecework.minimum_by_level",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted piecework/minimum_percent_categories amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_tabular_floor[confimi]"
+      ],
+      "remediation": "Numbered categories in Art. 33 only; no rate is inferred for the higher or unmapped categories."
     },
     {
       "id": "piecework_termination_balance",
@@ -2276,11 +2282,13 @@
         "section": "Art. 33"
       },
       "discriminant": "transfer_quarter_average",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.piecework.guarantees",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted piecework/transfer_quarter_average amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[confimi]"
+      ],
+      "remediation": "Declare the prior quarter profit and eligible temporary time-work hours."
     },
     {
       "id": "piecework_travel_quarter_mean",
@@ -3257,11 +3265,13 @@
         "section": "Art. 38"
       },
       "discriminant": "global_pay_piecework",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.piecework.guarantees",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted thirteenth_month/global_pay_piecework amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[confimi]"
+      ],
+      "remediation": "Declare the preceding quarter rate and 173 hours for a full entitlement."
     },
     {
       "id": "thirteenth_month_prorate_trial",

@@ -976,11 +976,13 @@
         "section": "Art. 82 d"
       },
       "discriminant": "adjustment 80 percent; venga garantita agli operai una retribuzione non inferiore ore all’80% del guadagno medio di cottimo realizzato nel trimestre precedente",
-      "rule": "No executable bundle value for adjustment_80_percent (venga garantita agli operai una retribuzione non inferiore ore all’80% del guadagno medio di cottimo realizzato nel trimestre precedente)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.piecework.guarantees",
       "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 82 d adjustment_80_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_footwear_special_settling"
+      ],
+      "remediation": "Caller supplies prior-quarter rate and eligible hours after the first month of special settling."
     },
     {
       "id": "piecework_minimum_by_level",

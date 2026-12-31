@@ -939,13 +939,13 @@
         "section": "pp. 50"
       },
       "discriminant": "four_percent_minimum",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.piecework.base_allowances",
       "calculation": "src/italian_payroll_engine: piecework",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_piecework"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_tabular_floor[ceramica]"
       ],
-      "remediation": "Include IPO as a named source element in the event floor. On D2 December 2026 base plus IPO of EUR 1,982.15, 8 hours at 4% / 173 give EUR 3.67."
+      "remediation": "The floor now includes IPO for qualifying workers; caller attests uncontrollable shortfall."
     },
     {
       "id": "piecework_older_worker_50_percent_loss",

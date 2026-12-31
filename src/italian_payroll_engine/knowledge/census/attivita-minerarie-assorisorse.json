@@ -1113,11 +1113,13 @@
         "section": "Parte operai art. 8 c. 12"
       },
       "discriminant": "settling_80_85",
-      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 8 c. 12",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.piecework.guarantees",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values/rule for piecework/settling_80_85 (Parte operai art. 8 c. 12) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_mining_settling"
+      ],
+      "remediation": "Caller supplies eligible settling hours and prior-quarter hourly profit. Ordinary September 1979 guarantee remains open."
     },
     {
       "id": "production_bonus_legacy",

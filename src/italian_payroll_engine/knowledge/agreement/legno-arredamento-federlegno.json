@@ -6364,7 +6364,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "03d649dc7d2b321d7d1ade23aecef2ba4bf72ef2c288ac9be333ca751bd45deb",
+    "source_hash": "9fa1a8b6f008fb4471e726898312930b76fb0aa3d01e244f1efc4c55b357cf33",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6907,16 +6907,28 @@
         "location": {
           "source_document": {
             "document_id": "ccnl-legno-industria-2010-signed",
-            "title": "CCNL Legno industria 12 maggio 2010, signed text",
+            "title": "CCNL Legno industria 12 maggio 2010, testo sottoscritto (Filca-CISL)",
             "kind": "associazione",
             "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
             "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
           },
-          "page": "105, 165",
-          "section": "Art. 69 and Parte VIII Art. 3",
-          "quote": "non inferiore al 6,50% del minimo di paga base tabellare"
+          "page": "81, 105-106, 165",
+          "section": "Arts. 32 and 69; Parte VIII Art. 3",
+          "quote": "anche l’utile medio di cottimo"
         },
-        "transformation": "Apply 6.50% to the hourly table base when PieceworkEvent states eligible hours. The signed 2026 renewal p. 19 explicitly retains the Art. 69 percentage for premium calculations for pieceworkers. The signed 2016 apprenticeship clause p. 31 states 'È fatto comunque divieto di retribuzione a cottimo.'"
+        "transformation": "The floor remains 6.50%. For eligible leave, declare the preceding quarter hourly profit; for same-process time-work conversion, declare the preserved hourly profit. No automatic transfer or tariff tracking.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:54:13.218365+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "guarantees": {
+        "average": {
+          "share": "1",
+          "with_minimum": false
+        }
       }
     },
     "absence_rules": {

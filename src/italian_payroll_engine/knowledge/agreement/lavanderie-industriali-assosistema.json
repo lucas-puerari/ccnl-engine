@@ -5012,7 +5012,7 @@
     "effective_from": "2026-05-01",
     "effective_until": null,
     "source": "https://www.assosistema.it/11527-2/",
-    "source_hash": "09bb18d83962e75810143e67da4229a5f5e6b0bb620ea2c81eb4216af8b118e5",
+    "source_hash": "2468c97153600b6b5494e2b95a4b64c0f981e7118de2da653f551f4c64f4e3f5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6274,6 +6274,40 @@
             "verification_status": "verified",
             "review_id": "2026-12-23-ai-lavanderie-injury-net-pay"
           }
+        }
+      }
+    },
+    "piecework": {
+      "guarantees": {
+        "shift_break": {
+          "share": "1",
+          "with_minimum": false
+        },
+        "average": {
+          "share": "1",
+          "with_minimum": false
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-245795-lavanderie-2023",
+            "title": "CCNL Lavanderie industriali 2023, testo definitivo (CNEL 245795)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245795",
+            "sha256": "cdfa2207cd7010a97b45d65123fccd7822632475cc14e7b4eef5b5e6cf705aa7"
+          },
+          "page": "104, 131-132",
+          "section": "Arts. 69, 110 and 111",
+          "quote": "una mezza quota oraria dell’utile di cottimo realizzato nelle ore di effettivo lavoro"
+        },
+        "transformation": "Enter the half-hour break at the hourly profit for hours worked. Enter leave and Christmas average at the current month or December profit respectively if at least ten days worked, otherwise the last four weeks or two fortnights. Caller selects the period; no national floor found.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:54:13.223473+00:00",
+          "verification_status": "unverified"
         }
       }
     }
