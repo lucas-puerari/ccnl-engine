@@ -21,6 +21,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import (
     CalculationStatus,
     DecisionOrigin,
+    IssueCause,
 )
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
@@ -43,11 +44,14 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time.models import TimeSupplementKind
 from italian_payroll_engine.working_time.overtime.policies import (
     CALLER_MULTIPLIER_DIFFERS,
     CCNL_BAND_APPLIED,
     TIER_NOT_APPLIED,
     CCNLOvertimeBands,
+    OvertimeRate,
+    overtime_issues,
     resolve_overtime_rate,
 )
 from tests.integration.italian_payroll_engine.irpef.declaration.builders import (
@@ -247,8 +251,84 @@ def test_band_not_in_force_on_the_event_date_fails_closed() -> None:
     """Metalmeccanico bands start in 2021: a 2020 event has no band."""
     bands = CCNLOvertimeBands.of(load_ccnl(_METAL), 2020)
     event = OvertimeEvent(date(2020, 3, 10), Decimal(1), _RATE)
-    with pytest.raises(MissingRuleError, match="in force on that"):
+    with pytest.raises(MissingRuleError) as raised:
         resolve_overtime_rate(event, bands)
+    error = raised.value
+    assert (error.as_of, error.feature, error.remediation) == (
+        date(2020, 3, 10),
+        "overtime",
+        "Pass OvertimeEvent.multiplier.",
+    )
+    assert error.detail.endswith(
+        "in force on that date; D.Lgs. 66/2003 art. 5 leaves the rate to the CCNL"
+    )
+
+
+@pytest.mark.parametrize("mode", ["caller", "percentage", "fixed"])
+def test_resolve_overtime_rate_prefers_caller_then_percentage(mode: str) -> None:
+    """The fixed hourly alternative is used only without a percentage band."""
+    bands = CCNLOvertimeBands.of(load_ccnl("commercio-confcommercio"), 2026, "4")
+    base = next(b for b in bands.bands if b.code == "OT_DIURNO")
+    fixed = base.model_copy(update={"kind": TimeSupplementKind.INDENNITA_PER_HOUR})
+    if mode == "fixed":
+        found = resolve_overtime_rate(_overtime(), replace(bands, bands=(fixed,)))
+        assert found == OvertimeRate(
+            Decimal(1), True, fixed, hourly_amount=Decimal("0.15")
+        )
+    else:
+        caller = Decimal("1.10") if mode == "caller" else None
+        found = resolve_overtime_rate(
+            _overtime(caller), replace(bands, bands=(fixed, base))
+        )
+        assert found == OvertimeRate(
+            caller or Decimal("1.15"), caller is None, base, Decimal("0.15")
+        )
+        assert found.derived is (caller is None)
+
+
+@pytest.mark.parametrize(
+    ("caller", "code", "cause"),
+    [
+        (None, TIER_NOT_APPLIED, IssueCause.RULE),
+        ("1.20", None, None),
+        ("0.85", CALLER_MULTIPLIER_DIFFERS, IssueCause.CONDITION),
+    ],
+)
+def test_overtime_issues_report_unapplied_or_mismatched_tiers(
+    caller: str | None,
+    code: str | None,
+    cause: IssueCause | None,
+) -> None:
+    """A 20% tier matches 1.20, not a 15% discount; name both skipped tiers."""
+    bands = CCNLOvertimeBands.of(load_ccnl("commercio-confcommercio"), 2026, "4")
+    base = next(b for b in bands.bands if b.code == "OT_DIURNO")
+    tier = next(b for b in bands.bands if b.code == "OT_DIURNO_EXTRA")
+    later = tier.model_copy(update={"code": "LATER"})
+    stated = Decimal(caller) if caller is not None else None
+    rate = OvertimeRate(
+        stated or Decimal("1.15"),
+        stated is None,
+        base,
+        Decimal("0.15"),
+        (
+            (tier, Decimal("0.20")),
+            (later, Decimal("0.35")),
+        ),
+    )
+    issues = overtime_issues(_overtime(stated), rate)
+    if code is None:
+        assert issues == ()
+        return
+    (issue,) = issues
+    assert (issue.code, issue.status, issue.capability, issue.cause) == (
+        code,
+        CalculationStatus.PROVISIONAL,
+        "overtime",
+        cause,
+    )
+    assert "overtime on 2026-03-10:" in issue.message
+    if caller is None:
+        assert "OT_DIURNO_EXTRA (1.20), LATER (1.35)" in issue.message
 
 
 def test_bands_of_a_ccnl_without_ruleset_cite_its_slug() -> None:
