@@ -2,10 +2,25 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict
+from datetime import date
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
+
+
+class MonthlyMissionReceipts(BaseModel):
+    """Domestic mission days first paid as receipts rather than a diaria."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    effective_from: date
+    receipt_days: int = Field(ge=1)
+    short_range_km: Decimal = Field(gt=0)
+    provenance: RuleProvenance
 
 
 class MissionExpenses(BaseModel):

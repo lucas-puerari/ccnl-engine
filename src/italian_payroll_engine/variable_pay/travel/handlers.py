@@ -25,6 +25,7 @@ from italian_payroll_engine.variable_pay.travel.hours.rules import (
     travel_wage,
     unstated_hours,
 )
+from italian_payroll_engine.variable_pay.travel.monthly import monthly_receipts
 from italian_payroll_engine.variable_pay.travel.relocation.rules import (
     RelocationAssessment,
     relocated,
@@ -73,12 +74,14 @@ class TravelAllowanceAssessment:
         tax_year: Tax year of the run, the rule version without a ruleset.
         daily_amount: Allowance of each day, the CCNL's for its hours away;
             ``None`` takes the event's.
+        receipts: Number of days paid only on receipts and the capped daily refund.
     """
 
     event: TravelAllowanceEvent
     rules: TravelAllowanceRules
     tax_year: int
     daily_amount: Decimal | None = None
+    receipts: tuple[int, Decimal] = (0, _ZERO)
 
     @property
     def daily(self) -> Decimal:
@@ -98,12 +101,17 @@ class TravelAllowanceAssessment:
     @property
     def gross(self) -> Decimal:
         """Allowance of the block: the days times the daily amount."""
-        return money(self.daily * self.event.days)
+        days, refund = self.receipts
+        return money(self.daily * (self.event.days - days) + refund * days)
 
     @property
     def exempt(self) -> Decimal:
-        """Part within the cap, left out of the IRPEF and INPS bases."""
-        return money(min(self.daily, self.cap) * self.event.days)
+        """Part within the cap plus documented meal and lodging refunds away."""
+        days, refund = self.receipts
+        exempt = min(self.daily, self.cap) * (self.event.days - days)
+        if self.event.outside_municipality:
+            exempt += refund * days
+        return money(exempt)
 
     @property
     def taxable(self) -> Decimal:
@@ -142,6 +150,14 @@ class TravelAllowanceAssessment:
                 "daily_cap": self.cap,
                 "exempt_amount": self.exempt,
                 "hours_away": "none" if event.hours_away is None else event.hours_away,
+                **(
+                    {
+                        "receipt_days": str(self.receipts[0]),
+                        "daily_refund": self.receipts[1],
+                    }
+                    if self.receipts[0]
+                    else {}
+                ),
                 **(
                     {"mission_hours": event.mission_hours}
                     if event.mission_hours is not None
@@ -428,7 +444,9 @@ def _handle_travel_allowance(
     assessment: TravelAllowanceAssessment | RelocationAssessment = (
         relocation_assessment(paid, *_tax(ctx), daily, ctx.ccnl_travel)
         if event.relocation
-        else TravelAllowanceAssessment(paid, *_tax(ctx), daily)
+        else TravelAllowanceAssessment(
+            paid, *_tax(ctx), daily, monthly_receipts(paid, ctx.ccnl_travel, daily)
+        )
     )
     gross, taxable = assessment.gross, assessment.taxable
     tfr_base, tfr = tfr_part(event, ctx.ccnl_travel, gross, taxable, hours_pay)

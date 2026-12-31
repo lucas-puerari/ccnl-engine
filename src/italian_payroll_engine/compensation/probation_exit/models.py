@@ -22,6 +22,11 @@ class ProbationExitPay(BaseModel):
     Attributes:
         longest_months: Months of the longest probation of the CCNL: an exit
             within them, without a stated probation, may owe the pay.
+        longest_days_by_level: A shorter maximum in calendar days by level.
+        longest_days_by_category: A shorter maximum taking precedence over level.
+        longest_months_roles_by_level: Roles using the general month limit
+            instead of their level's shorter limit.
+        maximum_provenance: Source of role-specific maximum periods, if separate.
         dismissal_only: Whether only a dismissal owes it.
         whole_month: Whether an exit in either half pays through month end.
         categories: The worker categories it is for; empty for every one.
@@ -40,6 +45,11 @@ class ProbationExitPay(BaseModel):
 
     longest_months: int = Field(ge=1)
     longest_days_by_level: dict[str, int] = Field(default_factory=dict)
+    longest_days_by_category: dict[WorkerCategory, int] = Field(default_factory=dict)
+    longest_months_roles_by_level: dict[str, tuple[str, ...]] = Field(
+        default_factory=dict
+    )
+    maximum_provenance: RuleProvenance | None = None
     dismissal_only: bool = False
     whole_month: bool = False
     categories: tuple[WorkerCategory, ...] = ()

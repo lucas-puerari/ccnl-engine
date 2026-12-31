@@ -37,7 +37,7 @@ def test_former_second_area_uses_the_preserved_mission_band(
     """One full day pays the exact old annex 7 rate, not the unified rate."""
     trip = TravelAllowanceEvent(
         date(2026, 3, 9),
-        days=1,
+        days=6,
         outside_municipality=True,
         meals_lodging="none",
         hours_away=Decimal(24),

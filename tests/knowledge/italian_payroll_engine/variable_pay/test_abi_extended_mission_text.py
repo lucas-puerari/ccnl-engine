@@ -34,7 +34,7 @@ def test_extended_mission_discounts_only_after_written_notice(
         result = commercio_run(
             TravelAllowanceEvent(
                 date(2026, 3, 9),
-                days=1,
+                days=6,
                 outside_municipality=True,
                 meals_lodging="none",
                 hours_away=Decimal(24),

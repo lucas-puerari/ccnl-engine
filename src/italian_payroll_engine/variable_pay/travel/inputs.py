@@ -265,8 +265,8 @@ class TravelAllowanceEvent:
             work (trasferimento, Commercio art. 186), paid the CCNL diaria
             "per il tempo strettamente necessario al trasloco" and taxed as
             art. 51 c. 7 TUIR: half exempt up to a yearly total.
-        dependants: Dependants other than children moving with the worker,
-            each paid the diaria of a transfer.
+        dependants: Eligible family members other than children moving with
+            the worker, each paid the applicable share of the transfer diaria.
         dependent_children: Dependent children moving with the worker, each
             paid the CCNL share of it.
         trip_pay: Pay of the trips of the block agreed under a CCNL that lets

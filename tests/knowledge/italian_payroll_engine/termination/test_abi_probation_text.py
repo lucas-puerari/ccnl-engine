@@ -113,6 +113,31 @@ def test_employer_probation_exit_pays_the_whole_month() -> None:
     assert amounts(result, "base_salary") == [Decimal("2742.34")]
 
 
+@pytest.mark.parametrize(
+    ("roles", "issue"),
+    [
+        (frozenset(), "probation_duties_unknown"),
+        (frozenset({"integration_2019"}), "probation_exit_unknown"),
+    ],
+)
+def test_unified_area_probation_limit_depends_on_stated_duties(
+    roles: frozenset[str], issue: str
+) -> None:
+    """After day 30 the exit still needs a certified end for month-end pay."""
+    result = commercio_run(
+        ccnl_id="bancari-abi",
+        level_code="1e2A",
+        roles=roles,
+        employment_period=EmploymentPeriod(
+            date(2026, 2, 1), date(2026, 3, 10), TerminationCause.DISMISSAL
+        ),
+    )
+    assert [
+        item.code for item in result.issues if item.code.startswith("probation_")
+    ] == [issue]
+    assert amounts(result, "base_salary")[0] < Decimal("2479.45")
+
+
 def test_employer_ending_resignation_notice_pays_the_remainder() -> None:
     """Art. 88 c. 2, signed p. 217: pay through the notice expiry.
 

@@ -16,7 +16,10 @@ from italian_payroll_engine.working_time.travel.band.models import TravelAllowan
 from italian_payroll_engine.working_time.travel.hours.models import TravelHoursTiers
 from italian_payroll_engine.working_time.travel.mission.models import MissionDiaria
 from italian_payroll_engine.working_time.travel.quota.models import TravelQuotas
-from italian_payroll_engine.working_time.travel.receipts.models import MissionExpenses
+from italian_payroll_engine.working_time.travel.receipts.models import (
+    MissionExpenses,
+    MonthlyMissionReceipts,
+)
 from italian_payroll_engine.working_time.travel.relocation.models import (
     RelocationDays,
     RelocationMonths,
@@ -164,9 +167,11 @@ class CcnlTravelAllowance(BaseModel):
             keeps the flat trasferta whole; ``None`` without one.
         excluded_levels: Levels paid none (Logistica art. 6: the riders).
         relocation_child_share: Share of the diaria of a transfer paid for
-            each dependent child moving with the worker, the other dependants
-            paid it whole (Commercio art. 186 b) 4: "ridotta a tre quinti");
-            ``None`` when the CCNL pays the worker's diaria alone.
+            each dependent child moving with the worker (Commercio art. 186
+            b) 4: "ridotta a tre quinti"); ``None`` when the CCNL pays the
+            worker's diaria alone.
+        relocation_dependant_share: Share for other eligible moving family
+            members when a family diaria is provided; one unless stated.
         relocation_days: Days of diaria a transfer pays to some levels,
             whatever the event's ``days``; ``None`` for no such clause.
         relocation_share: The diaria of a transfer as a share of the pay.
@@ -212,6 +217,7 @@ class CcnlTravelAllowance(BaseModel):
     meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None
     mission_diaria: MissionDiaria | None = None
+    monthly_mission_receipts: MonthlyMissionReceipts | None = None
     mission_expenses: MissionExpenses | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
@@ -230,6 +236,9 @@ class CcnlTravelAllowance(BaseModel):
     trip_agreement: RuleProvenance | None = None
     excluded_levels: tuple[str, ...] = ()
     relocation_child_share: Decimal | None = Field(default=None, gt=0, le=Decimal(1))
+    relocation_dependant_share: Decimal | None = Field(
+        default=None, gt=0, le=Decimal(1)
+    )
     relocation_days: RelocationDays | None = None
     relocation_share: RelocationShare | None = None
     relocation_months: RelocationMonths | None = None

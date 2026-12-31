@@ -8,6 +8,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.events import TravelAllowanceEvent
+from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -18,7 +19,7 @@ pytestmark = pytest.mark.census("bancari-abi")
     [("1e2A", "62.75"), ("3A1", "79.40"), ("QD1", "133.67")],
 )
 def test_small_city_travel_by_area(level: str, daily: str) -> None:
-    """Annex 7 p. 306: one day in a centre under 200,001 inhabitants.
+    """Annex 7 p. 306: the sixth day in a centre under 200,001 inhabitants.
 
     The printed quadro amount is EUR 133.665. DECLARED READING: round
     half up to EUR 133.67 per day, EUR 0.01 more than half-even.
@@ -26,7 +27,7 @@ def test_small_city_travel_by_area(level: str, daily: str) -> None:
     """
     trip = TravelAllowanceEvent(
         date(2026, 3, 9),
-        days=1,
+        days=6,
         outside_municipality=True,
         meals_lodging="none",
         hours_away=Decimal(24),
@@ -35,6 +36,46 @@ def test_small_city_travel_by_area(level: str, daily: str) -> None:
     assert [
         item.amount for item in result.pay_items if item.kind == "travel_allowance_item"
     ] == [Decimal(daily)]
+
+
+@pytest.mark.parametrize(("grade", "expected"), [("3A1", "229.40"), ("QD1", "283.67")])
+def test_domestic_mission_receipts_then_diaria(grade: str, expected: str) -> None:
+    """Art. 78(2-3): five EUR 30 receipts, then one full diaria."""
+    trip = TravelAllowanceEvent(
+        date(2026, 3, 9),
+        days=6,
+        outside_municipality=True,
+        meals_lodging="none",
+        documented_expenses=Decimal(30),
+    )
+    result = commercio_run(trip, ccnl_id="bancari-abi", level_code=grade)
+    assert [
+        item.amount for item in result.pay_items if item.kind == "travel_allowance_item"
+    ] == [Decimal(expected)]
+
+
+def test_domestic_mission_counts_prior_long_range_days_only() -> None:
+    """A 25 km trip does not count; five receipt days precede one diaria."""
+    short = TravelAllowanceEvent(
+        date(2026, 3, 1), 2, True, "none", distance_km=Decimal(25)
+    )
+    prior = TravelAllowanceEvent(
+        date(2026, 3, 4),
+        5,
+        False,
+        "none",
+        distance_km=Decimal(26),
+        documented_expenses=Decimal(80),
+    )
+    sixth = TravelAllowanceEvent(date(2026, 3, 9), 1, True, "none")
+    result = commercio_run(short, prior, sixth, ccnl_id="bancari-abi", level_code="3A1")
+    items = [item for item in result.pay_items if isinstance(item, TravelAllowanceItem)]
+    assert [item.amount for item in items] == [
+        Decimal(0),
+        Decimal("397.00"),
+        Decimal("79.40"),
+    ]
+    assert items[1].exempt_amount == Decimal(0)
 
 
 @pytest.mark.parametrize(
@@ -57,7 +98,7 @@ def test_larger_city_amount_selected_from_population(
     """Annex 7 p. 306: area and town size select the printed daily rate."""
     trip = TravelAllowanceEvent(
         date(2026, 3, 9),
-        days=1,
+        days=6,
         outside_municipality=True,
         meals_lodging="none",
         hours_away=Decimal(24),

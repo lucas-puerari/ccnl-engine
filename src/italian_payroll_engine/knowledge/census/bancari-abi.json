@@ -1428,7 +1428,7 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_a_full_unpaid_month_loses_ferie_and_thirteenth_accrual",
         "tests/knowledge/italian_payroll_engine/compensation/test_abi_residual_clauses_text.py::test_short_unpaid_suspension_keeps_ferie_twelfth"
       ],
-      "remediation": "Keep the ferie twelfth for an otherwise qualifying month with a partial unpaid absence, including a suspension; drop it for a wholly unpaid payroll month. Retain the separate whole-service rule for hires and exits and the sickness rule."
+      "remediation": "Keep the ferie twelfth for an otherwise qualifying month with a partial unpaid absence, including a suspension; drop it for a wholly unpaid payroll month. Retain the separate whole-service rule for hires and exits and the sickness rule. Declared worker-favourable reading: a paid absence does not lose a whole twelfth, subject to the separate sickness rule."
     },
     {
       "id": "leave_foc_contribution",
@@ -2206,7 +2206,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_employer_stated_move_days_pay_the_signed_diaria[family-minimum]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_a_moving_partner_is_paid_at_the_stated_family_diaria"
       ],
-      "remediation": "TravelAllowanceEvent.dependent_children or daily_amount states family; employer checks 15-30 days and actual moving household. The 60% share uses the applicable own rate, including unified-area and preserved former second-area rates. Use dependent_children for children; for other eligible family members state the combined daily amount, with the moving days certified separately."
+      "remediation": "The employer checks 15-30 settlement days and actual moving household. The 60% share uses the applicable own rate, including unified-area and preserved former second-area rates. State children as dependent_children and other eligible family members as dependants, with moving days certified separately."
     },
     {
       "id": "relocation_allowance_area_rent_difference",
@@ -2344,7 +2344,7 @@
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-settlement]",
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_relocation_text.py::test_the_quadro_settlement_days_take_the_quadro_rate[quadro-with-one-moving-child]"
       ],
-      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; the annual cap and separated move days are not enforced."
+      "remediation": "Employer states days needed: normally <=60 alone or <=120 with family; the annual cap and separated move days are not enforced. Art. 97(4), signed PDF p. 234, applies 60% of the worker’s daily rate to each eligible family member on the moving days. State children as dependent_children and other eligible family members as dependants."
     },
     {
       "id": "relocation_allowance_quadri_short_notice",
@@ -3906,7 +3906,7 @@
         "tests/knowledge/italian_payroll_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[dismissal]",
         "tests/knowledge/italian_payroll_engine/termination/test_abi_probation_text.py::test_no_notice_on_end_during_probation[resignation]"
       ],
-      "remediation": "Art. 41 cc. 1, 3-4, p. 112: use a 30-day ordinary maximum for the unified area to bound missing-fact checks. The caller states the actual probation end (including any extension); within it, no notice and an employer exit pays through month end."
+      "remediation": "Art. 41 cc. 1, 3-4, p. 112: Use 30 calendar days for manual workers or former first-area duties in 1e2A, and three months for other duties. The integration_2019, unified_area_cash_duties and profile h roles already certify former second-area duties; otherwise certify former_second_area_duties if applicable. When unified-area duties are unstated, retain the shorter limit and issue a notice when it changes the payroll check. The actual probation end, including any extension, remains an employer fact and is not inferred from the limit. Within certified probation, no notice and an employer exit pays through month end."
     },
     {
       "id": "termination_notice_resignation",
@@ -4329,9 +4329,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[3A1-79.40]",
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[QD1-133.67]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_small_city_travel_by_area[QD1-133.67]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_domestic_mission_receipts_then_diaria[3A1-229.40]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_abi_travel_text.py::test_domestic_mission_receipts_then_diaria[QD1-283.67]"
       ],
-      "remediation": "Annex 7 p. 306: select the rate by area and destination_population. Art. 78(4) uses one third for each stated meal and overnight stay and at least two thirds above ten hours. The printed small-town QD rate 133.665 rounds half-up to EUR 133.67."
+      "remediation": "Annex 7 p. 306: select the rate by area and destination_population. Art. 78(4) uses one third for each stated meal and overnight stay and at least two thirds above ten hours. The printed small-town QD rate 133.665 rounds half-up to EUR 133.67. In a domestic calendar month, count the chronologically supplied non-short-range mission blocks: cap the first five days’ documented board and lodging at the applicable daily allowance, then use the daily allowance. Quadri are never paid a diaria for the first five days. No receipts stated means no refund. Within 25 km, do not pay these components or count the day; the separate actual travel refund is unaffected. Caller supplies distance for a short-range trip and settles the rare authorised exceptions separately. For partial runs supply the whole calendar month’s mission blocks together. An explicit daily_amount states a separately settled diaria and is not repriced. For separately authorised hotel reimbursement or employer-provided lodging, art. 78(5), p. 196, reduces the diaria by one third; submit the settled rate and separate reimbursement. The alternative receipt-plus-residual split after the threshold and multiple movements over 50 km under the clarification on p. 197 are employer-certified, not inferred from a single distance or receipt."
     },
     {
       "id": "travel_allowance_italy_city_level",
