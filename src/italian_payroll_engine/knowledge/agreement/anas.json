@@ -27,6 +27,13 @@
         "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
         "pages": [],
         "published_on": "2025-12-18"
+      },
+      {
+        "document_id": "cnel-1291",
+        "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+        "kind": "cnel",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+        "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
       }
     ],
     "extraction": {
@@ -79,6 +86,18 @@
       {
         "kind": "source",
         "text": "COMPORTO OF SEVERAL EPISODES (Art. 48 cc. 2 and 12, PDF pp. 78-79 of https://www.fitcisl.org/wp-content/uploads/2026/11/CCNL-ANAS-2025-2027.pdf, sha256 b4f0c9158b3c4e88f05a485c378063546d89803c9b0c518dbe357dc996fd9804): '2. Il diritto alla conservazione del posto cessa quando il lavoratore, anche per effetto di una pluralità di episodi morbosi, raggiunga il limite di 24 mesi di assenza entro l’arco massimo di 48 mesi consecutivi. I termini si computano dal primo giorno del primo periodo di assenza per malattia. [...] 12. Ai fini del comma 2 del presente articolo, per il computo del comporto, il periodo di un mese si intende convenzionalmente pari a 30 giorni.' Modelled as an anchored comporto window: 720 days summed over the episodes of an arc of 48 months from the first day of the first episode, the next arc opening on the first episode after it ends (maintainer decision of 2026-12-05)."
+      },
+      {
+        "kind": "simplification",
+        "text": "ANAS Art. 108 refers to the 1997 protocol. The historic risk and cash amounts are now computed. Later increases are not known. Continuing duty and the risk-day count are employer facts.",
+        "capability": "base_salary",
+        "monetary_impact": "unknown",
+        "limitation": {
+          "variant": "anas_protocol_rates_missing",
+          "remediation": "Resolved by the protocol in CNEL 1291, printed p. 121, and the decision to retain its historical rates pending independent review.",
+          "status": "resolved",
+          "resolved_by": "source"
+        }
       }
     ]
   },
@@ -666,6 +685,45 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Cash handling allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "20.14"
+              }
+            ]
+          },
+          "role": "cash_handling",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "part_time_proportionable": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1291",
+                "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+                "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
+              },
+              "page": "121",
+              "section": "Protocol of 14 February 1997, point 3",
+              "quote": "in ₤ 39.000 mensili."
+            },
+            "transformation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:32:13.610675+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -901,6 +959,45 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Cash handling allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "20.14"
+              }
+            ]
+          },
+          "role": "cash_handling",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "part_time_proportionable": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1291",
+                "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+                "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
+              },
+              "page": "121",
+              "section": "Protocol of 14 February 1997, point 3",
+              "quote": "in ₤ 39.000 mensili."
+            },
+            "transformation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:32:13.610675+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1136,6 +1233,45 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Cash handling allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "20.14"
+              }
+            ]
+          },
+          "role": "cash_handling",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "part_time_proportionable": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1291",
+                "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+                "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
+              },
+              "page": "121",
+              "section": "Protocol of 14 February 1997, point 3",
+              "quote": "in ₤ 39.000 mensili."
+            },
+            "transformation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:32:13.610675+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1371,6 +1507,45 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Cash handling allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "20.14"
+              }
+            ]
+          },
+          "role": "cash_handling",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "part_time_proportionable": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1291",
+                "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+                "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
+              },
+              "page": "121",
+              "section": "Protocol of 14 February 1997, point 3",
+              "quote": "in ₤ 39.000 mensili."
+            },
+            "transformation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:32:13.610675+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1606,6 +1781,45 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Cash handling allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "20.14"
+              }
+            ]
+          },
+          "role": "cash_handling",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "part_time_proportionable": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1291",
+                "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+                "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
+              },
+              "page": "121",
+              "section": "Protocol of 14 February 1997, point 3",
+              "quote": "in ₤ 39.000 mensili."
+            },
+            "transformation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:32:13.610675+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -1841,6 +2055,45 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Cash handling allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "20.14"
+              }
+            ]
+          },
+          "role": "cash_handling",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "part_time_proportionable": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1291",
+                "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+                "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
+              },
+              "page": "121",
+              "section": "Protocol of 14 February 1997, point 3",
+              "quote": "in ₤ 39.000 mensili."
+            },
+            "transformation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:32:13.610675+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2076,6 +2329,45 @@
             }
           },
           "apprenticeship_pct_relevant": true
+        },
+        {
+          "code": "CASH_HANDLING",
+          "description": "Cash handling allowance",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-09-01",
+                "valid_until": null,
+                "value": "20.14"
+              }
+            ]
+          },
+          "role": "cash_handling",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "part_time_proportionable": false,
+          "apprenticeship_pct_relevant": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-1291",
+                "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+                "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
+              },
+              "page": "121",
+              "section": "Protocol of 14 February 1997, point 3",
+              "quote": "in ₤ 39.000 mensili."
+            },
+            "transformation": "Historical rate, with no later amount found. Convert ITL 39000 at 1936.27 ITL/EUR and round to EUR 20.14. Pay a whole monthly allowance for a formally assigned continuing cash-handling role, without part-time scaling or a thirteenth payment. Treat the item as variable remuneration under Art. 97; it is not an hourly supplement base.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:32:13.610675+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -2378,6 +2670,45 @@
           }
         }
       }
+    ],
+    "daily_presence_allowances": [
+      {
+        "code": "RISK_ALLOWANCE",
+        "description": "Risk allowance",
+        "rate": {
+          "periods": [
+            {
+              "valid_from": "2024-09-01",
+              "valid_until": null,
+              "value": "1.24"
+            }
+          ]
+        },
+        "role": "risk_duty",
+        "uncommon_role": true,
+        "day_kind": "eligible",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-1291",
+              "title": "ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291",
+              "sha256": "56e10c6f3db4c27aeedc244d23774b11926d5fed970b3e4b6cfc0db8716c65e4"
+            },
+            "page": "121",
+            "section": "Protocol of 14 February 1997, point 3",
+            "quote": "₤ 2.400 al giorno per le giornate di effettiva presenza, infortunio sul lavoro, malattie derivanti da infortunio e malattie professionali."
+          },
+          "transformation": "Historical rate, with no later amount found. Convert ITL 2400 at 1936.27 ITL/EUR and round to EUR 1.24 per day. The continuing risk duty role excludes occasional work. The caller counts days of presence, work injury, and illness from injury or occupational disease once each under PeriodFacts.allowance_eligible_days. A missing count is reported, not inferred from ordinary attendance.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T12:32:13.610675+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      }
     ]
   },
   "apprenticeship": [
@@ -2419,7 +2750,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-    "source_hash": "a412b4eab415e4dd2e4b6cf2732b2eeff692fb0ca722b1355f58e5e7dcbe61c1",
+    "source_hash": "0b4221c5239d9c216e7edc0ad3ffc4d65f6768044c878dc58af9d4bf8c149a62",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

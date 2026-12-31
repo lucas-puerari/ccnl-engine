@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 144 su 145 |
+| **Clausole con risposta** | 144 su 149 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -60,10 +60,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Tabelle F-G | non cambia la busta paga |
     | Voci della retribuzione | Art. 38 | calcolata |
 
-??? note "Scatti e premi di anzianità: 5 clausole, 5 calcolate"
+??? note "Scatti e premi di anzianità: 6 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Progressione economica dei ricercatori | Art. 16 / Art. 8 | calcolata |
+    | Progressione economica dei ricercatori | Art. 4 cc. 6 e 9 [↗](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO) | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 142, comma 7 | calcolata |
     | Scatti di anzianità | Art. 38, comma 1(A)(2) | calcolata |
     | Scatti di anzianità | Art. 53, commi 1-2 | calcolata |
@@ -154,11 +155,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 9, comma 5 | calcolata |
     | Congedo parentale | Art. 9, comma 9 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 20 clausole, 13 calcolate"
+??? note "Indennità, trasferte e rimborsi: 23 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Indennità di funzione | Art. 9 cc. 2-4 [↗](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO) | calcolata, lettura da confermare |
     | Indennità di posizione | Art. 46 | calcolata |
     | Indennità di responsabilità | Art. 10 | calcolata |
+    | Indennità di responsabilità | Art. 10 c. 1 [↗](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO) | calcolata, lettura da confermare |
+    | Indennità di responsabilità ricercatori | Art. 8 cc. 1-2 [↗](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO) | calcolata, lettura da confermare |
     | Indennità di responsabilità ricercatori | Art. 9 | calcolata |
     | Indennità di rischio radiologico | Art. 47 | calcolata |
     | Indennità fissa contrattuale | Art. 147 | non cambia la busta paga |

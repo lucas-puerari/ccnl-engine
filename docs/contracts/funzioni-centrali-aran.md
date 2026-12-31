@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 66 su 167 |
+| **Clausole con risposta** | 66 su 169 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
@@ -167,7 +167,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 26(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Congedo per malattia del figlio | Art. 26(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 30 clausole, 1 calcolata"
+??? note "Indennità, trasferte e rimborsi: 32 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Incentivo alla mobilità | Art. 33(2)(h) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
@@ -182,10 +182,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di amministrazione | Tabella G - Agenzie fiscali [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Indennità di amministrazione | Tabella G - CNEL [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Indennità di amministrazione | Tabella G - Ministeri [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Indennità di bilinguismo | Art. 42 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Indennità di bilinguismo | Tabella 6 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Indennità di bilinguismo | Tabella 8 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
-    | Indennità di bilinguismo | Tabella I [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
+    | Indennità di bilinguismo | Art. 42 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
+    | Indennità di bilinguismo | Art. 57 [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
+    | Indennità di bilinguismo | Art. 58 [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
+    | Indennità di bilinguismo | Tabella 6 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
+    | Indennità di bilinguismo | Tabella 8 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
+    | Indennità di bilinguismo | Tabella I [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata, lettura da confermare |
     | Indennità di ente | Art. 58(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Indennità di ente | Tabella G - Enti pubblici [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Indennità di posizione | Art. 17(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |

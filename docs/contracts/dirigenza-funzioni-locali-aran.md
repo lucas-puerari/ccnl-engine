@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 148 |
+| **Clausole con risposta** | 11 su 150 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -134,13 +134,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 12 c. 3 | calcolata |
     | Congedo per malattia del figlio | Art. 12 c. 4 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 31 clausole, 0 calcolate"
+??? note "Indennità, trasferte e rimborsi: 32 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per supporto intramurario | Art. 29 c. 1 lett. j | non ancora calcolata |
-    | Diritti di segreteria | Art. 105 cc. 1, 3 | non ancora calcolata |
+    | Diritti di segreteria | Art. 105 cc. 1, 3 | calcolata, lettura da confermare |
     | Incentivo alla mobilità | Art. 52 | non ancora calcolata |
-    | Indennità di bilinguismo | Art. 95 | non ancora calcolata |
+    | Indennità di bilinguismo (2 clausole) | Art. 95 | calcolata, lettura da confermare |
     | Indennità di polizia giudiziaria | Art. 94 c. 3 | non ancora calcolata |
     | Indennità di struttura complessa | Art. 32 | non ancora calcolata |
     | Indennità di struttura complessa | Art. 81 c. 2 | non ancora calcolata |
@@ -159,10 +159,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione di posizione | Art. 99 c. 1 lett. b | non ancora calcolata |
     | Rimborso spese di formazione | Art. 51 c. 7 | non ancora calcolata |
 
-??? note "Part-time e contratti a termine: 1 clausola, 0 calcolate"
+??? note "Part-time e contratti a termine: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time | Art. 96 c. 3 | non ancora calcolata |
+    | Part-time | Art. 4 c. 6, p. 6 [↗](https://docs.univr.it/documenti/Documento/allegati/allegati282860.pdf) | calcolata, lettura da confermare |
+    | Part-time | Art. 96 c. 3 | calcolata, lettura da confermare |
 
 ??? note "Fondi, previdenza e welfare: 8 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

@@ -211,6 +211,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 |---|---|---|---|
 | Tabella retributiva operai OTI CCNL A181 rinnovo 04/12/2025. Tranches 01/01/2026, 01/01/2027, 01/01/2028. Conglobato. Parametri Art. 49 CCNL 2021: L1=100, L2=108, L3=111, L4=116, L5=123. | tabella_retributiva | 2025-12-04 | [↗](https://redigo.info/) |
 | CCNL previgente 2021: Art. 49 parametri operai, Art. 7 apprendistato sotto-inquadramento, Art. 52 modello conglobato div=169. Structural rules carried forward to 2025 rinnovo (2025 PDF image-only; full text unavailable). | altro | 2021-01-01 | non disponibile |
+| CCNL per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 2025-2028 | associazione | — | [↗](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf) |
+| CIMIF, regolamento nel modulo prestazioni 2024 | associazione | — | [↗](https://www.fondocimif.it/wp-content/uploads/2024/07/MOD_01R-Modulo-Richiesta-prestazioni-spese-sanitarie-Cimif-2024-1.pdf) |
 
 ??? note "Note di copertura"
     CCNL A181 — Sistemazioni Idraulico-Forestali (Operai OTI). Split from impiegati contract: salary bands overlap, requiring separate files for correct engine ordering and under-classification apprenticeship. 5 livelli operai (O1-O5). Conglobato. Divisore 169, 14 mensilita.

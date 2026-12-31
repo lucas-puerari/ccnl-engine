@@ -12,6 +12,12 @@
       "sha256": "b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76",
       "version": "CCNL Area Funzioni Locali 2016-2018",
       "signed_on": "2020-12-17"
+    },
+    {
+      "url": "https://docs.univr.it/documenti/Documento/allegati/allegati282860.pdf",
+      "sha256": "6d528a617478f98eb6b19256ef312365c9098d0fe812766a42df16245b368cdb",
+      "version": "Supplementary CCNL of 22 February 2001, reduced-hours management in the health service",
+      "signed_on": "2001-02-22"
     }
   ],
   "institutes": [
@@ -1641,6 +1647,28 @@
       "quote": "per i dirigenti\namministrativi, tecnici e professionali, l’intera retribuzione di cui alla tabella allegata",
       "requirement_ids": [
         "workplace_injury_pta_base"
+      ]
+    },
+    {
+      "id": "bilingual_allowance",
+      "variant": "pta_fallback",
+      "clause": "Art. 95 c. 4",
+      "text": 1,
+      "page": 111,
+      "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali.",
+      "requirement_ids": [
+        "bilingual_allowance_pta_fallback"
+      ]
+    },
+    {
+      "id": "part_time",
+      "variant": "pta_pre_2020_exclusivity",
+      "clause": "Art. 4 c. 6",
+      "text": 2,
+      "page": 6,
+      "quote": "L’indennità di esclusività è percepita per intero",
+      "requirement_ids": [
+        "part_time_pta_pre_2020_exclusivity"
       ]
     }
   ],

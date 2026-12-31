@@ -10,9 +10,14 @@ from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 
 class ProjectPayCap(BaseModel):
-    """Share of the annual tabular salary allowed for designated events."""
+    """Share of annual salary allowed for designated events.
+
+    If ``salary_fact`` is set, the employer certifies the eligible annual
+    salary instead of using the agreement table.
+    """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     share: Decimal = Field(gt=0, le=1)
+    salary_fact: bool = False
     provenance: RuleProvenance

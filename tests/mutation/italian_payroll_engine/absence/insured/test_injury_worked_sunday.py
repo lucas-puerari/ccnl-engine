@@ -43,14 +43,23 @@ _HIRED = date(2025, 1, 1)
         ("turismo-federalberghi", "4", Weekday.SUNDAY, ["19.21"]),
         ("turismo-federalberghi", "4", Weekday.MONDAY, ["38.43"]),
         ("laterizi-industria-f021", "C", Weekday.MONDAY, ["67.26"]),
-        ("sistemazioni-idraulico-forestali-operai", "O4", Weekday.MONDAY, []),
+        # Art. 60: 8 x (1537.90 / 26) less 10 INAIL days at 60% of
+        # 1537.90 / 169 x 40 / 6 x 14 / 12. No direct fund payment stated.
+        ("sistemazioni-idraulico-forestali-operai", "O4", Weekday.MONDAY, ["48.53"]),
+        ("alimentaristi-cooperative-e016", "6", Weekday.MONDAY, []),
     ],
-    ids=["rest-on-sunday", "rest-on-monday", "laterizi-net", "no-injury-clause"],
+    ids=[
+        "rest-on-sunday",
+        "rest-on-monday",
+        "laterizi-net",
+        "forest-full-top-up",
+        "no-injury-clause",
+    ],
 )
 def test_a_holiday_on_a_worked_sunday_is_paid_in_the_injury(
     ccnl_id: str, level: str, rest: Weekday, top_up: list[str]
 ) -> None:
-    """The top-up of November; none in a CCNL without an injury clause."""
+    """November top-ups reflect the agreement and the weekly rest day."""
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 11),
@@ -73,3 +82,8 @@ def test_a_holiday_on_a_worked_sunday_is_paid_in_the_injury(
     )
     paid = [i.amount for i in result.pay_items if i.item_id.endswith("_evt0_intg")]
     assert paid == [Decimal(amount) for amount in top_up]
+    if ccnl_id == "sistemazioni-idraulico-forestali-operai":
+        (notice,) = (
+            i for i in result.issues if i.code == "injury_direct_fund_unstated"
+        )
+        assert not notice.blocks

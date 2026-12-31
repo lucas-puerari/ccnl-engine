@@ -29,11 +29,13 @@
         "section": "Art. 61, printed p. 92 (PDF p. 93)"
       },
       "discriminant": "cimif_direct_settlement",
-      "rule": "ccnl/sistemazioni-idraulico-forestali-operai:workplace_injury",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/sistemazioni-idraulico-forestali-operai.json#/work_rules/insured_absence/injury/direct_fund_offset",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "NOT FOUND: the CIMIF regulations specifying payable days, amount and settlement under Art. 61. Keep statutory employer injury pay; the 80% difference is a cap, not a rate. The alternative direct payment cannot be priced without the regulations."
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_direct_fund.py::test_only_confirmed_fund_payment_changes_top_up"
+      ],
+      "remediation": "Offset the employer top-up only if the caller confirms that CIMIF pays. The fund payment is limited by the gap to 80% of global daily wages and by the fund rates and annual limits; no payslip earning. Unknown payment leaves the full top-up and a notice."
     }
   ]
 }

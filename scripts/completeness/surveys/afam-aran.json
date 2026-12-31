@@ -48,6 +48,18 @@
       "sha256": "e3e567d838c91749a194acedf737b06c676bd6fcfc39007c3d7077641fb18341",
       "version": "CCNL Istruzione e Ricerca 19 aprile 2018, signed edition",
       "signed_on": "2018-04-19"
+    },
+    {
+      "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
+      "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea",
+      "version": "CCNI Scuola 31 August 1999",
+      "signed_on": "1999-08-31"
+    },
+    {
+      "url": "https://silviodamico.trasparenza.info/files/49182f81e6a13cf5eaa496d51fea6406",
+      "sha256": "4d80caf3b1ace80bc67a897b297481d516dd62e50b5040a3d7c5e60fd3642047",
+      "version": "AFAM second economic biennium 2008-2009, 4 August 2010",
+      "signed_on": "2010-08-04"
     }
   ],
   "institutes": [
@@ -1194,6 +1206,28 @@
       "requirement_ids": [
         "annual_leave_teaching_probation_cashout"
       ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "teacher_director_fixed",
+      "clause": "Table B, fixed base",
+      "text": 8,
+      "page": 62,
+      "quote": "importo base in misura 4.728.000",
+      "requirement_ids": [
+        "role_allowance_teacher_director_fixed"
+      ]
+    },
+    {
+      "id": "role_allowance",
+      "variant": "teacher_director_isia",
+      "clause": "Table B, fixed base",
+      "text": 8,
+      "page": 62,
+      "quote": "importo base in misura 4.728.000",
+      "requirement_ids": [
+        "role_allowance_teacher_director_isia"
+      ]
     }
   ],
   "exclusions": [
@@ -1308,8 +1342,16 @@
       "page": 57,
       "quote": "con il criterio della temporizzazione",
       "reason": "This historical payment or placement ended before 2026, the first year covered by the engine."
+    },
+    {
+      "institute": "historical_second_biennium_salary_table",
+      "clause": "Art. 2",
+      "text": 9,
+      "page": 2,
+      "quote": "incrementati dalle misure mensili lorde, per tredici mensilità",
+      "reason": "These historical increases are already superseded by later salary tables in the engine’s supported periods."
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "NOT FOUND as standalone signed local texts: AFAM 11 April 2006 and the separate 4 August 2010 second economic biennium (2008-2009). The ARAN compilation supplies excerpts only. The 2005 harassment annex and the referred 1995/1999 teacher-director rates were not located. Legacy clauses are not exhaustively audited."
+  "perimeter_reason": "The second economic biennium of 4 August 2010 is available; its historical increases and awards are outside the current payroll years. A reprint of 11 April 2006 is available but Table E differs on the final effective date between local editions. The older school sources locate the fixed teacher-director amount, annual parameter and function differential. The 2005 harassment annex remains missing, and legacy clauses are not exhaustively audited."
 }

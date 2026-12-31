@@ -71,6 +71,31 @@ def test_the_fee_of_the_run(
     assert _due(enrolled_on, competence, hired) == expected
 
 
+@pytest.mark.parametrize(
+    "agreement",
+    ["afam-aran", "istruzione-ricerca-aran", "dirigenza-istruzione-ricerca-aran"],
+)
+def test_espero_paper_enrolment(agreement: str) -> None:
+    """Paper enrolment costs the worker EUR 2.58 once; online costs nothing."""
+    fund = next(
+        f for f in load_ccnl(agreement).parameters.employer_funds if f.code == "ESPERO"
+    )
+    joined = PensionFundEnrolment(
+        "ESPERO", Decimal("0.01"), tfr_to_fund=True, enrolled_on=date(2026, 12, 17)
+    )
+    december = date(2026, 12, 1)
+    paper = replace(joined, paper_enrolment=True)
+    assert enrolment_fee_due(fund, paper, _HIRED, december, 0) == EnrolmentFeeDue(
+        employee=Decimal("2.58")
+    )
+    assert enrolment_fee_due(fund, joined, _HIRED, december, 0) == EnrolmentFeeDue()
+    assert (
+        enrolment_fee_due(fund, paper, _HIRED, date(2027, 1, 1), 0) == EnrolmentFeeDue()
+    )
+    earlier = replace(paper, enrolled_on=date(2026, 12, 16))
+    assert enrolment_fee_due(fund, earlier, _HIRED, december, 0) == EnrolmentFeeDue()
+
+
 def _timed(
     timing: EnrolmentFeeTiming,
     enrolled_on: date | None,

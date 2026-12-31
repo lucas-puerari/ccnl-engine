@@ -18,6 +18,8 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine import Employment
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
@@ -58,6 +60,26 @@ _EMPLOYMENT = Employment(
     seniority=new_hire(),
     contract_type=Permanent(),
 )
+
+
+@pytest.mark.census("forze-polizia-ordinamento-civile")
+@pytest.mark.parametrize("has_pay", [True, False])
+def test_police_fine_is_capped_on_fixed_monthly_pay(has_pay: bool) -> None:
+    """The limit on EUR 3,000 is EUR 500 without any hourly divisor."""
+    chain = MonthlyPayChain(base=Decimal(2850), seniority=Decimal(150), allowances=())
+    terms = HourlyTerms(
+        ccnl=load_ccnl("forze-polizia-ordinamento-civile"),
+        level_code="AGENTE",
+        month_chain=chain if has_pay else None,
+    )
+    ctx = cast("_EventHandlerCtx", SimpleNamespace(hourly=terms))
+    effect = _handle_disciplinary_fine(DisciplinaryFineEvent(_DAY, Decimal(600)), ctx)
+    (decision,) = effect.decisions
+    assert decision.amount == (Decimal(500) if has_pay else Decimal(600))
+    assert decision.source is not None
+    assert effect.issues[0].code == (
+        "disciplinary_fine_above_cap" if has_pay else "disciplinary_fine_cap_unchecked"
+    )
 
 
 def _run(*events: DisciplinaryFineEvent) -> PeriodResult:

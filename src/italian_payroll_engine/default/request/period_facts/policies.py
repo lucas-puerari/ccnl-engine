@@ -317,6 +317,13 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "site-based daily allowance has a missing_fact site_presence_days "
         "blocker; zero states no days at the site",
     ),
+    "PeriodFacts.allowance_eligible_days": requires_fact(
+        "base_salary",
+        "facts.allowance_eligible_days",
+        _PERIOD_REPORTED,
+        "only an active allowance that counts contractually eligible days asks "
+        "for this count; zero states that no days qualify",
+    ),
     "PeriodFacts.weekly_rest_days": absence_is_fact(
         "the regular weekly rest day applies to holiday coincidence"
     ),
@@ -348,6 +355,12 @@ PERIOD_FACT_DEFAULTS: dict[str, FieldDefault] = {
         "facts.standard_meal_cost",
         _PERIOD_REPORTED,
         "cost of the standard meal is unknown for the worker contribution",
+    ),
+    "PeriodFacts.annual_cap_salary": requires_fact(
+        "base_salary",
+        "facts.annual_cap_salary",
+        _PERIOD_REPORTED,
+        "certified annual salary is required for these designated payments",
     ),
     "PeriodFacts.project_paid_ytd": requires_fact(
         "base_salary",

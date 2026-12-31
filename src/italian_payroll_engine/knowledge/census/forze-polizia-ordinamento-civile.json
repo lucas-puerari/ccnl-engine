@@ -206,6 +206,38 @@
       "remediation": "Add the specific Art. 17 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
     },
     {
+      "id": "disciplinary_fine_fixed_pay",
+      "institute": "disciplinary_fine",
+      "variant": "fixed_pay",
+      "source": {
+        "document_id": "dpr-737-1981-art-4",
+        "section": "Art. 4"
+      },
+      "discriminant": "disciplinary fine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#/work_rules/fine_caps/0",
+      "calculation": "disciplinary_fine",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/personal_withholding/fine/test_fine.py::test_police_fine_is_capped_on_fixed_monthly_pay[True]"
+      ],
+      "remediation": "The special statutory ceiling is five thirtieths of actual fixed monthly salary and other fixed continuous allowances, not the general four-hour fine cap or the daily divisor for absences."
+    },
+    {
+      "id": "extraordinary_leave_attendance",
+      "institute": "extraordinary_leave",
+      "variant": "attendance",
+      "source": {
+        "document_id": "dpr-226-2026-art-7",
+        "section": "Art. 7 c. 1"
+      },
+      "discriminant": "three days counted and two not counted",
+      "rule": "Employer attendance account, not payroll",
+      "calculation": "extraordinary_leave",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "The employer tracks which three days use the extraordinary leave balance and which two do not. This attendance distinction changes no pay amount."
+    },
+    {
       "id": "fixed_police_supplement_superintendent_2009",
       "institute": "fixed_police_supplement",
       "variant": "superintendent_2009",

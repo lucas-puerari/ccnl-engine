@@ -321,6 +321,23 @@
       "remediation": "Recheck Art. 14 c. 3 (congedi dei genitori), CCNL Area Istruzione e Ricerca 2019-2021, 7 agosto 2024 (copia di un sindacato firmatario) (PDF p. 20)."
     },
     {
+      "id": "pension_fund_espero_joining_fee",
+      "institute": "pension_fund",
+      "variant": "espero_joining_fee",
+      "source": {
+        "document_id": "espero-cost-sheet-2026-12",
+        "section": "Spese di adesione"
+      },
+      "discriminant": "paper enrolment",
+      "calculation": "pension_fund",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-istruzione-ricerca-aran.json#/parameters/employer_funds/1/enrolment_fee",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[dirigenza-istruzione-ricerca-aran]"
+      ],
+      "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
+    },
+    {
       "id": "position_pay_first_fascia_fixed",
       "institute": "position_pay",
       "variant": "first_fascia_fixed",

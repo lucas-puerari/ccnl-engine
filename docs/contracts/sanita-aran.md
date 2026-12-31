@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 161 su 173 |
+| **Clausole con risposta** | 161 su 174 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -169,10 +169,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 45 cc. 2-3 | calcolata |
     | Permessi legge 104 | Art. 39 c. 1 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 40 clausole, 31 calcolate"
+??? note "Indennità, trasferte e rimborsi: 41 clausole, 33 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di bilinguismo | Art. 112 cc. 1-2 | non ancora calcolata |
+    | Indennità di bilinguismo (2 clausole) | Art. 112 cc. 1-2 | calcolata, lettura da confermare |
     | Indennità di funzione | Art. 15 | calcolata |
     | Indennità di polizia giudiziaria | Art. 111 c. 1 | calcolata |
     | Indennità di posizione | Art. 22 c. 1 lett. a | calcolata |

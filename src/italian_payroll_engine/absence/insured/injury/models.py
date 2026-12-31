@@ -8,6 +8,9 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.absence.insured.injury.fund.models import (
+    DirectFundOffset,
+)
 from italian_payroll_engine.absence.insured.injury.hourly.rules import (
     HourlyInjuryIntegration,
 )
@@ -146,6 +149,7 @@ class InjuryRules(BaseModel):
             injury day, in place of one set (Chimica art. 40 C: 3, 4 or 5
             months in full, then 5, 6 or 7 at half).
         net_basis: Whether the measures are of the net pay.
+        direct_fund_offset: Limits when a fund pays part of the top-up directly.
         advanced: Whether the employer advances the INAIL indemnity on the
             payslip (and claims it back from INAIL).
         advanced_from: First day of an injury it advances (Portieri art. 112 c. 2:
@@ -218,6 +222,7 @@ class InjuryRules(BaseModel):
     seniority_bands: tuple[InjurySeniorityBands, ...] = ()
     hourly_integration: HourlyInjuryIntegration | None = None
     net_basis: bool = False
+    direct_fund_offset: DirectFundOffset | None = None
     advanced: bool = False
     advanced_from: date | None = None
     advanced_permanent_only: bool = False

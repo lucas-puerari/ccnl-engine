@@ -120,6 +120,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
         fund_opt_ins: Funds whose optional worker share the worker pays, or
             it joins; ``Employment`` documents the other ``funds_*`` fields.
         presence_days: Days at work, ``site_presence_days`` on site; ``None`` unknown.
+        allowance_eligible_days: Count under the daily allowance's eligibility rule.
         cash_duty_days: Certified (desk hours, scheduled day hours) pairs;
             ``None`` means unknown and empty means no cash-desk assignment.
         meal_benefit_days: Days of electronic meal vouchers; ``None`` is unknown.
@@ -226,6 +227,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     paid_into_fund_before: bool | None = None
     presence_days: int | None = None
     site_presence_days: int | None = None
+    allowance_eligible_days: int | None = None
     cash_duty_days: tuple[tuple[Decimal, Decimal], ...] | None = None
     holidays_as_permit: tuple[str, ...] = ()
     weekly_rest_days: frozenset[date] | None = None
@@ -234,6 +236,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
     meal_voucher_cost: Decimal | None = None
     standard_meal_cost: Decimal | None = None
     project_paid_ytd: Decimal | None = None
+    annual_cap_salary: Decimal | None = None
     foreign_service: bool = False
     foreign_iis_monthly: Decimal | None = None
     individual_elements: tuple[IndividualElement, ...] = ()
@@ -289,6 +292,7 @@ class PeriodCalculationRequest(EntrustedWork, WithheldSums):
             "meal_voucher_cost",
             "standard_meal_cost",
             "project_paid_ytd",
+            "annual_cap_salary",
         ):
             require_decimal(
                 getattr(self, name),
