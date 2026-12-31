@@ -1,7 +1,10 @@
 """Direct eligibility and payment fractions for presence allowances."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -11,12 +14,20 @@ from italian_payroll_engine.agreement.validity.rules import (
     ValidityPeriod,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.presence.models import DailyPresenceAllowance
+from italian_payroll_engine.compensation.allowance.duration.rules import DutyIncrease
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.presence.rules import (
     _duty_share,
     _eligible,
     _paid_fraction,
+    add_daily_presence,
 )
+from italian_payroll_engine.errors import InvalidInputError
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.compensation.presence.models import (
+        DailyPresenceAllowance,
+    )
 
 _DAY = date(2026, 3, 10)
 
@@ -110,3 +121,67 @@ def test_fraction_selects_duty_and_ordinary_days() -> None:
     ferie = _rule(ferie_from=date(2026, 3, 10))
     assert _paid_fraction(ferie, _DAY, None, Decimal(2), None) == Decimal(2)
     assert _paid_fraction(ferie, date(2026, 3, 9), None, Decimal(2), None) is None
+
+
+def test_desk_premium_multiplies_the_floored_fraction() -> None:
+    """Six desk hours exceed the floor and earn .75 x 1.2 = .90 days."""
+    rule = _rule(
+        duty_floor=Decimal(".5"),
+        duty_increase=DutyIncrease(
+            threshold=Decimal(5),
+            cap=Decimal(".2"),
+            further_increase=Decimal(".14"),
+        ),
+    )
+    assert _duty_share(rule, ((Decimal(6), Decimal(8)),)) == Decimal(".90")
+
+
+def test_unknown_attendance_does_not_stop_a_later_eligible_allowance() -> None:
+    """Three certified days at 2.50 pay 7.50 despite missing site attendance."""
+    rate = TimeSeries(
+        periods=(
+            ValidityPeriod(valid_from=_DAY, valid_until=None, value=Decimal("2.50")),
+        )
+    )
+    missing = _rule(code="SITE", day_kind="site")
+    eligible = _rule(
+        code="CERTIFIED",
+        description="Certified days",
+        day_kind="eligible",
+        eligible_levels=frozenset({"4"}),
+        rate=rate,
+        tfr_relevant=False,
+    )
+    empty = MonthlyPayChain(Decimal(1000), Decimal(0), ())
+    paid = add_daily_presence(
+        empty,
+        (missing, eligible),
+        _DAY,
+        frozenset(),
+        None,
+        None,
+        eligible_days=3,
+        level="4",
+    )
+    ((line, amount),) = paid.allowances
+    assert (line.code, line.description, amount) == (
+        "CERTIFIED",
+        "Certified days",
+        Decimal("7.50"),
+    )
+    assert (
+        line.months_per_year,
+        line.tfr_relevant,
+        line.apprenticeship_pct_relevant,
+        line.part_time_proportionable,
+    ) == (12, False, False, False)
+    assert (line.monthly, line.provenance) == (rate, eligible.provenance)
+
+
+def test_incompatible_brackets_report_the_presence_feature() -> None:
+    """The worker cannot be paid two exclusive allowances for one day."""
+    bracket = _rule(exclusive_group="desk")
+    chain = MonthlyPayChain(Decimal(1000), Decimal(0), ())
+    with pytest.raises(InvalidInputError) as caught:
+        add_daily_presence(chain, (bracket, bracket), _DAY, frozenset(), 1, None)
+    assert caught.value.feature == "presence_allowances"

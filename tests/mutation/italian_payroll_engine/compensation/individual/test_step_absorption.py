@@ -108,6 +108,72 @@ def test_with_individual_elements_passes_only_absorbable_elements_to_steps(
         ]
 
 
+def test_step_delta_uses_the_adjusted_counts_and_the_ordinary_rate() -> None:
+    """The adjustment matures the first step at grant; a second adds 20.66."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    ruleset = ccnl.parameters.seniority_increments
+    increments = ruleset.model_copy(
+        update={
+            "maximum_count": 0,
+            "maximum_count_by_level": {"4": 10},
+            "first_cadence_months": 24,
+            "cadence_months": 24,
+            "apprentice_level_amount": False,
+            "apprentice_amount": None,
+        }
+    )
+    params = ccnl.parameters.model_copy(
+        update={"absorb_seniority_steps": True, "seniority_increments": increments}
+    )
+    ccnl = ccnl.model_copy(update={"parameters": params})
+    fact = SeniorityFact(
+        23, _GRANTED, SenioritySource.PAYSLIP, step_months_adjustment=1
+    )
+    assert step_increase(ccnl, "4", fact, _GRANTED, date(2026, 8, 1)) == 0
+    assert step_increase(ccnl, "4", fact, _GRANTED, date(2028, 6, 1)) == Decimal(
+        "20.66"
+    )
+
+
+def test_a_zero_month_count_does_not_mature_a_one_month_step() -> None:
+    """Zero at grant and one month at payment add a single 20.66 step."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    increments = ccnl.parameters.seniority_increments.model_copy(
+        update={"first_cadence_months": 1}
+    )
+    params = ccnl.parameters.model_copy(
+        update={"absorb_seniority_steps": True, "seniority_increments": increments}
+    )
+    ccnl = ccnl.model_copy(update={"parameters": params})
+    fact = SeniorityFact.since(_GRANTED, SenioritySource.EMPLOYER_RECORDS)
+    assert step_increase(ccnl, "4", fact, _GRANTED, date(2026, 7, 1)) == Decimal(
+        "20.66"
+    )
+
+
+def test_no_new_step_needs_neither_a_supported_date_nor_a_level_rate() -> None:
+    """No increase at grant, and no price lookup when the counts match."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    future = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2027, 1, 1), valid_until=None, value=Decimal(21)
+            ),
+        )
+    )
+    increments = ccnl.parameters.seniority_increments.model_copy(
+        update={"amount_by_level": {"4": future}}
+    )
+    params = ccnl.parameters.model_copy(
+        update={"absorb_seniority_steps": True, "seniority_increments": increments}
+    )
+    ccnl = ccnl.model_copy(update={"parameters": params})
+    matured = SeniorityFact(60, _GRANTED, SenioritySource.PAYSLIP)
+    assert step_increase(ccnl, "4", matured, _GRANTED, _GRANTED.replace(day=2)) == 0
+    later = SeniorityFact.since(date(2027, 1, 1), SenioritySource.EMPLOYER_RECORDS)
+    assert step_increase(ccnl, "4", later, _GRANTED, _GRANTED) == 0
+
+
 def test_monthly_on_subtracts_steps_and_floors_at_zero() -> None:
     """The 35 minimum increase gives 65 before steps; a 70 step exhausts it."""
     level = load_ccnl("commercio-confcommercio").level_by_code("4")

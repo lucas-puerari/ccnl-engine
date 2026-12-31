@@ -26,6 +26,7 @@ from italian_payroll_engine.compensation.season_end.models import SeasonEndRate
 from italian_payroll_engine.compensation.season_end.services import season_end_bonus
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.fixed_term.inputs import NaspiExclusion
+from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm
 from italian_payroll_engine.ledger.models import AccountKind
@@ -144,8 +145,8 @@ def test_nothing_is_paid(changes: dict[str, object]) -> None:
     assert season_end_bonus(ctx) == HolidayBonusSettlement()
 
 
-@pytest.mark.parametrize("listed", [False, True])
-def test_termination_day_selects_the_level_rate(*, listed: bool) -> None:
+@pytest.mark.parametrize("case", ["unlisted", "listed", "gap"])
+def test_termination_day_selects_the_level_rate(case: str) -> None:
     """Two whole months and six working days over 25: 2.24 x 5.70 = 12.77."""
     events = (
         AbsenceEvent(date(2026, 6, 3), Decimal(8), no_pay_due=True),
@@ -168,15 +169,39 @@ def test_termination_day_selects_the_level_rate(*, listed: bool) -> None:
             ValidityPeriod(valid_from=_ENDED, valid_until=None, value=Decimal("5.70")),
         )
     )
-    rates = (SeasonEndRate(levels=("5" if listed else "4",), monthly=series),)
+    if case == "gap":
+        series = TimeSeries(
+            periods=(
+                ValidityPeriod(
+                    valid_from=date(2026, 6, 10),
+                    valid_until=None,
+                    value=Decimal("5.70"),
+                ),
+            )
+        )
+    rates = (
+        SeasonEndRate(levels=("4" if case == "unlisted" else "5",), monthly=series),
+    )
     terms = clause.model_copy(update={"rates": rates, "day_divisor": Decimal(25)})
     params = ccnl.parameters.model_copy(update={"season_end_bonus": terms})
     ccnl = ccnl.model_copy(update={"parameters": params, "ruleset": None})
-    result = season_end_bonus(replace(ctx, contract=replace(ctx.contract, ccnl=ccnl)))
-    if not listed:
+    ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+    if case == "gap":
+        with pytest.raises(MissingRuleError) as caught:
+            season_end_bonus(ctx)
+        assert (caught.value.ruleset, caught.value.feature, caught.value.as_of) == (
+            "ccnl/aziende-termali-federterme",
+            "base_salary",
+            _ENDED,
+        )
+        return
+    result = season_end_bonus(ctx)
+    if case == "unlisted":
         assert result == HolidayBonusSettlement()
         return
     (item,) = result.items
+    (entry,) = result.entries
+    assert entry.policy_decision_id is not None
     (decision,) = result.decisions
     assert (item.quantity, result.amount, decision.amount) == (
         Decimal("2.24"),

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -285,6 +286,48 @@ def test_the_tfr_of_the_pay_of_the_tariffs(
     )
 
     assert home_work_tfr(cast("RunContext", run)) == Decimal(quota)
+
+
+def test_the_premium_counts_in_each_share_but_tfr_uses_only_tariff_and_premium() -> (
+    None
+):
+    """Premium (2 x .25 + 3 x .40 + 4 x .60) x 10 = 41; whole pay is 1071."""
+    basis = replace(
+        _basis(
+            "1000",
+            night_share=Decimal(".25"),
+            holiday_share=Decimal(".40"),
+            night_holiday_share=Decimal(".60"),
+            incapacity_share=Decimal(".005"),
+        ),
+        facts=HomeWorkFacts(
+            Decimal(1000),
+            night_hours=Decimal(2),
+            holiday_hours=Decimal(3),
+            night_holiday_hours=Decimal(4),
+        ),
+    )
+    chain = with_commission(_CHAIN, Decimal(30), "ebna_element", "fund element")
+    paid = basis.apply(chain)
+    assert {allowance.code: amount for allowance, amount in paid.allowances} == {
+        "ebna_element": Decimal(30),
+        "home_work_night_holiday": Decimal(41),
+        INDIRECT: Decimal("235.62"),
+        INCAPACITY: Decimal("5.36"),
+        EXPENSES: Decimal("32.13"),
+    }
+    (premium,) = (
+        allowance
+        for allowance, _amount in paid.allowances
+        if allowance.code == "home_work_night_holiday"
+    )
+    assert premium.tfr_relevant is False
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(proration=SimpleNamespace(hourly=basis), chain=paid),
+    )
+    # 7.4% of 1,041, not of 1,071 or of the indirect amounts.
+    assert home_work_tfr(ctx) == Decimal("77.03")
 
 
 def test_the_clause_has_a_place_in_the_text() -> None:

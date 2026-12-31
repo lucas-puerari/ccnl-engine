@@ -50,7 +50,7 @@ def test_an_invalid_element_is_rejected(fields: dict[str, object], path: str) ->
     """Each field is checked, and an absorbable element needs its date."""
     with pytest.raises(InvalidInputError) as raised:
         IndividualElement(**fields)  # type: ignore[arg-type]
-    assert raised.value.field == path
+    assert (raised.value.field, raised.value.feature) == (path, "base_salary")
 
 
 def test_the_elements_are_a_sequence_of_elements_with_unique_codes() -> None:
@@ -58,12 +58,14 @@ def test_the_elements_are_a_sequence_of_elements_with_unique_codes() -> None:
     element = IndividualElement("superminimo", Decimal(100))
 
     assert check_individual_elements([element], "p") == (element,)
-    with pytest.raises(InvalidInputError, match="share a code"):
-        check_individual_elements((element, element), "p")
-    with pytest.raises(InvalidInputError):
-        check_individual_elements(element, "p")
-    with pytest.raises(InvalidInputError):
-        check_individual_elements(("superminimo",), "p")
+    for value, location in (
+        ((element, element), "p"),
+        (element, "p"),
+        ((element, "superminimo"), "p[1]"),
+    ):
+        with pytest.raises(InvalidInputError) as caught:
+            check_individual_elements(value, "p")
+        assert (caught.value.field, caught.value.feature) == (location, "base_salary")
 
 
 def test_the_employment_stores_its_elements() -> None:

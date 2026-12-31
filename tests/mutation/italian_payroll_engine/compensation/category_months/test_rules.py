@@ -20,6 +20,7 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.category_months.rules import (
+    subsector_months,
     with_category_months,
 )
 from italian_payroll_engine.inputs import (
@@ -30,6 +31,7 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
 
 if TYPE_CHECKING:
     from decimal import Decimal
@@ -56,6 +58,30 @@ def test_the_operai_take_twelve() -> None:
     """
     assert _months(WorkerCategory.OPERAIO) == 12
     assert _months(None) == 14
+
+
+def test_unstated_sector_uses_its_default_monthly_payments() -> None:
+    """The controlled default sector pays 12 months; without work rules keep 14."""
+    ccnl = load_ccnl(_ID)
+    work = ccnl.work_rules
+    assert work is not None
+    monthly = ccnl.parameters.additional_months_by_category[WorkerCategory.OPERAIO]
+    configured = ccnl.model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={
+                    "subsector_rules": {"": SubsectorRules(additional_months=monthly)}
+                }
+            ),
+        }
+    )
+    assert (
+        subsector_months(configured, None).parameters.additional_months.value_at(_JUNE)
+        == 12
+    )
+    assert subsector_months(configured, "other") is configured
+    absent = ccnl.model_copy(update={"work_rules": None})
+    assert subsector_months(absent, None) is absent
 
 
 def test_the_premio_annuo_of_a_full_year_is_a_monthly_pay() -> None:

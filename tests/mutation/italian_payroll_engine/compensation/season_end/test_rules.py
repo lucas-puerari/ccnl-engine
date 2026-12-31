@@ -4,10 +4,14 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from unittest.mock import Mock, call
 
 import pytest
 
+from italian_payroll_engine.compensation.season_end import rules
 from italian_payroll_engine.compensation.season_end.rules import season_months
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.accrual.rules import month_service
 
 _NONE: frozenset[date] = frozenset()
 _26 = Decimal(26)
@@ -49,9 +53,20 @@ def test_a_fraction_is_never_more_than_a_month() -> None:
     assert season_months(start, end, _NONE, Decimal(52)) == Decimal("0.5")
 
 
-def test_the_absences_leave_the_fractions_alone() -> None:
+def test_the_absences_leave_the_fractions_alone(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """A day absent in a whole month changes nothing, in a fraction one day."""
     absent = frozenset({date(2026, 4, 14), date(2026, 5, 5)})
-    months = season_months(date(2026, 4, 1), date(2026, 5, 9), absent, _26)
-
-    assert months == 1 + Decimal(7) / 26
+    period = EmploymentPeriod(date(2026, 4, 1), date(2026, 5, 9))
+    service = Mock(wraps=month_service)
+    monkeypatch.setattr(rules, "month_service", service)
+    assert (
+        season_months(period.started_on, date(2026, 5, 9), absent, _26)
+        == 1 + Decimal(7) / 26
+    )
+    assert service.call_args_list == [
+        call(2026, 4, period, _NONE, known=True),
+        call(2026, 5, period, _NONE, known=True),
+        call(2026, 5, period, absent, known=True),
+    ]

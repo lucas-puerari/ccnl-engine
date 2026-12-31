@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.proration.duties.models import LevelPay
 from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.decision.models import CalculationStatus
 
@@ -46,6 +48,26 @@ def test_the_hours_stated_are_named_with_the_holidays() -> None:
     }
     assert basis.issue() is None
     assert basis.missing is False
+
+
+def test_level_hours_are_traced_and_selected_rate_keeps_seniority_metadata() -> None:
+    """The selected rate pays EUR 12 x 20 = EUR 240; hours at D stay traceable."""
+    chain = MonthlyPayChain(
+        Decimal(1730),
+        Decimal(50),
+        (),
+        limitations=("example",),
+        seniority_excluded_from=frozenset({14}),
+    )
+    duty = LevelPay("D", Decimal(3), chain, _DIVISOR)
+    basis = HourlyBasis(Decimal(20), _DIVISOR, rate=Decimal(12), levels=(duty,))
+    assert basis.inputs()["hours_at_level_D"] == Decimal(3)
+    applied = basis.apply(chain)
+    assert (applied.base, applied.seniority) == (Decimal(240), Decimal(0))
+    assert (applied.limitations, applied.seniority_excluded_from) == (
+        ("example",),
+        frozenset({14}),
+    )
 
 
 def test_the_elements_of_a_rate_not_stated_are_a_notice() -> None:

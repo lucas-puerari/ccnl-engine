@@ -156,6 +156,13 @@ def test_posts_individually_rounded_shares(
         "rates": f"0.4003,{rate}",
     }
     assert decision.amount == Decimal(total)
+    rules = ccnl.parameters.hardship
+    if rules is None:
+        hourly = ccnl.parameters.hourly_pay
+        assert hourly is not None
+        rules = hourly.hardship
+    assert rules is not None
+    assert decision.source is rules.provenance.location
 
 
 def test_cash_survives_exclusion_from_all_bases(

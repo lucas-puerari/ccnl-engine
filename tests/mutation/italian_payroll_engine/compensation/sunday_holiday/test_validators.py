@@ -12,6 +12,7 @@ import pytest
 
 from italian_payroll_engine.compensation.meal.inputs import MealIndennityEvent
 from italian_payroll_engine.compensation.sunday_holiday import validators
+from italian_payroll_engine.compensation.sunday_holiday.models import AddedHolidays
 from italian_payroll_engine.compensation.sunday_holiday.rules import clause_of
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
@@ -199,6 +200,42 @@ def test_patron_day(
         assert issue is None
 
 
+def test_patron_notice_includes_unworked_weekdays() -> None:
+    """Friday 2 January is neither rest day nor Saturday, but has no hours."""
+    request = _req(1, slug=patron_cases._SLUG, level="C3")
+    ctx = build_context(request, patron_cases._NoDefault(), bundled_policies())
+    clause = clause_of(ctx)
+    assert clause is not None
+    ctx = _with_clause(
+        ctx,
+        clause.model_copy(
+            update={
+                "holidays": ("patron",),
+                "unworked_day_levels": ("C3",),
+            }
+        ),
+    )
+    friday = date(2026, 1, 2)
+    hours = (Decimal(8),) * 4 + (Decimal(0),) * 3
+    ctx = replace(
+        ctx,
+        request=replace(
+            ctx.request,
+            employment_period=EmploymentPeriod(friday, friday),
+            weekly_rest_day=Weekday.SUNDAY,
+            work_pattern=WorkPattern(hours),
+        ),
+    )
+    _assert_issue(
+        validators._patron_day_issue(ctx),
+        "patron_saint_day_unknown",
+        "patron_saint_day",
+        CalculationStatus.PROVISIONAL,
+        IssueCause.FACT,
+        blocks=False,
+    )
+
+
 @pytest.mark.parametrize(
     ("month", "section", "has_clause", "expected"),
     [
@@ -368,6 +405,42 @@ def test_shift_roles(
         _assert_issue(
             issue, code, fact, CalculationStatus.PROVISIONAL, cause, blocks=False
         )
+
+
+@pytest.mark.parametrize("starts", [1, 2, None])
+def test_shift_notice_checks_the_dated_clause(starts: int | None) -> None:
+    """A November 1 holiday starts paying that day, not the next day."""
+    ctx = build_context(_req(11), BundledKnowledgeRepository(), bundled_policies())
+    ctx = replace(ctx, request=replace(ctx.request, roles=None))
+    if starts is None:
+        ccnl = ctx.contract.ccnl.model_copy(update={"work_rules": None})
+        ctx = replace(ctx, contract=replace(ctx.contract, ccnl=ccnl))
+    else:
+        clause = clause_of(ctx)
+        assert clause is not None
+        addition = AddedHolidays(valid_from=date(2026, 11, starts), holidays=("11-01",))
+        ctx = _with_clause(
+            ctx,
+            clause.model_copy(
+                update={
+                    "holidays": (),
+                    "added_from": (addition,),
+                    "statutory_only_roles": ("shift",),
+                }
+            ),
+        )
+    issue = validators._shift_issue(ctx)
+    if starts == 1:
+        _assert_issue(
+            issue,
+            "sunday_holiday_shift_unknown",
+            "roles",
+            CalculationStatus.PROVISIONAL,
+            IssueCause.FACT,
+            blocks=False,
+        )
+    else:
+        assert issue is None
 
 
 @pytest.mark.parametrize("extra", [False, True])

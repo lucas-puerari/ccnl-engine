@@ -10,7 +10,11 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.welfare.rules import welfare_issue
+from italian_payroll_engine.compensation.welfare.rules import (
+    _fixed_term_end,
+    _too_short,
+    welfare_issue,
+)
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.events import WelfareEvent
 from italian_payroll_engine.inputs import (
@@ -204,3 +208,65 @@ def test_a_fixed_term_that_ends_in_september() -> None:
 
     assert _fism(9, date(2026, 7, 1), date(2026, 9, 30), contract) == "100.00"
     assert _fism(9, date(2026, 7, 2), date(2026, 9, 30), contract) is None
+
+
+@pytest.mark.parametrize(
+    ("probation", "expected"), [(date(2026, 12, 30), True), (date(2026, 12, 31), False)]
+)
+def test_ordinary_january_notice_checks_probation_by_year_end(
+    probation: date, expected: bool
+) -> None:
+    """The general credit allows probation to end later than January 1."""
+    period = EmploymentPeriod(date(2025, 12, 31), probation_until=probation)
+    assert (welfare_issue(_context(period)) is not None) is expected
+
+
+def test_planned_duration_and_last_day_before_the_next_month() -> None:
+    """Six planned months end on June 30 and qualify despite an early exit."""
+    hire = date(2026, 1, 1)
+    contract = FixedTerm(planned_months=6)
+    assert _fixed_term_end(contract, EmploymentPeriod(hire)) == date(2026, 6, 30)
+    ctx = _context(EmploymentPeriod(hire, date(2026, 3, 31)), contract, "tessile-smi")
+    clause = ctx.contract.ccnl.parameters.welfare_credit
+    assert clause is not None
+    assert not _too_short(ctx.request, clause, hire)
+
+
+def test_a_december_check_with_no_day_checks_the_first_and_notifies_in_january() -> (
+    None
+):
+    """On the assumed Dec 1 check, a Dec 2 hire fails and a Dec 1 hire passes."""
+    for day, expected in ((1, True), (2, False)):
+        period = EmploymentPeriod(date(2026, 12, day))
+        ctx = _context(period)
+        ccnl = ctx.contract.ccnl
+        clause = ccnl.parameters.welfare_credit
+        assert clause is not None
+        clause = clause.model_copy(update={"eligibility_month": 12})
+        raw = cast("SimpleNamespace", ctx)
+        raw.contract.ccnl = ccnl.model_copy(
+            update={
+                "parameters": ccnl.parameters.model_copy(
+                    update={"welfare_credit": clause}
+                )
+            }
+        )
+        assert (welfare_issue(ctx) is not None) is expected
+
+
+def test_explicit_eligibility_date_caps_fixed_term_service() -> None:
+    """Three months from May 1 reach July 31, one day after the July 30 check."""
+    clause = load_ccnl("studi-professionali-confprofessioni").parameters.welfare_credit
+    assert clause is not None
+    ctx = _context(EmploymentPeriod(date(2027, 5, 1)), FixedTerm(), month=(2027, 8))
+    assert not _too_short(ctx.request, clause, date(2027, 1, 1))
+    assert _too_short(
+        ctx.request, clause.model_copy(update={"eligibility_day": 30}), date(2027, 1, 1)
+    )
+
+
+def test_missing_part_time_denominator_does_not_double_the_award() -> None:
+    """A 100 euro credit is covered by 100 already given without a fraction."""
+    ctx = _context(ccnl_id="scuole-materne-fism", month=(2026, 12), given=("100",))
+    cast("SimpleNamespace", ctx).request.full_time_weekly_hours = None
+    assert welfare_issue(ctx) is None

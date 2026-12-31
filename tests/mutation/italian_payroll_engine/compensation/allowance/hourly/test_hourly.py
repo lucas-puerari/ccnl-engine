@@ -18,6 +18,7 @@ from italian_payroll_engine.compensation.allowance.hourly.rules import (
 )
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
+from italian_payroll_engine.errors import MissingRequiredFactError
 
 _JANUARY = date(2026, 1, 1)
 
@@ -55,3 +56,14 @@ def test_the_hours_past_the_cap_are_not_paid(
     )
     found = pay_hourly_allowances(chain, Decimal(hours), date(2026, 7, 1))
     assert [value for _, value in found.allowances] == [Decimal(paid)]
+
+
+def test_missing_paid_hours_is_a_base_salary_fact() -> None:
+    """Without hours the EUR .35 rate does not become an assumed earning."""
+    chain = MonthlyPayChain(Decimal(0), Decimal(0), ((_evr(173), Decimal(0)),))
+    with pytest.raises(MissingRequiredFactError) as caught:
+        pay_hourly_allowances(chain, None, _JANUARY)
+    assert (caught.value.code, caught.value.feature) == (
+        "missing_required_fact",
+        "base_salary",
+    )
