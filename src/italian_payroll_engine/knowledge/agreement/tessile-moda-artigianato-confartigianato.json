@@ -1410,8 +1410,8 @@
         "model": "gpt-6.2-sol",
         "extraction_timestamp": "2026-12-31T00:00:00Z",
         "effective_from": "2024-07-16",
-        "verified_by": "gpt-6.2-sol",
-        "verified_at": "2026-12-31T00:00:00Z",
+        "verified_by": "claude-opus-5-6",
+        "verified_at": "2026-12-31T01:22:00Z",
         "verification_status": "verified"
       }
     },
