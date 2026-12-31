@@ -11,11 +11,13 @@
         "section": "Art. 32 c. 2"
       },
       "discriminant": "healthcare_hourly",
-      "rule": "ccnl/sanita-aran:additional_services",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.separate_work",
       "calculation": "additional_services",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs an hourly rate of 50.00 for the hours stated: today the caller works the amount out and states it as a bonus."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_activity_pay_text.py::test_three_approved_activity_hours[additional-service]"
+      ],
+      "remediation": "Price approved hours at EUR 50 for eligible full-time healthcare professionals; declare any more favourable local amount separately."
     },
     {
       "id": "annual_leave_donated_days",
@@ -2029,11 +2031,13 @@
         "section": "Art. 66 c. 17"
       },
       "discriminant": "teaching",
-      "rule": "ccnl/sanita-aran:training_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.separate_work",
       "calculation": "training_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs an hourly rate of 25.82 for the hours stated: today the caller works the amount out and states it as a bonus."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_activity_pay_text.py::test_three_approved_activity_hours[teaching-outside]"
+      ],
+      "remediation": "Use the EUR 25.82 rate for each approved teaching hour outside the work schedule, including preparation and corrections."
     },
     {
       "id": "training_pay_teaching_in_hours",
@@ -2044,11 +2048,13 @@
         "section": "Art. 66 c. 17"
       },
       "discriminant": "teaching_in_hours",
-      "rule": "ccnl/sanita-aran:training_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.separate_work",
       "calculation": "training_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs 20% of 25.82, 5.16 an hour: today the caller works the amount out and states it as a bonus."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_activity_pay_text.py::test_three_approved_activity_hours[teaching-inside]"
+      ],
+      "remediation": "Apply 20% of EUR 25.82 per approved teaching hour when preparation or correction takes place outside working hours."
     },
     {
       "id": "training_reimbursement_offsite",

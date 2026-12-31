@@ -65,6 +65,18 @@ def _rate(event: SeparateWorkEvent, ctx: _EventHandlerCtx) -> SeparateWorkRate:
     return rate
 
 
+def _hourly_terms(
+    clause: SeparateWorkRate, event: SeparateWorkEvent, ctx: _EventHandlerCtx
+) -> tuple[Decimal, Decimal, str]:
+    """Return the base, premium, and display rate for the selected clause."""
+    with rule_scope(ruleset=ctx.hourly.ruleset, feature=_FEATURE):
+        rate = clause.rate.value_at(event.event_date)
+    if clause.fixed_per_hour:
+        return rate, _ZERO, f"{rate} per hour"
+    base = ctx.hourly.base(event.event_date, f"{_FIELD}.event_date", _FEATURE)
+    return base.rate, rate, f"{money(base.rate)} and {rate:.0%}"
+
+
 def _handle_separate_work(
     event: SeparateWorkEvent, ctx: _EventHandlerCtx
 ) -> EventEffect:
@@ -75,11 +87,9 @@ def _handle_separate_work(
         the ``overtime`` decision.
     """
     clause = _rate(event, ctx)
-    base = ctx.hourly.base(event.event_date, f"{_FIELD}.event_date", _FEATURE)
-    with rule_scope(ruleset=ctx.hourly.ruleset, feature=_FEATURE):
-        rate = clause.rate.value_at(event.event_date)
+    base, rate, display_rate = _hourly_terms(clause, event, ctx)
     hours = max(event.hours, clause.minimum_hours or _ZERO)
-    amount = max(money(hours * base.rate * (1 + rate)), clause.minimum_amount or _ZERO)
+    amount = max(money(hours * base * (1 + rate)), clause.minimum_amount or _ZERO)
     item_id = f"{ctx.evt_id}_{event.kind}"
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     treatment = _treatment_from_resolution(resolution)
@@ -89,7 +99,7 @@ def _handle_separate_work(
         payment_date=ctx.payment_date,
         quantity=hours,
         amount=amount,
-        source=f"{event.kind}: {hours} h at {money(base.rate)} and {rate:.0%}",
+        source=f"{event.kind}: {hours} h at {display_rate}",
     )
     intent = PostingIntent(
         entry_id=f"cash_{item_id}",
@@ -109,7 +119,7 @@ def _handle_separate_work(
         inputs={
             "hours_worked": event.hours,
             "hours_paid": hours,
-            "hourly_base": base.rate,
+            "hourly_base": base,
             "rate": rate,
             **(
                 {"minimum_amount": clause.minimum_amount}

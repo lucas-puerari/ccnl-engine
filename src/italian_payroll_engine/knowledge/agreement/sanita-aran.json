@@ -5096,7 +5096,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "41d4ff73be485666e7c88fe65a506cce14840d8d22286e9046ceeccb9a917f2d",
+    "source_hash": "d21b0875e6548c32131d090088114358ce0cf2b28b2144fb7c21a842af256663",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7009,6 +7009,124 @@
         },
         "transformation": "Accessory pay: the TFR of a public employee is on the tabellare and the fixed elements that were in the base of the TFS (DPCM 20 dicembre 1999), and none of these is."
       }
+    },
+    "separate_work": {
+      "rates": [
+        {
+          "kind": "additional_service",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2025-10-27",
+                "valid_until": null,
+                "value": "50"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "49",
+              "section": "Art. 32 c. 2",
+              "quote": "pari a 50 euro lordi omnicomprensivi"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:01.678073+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-27"
+            },
+            "note": "State approved hours only for eligible full-time healthcare professionals. Declare a more favourable local agreement separately; no inference of institutional funding ceilings."
+          }
+        },
+        {
+          "kind": "teaching_outside_hours",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-03",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "96",
+              "section": "Art. 66 c. 17",
+              "quote": "con un compenso orario di € 25,82 lorde"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:01.678190+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-03"
+            },
+            "note": "Rate includes preparation, corrections and participation in teaching bodies. The teaching activity code is flat, whatever the hour of day."
+          }
+        },
+        {
+          "kind": "teaching_inside_hours",
+          "time": "day",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2022-11-03",
+                "valid_until": null,
+                "value": "5.164"
+              }
+            ]
+          },
+          "fixed_per_hour": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "96",
+              "section": "Art. 66 c. 17",
+              "quote": "il compenso di cui sopra spetta nella misura del 20%"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:50:01.678193+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-03"
+            },
+            "note": "State eligible teaching hours when preparation or correction takes place outside working hours. Apply 20% before rounding the total: EUR 15.49 for three hours rather than EUR 15.48 with a rounded hourly amount."
+          }
+        }
+      ]
     }
   },
   "verification": {
