@@ -9,7 +9,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 736 | 3004 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| pubblica-amministrazione | 14 | 7 809 255 | 0 | 569 | 423 | 0 | `funzioni-centrali-aran` |
+| pubblica-amministrazione | 14 | 7 809 255 | 0 | 570 | 423 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1285 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
@@ -73,7 +73,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | CCNL | Lavoratori | Stato della verifica | Regole deboli | Derivate | Verificate | Fonte | Responsabile | Prossimo controllo |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`afam-aran`](../contracts/afam-aran.md) | 1 254 737 | draft | 0 | 20 | 26 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`afam-aran`](../contracts/afam-aran.md) | 1 254 737 | draft | 0 | 21 | 26 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`enti-ricerca-aran`](../contracts/enti-ricerca-aran.md) | 1 254 737 | draft | 0 | 26 | 34 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`istruzione-ricerca-aran`](../contracts/istruzione-ricerca-aran.md) | 1 254 737 | draft | 0 | 62 | 60 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-aran`](../contracts/universita-aran.md) | 1 254 737 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |

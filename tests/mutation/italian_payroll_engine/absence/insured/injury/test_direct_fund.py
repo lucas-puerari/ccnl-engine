@@ -9,12 +9,11 @@ from typing import TYPE_CHECKING, Literal
 
 import pytest
 
-from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from italian_payroll_engine.absence.insured.injury.integration.fund import (
-    DirectFundOffset,
+from italian_payroll_engine.absence.insured.injury.fund.rules import (
     direct_fund_issues,
     direct_fund_offset,
 )
+from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.insured.injury.services import injury_pay
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.rules import MonthPay
@@ -25,6 +24,9 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.absence.insured.injury.fund.models import (
+        DirectFundOffset,
+    )
     from italian_payroll_engine.absence.insured.models import InjuryRules
 
 pytestmark = pytest.mark.census("sistemazioni-idraulico-forestali-operai")

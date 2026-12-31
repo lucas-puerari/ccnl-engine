@@ -17,7 +17,7 @@ from italian_payroll_engine.absence.insured.inail.earnings.rules import (
     monthly_daily,
 )
 from italian_payroll_engine.absence.insured.inail.rules import netted_apart
-from italian_payroll_engine.absence.insured.injury.integration.fund import (
+from italian_payroll_engine.absence.insured.injury.fund.rules import (
     direct_fund_offset,
 )
 from italian_payroll_engine.absence.insured.injury.integration.rules import (

@@ -31,13 +31,13 @@ from italian_payroll_engine.absence.insured.holiday.rules import (
     leave_holidays,
 )
 from italian_payroll_engine.absence.insured.injury.comporto.rules import injury_comporto
+from italian_payroll_engine.absence.insured.injury.fund.rules import (
+    direct_fund_issues,
+)
 from italian_payroll_engine.absence.insured.injury.hourly.rules import (
     with_hourly_injury,
 )
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
-from italian_payroll_engine.absence.insured.injury.integration.fund import (
-    direct_fund_issues,
-)
 from italian_payroll_engine.absence.insured.injury.integration.rules import (
     injury_issues,
     worker_rules,

@@ -6,33 +6,22 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from pydantic import BaseModel, ConfigDict, Field
-
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.absence.insured.injury.fund.models import (
+        DirectFundOffset,
+    )
     from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
     from italian_payroll_engine.absence.insured.rules import MonthPay
 
+__all__ = ["direct_fund_issues", "direct_fund_offset"]
+
 _ZERO = Decimal(0)
-
-
-class DirectFundOffset(BaseModel):
-    """Dated daily and annual limits on a fund payment made outside payroll."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    effective_from: date
-    daily_cap: Decimal = Field(gt=0)
-    target_share: Decimal = Field(gt=0, le=1)
-    annual_days: int = Field(gt=0)
-    surgery_annual_days: int = Field(gt=0)
-    provenance: RuleProvenance
 
 
 def direct_fund_offset(

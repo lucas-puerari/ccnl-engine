@@ -1190,7 +1190,7 @@
       "calculation": "role_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Book the fixed direction allowance only for the teacher_director role. ITL 4,728,000 divided by 1,936.27 then by 12 rounds to EUR 203.48 monthly. Art. 33 c. 5(a) includes the individual accessory compensation; do not add it again. The distinct function allowance is a salary differential stated by the employer as an individual element. The EUR 1,032.91 annual conservatory or academy parameter and any complexity supplement are not automatically posted: the employer states the approved amount and payment period separately."
+      "remediation": "The function differential of Art. 21 is the individual figure of the teacher: the employer states it as an individual element."
     },
     {
       "id": "role_allowance_teacher_director_fixed",
@@ -1198,7 +1198,7 @@
       "variant": "teacher_director_fixed",
       "source": {
         "document_id": "ccni-scuola-1999-08-31",
-        "section": "Table B, fixed base, p. 62"
+        "section": "Table B, fixed base and row e), p. 62"
       },
       "discriminant": "teacher_director",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/3",
@@ -1207,7 +1207,24 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[director]"
       ],
-      "remediation": "Book the fixed direction allowance only for the teacher_director role. ITL 4,728,000 divided by 1,936.27 then by 12 rounds to EUR 203.48 monthly. Art. 33 c. 5(a) includes the individual accessory compensation; do not add it again. The distinct function allowance is a salary differential stated by the employer as an individual element. The EUR 1,032.91 annual conservatory or academy parameter and any complexity supplement are not automatically posted: the employer states the approved amount and payment period separately."
+      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
+    },
+    {
+      "id": "role_allowance_teacher_director_isia",
+      "institute": "role_allowance",
+      "variant": "teacher_director_isia",
+      "source": {
+        "document_id": "ccni-scuola-1999-08-31",
+        "section": "Table B, fixed base, p. 62"
+      },
+      "discriminant": "teacher_director_isia",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/4",
+      "calculation": "role_allowance",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[isia]"
+      ],
+      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",

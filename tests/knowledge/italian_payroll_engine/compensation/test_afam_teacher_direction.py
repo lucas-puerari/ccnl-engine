@@ -21,9 +21,19 @@ from italian_payroll_engine.run.types import PeriodId
 pytestmark = pytest.mark.census("afam-aran")
 
 
-@pytest.mark.parametrize("director", [True, False], ids=["director", "teacher"])
-def test_fixed_teacher_direction(director: bool) -> None:
-    """ITL 4,728,000 / 1,936.27 / 12 rounds to EUR 203.48."""
+@pytest.mark.parametrize(
+    ("role", "expected"),
+    [
+        pytest.param("teacher_director", ["289.56"], id="director"),
+        pytest.param("teacher_director_isia", ["203.48"], id="isia"),
+        pytest.param(None, [], id="teacher"),
+    ],
+)
+def test_fixed_teacher_direction(role: str | None, expected: list[str]) -> None:
+    """Base ITL 4,728,000, and 2,000,000 more in conservatories and academies.
+
+    6,728,000 / 1,936.27 / 12 = EUR 289.56; the base alone is EUR 203.48.
+    """
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(50)),
@@ -32,7 +42,7 @@ def test_fixed_teacher_direction(director: bool) -> None:
             period_id=PeriodId(year=2026, month=4),
             payment_date=date(2026, 4, 27),
             opening_state=PeriodState.zero(),
-            roles=frozenset({"teacher_director"} if director else ()),
+            roles=frozenset() if role is None else frozenset({role}),
         ),
         repo=bundled_repository(),
         resolver=bundled_policies(),
@@ -41,6 +51,7 @@ def test_fixed_teacher_direction(director: bool) -> None:
     amounts = [
         i.amount
         for i in result.pay_items
-        if getattr(i, "allowance_code", None) == "TEACHER_DIRECTION_FIXED"
+        if getattr(i, "allowance_code", None)
+        in {"TEACHER_DIRECTION_FIXED", "TEACHER_DIRECTION_ISIA"}
     ]
-    assert amounts == ([Decimal("203.48")] if director else [])
+    assert amounts == [Decimal(amount) for amount in expected]

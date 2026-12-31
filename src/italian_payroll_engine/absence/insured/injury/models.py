@@ -8,11 +8,11 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.absence.insured.injury.fund.models import (
+    DirectFundOffset,
+)
 from italian_payroll_engine.absence.insured.injury.hourly.rules import (
     HourlyInjuryIntegration,
-)
-from italian_payroll_engine.absence.insured.injury.integration.fund import (
-    DirectFundOffset,
 )
 from italian_payroll_engine.absence.insured.insurer.models import (
     InsurerBand,
