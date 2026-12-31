@@ -68,6 +68,7 @@ def _ctx(
     amount: Decimal | None = None,
     kind: RunKind = RunKind.REGULAR,
     table: TimeSeries = _TABLE,
+    fixed_allowances: tuple[SimpleNamespace, ...] = (),
     work_rules: bool = True,
 ) -> RunContext:
     rules = SimpleNamespace(union_dues=dues) if work_rules else None
@@ -79,7 +80,9 @@ def _ctx(
                     work_rules=rules, meta=SimpleNamespace(ccnl_id="test")
                 ),
                 tctx=SimpleNamespace(competence=_JULY),
-                level=SimpleNamespace(base_salary=table),
+                level=SimpleNamespace(
+                    base_salary=table, fixed_allowances=fixed_allowances
+                ),
             ),
             request=SimpleNamespace(
                 union_dues_from=start,
@@ -165,6 +168,23 @@ def test_the_june_reference_starts_in_july(day: date, read_on: date) -> None:
 def test_the_december_reference_is_the_end_of_the_year_before(day: date) -> None:
     """The table of 31 December 2025 counts for the whole of 2026."""
     assert UnionDuesReference.DECEMBER.on(day) == date(2025, 12, 31)
+
+
+@pytest.mark.parametrize("paid", ["1600.00", "800.00"])
+def test_reference_date_applies_to_the_allowances_too(paid: str) -> None:
+    """The paid share applies to the prior tabular salary and named allowance."""
+    dues = _dues(UnionDuesReference.JANUARY, allowances=("CONTINGENZA",)).model_copy(
+        update={"reference_allowances": True}
+    )
+    monthly = _series(("2026-01-01", "100.00"), ("2026-06-01", "500.00"))
+    allowances = (
+        SimpleNamespace(code="CONTINGENZA", monthly=monthly),
+        SimpleNamespace(code="OTHER", monthly=monthly),
+    )
+    ctx = _ctx(dues, fixed_allowances=allowances)
+    assert union_dues_due(ctx, (_base(paid), _CONTINGENZA)) == Decimal(paid) / 100
+    missing = _ctx(dues, table=_series(("2027-01-01", "1500.00")))
+    assert union_dues_due(missing, (_base(paid), _CONTINGENZA)) == 0
 
 
 def test_the_june_reference_values_the_base_on_1_june() -> None:

@@ -524,7 +524,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/concia-unic",
       "ruleset_version": "2026.1",
-      "source_hash": "613fb30a503390fb6b5900ca21d9dd68bdfaa23f5a1265ebdeb4586514849cc9",
+      "source_hash": "47080fc1372d2b7c7c2911802b8f76c337f3eba284a1247b9f22bfd055baa1a1",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/concia-unic.json.gz"
@@ -3038,7 +3038,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "6c9992505468a43ae4e58add07e7d9ba794245057a70678cdbe485a6b08d6bd2",
+      "source_hash": "dbe26e078a0e3e770615d45deed81b24f43eff743ddb5de884123313fbd21f06",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/concia-unic.json.gz",

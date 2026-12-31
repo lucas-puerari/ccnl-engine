@@ -39,6 +39,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable
     from datetime import date
 
+    from italian_payroll_engine.agreement.validity.rules import TimeSeries
     from italian_payroll_engine.ledger.models import LedgerEntry
     from italian_payroll_engine.pay_item.facade import PayItem
     from italian_payroll_engine.period.context.services import RunContext
@@ -91,9 +92,22 @@ type UnionDuesPostings = tuple[
 ]
 
 
-def _table(ctx: RunContext, day: date) -> Decimal:
-    period = ctx.contract.level.base_salary.period_at(day)
+def _table(series: TimeSeries, day: date) -> Decimal:
+    """Return a dated table value, or zero when it is absent."""
+    period = series.period_at(day)
     return _ZERO if period is None or period.value is None else Decimal(period.value)
+
+
+def _reference_allowances(ctx: RunContext, dues: UnionDues, day: date) -> Decimal:
+    """Return the monthly amounts of the named allowances at the reference date."""
+    return sum(
+        (
+            _table(allowance.monthly, day)
+            for allowance in ctx.contract.level.fixed_allowances
+            if allowance.code in dues.allowances
+        ),
+        _ZERO,
+    )
 
 
 def _in_force(ctx: RunContext) -> UnionDues | None:
@@ -138,8 +152,22 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal | None:
         return _ZERO
     if dues.whole_pay:
         return money(Decimal(rate.value) * ctx.monthly_gross)
-    now = _table(ctx, day)
+    return money(Decimal(rate.value) * _table_base(ctx, dues, tuple(items), day))
+
+
+def _table_base(
+    ctx: RunContext, dues: UnionDues, items: tuple[PayItem, ...], day: date
+) -> Decimal:
+    """Return the paid salary and eligible allowances valued at the rule's date."""
+    salary = ctx.contract.level.base_salary
+    now = _table(salary, day)
     paid = sum((i.amount for i in items if isinstance(i, BaseSalaryEarning)), _ZERO)
+    reference = dues.reference.on(day)
+    base = paid * _table(salary, reference) / now if now else _ZERO
+    if dues.reference_allowances:
+        return base + (
+            paid * _reference_allowances(ctx, dues, reference) / now if now else _ZERO
+        )
     extra = sum(
         (
             i.amount
@@ -149,8 +177,7 @@ def union_dues_due(ctx: RunContext, items: Iterable[PayItem]) -> Decimal | None:
         ),
         _ZERO,
     )
-    base = (paid * _table(ctx, dues.reference.on(day)) / now if now else _ZERO) + extra
-    return money(Decimal(rate.value) * base)
+    return base + extra
 
 
 def post_union_dues(

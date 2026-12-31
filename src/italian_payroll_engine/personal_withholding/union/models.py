@@ -85,7 +85,9 @@ class UnionDues(BaseModel):
             the runs pay.
         allowances: Codes of the fixed allowances the base also counts, at
             the amount the run pays them (a frozen contingenza has one
-            value at every date).
+            value at every date), unless ``reference_allowances`` is set.
+        reference_allowances: Use the named allowances' reference-date table
+            values, prorated by the paid fraction of the tabular salary.
         whole_pay: Whether the base is the whole monthly pay, the seniority
             and the individual elements included (Terme art. 69 V: "non potrà
             essere inferiore all'1% della retribuzione globale di fatto"), in
@@ -99,5 +101,6 @@ class UnionDues(BaseModel):
     reference: UnionDuesReference = UnionDuesReference.MONTH
     payments: Literal[12, 13, 14] = 12
     allowances: tuple[str, ...] = ()
+    reference_allowances: bool = False
     whole_pay: bool = False
     provenance: RuleProvenance | None = None
