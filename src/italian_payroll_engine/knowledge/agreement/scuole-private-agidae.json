@@ -682,7 +682,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.686,20",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L1 from 2026-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -705,7 +730,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.700,62",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L1 from 2027-01-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -728,7 +778,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.715,60",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L1 from 2027-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -751,7 +826,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.731,18",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L1 from 2027-12-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           }
         ]
@@ -862,7 +962,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.734,18",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L2 from 2026-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -885,7 +1010,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.750,51",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L2 from 2027-01-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -908,7 +1058,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.767,33",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L2 from 2027-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -931,7 +1106,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.784,67",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L2 from 2027-12-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           }
         ]
@@ -1042,7 +1242,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.783,87",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L3 from 2026-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1065,7 +1290,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.801,85",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L3 from 2027-01-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1088,7 +1338,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.820,21",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L3 from 2027-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1111,7 +1386,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.838,95",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L3 from 2027-12-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           }
         ]
@@ -1222,7 +1522,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.838,46",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L4 from 2026-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1245,7 +1570,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.857,71",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L4 from 2027-01-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1268,7 +1618,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.877,16",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L4 from 2027-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1291,7 +1666,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.896,82",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L4 from 2027-12-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           }
         ]
@@ -1402,7 +1802,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.927,80",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L5 from 2026-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1425,7 +1850,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.947,80",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L5 from 2027-01-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1448,7 +1898,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.967,80",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L5 from 2027-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1471,7 +1946,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "1.987,80",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L5 from 2027-12-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           }
         ]
@@ -1582,7 +2082,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "2.138,71",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L6 from 2026-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1605,7 +2130,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "2.160,90",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L6 from 2027-01-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1628,7 +2178,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "2.183,09",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L6 from 2027-09-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           },
           {
@@ -1651,7 +2226,32 @@
                 "extraction_timestamp": "2026-09-07T15:03:36",
                 "verification_status": "unverified",
                 "effective_from": "2020-01-01"
-              }
+              },
+              "corroboration": [
+                {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "cnel-245694",
+                      "title": "AGIDAE Scuola, verbale secondo biennio economico 19 maggio 2026",
+                      "kind": "cnel",
+                      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245694",
+                      "sha256": "8d9cccf45af98f52143b44037e3b998f58469252d7fa45a3d6b7689b46c3e8d8",
+                      "published_on": "2026-05-19"
+                    },
+                    "section": "Economic table",
+                    "quote": "2.205,27",
+                    "page": "1"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T12:09:22Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "The signed table confirms L6 from 2027-12-01; OCR read without verification. The existing amount is unchanged."
+                }
+              ]
             }
           }
         ]
@@ -1779,7 +2379,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "source_hash": "6576f171340c872adc1608881698902186da420be7544af92b3804e5c5376c5c",
+    "source_hash": "ba7665d4ef4460f4a462e1d62a90c1e495e7d600a7d14fb27a4b9760233a12e5",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

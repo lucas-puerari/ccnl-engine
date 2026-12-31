@@ -6,6 +6,12 @@
       "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65",
       "version": "CCNL ANINSEI 1 settembre 2024 – 31 dicembre 2027, firmato 15 giugno 2024",
       "signed_on": "2024-06-15"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+      "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+      "version": "ANINSEI CCNL, official 2025 edition",
+      "signed_on": "2024-07-15"
     }
   ],
   "institutes": [
@@ -485,10 +491,10 @@
     {
       "id": "seniority",
       "variant": "cohort_2002_2005",
-      "clause": "Parte II, Art. 24",
-      "text": 0,
-      "page": 53,
-      "quote": "Nella tabella che segue è riportato l’importo del salario di anzianità\nspettante in base alla data di assunzione",
+      "clause": "Art. 24, salary by hire date, PDF p. 59",
+      "text": 1,
+      "page": 59,
+      "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
       "requirement_ids": [
         "seniority_cohort_2002_2005"
       ]

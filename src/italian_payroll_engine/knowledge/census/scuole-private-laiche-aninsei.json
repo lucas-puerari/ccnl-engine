@@ -1063,8 +1063,8 @@
       "institute": "seniority",
       "variant": "cohort_2002_2005",
       "source": {
-        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
-        "section": "Parte II, Art. 24"
+        "document_id": "scuole-private-laiche-aninsei-text-1",
+        "section": "Art. 24, salary by hire date, PDF p. 59"
       },
       "discriminant": "cohort_2002_2005",
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#levels.fixed_allowances",
@@ -1073,7 +1073,7 @@
       "scenarios": [
         "tests/integration/italian_payroll_engine/catalog/loaders/test_aninsei_salario_anzianita.py::test_band_total[hired_on2-55.00-75.00]"
       ],
-      "remediation": "Signed PDF p. 53 actually prints €755,00 for 2025, while bundle pays €75 inferred from €55+€20; obtain signed correction or authoritative interpretation before claiming equality, and collect a scenario for the resolved figure. The collected test test_band_total[hired_on2-55.00-75.00] confirms the bundle amount, not the signed €755.00."
+      "remediation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
     },
     {
       "id": "seniority_cohort_2006_2009",

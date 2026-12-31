@@ -573,7 +573,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -674,7 +699,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -737,7 +787,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -1143,7 +1218,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -1244,7 +1344,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -1307,7 +1432,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -1713,7 +1863,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -1814,7 +1989,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -1877,7 +2077,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -2283,7 +2508,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -2384,7 +2634,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -2447,7 +2722,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -2853,7 +3153,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -2954,7 +3279,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -3017,7 +3367,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -3423,7 +3798,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -3524,7 +3924,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -3587,7 +4012,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -4028,7 +4478,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -4129,7 +4604,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -4192,7 +4692,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -4633,7 +5158,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -4734,7 +5284,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -4797,7 +5372,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -5203,7 +5803,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -5304,7 +5929,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -5367,7 +6017,32 @@
                     "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-scuole-private-laiche-aninsei-tables"
-                  }
+                  },
+                  "corroboration": [
+                    {
+                      "status": "derived",
+                      "location": {
+                        "source_document": {
+                          "document_id": "cnel-210361",
+                          "title": "ANINSEI CCNL, official 2025 edition",
+                          "kind": "cnel",
+                          "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210361",
+                          "sha256": "1625938ef25371166083931e6e7a9d09c633d60c79a1167074034314edac25a9",
+                          "published_on": "2024-07-15"
+                        },
+                        "section": "Art. 24, salary by hire date",
+                        "quote": "€ 10,00 € 20,00 € 30,00 € 40,00 € 55,00 €75,00",
+                        "page": "59"
+                      },
+                      "extraction": {
+                        "method": "ai",
+                        "model": "gpt-6.2-sol",
+                        "extraction_timestamp": "2026-12-31T12:09:22Z",
+                        "verification_status": "unverified"
+                      },
+                      "transformation": "The official edition prints 75.00 in January 2025 for the 2002-2005 hire cohort. The cumulative parts remain 55.00 plus 20.00. The existing discrepant edition is kept as historical evidence."
+                    }
+                  ]
                 }
               }
             ]
@@ -5527,7 +6202,7 @@
     "effective_from": "2024-06-15",
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
-    "source_hash": "40dc8ed0819d5f5ba67443cf7bee438b90127a01d231672b21d202575701d209",
+    "source_hash": "99cc24ab1b87f6cf4e61ac6e71517056cdcfe2581cbe6ab4ad1f8c56eff40e46",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
