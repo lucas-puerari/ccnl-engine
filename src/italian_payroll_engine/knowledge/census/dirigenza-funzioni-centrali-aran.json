@@ -1608,7 +1608,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Full normal pay to clinical recovery with no sickness comporto consumption; result only if evaluable, test."
+      "remediation": "Art. 21(1)-(2),(5), PDF pp. 27-28: protect until certified clinical recovery, pay full eligible remuneration from the first absence, and do not consume ordinary sickness comporto. Result pay needs evaluable activity. Select statutory payer by actual insurance regime, not the agreement: a EUR 100 target requires EUR 100 State employer pay or EUR 40 with EUR 60 ordinary INAIL."
     },
     {
       "id": "workplace_injury_prior_service_cause",
@@ -1623,7 +1623,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Legacy service-caused sickness recognised before 2011 has full pay throughout comporto; cohort eligibility test."
+      "remediation": "Art. 21(3)-(5), PDF p. 28: accept recognised service cause before D.L. 201/2011 entered into force; pay full remuneration throughout the Art. 19 protection periods and preserve any applicable existing predecessor treatment. Model the recognition date and protection history, not an ordinary sickness band override. At EUR 100/day, full pay instead of the ordinary 90%, 50% or unpaid bands changes employer pay by EUR 10, EUR 50 or EUR 100 per day before any other offset."
     }
   ]
 }
