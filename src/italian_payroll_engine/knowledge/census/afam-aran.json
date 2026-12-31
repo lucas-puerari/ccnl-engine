@@ -1173,7 +1173,7 @@
       "calculation": "role_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Obtain the surviving director rate from the referred instruments, NOT FOUND locally; use an approved individual monthly element, not the administrative EQ amount."
+      "remediation": "Book the fixed direction allowance only for the teacher_director role. ITL 4,728,000 divided by 1,936.27 then by 12 rounds to EUR 203.48 monthly. Art. 33 c. 5(a) includes the individual accessory compensation; do not add it again. The distinct function allowance is a salary differential stated by the employer as an individual element. The EUR 1,032.91 annual conservatory or academy parameter and any complexity supplement are not automatically posted: the employer states the approved amount and payment period separately."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",
@@ -1744,6 +1744,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_injury"
       ],
       "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery."
+    },
+    {
+      "id": "role_allowance_teacher_director_fixed",
+      "institute": "role_allowance",
+      "variant": "teacher_director_fixed",
+      "source": {
+        "document_id": "ccni-scuola-1999-08-31",
+        "section": "Table B, fixed base, p. 62"
+      },
+      "discriminant": "teacher_director",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/3",
+      "calculation": "role_allowance",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[director]"
+      ],
+      "remediation": "Book the fixed direction allowance only for the teacher_director role. ITL 4,728,000 divided by 1,936.27 then by 12 rounds to EUR 203.48 monthly. Art. 33 c. 5(a) includes the individual accessory compensation; do not add it again. The distinct function allowance is a salary differential stated by the employer as an individual element. The EUR 1,032.91 annual conservatory or academy parameter and any complexity supplement are not automatically posted: the employer states the approved amount and payment period separately."
     }
   ]
 }
