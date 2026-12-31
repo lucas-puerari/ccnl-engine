@@ -71,6 +71,22 @@ def test_disability_extension_uses_the_first_day_over_the_limit(count: int) -> N
         extra.assert_called_once_with(0, first_over)
 
 
+def test_a_day_counted_twice_passes_the_limit_on_its_own_date() -> None:
+    """5 March moves the count from five to seven: 4 March was within five."""
+    extra = Mock(return_value=2)
+    treatment = cast(
+        "CumulativeTreatment",
+        SimpleNamespace(
+            cumulation=SimpleNamespace(disability=SimpleNamespace(extra_days=extra)),
+            worker=SicknessWorker(),
+            comporto_count=lambda day: 7 if day == _DAY else 5,
+            comporto_limit=lambda: 5,
+        ),
+    )
+    assert rules._extension(treatment, _DAY)
+    extra.assert_called_once_with(0, _DAY)
+
+
 @pytest.mark.parametrize(
     ("start", "limit", "qualified"),
     [
