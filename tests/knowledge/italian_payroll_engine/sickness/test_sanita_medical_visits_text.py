@@ -26,14 +26,23 @@ def _record(days: int) -> PeriodState:
     return replace(state, accrual=replace(state.accrual, sickness_episodes=(earlier,)))
 
 
-def _run(*events: MedicalVisitEvent | SicknessEpisode, **facts: object) -> PeriodResult:
+def _run(
+    *events: MedicalVisitEvent | SicknessEpisode,
+    month: int = 3,
+    opening: PeriodState | None = None,
+    weekly_hours: WeeklyHours | None = None,
+    full_time_weekly_hours: WeeklyHours | None = None,
+) -> PeriodResult:
     return commercio_run(
         *events,
         ccnl_id="sanita-aran",
         level_code="PROFESSIONISTI",
         category=WorkerCategory.IMPIEGATO,
         roles=frozenset({"rischio_radiologico"}),
-        **facts,
+        month=month,
+        opening=opening,
+        weekly_hours=weekly_hours,
+        full_time_weekly_hours=full_time_weekly_hours,
     )
 
 

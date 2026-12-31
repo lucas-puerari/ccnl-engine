@@ -9,7 +9,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 from italian_payroll_engine.sickness.cumulation.contract.rules import fixed_term_issues
 from italian_payroll_engine.sickness.cumulation.results import cumulation_report
 from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
@@ -72,7 +75,7 @@ def _treatment(worker: SicknessWorker, scale: bool | None) -> CumulativeTreatmen
             maximum_days=180,
             full_under_months=2,
             scale_by_contract=scale,
-            provenance=RuleProvenance(status="missing"),
+            provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
         )
     )
     cumulation = SicknessCumulation(
@@ -89,7 +92,7 @@ def _treatment(worker: SicknessWorker, scale: bool | None) -> CumulativeTreatmen
         carenza_integration_rate=Decimal(1),
         full_pay_integration_rate=Decimal(1),
         cumulation=cumulation,
-        provenance=RuleProvenance(status="missing"),
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
     )
     return CumulativeTreatment(rules, cumulation, _EPISODE, (), worker)
 

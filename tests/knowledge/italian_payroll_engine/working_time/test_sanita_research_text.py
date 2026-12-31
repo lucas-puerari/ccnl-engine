@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
-from italian_payroll_engine.events import OvertimeEvent
+from italian_payroll_engine.events import BonusEvent, OvertimeEvent
 from italian_payroll_engine.inputs import WorkerCategory
-from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
-from tests.knowledge.italian_payroll_engine.working_time.test_sanita_hours_text import (
+from tests.knowledge.italian_payroll_engine.employment.builders import (
+    commercio_run,
     gross_before_public_tfr,
 )
 
@@ -25,7 +25,7 @@ _RESEARCHER = "RICERCATORE_SANITARIO"
 
 def _research_run(
     level: str,
-    *events: OvertimeEvent,
+    *events: BonusEvent | OvertimeEvent,
     role: str | None = None,
     differential: bool = False,
 ) -> PeriodResult:
@@ -92,3 +92,10 @@ def test_research_overtime_dep_and_exclusions(
     ) == Decimal(overtime)
     if differential:
         assert gross_before_public_tfr(result) == Decimal("2283.90")
+
+
+def test_research_performance_posts_only_awarded_pay() -> None:
+    """Art. 17 c. 2 d: an institute award of EUR 150 raises gross to 2,493.30."""
+    award = BonusEvent(date(2026, 3, 10), Decimal(150))
+    result = _research_run(_RESEARCHER, award)
+    assert gross_before_public_tfr(result) == Decimal("2493.30")

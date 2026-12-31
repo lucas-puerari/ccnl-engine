@@ -39,10 +39,10 @@ def test_only_completed_visit_days_within_inclusive_dates() -> None:
     visits = [
         SicknessEpisode(str(i), day, day, medical_visit_hours=Decimal(hours))
         for i, (day, hours) in enumerate([
-            (date(2026, 3, 9), 8),
+            (date(2026, 3, 9), "8"),
             (_DAY, "2.5"),
             (_NEXT, "8.5"),
-            (date(2026, 3, 12), 7),
+            (date(2026, 3, 12), "7"),
         ])
     ]
     illness = SicknessEpisode("ill", date(2026, 3, 8), date(2026, 3, 8))

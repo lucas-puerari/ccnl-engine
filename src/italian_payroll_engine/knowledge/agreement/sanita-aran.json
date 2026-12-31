@@ -53,6 +53,14 @@
         "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737",
         "published_on": "2024-02-21",
         "sha256": "d0e859c75e64c612f9f7cc0a17aaa816bec2486e1ba443f2597254bbaa20fb2e"
+      },
+      {
+        "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+        "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+        "kind": "amministrazione",
+        "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+        "published_on": "2018-05-21",
+        "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
       }
     ],
     "extraction": {
@@ -3865,6 +3873,94 @@
             "transformation": "960.00 a year over 12 payments, for the role polizia_giudiziaria: the clause sets the amount of the year and names no tredicesima. Accessory pay (art. 92 c. 1 lett. b, p. 136), left out of the TFR base: the INPS circolare n. 84 of 3 October 2023, section 5 (read in a legal publisher's reproduction) lists it among the accessory items, not among those that count. Accessory for D.L. 112/2008 art. 71(1): CCNL 2 November 2022 arts. 92(1)(b) and 93(1)(b), printed pp. 135-136."
           },
           "accessory_pay": true
+        },
+        {
+          "code": "IND_LEGACY_COORDINATION",
+          "description": "Legacy coordination",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "129.11"
+              }
+            ]
+          },
+          "role": "legacy_coordination",
+          "excluded_roles": [
+            "incarico_medio",
+            "incarico_elevato"
+          ],
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "34",
+              "section": "Art. 23 c. 5",
+              "quote": "nella misura annua lorda di euro 1.678,48 per tredici mensilità;"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:43:59Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
+            },
+            "transformation": "Pay the surviving monthly amount only if the employer certifies the old entitlement, including any relevant non-cumulation. Compartment medium/high assignments absorb the amount under 2019-2021 Art. 32 and 2022-2024 Art. 23."
+          }
+        },
+        {
+          "code": "IND_LEGACY_SINGLE_SHIFT",
+          "description": "Legacy single shift",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": null,
+                "value": "25.82"
+              }
+            ]
+          },
+          "role": "legacy_nursing_single_shift",
+          "excluded_roles": [
+            "incarico_medio",
+            "incarico_elevato"
+          ],
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "34",
+              "section": "Art. 23 c. 5",
+              "quote": "nella misura annua lorda di euro 309,84 per dodici mensilità."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:43:59Z",
+              "verification_status": "unverified",
+              "effective_from": "2023-01-01"
+            },
+            "transformation": "Pay the surviving monthly amount only if the employer certifies the old entitlement, including any relevant non-cumulation. Compartment medium/high assignments absorb the amount under 2019-2021 Art. 32 and 2022-2024 Art. 23."
+          }
         }
       ],
       "provenance": {
@@ -5782,7 +5878,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "d86afded4a2e28d377911006e9df2c2c69b09cf17a60163d7306cf0d852264d9",
+    "source_hash": "0fc0f1899179857be8034e274f0b64f3708bc4ba24215db12e596c947bab6add",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
