@@ -21,7 +21,7 @@ from tests.knowledge.italian_payroll_engine.employment.builders import commercio
 _AGREEMENT = "occhiali-occhialeria-industria"
 _JULY = date(2026, 7, 6)
 _EMPLOYMENT = EmploymentPeriod(date(2026, 1, 1), None)
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("occhiali-occhialeria-industria")
 
 
 def test_injury() -> None:
@@ -43,6 +43,26 @@ def test_injury() -> None:
     assert decision.inputs["indemnity"] == Decimal("53.28")
     assert decision.inputs["indemnity_advanced"] == "no"
     assert decision.inputs["integration"] == Decimal("22.93")
+
+
+def test_inail_advance_if_declared() -> None:
+    """2026 art. 53 p. 23: add EUR 53.28 INAIL to payroll once eligible.
+
+    Employer costs remain EUR 245.42 waiting plus EUR 22.93 top-up.
+    """
+    result = commercio_run(
+        WorkInjuryEvent(_JULY, date(2026, 7, 10)),
+        ccnl_id=_AGREEMENT,
+        level_code="4S",
+        month=7,
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"inail_advance_confirmed"}),
+        employment_period=_EMPLOYMENT,
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    assert decision.inputs["indemnity_advanced"] == "yes"
+    assert decision.inputs["integration"] == Decimal("22.93")
+    assert decision.amount == Decimal("321.63")
 
 
 def test_hourly_absence() -> None:

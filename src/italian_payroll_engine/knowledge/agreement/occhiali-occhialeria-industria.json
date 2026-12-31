@@ -3688,7 +3688,7 @@
     "effective_from": "2023-05-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
-    "source_hash": "5b7aa4c222017ab86b97a834134622d31a2270824608613d2c2ff038653bf79e",
+    "source_hash": "e6831ec48a7188b577447ffddb3fc634933f8a7763e0a0320906479b56cdb1eb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5093,7 +5093,7 @@
             "section": "Art. 53",
             "quote": "fino a raggiungere il 100% della retribuzione netta normale di fatto."
           },
-          "transformation": "Recognized injury is topped up to full normal actual net pay from the first absence after the paid accident day through clinical recovery. Worker-favourable first-day reading pays full waiting pay, even without an insurer award on those days. Insurer advance is conditional on contribution exemption and guaranteed reimbursement within three months; leave it direct until those facts can be supplied. Final certificates determine reconciliation.",
+          "transformation": "Recognized injury is topped up to full normal actual net pay from the first absence after the paid accident day through clinical recovery. Worker-favourable first-day reading pays full waiting pay, even without an insurer award on those days. Insurer advance is conditional on contribution exemption and guaranteed reimbursement within three months; leave it direct until those facts can be supplied. Final certificates determine reconciliation. By default pay only the employer share; use the documented inail_advance_confirmed role when eligible.",
           "extraction": {
             "method": "ai",
             "model": "gpt-6.2-sol",
@@ -5224,6 +5224,38 @@
           "effective_from": "2023-12-04",
           "verification_status": "unverified"
         }
+      }
+    },
+    "injury_rules_by_role": {
+      "inail_advance_confirmed": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "occhiali-rinnovo-2026-01-30",
+              "title": "Occhiali signed renewal 30 January 2026",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
+              "sha256": "d89575d27ada28b26a5397b086ce9ca472aca6dfc66f28f70f2654e0fb82d79c",
+              "published_on": "2026-01-30"
+            },
+            "page": "23",
+            "section": "Art. 53",
+            "quote": "rimborso entro 3 mesi"
+          },
+          "transformation": "The caller states the role inail_advance_confirmed only when the advance is contribution-exempt and repayment by the insurer is guaranteed within three months. Advance recognized INAIL in payroll without adding to employer top-up cost. Actual insurer award and recovery on refusal or direct duplicate payment remain separate.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:29:21.784643+00:00",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        },
+        "advanced": true
       }
     }
   }

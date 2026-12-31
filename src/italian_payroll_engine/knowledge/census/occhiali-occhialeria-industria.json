@@ -927,11 +927,13 @@
         "section": "Art. 53"
       },
       "discriminant": "conditional_inail_advance",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.insured_absence.injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.injury_rules_by_role.inail_advance_confirmed",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add entitlement to contribution-exempt advance with guaranteed insurer reimbursement within three months, and reconcile actual awards. At EUR 60 direct INAIL the advance moves EUR 60 cash timing but adds zero employer cost."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_occhiali_text.py::test_inail_advance_if_declared"
+      ],
+      "remediation": "Confirm the role is declared only when the advance is contribution-exempt and repayment by the insurer is guaranteed within three months. At EUR 60 direct INAIL the advance shifts EUR 60 cash timing but adds zero employer cost. Accept and reconcile the final award and handle recovery of an unpaid advance separately."
     },
     {
       "id": "workplace_injury_full_net_until_recovery",
