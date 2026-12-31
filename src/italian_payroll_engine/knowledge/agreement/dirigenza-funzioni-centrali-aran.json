@@ -731,11 +731,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
-<<<<<<< HEAD
-    "source_hash": "42168d6fe95ed9975e5c9789006b778031ef439635e1ecb6fd09c6c6c17c1907",
-=======
-    "source_hash": "fe28720d4d784497be1379d1e30995c9b859a975fa7c96c42e5e3ba055724ab6",
->>>>>>> feature/gaps-public
+    "source_hash": "e284309ac5b94bd89a6b19ca3351d8dcba320c358c5d5e3e05349b3a6275c03b",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

@@ -1200,7 +1200,6 @@
       ]
     },
     {
-<<<<<<< HEAD
       "id": "termination_notice",
       "variant": "area_i",
       "clause": "Art. 37(1)-(4)",
@@ -1221,7 +1220,8 @@
         "termination_notice_area_vi"
       ],
       "text": 4
-=======
+    },
+    {
       "id": "workplace_injury",
       "variant": "distinct_comporto",
       "clause": "Art. 21 c. 5",
@@ -1242,7 +1242,6 @@
       "requirement_ids": [
         "workplace_injury_evaluable_result_pay"
       ]
->>>>>>> feature/gaps-public
     }
   ],
   "exclusions": [
