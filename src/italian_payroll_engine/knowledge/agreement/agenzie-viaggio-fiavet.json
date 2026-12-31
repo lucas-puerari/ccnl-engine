@@ -4497,7 +4497,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "4a328553b5799b3343edaf1024317c256cf67ff1e56043f1f010971a2e47eb8e",
+    "source_hash": "624f7350c2d53fd64d078401243e5e7fa00fcda526e58c1057dc436df0057e83",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -5039,6 +5039,124 @@
           "extraction_timestamp": "2026-09-08T00:00:00",
           "verification_status": "unverified",
           "effective_from": "2019-01-01"
+        }
+      },
+      "ferie_accrual": {
+        "month_credit": "cumulated",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+              "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+              "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+            },
+            "page": "22-23",
+            "section": "Art. 125 cc. 5, 7, 9",
+            "quote": "Al personale è dovuta durante le ferie la normale retribuzione in atto."
+          },
+          "transformation": "Full current wages on leave; sum partial months, awarding a monthly accrual per 30 calendar days and one more for 15 or more remaining. The 2024 version keeps those terms and expressly protects parental leave, maternity, paternity, sickness and injury.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:57:22Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-26"
+          }
+        }
+      },
+      "permits": [
+        {
+          "bucket": "rol",
+          "annual_hours": [
+            {
+              "hours": "104"
+            }
+          ],
+          "includes_ex_festivita": true,
+          "month_credit": "cumulated",
+          "unpaid_days_unserved": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "45-46",
+              "section": "Art. 108 cc. 1-7",
+              "quote": "viene concordata una riduzione dell’orario annuale pari a 104 ore."
+            },
+            "transformation": "A single annual pool includes 32 former-holiday hours. Sum partial months in calendar days under c. 6: one accrual per 30 days or residual 15 or more. Unpaid days do not count; the 2024 renewal PDF p. 22 amends c. 7 to keep maternity, paternity and parental leave.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T02:57:22Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ],
+      "termination": {
+        "ferie_divisor": "26",
+        "permits_hourly": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "46, 56",
+            "section": "Arts. 108 c. 5, 145 and 146",
+            "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
+          },
+          "transformation": "Use the daily quota for residual annual leave and the contractual hourly quota for permits. Pay unused hours on the current rate under Art. 108 c. 5.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:57:22Z",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
+      },
+      "permit_deadline": {
+        "carry_until_month": 6,
+        "buckets": [
+          "rol"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "46",
+            "section": "Art. 108 c. 5",
+            "quote": "entro e non oltre il 30 giugno dell’anno seguente."
+          },
+          "transformation": "Pay unused permits at year end, or carry them at the employer’s election and pay the remaining hours by June of the next year.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:57:22Z",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
         }
       }
     },

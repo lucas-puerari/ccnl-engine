@@ -37,15 +37,18 @@
       "institute": "annual_leave",
       "variant": "paid_and_accrual",
       "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 125"
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 125 commi 5 e 7"
       },
       "discriminant": "paid_and_accrual",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_annual_leave_monthly_credit_and_pay",
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_ferie_and_permits_cumulate_short_calendar_months"
+      ],
+      "remediation": "Keep ordinary wages during annual leave and cumulate short calendar months, granting a rateo on a remainder of at least 15 days."
     },
     {
       "id": "annual_leave_parental_leave_accrual",
@@ -56,11 +59,13 @@
         "section": "Articolo 125 comma 9"
       },
       "discriminant": "parental_leave_accrual",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual leave continues to accrue through parental leave; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_full_parental_month_keeps_both_leave_credits"
+      ],
+      "remediation": "Credit annual leave during parental leave as service under the renewed Article 125."
     },
     {
       "id": "annual_leave_supplementary_conguaglio",
@@ -88,9 +93,11 @@
       "discriminant": "twenty_six_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.default_annual_days",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.default_annual_days needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_annual_leave_monthly_credit_and_pay"
+      ],
+      "remediation": "Grant one twelfth of 26 days for a full month on the contractual six-day counting basis."
     },
     {
       "id": "base_salary_current_levels_2024_2027",
@@ -810,11 +817,13 @@
         "section": "Articolo 108"
       },
       "discriminant": "annual_104",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.permits",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement accrue 104 annual paid reduced-hours permits; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_permit_hours_include_former_holidays"
+      ],
+      "remediation": "Accrue 104 annual permit hours, including 32 for abolished holidays, without creating a second paid pool."
     },
     {
       "id": "paid_permits_anti_violence_assembly_1",
@@ -900,11 +909,13 @@
         "section": "Articolo 108 comma 7"
       },
       "discriminant": "parental_leave_accrual",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.permits",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement accrue 104 annual hours through maternity paternity and parental leave; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_full_parental_month_keeps_both_leave_credits"
+      ],
+      "remediation": "Retain permit credit for a month of parental leave despite the general rule excluding unpaid absences."
     },
     {
       "id": "paid_permits_rsu",
@@ -1020,11 +1031,14 @@
         "section": "Articolo 108 commi 5-7"
       },
       "discriminant": "unused_and_prorated",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.permit_deadline",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pay unused permits and prorate short employment, excluding unpaid absences; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_carried_permits_pay_the_current_hourly_quotient_in_june",
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_ferie_and_permits_cumulate_short_calendar_months"
+      ],
+      "remediation": "Carry unused permits no later than June where elected; pay leftovers at the current hourly quota and cumulate part-month service."
     },
     {
       "id": "paid_training_apprentice_outside_shift",

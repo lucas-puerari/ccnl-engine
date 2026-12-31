@@ -29,10 +29,10 @@
     {
       "id": "annual_leave",
       "variant": "paid_and_accrual",
-      "clause": "Articolo 125",
-      "text": 0,
-      "page": 51,
-      "quote": "Al personale è dovuta durante le ferie la normale retribuzione in atto.",
+      "clause": "Articolo 125 commi 5 e 7",
+      "text": 1,
+      "page": 27,
+      "quote": "di mese saranno cumulate.",
       "requirement_ids": [
         "annual_leave_paid_and_accrual"
       ]
