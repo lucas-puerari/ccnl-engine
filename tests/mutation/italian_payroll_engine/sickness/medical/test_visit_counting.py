@@ -6,9 +6,14 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.allocation.rules import processing_order
 from italian_payroll_engine.event.handlers import EventEffect
@@ -20,11 +25,11 @@ from italian_payroll_engine.sickness.medical.rules import split_visit_days
 from italian_payroll_engine.sickness.medical.validators import (
     check_medical_visit_overlap,
 )
-from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 from italian_payroll_engine.sickness.term.rules import SicknessTerms
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.absence.inputs import AbsenceEvent
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
     from italian_payroll_engine.sickness.day.models import SickPayRules
 
@@ -105,40 +110,97 @@ def test_hourly_visit_effect_posts_only_the_unpaid_share(
     monkeypatch: pytest.MonkeyPatch, rate: str, past: bool, deduction: str | None
 ) -> None:
     """A visit beyond protection receives zero; full pay needs no posting."""
-    withheld = []
-
-    def absence(event: AbsenceEvent, _ctx: _EventHandlerCtx) -> EventEffect:
-        withheld.append(event.hourly_rate)
-        assert event.hours == Decimal(3)
-        return EventEffect()
-
-    monkeypatch.setattr(services, "_handle_absence", absence)
-    result = services.hourly_visit_effect(
-        _VISIT, _ctx((_DAY, _NEXT)), _rules(Decimal(rate), past)
+    ctx = _ctx((_DAY, _DAY))
+    base = Mock(return_value=SimpleNamespace(rate=Decimal(18)))
+    monkeypatch.setattr(ctx.hourly, "base", base)
+    original_decision = CalculationDecision(
+        capability="absence",
+        status=CalculationStatus.FINAL,
+        reason_code="hourly_rate",
+        rule="fixture/absence",
+        rule_version="1",
     )
-    assert withheld == ([] if deduction is None else [Decimal(deduction)])
-    assert result.sickness_episode is not None
-    assert result.sickness_episode.medical_visit_hours == 3
+    withheld = Mock(return_value=EventEffect(decisions=[original_decision]))
+    monkeypatch.setattr(services, "_handle_absence", withheld)
+    rules = _rules(Decimal(rate), past)
+    band = Mock(return_value=CcnlDay(past, Decimal(rate), Decimal(rate)))
+    cumulative = Mock(return_value=SimpleNamespace(day=band))
+    monkeypatch.setattr(rules, "cumulative", cumulative)
+    result = services.hourly_visit_effect(_VISIT, ctx, rules)
+    probe = SicknessEpisode("visit_2026-03-10", _DAY, _DAY)
+    cumulative.assert_called_once_with(probe, ctx.sickness.history)
+    band.assert_called_once_with(1, _DAY)
+    if deduction is None:
+        withheld.assert_not_called()
+        base.assert_not_called()
+    else:
+        withheld.assert_called_once()
+        event, called = withheld.call_args.args
+        assert called is ctx
+        assert (event.event_date, event.hours, event.hourly_rate) == (
+            _DAY,
+            Decimal(3),
+            Decimal(deduction),
+        )
+        assert (event.suspends_accrual, event.no_pay_due) == (False, False)
+        base.assert_called_once_with(
+            _DAY,
+            "MedicalVisitEvent.hours",
+            "sickness",
+            HourlyBaseMethod.GROSS_INCL_ALLOWANCES,
+            excluded=(),
+        )
+    assert not result.decisions
+    assert result.sickness_episode == SicknessEpisode(
+        "visit_2026-03-10", _DAY, _DAY, medical_visit_hours=Decimal(3)
+    )
 
 
-@pytest.mark.parametrize("employed", [None, (_NEXT, _NEXT)])
+@pytest.mark.parametrize(
+    "employed", [None, (_NEXT, _NEXT), (date(2026, 3, 9), date(2026, 3, 9))]
+)
 def test_hourly_visit_requires_employment(employed: tuple[date, date] | None) -> None:
     """Report a date outside employment rather than posting sick pay."""
-    with pytest.raises(InvalidInputError, match="within the employed month"):
+    with pytest.raises(InvalidInputError) as caught:
         services.hourly_visit_effect(_VISIT, _ctx(employed), _rules(Decimal(1), False))
+    assert (caught.value.code, caught.value.field) == (
+        "invalid_input",
+        "MedicalVisitEvent.event_date",
+    )
 
 
 def test_opt_in_is_only_the_converted_sickness_model() -> None:
     """An absent rule or a leave bank alone does not count towards sickness."""
     assert not services.counts_appointments(SicknessTerms())
-    for hours in (None, Decimal(6)):
-        roll = SimpleNamespace(medical_visit_hours_per_day=hours)
+    for roll, counts in (
+        (None, False),
+        (SimpleNamespace(medical_visit_hours_per_day=None), False),
+        (SimpleNamespace(medical_visit_hours_per_day=Decimal(6)), True),
+    ):
         rules = cast(
             "SickPayRules", SimpleNamespace(ccnl=SimpleNamespace(cumulation=roll))
         )
-        assert services.counts_appointments(SicknessTerms(rules=rules)) is (
-            hours is not None
-        )
+        assert services.counts_appointments(SicknessTerms(rules=rules)) is counts
+
+
+def test_a_recorded_sickness_blocks_a_visit_on_its_day() -> None:
+    """The visit cannot consume an already-recorded day of sickness."""
+    ctx = _ctx((_NEXT, _NEXT))
+    seen = Mock(wraps=SicknessHistory((_SICK,)))
+    ctx = cast(
+        "_EventHandlerCtx",
+        SimpleNamespace(
+            sickness=SicknessTerms(employed=(_NEXT, _NEXT), history=seen),
+            hourly=ctx.hourly,
+        ),
+    )
+    visit = MedicalVisitEvent(_NEXT, hours=Decimal(3))
+    with pytest.raises(InvalidInputError) as caught:
+        services.hourly_visit_effect(visit, ctx, _rules(Decimal(1), False))
+    assert caught.value.code == "invalid_input"
+    seen.check.assert_called_once_with(
+        SicknessEpisode("visit_2026-03-11", _NEXT, _NEXT), _NEXT
+    )
 
 
 def test_history_record_is_not_a_current_sickness_event() -> None:

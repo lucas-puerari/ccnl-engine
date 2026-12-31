@@ -24,7 +24,7 @@ treatment, the monthly pay being 1781.68 x 14/12 = 2078.626667.
 from __future__ import annotations
 
 from dataclasses import fields, is_dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -39,10 +39,11 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
+from italian_payroll_engine.absence.insured.recall.inputs import MilitaryRecallEvent
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import AbsenceEvent, MilitaryRecallEvent
+from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -306,14 +307,49 @@ def test_the_same_recall_twice_in_one_run_is_refused() -> None:
             },
             "MilitaryRecallEvent.full_pay_months_used",
         ),
+        (
+            {
+                "started_on": date(2026, 3, 2),
+                "ended_on": datetime(2026, 3, 6, tzinfo=UTC),
+            },
+            "MilitaryRecallEvent.ended_on",
+        ),
+        (
+            {
+                "started_on": date(2026, 3, 2),
+                "ended_on": date(2026, 3, 6),
+                "full_pay_months_used": -1,
+            },
+            "MilitaryRecallEvent.full_pay_months_used",
+        ),
+        (
+            {
+                "started_on": date(2026, 3, 2),
+                "ended_on": date(2026, 3, 6),
+                "full_pay_months_used": True,
+            },
+            "MilitaryRecallEvent.full_pay_months_used",
+        ),
     ],
-    ids=["ends_before", "not_a_date", "negative_pay", "three_months"],
+    ids=[
+        "ends_before",
+        "not_a_date",
+        "negative_pay",
+        "three_months",
+        "datetime_end",
+        "negative_months",
+        "bool_months",
+    ],
 )
 def test_an_invalid_recall_is_rejected(kwargs: dict[str, object], field: str) -> None:
     """Days in order, a non-negative military pay, at most two months used."""
     with pytest.raises(InvalidInputError) as raised:
         MilitaryRecallEvent(**kwargs)  # type: ignore[arg-type]
-    assert raised.value.field == field
+    assert (raised.value.code, raised.value.field, raised.value.feature) == (
+        "invalid_input",
+        field,
+        "military_recall",
+    )
 
 
 def test_the_recall_spans_its_days() -> None:
@@ -324,6 +360,20 @@ def test_the_recall_spans_its_days() -> None:
         date(2026, 3, 6),
     )
     assert _WEEK.within(date(2026, 4, 1), date(2026, 4, 30)) is None
+    assert (_WEEK.military_pay, _WEEK.full_pay_months_used) == (None, 0)
+    day = date(2026, 3, 6)
+    assert _WEEK.within(day, date(2026, 3, 10)) == (day, day)
+    assert _WEEK.within(date(2026, 2, 28), date(2026, 3, 4)) == (
+        date(2026, 3, 2),
+        date(2026, 3, 4),
+    )
+    one = MilitaryRecallEvent(day, day, military_pay=Decimal(0), full_pay_months_used=2)
+    assert (one.event_date, one.military_pay, one.full_pay_months_used) == (
+        day,
+        Decimal(0),
+        2,
+    )
+    assert one.within(day, day) == (day, day)
 
 
 class _NoRecallRule(BundledKnowledgeRepository):

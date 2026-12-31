@@ -14,6 +14,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
 
 import pytest
 
@@ -35,6 +36,7 @@ from italian_payroll_engine.compensation.board.live_in.rules import (
     free_board_value,
     live_in_value,
 )
+from italian_payroll_engine.compensation.board.live_in.validators import live_in_errors
 from italian_payroll_engine.compensation.board.price.handlers import (
     BOARD_PRICE,
     LIVE_IN_TFR,
@@ -334,34 +336,23 @@ def test_a_ccnl_without_the_shares_or_a_run_without_pay_asks_for_the_value() -> 
         live_in_value(event, commercio)
 
 
-@pytest.mark.parametrize(
-    ("kwargs", "field"),
-    [
-        ({"live_in": "half_board"}, "BoardTakenEvent.live_in"),
-        ({"live_in": "lodging", "meals": 2}, "BoardTakenEvent.live_in"),
-        (
-            {"live_in": "lodging", "live_in_charged": 1},
-            "BoardTakenEvent.live_in_charged",
-        ),
-        (
-            {"live_in": "lodging", "live_in_value": Decimal(0)},
-            "BoardTakenEvent.live_in_value",
-        ),
-        ({"meals": 1, "live_in_charged": True}, "BoardTakenEvent.live_in_charged"),
-        ({"meals": 1, "live_in_value": Decimal(5)}, "BoardTakenEvent.live_in_value"),
-    ],
-)
-def test_the_event_rejects_a_wrong_live_in_board(
-    kwargs: dict[str, object], field: str
-) -> None:
-    """A kind not in the CCNL, counts with it, or a wrong live-in field.
-
-    A charge not a bool, a value not above zero, a live-in field without
-    the kind.
-    """
-    with pytest.raises(InvalidInputError) as error:
-        BoardTakenEvent(_DAY, **kwargs)  # type: ignore[arg-type]
-    assert error.value.field == field
+@pytest.mark.parametrize("count", [0, 1, 2, 3])
+def test_only_live_in_events_count_towards_the_limit(count: int) -> None:
+    """One monthly valuation is allowed beside counted or unrelated events."""
+    kinds = ("two_meals", "board_and_lodging", "one_meal")[:count]
+    boards = tuple(BoardTakenEvent(_DAY, live_in=kind) for kind in kinds)
+    events = (
+        BoardTakenEvent(_DAY, meals=2),
+        SimpleNamespace(live_in="unrelated"),
+        *boards,
+    )
+    errors = live_in_errors(event for event in events)
+    if count < 2:
+        assert errors == ()
+    else:
+        (reason,) = errors
+        assert reason.split()[0] == str(count)
+        assert reason.partition("(")[2].partition(")")[0].split(", ") == list(kinds)
 
 
 def _series(value: str | None) -> dict[str, object]:

@@ -41,10 +41,12 @@ def equalisation_issues(ctx: RunContext) -> tuple[CalculationIssue | None, ...]:
 
     Returns:
         The employment period, the pay above the CCNL, the unpaid absence
-        days and the guarantee option issues, each ``None`` when not raised.
+        days and the guarantee option issues, each ``None`` when not raised;
+        none while the firm does not say whether it has second-level pay,
+        which is asked first.
     """
     request = ctx.request
-    if request.employer.second_level_premium is not False:
+    if request.employer.second_level_premium is None:
         return (None, None, None, None)
     due = owed_elements(request, ctx.contract.ccnl, ctx.run_kind)
     owed = [e for e in due if served(e, request, ctx.run_kind)]
