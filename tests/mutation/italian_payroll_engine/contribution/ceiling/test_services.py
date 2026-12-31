@@ -7,21 +7,36 @@ one cent beyond it, the history decides the contributions.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock, call
 
 import pytest
 
+from italian_payroll_engine.agreement.facade import TaxSector
+from italian_payroll_engine.contribution.ceiling import services
 from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
 from italian_payroll_engine.contribution.ceiling.services import (
     IvsCeiling,
+    ivs_ceiling_decision,
     resolve_ivs_ceiling,
 )
+from italian_payroll_engine.contribution.results import ContributionBreakdown
 from italian_payroll_engine.decision.models import CalculationStatus
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.inputs import FixedTerm
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.types import present
 from tests.unit.italian_payroll_engine.builders import (
     make_domestic_year_rules,
     make_year_rules,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 _CEILING = Decimal("122295.00")
 _YTD = Decimal("120000.00")
@@ -69,10 +84,13 @@ def test_missing_history_matters_only_beyond_the_massimale(
 
 def test_missing_history_beyond_the_massimale_names_the_fact() -> None:
     """The issue is incomplete and names the public field to supply."""
-    issue = _ivs("2295.01").issue()
+    rules = load_year_rules(2026, TaxSector.INDUSTRIA, 50)
+    source = present(present(present(rules.inps).provenance).location)
+    issue = replace(_ivs("2295.01"), source=source).issue()
     assert issue is not None
     assert issue.code == "ivs_ceiling_eligibility_unknown"
     assert issue.fact == "contribution_history"
+    assert (issue.capability, issue.source) == ("inps_employee", source)
     assert issue.status is CalculationStatus.INCOMPLETE
 
 
@@ -146,3 +164,58 @@ def test_rules_with_massimale_read_it_from_the_data() -> None:
     assert rules.inps is not None
     expected = None if rules.inps.provenance is None else rules.inps.provenance.location
     assert ivs.source == expected
+
+
+def test_ivs_decision_compares_both_branches_on_the_same_facts(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Only €20 of the €100 base fits; the two branches keep the same run facts."""
+    rules = make_year_rules().model_copy(update={"inps_ruleset": None})
+    contract = FixedTerm(renewals=2)
+    category = WorkerCategory.OPERAIO
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(contract_type=contract),
+            contract=SimpleNamespace(year_rules=rules),
+            worker_category=category,
+        ),
+    )
+    ivs = IvsCeiling(Decimal(1000), Decimal(980), Decimal(100), None, None)
+    position = object()
+
+    def breakdown(employee: int, employer: int) -> ContributionBreakdown:
+        return ContributionBreakdown(Decimal(employee), Decimal(employer), ())
+
+    resolve = Mock(side_effect=(breakdown(2, 5), breakdown(10, 25)))
+    monkeypatch.setattr(services, "resolve_contributions", resolve)
+    monkeypatch.setattr(services, "additional_ivs_position", lambda _: position)
+    monkeypatch.setattr(
+        services,
+        "contract_rules",
+        lambda _: {"ivs_ceiling_eligibility": (("test:inps.ceiling", None),)},
+    )
+
+    decision = ivs_ceiling_decision(ctx, ivs)
+
+    assert resolve.call_args_list == [
+        call(
+            Decimal(100),
+            rules,
+            contract,
+            category,
+            ytd_inps_base=Decimal(980),
+            ivs_ceiling_applies=applies,
+            additional=position,
+        )
+        for applies in (True, False)
+    ]
+    assert decision.rule_version == str(rules.year)
+    assert (decision.inputs["employee_capped"], decision.inputs["employer_capped"]) == (
+        Decimal(2),
+        Decimal(5),
+    )
+    assert (
+        decision.inputs["employee_uncapped"],
+        decision.inputs["employer_uncapped"],
+    ) == (Decimal(10), Decimal(25))

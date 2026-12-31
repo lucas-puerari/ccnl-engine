@@ -20,31 +20,49 @@ from italian_payroll_engine.irpef.minimum.rules import (
     minimum_decision,
 )
 from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.types import present
 
 _RULES = load_year_rules(2026, TaxSector.INDUSTRIA, 50)
 _FLAT_BAND = Decimal(10_000)
 
 
 @pytest.mark.parametrize(
-    ("fixed_term", "contract", "minimum", "balance"),
+    ("fixed_term", "contract", "minimum", "balance", "version"),
     [
         # 1,955 * 92 / 365 = 492.77; 690 - 492.77 = 197.23.
-        pytest.param(False, "open_ended", Decimal(690), Decimal("197.23"), id="open"),
+        pytest.param(
+            False, "open_ended", Decimal(690), Decimal("197.23"), None, id="open"
+        ),
         # 1,380 - 492.77 = 887.23.
-        pytest.param(True, "fixed_term", Decimal(1380), Decimal("887.23"), id="fixed"),
+        pytest.param(
+            True, "fixed_term", Decimal(1380), Decimal("887.23"), "2026.3", id="fixed"
+        ),
     ],
 )
 def test_short_employment_records_the_balance_of_the_tax_return(
-    *, fixed_term: bool, contract: str, minimum: Decimal, balance: Decimal
+    *,
+    fixed_term: bool,
+    contract: str,
+    minimum: Decimal,
+    balance: Decimal,
+    version: str | None,
 ) -> None:
     """Income 10,000 EUR over 92 days: the minimum exceeds 492.77."""
-    decision = minimum_decision(_RULES, _FLAT_BAND, 92, fixed_term=fixed_term)
+    identity = (
+        None
+        if version is None
+        else present(_RULES.ruleset).model_copy(update={"version": version})
+    )
+    rules = _RULES.model_copy(update={"ruleset": identity})
+    decision = minimum_decision(rules, _FLAT_BAND, 92, fixed_term=fixed_term)
 
     assert decision is not None
     assert decision.capability == "irpef"
     assert decision.status is CalculationStatus.FINAL
     assert decision.reason_code == MINIMUM_PROPORTIONED
     assert decision.amount is None
+    assert decision.rule_version == (version or "2026")
+    assert decision.inputs["taxable_income"] == Decimal(10_000)
     assert decision.inputs["contract"] == contract
     assert decision.inputs["eligible_work_days"] == "92"
     assert decision.inputs["minimum"] == minimum

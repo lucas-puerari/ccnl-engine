@@ -8,13 +8,18 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.agreement.facade import TaxSector
 from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.contribution.base.models import InpsBaseYtd
+from italian_payroll_engine.contribution.base.other_employment.services import (
+    other_employers_issue,
+)
 from italian_payroll_engine.contribution.ceiling.inputs import ContributionHistory
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.services import (
@@ -22,12 +27,14 @@ from italian_payroll_engine.period.services import (
     bundled_repository,
     calculate_period,
 )
+from italian_payroll_engine.sector.loaders import load_year_rules
+from italian_payroll_engine.types import present
 from tests.integration.italian_payroll_engine.period.builders import (
     period_request,
 )
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.agreement.facade import TaxSector
+    from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.sector.models import YearRules
 
 _CODE = "other_employment_inps_base_unknown"
@@ -125,3 +132,36 @@ def test_rules_without_massimale_or_band_read_no_other_base() -> None:
 
     assert _CODE not in {issue.code for issue in result.issues}
     assert states == {"not_applied"}
+
+
+@pytest.mark.parametrize(
+    ("history", "base", "reported"),
+    [(_AFTER_1996, 0, False), (_BEFORE_1996, 100, False), (_AFTER_1996, 100, True)],
+)
+def test_only_a_positive_base_subject_to_the_ceiling_needs_other_employments(
+    history: ContributionHistory, base: int, reported: bool
+) -> None:
+    """Without the additional band, only the ceiling can change the €100 run."""
+    rules = load_year_rules(2026, TaxSector.INDUSTRIA, 50)
+    inps = present(rules.inps).model_copy(update={"employee_additional": None})
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            opening=PeriodState(
+                accrual=EmploymentAccrualState(
+                    inps_bases=(InpsBaseYtd(2026, Decimal(0), None),)
+                )
+            ),
+            request=SimpleNamespace(contribution_history=history),
+            cp=SimpleNamespace(year=2026),
+            contract=SimpleNamespace(
+                year_rules=rules.model_copy(update={"inps": inps})
+            ),
+        ),
+    )
+    issue = other_employers_issue(ctx, Decimal(base))
+    if reported:
+        assert issue is not None
+        assert (issue.code, issue.fact) == (_CODE, "other_employers")
+    else:
+        assert issue is None
