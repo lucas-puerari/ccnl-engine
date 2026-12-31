@@ -76,7 +76,7 @@
       },
       {
         "kind": "simplification",
-        "text": "COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the engine ends the comporto at 240 days. The days past 180 are unpaid either way.",
+        "text": "COMPORTO OF ONE ILLNESS (Art. 105, PDF p. 51): up to 300 days of the same illness in a calendar year when certified before the worker reaches 240 sick days. State the certificate using SicknessEpisode.same_episode_certified_on; without it the limit is 240 days. The days past 180 are unpaid either way.",
         "capability": "sickness",
         "monetary_impact": "no"
       },
@@ -1355,7 +1355,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-    "source_hash": "ab8406087199017f596985d96713421ac0b17355ec6e51df6e100dec9fc4b69e",
+    "source_hash": "dd5d0428e4ddbc436c1476313282d0f46cccff14b60f44fbd07afba1322add73",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2130,7 +2130,32 @@
           "integration_rate": "0"
         }
       ],
-      "comporto_calendar_year": true
+      "comporto_calendar_year": true,
+      "single_episode_comporto_days": 300,
+      "single_episode_comporto_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-hv51-245848-ccnl-2026",
+            "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "published_on": "2026-07-09",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          },
+          "page": "51",
+          "section": "Art. 105 Conservazione del posto di lavoro",
+          "quote": "Fino a 300 (trecento) giorni di malattia, ancorché non continuativi, riferibili allo stesso episodio morboso, nell’arco di un anno solare, a condizione che l’imputabilità della malattia allo stesso episodio morboso sia certificata come tale prima che il lavoratore abbia totalizzato i 240 (duecentoquaranta) giorni di malattia di cui al precedente alinea."
+        },
+        "transformation": "Retain the job for up to 300 days of the same illness in a calendar year if certified before the worker reaches 240 sick days. The employer pay cap is unchanged.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T05:46:23Z",
+          "effective_from": "2026-07-09",
+          "verification_status": "unverified"
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {

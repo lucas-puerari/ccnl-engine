@@ -47,6 +47,7 @@ from italian_payroll_engine.compensation.sunday_holiday.rules import (
     STATUTORY,
     clause_of,
     day_divisor,
+    employed,
     hours_divisor,
     monthly_pay,
     sundays,
@@ -209,11 +210,15 @@ def _ex_november_fourth(
     """Return the pay of 4 November a CCNL carries in a month of its own.
 
     Returns:
-        Nothing in another month; the share of the monthly pay in its
-        month, with a notice when employment does not cover the whole year.
+        The quota in its payment month if due, with a notice for a partial
+        year only when the clause leaves eligibility uncertain.
     """
     ex = None if clause is None else clause.ex_november_fourth
     if clause is None or ex is None or ctx.request.period_id.month != ex.month:
+        return SundayHoliday()
+    if ex.requires_service_on_november_fourth and not employed(
+        ctx, dt.date(ctx.request.period_id.year, 11, 4)
+    ):
         return SundayHoliday()
     monthly = monthly_pay(ctx.regular_chain, clause.excluded)
     amount = money(monthly * ex.hours / ex.hourly_divisor)
@@ -231,7 +236,7 @@ def _ex_november_fourth(
         {"monthly": monthly, "hours": ex.hours, "hourly_divisor": ex.hourly_divisor},
     )
     found = _less_outside(ctx, found, monthly)
-    if _whole_year(ctx):
+    if ex.requires_service_on_november_fourth or _whole_year(ctx):
         return found
     return replace(found, issues=(_PART_YEAR_NOTICE,))
 
