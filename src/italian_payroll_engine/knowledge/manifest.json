@@ -5118,7 +5118,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "253d729aa8f796b442995231d77733ab8fc45ddd1c7e54afdd39b4f4bbf41e58",
+      "source_hash": "616ab9c1ed324f99c0253158ef762639934d13d7f9e04b124a6da75ecd75c17e",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/vigilanza-privata-assiv-sf.json.gz",

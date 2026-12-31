@@ -33,7 +33,9 @@ def _dues(result: PeriodResult) -> list[Decimal]:
 
 
 @pytest.mark.parametrize(
-    ("week", "waiting", "top_up"), [(5, "176.30", "20.12"), (6, "149.17", "11.10")]
+    ("week", "waiting", "top_up"),
+    [(5, "176.30", "20.12"), (6, "149.17", "11.10")],
+    ids=["five-days", "six-days"],
 )
 def test_injury_waiting_and_advance(week: int, waiting: str, top_up: str) -> None:
     """Full waiting at (1262.86 + 30)/22 or /26, times three days."""

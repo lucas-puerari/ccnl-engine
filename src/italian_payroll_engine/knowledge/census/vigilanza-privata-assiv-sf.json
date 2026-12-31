@@ -1457,7 +1457,9 @@
       "calculation": "union_dues",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_signed_delegation_uses_january_floor"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_signed_delegation_uses_january_floor[fourteenth]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_signed_delegation_uses_january_floor[monthly]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_signed_delegation_uses_january_floor[thirteenth]"
       ],
       "remediation": "Validate the minimum against an explicitly supplied delegation amount; support any later union-specific change only on authorized instruction."
     },
@@ -1564,7 +1566,8 @@
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_injury_waiting_and_advance"
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_injury_waiting_and_advance[five-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_assiv_sf_text.py::test_injury_waiting_and_advance[six-days]"
       ],
       "remediation": "Verify the worker-favourable SF cross-reference and full ordinary advance. Capture actual INAIL excess, worker refund, denied status, and clinical recovery separately."
     }
