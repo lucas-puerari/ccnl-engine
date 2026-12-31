@@ -1189,11 +1189,13 @@
         "section": "Art. 28"
       },
       "discriminant": "hourly_divisor",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#parameters.hourly_divisor",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_ordinary_hour"
+      ],
+      "remediation": "Divide the B2 monthly base by 169 and deduct €13.71 for one ordinary unpaid hour in July."
     },
     {
       "id": "base_salary_inflation_adjustment_july_2025",
@@ -1781,7 +1783,7 @@
       "institute": "daily_divisor",
       "variant": "hourly_times_39_over_6",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 28 comma 2"
       },
       "discriminant": "hourly_times_39_over_6",
@@ -1789,7 +1791,7 @@
       "calculation": "daily_divisor",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.absence_rules.daily_divisor_method is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/daily_divisor_hourly_times_39_over_6 asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "remediation": "Independently verify the derived Art. 28 daily quota so the engine can deduct €89.11 rather than reject a B2 day of absence."
     },
     {
       "id": "disciplinary_deductions_fine_up_to_four_hours",
