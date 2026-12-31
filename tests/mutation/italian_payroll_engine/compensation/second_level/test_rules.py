@@ -7,8 +7,11 @@ records one decision under ``company_supplement``.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -21,6 +24,10 @@ from italian_payroll_engine import (
     PayrollRun,
     PeriodInput,
     PeriodResult,
+)
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.second_level.rules import (
+    second_level_decisions,
 )
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
@@ -36,6 +43,9 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
 )
 from italian_payroll_engine.results import AccountKind, DecisionOrigin
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 _HIRED = date(2025, 1, 1)
 _COMPANY = SecondLevelElement(
@@ -176,6 +186,27 @@ def test_company_and_territorial_decisions_record_the_entire_agreement() -> None
             origin=DecisionOrigin.CALLER_SUPPLIED,
         ),
     )
+
+
+@pytest.mark.parametrize(("level", "expected"), [("4", (Decimal(50),)), ("5", ())])
+def test_a_declared_level_can_qualify_without_a_chain_allowance(
+    level: str, expected: tuple[Decimal, ...]
+) -> None:
+    """The level opens the €50 decision on its first effective day."""
+    element = replace(_COMPANY, levels=("4",))
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(tctx=SimpleNamespace(pay=element.valid_from)),
+            regular_chain=MonthlyPayChain(Decimal(1000), Decimal(0), ()),
+            request=SimpleNamespace(
+                level_code=level,
+                employer=SimpleNamespace(second_level_elements=(element,)),
+            ),
+        ),
+    )
+
+    assert tuple(d.amount for d in second_level_decisions(ctx)) == expected
 
 
 def test_twelve_month_agreement_does_not_pay_a_thirteenth_share() -> None:

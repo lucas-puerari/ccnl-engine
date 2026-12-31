@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
-    IssueCause,
 )
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.inputs import Permanent
@@ -64,7 +63,6 @@ def section_issue() -> CalculationIssue:
         status=CalculationStatus.INCOMPLETE,
         fact="legacy_section_applicable",
         capability="sickness",
-        cause=IssueCause.FACT,
     )
 
 

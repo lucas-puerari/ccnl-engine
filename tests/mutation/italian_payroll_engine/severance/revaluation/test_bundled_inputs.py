@@ -15,6 +15,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from italian_payroll_engine.severance.loaders import load_tfr_revaluation_rules
+from italian_payroll_engine.severance.services import revaluation_rules
 
 _RULES = load_tfr_revaluation_rules(2026)
 
@@ -32,6 +33,20 @@ def test_the_inputs_are_the_istat_and_statutory_figures() -> None:
         Decimal("0.75"),
     )
     assert _RULES.substitute_tax.rate == Decimal("0.17")
+
+
+def test_revaluation_rules_use_the_supplied_identity_for_each_component() -> None:
+    """The rate, index and tax keep their distinct source records under one id."""
+    assert _RULES is not None
+    assert _RULES.ruleset is not None
+    identity = _RULES.ruleset.model_copy(update={"id": "tax/revaluation-example"})
+    rules = _RULES.model_copy(update={"ruleset": identity})
+
+    assert revaluation_rules(rules, 2026) == (
+        ("tax/revaluation-example:rate", rules.rate.provenance),
+        ("tax/revaluation-example:price_index", rules.price_index.provenance),
+        ("tax/revaluation-example:substitute_tax", rules.substitute_tax.provenance),
+    )
 
 
 def test_the_december_index_is_not_published_yet() -> None:

@@ -160,6 +160,14 @@ def test_ten_days_taken_before_leave_only_the_ccnl_days() -> None:
         employer_split(event, None, _MONTH)
     over = PaternityLeaveEvent(_DAYS[:1], days_taken_before=11)
     assert employer_split(over, _rules(2, date(2025, 3, 1)), _MONTH) == ((), _DAYS[:1])
+    # Twelve before: neither INPS nor the employer owes another day.
+    exhausted = PaternityLeaveEvent(_DAYS[:1], days_taken_before=12)
+    with pytest.raises(InvalidInputError) as error:
+        employer_split(exhausted, _rules(2, date(2025, 3, 1)), _MONTH)
+    assert (error.value.feature, error.value.field) == (
+        "paternity_leave",
+        "PaternityLeaveEvent.days",
+    )
     # Eleven before: one CCNL day left, a second day is past both.
     with pytest.raises(InvalidInputError, match="1 day"):
         employer_split(

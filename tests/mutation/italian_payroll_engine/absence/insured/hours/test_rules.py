@@ -9,12 +9,15 @@ from typing import TYPE_CHECKING, cast
 
 from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
 from italian_payroll_engine.absence.insured.hours.rules import hours_pay
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,
     IssueCause,
 )
 from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 if TYPE_CHECKING:
@@ -36,11 +39,30 @@ def test_each_hour_asks_the_base_of_its_day_for_its_capability() -> None:
     """
     asked: list[tuple[date, str, str]] = []
 
-    def base(day: date, field: str, capability: str) -> SimpleNamespace:
-        asked.append((day, field, capability))
-        return SimpleNamespace(rate=Decimal(15), without=_cash)
+    lodging = Allowance.model_validate({
+        "code": "LODGING",
+        "description": "Lodging",
+        "monthly": {
+            "periods": [
+                {"valid_from": "2026-01-01", "valid_until": None, "value": "300"}
+            ]
+        },
+        "in_kind": True,
+        "in_global_pay": True,
+    })
+    chain = MonthlyPayChain(Decimal(1200), Decimal(0), ((lodging, Decimal(300)),))
 
-    hourly = cast("HourlyTerms", SimpleNamespace(base=base, chain=None))
+    def base(day: date, field: str, capability: str) -> HourlyBase:
+        asked.append((day, field, capability))
+        return HourlyBase(
+            Decimal(15),
+            Decimal(1500),
+            Decimal(100),
+            HourlyBaseMethod.GROSS_INCL_ALLOWANCES,
+            (("base", Decimal(1200)), ("LODGING", Decimal(300))),
+        )
+
+    hourly = cast("HourlyTerms", SimpleNamespace(base=base, chain=chain))
     items = (
         LeaveHours(date(2026, 2, 27), Decimal(1)),
         LeaveHours(date(2026, 3, 2), Decimal(3)),

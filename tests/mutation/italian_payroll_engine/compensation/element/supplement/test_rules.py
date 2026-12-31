@@ -11,6 +11,7 @@ import pytest
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
 from italian_payroll_engine.compensation.element.supplement.rules import (
+    _hours,
     apprentice_supplements,
     monthly_equivalent,
     percentage_supplement,
@@ -150,6 +151,16 @@ def test_without_an_hourly_element_the_divisor_is_not_read() -> None:
         _ccnl(divisor=None), allowances, Decimal(1000), Decimal(0), _DAY
     )
     assert priced[1][1] == Decimal("150.00")
+
+
+@pytest.mark.parametrize(("code", "expected"), [("its", "173"), ("unrelated", "0")])
+def test_only_a_counted_hourly_element_selects_monthly_hours(
+    code: str, expected: str
+) -> None:
+    """An unrelated hourly rate does not select even one hour of floor pay."""
+    elements = ((_hourly(code, "1.20"), Decimal(0)),)
+
+    assert _hours(_ccnl(), _caposquadra(), elements, _DAY) == Decimal(expected)
 
 
 def test_allowances_without_a_rate_are_left_as_they_are() -> None:

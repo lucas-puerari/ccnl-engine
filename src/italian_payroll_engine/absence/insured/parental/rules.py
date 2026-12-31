@@ -283,14 +283,12 @@ def _take_block(
     before.
     """
     seen: set[Decimal | None] = set()
-    rate: Decimal | None = None
     for index, day in enumerate(block):
         last = index == len(block) - 1
         units = counters.month_days - index if whole and last else 1
         taken = [counters.take(day) for _ in range(units)]
-        rate = taken[0] if taken else rate
         seen.update(taken)
-        result.rates[day] = rate
+        result.rates[day] = taken[0] if taken else result.rates[block[index - 1]]
     if whole and len(block) != counters.month_days and len(seen) > 1:
         result.split.update(block)
 

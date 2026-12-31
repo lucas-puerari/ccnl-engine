@@ -7,12 +7,15 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.sickness.cumulation import handlers
 from italian_payroll_engine.sickness.cumulation.handlers import (
     BAND_CHANGES,
+    DISABILITY_ACCRUAL,
     EXEMPTION_UNKNOWN,
     FIXED_TERM,
     HISTORY_UNKNOWN,
@@ -20,6 +23,7 @@ from italian_payroll_engine.sickness.cumulation.handlers import (
     HOSPITAL_STAY_UNKNOWN,
     SENIORITY_UNKNOWN,
     SERIOUS_ILLNESS_UNKNOWN,
+    _messages,
     cumulation_inputs,
     cumulation_issues,
     year_issues,
@@ -27,6 +31,7 @@ from italian_payroll_engine.sickness.cumulation.handlers import (
 from italian_payroll_engine.sickness.cumulation.hospital_issues.rules import (
     CONVALESCENCE_UNKNOWN,
 )
+from italian_payroll_engine.sickness.cumulation.past.rules import still_accrued
 from italian_payroll_engine.sickness.cumulation.results import CumulationReport
 from italian_payroll_engine.sickness.integration.band.models import (
     SicknessSeniorityBand,
@@ -156,6 +161,23 @@ def _ccnl_terms(
         )
     )
     return SicknessTerms(rules=rules)  # type: ignore[arg-type]
+
+
+def test_disability_notice_uses_the_cumulation_that_governs_accruals(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The unpaid disability condition sends its own contract to the formatter."""
+    terms = _ccnl_terms(serious=False, hospital=False)
+    assert terms.rules is not None
+    rendered = Mock(wraps=still_accrued)
+    monkeypatch.setattr(handlers, "still_accrued", rendered)
+
+    found = _messages(_EPISODE, replace(_QUIET, disability_unpaid=True), terms)
+
+    rendered.assert_called_once_with(terms.rules.ccnl.cumulation)
+    assert tuple((code, fact) for active, code, _, fact in found if active) == (
+        (DISABILITY_ACCRUAL, None),
+    )
 
 
 _REDUCED = replace(_QUIET, reduced=True)

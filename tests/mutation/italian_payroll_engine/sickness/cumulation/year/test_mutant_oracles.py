@@ -1,17 +1,24 @@
 """Whole-day and boundary oracles for the yearly sickness treatment."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import MissingRequiredFactError
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay, SicknessWorker
+from italian_payroll_engine.sickness.cumulation.year import rules as year_rules
 from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 from italian_payroll_engine.sickness.integration.condition.models import CarenzaByEvent
-from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.sickness.models import SicknessEpisode
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
 
 _ONE = Decimal(1)
 
@@ -37,6 +44,41 @@ def test_fixed_term_months_price_the_whole_day() -> None:
     assert treatment.day(1, first) == CcnlDay(
         beyond_comporto=False, rate=_ONE, carenza_rate=_ONE
     )
+
+
+@pytest.mark.parametrize(
+    ("ordinary", "count", "vertical", "beyond"),
+    [
+        (False, 30, None, False),
+        (False, 31, None, True),
+        (True, 30, None, True),
+        (True, 30, False, False),
+        (False, 30, True, True),
+    ],
+)
+def test_day_combines_fixed_term_cap_then_applies_the_vertical_override(
+    ordinary: bool,
+    count: int,
+    vertical: bool | None,
+    beyond: bool,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Day 30 is included; the vertical schedule can override either result."""
+    day = date(2026, 1, 1)
+    treatment = YearTreatment(
+        _tessile(),
+        SicknessEpisode("one", day, day),
+        (),
+        SicknessWorker(fixed_term=True, contract_months=1),
+        lambda _: _ONE,
+    )
+    schedule = Mock(return_value=vertical)
+    monkeypatch.setattr(YearTreatment, "_beyond", Mock(return_value=ordinary))
+    monkeypatch.setattr(YearTreatment, "days_from", Mock(return_value=count))
+    monkeypatch.setattr(year_rules, "vertical_beyond", schedule)
+
+    assert treatment.day(1, day).beyond_comporto is beyond
+    schedule.assert_called_once_with(treatment, day)
 
 
 def test_fixed_term_error_has_all_its_context() -> None:
