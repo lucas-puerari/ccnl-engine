@@ -31,10 +31,10 @@ def _amounts(result: PeriodResult) -> tuple[Decimal, Decimal]:
     Returns:
         The leave debit and its employer-paid offset.
     """
-    deductions, credits = "absence_deduction", "absence_integration_item"
+    deductions, offsets = "absence_deduction", "absence_integration_item"
     return (
         sum((i.amount for i in result.pay_items if i.kind == deductions), Decimal(0)),
-        sum((i.amount for i in result.pay_items if i.kind == credits), Decimal(0)),
+        sum((i.amount for i in result.pay_items if i.kind == offsets), Decimal(0)),
     )
 
 

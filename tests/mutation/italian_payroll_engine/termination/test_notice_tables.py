@@ -291,7 +291,7 @@ def test_the_second_batch_of_tables(
 
 
 def test_the_local_aran_resignation_is_left_to_the_caller() -> None:
-    """This bundle does not supply a resignation band for local government."""
+    """The local government bundle does not supply a resignation band."""
     level = load_ccnl("funzioni-locali-aran").levels[0].code
     assert _notice("funzioni-locali-aran").band(level, _R, 61) is None
 
