@@ -936,6 +936,23 @@
       "remediation": "Art. 42(10-11) pp. 30-31, \"proporzionale alla prestazione lavorativa\": half-time salary and CIA halve, horizontal leave stays 26 days."
     },
     {
+      "id": "pension_fund_espero_joining_fee",
+      "institute": "pension_fund",
+      "variant": "espero_joining_fee",
+      "source": {
+        "document_id": "espero-cost-sheet-2026-12",
+        "section": "Spese di adesione"
+      },
+      "discriminant": "paper enrolment",
+      "calculation": "pension_fund",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/parameters/employer_funds/0/enrolment_fee",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[afam-aran]"
+      ],
+      "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
+    },
+    {
       "id": "personal_allowance_former_ep2_13_months",
       "institute": "personal_allowance",
       "variant": "former_ep2_13_months",

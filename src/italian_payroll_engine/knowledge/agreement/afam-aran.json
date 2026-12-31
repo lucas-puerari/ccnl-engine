@@ -60,6 +60,13 @@
         "kind": "associazione",
         "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
         "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea"
+      },
+      {
+        "document_id": "espero-cost-sheet-2026-12",
+        "title": "Fondo Scuola Espero, Scheda I costi, 17 December 2026",
+        "kind": "altro",
+        "url": "https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf",
+        "sha256": "8f0b53e0a4548c3a02f97357f159783e0d445aa99acb1c4f871a67d8a47df828"
       }
     ],
     "extraction": {
@@ -4543,6 +4550,48 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-afam-espero"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-12-17",
+                "valid_until": null,
+                "value": "0.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-12-17",
+                "valid_until": null,
+                "value": "2.58"
+              }
+            ]
+          },
+          "paper_only": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "espero-cost-sheet-2026-12",
+                "title": "Fondo Scuola Espero, Scheda I costi, 17 December 2026",
+                "kind": "altro",
+                "url": "https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf",
+                "sha256": "8f0b53e0a4548c3a02f97357f159783e0d445aa99acb1c4f871a67d8a47df828"
+              },
+              "page": "1",
+              "section": "Spese di adesione",
+              "quote": "2,58"
+            },
+            "transformation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T13:29:38.962590+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       }
     ],
@@ -6287,7 +6336,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "6b4c223fef4d5e0deb69f41ef525f5a1b09a69e6959d9a64b4343b9342d9d4c5",
+    "source_hash": "d90ff39bb5a0e19c4b1dda3b0b274e7beea75b5de688b484df358a6a1aa17f56",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

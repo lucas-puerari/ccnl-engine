@@ -59,6 +59,13 @@
         "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
         "pages": [],
         "published_on": "2007-11-29"
+      },
+      {
+        "document_id": "espero-cost-sheet-2026-12",
+        "title": "Fondo Scuola Espero, Scheda I costi, 17 December 2026",
+        "kind": "altro",
+        "url": "https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf",
+        "sha256": "8f0b53e0a4548c3a02f97357f159783e0d445aa99acb1c4f871a67d8a47df828"
       }
     ],
     "extraction": {
@@ -7403,6 +7410,48 @@
           },
           "transformation": "1% employer and at least 1% worker of the retribuzione tabellare (with the indennita integrativa speciale, conglobated in the tabellare of this file), the tredicesima and the retribuzione professionale: the TFR base of the engine, which holds the pay this file models. The TFR conferred and the 1.2% of an optant are accrued notionally by INPS, not paid to the fund.",
           "note": "Read from the PDF the url serves (sha256 1c1edd47165239d4faf3cd1c2689091392d73a0716e070e939110d8f764c2e8a); the footnotes are images, read by OCR. No human review recorded."
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-12-17",
+                "valid_until": null,
+                "value": "0.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-12-17",
+                "valid_until": null,
+                "value": "2.58"
+              }
+            ]
+          },
+          "paper_only": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "espero-cost-sheet-2026-12",
+                "title": "Fondo Scuola Espero, Scheda I costi, 17 December 2026",
+                "kind": "altro",
+                "url": "https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf",
+                "sha256": "8f0b53e0a4548c3a02f97357f159783e0d445aa99acb1c4f871a67d8a47df828"
+              },
+              "page": "1",
+              "section": "Spese di adesione",
+              "quote": "2,58"
+            },
+            "transformation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T13:29:38.962590+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       }
     ],
@@ -13674,7 +13723,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.notiziedellascuola.it/legislazione-e-dottrina/indice-cronologico/2025/dicembre/CCNL_ARAN_20251223_NIR-1/ann1",
-    "source_hash": "59ce599e93edff9ccabe9d410df3a96e800748a1361f8e4a64ae5395bfc4cec1",
+    "source_hash": "d13f56b1cba0be61111cfeb5155d70b2e0c151b899f85e2f1ad1b4284ed4ec23",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
