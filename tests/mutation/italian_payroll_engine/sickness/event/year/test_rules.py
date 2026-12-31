@@ -11,6 +11,7 @@ from italian_payroll_engine.sickness.cumulation.rules import SicknessWorker
 from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 from italian_payroll_engine.sickness.event.models import YearBandPay
 from italian_payroll_engine.sickness.event.rules import event_unsure, on_event_base
+from italian_payroll_engine.sickness.event.year.rules import band_rate
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
@@ -41,7 +42,7 @@ def _rates(
     """
     found = _treatment(episode, *earlier)
     days = ((n, episode.started_on + timedelta(days=n - 1)) for n in at)
-    return [str(found.day(n, day).rate) for n, day in days]
+    return [str(band_rate(found, _PAY, n, day)) for n, day in days]
 
 
 def _treatment(episode: SicknessEpisode, *earlier: SicknessEpisode) -> YearTreatment:
