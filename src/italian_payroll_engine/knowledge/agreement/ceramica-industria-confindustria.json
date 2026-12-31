@@ -3042,7 +3042,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "e051cb179c4fce1e4568445a6e21af0d2360a84b2b7a0b2c276254e5040e2d46",
+    "source_hash": "225edc83ffa627e22d2b3f81d7febd5988fd5742db1c64dac3ececbf851b8c50",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3969,7 +3969,7 @@
           "section": "art. 34",
           "quote": "b) l'anniversario della Liberazione — 25 aprile; la festa del Lavoro — 1° maggio; la fondazione della Repubblica italiana — 2 giugno; c) le festività di cui appresso: Capodanno — 1° gennaio; Epifania — 6 gennaio; Lunedì di Pasqua; Assunzione di Maria Vergine - 15 agosto; Ognissanti — 1° novembre; Immacolata Concezione - 8 dicembre; S. Natale — 25 dicembre; S. Stefano — 26 dicembre; S. Patrono della località dove ha sede lo stabilimento o l'azienda.\nQualora una festività di cui alle lettere b) e c) cadesse di domenica è dovuta al lavoratore una giornata di retribuzione di fatto calcolata secondo le norme di cui alla legge 31 marzo 1954, n. 90."
         },
-        "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. The holidays of letters b) and c) falling on a Sunday are paid a day of retribuzione di fatto (L. 90/1954); the divisor is the CCNL absence divisor. The patron saint day of the plant or of the company is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. Left out: the turnisti of the semicontinuous night shift, who take rest days instead.",
+        "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. The holidays of letters b) and c) falling on a Sunday are paid a day of retribuzione di fatto (L. 90/1954); This independent daily entitlement keeps the previous 1/26 payroll convention; the hourly deduction in Art. 66 is not a holiday divisor. The patron saint day of the plant or of the company is EmployerProfile.patron_saint_day: on a Sunday it pays the same quota. Left out: the turnisti of the semicontinuous night shift, who take rest days instead.",
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
@@ -3981,7 +3981,8 @@
           "review_id": "2026-12-23-ai-patron-saint-holiday"
         },
         "note": "A patron saint on another festività of the list is moved to a day agreed in the company or locally: that day is the one to state."
-      }
+      },
+      "divisor": "26"
     },
     "travel_allowance": {
       "daily_share": {

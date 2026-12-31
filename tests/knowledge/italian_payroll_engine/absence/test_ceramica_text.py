@@ -23,7 +23,7 @@ _START = date(2026, 1, 1)
 _SEPTEMBER = date(2026, 9, 1)
 _HOSPITAL = date(2026, 3, 2)
 _EMPLOYMENT = EmploymentPeriod(date(2025, 12, 1), None)
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("ceramica-industria-confindustria")
 
 
 def test_injury() -> None:
