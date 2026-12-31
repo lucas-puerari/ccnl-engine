@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 140 su 151 |
+| **Clausole con risposta** | 143 su 173 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -34,7 +34,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 25 clausole, 10 calcolate"
+??? note "Paga base: 29 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo aumenti contrattuali | Art. 2 | non cambia la busta paga |
@@ -42,9 +42,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Compenso per collaborazione intramuraria | Art. 33 cc. 1-2, 5 | non cambia la busta paga |
     | Compenso per collaborazione intramuraria | Art. 33 cc. 3, 5 | non cambia la busta paga |
     | Compenso per formazione (2 clausole) | Art. 66 c. 17 | calcolata |
+    | Conservazione della retribuzione | Art. 18 c. 3 | calcolata |
     | Conservazione della retribuzione | Art. 18 c. 4 | non cambia la busta paga |
     | Conservazione della retribuzione | Art. 20 c. 1 | non cambia la busta paga |
+    | Conservazione della retribuzione | Art. 22 c. 13 | non ancora calcolata |
+    | Conservazione della retribuzione | Art. 23 c. 1 | non ancora calcolata |
     | Conservazione della retribuzione | Art. 23 cc. 2-3 | non cambia la busta paga |
+    | Conservazione della retribuzione | Art. 25 c. 9 | non ancora calcolata |
     | Conservazione della retribuzione | Art. 43 c. 2 | non cambia la busta paga |
     | Minimo tabellare | Art. 100 c. 1 | non cambia la busta paga |
     | Minimo tabellare | Art. 16 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | non ancora calcolata |
@@ -69,7 +73,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 4 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Scatti di anzianità | Tabella E | non cambia la busta paga |
 
-??? note "Tredicesima, quattordicesima e premi: 7 clausole, 3 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 8 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 17 c. 2 d [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
@@ -79,22 +83,26 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Premio di risultato | Art. 82 c. 2 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | non ancora calcolata |
     | Tredicesima | Art. 25 c. 8 | calcolata |
     | Tredicesima | Art. 60 c. 4 | calcolata |
+    | Tredicesima | Art. 98 c. 2 | non ancora calcolata |
 
-??? note "Orario, straordinari e turni: 15 clausole, 13 calcolate"
+??? note "Orario, straordinari e turni: 18 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Indennità di turno | Art. 23 c. 5 | calcolata |
+    | Indennità di turno | Art. 38 c. 2, PDF p. 57 | non cambia la busta paga |
     | Indennità di turno | Art. 67 c. 2 | calcolata |
     | Lavoro notturno | Art. 67 c. 3 | calcolata |
     | Orario di lavoro | Art. 27 c. 1 | calcolata |
     | Orario di lavoro | Art. 27 c. 13 | non cambia la busta paga |
     | Orario di lavoro | Art. 27 c. 14 | non cambia la busta paga |
+    | Orario di lavoro | Art. 90 c. 3 | non ancora calcolata |
     | Prestazioni aggiuntive | Art. 32 c. 2 | calcolata |
     | Reperibilità | Art. 31 c. 7 | calcolata |
+    | Straordinario | Art. 23 c. 6 | non ancora calcolata |
     | Straordinario | Art. 45 c. 7 | calcolata |
     | Straordinario (2 clausole) | Art. 47 c. 8 | calcolata |
     | Straordinario | Art. 47 cc. 7-8 | calcolata |
     | Straordinario | Art. 47(8), PDF p. 70; art. 106(4)(5), PDF p. 150 | calcolata |
+    | Straordinario | Art. 48 c. 3 | non ancora calcolata |
     | Straordinario | Art. 48 cc. 1-3 | calcolata |
     | Straordinario | Arts. 5 c. 12 b e 13 c. 3 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
 
@@ -104,26 +112,32 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 45 c. 1 | non cambia la busta paga |
     | Domeniche e festività | Art. 67 c. 4 | calcolata |
 
-??? note "Ferie, permessi e congedi: 24 clausole, 11 calcolate"
+??? note "Ferie, permessi e congedi: 30 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Aspettativa non retribuita | Art. 27 c. 9 | calcolata |
     | Aspettativa non retribuita | Art. 55 c. 3 | calcolata |
+    | Congedo per vittime di violenza | Art. 53 c. 5 | non ancora calcolata |
     | Congedo per vittime di violenza | Art. 53 cc. 1, 3-5 | calcolata |
     | Ferie | Art. 27 c. 4 | calcolata |
     | Ferie | Art. 35 c. 11 | calcolata |
     | Ferie | Art. 35 c. 13 | non cambia la busta paga |
     | Ferie | Art. 35 c. 4 | calcolata |
     | Ferie | Art. 35 c. 6 | non cambia la busta paga |
+    | Ferie | Art. 35 c. 7 | calcolata |
     | Ferie | Art. 35 cc. 2-4 | calcolata |
     | Ferie | Art. 35 cc. 3-4 | calcolata |
     | Ferie | Art. 37 c. 4 | non cambia la busta paga |
     | Ferie | Art. 38 cc. 1-2 | non cambia la busta paga |
     | Ferie | Art. 51 c. 1 lett. a | calcolata |
     | Ferie | Art. 75 c. 9 | calcolata |
+    | Ferie | Arts. 36 c. 1 e 53 c. 6 | non ancora calcolata |
     | Permessi per formazione | Art. 48 cc. 3-4 | non cambia la busta paga |
     | Permessi per formazione | Art. 68 c. 2 | non cambia la busta paga |
     | Permessi per studio | Art. 62 c. 1 | calcolata |
     | Permessi per studio | Art. 62 c. 12 | non cambia la busta paga |
+    | Permessi per studio | Art. 62 c. 2 | non ancora calcolata |
+    | Permessi retribuiti | Art. 27 c. 4 | non ancora calcolata |
     | Permessi retribuiti | Art. 50 c. 1 a | non ancora calcolata |
     | Permessi retribuiti | Art. 50 c. 1 lett. b | non cambia la busta paga |
     | Permessi retribuiti | Art. 50 c. 2 | calcolata |
@@ -155,14 +169,16 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 45 cc. 2-3 | calcolata |
     | Permessi legge 104 | Art. 39 c. 1 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 36 clausole, 30 calcolate"
+??? note "Indennità, trasferte e rimborsi: 40 clausole, 30 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Indennità di bilinguismo | Art. 112 cc. 1-2 | non ancora calcolata |
     | Indennità di funzione | Art. 15 | calcolata |
     | Indennità di polizia giudiziaria | Art. 111 c. 1 | calcolata |
     | Indennità di posizione | Art. 22 c. 1 lett. a | calcolata |
     | Indennità di posizione | Art. 22 c. 15 | non cambia la busta paga |
     | Indennità di posizione | Art. 22 c. 3 | calcolata |
+    | Indennità di posizione | Art. 22 cc. 11-12 | non ancora calcolata |
     | Indennità di posizione | Art. 23 c. 5 | calcolata |
     | Indennità di posizione | Art. 23 c. 8 | calcolata |
     | Indennità di posizione | Art. 23 cc. 3-7 | calcolata |
@@ -172,6 +188,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di posizione | Art. 5 cc. 11-13 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
     | Indennità di posizione | Art. 5 cc. 7-9 e Art. 6 cc. 8-10 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | non ancora calcolata |
     | Indennità di posizione | Art. 6 cc. 11-13 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/194737) | calcolata |
+    | Indennità di posizione | Arts. 36 c. 2 e 99 cc. 6-8 | non ancora calcolata |
     | Indennità di pronto soccorso | Art. 107 c. 4 | non cambia la busta paga |
     | Indennità di pronto soccorso | Art. 69 c. 2 | non cambia la busta paga |
     | Indennità di qualifica (3 clausole) | Tabella K | calcolata |
@@ -181,6 +198,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità per unità disagiata (2 clausole) | Art. 68 c. 2 | calcolata |
     | Indennità professionale (8 clausole) | Tabella J | calcolata |
     | Rimborso spese di formazione | Art. 66 c. 8 | non cambia la busta paga |
+    | Rimborso spese di viaggio | Art. 90 c. 2 | non ancora calcolata |
     | Rimborso spese di viaggio | Art. 91 c. 1 | calcolata |
     | Rimborso spese di viaggio | Art. 91 c. 3 | calcolata |
 
@@ -198,11 +216,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Buoni pasto | Art. 29 c. 4 | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 11 clausole, 7 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 12 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 11 c. 1 | non cambia la busta paga |
     | Distacco sindacale | Art. 11 c. 1 | non cambia la busta paga |
+    | Distacco sindacale | Art. 11 c. 3 | non ancora calcolata |
     | Distacco sindacale | Art. 11 c. 4 | non cambia la busta paga |
     | Sospensione disciplinare | Art. 67 cc. 1-3 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | non ancora calcolata |
     | Sospensione disciplinare | Art. 68 cc. 8-9 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269) | calcolata |
@@ -213,10 +232,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 57 c. 2 | calcolata |
     | Trattenute sindacali | Art. 12 cc. 2-4 | calcolata |
 
-??? note "Fine del rapporto e TFR: 7 clausole, 5 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Preavviso | Art. 25 cc. 11-12 | non ancora calcolata |
+    | Preavviso | Art. 39 c. 3 | non ancora calcolata |
     | Preavviso | Art. 40 c. 5 | calcolata |
+    | Preavviso | Art. 50 c. 10 | non ancora calcolata |
     | Preavviso | Art. 51 c. 4 | calcolata |
     | Preavviso | Art. 53 c. 1 | calcolata |
     | Preavviso | Art. 53 c. 9 | calcolata |
