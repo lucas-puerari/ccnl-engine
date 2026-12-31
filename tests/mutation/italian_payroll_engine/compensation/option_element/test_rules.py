@@ -12,14 +12,16 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.element.indemnity import indemnity_allowances
+from italian_payroll_engine.compensation.element.indemnity.rules import (
+    indemnity_allowances,
+)
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
-from italian_payroll_engine.compensation.option_element.issues import (
-    option_element_issues,
-)
 from italian_payroll_engine.compensation.option_element.rules import (
     with_option_elements,
+)
+from italian_payroll_engine.compensation.option_element.validators import (
+    option_element_issues,
 )
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.option.models import (

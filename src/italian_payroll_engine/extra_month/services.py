@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.compensation.fixed_term.rules import covers
 from italian_payroll_engine.compensation.home_work.rules import home_work_clause
-from italian_payroll_engine.compensation.hourly.inclusive import all_inclusive
+from italian_payroll_engine.compensation.hourly.inclusive.rules import all_inclusive
 from italian_payroll_engine.compensation.intermittent.rules import intermittent_clause
 from italian_payroll_engine.errors import InvalidInputError, OutOfScopeError
 from italian_payroll_engine.extra_month.balance.models import (

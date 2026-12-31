@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import rule_scope
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
-from italian_payroll_engine.compensation.proration.hourly_rules import (
+from italian_payroll_engine.compensation.proration.hourly.rules import (
     hourly_ratio,
     hourly_rule,
 )
@@ -19,8 +19,8 @@ from italian_payroll_engine.compensation.proration.month.rules import (
     worker_week,
 )
 from italian_payroll_engine.compensation.proration.results import RunProration
-from italian_payroll_engine.compensation.sunday_holiday.ccnl_days import day_of
-from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+from italian_payroll_engine.compensation.sunday_holiday.ccnl_days.rules import day_of
+from italian_payroll_engine.compensation.sunday_holiday.coincidence.rules import (
     PATRON,
     patron_holiday,
 )

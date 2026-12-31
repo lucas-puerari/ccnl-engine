@@ -48,7 +48,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 11 | A011 | [CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA](operai-agricoli-florovivaisti.md) | agricoltura | circa 600.000 | 2026 | ✅ | — | 33 / 8 / 0 / 0 | 148 su 148 | 🤖 |
 | 12 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | 592.364 | 2024 | ✅ | — | 80 / 0 / 0 / 0 | 153 su 153 | 🤖 |
 | 13 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | turismo | 592.364 | 2024 | ✅ | — | 72 / 5 / 0 / 0 | 122 su 122 | 🤖 |
-| 14 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | 562.729 | 2024 | ✅ | — | 64 / 9 / 0 / 0 | 11 su 125 | 📝 |
+| 14 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | 562.729 | 2024 | ✅ | — | 64 / 9 / 0 / 0 | 15 su 127 | 📝 |
 | 15 | H052 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | Turismo | 562.729 | 2024 | ✅ | — | 85 / 2 / 0 / 0 | 169 su 169 | 🤖 |
 | 16 | H052 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | Turismo | 562.729 | 2024 | ⚠️ | base_salary | 75 / 2 / 0 / 0 | 167 su 167 | 🤖 |
 | 17 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | 537.450 | 2025 | ⚠️ | base_salary | 78 / 26 / 0 / 0 | 116 su 132 | 📝 |
@@ -88,14 +88,14 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 51 | F016 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | Edilizia | circa 90.000 | 2025 | ✅ | — | 121 / 4 / 0 / 0 | 111 su 111 | 🤖 |
 | 52 | A021 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | agricoltura | circa 80.000 | 2024 | ✅ | — | 32 / 19 / 0 / 0 | 74 su 74 | 🤖 |
 | 53 | F060 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | legno arredamento lapidei artigianato | 75.633 | 2024 | ✅ | — | 167 / 1 / 0 / 0 | 203 su 203 | 🤖 |
-| 54 | H121 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 14 su 90 | 📝 |
+| 54 | H121 | [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 14 su 91 | 📝 |
 | 55 | H121 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | Farmacie private | 75.221 | 2021 | ✅ | — | 18 / 39 / 0 / 0 | 12 su 70 | 📝 |
-| 56 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | 72.740 | 2024 | ✅ | — | 27 / 48 / 0 / 0 | 4 su 73 | 📝 |
-| 57 | I320 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | trasporto | 71.518 | 2025 | ✅ | — | 59 / 28 / 0 / 0 | 12 su 150 | 📝 |
+| 56 | H016 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | distribuzione-cooperativa | 72.740 | 2024 | ✅ | — | 27 / 48 / 0 / 0 | 4 su 77 | 📝 |
+| 57 | I320 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | trasporto | 71.518 | 2025 | ✅ | — | 59 / 28 / 0 / 0 | 13 su 152 | 📝 |
 | 58 | F018 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | Edilizia | 69.707 | 2025 | ✅ | — | 95 / 17 / 0 / 0 | 126 su 126 | 🤖 |
 | 59 | G011 | [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | grafica-editoria | 65.528 | 2023 | ✅ | termination_notice | 11 / 113 / 0 / 0 | 18 su 164 | 📝 |
 | 60 | H012 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | Terziario distribuzione e servizi | 65.227 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 129 / 7 / 0 / 0 | 256 su 256 | 🤖 |
-| 61 | T231 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | istruzione privata laica | 63.999 | 2024 | ✅ | — | 45 / 67 / 0 / 0 | 24 su 128 | 📝 |
+| 61 | T231 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | istruzione privata laica | 63.999 | 2024 | ✅ | — | 45 / 67 / 0 / 0 | 26 su 131 | 📝 |
 | 62 | K051 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | industria | 60.735 | 2025 | ✅ | — | 123 / 1 / 0 / 0 | 12 su 246 | 📝 |
 | 63 | A016 | [CCNL Cooperative e Consorzi Agricoli](cooperative-consorzi-agricoli.md) | cooperative e consorzi agricoli — impiegati e operai agricoli | circa 60.000 | 2024 | ✅ | — | 52 / 5 / 0 / 0 | 19 su 141 | 📝 |
 | 64 | J121 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | assicurazioni | 57.281 | 2026 | ✅ | — | 64 / 9 / 0 / 0 | 11 su 192 | 📝 |

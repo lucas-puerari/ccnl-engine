@@ -6,7 +6,7 @@ from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.duties.rules import clause_of, terms_day
-from italian_payroll_engine.compensation.entry.service import months_later
+from italian_payroll_engine.compensation.entry.service.rules import months_later
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,

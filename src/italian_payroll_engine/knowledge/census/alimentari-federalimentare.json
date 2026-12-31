@@ -1515,13 +1515,13 @@
       },
       "discriminant": "EmployerProfile.subsector=saccarifero; WorkerCategory operaio or impiegato; 25 uninterrupted service years",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.loyalty_premium: service_years=25, impiegati=1 monthly pay, operai=200 hourly wages at divisor 174; early death/incapacity=7/8 hours per full service year",
-      "calculation": "src/italian_payroll_engine/compensation/loyalty/rules.py#loyalty_premium; src/italian_payroll_engine/compensation/loyalty/termination.py",
+      "calculation": "src/italian_payroll_engine/compensation/loyalty/rules.py#loyalty_premium; src/italian_payroll_engine/compensation/loyalty/termination/services.py",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[impiegato-expected0]",
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[operaio-expected1]",
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[operaio-expected0]",
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[impiegato-expected1]"
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[impiegato-expected0]",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_sugar_award_on_twenty_fifth_anniversary[operaio-expected1]",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[operaio-expected0]",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_alimentari_sugar_award.py::test_death_before_25_years_settles_the_whole_years[impiegato-expected1]"
       ],
       "remediation": "Recheck the linked tests against the cited clause when the text changes"
     },

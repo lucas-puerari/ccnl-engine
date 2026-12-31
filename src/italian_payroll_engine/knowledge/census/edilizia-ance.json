@@ -4576,10 +4576,10 @@
       "calculation": "src/italian_payroll_engine: compensation",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/hourly/test_ance_railway.py::test_the_railway_worker_is_paid_15_percent_of_the_hours_worked",
-        "tests/mutation/italian_payroll_engine/compensation/hourly/test_ance_railway.py::test_the_overtime_hours_are_hours_worked",
-        "tests/mutation/italian_payroll_engine/compensation/hourly/test_ance_railway.py::test_the_paid_holidays_are_not_hours_worked",
-        "tests/mutation/italian_payroll_engine/compensation/hourly/test_ance_railway.py::test_the_railway_allowance_absorbs_the_diaria"
+        "tests/mutation/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_railway_worker_is_paid_15_percent_of_the_hours_worked",
+        "tests/mutation/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_overtime_hours_are_hours_worked",
+        "tests/mutation/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_paid_holidays_are_not_hours_worked",
+        "tests/mutation/italian_payroll_engine/compensation/hourly/base/test_ance_railway.py::test_the_railway_allowance_absorbs_the_diaria"
       ],
       "remediation": "Recheck the linked tests against art. 21 B (PDF p. 28) when the text changes.",
       "origin": "text",

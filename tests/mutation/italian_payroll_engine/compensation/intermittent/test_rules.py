@@ -14,7 +14,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-from italian_payroll_engine.compensation.hourly.base import percentage_base
+from italian_payroll_engine.compensation.hourly.base.rules import percentage_base
 from italian_payroll_engine.compensation.hourly.models import (
     HourlyPay,
     PercentageSettlement,

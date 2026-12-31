@@ -8,7 +8,7 @@
 | **Codice CNEL** | H016 |
 | **Ultimo rinnovo** | 29 marzo 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 4 su 73 |
+| **Clausole con risposta** | 4 su 77 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
@@ -115,9 +115,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 68 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Congedo vittime di violenza [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 1 clausola, 0 calcolate"
+??? note "Malattia e infortunio: 4 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Infortunio sul lavoro | Art. 162 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 166 | non ancora calcolata |
+    | Infortunio sul lavoro | Artt. 164 e 166 | non ancora calcolata |
     | Malattia | Art. 162(3) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 12 clausole, 0 calcolate"
@@ -157,13 +160,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Art. 16(6) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
     | Previdenza complementare | Art. 78 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | calcolata, lettura da confermare |
 
-??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 7 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita | Art. 26 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
     | Assemblea sindacale retribuita | Art. 26(4) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
     | Distacco sindacale retribuito | Art. 30 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
     | Permessi sindacali RSU (2 clausole) | Art. 22(2) [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
+    | Trattenuta per assenza | Artt. 187 e 207 | non ancora calcolata |
     | Trattenute sindacali | Art. 18 [↗](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889) | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 1 clausola, 0 calcolate"

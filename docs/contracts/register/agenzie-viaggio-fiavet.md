@@ -10,7 +10,7 @@
 | **Lavoratori** | 562.729 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 11 su 125 |
+| **Clausole con risposta** | 15 su 127 |
 
 [← Scheda del contratto](../agenzie-viaggio-fiavet.md)
 

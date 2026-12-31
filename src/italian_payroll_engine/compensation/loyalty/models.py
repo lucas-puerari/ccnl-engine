@@ -29,7 +29,7 @@ class LoyaltyPremium(BaseModel):
     a ``career`` milestone reads its career months when stated (BCC art. 102,
     service in the movement). ``base_allowances`` lists the only allowance
     codes an award on enumerated items takes besides the minimo and the
-    seniority (:mod:`~italian_payroll_engine.compensation.loyalty.base`).
+    seniority (:mod:`~italian_payroll_engine.compensation.loyalty.base.rules`).
     A clause may value the hours by its own divisor (``hourly_divisor``) and
     settle, when the employment ends before the threshold by death or
     permanent incapacity, ``early_hours`` of normal pay of the category for

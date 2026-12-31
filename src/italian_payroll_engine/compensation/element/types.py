@@ -6,7 +6,7 @@ from dataclasses import dataclass, replace
 from decimal import Decimal
 from typing import TYPE_CHECKING, Protocol
 
-from italian_payroll_engine.compensation.allowance.rate import apprentice_share
+from italian_payroll_engine.compensation.allowance.rate.rules import apprentice_share
 from italian_payroll_engine.compensation.allowance.term.rules import fixed_term_share
 from italian_payroll_engine.pay_item.rounding.policies import money
 
