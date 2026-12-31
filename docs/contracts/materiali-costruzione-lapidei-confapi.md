@@ -47,6 +47,24 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **2** | 11,83 € | 1° aprile 2019 |
 | **1** | 12,76 € | 1° aprile 2019 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli 1, 2, 3, 4, 5: professional standard"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 2 livelli sotto |
+    | 12 | 24 | un livello sotto |
+    | 24 | fine | 100% del livello finale |
+
+??? note "Per il livello 6: professional level six"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 6 | 2 livelli sotto |
+    | 6 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
@@ -63,20 +81,21 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 9 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 18 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 6 clausole, 1 calcolata"
+??? note "Scatti e premi di anzianità: 6 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Art. 10 | non ancora calcolata |
     | Scatti di anzianità | Art. 12 | non ancora calcolata |
     | Scatti di anzianità | Art. 26 | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 26 | non ancora calcolata |
-    | Scatti di anzianità | Art. 8 | non ancora calcolata |
+    | Scatti di anzianità | Art. 8 | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 9 | non ancora calcolata |
 
-??? note "Inquadramento e apprendistato: 8 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 8 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato (4 clausole) | Art. 8 | non ancora calcolata |
+    | Apprendistato (3 clausole) | Art. 8 | calcolata, lettura da confermare |
+    | Apprendistato | Art. 8 | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 9 | non ancora calcolata |
     | Periodo di prova | Art. 10 | non ancora calcolata |
     | Periodo di prova | Art. 7 | non ancora calcolata |
@@ -188,7 +207,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per danni | Art. 62 | non ancora calcolata |
     | Trattenute sindacali | Art. 81 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 12 clausole, 3 calcolate"
+??? note "Fine del rapporto e TFR: 12 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di fine rapporto | Art. 72 | non ancora calcolata |
@@ -196,7 +215,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 66 | non ancora calcolata |
     | Preavviso (3 clausole) | Art. 69 | calcolata |
     | Preavviso | Art. 69 | non ancora calcolata |
-    | Preavviso | Art. 8(b) | non ancora calcolata |
+    | Preavviso | Art. 8(b) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto (4 clausole) | Art. 70 | non ancora calcolata |
 
 ## Per saperne di più

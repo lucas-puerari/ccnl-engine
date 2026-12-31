@@ -69,8 +69,10 @@
         "text": "SENIORITY — P.E.O.I. (Art. 21, Table 2): Progressione Economica Orizzontale Individuale. 5 quadrennial increments (cadence_months=48, maximum_count=5). Monthly amounts by level from Table 2: I=30, II=30, III=30, IV=40, V=55, VI=60, VII=60, VIII=60, IX=60. All from primary PDF."
       },
       {
-        "kind": "info",
-        "text": "APPRENTICESHIP (Art. 7): Art. 7 para 3 delegates profile and salary definitions entirely to EBiNFoP within 30 days of signing. No specific salary model (percentage or under-classification) is defined in the CCNL text. apprenticeship=[] is correct — no under-classification or percentage model is established by the contract. SIMPLIFICATION: if EBiNFoP has since issued a framework, it is not captured here."
+        "kind": "simplification",
+        "text": "SIMPLIFICATION: Annex 12 establishes the professional apprenticeship salary; Art. 7 delegates only training profiles. The engine restricts pay to levels I through VI; the caller checks eligible functional areas 1, 2, 3 and 5, and states the actual training end if shorter than 36 months. Regional training credit is not calculated.",
+        "capability": "base_salary",
+        "monetary_impact": "no"
       },
       {
         "kind": "info",
@@ -1144,14 +1146,69 @@
       }
     }
   ],
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "percentage",
+      "name": "professional_annex_twelve",
+      "programme": "professionalising",
+      "destination_levels": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ],
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "percentage": "0.70"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "percentage": "0.75"
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "percentage": "0.80"
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-236584",
+            "title": "CCNL Formazione Professionale 2024-2027, 1 marzo 2024",
+            "kind": "cnel",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+            "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+          },
+          "page": "134,135,136,137",
+          "section": "Allegato 12, A.9-10, B, C, E, G-H",
+          "quote": "per il primo anno, al 75% per il secondo anno e al 80%"
+        },
+        "transformation": "Apply 70%, 75% and 80% of the current level minimum in training years one to three. Apply full qualified pay after training, credit service from hire, and apply ordinary sickness treatment. Annex 12 provides 45 days of end notice. The first six levels are eligible only in functional areas 1, 2, 3 and 5. The caller states a shorter end if the training agreement or recognized credits establish one.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-03-01",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/formazione-professionale",
     "version": "2026.1",
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
-    "source_hash": "bdc180ee6db57eabcd15d601c2a707f74d91edf36e50fe572272fa30de45d644",
+    "source_hash": "58ed85deab91b1a43ea289c3da53c4f782a53cb7cc15f24080065bd6cb3fa58f",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -1588,6 +1645,7 @@
       ]
     },
     "notice": {
+      "apprentice_end_days": 45,
       "bands": [
         {
           "levels": [

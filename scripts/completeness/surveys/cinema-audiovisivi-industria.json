@@ -88,6 +88,17 @@
       ]
     },
     {
+      "id": "apprentice",
+      "variant": "destination_two",
+      "clause": "Art. 21, iter per il secondo livello di inquadramento",
+      "text": 2,
+      "page": 21,
+      "quote": "Il periodo di apprendistato professionalizzante è da esplicarsi",
+      "requirement_ids": [
+        "apprentice_destination_two"
+      ]
+    },
+    {
       "id": "base_salary",
       "variant": "discontinuous_workers",
       "clause": "Art. 14",

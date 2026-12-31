@@ -179,7 +179,7 @@ Solo per memoria, non sono più limiti.
 ### Senza effetto sugli importi
 
 !!! note ""
-    APPRENTICESHIP OMITTED: Art. 10 CCNL (2022-01-01 update) provides an under_classification model where the destination cat.3 requires initial classification at 90% of cat.2 salary (a hybrid percentage+under_classification mechanism not directly supported). Apprenticeship omitted from this model; affected employers should refer to the CCNL text.
+    SIMPLIFICATION: Art. 9 models professional apprenticeship pay by category and training term, not the separate classification in the third period. For a shorter term (e.g. qualifying prior service or education, or simple assembly), state both programme_months and training_ends_on. After qualification, supply step-eligible service separately from apprenticeship months. The earlier category 1 and distinct quadro tracks are not modeled.
 
 ### Di tutto il motore
 

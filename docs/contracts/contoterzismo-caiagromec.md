@@ -28,6 +28,29 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello 2: professional level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 2 livelli sotto |
+    | 12 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per il livello 3: professional level three"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 10 | 2 livelli sotto |
+    | 10 | 20 | un livello sotto |
+    | 20 | fine | come il livello finale |
+
+??? note "Per i livelli 4, 5: professional levels four and five"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | come il livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
@@ -46,12 +69,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Scatti di anzianità | Art. 20 bis | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 4 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | Art. 8 | non ancora calcolata |
     | Mansioni superiori | Art. 9 | non ancora calcolata |
-    | Retribuzione degli apprendisti (2 clausole) | Art. 40 | non ancora calcolata |
+    | Retribuzione degli apprendisti | Art. 40 | calcolata, lettura da confermare |
+    | Retribuzione degli apprendisti | Art. 40 | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -56,6 +56,31 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **7** | 24,59 € | 1° giugno 2025 |
 | **8** | 22,35 € | 1° giugno 2025 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli P1, P2, P3A, P3B: bakery 36"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 21 | 2 livelli sotto |
+    | 21 | 32 | un livello sotto |
+    | 32 | fine | come il livello finale |
+
+??? note "Per i livelli P1, P2, P3A, P3B: bakery 34"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 20 | 2 livelli sotto |
+    | 20 | 30 | un livello sotto |
+    | 30 | fine | come il livello finale |
+
+??? note "Per il livello P4: bakery 28"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 17 | 2 livelli sotto |
+    | 17 | 25 | un livello sotto |
+    | 25 | fine | come il livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
@@ -71,19 +96,19 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | art. 47 panificazione | calcolata, lettura da confermare |
     | Minimo tabellare | art. 9 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 3 clausole, 2 calcolate"
+??? note "Scatti e premi di anzianità: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Scatti di anzianità | art. 14, aumenti periodici | non ancora calcolata |
+    | Scatti di anzianità | art. 14, aumenti periodici | calcolata, lettura da confermare |
     | Scatti di anzianità | art. 50 | calcolata, lettura da confermare |
     | Scatti di anzianità | art. 50, panificazione | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 10 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 10 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | art. 14, apprenticeship qualification | non ancora calcolata |
     | Categoria di inquadramento | art. 14, formazione | non ancora calcolata |
-    | Categoria di inquadramento | art. 14, panificazione trattamento economico | non ancora calcolata |
+    | Categoria di inquadramento | art. 14, panificazione trattamento economico | calcolata, lettura da confermare |
     | Categoria di inquadramento | art. 14.2 | non ancora calcolata |
     | Categoria di inquadramento | art. 18, livello 7 | non ancora calcolata |
     | Categoria di inquadramento | art. 18, polifunzionalità | non ancora calcolata |
@@ -162,7 +187,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | art. 62.5 | non ancora calcolata |
     | Trattenuta per assenze non retribuite | art. 45 b | calcolata, lettura da confermare |
 
-??? note "Malattia e infortunio: 12 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | art. 14, infortunio | non ancora calcolata |
@@ -170,7 +195,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Infortunio sul lavoro | art. 37 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | art. 68 | non ancora calcolata |
     | Malattia | art. 10, non-discrimination | non ancora calcolata |
-    | Malattia | art. 14, malattia | non ancora calcolata |
+    | Malattia | art. 14, malattia | calcolata, lettura da confermare |
     | Malattia | art. 36, conservazione | calcolata, lettura da confermare |
     | Malattia | art. 36, nota a verbale | non ancora calcolata |
     | Malattia (2 clausole) | art. 36, panificazione | non ancora calcolata |

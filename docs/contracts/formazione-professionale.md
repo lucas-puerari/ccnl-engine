@@ -47,6 +47,17 @@ Uno scatto ogni 48 mesi, al massimo 5.
 | **VIII** | 60,00 € | 1° gennaio 2024 |
 | **IX** | 60,00 € | 1° gennaio 2024 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per i livelli I, II, III, IV, V, VI: professional annex twelve"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 70% del livello finale |
+    | 12 | 24 | 75% del livello finale |
+    | 24 | fine | 80% del livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
@@ -73,10 +84,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 25 D | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 25 tabella 2 | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 31 clausole, 11 calcolate"
+??? note "Inquadramento e apprendistato: 31 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato (4 clausole) | Allegato 12 B | non ancora calcolata |
+    | Apprendistato (4 clausole) | Allegato 12 B | calcolata, lettura da confermare |
     | Apprendistato | Allegato 12 G.2 | non ancora calcolata |
     | Apprendistato | Allegato 12 I.1 | non ancora calcolata |
     | Apprendistato | Allegato 13 a.4 | calcolata |
@@ -202,10 +213,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 29 | non ancora calcolata |
     | Trattenute sindacali | Art. 17 D.1 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 10 clausole, 4 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Allegato 12 A.9 | non ancora calcolata |
+    | Preavviso | Allegato 12 A.9 | calcolata, lettura da confermare |
     | Preavviso (3 clausole) | Art. 56 c.2 | calcolata |
     | Preavviso | Art. 56 c.4 | non ancora calcolata |
     | Preavviso | Art. 59 c.1-2 | calcolata, lettura da confermare |

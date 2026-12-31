@@ -199,9 +199,11 @@
       "discriminant": "post_training",
       "rule": "ccnl/formazione-professionale:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_tabellare_share_by_training_year[I-36-1635.99]"
+      ],
+      "remediation": "Confirm the Annex 12 B rate and the stated training end for levels I through VI in eligible areas."
     },
     {
       "id": "apprenticeship_professionalising_year_one",
@@ -214,9 +216,11 @@
       "discriminant": "professionalising_year_one",
       "rule": "ccnl/formazione-professionale:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_tabellare_share_by_training_year[I-0-1145.19]"
+      ],
+      "remediation": "Confirm the Annex 12 B rate and the stated training end for levels I through VI in eligible areas."
     },
     {
       "id": "apprenticeship_professionalising_year_three",
@@ -229,9 +233,11 @@
       "discriminant": "professionalising_year_three",
       "rule": "ccnl/formazione-professionale:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_tabellare_share_by_training_year[I-24-1308.79]"
+      ],
+      "remediation": "Confirm the Annex 12 B rate and the stated training end for levels I through VI in eligible areas."
     },
     {
       "id": "apprenticeship_professionalising_year_two",
@@ -244,9 +250,11 @@
       "discriminant": "professionalising_year_two",
       "rule": "ccnl/formazione-professionale:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Annex 12 B p.135 prescribes 70%/75%/80% by year then full pay; src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#apprenticeship is empty. Add professionalising track, level eligibility, year boundaries and literal-rate tests."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_formazione_professional_apprentice_text.py::test_tabellare_share_by_training_year[I-12-1226.99]"
+      ],
+      "remediation": "Confirm the Annex 12 B rate and the stated training end for levels I through VI in eligible areas."
     },
     {
       "id": "apprenticeship_third_level_entry_floor",
@@ -1374,9 +1382,9 @@
       "discriminant": "apprentice_forty_five_days",
       "rule": "ccnl/formazione-professionale:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Allegato 12 A.9 (termination_notice/apprentice_forty_five_days) and collect a scenario for this variant."
+      "remediation": "Confirm 45 days of notice at the training end under Annex 12 A.9 and collect a withdrawal scenario."
     },
     {
       "id": "termination_notice_dismissal_three_months",

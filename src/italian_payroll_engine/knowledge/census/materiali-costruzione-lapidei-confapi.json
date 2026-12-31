@@ -88,9 +88,11 @@
       "discriminant": "absence_extension",
       "rule": "ccnl/materiali-costruzione-lapidei-confapi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Extend apprenticeship on qualifying absence >45 days."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_materiali_confapi_apprentice_text.py::test_training_end_includes_full_qualifying_suspension_or_stated_end[over-threshold]"
+      ],
+      "remediation": "Confirm that each qualifying continuous absence over 45 days extends training by its full length (Art. 8, PDF p. 35)."
     },
     {
       "id": "apprenticeship_dual_education",
@@ -118,9 +120,11 @@
       "discriminant": "net_pay_ceiling",
       "rule": "ccnl/materiali-costruzione-lapidei-confapi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement comparison and cap against equivalent non-apprentice net pay."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_materiali_confapi_apprentice_text.py::test_pay_by_training_month[5-36-2-False-1961.57]"
+      ],
+      "remediation": "Confirm comparison at destination pay during training and after qualification; a separate lower classification is not modeled as a comparator."
     },
     {
       "id": "apprenticeship_underclassification",
@@ -133,9 +137,12 @@
       "discriminant": "underclassification",
       "rule": "ccnl/materiali-costruzione-lapidei-confapi:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement level underclassification and shorter L6 track; verify later continuation."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_materiali_confapi_apprentice_text.py::test_pay_by_training_month[6-0-2-False-1631.22]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_materiali_confapi_apprentice_text.py::test_pay_by_training_month[5-36-2-True-2034.17]"
+      ],
+      "remediation": "Confirm the 36- and 18-month Lapidei pay schedules; track classification separately from pay outside the engine when they differ."
     },
     {
       "id": "base_salary_collective_superminimum_level_eight",
@@ -1071,9 +1078,11 @@
       "discriminant": "apprenticeship_service",
       "rule": "ccnl/materiali-costruzione-lapidei-confapi:seniority_increments",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Credit apprenticeship service on attainment of qualification."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_materiali_confapi_apprentice_text.py::test_pay_by_training_month[5-36-2-True-2034.17]"
+      ],
+      "remediation": "Confirm full apprenticeship seniority on qualification and reconcile Art. 8 with the mention of apprentices in Art. 26."
     },
     {
       "id": "seniority_increments_category_change",
@@ -1421,9 +1430,11 @@
       "discriminant": "apprenticeship_end",
       "rule": "ccnl/materiali-costruzione-lapidei-confapi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15-day notice at training end."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_materiali_confapi_apprentice_text.py::test_fifteen_days_of_notice_begin_after_training"
+      ],
+      "remediation": "Confirm 15 calendar days from the end of training (Art. 8, PDF p. 32)."
     },
     {
       "id": "termination_notice_gross_misconduct",

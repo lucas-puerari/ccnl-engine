@@ -238,7 +238,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Salary tranches: 01/06/2025, 01/01/2026, 01/04/2027 and 01/01/2028, EUR 70 each at parametro 137 (art. 47 of the verbale of 28 May 2025 and of the consolidated text signed on 18 March 2026).
     
-    Apprenticeship: Art. 8.1 CCNL — under-classification model, levels 1 through 7, multi-period per destination level. Complex schedule not publicly parsed in full. layer_2 = out_of_scope.
+    SIMPLIFICATION: Art. 14 industrial bakery has the printed 36-, 34- and 28-month pay tracks. Name the signed track and state the actual training end if shortened; other progressions and P5 (no second lower bakery level) are not modeled. Outside bakery, Art. 14 sends professional apprenticeship pay to the 22 December 2016 interconfederal agreement, which is not established by the available text.
     
     Headcount: ~34,646 workers (CNEL archive, E018).
     

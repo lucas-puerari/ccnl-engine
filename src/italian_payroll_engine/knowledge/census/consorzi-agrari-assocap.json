@@ -1196,9 +1196,9 @@
       "discriminant": "apprentice",
       "rule": "ccnl/consorzi-agrari-assocap:sickness",
       "calculation": "sickness",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Top up apprentice net pay 100% first three months, 50% next three, with 6-month comporto; test."
+      "remediation": "Confirm net top-up at 100% then 50% and the 180-day episode limit, and collect a sickness boundary scenario."
     },
     {
       "id": "sickness_fixed_term_four_month_exclusion",
@@ -1361,9 +1361,9 @@
       "discriminant": "apprentice_end",
       "rule": "ccnl/consorzi-agrari-assocap:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Pay contractual notice at end of apprenticeship if terminating or give proper notice; test."
+      "remediation": "Confirm use of the contractual notice band from the training end and collect a withdrawal scenario."
     },
     {
       "id": "termination_notice_dismissal_after_five_years",
@@ -1635,9 +1635,11 @@
       "discriminant": "apprentice_second_half",
       "rule": "ccnl/consorzi-agrari-assocap:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement phase-dependent apprentice rate: two levels below target first half, one below second; reconcile initial framing and target level; test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assocap_professional_apprentice_text.py::test_annex_e_regular_pay[3S-36-18-2104.61]"
+      ],
+      "remediation": "Confirm the phase-dependent pay for 4S through 3S. Reconcile the overlapping Art. 6 paragraph 2 rules for destination 4 before enabling it."
     },
     {
       "id": "worker_category_apprentice_target_five",
@@ -1650,9 +1652,12 @@
       "discriminant": "apprentice_target_five",
       "rule": "ccnl/consorzi-agrari-assocap:worker_category",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 90% target level first 12 months and 95% next 12 for target level 5; test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assocap_professional_apprentice_text.py::test_annex_e_regular_pay[5-24-0-1581.70]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_assocap_professional_apprentice_text.py::test_annex_e_regular_pay[5-24-12-1669.57]"
+      ],
+      "remediation": "Confirm 90% then 95% of level 5 regular pay; the deferred elements are not computed by this track."
     },
     {
       "id": "worker_category_apprentice_two_levels_below",

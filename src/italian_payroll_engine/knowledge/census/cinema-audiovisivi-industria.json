@@ -63,6 +63,24 @@
       "remediation": "Pay residual leave on termination with pro-rata accrual."
     },
     {
+      "id": "apprentice_destination_two",
+      "institute": "apprentice",
+      "variant": "destination_two",
+      "source": {
+        "document_id": "anica-ccnl-cineaudiovisivo-2025",
+        "section": "Art. 21, Inquadramento e retribuzione"
+      },
+      "discriminant": "destination_two",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#apprenticeship",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_cinema_professional_apprentice_text.py::test_only_the_single_period_has_a_sourced_pay_date[2-17-1309.54]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_cinema_professional_apprentice_text.py::test_only_the_single_period_has_a_sourced_pay_date[2-18-1462.13]"
+      ],
+      "remediation": "Confirm level 1 pay for the entire stated training term leading to level 2."
+    },
+    {
       "id": "apprentice_first_period",
       "institute": "apprentice",
       "variant": "first_period",
@@ -75,7 +93,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model apprentice first period at two levels below destination."
+      "remediation": "Find the agreed period boundary before modeling the first pay period two levels below destinations 3 through 7S."
     },
     {
       "id": "apprentice_second_period",
@@ -90,7 +108,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model second period one level below and the level-2 exception."
+      "remediation": "Find the agreed period boundary before modeling the second pay period one level below destinations 3 through 7S."
     },
     {
       "id": "base_salary_discontinuous_workers",

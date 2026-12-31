@@ -49,11 +49,43 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **9** | 45,96 € | 1° gennaio 2022 |
 | **9Q** | 45,96 € | 1° gennaio 2022 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello 3: professional category three"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 90% del livello finale |
+    | 12 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per i livelli 4, 5, 6: professional categories four to six"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 2 livelli sotto |
+    | 12 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per i livelli 7, 9: professional categories seven and nine"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 10 | 2 livelli sotto |
+    | 10 | 20 | un livello sotto |
+    | 20 | fine | come il livello finale |
+
+??? note "Per il livello 8: professional category eight"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 10 | 2 livelli sotto |
+    | 10 | 20 | un livello sotto |
+    | 20 | fine | come il livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 55 clausole, 9 calcolate"
+??? note "Paga base: 55 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elementi retributivi fissi | Allegato 9 - Art. 10, norme transitorie | calcolata, lettura da confermare |
@@ -92,14 +124,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 7 | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Art. 7 - Trasferte | non ancora calcolata |
     | Minimo tabellare (4 clausole) | Art. 9 | non ancora calcolata |
-    | Minimo tabellare | Art. 9 - Apprendistato | calcolata, lettura da confermare |
-    | Minimo tabellare (3 clausole) | Art. 9 - Apprendistato | non ancora calcolata |
+    | Minimo tabellare (2 clausole) | Art. 9 - Apprendistato | calcolata, lettura da confermare |
+    | Minimo tabellare (2 clausole) | Art. 9 - Apprendistato | non ancora calcolata |
     | Minimo tabellare | Minimi tabellari - livelli retributivi mensili | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 13 | non ancora calcolata |
     | Retribuzione a cottimo (5 clausole) | Art. 33 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 7 | non ancora calcolata |
 
-??? note "Scatti e premi di anzianità: 12 clausole, 1 calcolata"
+??? note "Scatti e premi di anzianità: 12 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Art. 31 | non ancora calcolata |
@@ -109,7 +141,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 4 B | non ancora calcolata |
     | Scatti di anzianità | Art. 47 | non ancora calcolata |
     | Scatti di anzianità | Art. 48 | non ancora calcolata |
-    | Scatti di anzianità | Art. 9 | non ancora calcolata |
+    | Scatti di anzianità | Art. 9 | calcolata, lettura da confermare |
 
 ??? note "Inquadramento e apprendistato: 19 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -262,7 +294,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenute sindacali | Accordo 28 ottobre 2025 - Quota associativa straordinaria | non ancora calcolata |
     | Trattenute sindacali | Art. 79 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 26 clausole, 2 calcolate"
+??? note "Fine del rapporto e TFR: 26 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso (2 clausole) | Art. 24 | non ancora calcolata |
@@ -276,7 +308,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 68 | non ancora calcolata |
     | Preavviso | Art. 69 | non ancora calcolata |
     | Preavviso (2 clausole) | Art. 9 | non ancora calcolata |
-    | Preavviso (2 clausole) | Art. 9 - Apprendistato | non ancora calcolata |
+    | Preavviso | Art. 9 - Apprendistato | calcolata, lettura da confermare |
+    | Preavviso | Art. 9 - Apprendistato | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 26 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 39 | non ancora calcolata |
     | Trattamento di fine rapporto (8 clausole) | Art. 70 | non ancora calcolata |

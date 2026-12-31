@@ -1334,10 +1334,10 @@
     {
       "id": "worker_category",
       "variant": "bakery_apprentice_three_pay_phases",
-      "clause": "art. 14, panificazione trattamento economico",
+      "clause": "art. 14, panificazione trattamento economico, tabella dei tre periodi",
       "text": 0,
       "page": 71,
-      "quote": "per il primo periodo della tabella sottoindicata: due livelli inferiori rispetto a quello di",
+      "quote": "per il terzo ed ultimo periodo della tabella sottoindicata: il livello di destinazione finale.",
       "requirement_ids": [
         "worker_category_bakery_apprentice_three_pay_phases"
       ]

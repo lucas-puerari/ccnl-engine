@@ -84,7 +84,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICESHIP OMITTED: Art. 10 CCNL (2022-01-01 update) provides an under_classification model where the destination cat.3 requires initial classification at 90% of cat.2 salary (a hybrid percentage+under_classification mechanism not directly supported). Apprenticeship omitted from this model; affected employers should refer to the CCNL text.",
+        "text": "SIMPLIFICATION: Art. 9 models professional apprenticeship pay by category and training term, not the separate classification in the third period. For a shorter term (e.g. qualifying prior service or education, or simple assembly), state both programme_months and training_ends_on. After qualification, supply step-eligible service separately from apprenticeship months. The earlier category 1 and distinct quadro tracks are not modeled.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -497,6 +497,7 @@
       ]
     },
     "seniority_increments": {
+      "apprenticeship_credit_share": "0",
       "cadence_months": 24,
       "maximum_count": 5,
       "provenance": {
@@ -2498,14 +2499,228 @@
       ]
     }
   ],
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_category_three",
+      "destination_levels": [
+        "3"
+      ],
+      "term_months": 36,
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 1,
+          "percentage": "0.90"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "metalmeccanico-confimi-pmi-src-53af5610",
+            "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+            "kind": "associazione",
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          "page": "70,71,73,74,75",
+          "section": "Art. 9, Apprendistato professionalizzante",
+          "quote": "corrisponderà al 90% di quella prevista per la 2^ categoria."
+        },
+        "transformation": "From January 2022 category 3 starts at 90% of category 2 contractual pay, then pays category 2 in full, then category 3. Use three equal periods. A relevant diploma or degree or documented qualifying previous training reduces duration by six months; simple assembly has a 24-month maximum. Use the actual programme duration and end when shorter. Art. 9 applies sickness and injury Arts. 47 and 48 outside probation, 15 days of notice after training, and no training service credit for periodic increments.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2022-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_categories_four_to_six",
+      "destination_levels": [
+        "4",
+        "5",
+        "6"
+      ],
+      "term_months": 36,
+      "training_months": 36,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "metalmeccanico-confimi-pmi-src-53af5610",
+            "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+            "kind": "associazione",
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          "page": "70,73,74",
+          "section": "Art. 9, Durata del contratto; Inquadramento e retribuzione",
+          "quote": "Il livello di inquadramento di ingresso del lavoratore sarà inferiore di 2 livelli rispetto a quello di destinazione."
+        },
+        "transformation": "The first, second and third equal periods pay two below, one below and the destination respectively. A stated shorter term scales the periods.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2022-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_categories_seven_and_nine",
+      "destination_levels": [
+        "7",
+        "9"
+      ],
+      "ladder": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "term_months": 30,
+      "training_months": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 2
+        },
+        {
+          "months_from": 10,
+          "months_until": 20,
+          "levels_below": 1
+        },
+        {
+          "months_from": 20,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "metalmeccanico-confimi-pmi-src-53af5610",
+            "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+            "kind": "associazione",
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          "page": "70,73,74,150",
+          "section": "Art. 9, Durata del contratto; Inquadramento e retribuzione; Art. 36",
+          "quote": "Saranno assunti lavoratori con inquadramento finale in 7a, 8a e 9a categoria solo se in possesso di laurea inerente."
+        },
+        "transformation": "A relevant degree is required and gives a 30-month standard term. Count categories without separately counting quadro codes. Category 9 carries the category 8 fixed element in both later periods because classification stays 8 until qualification.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2022-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_category_eight",
+      "destination_levels": [
+        "8"
+      ],
+      "term_months": 30,
+      "training_months": 30,
+      "excluded_elements": [
+        "ELEMENTO_RETRIBUTIVO"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 2
+        },
+        {
+          "months_from": 10,
+          "months_until": 20,
+          "levels_below": 1
+        },
+        {
+          "months_from": 20,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "metalmeccanico-confimi-pmi-src-53af5610",
+            "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+            "kind": "associazione",
+            "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+            "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+          },
+          "page": "70,73,74,150",
+          "section": "Art. 9, Durata del contratto; Inquadramento e retribuzione; Art. 36",
+          "quote": "Ai lavoratori inquadrati nell’8 ª e nella 9 ª categoria spetta un elemento retributivo di 59,39 euro lordi mensili."
+        },
+        "transformation": "A relevant degree gives the 30-month standard term. The third period pays the category 8 minimo, but its fixed element requires classification in category 8 or 9. Pay the element only after qualification.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2022-01-01",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "ruleset": {
     "id": "ccnl/metalmeccanico-confimi-pmi",
     "version": "2025.1",
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "86ca4c7a81de7d72b0a6179ffd531f2905f8a73a57d9a0bf0798edd72f3ad783",
+    "source_hash": "51a4f0a288024919540f15945808ea3acc8bfb89dda7a36c4ee2c272870cbf04",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3851,6 +4066,7 @@
       }
     },
     "notice": {
+      "apprentice_end_days": 15,
       "bands": [
         {
           "levels": [

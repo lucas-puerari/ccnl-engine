@@ -1234,9 +1234,11 @@
       "discriminant": "apprentice_one_third_service",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#",
       "calculation": "seniority_increments",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the signed-text seniority increments apprentice one third service eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unionalimentari_bakery_apprentice_text.py::test_bakery_pay_by_printed_duration[P1-36-48-2468.74]"
+      ],
+      "remediation": "Confirm that 36 training months add 12 months to the bakery increment clock. The general-sector track still lacks its governing pay text."
     },
     {
       "id": "seniority_increments_bakery_five_biennia_fixed",
@@ -1279,9 +1281,11 @@
       "discriminant": "apprentice_sixty_percent_six_months",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the signed-text sickness apprentice sixty percent six months eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unionalimentari_bakery_apprentice_text.py::test_first_sickness_day_pays_sixty_percent"
+      ],
+      "remediation": "Confirm 60% of gross ordinary pay and the six-month annual cap for apprentices. The calendar-year convention is an interpretation."
     },
     {
       "id": "sickness_bakery_first_three_days_full",
@@ -1480,7 +1484,7 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The 15 days of art. 14 letter e (PDF p. 62) are encoded. No run can test them yet: the bundle has no apprenticeship track, so an apprentice of this CCNL is out of scope."
+      "remediation": "The 15 days of Art. 14 letter e (PDF p. 62) are encoded. Collect a bakery end-of-training notice case; the general-sector track remains out of scope."
     },
     {
       "id": "termination_notice_impiegati_levels_and_seniority",
@@ -1806,7 +1810,7 @@
       "calculation": "worker_category",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the signed-text worker category apprentice professionalizing levels eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "remediation": "Acquire the Accordo Interconfederale tra Confapi - Cgil, Cisl e Uil del 22.12.2016 cited by Art. 14 (PDF p. 65) before modeling general-sector pay. The separate bakery track does not apply to ordinary food manufacture."
     },
     {
       "id": "worker_category_bakery_apprentice_three_pay_phases",
@@ -1819,9 +1823,13 @@
       "discriminant": "bakery_apprentice_three_pay_phases",
       "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the signed-text worker category bakery apprentice three pay phases eligibility, values and calculation to this bundle and the corresponding engine path; add a collected pytest test for this CCNL and clause."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unionalimentari_bakery_apprentice_text.py::test_bakery_pay_by_printed_duration[P1-36-21-2282.69]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unionalimentari_bakery_apprentice_text.py::test_bakery_pay_by_printed_duration[P3A-34-30-2141.31]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_unionalimentari_bakery_apprentice_text.py::test_bakery_pay_by_printed_duration[P4-28-0-1464.23]"
+      ],
+      "remediation": "Confirm the printed bakery progressions and resolve P5, which lacks a second lower pay level."
     },
     {
       "id": "worker_category_higher_duties_absence_twenty_days",

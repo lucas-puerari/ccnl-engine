@@ -121,7 +121,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | 8.548 | novembre&nbsp;2026 | 84 su 84 | 🤖&nbsp;AI |
 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | 8.222 | febbraio&nbsp;2026 | 11 su 148 | 📝&nbsp;Bozza |
 | [CCNL Area Dirigenza Istruzione e Ricerca 2022-2024 — ARAN](dirigenza-istruzione-ricerca-aran.md) | 8.126 | agosto&nbsp;2026 | 8 su 42 | 📝&nbsp;Bozza |
-| [CCNL Industrie Cineaudiovisive (ANICA)](cinema-audiovisivi-industria.md) | 8.038 | luglio&nbsp;2025 | 19 su 74 | 📝&nbsp;Bozza |
+| [CCNL Industrie Cineaudiovisive (ANICA)](cinema-audiovisivi-industria.md) | 8.038 | luglio&nbsp;2025 | 19 su 75 | 📝&nbsp;Bozza |
 | [CCNL Gruppo ANAS](anas.md) | 6.753 | dicembre&nbsp;2025 | 4 su 108 | 📝&nbsp;Bozza |
 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | 6.427 | gennaio&nbsp;2025 | 10 su 71 | 📝&nbsp;Bozza |
 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | 6.364 | maggio&nbsp;2025 | 8 su 102 | 📝&nbsp;Bozza |

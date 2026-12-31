@@ -1427,11 +1427,14 @@
         "section": "Art. 58"
       },
       "discriminant": "apprentice",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#apprenticeship",
       "calculation": "worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the Art. 58 worker_category/apprentice clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_vetro_professional_apprentice_text.py::test_pay_by_half_and_after_qualification[D3-None-36-18-2-2245.46]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_vetro_professional_apprentice_text.py::test_pay_by_half_and_after_qualification[SO_4-soffio-18-9-1-1362.43]"
+      ],
+      "remediation": "Confirm the same-qualification entry offset, the advance at halfway only for an entry two positions below and the pay at the stated training end."
     },
     {
       "id": "worker_category_organisational_positions",

@@ -26,11 +26,15 @@
         "section": "Art. 40"
       },
       "discriminant": "national_underclassification",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/contoterzismo-caiagromec.json#apprenticeship",
       "calculation": "apprentice_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement two/one/zero level stage progression."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_contoterzismo_professional_apprentice_text.py::test_the_national_pay_schedule[2-12-1974.03]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_contoterzismo_professional_apprentice_text.py::test_the_national_pay_schedule[3-20-1974.03]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_contoterzismo_professional_apprentice_text.py::test_the_national_pay_schedule[4-0-1793.53]"
+      ],
+      "remediation": "Confirm the national durations, including full destination pay for levels 4 and 5 from entry."
     },
     {
       "id": "apprentice_pay_territorial_percentage",
@@ -45,7 +49,7 @@
       "calculation": "apprentice_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement territorial percentage option with first-stage >=70%."
+      "remediation": "Acquire the governing Contratti territoriali di lavoro. The national first-stage floor of 70% does not set the territorial wages or progression."
     },
     {
       "id": "base_salary_daily_hourly_divisor",

@@ -252,7 +252,7 @@ Nessun limite ancora valido registrato per questo contratto.
 ### Senza effetto sugli importi
 
 !!! note ""
-    APPRENTICESHIP: not modelled. Under-classification type confirmed (first half: 2 levels below; second half: 1 level below). Total duration not verified from post-2026 source.
+    SIMPLIFICATION: Art. 58 professional apprenticeship uses the contract-stated entry offset and training length. The caller verifies the positions belong to the same professional qualification, states the actual training end (including any agreed suspension extension), and accounts for relevant prior employment in the training plan. Pay changes at the monthly boundary; no within-month split at halfway.
 
 ### Di tutto il motore
 

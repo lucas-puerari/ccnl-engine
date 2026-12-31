@@ -29,10 +29,10 @@
     {
       "id": "apprentice_pay",
       "variant": "national_underclassification",
-      "clause": "Art. 40",
+      "clause": "Art. 40, Durata; Inquadramento e retribuzione",
       "text": 0,
       "page": 39,
-      "quote": "nel primo periodo: due livelli sotto quello di destinazione finale:",
+      "quote": "nel terzo periodo: al livello di destinazione finale.",
       "requirement_ids": [
         "apprentice_pay_national_underclassification"
       ]

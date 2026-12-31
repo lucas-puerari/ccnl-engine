@@ -81,7 +81,7 @@
       "clause": "Art. 8, apprendistato per la qualifica / alta formazione",
       "text": 0,
       "page": 37,
-      "quote": "Gli istituti di cui sopra sono regolamentati dagli artt. 41 - 42 - 42 e 45 del",
+      "quote": "all'Accordo Interconfederale tra Confapi - Cgil, Cisl e Uil del 22.12.2016",
       "requirement_ids": [
         "apprenticeship_dual_education"
       ]
@@ -100,10 +100,10 @@
     {
       "id": "apprenticeship",
       "variant": "underclassification",
-      "clause": "Art. 8",
+      "clause": "Art. 8, Apprendistato professionalizzante, Lapidei",
       "text": 0,
-      "page": 30,
-      "quote": "L'inquadramento e il relativo trattamento economico sono così determinati:",
+      "page": 31,
+      "quote": "eccezione per la Categoria 6ª, la cui retribuzione sarà quella prevista per il livello di destinazione finale (categoria 6ª);",
       "requirement_ids": [
         "apprenticeship_underclassification"
       ]

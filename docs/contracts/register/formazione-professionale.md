@@ -40,7 +40,7 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | **Calcolo di base** | ✅ |
 | **Limiti di questo contratto** | — |
 
-Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
@@ -155,6 +155,11 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
 
 Nessun limite ancora valido registrato per questo contratto.
 
+### Senza effetto sugli importi
+
+!!! note ""
+    SIMPLIFICATION: Annex 12 establishes the professional apprenticeship salary; Art. 7 delegates only training profiles. The engine restricts pay to levels I through VI; the caller checks eligible functional areas 1, 2, 3 and 5, and states the actual training end if shorter than 36 months. Regional training credit is not calculated.
+
 ### Di tutto il motore
 
 I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a-result.md#model-limitations).
@@ -177,8 +182,6 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     ADDITIONAL MONTHS (Art. 27): tredicesima only, paid by 20 December each year. additional_months=13.
     
     SENIORITY — P.E.O.I. (Art. 21, Table 2): Progressione Economica Orizzontale Individuale. 5 quadrennial increments (cadence_months=48, maximum_count=5). Monthly amounts by level from Table 2: I=30, II=30, III=30, IV=40, V=55, VI=60, VII=60, VIII=60, IX=60. All from primary PDF.
-    
-    APPRENTICESHIP (Art. 7): Art. 7 para 3 delegates profile and salary definitions entirely to EBiNFoP within 30 days of signing. No specific salary model (percentage or under-classification) is defined in the CCNL text. apprenticeship=[] is correct — no under-classification or percentage model is established by the contract. SIMPLIFICATION: if EBiNFoP has since issued a framework, it is not captured here.
     
     INDENNITA (Art. 25 F-G): regional-bargaining indennita minima (700/1400 EUR) and sanita integrativa (7 EUR/month 'dalla data di attivazione dell accordo nazionale specifico'). These are not level-attached fixed allowances; excluded from fixed_allowances. No evidence the national sanita agreement has been activated.
     

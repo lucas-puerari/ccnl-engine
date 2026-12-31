@@ -76,9 +76,13 @@
       "discriminant": "duration_by_level",
       "rule": "ccnl/organizzazioni-allevatori-aia:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprenticeship/duration_by_level for this CCNL with dated facts and a collected text-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_aia_professional_apprentice_text.py::test_area_two_training_pay[2/3-36-1936.72]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_aia_professional_apprentice_text.py::test_area_two_training_pay[2/4A-24-1830.59]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_aia_professional_apprentice_text.py::test_area_two_training_pay[2/5-20-1737.68]"
+      ],
+      "remediation": "Confirm the 36-, 24- and 20-month rows and the extension for a qualifying suspension."
     },
     {
       "id": "apprenticeship_staged_salary",
@@ -91,9 +95,13 @@
       "discriminant": "staged_salary",
       "rule": "ccnl/organizzazioni-allevatori-aia:apprenticeship",
       "calculation": "apprenticeship",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprenticeship/staged_salary for this CCNL with dated facts and a collected text-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_aia_professional_apprentice_text.py::test_area_two_training_pay[2/3-12-1791.72]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_aia_professional_apprentice_text.py::test_area_two_training_pay[2/4B-8-1737.68]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_aia_professional_apprentice_text.py::test_area_two_training_pay[2/5-10-1737.68]"
+      ],
+      "remediation": "Confirm the Area 2 salary-grade order and that level 5 starts with the second period."
     },
     {
       "id": "base_salary_career_progression_15_years",

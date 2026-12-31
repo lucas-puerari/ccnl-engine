@@ -87,7 +87,7 @@
       },
       {
         "kind": "info",
-        "text": "Apprenticeship: Art. 8.1 CCNL — under-classification model, levels 1 through 7, multi-period per destination level. Complex schedule not publicly parsed in full. layer_2 = out_of_scope."
+        "text": "SIMPLIFICATION: Art. 14 industrial bakery has the printed 36-, 34- and 28-month pay tracks. Name the signed track and state the actual training end if shortened; other progressions and P5 (no second lower bakery level) are not modeled. Outside bakery, Art. 14 sends professional apprenticeship pay to the 22 December 2016 interconfederal agreement, which is not established by the available text."
       },
       {
         "kind": "info",
@@ -856,11 +856,184 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-alimentari-pmi-unionalimentari-panificazione"
           }
-        }
+        },
+        "apprenticeship_credit_share": "0.3333333334"
       }
     }
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "bakery_36",
+      "destination_levels": [
+        "P1",
+        "P2",
+        "P3A",
+        "P3B"
+      ],
+      "subsectors": [
+        "panificazione_industriale"
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 9,
+      "suspension_extension_total_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 21,
+          "levels_below": 2
+        },
+        {
+          "months_from": 21,
+          "months_until": 32,
+          "levels_below": 1
+        },
+        {
+          "months_from": 32,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "unionalimentari-ccnl-2026-03-18",
+            "title": "CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "pages": [],
+            "published_on": "2026-03-18",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          },
+          "page": "62,63,64,70,71,147,148",
+          "section": "Art. 14, Panificazione industriale, trattamento economico",
+          "quote": "per il terzo ed ultimo periodo della tabella sottoindicata: il livello di destinazione finale."
+        },
+        "transformation": "For the stated 36-month bakery programme pay two levels below for 21 months, one below for 11, and destination for the last four. Keep the 15-day end notice. Add whole qualifying suspensions of at least ten continuous days when they total at least 30 days. At qualification one third of the stated training counts for the bakery increments of Art. 50; use a decimal just above one third so whole-month flooring preserves exact multiples of three. Documented prior training and internship reductions are caller facts.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2026-03-18",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "bakery_34",
+      "destination_levels": [
+        "P1",
+        "P2",
+        "P3A",
+        "P3B"
+      ],
+      "subsectors": [
+        "panificazione_industriale"
+      ],
+      "training_months": 34,
+      "suspension_extension_over_days": 9,
+      "suspension_extension_total_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 20,
+          "levels_below": 2
+        },
+        {
+          "months_from": 20,
+          "months_until": 30,
+          "levels_below": 1
+        },
+        {
+          "months_from": 30,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "unionalimentari-ccnl-2026-03-18",
+            "title": "CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "pages": [],
+            "published_on": "2026-03-18",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          },
+          "page": "71",
+          "section": "Art. 14, Panificazione industriale, trattamento economico",
+          "quote": "34 20 10 4"
+        },
+        "transformation": "For the stated 34-month bakery programme pay two levels below for 20 months, one below for ten, and destination for four.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2026-03-18",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "bakery_28",
+      "destination_levels": [
+        "P4"
+      ],
+      "subsectors": [
+        "panificazione_industriale"
+      ],
+      "training_months": 28,
+      "suspension_extension_over_days": 9,
+      "suspension_extension_total_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 17,
+          "levels_below": 2
+        },
+        {
+          "months_from": 17,
+          "months_until": 25,
+          "levels_below": 1
+        },
+        {
+          "months_from": 25,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "unionalimentari-ccnl-2026-03-18",
+            "title": "CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "pages": [],
+            "published_on": "2026-03-18",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          },
+          "page": "70,71",
+          "section": "Art. 14, Panificazione industriale, trattamento economico",
+          "quote": "28 17 8 3"
+        },
+        "transformation": "For the 28-month bakery programme to P4 pay two levels below for 17 months, one below for eight, and destination for three. Leave P5 out: its first period has no second lower level in the bakery pay table.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2026-03-18",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "levels": [
     {
       "code": "Q",
@@ -6390,7 +6563,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
-    "source_hash": "a97acd323ea8612856ff7dd6b2f073f50dd9ef9d29c58ef91e4ebd05bea993f7",
+    "source_hash": "56cc7d260b460aac235ec2b17ed5745b27c0d94f085e696d60504a98266af680",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16333,6 +16506,38 @@
           "extraction_timestamp": "2026-09-08T00:00:00",
           "verification_status": "unverified",
           "effective_from": "2025-06-01"
+        }
+      }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "0.60",
+      "full_pay_integration_rate": "0.60",
+      "net_basis": false,
+      "comporto_calendar_year": true,
+      "max_duration_days": 180,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "unionalimentari-ccnl-2026-03-18",
+            "title": "CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "pages": [],
+            "published_on": "2026-03-18",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          },
+          "page": "69",
+          "section": "Art. 14, Malattia",
+          "quote": "Per gli apprendisti (anche del settore Panificazione Industriale) assunti dal 01.01.2011, la percentuale di cui sopra viene incrementata al 60%."
+        },
+        "transformation": "Pay the apprentice sickness target of 60% of ordinary gross pay from day one. Interpret six months per year as 180 calendar days per calendar year, within the training term.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2026-03-18",
+          "verification_status": "unverified"
         }
       }
     },

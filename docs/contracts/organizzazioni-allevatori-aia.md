@@ -55,6 +55,30 @@ Uno scatto ogni 24 mesi, al massimo 10.
 | **3/1** | 31,74 € | 1° gennaio 2025 |
 | **3/2** | 29,00 € | 1° gennaio 2025 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello 2/3: professional level three"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 2 livelli sotto |
+    | 12 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per i livelli 2/4A, 2/4B: professional level four"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 8 | 2 livelli sotto |
+    | 8 | 16 | un livello sotto |
+    | 16 | fine | come il livello finale |
+
+??? note "Per il livello 2/5: professional level five"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 10 | un livello sotto |
+    | 10 | fine | come il livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
@@ -74,10 +98,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 18 | calcolata, lettura da confermare |
     | Scatti di anzianità (2 clausole) | Art. 18 | non ancora calcolata |
 
-??? note "Inquadramento e apprendistato: 3 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 3 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Apprendistato (2 clausole) | Art. 9 | non ancora calcolata |
+    | Apprendistato (2 clausole) | Art. 9 | calcolata, lettura da confermare |
     | Mansioni superiori | Art. 8 | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 3 clausole, 2 calcolate"

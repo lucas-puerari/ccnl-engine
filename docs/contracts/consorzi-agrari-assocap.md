@@ -49,6 +49,22 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **5** | 41,32 € | 1° gennaio 2025 |
 | **6** | 39,51 € | 1° gennaio 2025 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello 5: professional level five"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 90% del livello finale |
+    | 12 | fine | 95% del livello finale |
+
+??? note "Per i livelli 4S, 3, 3S: professional levels four super to three super"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 1 | 2 livelli sotto |
+    | 1 | fine | un livello sotto |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
@@ -88,15 +104,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 34; Allegato C, 5° livello | calcolata, lettura da confermare |
     | Scatti di anzianità | Art. 34; Allegato C, 6° livello | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 12 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 12 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento (2 clausole) | Allegato E accordo qualifica c. 4 | non ancora calcolata |
     | Categoria di inquadramento | Allegato E accordo qualifica c. 5 | non ancora calcolata |
     | Categoria di inquadramento | Allegato E art. 11 | non ancora calcolata |
     | Categoria di inquadramento | Allegato E art. 2 c. 1 | non ancora calcolata |
-    | Categoria di inquadramento | Allegato E art. 6 c. 2 | non ancora calcolata |
-    | Categoria di inquadramento | Allegato E art. 6 c. 3 | non ancora calcolata |
+    | Categoria di inquadramento | Allegato E art. 6 c. 2 | calcolata, lettura da confermare |
+    | Categoria di inquadramento | Allegato E art. 6 c. 3 | calcolata, lettura da confermare |
     | Categoria di inquadramento | Art. 19, 6° livello | non ancora calcolata |
     | Categoria di inquadramento | Art. 19, dichiarazione finale | non ancora calcolata |
     | Categoria di inquadramento | Art. 21 c. 2 | non ancora calcolata |
@@ -146,11 +162,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 22 c. 6 | non ancora calcolata |
     | Permessi retribuiti | Art. 22 c. 6 bis | non ancora calcolata |
 
-??? note "Malattia e infortunio: 8 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 8 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 36 c. 10 | non ancora calcolata |
-    | Malattia | Allegato E art. 8 | non ancora calcolata |
+    | Malattia | Allegato E art. 8 | calcolata, lettura da confermare |
     | Malattia | Art. 17 c. 14 | non ancora calcolata |
     | Malattia | Art. 36 c. 12 | non ancora calcolata |
     | Malattia | Art. 36 c. 15 | non ancora calcolata |
@@ -202,11 +218,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenute sindacali | Allegato G, nota a verbale | non ancora calcolata |
     | Trattenute sindacali | Art. 7 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 13 clausole, 2 calcolate"
+??? note "Fine del rapporto e TFR: 13 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità in caso di morte | Art. 49 | non ancora calcolata |
-    | Preavviso | Allegato E art. 3 c. 3 | non ancora calcolata |
+    | Preavviso | Allegato E art. 3 c. 3 | calcolata, lettura da confermare |
     | Preavviso | Art. 38 c. 8 | non ancora calcolata |
     | Preavviso | Art. 47 c. 2 a) | calcolata |
     | Preavviso | Art. 47 c. 2 b) | calcolata |

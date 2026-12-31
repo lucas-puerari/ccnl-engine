@@ -178,9 +178,11 @@
       "discriminant": "apprentice_90_cat2",
       "rule": "ccnl/metalmeccanico-confimi-pmi:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted base_salary/apprentice_90_cat2 amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confimi_professional_apprentice_text.py::test_the_three_pay_periods_and_qualification[3-36-0-False-1598.22]"
+      ],
+      "remediation": "Confirm that 90% applies to the contractual category 2 minimum in the first period for destination category 3."
     },
     {
       "id": "base_salary_apprentice_first_level_45_55_65_70",
@@ -236,11 +238,15 @@
         "section": "Art. 9 - Apprendistato"
       },
       "discriminant": "apprentice_periods",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#parameters.hourly_divisor",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#apprenticeship",
       "calculation": "base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains parameters.hourly_divisor (engine reads this field); collect an exact pytest node for metalmeccanico-confimi-pmi and base_salary_apprentice_periods comparing the quoted amounts, thresholds and eligibility. The stored field covers only part of the clause; add the remaining clause-specific eligibility/value first."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confimi_professional_apprentice_text.py::test_the_three_pay_periods_and_qualification[3-24-8-True-1775.80]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confimi_professional_apprentice_text.py::test_the_three_pay_periods_and_qualification[8-30-10-False-2533.62]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confimi_professional_apprentice_text.py::test_the_three_pay_periods_and_qualification[4-36-12-False-1969.25]"
+      ],
+      "remediation": "Confirm the three equal periods for each listed duration and the supplied end for shorter contracts."
     },
     {
       "id": "base_salary_apprentice_school_work_percentages",
@@ -2302,9 +2308,11 @@
       "discriminant": "apprentice_retained_excluding_increments",
       "rule": "ccnl/metalmeccanico-confimi-pmi:seniority",
       "calculation": "seniority",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted seniority/apprentice_retained_excluding_increments amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confimi_professional_apprentice_text.py::test_the_three_pay_periods_and_qualification[3-36-36-False-1969.25]"
+      ],
+      "remediation": "Confirm that caller-stated apprenticeship months do not count for periodic increments after qualification."
     },
     {
       "id": "seniority_biennial_by_category_max_5",
@@ -2874,9 +2882,11 @@
       "discriminant": "apprentice_training_end_15",
       "rule": "ccnl/metalmeccanico-confimi-pmi:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted termination_notice/apprentice_training_end_15 amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_confimi_professional_apprentice_text.py::test_fifteen_days_of_notice_begin_after_training"
+      ],
+      "remediation": "Confirm the 15 calendar days of notice from the end of training."
     },
     {
       "id": "termination_notice_apprentice_trial",

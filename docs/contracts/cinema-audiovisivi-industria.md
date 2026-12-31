@@ -8,7 +8,7 @@
 | **Codice CNEL** | G111 |
 | **Ultimo rinnovo** | 23 luglio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 19 su 74 |
+| **Clausole con risposta** | 19 su 75 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -51,6 +51,15 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **7** | 19,37 € | 1° gennaio 2025 |
 | **7S** | 20,17 € | 1° gennaio 2025 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello 2: professional level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
@@ -70,10 +79,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Scatti di anzianità | Art. 30 | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 2 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Apprendistato (2 clausole) | Art. 21 | non ancora calcolata |
+    | Apprendistato | Art. 21, Inquadramento e retribuzione | calcolata, lettura da confermare |
 
 ??? note "Tredicesima, quattordicesima e premi: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

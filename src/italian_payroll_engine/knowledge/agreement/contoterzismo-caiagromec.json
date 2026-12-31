@@ -77,7 +77,7 @@
       },
       {
         "kind": "info",
-        "text": "layer_2 out_of_scope: no apprenticeship tracks modeled. The 2024 CCNL text (Art. 13 and Allegati E/F per CAI Agromec contract structure) references apprendistato professionalizzante but no percentage or under-classification table was found in any primary source (ilccnl.it, redigo.info, lavoro-economia.it). If apprenticeship provisions exist, they require the full CCNL PDF to model correctly."
+        "text": "SIMPLIFICATION: Art. 40 national professional apprenticeship pay is modeled for levels 2 to 5. The territorial percentage schedules are not modeled; apply these tracks only when the national schedule governs. State the actual training end if shorter. The 70% territory floor does not provide a complete territorial schedule."
       },
       {
         "kind": "info",
@@ -476,7 +476,146 @@
       }
     }
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_level_two",
+      "destination_levels": [
+        "2"
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "levels_below": 2
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "levels_below": 1
+        },
+        {
+          "months_from": 24,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contoterzismo-caiagromec-src-5c5e8871",
+            "title": "CCNL Contoterzismo in agricoltura 2024-2027",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          },
+          "page": "38,39",
+          "section": "Art. 40, Durata; Inquadramento e retribuzione",
+          "quote": "— nel primo periodo: due livelli sotto quello di destinazione finale:"
+        },
+        "transformation": "Apply the national 36-month row: 12 months two levels below, 12 one below, 12 at destination. A qualifying continuous suspension over 30 days extends the training. Article 27 sickness applies; the territorial percentage schedules do not follow from the national 70% starting floor.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-06-18",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_level_three",
+      "destination_levels": [
+        "3"
+      ],
+      "training_months": 30,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 10,
+          "levels_below": 2
+        },
+        {
+          "months_from": 10,
+          "months_until": 20,
+          "levels_below": 1
+        },
+        {
+          "months_from": 20,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contoterzismo-caiagromec-src-5c5e8871",
+            "title": "CCNL Contoterzismo in agricoltura 2024-2027",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          },
+          "page": "38,39",
+          "section": "Art. 40, Durata; Inquadramento e retribuzione",
+          "quote": "3 10 mesi 10 mesi 10 mesi | 30 mesi ."
+        },
+        "transformation": "Apply the national 30-month row as three ten-month periods: two levels below, one below, and destination.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-06-18",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_levels_four_and_five",
+      "destination_levels": [
+        "4",
+        "5"
+      ],
+      "training_months": 24,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "contoterzismo-caiagromec-src-5c5e8871",
+            "title": "CCNL Contoterzismo in agricoltura 2024-2027",
+            "kind": "associazione",
+            "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+            "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+          },
+          "page": "38,39",
+          "section": "Art. 40, Durata; Inquadramento e retribuzione",
+          "quote": "— nel terzo periodo: al livello di destinazione finale."
+        },
+        "transformation": "The level 4 and 5 row places all 24 months in period three. Pay the destination level from entry, not a level below it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2024-06-18",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "levels": [
     {
       "code": "6",
@@ -2639,7 +2778,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "2321cc155f6edbee2b4ed884d42bb7881a1745c53f8f2be181528fddbd486c5f",
+    "source_hash": "84a177bb9ebeb3153fbf5d7d519f7e4e80c447f6886155527c4e9fd7aa03dbc8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
