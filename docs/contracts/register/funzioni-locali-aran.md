@@ -10,7 +10,7 @@
 | **Lavoratori** | 382.820 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 61 su 169 |
+| **Clausole con risposta** | 109 su 169 |
 
 [← Scheda del contratto](../funzioni-locali-aran.md)
 
@@ -42,7 +42,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 22 verified / 23 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 22 verified / 24 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -213,6 +213,32 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     PENSION FUND. The contractual adherence to Perseo Sirio of art. 98 CCNL 16/11/2022 (polizia locale) is funded by the fines of art. 208 D.Lgs. 285/1992, not by the payroll: it is not modelled.
     
     INDENNITÀ DI COMPARTO: fixed monthly amount per area, paid for 12 months (Tabella C CCNL 23.2.2026): column 1 until 31.12.2025, column 4 from 1.1.2026, after the partial conglobamento of columns 2 and 3 in the tabellare (art. 60).
+    
+    Use the employer's restored classification and economic position as employment inputs. Do not copy previous RIA or other prior personal allowances into the new employment; classification approval is an employer fact.
+    
+    CCNL 2022-2024 Art. 47(1), PDF p. 63: Submit the local daily rate (maximum EUR 15) times actual qualifying police service days. For local hourly fractions, submit the approved fraction already valued.
+    
+    CCNL 2022-2024 Art. 59(3-bis), PDF p. 83: Post the revised award from its local effective date, using at least EUR 2 per eligible day. Do not date a local revision from the fund table.
+    
+    CCNL 2022-2024 Art. 59(2)(c), PDF p. 82: Post only the approved work-condition award for actual qualifying exposure; days without the exposure add nothing.
+    
+    CCNL 2019-2021 Art. 84-bis(1), PDF p. 105: Use the approved work-condition rate up to EUR 15 per eligible day, not EUR 15 on every scheduled day.
+    
+    CCNL 2022-2024 Art. 59(2)(e), PDF p. 82: Pay the instalment from the formal responsibility award and its approved schedule; do not treat the pooled fund as pay.
+    
+    CCNL 2019-2021 Art. 84(1), PDF p. 103: Use the approved amount within EUR 3,000 a year for formally assigned responsibility without an EQ appointment.
+    
+    CCNL 2019-2021 Art. 84(1), PDF p. 104: Use the approved upper-area award within EUR 4,000 a year; area membership is not itself an EQ appointment.
+    
+    CCNL 2019-2021 Art. 97(2), PDF p. 116: Pay one twelfth of the approved Istruttore police function award, no more than EUR 3,000 a year and without a responsibility award for the same worker.
+    
+    CCNL 2019-2021 Art. 97(2), PDF p. 116: Pay one twelfth of the graded upper-area police award, up to EUR 4,000 annually, only where the worker has no EQ appointment.
+    
+    CCNL 2019-2021 Art. 51(2), PDF p. 63: Record the approved unpaid doctorate interval without importing outside scholarship pay. Declare the exceptional retained pay separately if applicable.
+    
+    CCNL 2019-2021 Art. 47(7), PDF p. 59: Split the authorised absence at the accepted interruption and submit sickness or service injury for the affected dates, without overlapping unpaid hours.
+    
+    Deduct only short-leave hours which the employer certifies remain unrecovered at the contractual deadline.
     
     SALARY TABLES: 1.4.2023-31.12.2023 CCNL 16.11.2022 Tabella G (new classification in force from 1.4.2023); from 1.1.2024 and 1.1.2026 CCNL 23.2.2026 Tabella B. Monthly = annual / 12. The anticipation increments of 2022-2023 and the old categories before 1.4.2023 are not modelled.
     

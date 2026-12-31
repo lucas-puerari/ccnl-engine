@@ -33,6 +33,7 @@ from italian_payroll_engine.inputs import (
     WorkPattern,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("funzioni-locali-aran")
 
@@ -96,6 +97,32 @@ def test_annual_entitlement_uses_recognised_public_service(
     """One March twelfth, using prior public service even with a new employer."""
     start = date(2023, 3 if months == 36 else 4, 1)
     assert _credit(_HIRED, week=week, public_since=start) == Decimal(days) / 12
+
+
+@pytest.mark.parametrize(
+    ("hire", "year", "annual"),
+    [(2026, 2026, "20.8"), (2020, 2026, "22.4"), (2027, 2027, "22.4")],
+    ids=["entry", "established", "after-entry-tier"],
+)
+def test_compressed_week_counts_four_fifths_of_five_day_leave(
+    hire: int, year: int, annual: str
+) -> None:
+    """Art. 22(3), p. 34: either 26 or 28 times 4/5, earned in twelfths."""
+    assert _credit(date(hire, 1, 1), year=year, week=4) == Decimal(annual) / 12
+
+
+def test_compressed_week_does_not_reduce_monthly_salary() -> None:
+    """Art. 22(1), p. 33: the worker still serves 36 hours, not 4/5 time."""
+    result = commercio_run(
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        full_time_week_days=4,
+        full_time_weekly_hours=WeeklyHours(Decimal(36)),
+        weekly_hours=WeeklyHours(Decimal(36)),
+    )
+    assert [i.amount for i in result.pay_items if i.kind == "base_salary_earning"] == [
+        Decimal("2019.63")
+    ]
 
 
 @pytest.mark.parametrize(("week", "days"), [(5, 28), (6, 32)], ids=["five", "six"])

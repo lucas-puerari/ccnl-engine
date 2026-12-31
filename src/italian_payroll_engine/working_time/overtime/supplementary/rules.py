@@ -79,6 +79,8 @@ class SupplementaryExcess(BaseModel):
             of the base band, from its decorrenza.
         provenance: Source of the clause.
         monthly: Apply the share to agreed monthly rather than annual hours.
+        annual_when_stated: In a monthly rule, accept annual hours without
+            monthly hours for an approved schedule active only in some months.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -88,6 +90,19 @@ class SupplementaryExcess(BaseModel):
     rate: TimeSeries
     provenance: RuleProvenance
     monthly: bool = False
+    annual_when_stated: bool = False
+
+    def agreed_hours(self, event: OvertimeEvent) -> Decimal | None:
+        """Select the monthly or annual threshold period from the event.
+
+        Returns:
+            The agreed hours for that period, or ``None`` if not stated.
+        """
+        if not self.monthly:
+            return event.agreed_annual_hours
+        if self.annual_when_stated and event.agreed_monthly_hours is None:
+            return event.agreed_annual_hours
+        return event.agreed_monthly_hours
 
     @property
     def agreed_hours_fact(self) -> str:
@@ -179,7 +194,7 @@ def excess_rate(
         return None
     rate = rule.rate.value_at(event.event_date)
     before = event.supplementary_hours_before
-    agreed = event.agreed_monthly_hours if rule.monthly else event.agreed_annual_hours
+    agreed = rule.agreed_hours(event)
     if before is None or agreed is None:
         return ExcessRate(rate=rate, unknown=True)
     threshold = agreed * present(rule.share)

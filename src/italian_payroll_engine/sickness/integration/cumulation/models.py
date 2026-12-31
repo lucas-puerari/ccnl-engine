@@ -63,6 +63,8 @@ class SicknessCumulation(BaseModel):
 
     Attributes:
         window_years: Years of sickness the comporto is counted over.
+        episode_window_provenance: Clause anchoring the lookback to the start
+            of the current episode. Otherwise the window moves with the day.
         share_with_injury: Count sickness and work injury together for pay.
         reset_after_days: Calendar days of work after which a new episode
             starts a new treatment chain; ``None`` counts the full-pay days
@@ -167,6 +169,7 @@ class SicknessCumulation(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     window_years: int = Field(ge=1)
+    episode_window_provenance: RuleProvenance | None = None
     share_with_injury: bool = False
     reset_after_days: int | None = Field(default=None, ge=1)
     reduced_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))

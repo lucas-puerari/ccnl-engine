@@ -25,6 +25,7 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import (
+    AbsenceEvent,
     HourlyParentalLeaveEvent,
     LeaveHours,
     MaternityLeaveEvent,
@@ -40,6 +41,8 @@ from italian_payroll_engine.inputs import (
     WorkPattern,
 )
 from italian_payroll_engine.leave.study.models import StudyPermitKind
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
     gross_before_public_tfr,
@@ -188,3 +191,60 @@ def test_vertical_maternity_keeps_the_whole_contracted_month() -> None:
     (decision,) = [d for d in result.decisions if d.capability == "maternity_leave"]
     assert decision.inputs["first_day"] == "2026-03-01"
     assert decision.inputs["last_day"] == "2026-03-31"
+
+
+@pytest.mark.parametrize(
+    "reason", ["doctoral_leave", "documented_family_leave"], ids=["doctorate", "family"]
+)
+def test_approved_unpaid_leave_pays_no_salary(reason: str) -> None:
+    """Art. 51(2-3), p. 63: March salary 2,051.69 is not payable."""
+    leave = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal(156),
+        end_date=date(2026, 3, 31),
+        no_pay_due=True,
+        suspends_accrual=True if reason == "doctoral_leave" else None,
+        reason=reason,
+    )
+    result = commercio_run(leave, ccnl_id=_ID, level_code="ISTRUTTORI")
+    assert result.unpaid_absence_deduction == Decimal("2051.69")
+    assert result.paid_gross == Decimal(0)
+    balance = result.closing_state.accrual.leave.balance(LeaveBucket.FERIE, 2026)
+    assert balance.accrued == Decimal(0)
+
+
+def test_only_overdue_unrecovered_short_leave_is_deducted() -> None:
+    """Art. 42(3), p. 52: three January hours less one recovered cost 26.30."""
+    timely = commercio_run(ccnl_id=_ID, level_code="ISTRUTTORI")
+    overdue = commercio_run(
+        AbsenceEvent(
+            date(2026, 3, 31),
+            Decimal(2),
+            no_pay_due=True,
+            suspends_accrual=False,
+            reason="overdue_short_leave",
+        ),
+        ccnl_id=_ID,
+        level_code="ISTRUTTORI",
+    )
+    assert timely.unpaid_absence_deduction == Decimal(0)
+    assert overdue.unpaid_absence_deduction == Decimal("26.30")
+    assert gross_before_public_tfr(overdue, paid=True) == Decimal("2025.39")
+
+
+def test_illness_interrupting_training_leave_restores_sick_pay() -> None:
+    """Art. 47(7), p. 59: interruption restores 2,019.63 / 26 in sick pay."""
+    unpaid = AbsenceEvent(
+        _DAY, Decimal("7.2"), working_days=1, no_pay_due=True, suspends_accrual=True
+    )
+    leave = commercio_run(unpaid, ccnl_id=_ID, level_code="ISTRUTTORI")
+    sick = commercio_run(
+        SicknessEpisode("training-interruption", _DAY, _DAY),
+        ccnl_id=_ID,
+        level_code="ISTRUTTORI",
+    )
+    assert gross_before_public_tfr(leave, paid=True) == Decimal("1972.78")
+    assert gross_before_public_tfr(sick, paid=True) == Decimal("2050.46")
+    assert [i.amount for i in sick.pay_items if i.kind == "sickness_item"] == [
+        Decimal("77.68")
+    ]

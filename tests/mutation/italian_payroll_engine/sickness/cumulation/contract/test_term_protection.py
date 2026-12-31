@@ -65,7 +65,9 @@ def test_contract_duration_and_calendar_end(
     assert worker.protection_ends_on() == end
 
 
-def _treatment(worker: SicknessWorker, scale: bool | None) -> CumulativeTreatment:
+def _treatment(
+    worker: SicknessWorker, scale: bool | None, *, term_cap: bool = False
+) -> CumulativeTreatment:
     paid = (
         None
         if scale is None
@@ -75,6 +77,7 @@ def _treatment(worker: SicknessWorker, scale: bool | None) -> CumulativeTreatmen
             maximum_days=180,
             full_under_months=2,
             scale_by_contract=scale,
+            term_caps_protection=term_cap,
             provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
         )
     )
@@ -98,24 +101,38 @@ def _treatment(worker: SicknessWorker, scale: bool | None) -> CumulativeTreatmen
 
 
 @pytest.mark.parametrize(
-    ("fixed", "scale", "past_end"),
+    ("fixed", "scale", "term_cap", "past_end"),
     [
-        (True, True, True),
-        (True, False, False),
-        (False, True, False),
-        (True, None, False),
+        (True, True, False, True),
+        (True, False, False, False),
+        (False, True, False, False),
+        (True, None, False, False),
+        (True, False, True, True),
+        (False, False, True, False),
     ],
 )
 def test_job_protection_ends_after_the_last_contract_date(
-    fixed: bool, scale: bool | None, past_end: bool
+    fixed: bool, scale: bool | None, term_cap: bool, past_end: bool
 ) -> None:
     """The last day is still protected; other modes ignore the contract date."""
     worker = SicknessWorker(fixed_term=fixed, hired_on=_HIRE, term_ends_on=_EXPIRY)
-    t = _treatment(worker, scale)
+    t = _treatment(worker, scale, term_cap=term_cap)
+    assert t.comporto_limit() == (90 if fixed and term_cap else 540)
     assert not t.day(2, _EXPIRY).beyond_comporto
     after = t.day(3, _NEXT)
     assert after.beyond_comporto is past_end
     assert after.rate == Decimal(0 if past_end else 1)
+
+
+def test_paid_period_rule_without_term_cap_does_not_require_expiry() -> None:
+    """Only a rule using the contract length or expiry needs those facts."""
+    worker = SicknessWorker(fixed_term=True)
+    t = _treatment(worker, False)
+    rules = cast("SickPayRules", SimpleNamespace(ccnl=t.rules, worker=worker))
+    report = cumulation_report(t, (_EXPIRY, _NEXT))
+    assert not fixed_term_issues(
+        _EPISODE, report, SicknessTerms(fixed_term=True, rules=rules)
+    )
 
 
 @pytest.mark.parametrize(
@@ -126,11 +143,12 @@ def test_job_protection_ends_after_the_last_contract_date(
         (SicknessWorker(fixed_term=True, hired_on=_HIRE, contract_months=3), False),
     ],
 )
+@pytest.mark.parametrize("scale", [True, False])
 def test_request_facts_if_the_length_or_end_is_unknown(
-    worker: SicknessWorker, missing: bool
+    worker: SicknessWorker, missing: bool, scale: bool
 ) -> None:
     """A provisional calculation identifies the missing term facts."""
-    t = _treatment(worker, True)
+    t = _treatment(worker, scale, term_cap=not scale)
     rules = cast("SickPayRules", SimpleNamespace(ccnl=t.rules, worker=worker))
     terms = SicknessTerms(fixed_term=True, rules=rules)
     report = cumulation_report(t, (_EXPIRY, _NEXT))

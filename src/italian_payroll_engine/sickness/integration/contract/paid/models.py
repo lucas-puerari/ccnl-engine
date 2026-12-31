@@ -24,6 +24,9 @@ class PaidPeriodProportion(BaseModel):
     ``minimum_days`` and ``maximum_days`` bound the paid reference period.
     ``scale_by_contract`` uses the agreed term to scale the tiers, and
     tests the full-pay threshold against payable rather than certified days.
+    ``initial_full_pay_floor`` applies that threshold even for a longer
+    certificate, without enlarging the paid period. ``term_caps_protection``
+    applies the contract length and end to job protection independently.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -34,6 +37,8 @@ class PaidPeriodProportion(BaseModel):
     full_under_months: int = Field(ge=1)
     provenance: RuleProvenance
     scale_by_contract: bool = False
+    initial_full_pay_floor: bool = False
+    term_caps_protection: bool = False
 
     def paid_days(self, prior_worked_days: int | None) -> int:
         """Return the statutory paid days, the certain minimum if unknown.
@@ -70,7 +75,10 @@ class PaidPeriodProportion(BaseModel):
         if short:
             return ordinary.model_copy(update={"full_pay_days": paid, "steps": ()})
 
-        full = min(paid, ceil(ordinary.full_pay_days * scale / self.reference_days))
+        full = ceil(ordinary.full_pay_days * scale / self.reference_days)
+        if self.initial_full_pay_floor:
+            full = max(full, (cutoff - started_on).days)
+        full = min(paid, full)
         steps = []
         for step in ordinary.steps:
             first = 1 + ceil((step.day_from - 1) * scale / self.reference_days)

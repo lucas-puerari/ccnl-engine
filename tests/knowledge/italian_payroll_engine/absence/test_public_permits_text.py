@@ -88,11 +88,11 @@ def _marriage(days: int, first: date = _WEDDING) -> DisabilityPermitEvent:
     )
 
 
-def _medical(*hours: str) -> DisabilityPermitEvent:
+def _medical(*hours: str, month: int = 3) -> DisabilityPermitEvent:
     return DisabilityPermitEvent(
         (),
         tuple(
-            LeaveHours(date(2026, 3, 2 + n), Decimal(taken))
+            LeaveHours(date(2026, month, 2 + n), Decimal(taken))
             for n, taken in enumerate(hours)
         ),
         kind=InsuredPermitKind.MEDICAL,
@@ -214,3 +214,16 @@ def test_medical_hours_outside_the_limits_are_refused(hours: tuple[str, ...]) ->
     """Eleven hours, or half an hour alone: refused for every employer."""
     with pytest.raises(InvalidInputError, match="ten hours at most, one or more a day"):
         _medical(*hours)
+
+
+@pytest.mark.census("funzioni-locali-aran")
+def test_local_oncology_permit_has_a_one_hour_minimum_after_renewal() -> None:
+    """Art. 28(5), p. 37: a November hour replaces 2,051.69 / 156 = 13.15."""
+    agreement = "funzioni-locali-aran"
+    worked = _run(agreement, month=11)
+    result = _run(agreement, _medical("1", month=11), month=11)
+    assert _lines(result) == (Decimal("13.15"), Decimal("13.15"))
+    assert gross_before_public_tfr(result, paid=True) == Decimal("2051.69")
+    _assert_as_worked(result, worked)
+    with pytest.raises(InvalidInputError, match="one or more a day"):
+        _medical("0.5", month=11)
