@@ -1929,6 +1929,17 @@
       "requirement_ids": [
         "annual_leave_notice_schedule"
       ]
+    },
+    {
+      "id": "bilingual_allowance",
+      "variant": "special_region_fallback",
+      "clause": "Art. 112 c. 2",
+      "text": 1,
+      "page": 153,
+      "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali.",
+      "requirement_ids": [
+        "bilingual_allowance_special_region_fallback"
+      ]
     }
   ],
   "exclusions": [

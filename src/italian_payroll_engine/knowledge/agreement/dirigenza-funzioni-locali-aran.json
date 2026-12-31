@@ -439,6 +439,287 @@
             },
             "transformation": "Same amounts for SEGRETARIO A and B. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date. CCNL 23.2.2026, text on the duration, c. 6 (PDF p. 9): 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad essere corrisposta nelle misure e con le modalità previste dall'art. 1, comma 128 della legge 30 dicembre 2024, n. 207'. Thirteen payments, as the tabellare it is a share of. The definitive renewal absorbs it."
           }
+        },
+        {
+          "code": "BILINGUAL_C1",
+          "description": "Bilingual allowance, C1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-12-17",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "350.00"
+              }
+            ]
+          },
+          "role": "bilingual_regional_c1",
+          "also_roles": [
+            "pta"
+          ],
+          "excluded_roles": [],
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+                "title": "CCNL Area Funzioni Locali 2016-2018",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-Area-Funzioni-Locali.pdf",
+                "sha256": "b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76"
+              },
+              "page": "111",
+              "section": "Art. 95 c. 4",
+              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
+            },
+            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
+              "verification_status": "unverified"
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "region-taa-bur-2025-11-20",
+                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
+                    "kind": "altro",
+                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
+                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
+                  },
+                  "page": "5",
+                  "section": "Art. 3 c. 1",
+                  "quote": "annue/mensili lorde indicate nella tabella"
+                },
+                "transformation": "Annex K image p. 25, C1: EUR 350.00 monthly from 1 January 2024, transcribed in the local report.",
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
+                  "verification_status": "unverified"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "code": "BILINGUAL_B2",
+          "description": "Bilingual allowance, B2",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-12-17",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "300.00"
+              }
+            ]
+          },
+          "role": "bilingual_regional_b2",
+          "also_roles": [
+            "pta"
+          ],
+          "excluded_roles": [
+            "bilingual_regional_c1"
+          ],
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+                "title": "CCNL Area Funzioni Locali 2016-2018",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-Area-Funzioni-Locali.pdf",
+                "sha256": "b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76"
+              },
+              "page": "111",
+              "section": "Art. 95 c. 4",
+              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
+            },
+            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
+              "verification_status": "unverified"
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "region-taa-bur-2025-11-20",
+                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
+                    "kind": "altro",
+                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
+                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
+                  },
+                  "page": "5",
+                  "section": "Art. 3 c. 1",
+                  "quote": "annue/mensili lorde indicate nella tabella"
+                },
+                "transformation": "Annex K image p. 25, B2: EUR 300.00 monthly from 1 January 2024, transcribed in the local report.",
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
+                  "verification_status": "unverified"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "code": "BILINGUAL_B1",
+          "description": "Bilingual allowance, B1",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-12-17",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "240.00"
+              }
+            ]
+          },
+          "role": "bilingual_regional_b1",
+          "also_roles": [
+            "pta"
+          ],
+          "excluded_roles": [
+            "bilingual_regional_c1",
+            "bilingual_regional_b2"
+          ],
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+                "title": "CCNL Area Funzioni Locali 2016-2018",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-Area-Funzioni-Locali.pdf",
+                "sha256": "b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76"
+              },
+              "page": "111",
+              "section": "Art. 95 c. 4",
+              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
+            },
+            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
+              "verification_status": "unverified"
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "region-taa-bur-2025-11-20",
+                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
+                    "kind": "altro",
+                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
+                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
+                  },
+                  "page": "5",
+                  "section": "Art. 3 c. 1",
+                  "quote": "annue/mensili lorde indicate nella tabella"
+                },
+                "transformation": "Annex K image p. 25, B1: EUR 240.00 monthly from 1 January 2024, transcribed in the local report.",
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
+                  "verification_status": "unverified"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "code": "BILINGUAL_A2",
+          "description": "Bilingual allowance, A2",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2020-12-17",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "200.00"
+              }
+            ]
+          },
+          "role": "bilingual_regional_a2",
+          "also_roles": [
+            "pta"
+          ],
+          "excluded_roles": [
+            "bilingual_regional_c1",
+            "bilingual_regional_b2",
+            "bilingual_regional_b1"
+          ],
+          "uncommon_role": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+                "title": "CCNL Area Funzioni Locali 2016-2018",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-Area-Funzioni-Locali.pdf",
+                "sha256": "b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76"
+              },
+              "page": "111",
+              "section": "Art. 95 c. 4",
+              "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali."
+            },
+            "transformation": "Declared reading: the reference is to the Region’s own non-manager staff. Rates from 1 January 2024 are transcribed in the research report from Annex K, PDF p. 25 (image, not independently verified). For an eligible employee, the employer states one bilingual_regional_* role at the effective payable certificate band, also confirming that no special local rule applies. A special local amount is employer-stated as an individual element instead. Pre-2024 national rates and local schedules are not inferred. Annex K’s annual figures are not in the local text; the declared favourable reading uses the ordinary extra month.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
+              "verification_status": "unverified"
+            },
+            "corroboration": [
+              {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "region-taa-bur-2025-11-20",
+                    "title": "Regione Trentino-Alto Adige, accordo stralcio 2022-2024, BUR 20 November 2025",
+                    "kind": "altro",
+                    "url": "https://tn.camcom.it/sites/default/files/uploads/documents/AmministrazioneTrasparente/personale/Contratti/2025_Accordo%20stralcio%20per%20il%20rinnovo%20del%20contratto%20area%20non%20dirigenziale%202022-2024_BUR%2020.11.2025%20.pdf",
+                    "sha256": "2a45133a6cc67f78c1efe017f53c41bff1bf5f246f446dba0deb43267681a6db"
+                  },
+                  "page": "5",
+                  "section": "Art. 3 c. 1",
+                  "quote": "annue/mensili lorde indicate nella tabella"
+                },
+                "transformation": "Annex K image p. 25, A2: EUR 200.00 monthly from 1 January 2024, transcribed in the local report.",
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-31T12:42:35.025445+00:00",
+                  "verification_status": "unverified"
+                }
+              }
+            ]
+          }
         }
       ],
       "provenance": {
@@ -542,7 +823,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
-    "source_hash": "f5de69679d73eb0ccd4a31a6aef82cc98c500292fedcffcb45cf96ebccd8fb3e",
+    "source_hash": "cf2130f1d27490cfaa160b7f503c370e7a34abd0e33af7f44c948123bb311114",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

@@ -1642,6 +1642,17 @@
       "requirement_ids": [
         "workplace_injury_pta_base"
       ]
+    },
+    {
+      "id": "bilingual_allowance",
+      "variant": "pta_fallback",
+      "clause": "Art. 95 c. 4",
+      "text": 1,
+      "page": 111,
+      "quote": "La presente disciplina produce effetti qualora l’istituto non risulti disciplinato da disposizioni speciali.",
+      "requirement_ids": [
+        "bilingual_allowance_pta_fallback"
+      ]
     }
   ],
   "exclusions": [
