@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/recapito-corrispondenza-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "2705b9a61e351cde1f3882b078150632c165a36637504c8467dd763daba5ba0b",
+      "source_hash": "98ea1b1fa32f6da702c1d058186bbc863db5838e29609de78d58edcfaf239374",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/recapito-corrispondenza-fise.json.gz"
@@ -4598,7 +4598,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "70e1dd74c0d327b8c4aa7b4eb24130635ba8d8f1361ea39a9c2bc5177fa23902",
+      "source_hash": "b479ea276599e0ce83e1aa3218ad5dd306f63be55dc0c98aab84a351d3c6f27d",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/recapito-corrispondenza-fise.json.gz",
