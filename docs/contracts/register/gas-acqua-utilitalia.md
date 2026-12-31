@@ -53,7 +53,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-05-08 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-07-01 |
 
 ## Storia dei controlli
@@ -77,6 +77,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-07: claude-opus-5-5"
     **Ambito:** Values a primary-text verification found different from the printed tables (text layer).
@@ -181,6 +182,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     - Overtime of a worker on shifts on a holiday of the turn was 38%: it is feriale, 30%, and the rest day is festivo.
     - Overtime on a Sunday with the rest on another day keeps the weekday rate, 30% and 35% at night: art. 29 c. 2 makes it a working day.
     - 30%, 35%, 38% and 45% match the text; the source was a company summary.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Art. 35: the hour is the month divided by 167; the day is that hour times the weekly hours over the weekly days.
 
 ## Minimi con descrizione
 

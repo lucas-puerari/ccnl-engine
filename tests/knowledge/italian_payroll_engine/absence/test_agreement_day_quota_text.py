@@ -329,14 +329,13 @@ def test_one_day(
 
 # EUR 2,000 monthly base, one scheduled day of 8 or 7 hours (5 or 6 days).
 # The ordinary day proxy was EUR 76.92 (2,000 / 26).
-_DERIVED_CASES = (
+_ROUND_CASES = (
     ("metalmeccanico-federmeccanica", None, "92.49", "80.92"),
     ("metalmeccanico-confapi", None, "92.49", "80.92"),
     ("metalmeccanico-confimi-pmi", None, "92.49", "80.92"),
     ("metalmeccanica-cooperative", None, "92.49", "80.92"),
     ("orafi-argentieri-industria-federorafi", _OPERATOR, "92.49", "80.92"),
     ("orafi-argentieri-industria-federorafi", _CLERK, "92.49", "80.92"),
-    ("carta-cartone-assocarta", None, "92.49", "80.92"),
     ("cinema-audiovisivi-industria", _OPERATOR, "92.49", "80.92"),
     ("cinema-audiovisivi-industria", _CLERK, "92.49", "80.92"),
     ("legno-arredamento-federlegno", _OPERATOR, "91.95", "80.46"),
@@ -371,7 +370,7 @@ _DERIVED_CASES = (
                 marks=pytest.mark.census(slug),
                 id=f"{slug}-{category}-{week}",
             )
-            for slug, category, five, six in _DERIVED_CASES
+            for slug, category, five, six in _ROUND_CASES
             for week, hours, month_hours, new in ((5, 8, 176, five), (6, 7, 182, six))
         ],
         pytest.param(
@@ -387,7 +386,7 @@ _DERIVED_CASES = (
         ),
     ],
 )
-def test_derived_one_day(
+def test_one_day_on_a_round_base(
     slug: str,
     category: WorkerCategory | None,
     week: int,
@@ -396,13 +395,8 @@ def test_derived_one_day(
     new: str,
     reason: str,
 ) -> None:
-    """Check the pending arithmetic without activating or signing the stored rule."""
+    """Check the hand sum of one missed day on a base of EUR 2,000."""
     ccnl = with_sickness_variant(load_ccnl(slug), category, Permanent())
-    work = ccnl.work_rules
-    assert work is not None
-    rules = work.absence_rules
-    assert rules is not None
-    assert rules.unpaid_day
     event = AbsenceEvent(
         _DAY,
         Decimal(hours),
@@ -411,26 +405,22 @@ def test_derived_one_day(
         contract_month_hours=Decimal(month_hours),
         listed_annual_pay=Decimal(24000),
     )
-    roles: frozenset[str] = frozenset()
-    assert unpaid_day(event, rules, roles) is None
-    preview = tuple(
-        rule.model_copy(
-            update={
-                "provenance": rule.provenance.model_copy(
-                    update={"status": ProvenanceStatus.VERIFIED}
-                )
-            }
-        )
-        for rule in rules.unpaid_day
-    )
-    preview_work = work.model_copy(
-        update={"absence_rules": rules.model_copy(update={"unpaid_day": preview})}
-    )
     terms = HourlyTerms(
-        ccnl=ccnl.model_copy(update={"work_rules": preview_work}),
+        ccnl=ccnl,
         chain=MonthlyPayChain(base=Decimal(2000), seniority=Decimal(0), allowances=()),
-        roles=roles,
+        roles=frozenset(),
         full_time_week_days=week,
         full_time_weekly_hours=Decimal(38) if slug == "gas-acqua-utilitalia" else None,
     )
     assert resolve_absence(event, terms).amount == Decimal(new)
+
+
+def test_a_clause_without_its_original_text_is_not_used() -> None:
+    """Carta art. 99 was read in a reproduction: the day stays unpriced."""
+    work = load_ccnl("carta-cartone-assocarta").work_rules
+    assert work is not None
+    rules = work.absence_rules
+    assert rules is not None
+    assert rules.unpaid_day
+    event = AbsenceEvent(_DAY, Decimal(8), working_days=1)
+    assert unpaid_day(event, rules, frozenset()) is None

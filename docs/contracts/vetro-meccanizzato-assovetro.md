@@ -10,7 +10,7 @@
 | **Scadenza** | 31 dicembre 2028 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 3 su 100 |
-| **Ultimo controllo** | 23 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 

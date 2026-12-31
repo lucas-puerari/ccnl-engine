@@ -53,7 +53,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-05-22 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-06-01 |
 
 ## Storia dei controlli
@@ -76,6 +76,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -164,6 +165,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** Art. 54 c. 2 (PDF p. 107) and art. 68 point 1 (PDF p. 116), both on the page image: the ratei of the 13th and the 14th in the indemnity in lieu of notice.
 
     - The conflict between the clause and art. 2121 c.c. was left open. It is decided (the ratei stay, maintainer decision of 2026-12-23) and the reading not taken is in the provenance with its amount. No amount changes: the run paid the ratei already.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Art. 68 point 6: the day is the month divided by 26, on the elements of point 1.1 and letter d of point 1.2.
 
 ## Minimi con descrizione
 

@@ -490,6 +490,27 @@
         "findings": [
           "The conflict between the clause and art. 2121 c.c. was left open. It is decided (the ratei stay, maintainer decision of 2026-12-23) and the reading not taken is in the provenance with its amount. No amount changes: the run paid the ratei already."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          }
+        ],
+        "findings": [
+          "Art. 68 point 6: the day is the month divided by 26, on the elements of point 1.1 and letter d of point 1.2."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3278,7 +3299,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "a4cfe608bb3e84ee8e0b0b796b9fd0cb0ff85de222f27d1fec6873e08fc42fdc",
+    "source_hash": "5f8a67789e345fcd3add78caeeea7d5ab7914fb1dd735b03f521b8a55ee2b0b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3854,7 +3875,7 @@
           "method": "fixed_days",
           "divisor": 26,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "orsa-2025",
@@ -3871,7 +3892,10 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T08:15:35+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
             "transformation": "Contractual minimum, seniority, pensionable personal allowances and professional salary only."
           },

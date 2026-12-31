@@ -20211,6 +20211,35 @@
           "The overtime on the Sunday of who rests on another day was paid as festive overtime, 65%. Art. 19 counts as festive the Sunday 'senza riposo compensativo' only: out of the shifts the rate of a weekday, 18%, 22% and 30%, at night 50%; in the shifts 38%, at night 58%, the higher premium absorbing the lower.",
           "The ordinary hours of that Sunday had no rate and stopped the run: 10%, and 38% in shifts."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]",
+          "work_rules.absence_rules.unpaid_day[1]",
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[0]",
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[1]",
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[2]"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/135749",
+            "sha256": "e91271f843086e80780b607d9b62f3f6b7a40d65888fb542ecc8ecfed667d95f"
+          },
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+            "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e"
+          }
+        ],
+        "findings": [
+          "Art. 28: divisor 173; art. 29: for group 3 the hours not worked are withheld at one hundred and seventy-third; the unpaid short leave is one twenty-fifth a day. For the other groups charging the hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -20222,7 +20251,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "3ec9f3042209c49268d6c1fdee568016883a870cfe9b0345aaa31a7d7120c3a6"
+    "source_hash": "5aa76035579b8bad65eea91a80e1bfab4537795c1c4afa43bdffc98d51a26b07"
   },
   "work_rules": {
     "parental_hourly": {
@@ -21784,7 +21813,7 @@
         {
           "method": "fixed_days",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "cnel-b132-135749",
@@ -21803,7 +21832,10 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
             }
           },
           "divisor": "25",
@@ -21813,7 +21845,7 @@
           "method": "hours",
           "divisor": 173,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "cnel-b132-135749",
@@ -21845,7 +21877,10 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T08:17:57+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
             "transformation": "For ordinary missed hours use the minimum (including organizational allowance where applicable), seniority, individual element, superminimum and contingency where applicable. Keep Art. 48 for unpaid permits only."
           }
@@ -22951,7 +22986,7 @@
           {
             "method": "fixed_days",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "cnel-b132-135749",
@@ -22970,7 +23005,10 @@
                 "method": "ai",
                 "model": "gpt-6.2-sol",
                 "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
               }
             },
             "divisor": "25",
@@ -22979,7 +23017,7 @@
           {
             "method": "hours",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "cnel-b132-192160",
@@ -22998,7 +23036,10 @@
                 "method": "ai",
                 "model": "gpt-6.2-sol",
                 "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
               }
             },
             "divisor": "173",
@@ -23010,7 +23051,7 @@
             "method": "hours",
             "divisor": 173,
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "cnel-b132-192160",
@@ -23027,7 +23068,10 @@
                 "method": "ai",
                 "model": "gpt-6.2-sol",
                 "extraction_timestamp": "2026-12-31T08:17:57+00:00",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
               },
               "transformation": "Group 3 ordinary hours not worked or paid are deducted at the Art. 28 hourly rate, on the monthly elements. Do not infer this group for an unknown role or the special classification. Keep Art. 48 for unpaid permits only."
             },

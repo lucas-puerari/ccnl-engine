@@ -150,7 +150,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentaristi-cooperative-e016",
       "ruleset_version": "2026.2",
-      "source_hash": "86dda2604f5fcf93b710b07f7400ac9932f1dc4373f4eb168a6a9fe5000d3db6",
+      "source_hash": "36e72f04e6c08e2919f9119deb9079459416b27a5f8a82d8ef1d19308ab680bc",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/alimentaristi-cooperative-e016.json.gz"
@@ -320,7 +320,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/bcc-credito-cooperativo",
       "ruleset_version": "2026.2",
-      "source_hash": "c6aaac48f82d1a9ca3c61afae2fc60f61f408cf103d0d6df0fa63093d78f7273",
+      "source_hash": "78eef0e30308b93955b990f81799aa02e73ed063c47e28b227fb6ec7980381b4",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/bcc-credito-cooperativo.json.gz"
@@ -388,7 +388,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cemento-calce-gesso-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "750b6a5ddf56443910e59fe76457c905b1486489518418654e2998c457a9b9f1",
+      "source_hash": "178d0a87b373ab93f2c088a48848937ef0c456e85cfca8f3b0305734a94bd4c9",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/cemento-calce-gesso-industria.json.gz"
@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "fdc2e8b09ceb167116a541cb41b0d7567bdbe1eb054e17d0dd1fdbd5b456befe",
+      "source_hash": "014b29950e41c2fbb03ba1b92b50f6ed17fbaad4eac5dffcd1b82c141dadb76c",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
@@ -592,7 +592,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/cooperative-consorzi-agricoli",
       "ruleset_version": "2026.2",
-      "source_hash": "bb147b0c7712095e70537596c08bc3d5575f93362b3d0e9cc2670c2fd00ece00",
+      "source_hash": "8886705118850e8d2fca39c996a4d6a0fd0ef4b073e6c65103f77d2014753357",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/cooperative-consorzi-agricoli.json.gz"
@@ -986,7 +986,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/fiori-recisi-ancef",
       "ruleset_version": "2026.2",
-      "source_hash": "2f44d7f25f8694884cf3ed9d77654c1595cf4f43a0c8e8f21ee9ece4cf79b8f4",
+      "source_hash": "76f93d51a79cb4e9c8511dc971795e54f6dc35ae2ceff30bb4891edb64216498",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/fiori-recisi-ancef.json.gz"
@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "ad7bd5720c063ad780a383b7b5a28ce23743af88997b135d4d3d2b945bc445cf",
+      "source_hash": "2c38eb5d04d1ac76e0bea7920e50e75de0f65c82a8ad129c631c7504f0b94179",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"
@@ -1360,7 +1360,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/legno-arredamento-federlegno",
       "ruleset_version": "2026.2",
-      "source_hash": "42a6141835bc6bb4a2da7b36596ae2a897a85e8cc690fb5d77e767ebd112a77c",
+      "source_hash": "722fd11725144d6657adcd197c5fe5126c3eaa53f107143008caa6ed3b503447",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/legno-arredamento-federlegno.json.gz"
@@ -1462,7 +1462,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanica-cooperative",
       "ruleset_version": "2026.2",
-      "source_hash": "923a2c343bf4ac2574ffa2e8b35bdd726c81846e829906bf5084310ad98dd078",
+      "source_hash": "aea6d7768c08f6954dd64ed9008bef71cb642eb0aee648c0d911e159946e8af9",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/metalmeccanica-cooperative.json.gz"
@@ -1496,7 +1496,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confapi",
       "ruleset_version": "2026.2",
-      "source_hash": "be7b36b19eda43b939480a69b9bb2c542e7fefb49fd5a1421d931d47d968370b",
+      "source_hash": "4ca086b3d7801aed7f556cefc686768193ee548f920254d6f576d41a29c5f6bb",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-confapi.json.gz"
@@ -1513,7 +1513,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confimi-pmi",
       "ruleset_version": "2025.1",
-      "source_hash": "64cd6d831351eb6fdd7871b30b4e06b6e7b1e5ae81c45407c7aeb253c5e13537",
+      "source_hash": "bd0ab12029e4596e79830b52ddd558719dbb06e79f47113c8858b98b3c6dc507",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/metalmeccanico-confimi-pmi.json.gz"
@@ -1530,7 +1530,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-federmeccanica",
       "ruleset_version": "2026.3",
-      "source_hash": "e20ee0884157622ff57bc1ce2cfa98c28746ad8d545c79de93572caaedc8b9ed",
+      "source_hash": "fd49f7c6e8701b6acc09472fc44122b53808b370ee019204772efa59d53f64a9",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/metalmeccanico-federmeccanica.json.gz"
@@ -1598,7 +1598,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/occhiali-occhialeria-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "ec6a350a93c639204d874dfa762d62354bb1ca35029c0ddfbffda951b91fc000",
+      "source_hash": "59aa7acb69f175cb84c1259557b69deefd7e18efef61a1e57d982f8013024574",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/occhiali-occhialeria-industria.json.gz"
@@ -1649,7 +1649,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/orafi-argentieri-industria-federorafi",
       "ruleset_version": "2026.2",
-      "source_hash": "14f6e6abc03df9ec882227bddd621109618fea079ae6b108d4747daf49ffd105",
+      "source_hash": "77e15364786305a971450e435ee01baa47d6b581dde28dfa65ea8608de2d2606",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/orafi-argentieri-industria-federorafi.json.gz"
@@ -2159,7 +2159,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/trasporto-aereo-assaeroporti",
       "ruleset_version": "2026.2",
-      "source_hash": "2de36c23dc43a3707e378ca5ecf82c997d0be474fcfec9b5dee10bdbfb7382fa",
+      "source_hash": "585b8777443c99e2ff21bd647f3cec6b847de14bd558c0e4dce4ee1074e5f668",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/trasporto-aereo-assaeroporti.json.gz"
@@ -2176,7 +2176,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/trasporto-ferroviario-agens",
       "ruleset_version": "2026.2",
-      "source_hash": "a4cfe608bb3e84ee8e0b0b796b9fd0cb0ff85de222f27d1fec6873e08fc42fdc",
+      "source_hash": "5f8a67789e345fcd3add78caeeea7d5ab7914fb1dd735b03f521b8a55ee2b0b6",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/trasporto-ferroviario-agens.json.gz"
@@ -2295,7 +2295,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vetro-meccanizzato-assovetro",
       "ruleset_version": "2026.2",
-      "source_hash": "3ec9f3042209c49268d6c1fdee568016883a870cfe9b0345aaa31a7d7120c3a6",
+      "source_hash": "5aa76035579b8bad65eea91a80e1bfab4537795c1c4afa43bdffc98d51a26b07",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/vetro-meccanizzato-assovetro.json.gz"

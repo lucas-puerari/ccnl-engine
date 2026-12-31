@@ -2106,7 +2106,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "bb147b0c7712095e70537596c08bc3d5575f93362b3d0e9cc2670c2fd00ece00",
+    "source_hash": "8886705118850e8d2fca39c996a4d6a0fd0ef4b073e6c65103f77d2014753357",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3528,7 +3528,7 @@
             "method": "fixed_days",
             "divisor": 26,
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "cooperative-consorzi-agricoli-2024-consolidated",
@@ -3545,7 +3545,10 @@
                 "method": "ai",
                 "model": "gpt-6.2-sol",
                 "extraction_timestamp": "2026-12-31T08:15:35+00:00",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
               },
               "transformation": "Consolidated national and supplementary salary minima plus seniority; exclude separate function allowances."
             },
@@ -3920,6 +3923,27 @@
         "findings": [
           "The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% for an operaio, 60% for an impiegato, at night 65%."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules_by_category.impiegato.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+          }
+        ],
+        "findings": [
+          "Impiegati: for the contract institutes the day is the month divided by 26. The same divisor is given for the operai, not entered here."
+        ],
+        "outcome": "confirmed"
       }
     ],
     "review_due": "2027-02-01"

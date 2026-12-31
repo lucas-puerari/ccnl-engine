@@ -535,6 +535,27 @@
           "MATCH: the twelve months before 1 July, so July to June, with high confidence; the clause gives them by the day and does not name the first and the last month.",
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167753",
+            "sha256": "92b68a0106e1bb74abb3c405b51e89cdc6ad6eb935ac63909a8894d7d8a12463"
+          }
+        ],
+        "findings": [
+          "Art. 45: the day is the month divided by 26."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2062,7 +2083,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
-    "source_hash": "2f44d7f25f8694884cf3ed9d77654c1595cf4f43a0c8e8f21ee9ece4cf79b8f4",
+    "source_hash": "76f93d51a79cb4e9c8511dc971795e54f6dc35ae2ceff30bb4891edb64216498",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2424,7 +2445,7 @@
           "method": "fixed_days",
           "divisor": 26,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "cnel-167753-fiori-recisi",
@@ -2441,7 +2462,10 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T08:15:35+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
             "transformation": "Use the daily quota of actual monthly pay, including continuing remuneration; no disciplinary fine."
           },

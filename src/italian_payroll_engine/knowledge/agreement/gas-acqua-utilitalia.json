@@ -2401,7 +2401,7 @@
     "effective_from": "2022-10-01",
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
-    "source_hash": "ad7bd5720c063ad780a383b7b5a28ce23743af88997b135d4d3d2b945bc445cf",
+    "source_hash": "2c38eb5d04d1ac76e0bea7920e50e75de0f65c82a8ad129c631c7504f0b94179",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3170,7 +3170,7 @@
         {
           "method": "week_hours",
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-gas-acqua-2025-integrale",
@@ -3189,7 +3189,10 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:56:57+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
             }
           },
           "divisor": "167"
@@ -4076,6 +4079,27 @@
           "Overtime on a Sunday with the rest on another day keeps the weekday rate, 30% and 35% at night: art. 29 c. 2 makes it a working day.",
           "30%, 35%, 38% and 45% match the text; the source was a company summary."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+            "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292"
+          }
+        ],
+        "findings": [
+          "Art. 35: the hour is the month divided by 167; the day is that hour times the weekly hours over the weekly days."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

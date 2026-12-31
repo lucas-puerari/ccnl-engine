@@ -668,6 +668,28 @@
         "findings": [
           "The ordinary hours on the Sunday of who rests on another day were paid 50%, the rate of the festive work. Art. 27 says they are not festive work: no premium. The overtime of that Sunday was already paid as on a weekday."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]",
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          }
+        ],
+        "findings": [
+          "Art. 65: for the operai one hundred and seventy-fourth of the month for each hour not worked. Arts. 96 and 112 give intermedi and impiegati the same divisor; for them charging the hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6364,7 +6386,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "42a6141835bc6bb4a2da7b36596ae2a897a85e8cc690fb5d77e767ebd112a77c",
+    "source_hash": "722fd11725144d6657adcd197c5fe5126c3eaa53f107143008caa6ed3b503447",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6949,7 +6971,7 @@
           "method": "hours",
           "divisor": 174,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-legno-industria-2010-signed",
@@ -6966,7 +6988,10 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T08:15:35+00:00",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
             "transformation": "General hourly quota on monthly pay elements a), b) and c); Art. 96 gives intermedi the same divisor."
           }
@@ -7718,7 +7743,7 @@
             "method": "hours",
             "divisor": 174,
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "ccnl-legno-industria-2010-signed",
@@ -7735,7 +7760,10 @@
                 "method": "ai",
                 "model": "gpt-6.2-sol",
                 "extraction_timestamp": "2026-12-31T08:15:35+00:00",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
               },
               "transformation": "Express deduction for scheduled hours not worked or covered by paid time."
             }
