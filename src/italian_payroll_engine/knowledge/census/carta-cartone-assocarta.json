@@ -2474,11 +2474,13 @@
         "section": "Page 90"
       },
       "discriminant": "impiegati_net_topup",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Locate the signed Art. 91. Verify the insured clerical scope and use the net basis with overtime excluded, conditional on the INAIL temporary award. Do not infer an advance from the manual-worker clause."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_carta_injury_text.py::test_net_target_and_manual_advance[clerical]"
+      ],
+      "remediation": "Ordinary net target implemented on an assumed basis from the IPSOA reproduction. Signed full text NOT FOUND. Confirm insured clerical scope and any actual temporary award limits. No advance inferred."
     },
     {
       "id": "workplace_injury_operai_net_topup",
@@ -2489,11 +2491,13 @@
         "section": "Page 69"
       },
       "discriminant": "operai_net_topup",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.injury_rules_by_category.operaio",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Locate signed Art. 70(b). Verify a net target on 1/5 or 1/6 of the contractual week, excluding overtime, and employer advance against the delegated temporary INAIL award. Keep protected employment distinct from payment."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_carta_injury_text.py::test_net_target_and_manual_advance[manual]"
+      ],
+      "remediation": "Ordinary net target implemented on an assumed basis from the IPSOA reproduction. Signed full text NOT FOUND. Confirm the 5/6-day comparator and delegated temporary award and advance. Clinical retention is distinct."
     },
     {
       "id": "workplace_injury_quadri_insurance",
