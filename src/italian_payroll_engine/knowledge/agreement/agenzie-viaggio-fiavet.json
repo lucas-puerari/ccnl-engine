@@ -5284,7 +5284,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "354e0c152707f03441980f69520ffee64dfb8ba32399231bca53cb7b8b200290",
+    "source_hash": "bdb0369a261ceb294728035035fdce142109132575d991c86494779679297589",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -5310,7 +5310,7 @@
             "weekday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-fiavet-2019",
@@ -5326,8 +5326,11 @@
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2019-01-01"
+              "verification_status": "verified",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           }
         },
@@ -5349,7 +5352,7 @@
             "night"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-fiavet-2019",
@@ -5365,8 +5368,11 @@
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2019-01-01"
+              "verification_status": "verified",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           }
         },
@@ -5388,7 +5394,7 @@
             "holiday"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-fiavet-2019",
@@ -5404,13 +5410,16 @@
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-09-08T00:00:00",
-              "verification_status": "unverified",
-              "effective_from": "2019-01-01"
+              "verification_status": "verified",
+              "effective_from": "2019-01-01",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           }
         },
         {
-          "code": "PT_SUPPLEMENTARY",
+          "code": "OT_PT_SUPPLEMENTARY",
           "description": "Part-time supplementary hours",
           "kind": "percentage",
           "rate": {
@@ -5426,7 +5435,7 @@
             "supplementare"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
@@ -5444,14 +5453,17 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T02:50:34Z",
-              "verification_status": "unverified",
-              "effective_from": "2024-07-26"
+              "verification_status": "verified",
+              "effective_from": "2024-07-26",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           },
           "tfr": "excluded"
         },
         {
-          "code": "PT_ELASTIC_MOVED",
+          "code": "OT_PT_ELASTIC_MOVED",
           "description": "Part-time moved hours",
           "kind": "percentage",
           "rate": {
@@ -5467,7 +5479,7 @@
             "elastica_collocazione"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5485,14 +5497,17 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T02:50:34Z",
-              "verification_status": "unverified",
-              "effective_from": "2019-07-24"
+              "verification_status": "verified",
+              "effective_from": "2019-07-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           },
           "tfr": "excluded"
         },
         {
-          "code": "PT_ELASTIC_ADDED",
+          "code": "OT_PT_ELASTIC_ADDED",
           "description": "Part-time added hours",
           "kind": "percentage",
           "rate": {
@@ -5508,7 +5523,7 @@
             "elastica_aumento"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5526,14 +5541,17 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T02:50:34Z",
-              "verification_status": "unverified",
-              "effective_from": "2019-07-24"
+              "verification_status": "verified",
+              "effective_from": "2019-07-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           },
           "tfr": "excluded"
         },
         {
-          "code": "MULTIWEEK_PROGRAMME",
+          "code": "OT_MULTIWEEK_PROGRAMME",
           "description": "Hours inside an agreed multiweek programme",
           "kind": "percentage",
           "rate": {
@@ -5550,7 +5568,7 @@
             "plurisettimanale_sabato"
           ],
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5568,8 +5586,11 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T02:50:34Z",
-              "verification_status": "unverified",
-              "effective_from": "2019-07-24"
+              "verification_status": "verified",
+              "effective_from": "2019-07-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           }
         }
@@ -5616,7 +5637,7 @@
           },
           "hours_paid_apart": true,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5635,7 +5656,10 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T02:46:18Z",
               "effective_from": "2019-07-24",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           },
           "no_premium_days": [
@@ -5657,7 +5681,7 @@
           },
           "hours_paid_apart": false,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5676,7 +5700,10 @@
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T02:46:18Z",
               "effective_from": "2019-07-24",
-              "verification_status": "unverified"
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           },
           "base": "minimo_tabellare"
@@ -5747,12 +5774,12 @@
       "elastic_allowance": {
         "minimum_yearly": "120",
         "band_rates": {
-          "PT_ELASTIC_MOVED": "0",
-          "PT_ELASTIC_ADDED": "0.30"
+          "OT_PT_ELASTIC_MOVED": "0",
+          "OT_PT_ELASTIC_ADDED": "0.30"
         },
         "tfr_relevant": true,
         "provenance": {
-          "status": "derived",
+          "status": "verified",
           "location": {
             "source_document": {
               "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5770,8 +5797,11 @@
             "method": "ai",
             "model": "gpt-6.2-sol",
             "extraction_timestamp": "2026-12-31T02:50:34Z",
-            "verification_status": "unverified",
-            "effective_from": "2019-07-24"
+            "verification_status": "verified",
+            "effective_from": "2019-07-24",
+            "verified_by": "claude-opus-5-6",
+            "verified_at": "2026-12-31T03:32:01Z",
+            "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
           }
         }
       }
@@ -5780,7 +5810,7 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-fiavet-2019",
@@ -5791,15 +5821,18 @@
           },
           "section": "Artt. 145-146",
           "page": "56",
-          "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
+          "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei. Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite."
         },
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2019-01-01"
+          "verification_status": "verified",
+          "effective_from": "2019-01-01",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T03:32:01Z",
+          "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
         },
-        "note": "Art. 145 applies the divisor to unpaid absences. Art. 146 divides monthly pay by 172 for a 40-hour week or by 192 for a 45-hour week. The derived day rule is cited but will not auto-post."
+        "note": "Art. 145 applies the divisor to unpaid absences. Art. 146 divides monthly pay by 172 for a 40-hour week or by 192 for a 45-hour week."
       },
       "reasons": [
         {
@@ -5812,7 +5845,7 @@
           ],
           "longest_days": 15,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5830,8 +5863,11 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:24:52Z",
-              "verification_status": "unverified",
-              "effective_from": "2019-07-24"
+              "verification_status": "verified",
+              "effective_from": "2019-07-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           },
           "roles": [
@@ -5848,7 +5884,7 @@
           ],
           "longest_days": 5,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5866,8 +5902,11 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:24:52Z",
-              "verification_status": "unverified",
-              "effective_from": "2019-07-24"
+              "verification_status": "verified",
+              "effective_from": "2019-07-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           }
         },
@@ -5881,7 +5920,7 @@
           ],
           "longest_days": 8,
           "provenance": {
-            "status": "derived",
+            "status": "verified",
             "location": {
               "source_document": {
                 "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
@@ -5899,8 +5938,11 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T03:24:52Z",
-              "verification_status": "unverified",
-              "effective_from": "2019-07-24"
+              "verification_status": "verified",
+              "effective_from": "2019-07-24",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T03:32:01Z",
+              "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
             }
           }
         }
@@ -7278,6 +7320,37 @@
         "findings": [
           "Confirmed, arts. 161 c. 12, 143, 146 and 116: 16.00 for 14 payments, in the hour and in the 30%, 130.21 for ten hours; a superminimo of 100 is in both, 136.56.",
           "OPEN: the clause is silent on the part time and on the apprentices. The reader finds the 16.00 better grounded whole; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2."
+        ]
+      },
+      {
+        "id": "2026-12-31-ai-fiavet-hours-and-absences-reading",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Arts. 78, 81, 82, 110, 115, 116, 120-123, 128, 129, 145 and 146 of the text of 2019, and art. 78 of the renewal of 2024: hours, holidays, paid leave and the day withheld. Read whole, against the values another model entered.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.time_supplements.overtime_bands",
+          "work_rules.time_supplements.supplement_bands",
+          "work_rules.time_supplements.elastic_allowance"
+        ],
+        "outcome": "confirmed",
+        "sources": [
+          {
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          {
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+            "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+          }
+        ],
+        "findings": [
+          "Art. 145 c. 2 names the deduction for unpaid absences: one twenty-sixth of the month for each day.",
+          "The 30% of art. 78 c. 5 settles gratifiche, ferie and TFR at a flat rate and is the same in the renewal of 2024.",
+          "The renewal of 2024 leaves arts. 110, 115-123, 128, 129, 145 and 146 as they were.",
+          "DECLARED READING: art. 82 c. 1 keeps the elastic premiums out of every other institute; the annual allowance of c. 2 is not named there and stays in the TFR."
         ]
       }
     ]

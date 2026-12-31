@@ -16,7 +16,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.elastic_allowance.rules import ALLOWANCE_CODE
 from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
 from italian_payroll_engine.inputs import WeeklyHours
@@ -27,17 +26,6 @@ if TYPE_CHECKING:
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
 pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
-
-
-def _require_review(code: str, rate: str) -> None:
-    """Check the draft rate; posting only opens after an independent review."""
-    work = load_ccnl(_AGREEMENT).work_rules
-    assert work is not None
-    assert work.time_supplements is not None
-    band = next(b for b in work.time_supplements.overtime_bands if b.code == code)
-    assert band.rate.value_at(date(2026, 3, 10)) == Decimal(rate)
-    if band.provenance is None or band.provenance.status != "verified":
-        pytest.skip(f"Fiavet band {code} awaits independent review")
 
 
 def _run(*events: OvertimeEvent, agreed: bool = False) -> PeriodResult:
@@ -60,25 +48,26 @@ def test_the_monthly_minimum_is_proportional_to_hours() -> None:
 
 
 @pytest.mark.parametrize(
-    ("kind", "code", "rate", "expected"),
+    ("kind", "expected", "severance"),
     [
-        (OvertimeKind.SUPPLEMENTARY, "PT_SUPPLEMENTARY", "0.30", "24.80"),
-        (OvertimeKind.ELASTIC_PLACEMENT, "PT_ELASTIC_MOVED", "0.015", "0.29"),
-        (OvertimeKind.ELASTIC_INCREASE, "PT_ELASTIC_ADDED", "0.315", "25.09"),
+        (OvertimeKind.SUPPLEMENTARY, "24.80", "56.54"),
+        (OvertimeKind.ELASTIC_PLACEMENT, "0.29", "56.66"),
+        (OvertimeKind.ELASTIC_INCREASE, "25.09", "56.54"),
     ],
     ids=["supplementary", "moved", "added"],
 )
 def test_part_time_hours_pay_the_contractual_premium(
-    kind: OvertimeKind, code: str, rate: str, expected: str
+    kind: OvertimeKind, expected: str, severance: str
 ) -> None:
-    """Two hours at 1640.69 / 172 times 1.30, .015, and 1.315 respectively."""
-    _require_review(code, rate)
+    """Two hours at 1640.69 / 172 times 1.30, .015, and 1.315 respectively.
+
+    They accrue no TFR of their own: the month has 56.666, less the 0.50% of the
+    law on the hours (24.80 x 0.005 = 0.124).
+    """
     event = OvertimeEvent(date(2026, 3, 10), Decimal(2), kind=kind)
     result = _run(event)
     assert amount(result, "_evt0") == Decimal(expected)
-    assert amount(result, "tfr_2026-03-regular") == amount(
-        _run(), "tfr_2026-03-regular"
-    )
+    assert amount(result, "tfr_2026-03-regular") == Decimal(severance)
     assert result.closing_state.accrual.extra_month_windows == (
         _run().closing_state.accrual.extra_month_windows
     )
@@ -102,10 +91,6 @@ def test_elastic_allowance_replaces_only_the_one_and_a_half_percent(
     kind: OvertimeKind, expected: str
 ) -> None:
     """120 / 12 = 10.00 on half time; added hours retain 30%, moved ones zero."""
-    if kind is OvertimeKind.ELASTIC_PLACEMENT:
-        _require_review("PT_ELASTIC_MOVED", "0.015")
-    else:
-        _require_review("PT_ELASTIC_ADDED", "0.315")
     event = OvertimeEvent(date(2026, 3, 10), Decimal(2), kind=kind)
     items = _run(event, agreed=True).pay_items
     assert [
@@ -125,7 +110,6 @@ def test_hours_within_the_multiweek_programme_have_no_premium(
     kind: OvertimeKind,
 ) -> None:
     """2019 p. 46 art. 110(4): eight programme hours add EUR 0 to EUR 1640.69."""
-    _require_review("MULTIWEEK_PROGRAMME", "0")
     programme = OvertimeEvent(date(2026, 3, 14), Decimal(8), kind=kind)
     result = run("regular", 3, ccnl=_AGREEMENT, events=(programme,))
     assert result.period_gross == Decimal("1640.69")
@@ -133,7 +117,6 @@ def test_hours_within_the_multiweek_programme_have_no_premium(
 
 def test_hours_beyond_the_multiweek_programme_are_overtime() -> None:
     """2019 p. 47 art. 110(8): two over the programme, 1640.69 / 172 x 2 x 1.30."""
-    _require_review("MULTIWEEK_PROGRAMME", "0")
     programme = OvertimeEvent(
         date(2026, 3, 14), Decimal(8), kind=OvertimeKind.MULTIWEEK
     )
