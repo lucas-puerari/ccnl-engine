@@ -1149,11 +1149,13 @@
         "section": "Art. 49"
       },
       "discriminant": "guarantee",
-      "rule": "ccnl/concia-unic:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.piecework.guarantees",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/guarantee from Art. 49 and collect variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_concia_gaps_text.py::test_piecework_settling"
+      ],
+      "remediation": "Caller attests the 40-day window and quarter average; automate the tariff start and exclude non-qualifying hours when known."
     },
     {
       "id": "piecework_minimum_four_percent",
@@ -1164,11 +1166,13 @@
         "section": "Art. 48-49"
       },
       "discriminant": "minimum_four_percent",
-      "rule": "ccnl/concia-unic:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/minimum_four_percent from Art. 48-49 and collect variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_concia_gaps_text.py::test_piecework_floor"
+      ],
+      "remediation": "Verify the base minimum excludes IPO and EDR. Caller attests the qualifying hours and absence of worker fault; still need a separate tariff-dispute exemption fact."
     },
     {
       "id": "piecework_payouts",
@@ -1921,11 +1925,13 @@
         "section": "Art. 19"
       },
       "discriminant": "delegated",
-      "rule": "ccnl/concia-unic:union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement eligibility and calculation for union_dues/delegated from Art. 19; collect a variant-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_concia_gaps_text.py::test_delegated_dues"
+      ],
+      "remediation": "Value fixed allowances at the reference date as well as the minimum, then enable automatic amounts. Caller-supplied amount is exact; expiry and annual cancellation timing remain caller facts."
     },
     {
       "id": "union_leave_officeholder",
@@ -2210,7 +2216,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Protect injury-related contractual accrual until clinical recovery or stabilization; collect a test."
+      "remediation": "Distinguish clinical recovery or earlier stabilization from the separate 8/10/12-month accrual limits; retention adds no wage for a worker after the last pay band."
     },
     {
       "id": "workplace_injury_operai",
@@ -2221,11 +2227,13 @@
         "section": "Art. 60"
       },
       "discriminant": "operai",
-      "rule": "ccnl/concia-unic:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the precise clause, eligibility and payroll computation; collect variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_concia_gaps_text.py::test_injury_waiting_and_net_target"
+      ],
+      "remediation": "Verify same-wage Group 1 net equivalence for an operaio. Add an advance that ends at the seniority band full-pay boundary and reconciliation on denial; a EUR 60 INAIL indemnity then moves to payroll only in that first band."
     }
   ]
 }
