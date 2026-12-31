@@ -1,13 +1,19 @@
 """Hourly run facts and the provenance of category-dependent premiums."""
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
 from italian_payroll_engine.events import OvertimeEvent
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-from italian_payroll_engine.working_time.hourly.services import hourly_terms
+from italian_payroll_engine.working_time.hourly.services import (
+    _by_category,
+    hourly_terms,
+)
 from italian_payroll_engine.working_time.inputs import OvertimeKind
 from tests.mutation.italian_payroll_engine.working_time.category.builders import (
     SUNDAY,
@@ -31,6 +37,7 @@ def test_six_day_full_time_week_keeps_the_entire_hourly_contract() -> None:
         weekly_hours=WeeklyHours(_D(40)),
         full_time_weekly_hours=WeeklyHours(_D(40)),
         full_time_week_days=6,
+        category=WorkerCategory.IMPIEGATO,
         work_pattern=pattern,
     )
     assert ctx.contract.ccnl.ruleset is not None
@@ -38,7 +45,12 @@ def test_six_day_full_time_week_keeps_the_entire_hourly_contract() -> None:
         update={"id": "ccnl/contract", "version": "2026.1"}
     )
     ccnl = ctx.contract.ccnl.model_copy(update={"ruleset": identity})
-    ctx = replace(ctx, request=request, contract=replace(ctx.contract, ccnl=ccnl))
+    ctx = replace(
+        ctx,
+        request=request,
+        contract=replace(ctx.contract, ccnl=ccnl),
+        proration=replace(ctx.proration, schedule_covered=True),
+    )
 
     assert hourly_terms(ctx) == HourlyTerms(
         ccnl=ccnl,
@@ -47,6 +59,7 @@ def test_six_day_full_time_week_keeps_the_entire_hourly_contract() -> None:
         month_chain=ctx.regular_chain,
         level_code="4",
         roles=frozenset(),
+        category=WorkerCategory.IMPIEGATO,
         full_time_weekly_hours=_D(40),
         part_time=False,
         day_share=_D(1),
@@ -56,6 +69,7 @@ def test_six_day_full_time_week_keeps_the_entire_hourly_contract() -> None:
         version="2026.1",
         full_time_week_days=6,
         employed=(date(2026, 3, 1), date(2026, 3, 31)),
+        schedule_covered=True,
     )
 
 
@@ -67,14 +81,10 @@ def test_category_bands_retain_the_competence_year_and_unstated_roles() -> None:
     """
     event = OvertimeEvent(SUNDAY, _D(2), kind=OvertimeKind.REST_DAY)
     ctx = context(TERME, "3", event, roles=None)
-    terms = hourly_terms(ctx)
+    premiums = _by_category(ctx)
 
-    assert terms.ruleset == f"ccnl/{TERME}"
-    assert terms.version == "2024.1"
-    assert len(terms.by_category) == 2
-    for category, premium in zip(
-        ctx.contract.by_category, terms.by_category, strict=True
-    ):
+    assert len(premiums) == 2
+    for category, premium in zip(ctx.contract.by_category, premiums, strict=True):
         worker_category, ccnl = category
         assert premium.category == worker_category
         assert premium.ccnl.levels == ctx.contract.ccnl.levels

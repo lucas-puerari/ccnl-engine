@@ -6,12 +6,14 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 import pytest
 
 from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
 from italian_payroll_engine.balance.cash.models import TaxCashState
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import (
     EmployerActivity,
     EmployerProfile,
@@ -24,8 +26,23 @@ from italian_payroll_engine.event.facade import (
     NightShiftEvent,
     OvertimeEvent,
 )
+from italian_payroll_engine.event.handlers import (
+    EventEffect,
+    FringeThreshold,
+    _EventHandlerCtx,
+)
+from italian_payroll_engine.event.standard.handlers import (
+    _make_standard_event_intent,
+    _standard_event_item,
+)
 from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
-from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
+from italian_payroll_engine.pay_item.facade import (
+    CompetencePeriod,
+    NightHolidayShiftEarning,
+)
+from italian_payroll_engine.pay_item.policies import PolicyContext
+from italian_payroll_engine.pay_item.treatment.models import EventTreatment
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import (
     bundled_policies,
@@ -37,8 +54,18 @@ from italian_payroll_engine.reconciliation.decision.validators import (
 )
 from italian_payroll_engine.reconciliation.types import RunFacts
 from italian_payroll_engine.reconciliation.validators import reconcile
+from italian_payroll_engine.regime.eligibility.rules import RegimeFacts
 from italian_payroll_engine.regime.models import EmploymentSector
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.working_time import handlers
+from italian_payroll_engine.working_time.handlers import (
+    _handle_standard,
+    _hours_apart,
+    _pdr_ceiling_exceeded,
+    _tfr_delta,
+)
+from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.results import WorkResolution
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
@@ -323,3 +350,149 @@ def test_the_tfr_goes_on_in_a_suspension_the_ccnl_counts_for_it() -> None:
 
     assert tfr("suspension_after_leave") == Decimal("111.84")
     assert tfr("leave_after_comporto") == Decimal(0)
+
+
+def _ctx() -> _EventHandlerCtx:
+    day = date(_YEAR, 3, 10)
+    return _EventHandlerCtx(
+        evt_id="sample",
+        cp=CompetencePeriod(year=_YEAR, month=3),
+        payment_date=day,
+        resolver=bundled_policies(),
+        context=PolicyContext(year=_YEAR, as_of=day),
+        fringe_threshold=FringeThreshold(
+            Decimal(1000), False, Decimal(2000), _YEAR, "sample", "2"
+        ),
+        cumulative_fringe=Decimal(0),
+        cumulative_taxed=Decimal(0),
+    )
+
+
+@pytest.mark.parametrize("mode", ["absence", "support"])
+def test_handle_standard_keeps_adjustments(
+    mode: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Keep the 7 TFR-only loss and the limitation; a 50 award can be INPS-free."""
+    ctx = _ctx()
+    if mode == "support":
+        result = _handle_standard(
+            BonusEvent(
+                ctx.payment_date,
+                Decimal(50),
+                kind="bilateral_income_support",
+                support_contributions_due=False,
+            ),
+            ctx,
+        )
+        assert (result.inps_delta, result.irpef_delta, result.tfr_delta) == (
+            Decimal(0),
+            Decimal(50),
+            Decimal(0),
+        )
+        assert [item.amount for item in result.items] == [Decimal(50)]
+        return
+    event = AbsenceEvent(ctx.payment_date, Decimal(2))
+    priced = replace(event, hourly_rate=Decimal(10))
+    resolve = Mock(return_value=WorkResolution(priced, limitations=("sample_limit",)))
+    monkeypatch.setattr(handlers, "resolve_worked_event", resolve)
+    lost = Mock(return_value=Decimal(7))
+    monkeypatch.setattr(handlers, "tfr_only_deducted", lost)
+    result = _handle_standard(event, ctx)
+    lost.assert_called_once_with(event, priced, ctx.hourly)
+    assert (result.inps_delta, result.tfr_only_lost, result.limitations) == (
+        Decimal(-20),
+        Decimal(7),
+        ("sample_limit",),
+    )
+    assert [item.amount for item in result.items] == [Decimal(20)]
+
+
+@pytest.mark.parametrize("mode", ["holiday", "zero", "bonus"])
+def test_hours_apart_posts_ordinary_pay(
+    mode: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The 40 is separate from the 12 premium, with ordinary withholding."""
+    ctx = _ctx()
+    event = HolidayWorkEvent(ctx.payment_date, supplement_amount=Decimal(12))
+    treatment = EventTreatment(inps=True, tfr=False, irpef=True)
+    target = _bonus("bonus") if mode == "bonus" else event
+    make_item = Mock(wraps=_standard_event_item)
+    make_intent = Mock(wraps=_make_standard_event_intent)
+    monkeypatch.setattr(handlers, "_standard_event_item", make_item)
+    monkeypatch.setattr(handlers, "_make_standard_event_intent", make_intent)
+    effect = _hours_apart(target, Decimal(0 if mode == "zero" else 40), ctx, treatment)
+    if mode != "holiday":
+        assert effect == EventEffect()
+        make_item.assert_not_called()
+        make_intent.assert_not_called()
+        return
+    assert isinstance(make_item.call_args.args[0], HolidayWorkEvent)
+    assert make_item.call_args.args[0].event_date == event.event_date
+    assert make_intent.call_args.args[0] == make_item.call_args.args[0]
+    (item,) = effect.items
+    assert item == NightHolidayShiftEarning(
+        item_id="sample_hours",
+        competence_period=ctx.cp,
+        payment_date=ctx.payment_date,
+        quantity=Decimal(1),
+        amount=Decimal(40),
+    )
+    assert effect.intents == [
+        PostingIntent(
+            entry_id="cash_sample_hours",
+            source_item_id="sample_hours",
+            pay_item_kind="night_holiday_shift_earning",
+            account=AccountKind.CASH_EARNINGS,
+            amount=Decimal(40),
+            policy_decision_id="it/earning/supplement",
+        )
+    ]
+    assert (effect.inps_delta, effect.irpef_delta, effect.substitute_delta) == (
+        Decimal(40),
+        Decimal(40),
+        Decimal(0),
+    )
+
+
+@pytest.mark.parametrize("tfs", [False, True])
+def test_tfr_delta_uses_bonus_terms_only_for_tfr(tfs: bool) -> None:
+    """The CCNL includes the whole 75, not just the 3 from pay-item policy."""
+    hourly = HourlyTerms(ccnl=load_ccnl("logistica-trasporto-confetra"), tfs=tfs)
+    ctx = replace(_ctx(), hourly=hourly)
+    amount, notices = _tfr_delta(_bonus("productivity_bonus", "75"), Decimal(3), ctx)
+    assert amount == Decimal(3 if tfs else 75)
+    assert [notice.code for notice in notices] == (
+        [] if tfs else ["second_level_bonus_tfr_unstated"]
+    )
+
+
+@pytest.mark.parametrize(
+    ("kind", "substitute", "income", "ceiling", "expected"),
+    [
+        ("productivity_bonus", True, 80_000, 80_000, False),
+        ("productivity_bonus", True, 80_001, 80_000, True),
+        ("productivity_bonus", True, None, 80_000, True),
+        ("productivity_bonus", False, None, 80_000, False),
+        ("contract_renewal", True, None, 80_000, False),
+        ("productivity_bonus", True, None, None, False),
+    ],
+)
+def test_pdr_ceiling_only_applies_to_substitute_pdr(
+    kind: str,
+    substitute: bool,
+    income: int | None,
+    ceiling: int | None,
+    expected: bool,
+) -> None:
+    """The boundary is inclusive and unknown income fails closed only for PdR."""
+    ctx = replace(
+        _ctx(),
+        pdr_income_ceiling=None if ceiling is None else Decimal(ceiling),
+        worker_facts=RegimeFacts(
+            prior_income=None if income is None else Decimal(income)
+        ),
+    )
+    treatment = EventTreatment(
+        inps=True, tfr=False, irpef=not substitute, substitute=substitute
+    )
+    assert _pdr_ceiling_exceeded(_bonus(kind), treatment, ctx) is expected

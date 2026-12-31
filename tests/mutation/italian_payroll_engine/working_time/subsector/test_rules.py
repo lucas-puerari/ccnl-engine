@@ -12,7 +12,11 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.category_months.rules import subsector_months
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.working_time.subsector.models import SubsectorRules
 from italian_payroll_engine.working_time.subsector.rules import (
+    _with_levels,
+    _with_sector_rules,
+    _work_subsectors,
     subsectors_of,
     with_subsector,
 )
@@ -240,3 +244,128 @@ def test_an_unknown_subsector_is_an_employer_fact() -> None:
 
     assert exc.value.field == "EmployerProfile.subsector"
     assert exc.value.feature == "employer_facts"
+
+
+@pytest.mark.parametrize("mode", ["no_supplements", "no_lower", "lower"])
+def test_work_subsectors_reads_the_lower_role_week(mode: str) -> None:
+    """The lower-week clause can name the only work sub-sector."""
+    work = load_ccnl("chimica-affini-pmi-unionchimica").work_rules
+    assert work is not None
+    supplements = work.time_supplements
+    assert supplements is not None
+    week = supplements.role_week
+    assert week is not None
+    work = type(work)(
+        time_supplements=None
+        if mode == "no_supplements"
+        else supplements.model_copy(
+            update={
+                "overtime_bands": (),
+                "supplement_bands": (),
+                "role_week": week
+                if mode == "lower"
+                else week.model_copy(update={"lower": None}),
+            },
+        )
+    )
+    assert _work_subsectors(work) == ({"concia"} if mode == "lower" else set())
+
+
+@pytest.mark.parametrize("key", [None, "", "craft"])
+def test_sector_rules_select_overrides_and_keep_identity_without_them(
+    key: str | None,
+) -> None:
+    """Use named or default overrides and keep identity when none matches."""
+    work = _ART.work_rules
+    assert work is not None
+    default = key is not None and not key
+    own = _ART.parameters.seniority_increments_by_subsector["chimica"]
+    months = _ART.parameters.additional_months.model_copy(
+        update={
+            "periods": (
+                _ART.parameters.additional_months.periods[-1].model_copy(
+                    update={"value": Decimal(14)}
+                ),
+            )
+        }
+    )
+    ccnl = _ART.model_copy(
+        update={
+            "apprenticeship": (),
+            "parameters": _ART.parameters.model_copy(
+                update={
+                    "seniority_increments_by_subsector": {key: own}
+                    if key is not None
+                    else {},
+                }
+            ),
+            "work_rules": work.model_copy(
+                update={
+                    "subsector_rules": {
+                        "": SubsectorRules(additional_months=months),
+                    }
+                    if default
+                    else {}
+                }
+            ),
+        }
+    )
+    found = _with_sector_rules(ccnl, key or None, None)
+    if key is None:
+        assert found is ccnl
+    else:
+        assert found.parameters.seniority_increments.amount_by_level["6"].value_at(
+            date(2026, 3, 10)
+        ) == Decimal("17.04")
+        if default:
+            assert found.parameters.additional_months.periods[-1].value == Decimal(14)
+
+
+def test_subsectors_of_includes_metadata_without_work_rules() -> None:
+    """The main code and the codes set apart exist even without pricing rules."""
+    ccnl = load_ccnl("chimica-affini-pmi-unionchimica").model_copy(
+        update={"work_rules": None}
+    )
+    assert subsectors_of(ccnl) == {"chimica", "concia"}
+
+
+@pytest.mark.parametrize("work_rules", [False, True])
+def test_with_subsector_keeps_ccnl_without_time_supplements(work_rules: bool) -> None:
+    """Both absent work rules and an empty work section are no-ops."""
+    work = _ART.work_rules
+    assert work is not None
+    ccnl = _ART.model_copy(
+        update={
+            "work_rules": type(work)() if work_rules else None,
+            "apprenticeship": (),
+            "levels": (_ART.level_by_code("4"),),
+        }
+    )
+    found, unknown = with_subsector(ccnl, None, None)
+    assert found is ccnl
+    assert unknown is False
+
+
+@pytest.mark.parametrize(("sector", "amount"), [(None, "2000"), ("craft", "2200")])
+def test_with_levels_preserves_default_and_selects_sector_table(
+    sector: str | None, amount: str
+) -> None:
+    """Select the 2200 table only for craft, otherwise keep the 2000 table."""
+    level = _ART.level_by_code("4")
+    period = level.base_salary.periods[-1]
+    plain = level.base_salary.model_copy(
+        update={"periods": (period.model_copy(update={"value": Decimal(2000)}),)}
+    )
+    craft = plain.model_copy(
+        update={"periods": (period.model_copy(update={"value": Decimal(2200)}),)}
+    )
+    level = level.model_copy(
+        update={"base_salary": plain, "base_salary_by_subsector": {"craft": craft}}
+    )
+    ccnl = _ART.model_copy(update={"levels": (level,)})
+    result = _with_levels(ccnl, sector)
+    assert result.level_by_code("4").base_salary.value_at(period.valid_from) == Decimal(
+        amount
+    )
+    if sector is None:
+        assert result is ccnl

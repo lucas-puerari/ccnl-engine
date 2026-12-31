@@ -10,10 +10,14 @@ import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.inputs import WeeklyHours
 from italian_payroll_engine.working_time.models import TimeSupplements
 from italian_payroll_engine.working_time.week.divisor.rules import WeekDivisor
-from italian_payroll_engine.working_time.week.rules import with_week_divisor
+from italian_payroll_engine.working_time.week.rules import (
+    with_level_divisor,
+    with_week_divisor,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -192,7 +196,65 @@ def test_a_pay_share_scales_the_hourly_base_of_every_level() -> None:
 def test_a_week_without_a_pay_share_keeps_the_levels() -> None:
     """Commercio at 45 hours: divisor 195, the same levels."""
     ccnl = _ccnl()
-    assert with_week_divisor(ccnl, WeeklyHours(Decimal(45))).levels == ccnl.levels
+    work = ccnl.work_rules
+    assert work is not None
+    supplements = work.time_supplements
+    assert supplements is not None
+    base = supplements.overtime_bands[0]
+    alternative = base.model_copy(update={"code": "long_week_test"})
+    own = supplements.model_copy(update={"long_week_overtime_bands": (alternative,)})
+    ccnl = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"time_supplements": own})}
+    )
+    found = with_week_divisor(ccnl, WeeklyHours(Decimal(45)))
+    assert found.levels == ccnl.levels
+    assert found.work_rules is not None
+    assert found.work_rules.time_supplements is not None
+    assert (
+        found.work_rules.time_supplements.overtime_bands == supplements.overtime_bands
+    )
+
+
+@pytest.mark.parametrize("has_leave", [False, True])
+def test_direct_proportion_reaches_permits(has_leave: bool) -> None:
+    """The 48-hour week takes 207.6 and multiplies 104 and 124 hours by 1.2."""
+    ccnl = load_ccnl("metalmeccanico-federmeccanica")
+    rules = ccnl.work_rules
+    assert rules is not None
+    if not has_leave:
+        ccnl = ccnl.model_copy(
+            update={"work_rules": rules.model_copy(update={"leave_rules": None})}
+        )
+    found = with_week_divisor(ccnl, WeeklyHours(Decimal(48)))
+    assert found.parameters.hourly_divisor.value_at(_DAY) == Decimal("207.6")
+    assert found.work_rules is not None
+    leave = found.work_rules.leave_rules
+    if has_leave:
+        assert leave is not None
+        (permit,) = leave.permits
+        assert [rule.hours for rule in permit.annual_hours] == [
+            Decimal("124.8"),
+            Decimal("148.8"),
+        ]
+    else:
+        assert leave is None
+
+
+@pytest.mark.parametrize(
+    ("stated", "expected"), [(None, 170), (WorkerCategory.OPERAIO, 173)]
+)
+def test_level_category_is_a_divisor_fallback(
+    stated: WorkerCategory | None, expected: int
+) -> None:
+    """The inferred category gives 170 unless the worker states another category."""
+    ccnl = load_ccnl("grafica-editoria-aieg")
+    level = ccnl.level_by_code("D2").model_copy(
+        update={"category": WorkerCategory.IMPIEGATO}
+    )
+    found = with_level_divisor(
+        ccnl.model_copy(update={"levels": (level,)}), "D2", stated
+    )
+    assert found.parameters.hourly_divisor.value_at(_DAY) == Decimal(expected)
 
 
 @pytest.mark.parametrize("share", [Decimal(1), Decimal("2.01")])

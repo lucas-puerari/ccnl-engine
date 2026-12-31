@@ -123,9 +123,16 @@ def test_individual_elements_need_the_ccnl_rule() -> None:
     rules = _COMMERCIO.work_rules.model_copy(update={"time_supplements": stripped})  # type: ignore[union-attr]
     ccnl = _COMMERCIO.model_copy(update={"work_rules": rules})
 
-    message = _reject(_terms(ccnl=ccnl, chain=_with_superminimo()))
-
-    assert "individual elements of the worker" in message
+    terms = _terms(ccnl=ccnl, chain=_with_superminimo())
+    with pytest.raises(MissingRuleError) as raised:
+        terms.base(_DAY, "OvertimeEvent.hourly_rate", "overtime")
+    error = raised.value
+    assert (error.as_of, error.feature, error.remediation) == (
+        _DAY,
+        "overtime",
+        "Pass OvertimeEvent.hourly_rate: the engine does not derive it here.",
+    )
+    assert "individual elements of the worker" in error.detail
 
 
 @pytest.mark.parametrize(
@@ -196,6 +203,61 @@ def test_a_band_on_the_paga_base_leaves_the_superminimo_out(
     base = terms.base(_DAY, "HolidayWorkEvent.hours", "holiday_work", method)
 
     assert (base.monthly, base.individual) == (Decimal(monthly), state)
+
+
+@pytest.mark.parametrize("overtime", [False, True])
+def test_level_method_and_overtime_rateo(overtime: bool) -> None:
+    """The level keeps 1500 alone; only overtime adds 1500 / 12 = 125."""
+    work = _COMMERCIO.work_rules
+    assert work is not None
+    assert work.time_supplements is not None
+    supplements = work.time_supplements.model_copy(
+        update={"hourly_base_yearly_payments": 13}
+    )
+    level = _COMMERCIO.level_by_code("4").model_copy(
+        update={
+            "hourly_base_method": HourlyBaseMethod.MINIMO_TABELLARE,
+            "hourly_base_provenance": supplements.hourly_base_provenance,
+            "hourly_divisor": TimeSeries(
+                periods=(
+                    ValidityPeriod(
+                        valid_from=_DAY,
+                        valid_until=None,
+                        value=Decimal(150),
+                    ),
+                )
+            ),
+        }
+    )
+    ccnl = _COMMERCIO.model_copy(
+        update={
+            "work_rules": work.model_copy(update={"time_supplements": supplements}),
+            "levels": (level,),
+        }
+    )
+    terms = _terms(ccnl=ccnl, level_code="4", full_time_weekly_hours=Decimal(45))
+    base = terms.base(_DAY, "OvertimeEvent.hourly_rate", "overtime", overtime=overtime)
+    expected = Decimal(1625 if overtime else 1500)
+    assert (base.monthly, base.divisor, base.rate, base.method) == (
+        expected,
+        Decimal(150),
+        expected / Decimal(150),
+        HourlyBaseMethod.MINIMO_TABELLARE,
+    )
+    assert dict(base.components).get("rateo") == (Decimal(125) if overtime else None)
+
+
+def test_parts_rejects_missing_chain_with_a_verified_contract() -> None:
+    """A verified divisor is not enough without the month's pay chain."""
+    assert _terms(chain=None)._parts(_DAY) == (
+        "the CCNL (ccnl/commercio-confcommercio) has no verified hourly base"
+    )
+    assert _terms()._parts(_DAY) == (
+        _COMMERCIO,
+        _CHAIN,
+        _terms().supplements,
+        Decimal(168),
+    )
 
 
 def test_gross_incl_allowances_leaves_the_excluded_allowances_out() -> None:

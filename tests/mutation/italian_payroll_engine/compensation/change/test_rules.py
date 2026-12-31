@@ -14,6 +14,8 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.change.rules import (
     MonthSegment,
     _by_the_hour,
+    _method,
+    _shared,
     blended,
     blended_segments,
     month_change,
@@ -111,11 +113,11 @@ def test_a_part_that_waits_for_the_category_marks_the_month(
 def test_an_amount_equal_on_both_levels_is_not_split() -> None:
     """Half a month each: 0.01 apart is 0.005 + 0.005, rounded 0.01 + 0.01."""
     half = Decimal("0.5")
-    chain = blended(
-        _chain("0.01", E="0.01", ONE="0.01"), _chain("0.01", E="0.01", ONE="0.03"), half
-    )
+    before = replace(_chain("0.01", E="0.01", ONE="0.01"), seniority=Decimal("0.01"))
+    after = replace(_chain("0.01", E="0.01", ONE="0.03"), seniority=Decimal("0.01"))
+    chain = blended(before, after, half)
 
-    assert chain.base == Decimal("0.01")
+    assert (chain.base, chain.seniority) == (Decimal("0.01"), Decimal("0.01"))
     assert {a.code: v for a, v in chain.allowances} == {
         "E": Decimal("0.01"),
         "ONE": Decimal("0.01") + Decimal("0.02"),
@@ -137,6 +139,15 @@ def test_the_stretches_keep_an_amount_equal_on_every_one() -> None:
         "E": Decimal("31.00"),
         "PART": Decimal("8.45") + Decimal("9.86"),
     }
+    equal = blended_segments(tuple(zip((chains[0],) * 3, shares, strict=True)))
+    assert equal.base == Decimal(31)
+
+
+def test_shared_returns_a_decimal_for_an_empty_component() -> None:
+    """The empty component remains an amount of zero euros."""
+    amount = _shared([], 2)
+    assert isinstance(amount, Decimal)
+    assert amount == Decimal(0)
 
 
 @pytest.mark.parametrize(
@@ -390,3 +401,61 @@ def test_the_stretches_are_counted_without_the_rest_day_of_the_worker(
     )
 
     assert shares == tuple(Decimal(n) / Decimal(sum(days)) for n in days)
+
+
+@pytest.mark.parametrize("segments", [False, True])
+def test_no_payable_day_rejects_the_stretch_or_promotion(segments: bool) -> None:
+    """The single employed day is the weekly rest, so there is no split basis."""
+    day = date(2026, 10, 17)
+    ccnl = load_ccnl("commercio-confcommercio")
+    request = _october(
+        employment_period=EmploymentPeriod(day, day),
+        seniority=SeniorityFact(
+            1,
+            date(2026, 10, 1),
+            SenioritySource.PAYSLIP,
+            promotion=SeniorityPromotion(day, "5"),
+        ),
+        month_segments=(MonthSegment(day, "4"),) if segments else (),
+    )
+    with pytest.raises(InvalidInputError) as raised:
+        _ = (
+            segment_shares(request, ccnl)
+            if segments
+            else month_change(request, ccnl, RunKind.REGULAR)
+        )
+    error = raised.value
+    assert (error.field, error.feature) == (
+        "CompetenceYearPlan.employment_changes"
+        if segments
+        else "SeniorityFact.promotion",
+        "employment_change",
+    )
+    assert str(error).endswith(": the employment covers no payable day of the month")
+
+
+@pytest.mark.parametrize("has_work_rules", [False, True])
+def test_method_rejects_missing_quota_on_the_callers_field(
+    has_work_rules: bool,
+) -> None:
+    """Both missing work rules and missing absence quota name the terms plan."""
+    ccnl = load_ccnl("commercio-confcommercio")
+    rules = ccnl.work_rules
+    assert rules is not None
+    if has_work_rules:
+        rules = rules.model_copy(update={"absence_rules": None})
+    ccnl = ccnl.model_copy(update={"work_rules": rules if has_work_rules else None})
+    with pytest.raises(InvalidInputError) as raised:
+        _method(
+            ccnl,
+            _october(),
+            ("4", "5"),
+            ("a change of terms", "CompetenceYearPlan.employment_changes"),
+        )
+    assert (raised.value.field, raised.value.feature) == (
+        "CompetenceYearPlan.employment_changes",
+        "employment_change",
+    )
+    assert str(raised.value).endswith(
+        "the CCNL sets no daily quota whose payable days split the month"
+    )

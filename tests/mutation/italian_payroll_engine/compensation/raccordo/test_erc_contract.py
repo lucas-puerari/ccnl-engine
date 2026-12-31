@@ -11,10 +11,12 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 import pytest
 
 from italian_payroll_engine import Employment, PayrollRun, PeriodInput
+from italian_payroll_engine.compensation.raccordo import services
 from italian_payroll_engine.compensation.raccordo.services import (
     ERC_UNKNOWN,
     erc_decisions,
@@ -26,6 +28,7 @@ from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
+from italian_payroll_engine.decision.rules import _ccnl_rule
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
@@ -38,6 +41,7 @@ from italian_payroll_engine.pay_item.facade import (
     CompetencePeriod,
     RaccordoElementEarning,
 )
+from italian_payroll_engine.pay_item.treatment.models import EventTreatment
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
@@ -177,7 +181,9 @@ def test_no_thirteenth_means_no_erc_even_if_the_snapshot_is_stated() -> None:
     assert erc_rules(ctx) == ()
 
 
-def test_erc_rule_without_ruleset_uses_the_competence_year() -> None:
+def test_erc_rule_without_ruleset_uses_the_competence_year(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """2021 renewal: six twelfths of EUR 412.50 in 2026 cites the 2026 rule."""
     ctx = context_for(PayrollRun.thirteenth(2026, 12))
     ctx = replace(
@@ -191,10 +197,37 @@ def test_erc_rule_without_ruleset_uses_the_competence_year() -> None:
     assert decision.rule == "ccnl/grafica-editoria-aieg:raccordo_element"
     assert decision.rule_version == "2026"
     assert decision.amount == Decimal("206.25")
+    rule_id = Mock(wraps=_ccnl_rule)
+    monkeypatch.setattr(services, "_ccnl_rule", rule_id)
     (rule,) = erc_rules(ctx)
+    rule_id.assert_called_once_with(ctx.contract.ccnl, 2026)
     clause = ctx.contract.ccnl.parameters.raccordo_element
     assert clause is not None
     assert rule == ("ccnl/grafica-editoria-aieg:raccordo_element", clause.provenance)
+
+
+def test_erc_settlement_routes_each_basis_independently(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Six twelfths of 412.50 stays cash even with only the TFR axis enabled."""
+    ctx = context_for(PayrollRun.thirteenth(2026, 12))
+    monkeypatch.setattr(
+        services,
+        "_treatment_from_resolution",
+        Mock(
+            return_value=EventTreatment(inps=False, tfr=True, irpef=False),
+        ),
+    )
+    settlement = erc_settlement(ctx)
+    assert (settlement.inps_base, settlement.tfr_base, settlement.irpef_base) == (
+        Decimal(0),
+        Decimal("206.25"),
+        Decimal(0),
+    )
+    (item,) = settlement.items
+    (entry,) = settlement.entries
+    assert item.amount == entry.amount == Decimal("206.25")
+    assert entry.policy_decision_id == "it/earning/raccordo_element"
 
 
 def test_hired_after_snapshot_has_zero_erc_without_missing_fact() -> None:

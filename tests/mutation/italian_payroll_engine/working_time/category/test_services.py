@@ -34,6 +34,9 @@ from italian_payroll_engine.working_time.category import services
 from italian_payroll_engine.working_time.category.models import CategoryPremiums
 from italian_payroll_engine.working_time.category.services import (
     PREMIUM_CATEGORY_UNKNOWN,
+    _by_category,
+    _hour_multiplier,
+    _resolved,
     premium_terms,
     resolve_worked_event,
 )
@@ -45,6 +48,7 @@ from italian_payroll_engine.working_time.inputs import (
 )
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.results import WorkResolution
+from italian_payroll_engine.working_time.tfr.rules import TfrShare
 from tests.knowledge.italian_payroll_engine.employment.builders import march_run
 from tests.mutation.italian_payroll_engine.working_time.category.builders import (
     LATERIZI,
@@ -171,12 +175,22 @@ def test_only_what_every_category_carries_is_kept(
             replace(event, supplement_amount=amount),
             issues=(note,) if has else (),
             limitations=("a limit",) if has else (),
+            apart=_D(10 if amount == 1 else 12),
         )
 
     monkeypatch.setattr(services, "resolve_work_event", priced)
     hourly = hourly_terms(context(TERME, "4", _NIGHT))
-
-    found = resolve_worked_event(_NIGHT, CCNLOvertimeBands(), hourly)
+    assert hourly.ccnl is not None
+    work = hourly.ccnl.work_rules
+    assert work is not None
+    ccnl = hourly.ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"supplement_tfr": None})}
+    )
+    found = _resolved(_NIGHT, CCNLOvertimeBands(), replace(hourly, ccnl=ccnl))
+    assert found.apart == _D(10)
+    assert found.tfr == TfrShare(not_read=_D(10))
+    (decision,) = found.decisions
+    assert decision.amount == _D(10)
 
     kept = ["note"] if both else []
     assert [i.code for i in found.issues] == [*kept, _CODE]
@@ -331,9 +345,11 @@ def test_the_terms_are_those_of_the_run_without_a_question() -> None:
     assert premium_terms(_STATED, bands, hourly) is None
 
 
-def test_the_terms_of_a_category_replace_those_of_the_run() -> None:
-    """Alike for both: the bands of the first, with the rest of the run's."""
+@pytest.mark.parametrize("count", [1, 2])
+def test_the_terms_of_a_category_replace_those_of_the_run(count: int) -> None:
+    """Use the first of the equally paid categories and keep other run terms."""
     bands, hourly = _open("0.1", "0.1")
+    hourly = replace(hourly, by_category=hourly.by_category[:count])
 
     found = premium_terms(_STATED, bands, hourly)
 
@@ -341,3 +357,50 @@ def test_the_terms_of_a_category_replace_those_of_the_run() -> None:
     assert found[0].bands == hourly.by_category[0].overtime
     assert found[0].bank_share == bands.bank_share
     assert (found[1].by_category, found[1].level_code) == ((), "1")
+
+
+def test_category_terms_replace_unstated_roles() -> None:
+    """The category supplies its own unresolved role kinds, not the run's."""
+    bands, hourly = _open("0.1", "0.2")
+    first = replace(hourly.by_category[0], unstated_role_kinds=frozenset({"weekday"}))
+    bands = replace(bands, unstated_role_kinds=frozenset({"night"}))
+    ((selected, terms),) = _by_category(bands, replace(hourly, by_category=(first,)))
+    assert selected == replace(
+        bands, bands=first.overtime, unstated_role_kinds=frozenset({"weekday"})
+    )
+    assert terms == replace(hourly, ccnl=first.ccnl, by_category=())
+
+
+def test_resolved_clears_run_bands_before_pricing_ordinary_hours() -> None:
+    """The two hours alone are 20; a run fallback must not add a band warning."""
+    bands, hourly = _open("0.1", "0.2")
+    resolved = _resolved(
+        _STATED, replace(bands, bands=hourly.by_category[0].overtime), hourly
+    )
+    assert resolved.event == replace(_STATED, multiplier=_D(1))
+    assert [issue.code for issue in resolved.issues] == [_CODE]
+    (decision,) = resolved.decisions
+    assert decision.amount == _D(20)
+
+
+@pytest.mark.parametrize(
+    ("banked", "first", "expected"),
+    [
+        (False, None, 0),
+        (False, "0.99", 0),
+        (False, "1", 1),
+        (True, "0.99", 1),
+    ],
+)
+def test_hour_multiplier_respects_the_lowest_resolved_multiplier(
+    banked: bool,
+    first: str | None,
+    expected: int,
+) -> None:
+    """Only a whole hour or a banking election admits the base multiplier."""
+    event = replace(_STATED, banked=banked)
+    priced = [
+        WorkResolution(replace(event, multiplier=None if first is None else _D(first))),
+        WorkResolution(replace(event, multiplier=_D("1.10"))),
+    ]
+    assert _hour_multiplier(event, priced) == _D(expected)

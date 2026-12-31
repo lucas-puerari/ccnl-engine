@@ -1,5 +1,7 @@
 """Direct checks of yearly overtime bank-tier boundaries."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -66,11 +68,32 @@ def test_bank_tier_rejections(
     assert caught.value.feature == "overtime"
 
 
-def test_exact_tier_edges_do_not_cross() -> None:
-    """Landing exactly on either threshold is not a crossing."""
-    bands = CCNLOvertimeBands(flex_hours=Decimal(10), cash_after_hours=Decimal(20))
-    for before, hours in ((Decimal(9), Decimal(1)), (Decimal(19), Decimal(1))):
-        event = OvertimeEvent(
-            date(2026, 3, 10), hours, banked=True, annual_overtime_hours_before=before
-        )
-        _check_overtime_bank_tier(event, bands)
+@pytest.mark.parametrize(
+    ("before", "banked", "flex", "cash"),
+    [
+        (9, True, 10, 20),
+        (10, False, 10, 20),
+        (19, True, 10, 20),
+        (29, False, 10, 20),
+        (99, False, None, 20),
+        (99, False, 10, None),
+    ],
+)
+def test_exact_tier_edges_do_not_cross(
+    before: int,
+    banked: bool,
+    flex: int | None,
+    cash: int | None,
+) -> None:
+    """Reach or start at thresholds, reach the ceiling, and allow partial terms."""
+    bands = CCNLOvertimeBands(
+        flex_hours=None if flex is None else Decimal(flex),
+        cash_after_hours=None if cash is None else Decimal(cash),
+    )
+    event = OvertimeEvent(
+        date(2026, 3, 10),
+        Decimal(1),
+        banked=banked,
+        annual_overtime_hours_before=Decimal(before),
+    )
+    _check_overtime_bank_tier(event, bands)

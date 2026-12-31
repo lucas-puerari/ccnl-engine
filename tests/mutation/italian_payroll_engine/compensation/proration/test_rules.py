@@ -107,8 +107,10 @@ def test_hourly_quota_reads_the_hourly_divisor() -> None:
     )
 
     assert proration is not None
+    assert (proration.first, proration.last) == (date(2026, 4, 16), date(2026, 4, 30))
     assert proration.units == Decimal("83.6")
     assert proration.divisor == Decimal(165)
+    assert proration.least == Decimal(0)
 
 
 @pytest.mark.parametrize(
