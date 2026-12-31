@@ -2312,7 +2312,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-assiv-sf",
       "ruleset_version": "2026.2",
-      "source_hash": "6d7f083a23dc0e6ece3b6ca2c99d1c6c82918f25fb552813f3ebdc235757f766",
+      "source_hash": "38d19eb9b323775a96c46efc18d07af01b2dfb7eb385deb12339f03cf02f7abe",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-assiv-sf.json.gz"
@@ -2346,7 +2346,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-federdat-gpg",
       "ruleset_version": "2026.2",
-      "source_hash": "ab8406087199017f596985d96713421ac0b17355ec6e51df6e100dec9fc4b69e",
+      "source_hash": "dd5d0428e4ddbc436c1476313282d0f46cccff14b60f44fbd07afba1322add73",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-federdat-gpg.json.gz"
@@ -2363,7 +2363,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/vigilanza-privata-federdat-sf",
       "ruleset_version": "2026.1",
-      "source_hash": "b39c299a7398c346a23f94cb53ecd49213b2f981bfeff2ed0cf7bba46c95b4e6",
+      "source_hash": "9e6462c0b720c9be02b3862b0ed2ef0bb0448e36d4770a836cc14e181530e5e3",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/vigilanza-privata-federdat-sf.json.gz"

@@ -70,7 +70,7 @@
       },
       {
         "kind": "simplification",
-        "text": "COMPORTO OF ONE ILLNESS: up to 300 days of the same illness in the calendar year when certified as such before the 240 days; the engine ends the comporto at 240 days. The days past 180 are unpaid either way.",
+        "text": "COMPORTO OF ONE ILLNESS (Art. 125, PDF p. 84): up to 300 days of the same illness in a calendar year when certified before the worker reaches 240 sick days. State the certificate using SicknessEpisode.same_episode_certified_on; without it the limit is 240 days. The days past 180 are unpaid either way.",
         "capability": "sickness",
         "monetary_impact": "no"
       },
@@ -1856,7 +1856,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf",
-    "source_hash": "6d7f083a23dc0e6ece3b6ca2c99d1c6c82918f25fb552813f3ebdc235757f766",
+    "source_hash": "38d19eb9b323775a96c46efc18d07af01b2dfb7eb385deb12339f03cf02f7abe",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2779,7 +2779,32 @@
           "integration_rate": "0"
         }
       ],
-      "net_basis": true
+      "net_basis": true,
+      "single_episode_comporto_days": 300,
+      "single_episode_comporto_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "bollettinoadapt-ccnl-vigilanza-assiv-2013",
+            "title": "CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari 8 aprile 2013 (ASSIV, FILCAMS, FISASCAT), copia ricercabile ADAPT",
+            "kind": "altro",
+            "url": "https://www.bollettinoadapt.it/wp-content/uploads/2019/10/ccnl2013.pdf",
+            "published_on": "2013-04-08",
+            "sha256": "c6b3a6176dee20e6a727e4da153bd3511850275e991e0e344f92e1d1b4c0df79"
+          },
+          "page": "84",
+          "section": "Art. 125 Conservazione del posto di lavoro",
+          "quote": "fino a 300 (trecento) giorni di malattia, ancorché non continuativi, riferibili allo stesso episodio morboso, nell’arco di un anno solare, a condizione che l’imputabilità della malattia allo stesso episodio morboso sia certificata come tale prima che il lavoratore abbia totalizzato i 240 (duecentoquaranta) giorni di malattia di cui al precedente alinea."
+        },
+        "transformation": "Retain the job for up to 300 days of the same illness in a calendar year if certified before the worker reaches 240 sick days. The employer pay cap is unchanged.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T05:46:23Z",
+          "effective_from": "2023-06-01",
+          "verification_status": "unverified"
+        }
+      }
     },
     "parental_hourly": {
       "provenance": {
