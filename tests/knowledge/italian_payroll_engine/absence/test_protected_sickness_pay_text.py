@@ -1,0 +1,81 @@
+"""Contractual pay exclusions retain the ordinary job-protection count."""
+
+from __future__ import annotations
+
+from datetime import date, timedelta
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.period.services import bundled_repository
+from italian_payroll_engine.sickness.cumulation.rules import (
+    CumulativeTreatment,
+    SicknessWorker,
+)
+from italian_payroll_engine.sickness.models import SicknessEpisode
+
+_ASSTEL = "telecomunicazioni-asstel"
+_CINEMA = "cinema-audiovisivi-industria"
+_TODAY = date(2026, 1, 5)
+_DAILY = Decimal(100)
+
+
+def _treatment(
+    agreement: str, episode: SicknessEpisode, earlier: tuple[SicknessEpisode, ...]
+) -> CumulativeTreatment:
+    """Use the bundled bands with the first seniority bracket.
+
+    Returns:
+        The treatment under the agreement for the recorded episodes.
+    """
+    work = bundled_repository().load_ccnl(agreement).work_rules
+    assert work is not None
+    rules = work.sickness_rules
+    assert rules is not None
+    assert rules.cumulation is not None
+    return CumulativeTreatment(
+        rules, rules.cumulation, episode, earlier, SicknessWorker()
+    )
+
+
+@pytest.mark.census(_ASSTEL)
+def test_asstel_protected_pay() -> None:
+    """Art. 36 c. 22: after 12 x 15 ordinary days, hospital pays 100 not 50."""
+    first = date(2025, 1, 1)
+    earlier = tuple(
+        SicknessEpisode(
+            str(n), first + timedelta(days=20 * n), first + timedelta(days=20 * n + 14)
+        )
+        for n in range(12)
+    )
+    stay = _treatment(
+        _ASSTEL,
+        SicknessEpisode("stay", _TODAY, _TODAY, hospital_stays=((_TODAY, _TODAY),)),
+        earlier,
+    )
+    plain = _treatment(_ASSTEL, SicknessEpisode("sick", _TODAY, _TODAY), earlier)
+    assert plain.paid_rate(_TODAY) * _DAILY == Decimal(50)
+    assert stay.paid_rate(_TODAY) * _DAILY == Decimal(100)
+    assert stay.chain_days(_TODAY) == 180
+    assert stay.comporto_count(_TODAY) == 181
+
+
+@pytest.mark.census(_CINEMA)
+def test_cinema_protected_pay() -> None:
+    """Art. 35: 91 ordinary days plus one certified therapy day pays 100 not 50."""
+    earlier = (SicknessEpisode("first", date(2025, 1, 1), date(2025, 4, 1)),)
+    stay = ((_TODAY, _TODAY),)
+    ordinary = _treatment(
+        _CINEMA,
+        SicknessEpisode("ordinary", _TODAY, _TODAY, hospital_stays=stay),
+        earlier,
+    )
+    certified = _treatment(
+        _CINEMA,
+        SicknessEpisode("therapy", _TODAY, _TODAY, excluded_comporto_days=(_TODAY,)),
+        earlier,
+    )
+    assert ordinary.paid_rate(_TODAY) * _DAILY == Decimal(50)
+    assert certified.paid_rate(_TODAY) * _DAILY == Decimal(100)
+    assert certified.chain_days(_TODAY) == 91
+    assert certified.comporto_count(_TODAY) == 92

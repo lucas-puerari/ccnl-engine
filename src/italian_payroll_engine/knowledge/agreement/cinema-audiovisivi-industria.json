@@ -2757,7 +2757,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
-    "source_hash": "974590bba683f5b9982b202d12106570ef2b7e7bbf54718b599faf1f0a020aed",
+    "source_hash": "3794a95b8675b73f352f8097840189f789ef21252d3833432d240da8f7054da2",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -4704,7 +4704,40 @@
               }
             ]
           }
-        ]
+        ],
+        "pay_count": {
+          "certified_treatment": true,
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "max_days": 60
+            }
+          ],
+          "total_max_days": 60,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-cineaudiovisivo-2025-07-23",
+                "title": "CCNL 23 luglio 2025 firmato",
+                "url": "https://www.uilfpc.it/wp-content/uploads/2025/07/CCNL-Cineaudiovisivo-23-lugllio-2025-con-firme.pdf",
+                "kind": "associazione",
+                "sha256": "04cc8516569fb71baf9aa5165fc4d0c83ff1018fe00ee98feaf546de93c7d02e",
+                "published_on": "2025-07-23"
+              },
+              "page": "27",
+              "section": "Art. 35, Nota a verbale",
+              "quote": "terapie salvavita effettuate in ricovero ospedaliero, in day hospital ovvero presso il domicilio, fino ad un"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T07:48:24.092662+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Pay up to 60 certified life-saving treatment days at the full rate and leave them out of the pay count, not the job-protection count. State those dates as excluded_comporto_days. Hospital admission alone does not qualify."
+          }
+        }
       },
       "inps_regime": "spettacolo",
       "provenance": {
@@ -4733,7 +4766,7 @@
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-comporto"
         },
-        "note": "Not modelled: the days of life-saving therapy (up to 60) left out of the pay limits and paid in full; the 6 months of unpaid aspettativa of a particularly serious illness. The troupe staff of the film productions are outside this CCNL."
+        "note": "Not modelled: the 6 months of unpaid aspettativa of a particularly serious illness. The troupe staff of the film productions are outside this CCNL."
       }
     },
     "sunday_holidays": {

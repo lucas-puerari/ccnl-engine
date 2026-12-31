@@ -30,6 +30,8 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
@@ -59,25 +61,30 @@ class PayCountRules(BaseModel):
 
     Attributes:
         hospital_more_than_days: A stay longer than these consecutive days
-            is left out.
+            is left out; ``None`` leaves ordinary stays in the count.
         illness_more_than_days: An episode longer than these calendar days
-            is left out.
+            is left out; ``None`` leaves ordinary episodes in the count.
+        certified_treatment: The caller's certified treatment dates share the
+            hospital allowance, even when outside a stay.
         bands: The days of each kind left out at most, by seniority, the
             first from 0 months.
         total_max_days: Days of both kinds left out at most.
-        short_max_days: Days of an absence that is short.
+        short_max_days: Days of an absence that is short; zero disables doubling.
         short_double_from: Rank in the window of the first short absence
             whose days count twice.
+        provenance: Source of the pay exclusions.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    hospital_more_than_days: int = Field(ge=1)
-    illness_more_than_days: int = Field(ge=1)
+    hospital_more_than_days: int | None = Field(default=None, ge=0)
+    illness_more_than_days: int | None = Field(default=None, ge=1)
+    certified_treatment: bool = False
     bands: tuple[PayCountBand, ...] = Field(min_length=1)
     total_max_days: int = Field(ge=1)
-    short_max_days: int = Field(ge=1)
-    short_double_from: int = Field(ge=1)
+    short_max_days: int = Field(default=0, ge=0)
+    short_double_from: int = Field(default=1, ge=1)
+    provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _increasing(self) -> Self:
@@ -111,14 +118,16 @@ def _candidates(
     stays: set[date] = set()
     illness: set[date] = set()
     for episode in episodes:
-        long = (
-            s
-            for s in episode.hospital_stays or ()
-            if (s[1] - s[0]).days + 1 > rules.hospital_more_than_days
-        )
-        for start, end in long:
-            stays.update(_span(max(start, first), min(end, last)))
-        if episode.days > rules.illness_more_than_days:
+        minimum = rules.hospital_more_than_days
+        for start, end in episode.hospital_stays or ():
+            if minimum is not None and (end - start).days + 1 > minimum:
+                stays.update(_span(max(start, first), min(end, last)))
+        if rules.certified_treatment:
+            stays.update(
+                d for d in episode.excluded_comporto_days or () if first <= d <= last
+            )
+        minimum = rules.illness_more_than_days
+        if minimum is not None and episode.days > minimum:
             illness.update(
                 _span(max(episode.started_on, first), min(episode.ended_on, last))
             )

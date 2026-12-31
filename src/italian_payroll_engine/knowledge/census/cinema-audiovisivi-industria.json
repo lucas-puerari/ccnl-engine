@@ -1187,6 +1187,23 @@
         "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_cinema"
       ],
       "remediation": "Recheck art. 34 at the next renewal"
+    },
+    {
+      "id": "sickness_protected_therapy_pay",
+      "institute": "sickness",
+      "variant": "protected_therapy_pay",
+      "source": {
+        "document_id": "ccnl-cineaudiovisivo-2025-07-23",
+        "section": "Art. 35, Nota a verbale"
+      },
+      "discriminant": "certified life-saving treatment days",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cinema-audiovisivi-industria.json#work_rules.sickness_rules.cumulation.pay_count",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_protected_sickness_pay_text.py::test_cinema_protected_pay"
+      ],
+      "remediation": "Pay up to 60 certified life-saving treatment days at the full rate and leave them out of the pay count, not the job-protection count. State those dates as excluded_comporto_days. Hospital admission alone does not qualify."
     }
   ]
 }
