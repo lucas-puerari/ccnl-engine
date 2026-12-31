@@ -79,6 +79,8 @@ _DECLARED_GAPS: dict[tuple[str, SalaryGapKind, date], int] = {
         date(2022, 4, 1),
     ): 1,
     # Scatti and F-level allowances under the 2023 table not read (18 series).
+    # The apprentice increment before the 2025 renewal: the old article is not at hand.
+    ("trasporto-ferroviario-agens", _MISSING, date(2025, 5, 22)): 1,
     ("trasporto-ferroviario-agens", _MISSING, date(2025, 6, 1)): 18,
     # Tabella 4 CCNL 27.10.2025: the tutela del malato of the assistente
     # infermiere, a profile absent from Tabella I of the 2022 text.
