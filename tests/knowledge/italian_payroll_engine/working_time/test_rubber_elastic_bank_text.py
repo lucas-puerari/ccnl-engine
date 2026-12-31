@@ -12,7 +12,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import OvertimeEvent, OvertimeKind
-from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
 from italian_payroll_engine.leave.types import LeaveBucket
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
@@ -38,6 +38,36 @@ def test_elastic_part_time_premiums() -> None:
         "elastica_aumento_breve_preavviso": Decimal("0.20"),
     }
     assert Decimal("1644.73") / 173 * Decimal("0.16") > Decimal("1.52")
+
+
+@pytest.mark.parametrize(
+    ("kind", "amounts"),
+    [
+        pytest.param(OvertimeKind.ELASTIC_PLACEMENT, "3.80", id="moved"),
+        pytest.param(
+            OvertimeKind.ELASTIC_PLACEMENT_SHORT_NOTICE, "7.61", id="moved-short"
+        ),
+        pytest.param(OvertimeKind.ELASTIC_INCREASE, "44.11", id="added"),
+        pytest.param(
+            OvertimeKind.ELASTIC_INCREASE_SHORT_NOTICE, "45.63", id="added-short"
+        ),
+    ],
+)
+def test_four_elastic_hours_are_paid(kind: OvertimeKind, amounts: str) -> None:
+    """Level I on half time: 1,644.73 / 173 x 4 at 10%, 20%, 116% and 120%."""
+    result = run(
+        "regular",
+        3,
+        ccnl="gomma-plastica-federazione-gomma-plastica",
+        employment={
+            "level_code": "I",
+            "weekly_hours": WeeklyHours(Decimal(20)),
+            "full_time_weekly_hours": WeeklyHours(Decimal(40)),
+        },
+        events=(OvertimeEvent(date(2026, 3, 10), Decimal(4), kind=kind),),
+    )
+
+    assert amount(result, "_evt0") == Decimal(amounts)
 
 
 def test_half_of_overtime_goes_to_the_bank_but_premium_is_paid() -> None:

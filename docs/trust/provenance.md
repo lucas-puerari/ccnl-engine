@@ -13,7 +13,7 @@ Una regola pagabile è un valore del bundle letto durante l'esecuzione per calco
 | Scatti | `agreement/*.json`: `parameters.seniority_increments` | Per blocco |
 | Mensilità aggiuntive | `agreement/*.json`: `parameters.additional_months.periods[]` | Per periodo |
 | Soglia dei ratei | `agreement/*.json`: `parameters.accrual_rule` | Per regola; senza campo il CCNL è `missing` e vale il default del motore |
-| Prime fasce di straordinario | `agreement/*.json`: `work_rules.time_supplements.overtime_bands[]`, codice `OT_*`, tipo `percentage`, senza soglia oraria né condizione di contesto | Per fascia |
+| Prime fasce di straordinario | `agreement/*.json`: `work_rules.time_supplements.overtime_bands[]`, tipo `percentage`, senza soglia oraria né condizione di contesto | Per fascia |
 | Assenze, quota giornaliera di mesi parziali e giorni di malattia | `agreement/*.json`: `work_rules.absence_rules` | Per regola |
 | Malattia | `agreement/*.json`: `work_rules.sickness_rules` | Per regola |
 | Fasce indennità INPS di malattia | `sickness/indemnity/rates.json`: `bands`, `regimes[<id>]` | `bands_provenance` accanto alle fasce; un `provenance` per regime |

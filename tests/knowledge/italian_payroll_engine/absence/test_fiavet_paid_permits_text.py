@@ -35,11 +35,10 @@ pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 def test_approved_special_leave_keeps_the_monthly_minimum(
     reason: str, end: int, worked_days: int
 ) -> None:
-    """With the hourly fact stated, the paid share leaves all EUR 1640.69."""
+    """The paid share leaves all EUR 1640.69; the engine prices the days."""
     leave = AbsenceEvent(
         date(2026, 3, 2),
         Decimal(8 * worked_days),
-        hourly_rate=Decimal("9.54"),
         end_date=date(2026, 3, end),
         working_days=worked_days,
         reason=reason,
@@ -53,6 +52,28 @@ def test_approved_special_leave_keeps_the_monthly_minimum(
     )
     assert result.period_gross == Decimal("1640.69")
     assert not any(i.kind == "absence_deduction" and i.amount for i in result.pay_items)
+
+
+def test_an_unpaid_day_takes_a_twenty_sixth() -> None:
+    """Art. 145 c. 2, p. 56: 1640.69 / 26 = 63.10 for one day, 189.31 for three."""
+    grosses = [
+        run(
+            "regular",
+            3,
+            ccnl=_AGREEMENT,
+            events=(
+                AbsenceEvent(
+                    date(2026, 3, 2),
+                    Decimal(8 * days),
+                    end_date=date(2026, 3, 1 + days),
+                    working_days=days,
+                ),
+            ),
+        ).period_gross
+        for days in (1, 3)
+    ]
+
+    assert grosses == [Decimal("1577.59"), Decimal("1451.38")]
 
 
 def test_approved_study_hours_keep_pay_up_to_the_three_year_quota() -> None:

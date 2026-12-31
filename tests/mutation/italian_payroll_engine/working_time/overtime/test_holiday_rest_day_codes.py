@@ -13,7 +13,6 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.facade import OvertimeEvent
 from italian_payroll_engine.working_time.types import OvertimeKind
 from tests.mutation.italian_payroll_engine.working_time.overtime.test_policies import (
@@ -42,14 +41,3 @@ def test_bancari_holiday_and_rest_day_overtime(
         if d.capability == "overtime" and d.inputs.get("band_code")
     ]
     assert priced == [(Decimal(amount), band)]
-
-
-def test_every_overtime_band_has_the_prefix_the_engine_reads() -> None:
-    """No band of these CCNL sits among the overtime bands without OT_."""
-    for slug in ("bancari-abi", "impianti-sportivi-sport"):
-        work = load_ccnl(slug).work_rules
-        assert work is not None
-        assert work.time_supplements is not None
-        assert all(
-            b.code.startswith("OT_") for b in work.time_supplements.overtime_bands
-        )

@@ -13,9 +13,11 @@
       "discriminant": "unpaid_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules",
       "calculation": "absence_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Day deduction still awaits source verification: March level 4, EUR 1640.69 / 26 = EUR 63.10, versus the rejected day. One hour remains EUR 9.54."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_an_unpaid_day_takes_a_twenty_sixth"
+      ],
+      "remediation": "Art. 145 c. 2: one twenty-sixth of the month for each unpaid day, EUR 63.10 at level 4."
     },
     {
       "id": "additional_months_supplementary_conguaglio",
@@ -28,9 +30,11 @@
       "discriminant": "supplementary_conguaglio",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: additional_months",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Settle the 13th and 14th effects through the 30% supplementary premium once; posting awaits band review."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[supplementary]"
+      ],
+      "remediation": "Art. 78 c. 5: the 30% settles the 13th and 14th; the windows of the two months do not move."
     },
     {
       "id": "annual_leave_paid_and_accrual",
@@ -78,9 +82,11 @@
       "discriminant": "supplementary_conguaglio",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Include the holiday-pay effect in the cash settlement, not another leave payment; posting awaits band review."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[supplementary]"
+      ],
+      "remediation": "Art. 78 c. 5: the 30% settles the pay of the ferie; no other leave payment follows."
     },
     {
       "id": "annual_leave_twenty_six_days",
@@ -727,9 +733,12 @@
       "discriminant": "multiperiod_exemption",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "A valid high-week programme pays normal monthly wages and no premium; the zero band needs review."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_hours_within_the_multiweek_programme_have_no_premium[weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_hours_within_the_multiweek_programme_have_no_premium[saturday]"
+      ],
+      "remediation": "Art. 110 cc. 4 and 7: the hours of the programme are in the pay of the month."
     },
     {
       "id": "overtime_multiperiod_threshold",
@@ -742,9 +751,11 @@
       "discriminant": "multiperiod_threshold",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Count only hours above the scheduled programme as overtime; the in-programme band is awaiting independent review."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_hours_beyond_the_multiweek_programme_are_overtime"
+      ],
+      "remediation": "Art. 110 c. 8: overtime starts from the first hour past the programme."
     },
     {
       "id": "overtime_night_50",
@@ -774,9 +785,11 @@
       "discriminant": "part_time_supplementary_30",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Price additional part-time hours at 130% of the hourly wage; the 30% band awaits independent review."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[supplementary]"
+      ],
+      "remediation": "Art. 78 c. 5: two hours at 130% are EUR 24.80 at level 4."
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -853,9 +866,12 @@
       "discriminant": "bereavement_5_plus_3",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The five-day and distance extension reasons are priced with a stated hourly fact; automatic absence valuation still needs source verification."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_approved_special_leave_keeps_the_monthly_minimum[family]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_approved_special_leave_keeps_the_monthly_minimum[family-distance]"
+      ],
+      "remediation": "Art. 129 c. 1: five calendar days paid whole, three more for the distance."
     },
     {
       "id": "paid_permits_dismissal_job_search",
@@ -883,9 +899,11 @@
       "discriminant": "marriage_15_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 15-day approved marriage reason pays in full with a stated hourly fact; automatic absence valuation awaits source verification."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_approved_special_leave_keeps_the_monthly_minimum[marriage]"
+      ],
+      "remediation": "Art. 128: fifteen calendar days paid whole, outside the probation; five more unpaid on request."
     },
     {
       "id": "paid_permits_parental_leave_accrual",
@@ -1072,9 +1090,13 @@
       "discriminant": "annual_allowance",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.elastic_allowance",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The EUR 10 monthly minimum is tested; full substitution in both elastic bands awaits independent review."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_elastic_allowance_pays_a_monthly_twelfth",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_elastic_allowance_replaces_only_the_one_and_a_half_percent[moved]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_elastic_allowance_replaces_only_the_one_and_a_half_percent[added]"
+      ],
+      "remediation": "Art. 82 c. 2: at least EUR 120 a year by twelfths, in place of the 1.5% alone."
     },
     {
       "id": "part_time_elastic_increase_31_5",
@@ -1087,9 +1109,11 @@
       "discriminant": "increase_31_5",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Pay the new hours plus 31.5%, not the premium alone; independent band review is needed."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[added]"
+      ],
+      "remediation": "Art. 81 c. 7: the added hours are paid with 31.5% more; two are EUR 25.09."
     },
     {
       "id": "part_time_elastic_shift_1_5",
@@ -1102,9 +1126,11 @@
       "discriminant": "shift_1_5",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Posting the 1.5% for rescheduled hours awaits independent review; base pay already covers those hours."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[moved]"
+      ],
+      "remediation": "Art. 81 c. 6: 1.5% on the moved hours, already in the pay of the month; two are EUR 0.29."
     },
     {
       "id": "paternity_alternative_maternity_topup",
@@ -1575,9 +1601,11 @@
       "discriminant": "supplementary_conguaglio",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Exclude supplementary compensation from a second TFR accrual after the flat settlement; band review is pending."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[supplementary]"
+      ],
+      "remediation": "Art. 78 c. 5: the 30% settles the TFR; the hours accrue none and bear the 0.50% of the law."
     },
     {
       "id": "thirteenth_month_all",
