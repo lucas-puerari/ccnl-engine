@@ -4619,7 +4619,7 @@
           "section": "Art. 26",
           "quote": "un utile di cottimo non inferiore al 4% del totale di minimo e IPO."
         },
-        "transformation": "The named basis is tabular minimum plus IPO. Caller determines eligible hours; age/service transfers and trainee scales are not applied by this rule.",
+        "transformation": "Eligible shortage after a stated piecework event is paid to 4% of hourly table pay in levels without IPO. Levels with IPO need selection of that allowance in the floor base, not an understatement at 4% of the minimum alone. The named basis is tabular minimum plus IPO. Caller determines eligible hours; age/service transfers and trainee scales are not applied by this rule.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",

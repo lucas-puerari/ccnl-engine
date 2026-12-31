@@ -6914,9 +6914,9 @@
           },
           "page": "81, 105-106, 165",
           "section": "Arts. 32 and 69; Parte VIII Art. 3",
-          "quote": "anche l’utile medio di cottimo"
+          "quote": "non inferiore al 6,50% del minimo di paga base tabellare\n\nanche l’utile medio di cottimo"
         },
-        "transformation": "The floor remains 6.50%. For eligible leave, declare the preceding quarter hourly profit; for same-process time-work conversion, declare the preserved hourly profit. No automatic transfer or tariff tracking.",
+        "transformation": "Apply 6.50% to the hourly table base when PieceworkEvent states eligible hours. The signed 2026 renewal p. 19 explicitly retains the Art. 69 percentage for premium calculations for pieceworkers. The signed 2016 apprenticeship clause p. 31 states 'È fatto comunque divieto di retribuzione a cottimo.' The floor remains 6.50%. For eligible leave, declare the preceding quarter hourly profit; for same-process time-work conversion, declare the preserved hourly profit. No automatic transfer or tariff tracking.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",

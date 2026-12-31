@@ -7724,9 +7724,9 @@
           },
           "page": "71, 76",
           "section": "Art. 69 and operai ferie",
-          "quote": "Per i lavoratori a cottimo pieno la retribuzione sarà ragguagliata al guadagno medio giornaliero percepito"
+          "quote": "un utile di cottimo non inferiore al\n15% dei minimi tabellari vigenti.\n\nPer i lavoratori a cottimo pieno la retribuzione sarà ragguagliata al guadagno medio giornaliero percepito"
         },
-        "transformation": "Declare the full pieceworker hourly profit from the four weeks or two fortnights preceding annual maturity or termination. For ordinary piecework on ferie, declare qualifying hours without the average guarantee to apply minimum profit. Same-work conversions preserve the declared profit.",
+        "transformation": "Supplement eligible hours to 15% of current base minimum divided by 174. The caller attests the missed tariff floor arose independently of worker ability and will; aggregate settled tariffs for the pay period. Neither renewal replaces Art. 69. Declare the full pieceworker hourly profit from the four weeks or two fortnights preceding annual maturity or termination. For ordinary piecework on ferie, declare qualifying hours without the average guarantee to apply minimum profit. Same-work conversions preserve the declared profit.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
