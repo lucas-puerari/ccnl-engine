@@ -8,13 +8,19 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.compensation.duties.models import ReplacementRetention
 from italian_payroll_engine.compensation.duties.rules import (
+    _higher_minimum,
+    _retention_candidate,
     clause_of,
     duties_rules,
     split_month,
     terms_day,
+    with_duties,
 )
+from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
@@ -26,6 +32,7 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
+    WeeklyHours,
 )
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.services import (
@@ -37,6 +44,7 @@ from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.run.types import PeriodId
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.period.results import PeriodResult
 
 _ID = "informatica-pmi-unimatica"
@@ -167,8 +175,9 @@ def test_the_rule_the_run_read() -> None:
 
 def test_an_unknown_level_and_an_apprentice() -> None:
     """Neither can be paid the difference."""
-    with pytest.raises(UnknownLevelError):
+    with pytest.raises(UnknownLevelError) as unknown:
         _run(_request(HigherDuties("ZZ", date(2026, 3, 1))))
+    assert (unknown.value.level_code, unknown.value.ccnl_id) == ("ZZ", _ID)
     with pytest.raises(InvalidInputError, match="an apprentice") as raised:
         _run(
             _request(
@@ -214,3 +223,161 @@ def test_the_ratei_of_an_end_during_the_duties() -> None:
     # Three twelfths of 124.13.
     assert running - ratei() == Decimal("31.03")
     assert ratei(HigherDuties("5", date(2026, 3, 2), date(2026, 3, 13))) == ratei()
+
+
+@pytest.fixture
+def retention_agreement() -> CCNL:
+    """Build controlled minima and a replacement retention rule.
+
+    Returns:
+        The agreement with a six-month wait and minima of 1800 and 2000.
+    """
+    work = _CCNL.work_rules
+    assert work is not None
+    assert work.higher_duties is not None
+    rule = ReplacementRetention(
+        after_months=6,
+        fraction=Decimal("0.5"),
+        provenance=work.higher_duties.provenance,
+    )
+    levels = tuple(
+        _CCNL.level_by_code(code).model_copy(
+            update={
+                "base_salary": TimeSeries(
+                    periods=(
+                        ValidityPeriod(
+                            valid_from=date(2025, 1, 1),
+                            valid_until=None,
+                            value=Decimal(amount),
+                        ),
+                    )
+                )
+            }
+        )
+        for code, amount in (("6", 1800), ("5", 2000))
+    )
+    return _CCNL.model_copy(
+        update={
+            "levels": levels,
+            "work_rules": work.model_copy(update={"replacement_retention": rule}),
+        }
+    )
+
+
+def test_a_completed_replacement_retains_half_the_gap(
+    retention_agreement: CCNL,
+) -> None:
+    """Six months ended in February: (2000 - 1800) / 2 / 2 = 50 at half time."""
+    ccnl = retention_agreement
+    replacement = HigherDuties("5", date(2025, 9, 1), date(2026, 2, 28), True)
+    request = _request(
+        replacement,
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    paid = MonthlyPayChain(Decimal(900), Decimal(0), ())
+    march = date(2026, 3, 1)
+    retained = with_duties(paid, request, ccnl, march)
+    ((line, amount),) = retained.allowances
+    assert (line.code, amount) == ("REPLACEMENT_RETENTION", Decimal(50))
+    assert with_duties(
+        paid, request, ccnl, march, part_time=False
+    ).allowances_total == Decimal(100)
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.replacement_retention is not None
+    assert line.provenance is work.replacement_retention.provenance
+    ((path, source),) = duties_rules(request, ccnl)
+    assert path.endswith(":work_rules.replacement_retention")
+    assert source is line.provenance
+    without_work = ccnl.model_copy(update={"work_rules": None})
+    assert with_duties(paid, request, without_work, march) is paid
+    assert _retention_candidate(request, without_work, march) is None
+    assert _retention_candidate(request, ccnl, replacement.ended_on or march) is None
+
+
+def test_section_rules_and_last_day_of_the_replacement_wait() -> None:
+    """Only 20 March is payable after a nineteen-day wait ending that day."""
+    ccnl = bundled_repository().load_ccnl("alimentari-federalimentare")
+    work, ruleset = ccnl.work_rules, ccnl.ruleset
+    assert work is not None
+    assert ruleset is not None
+    role = "sugar_industry"
+    special = work.higher_duties_by_role[role].model_copy(
+        update={"replacement_wait_days": 19}
+    )
+    ccnl = ccnl.model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={"higher_duties_by_role": {role: special}}
+            ),
+            "ruleset": ruleset.model_copy(update={"id": "ccnl/section-test"}),
+        }
+    )
+    duty = HigherDuties("5", date(2026, 3, 1), date(2026, 3, 20), True)
+    hours = WeeklyHours(Decimal(20))
+    request = _request(duty, roles=frozenset({role}), weekly_hours=hours)
+    split, _ = split_month(request, ccnl, RunKind.REGULAR)
+    assert [(s.starts_on.day, s.weekly_hours) for s in split.month_segments] == [
+        (1, hours),
+        (20, hours),
+        (21, hours),
+    ]
+    assert duties_rules(request, ccnl) == (
+        (
+            "ccnl/section-test:work_rules.higher_duties_by_role.sugar_industry",
+            special.provenance,
+        ),
+    )
+
+
+def test_duties_ending_on_first_day_touch_an_undated_employment() -> None:
+    """The assignment covers 1 March only; day 2 restores ordinary duties."""
+    duty = HigherDuties("5", date(2026, 2, 15), date(2026, 3, 1), False)
+    request = _request(duty, employment_period=None)
+    assert _starts(request, RunKind.REGULAR) == [(1, "6"), (2, "6")]
+    assert duties_rules(request, _CCNL)
+
+
+def test_minimum_uses_the_first_day_and_rejects_an_equal_salary() -> None:
+    """The first day has a tied 1941.05 minimum; the next day is 2065.18."""
+    level = _CCNL.level_by_code("5")
+    salary = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 3, 1),
+                valid_until=date(2026, 3, 2),
+                value=Decimal("1941.05"),
+            ),
+            ValidityPeriod(
+                valid_from=date(2026, 3, 2), valid_until=None, value=Decimal("2065.18")
+            ),
+        )
+    )
+    higher = level.model_copy(update={"base_salary": salary})
+    ccnl = _CCNL.model_copy(update={"levels": (_CCNL.level_by_code("6"), higher)})
+    duty = HigherDuties("5", date(2026, 3, 1))
+    with pytest.raises(InvalidInputError) as caught:
+        _higher_minimum(duty, _request(duty), ccnl, frozenset())
+    assert caught.value.field == "Employment.higher_duties"
+
+
+def test_higher_minimum_is_scaled_and_keeps_provenance_by_default() -> None:
+    """2065.18 / 2 - 970.53 = 62.06 on duties at half time."""
+    day = date(2026, 3, 1)
+    duty = HigherDuties("5", day)
+    request = _request(
+        duty,
+        weekly_hours=WeeklyHours(Decimal(20)),
+        full_time_weekly_hours=WeeklyHours(Decimal(40)),
+    )
+    clause = clause_of(_CCNL)
+    assert clause is not None
+    ((line, amount),) = with_duties(
+        MonthlyPayChain(Decimal("970.53"), Decimal(0), ()), request, _CCNL, day
+    ).allowances
+    assert (line.code, amount, line.provenance) == (
+        "HIGHER_DUTIES",
+        Decimal("62.06"),
+        clause.provenance,
+    )
