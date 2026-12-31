@@ -39,6 +39,9 @@ class TestMiscCoverageGaps:
         assert rates.annual_max_days == raw["annual_max_days"]
         assert len(rates.bands) == len(raw["bands"])
         assert len(rates.coverage) == len(raw["coverage"])
+        assert rates.description == raw["description"]
+        assert rates.ruleset is not None
+        assert rates.ruleset.id == "inps/sick-pay-rates"
 
     def test_indemnity_bands_carry_their_provenance_record(self) -> None:
         """The bands record is read from ``bands_provenance``, never left empty.
@@ -87,6 +90,15 @@ def test_a_table_with_an_invalid_field_is_a_data_error(
 
     with pytest.raises(DataIntegrityError, match=_FILE):
         sick_pay_rates_from(raw, _FILE)
+
+
+def test_description_and_regime_tables_can_be_omitted() -> None:
+    """An otherwise complete general table needs neither optional detail."""
+    raw = _bundled()
+    del raw["description"]
+    del raw["regimes"]
+    rates = sick_pay_rates_from(raw, _FILE)
+    assert (rates.description, rates.regimes) == ("", ())
 
 
 def test_the_fixed_term_rule_is_read_and_optional() -> None:
