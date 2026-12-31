@@ -1,0 +1,130 @@
+"""Direct checks of the missing facts behind an equalisation payment."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine.compensation.equalisation.models import EqualisationElement
+from italian_payroll_engine.compensation.equalisation.validators import (
+    equalisation_issues,
+)
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.irpef.declaration.inputs import PriorYearTaxFacts
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.services import bundled_policies, bundled_repository
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+from italian_payroll_engine.run.models import RunKind
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
+
+_SERVICE = (
+    "equalisation_service_unknown",
+    None,
+    CalculationStatus.INCOMPLETE,
+    IssueCause.CONDITION,
+    True,
+)
+_PAY = (
+    "pay_above_ccnl_unknown",
+    "pay_above_ccnl",
+    CalculationStatus.INCOMPLETE,
+    IssueCause.FACT,
+    True,
+)
+_UNPAID = (
+    "unpaid_absence_days_unknown",
+    "unpaid_absence_days",
+    CalculationStatus.INCOMPLETE,
+    IssueCause.FACT,
+    True,
+)
+_OPTION = (
+    "guarantee_element_settlement_unstated",
+    "options",
+    CalculationStatus.PROVISIONAL,
+    IssueCause.FACT,
+    False,
+)
+_OLD = date(2025, 1, 1)
+
+
+@pytest.mark.parametrize(
+    ("month", "started", "bargaining", "stated", "requires_facts", "kind", "expected"),
+    [
+        (11, _OLD, False, None, True, RunKind.REGULAR, (None, _PAY, _UNPAID, _OPTION)),
+        (11, _OLD, False, "pay", True, RunKind.REGULAR, (None, None, _UNPAID, _OPTION)),
+        (11, _OLD, False, "unpaid", True, RunKind.REGULAR, (None, _PAY, None, _OPTION)),
+        (11, _OLD, False, "option", True, RunKind.REGULAR, (None, _PAY, _UNPAID, None)),
+        (11, None, False, None, True, RunKind.REGULAR, (_SERVICE, None, None, None)),
+        (10, None, False, None, True, RunKind.REGULAR, (None,) * 4),
+        (11, _OLD, False, None, False, RunKind.REGULAR, (None,) * 4),
+        (11, date(2026, 1, 1), False, None, True, RunKind.REGULAR, (None,) * 4),
+        (11, None, None, None, True, RunKind.REGULAR, (None,) * 4),
+        (11, None, True, None, True, RunKind.REGULAR, (None,) * 4),
+        (11, _OLD, False, None, True, RunKind.THIRTEENTH, (None,) * 4),
+    ],
+)
+def test_only_facts_material_to_the_due_element(
+    month: int,
+    started: date | None,
+    *,
+    bargaining: bool | None,
+    stated: str | None,
+    requires_facts: bool,
+    kind: RunKind,
+    expected: tuple[
+        tuple[str, str | None, CalculationStatus, IssueCause, bool] | None, ...
+    ],
+) -> None:
+    """Ask for service before the facts relevant only to a positive share."""
+    ctx = build_context(_req(month), bundled_repository(), bundled_policies())
+    element = EqualisationElement(
+        code="yearly",
+        yearly=Decimal(120),
+        paid_in_month=11,
+        deduct_individual=requires_facts,
+        worked_days=requires_facts,
+        employer_option=requires_facts,
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING, note="test"),
+    )
+    ccnl = ctx.contract.ccnl
+    params = ccnl.parameters.model_copy(update={"equalisation_element": element})
+    request = replace(
+        ctx.request,
+        employer=replace(
+            ctx.request.employer,
+            second_level_premium=bargaining,
+            options={"guarantee_element": "cash"} if stated == "option" else {},
+        ),
+        employment_period=None if started is None else EmploymentPeriod(started),
+        prior_year=PriorYearTaxFacts(
+            pay_above_ccnl=Decimal(0) if stated == "pay" else None,
+            unpaid_absence_days=0 if stated == "unpaid" else None,
+        ),
+    )
+    ctx = replace(
+        ctx,
+        request=request,
+        contract=replace(
+            ctx.contract, ccnl=ccnl.model_copy(update={"parameters": params})
+        ),
+        payment=replace(ctx.payment, run_id=replace(ctx.payment.run_id, kind=kind)),
+    )
+    issues = equalisation_issues(ctx)
+    assert (
+        tuple(
+            None
+            if issue is None
+            else (issue.code, issue.fact, issue.status, issue.cause, issue.blocks)
+            for issue in issues
+        )
+        == expected
+    )
+    assert all(issue is None or issue.capability == "base_salary" for issue in issues)
