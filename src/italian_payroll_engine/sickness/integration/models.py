@@ -12,6 +12,7 @@ from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.leave.term.models import TermLeaveBank
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
+from italian_payroll_engine.sickness.comporto.diagnosis.models import DiagnosisProtection
 from italian_payroll_engine.sickness.comporto.disability.models import (
     DisabilityExtension,
 )
@@ -241,6 +242,7 @@ class SicknessRules(BaseModel):
     integration_year_days: int | None = Field(default=None, ge=1)
     integration_year_hospital_exempt: bool = False
     comporto_windows: tuple[ComportoWindow, ...] = ()
+    diagnosis_protection: DiagnosisProtection | None = None
     vertical_window_proportional: bool = False
     comporto_bands: tuple[ComportoBand, ...] = ()
     continuous_comporto_days: int | None = Field(default=None, ge=1)

@@ -2,16 +2,36 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
+from italian_payroll_engine.sickness.window.rules import day_after_months, window_start
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
     from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
     from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.sickness.models import SicknessEpisode
+
+
+def protect_diagnosis(treatment: YearTreatment, day: date, ordinary: CcnlDay) -> CcnlDay:
+    """Keep the job in the diagnosis-specific window without restoring pay."""
+    rule, worker = treatment.rules.diagnosis_protection, treatment.worker
+    if (
+        not ordinary.beyond_comporto
+        or rule is None
+        or treatment.episode.serious_illness_kind != rule.diagnosis
+        or (rule.permanent_only and (worker.fixed_term or worker.apprentice))
+    ):
+        return ordinary
+    start = treatment.chain[-1].started_on
+    limit = (day_after_months(start, rule.protected_months) - start).days
+    if treatment.days_from(window_start(day, 0, rule.lookback_months), day) > limit:
+        return ordinary
+    return replace(ordinary, beyond_comporto=False, carenza_rate=Decimal(0), employer_unpaid=True)
 
 
 def certified_limit(episode: SicknessEpisode, rules: SicknessRules) -> int | None:

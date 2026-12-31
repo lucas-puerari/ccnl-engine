@@ -97,6 +97,13 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "out of the counts counts its days, with a provisional "
         "sickness_convalescence_unknown issue",
     ),
+    "SicknessEpisode.continuous_work_days_before": requires_fact(
+        "sickness",
+        "event.continuous_work_days_before",
+        FactEnforcement.REPORTED,
+        "no work-streak supplement without the certified days worked before the episode; "
+        "sickness_continuous_work_unknown reports the missing fact",
+    ),
     "SicknessEpisode.prior_worked_days": requires_fact(
         "sickness",
         "event.prior_worked_days",
