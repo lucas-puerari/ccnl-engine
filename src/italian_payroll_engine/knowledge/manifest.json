@@ -2159,7 +2159,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/trasporto-aereo-assaeroporti",
       "ruleset_version": "2026.2",
-      "source_hash": "6c68df78b6a6a18be5a3cd95b5f35194760bb164ead89896ce03715c09daaf30",
+      "source_hash": "8639bd57b8e47b0b144e72ddd6e3e8696e0778a241359b150e421bf4480171d9",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/trasporto-aereo-assaeroporti.json.gz"
@@ -4938,7 +4938,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "37e7610115be3518d2aca0e0e15bdc9a2789bff18c635e214418aaa0e8eee83d",
+      "source_hash": "8bb550497c26a14dd848edaf81bad430bf99dac7ec164f391331d9af38fc0dfe",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/trasporto-aereo-assaeroporti.json.gz",

@@ -5306,7 +5306,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
-    "source_hash": "6c68df78b6a6a18be5a3cd95b5f35194760bb164ead89896ce03715c09daaf30",
+    "source_hash": "8639bd57b8e47b0b144e72ddd6e3e8696e0778a241359b150e421bf4480171d9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5899,19 +5899,22 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-trasporto-aereo-assaeroporti-2020",
-            "title": "CCNL Trasporto Aereo – Parte Specifica Gestori (Assaeroporti) 2020",
-            "kind": "tabella_retributiva",
-            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf"
+            "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+            "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025",
+            "kind": "associazione",
+            "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+            "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
           },
-          "section": "Art. orario di lavoro"
+          "section": "Art. G28 cc. 1-2",
+          "page": "42",
+          "quote": "Per calcolare la quota giornaliera della retribuzione, la retribuzione mensile di cui al punto 1)\ndell'art. G19 viene divisa per 26.\n\n2. La quota oraria si ottiene dividendo la predetta retribuzione mensile per 173."
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-17"
-        }
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "note": "The G19(1) monthly comparator is divided by 26 or 173 respectively. This defines quotas; a general clause expressly authorizing an unpaid-day deduction was not found. Keep daily posting gated pending independent reading."
       }
     },
     "leave_rules": {
@@ -6185,6 +6188,39 @@
           "verified_at": "2026-12-16T13:30:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-assaeroporti-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": true,
+        "excluded": [
+          "EDR",
+          "CONTRIBUTO_DPI",
+          "IND_MANEGGIO_DENARO"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "assaeroporti-com-wp-content-uploads-2025-06-ccnl-parte-specifica-versione-access",
+              "title": "CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025",
+              "kind": "associazione",
+              "url": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
+              "sha256": "a9ea5e4a0d7c90bd3566c2858e2bdec2561f31824fa1710aadb996dd219465de"
+            },
+            "section": "Art. G37 cc. 1, 4-5; Art. G14 c. 8 (p. 31)",
+            "page": "47",
+            "quote": "retribuzione mensile di fatto per tutto il\nperiodo dell'inabilità temporanea riconosciuto dall'INAIL.\n\nIl trattamento spettante per l'infortunio professionale è anticipato dal Datore di lavoro, salvo\nconguaglio con quanto corrisposto allo stesso titolo dall'INAIL."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "note": "Full gross G19(3) pay, less temporary indemnity, which the employer advances. Waiting days read at full pay, in the worker's favour under the uninterrupted guarantee; the accident day remains paid. G14(8) also tops up to full trainee pay from the first day; use actual apprentice pay, not the qualified wage. The caller supplies the recognized end date; denial, recovery and an ongoing event crossing the end of training are not tracked separately."
         }
       }
     }

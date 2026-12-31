@@ -146,11 +146,13 @@
         "section": "G28 cc. 1-2"
       },
       "discriminant": "daily_hourly_divisors",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.hourly_divisor",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:base_salary | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#parameters.hourly_divisor; work_rules.absence_rules.daily_divisor_method; add collected source-specific scenario to establish implementation."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assaeroporti_text.py::test_hourly_quota"
+      ],
+      "remediation": "Independently review whether G28 also governs a full unpaid day; keep the derived day gate closed."
     },
     {
       "id": "base_salary_dated_levels",
@@ -1578,11 +1580,13 @@
         "section": "G14 c. 8"
       },
       "discriminant": "apprentice_100_percent",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:workplace_injury",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:workplace_injury | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "INAIL employer integration to full apprentice pay."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assaeroporti_text.py::test_apprentice_injury_uses_trainee_pay"
+      ],
+      "remediation": "Verify the full trainee-pay comparator; split an ongoing injury at conversion if the caller cannot supply separate effective training status."
     },
     {
       "id": "workplace_injury_ordinary",
@@ -1593,11 +1597,13 @@
         "section": "G37 cc. 1,4-5"
       },
       "discriminant": "ordinary",
-      "rule": "ccnl/trasporto-aereo-assaeroporti:workplace_injury | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules",
+      "rule": "ccnl/trasporto-aereo-assaeroporti:workplace_injury | src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle computes the quoted value via src/italian_payroll_engine/knowledge/agreement/trasporto-aereo-assaeroporti.json#work_rules.absence_rules; add collected source-specific scenario to establish implementation."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_assaeroporti_text.py::test_recognized_injury_waiting_and_advance"
+      ],
+      "remediation": "Verify the uninterrupted gross guarantee, including waiting days; actual INAIL awards, refusal and later reconciliation are not modelled."
     }
   ]
 }
