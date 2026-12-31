@@ -12,6 +12,7 @@ from unittest.mock import Mock, call
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import (
@@ -205,6 +206,15 @@ def test_handler_forwards_days_and_combines_extension_deltas(
     context: _EventHandlerCtx, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """Waiting and indemnified units add; each extension delta stays on its axis."""
+    work = present(load_ccnl("metalmeccanico-federmeccanica").work_rules)
+    clause = present(work.sickness_rules)
+    terms = replace(
+        context.sickness,
+        rules=SickPayRules(load_sick_pay_rates(), True, clause),
+        holidays=load_national_holidays(),
+    )
+    context = replace(context, sickness=terms)
+    legacy = Mock(return_value=None)
     decision = Mock()
     pay_for = Mock(return_value=_PAY)
     limited = Mock(return_value=_PAY)
@@ -216,14 +226,17 @@ def test_handler_forwards_days_and_combines_extension_deltas(
         "with_short_deduction": limited,
         "hospital_daily_allowance": allowance,
         "holiday_category_issue": holiday,
+        "legacy_section_issue": legacy,
         "_postings": postings,
         "carenza_adjustment": Mock(return_value=(Decimal(7), Decimal(".5"), decision)),
         "_treatment_deltas": Mock(return_value=(Decimal(2), Decimal(3), Decimal(5))),
     }.items():
         monkeypatch.setattr(handlers, name, spy)
     effect = handlers._handle_sickness_episode(_EPISODE, context)
-    terms = context.sickness
     span = (_FIRST, _NEXT)
+    legacy.assert_called_once_with(
+        clause.holiday, terms.holidays, *span, None, "sickness"
+    )
     pay_for.assert_called_once_with(
         _EPISODE, span, terms, room_pay=None, advance=context.calendar_advance
     )
