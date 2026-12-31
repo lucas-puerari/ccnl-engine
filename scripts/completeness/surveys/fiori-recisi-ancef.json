@@ -492,9 +492,9 @@
       "id": "sickness",
       "variant": "apprentice",
       "clause": "Articolo 56",
-      "text": 0,
-      "page": 35,
-      "quote": "Le indennità a carico del datore di lavoro non sono dovute nei casi di cui ai successivi art. 59 e 61, né agli apprendisti.",
+      "text": 1,
+      "page": 33,
+      "quote": "art. 59 e 61, né agli apprendisti.",
       "requirement_ids": [
         "sickness_apprentice"
       ]
@@ -525,9 +525,9 @@
       "id": "sickness",
       "variant": "ordinary_pay",
       "clause": "Articolo 56",
-      "text": 0,
-      "page": 35,
-      "quote": "2) il 75% della normale retribuzione per i giorni dal quarto al ventesimo;",
+      "text": 1,
+      "page": 33,
+      "quote": "il 75% della normale retribuzione per i giorni dal quarto al ventesimo;",
       "requirement_ids": [
         "sickness_ordinary_pay"
       ]

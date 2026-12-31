@@ -1582,6 +1582,24 @@
       "remediation": "Limit sickness employer integration to min(quarter of fixed-term contract, expiration, INPS indemnity). Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
     },
     {
+      "id": "sickness_hospital_exclusion",
+      "institute": "sickness",
+      "variant": "hospital_exclusion",
+      "source": {
+        "document_id": "ccnl-grafici-editoriali-2021",
+        "section": "Part II Article 10 A; Part III Article 11 (PDF pp. 90, 101)"
+      },
+      "discriminant": "hospital_exclusion",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.sickness_rules.cumulation.hospital_excluded_from_counts",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_grafica_hospital_pauses_both_counts[181-True-65.94]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_grafica_hospital_pauses_both_counts[366-True-32.97]"
+      ],
+      "remediation": "Hospital pause tested for operai; independent text review, clerical payroll and fixed-term variants remain open."
+    },
+    {
       "id": "sickness_impiegati_36month_12month",
       "institute": "sickness",
       "variant": "impiegati_36month_12month",

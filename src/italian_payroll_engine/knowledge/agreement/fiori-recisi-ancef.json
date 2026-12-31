@@ -2062,7 +2062,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
-    "source_hash": "d69edd069537e4c6533b70e9f7e916a48327527c7f17dfae330983918728e1c6",
+    "source_hash": "6928d0bd9c448ebbed1ebcae4200bd890b7a18fd2df079efab4440c3f889ad16",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2631,22 +2631,33 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-fiori-recisi-ancef-2023",
-            "title": "CCNL Fiori Recisi e Verde Ornamentale (ANCEF) 2023-2026",
-            "kind": "tabella_retributiva",
-            "url": "https://olympus.uniurb.it/index.php?option=com_content&view=article&id=29864"
+            "document_id": "cnel-167753",
+            "title": "CCNL ANCEF 2023-2026",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167753",
+            "sha256": "92b68a0106e1bb74abb3c405b51e89cdc6ad6eb935ac63909a8894d7d8a12463"
           },
-          "section": "Art. malattia — integrazione al 100% per 180 giorni"
+          "page": "33",
+          "section": "Article 56",
+          "quote": "il 75% della normale retribuzione per i giorni dal quarto al ventesimo;"
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-01-01"
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
         },
-        "transformation": "Comporto of several illnesses (2026-11-01): the comporto of 180 days counts the sick days of every episode of the calendar year. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/167753, p. 33, 34 (sha256 92b68a0106e1bb74abb3c405b51e89cdc6ad6eb935ac63909a8894d7d8a12463): 'Durante la malattia, il lavoratore non in prova ha diritto alla conservazione del posto per un periodo massimo di 180 giorni in un anno solare.'"
+        "transformation": "Three waiting days at full gross pay; then 75% of normal gross pay through day 20 and 100% thereafter, less the INPS indemnity. Do not make up a denied or reduced statutory amount. Article 56 explicitly excludes apprentices from employer integration: read the referral in Article 15 as preserving the statutory treatment. Protection is 180 days per calendar year after probation; fixed-term and seasonal cover ends at expiry. Special leave, probation protection and part-time-specific windows are not represented by this rule."
       },
-      "comporto_calendar_year": true
+      "comporto_calendar_year": true,
+      "day_bands": [
+        {
+          "day_from": 4,
+          "day_until": 21,
+          "integration_rate": "0.75"
+        }
+      ],
+      "integration_follows_indemnity": true,
+      "apprentices_excluded": true
     },
     "sunday_holidays": {
       "holidays": [
@@ -3060,6 +3071,7 @@
             "rate": "0.9"
           }
         ],
+        "advanced": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -3070,7 +3082,7 @@
               "url": "https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf",
               "sha256": "371f86a796d33168137e99730c70c9df1c580d789695644fad8cef6eda69d8fd"
             },
-            "page": "35",
+            "page": "35-36",
             "section": "Art. 57",
             "quote": "complessivamente il 100% della normale retribuzione."
           },
@@ -3081,7 +3093,7 @@
             "verification_status": "unverified",
             "effective_from": "2023-03-30"
           },
-          "transformation": "Employer pays the injury day in full and the next three days at 60%. For recognised injuries, offset the whole INAIL indemnity against ordinary gross pay: 100% for non-apprentices, 80% of apprentice pay on injury days 5 to 20 inclusive, 90% from day 21. No employer advance. No separate pay expiry is stated. Article 56 job protection and fixed-term clipping are distinct from the integration; insurer refusals are not represented by an insured injury event."
+          "transformation": "Employer pays the injury day in full and the next three days at 60%. For recognised injuries, offset the whole INAIL indemnity against ordinary gross pay: 100% for non-apprentices, 80% of apprentice pay on injury days 5 to 20 inclusive, 90% from day 21. No separate pay expiry is stated. Article 56 job protection and fixed-term clipping are distinct from the integration; insurer refusals are not represented by an insured injury event. The employer advances the INAIL share (Art. 57, p. 36: \"Le aziende anticiperanno ai lavoratori assenti per infortuni sul lavoro\")."
         }
       }
     }

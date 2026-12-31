@@ -8,7 +8,7 @@
 | **Codice CNEL** | G011 |
 | **Ultimo rinnovo** | 19 dicembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 22 su 166 |
+| **Clausole con risposta** | 22 su 167 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -206,7 +206,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti per studio | Art. 33 | non ancora calcolata |
     | Permessi retribuiti per studio | Art. 37 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 8 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 26 e | non ancora calcolata |
@@ -214,6 +214,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Infortunio sul lavoro | Parte terza art. 12 | calcolata, lettura da confermare |
     | Malattia | Art. 26 b | non ancora calcolata |
     | Malattia | Art. 26 e | non ancora calcolata |
+    | Malattia | Part II Article 10 A; Part III Article 11 (PDF pp. 90, 101) | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Parte seconda art. 10 A | calcolata, lettura da confermare |
     | Malattia | Parte terza art. 11 | calcolata, lettura da confermare |
 

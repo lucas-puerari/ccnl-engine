@@ -658,15 +658,17 @@
       "institute": "sickness",
       "variant": "apprentice",
       "source": {
-        "document_id": "fiori-recisi-ancef-ccnl-testo",
-        "section": "Articolo 56"
+        "document_id": "cnel-167753",
+        "section": "Article 56 (PDF p. 33)"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/fiori-recisi-ancef:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sickness_rules.apprentices_excluded",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sickness/apprentice with applicable employee inputs, text rates and a collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_fiori_apprentice_statutory_only"
+      ],
+      "remediation": "Independent reading pending, including the Article 15 reference for apprentices."
     },
     {
       "id": "sickness_extended_comporto",
@@ -703,15 +705,19 @@
       "institute": "sickness",
       "variant": "ordinary_pay",
       "source": {
-        "document_id": "fiori-recisi-ancef-ccnl-testo",
-        "section": "Articolo 56"
+        "document_id": "cnel-167753",
+        "section": "Article 56 (PDF p. 33)"
       },
       "discriminant": "ordinary_pay",
-      "rule": "ccnl/fiori-recisi-ancef:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/fiori-recisi-ancef.json#work_rules.sickness_rules.day_bands",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement day 4-20 employer top-up to 75% (bundle sickness_rules.full_pay_integration_rate=1 instead), test actual payment."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_fiori_ordinary[4-242.16]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_fiori_ordinary[20-987.05]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_fiori_ordinary[21-1051.62]"
+      ],
+      "remediation": "Independent reading pending, including the Article 15 reference for apprentices."
     },
     {
       "id": "sickness_part_time_comporto",

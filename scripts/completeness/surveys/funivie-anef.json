@@ -703,7 +703,7 @@
       "clause": "Art. 11 c. 18",
       "text": 0,
       "page": 20,
-      "quote": "In caso di malattia viene mantenuto il rapporto e corrisposto agli apprendisti un trattamento economico",
+      "quote": "ragguagliato alla normale retribuzione loro spettante",
       "requirement_ids": [
         "sickness_apprentice"
       ]
@@ -747,7 +747,7 @@
       "clause": "Art. 31 p. 5",
       "text": 0,
       "page": 32,
-      "quote": "nei primi 3 giorni di malattia, è garantito dalle aziende sino al 50 per cento della retribuzione ordinaria",
+      "quote": "50 per cento della retribuzione ordinaria",
       "requirement_ids": [
         "sickness_ordinary"
       ]

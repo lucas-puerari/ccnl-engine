@@ -52,7 +52,7 @@ def _earning(result: PeriodResult) -> OvertimeEarning:
 
 
 def test_january_overtime_uses_january_pay_after_february_promotion() -> None:
-    """Price two weekday hours at 2715.28 / 204.92 * 1.25, not at 2861.88."""
+    """2 x EUR 2,715.28 / 204.92 x 1.25 = EUR 33.13, not EUR 34.91."""
     engine = PayrollEngine()
     january = _input(PayrollRun.regular(2026, 1), date(2026, 1, 28))
     february = _input(PayrollRun.regular(2026, 2), date(2026, 2, 27), "3A2")
@@ -61,6 +61,8 @@ def test_january_overtime_uses_january_pay_after_february_promotion() -> None:
         Decimal("33.13")
     )
     ordinary = engine.calculate_period(january)
+    assert ordinary.period_gross == Decimal("2715.28")
+    assert not any(isinstance(item, OvertimeEarning) for item in ordinary.pay_items)
     february = replace(february, opening_state=ordinary.closing_state)
     with pytest.raises(InvalidInputError, match="outside period"):
         engine.calculate_period(replace(february, facts=facts))

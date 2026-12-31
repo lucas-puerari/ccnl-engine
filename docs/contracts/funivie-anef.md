@@ -148,15 +148,16 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti (4 clausole) | Art. 40 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 40 assemblea | non ancora calcolata |
 
-??? note "Malattia e infortunio: 8 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 8 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 11 c. 17 | non ancora calcolata |
     | Infortunio sul lavoro | Art. 31 p. 7 | non ancora calcolata |
-    | Malattia | Art. 11 c. 18 | non ancora calcolata |
+    | Malattia | Art. 11 c. 18 (PDF p. 20) | calcolata, lettura da confermare |
     | Malattia | Art. 31 p. 4 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 31 p. 4 | non ancora calcolata |
-    | Malattia (2 clausole) | Art. 31 p. 5 | non ancora calcolata |
+    | Malattia | Art. 31 p. 5 | non ancora calcolata |
+    | Malattia | Art. 31 p. 5 (PDF p. 32) | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

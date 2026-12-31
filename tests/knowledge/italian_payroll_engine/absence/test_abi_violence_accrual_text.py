@@ -1,8 +1,8 @@
 """ABI appendix 13, signed coordinated PDF pp. 409-411.
 
 Certified gender-violence leave counts as service for the ferie,
-thirteenth, TFR and company bonus. The worker receives the statutory
-indemnity, not an additional employer top-up under this appendix.
+thirteenth, TFR and company bonus. Article 63 adds a fourth month, read as
+paid by the employer without expanding the statutory INPS indemnity.
 """
 
 from __future__ import annotations
@@ -110,3 +110,43 @@ def test_hourly_protected_leave_pays_half_a_statutory_day() -> None:
     assert [
         item.amount for item in result.pay_items if item.kind == "maternity_item"
     ] == [Decimal("49.03")]
+
+
+def test_fourth_month_is_paid_by_the_employer_only() -> None:
+    """All 22 working days of March restore one 3A1 month of EUR 2,742.34."""
+    days = tuple(date(2026, 3, n) for n in range(1, 32))
+    event = GenderViolenceLeaveEvent(
+        days=tuple(day for day in days if day.weekday() < 5),
+        days_taken_before=Decimal(90),
+    )
+    result = commercio_run(
+        event,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert [
+        item.amount for item in result.pay_items if item.kind == "absence_deduction"
+    ] == [Decimal("2742.34")]
+    assert not any(item.kind == "maternity_item" for item in result.pay_items)
+    assert [
+        item.amount for item in result.pay_items if item.item_id.endswith("_own")
+    ] == [Decimal("2742.34")]
+
+
+def test_hourly_fourth_month_is_paid_by_the_employer_only() -> None:
+    """3.7 x (EUR 2,742.34 / 204.92) rounds to EUR 49.52 of employer pay."""
+    event = GenderViolenceLeaveEvent(
+        hours=(LeaveHours(date(2026, 3, 9), Decimal("3.7")),),
+        days_taken_before=Decimal(90),
+    )
+    result = commercio_run(
+        event,
+        ccnl_id="bancari-abi",
+        level_code="3A1",
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+    )
+    assert not any(item.kind == "maternity_item" for item in result.pay_items)
+    assert [
+        item.amount for item in result.pay_items if item.item_id.endswith("_own")
+    ] == [Decimal("49.52")]

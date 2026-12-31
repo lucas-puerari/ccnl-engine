@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 novembre 2023 |
 | **Scadenza** | 31 marzo 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 270 su 271 |
+| **Clausole con risposta** | 281 su 286 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -62,12 +62,12 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 32 clausole, 26 calcolate"
+??? note "Paga base: 35 clausole, 27 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per formazione | 2019 Art. 37(2)(b), newly hired part-time induction | calcolata |
     | Compenso per formazione | Art. 80 c. 3, PDF p. 201 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Elemento perequativo | Art. 31 declaration, PDF p. 65 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Elemento perequativo | Art. 31 declaration e art. 84 c. 5, PDF pp. 65 e 211 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Elemento perequativo | Art. 8 c. 1, PDF p. 20 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Elemento ponte retributivo | Appendix 11 art. 2, PDF p. 399 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Elemento ponte retributivo | Art. 35 c. 28, PDF p. 77 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -76,6 +76,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Allegato 2 marzo 2026 | calcolata |
     | Minimo tabellare (2 clausole) | Appendix 1, PDF p. 334 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 100 c. 3, PDF p. 243 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Minimo tabellare | Art. 100 transition c. 5, PDF p. 244 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non ancora calcolata |
     | Minimo tabellare | Art. 106 c. 3, PDF p. 252 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 107 c. 5, PDF p. 254 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 113 c. 8, PDF p. 268 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -88,6 +89,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 46 c. 7, PDF p. 119 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 47 c. 3, PDF p. 120 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 50 | calcolata |
+    | Minimo tabellare | Art. 50 c. 3, PDF p. 125 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Minimo tabellare | Art. 50 transition cc. 1-3 e Allegato 2 p. 293, PDF p. 126 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non ancora calcolata |
     | Minimo tabellare | Art. 91 nota, PDF p. 224 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 92 c. 3, PDF p. 225 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 99 comma 5 | calcolata |
@@ -97,7 +100,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Superminimo aziendale | Signed coordinated text PDF p. 56 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Trattamento economico di miglior favore | Art. 33 cc. 1-3, PDF p. 67 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
 
-??? note "Scatti e premi di anzianità: 18 clausole, 17 calcolate"
+??? note "Scatti e premi di anzianità: 20 clausole, 19 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Progressione di anzianità | Art. 82, declaration, PDF p. 209 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
@@ -111,7 +114,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | 1994 ACRI art. 14 | calcolata |
     | Scatti di anzianità | 2019 Allegato 2, monthly seniority allowances e ACRI differences | calcolata |
     | Scatti di anzianità | Allegato 2, PDF p. 296 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Scatti di anzianità | Allegato 2, PDF p. 297 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Appendix 1, PDF p. 334 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Scatti di anzianità | Art. 100 transition c. 4, PDF p. 244 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 103 c. 1, PDF p. 249 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 103 c. 2, PDF p. 249 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 107 cc. 1-5, PDF pp. 253-254 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -119,9 +124,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 38 c. 2(c), PDF p. 94 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Scatti di anzianità | Art. 94 cc. 1-2, PDF p. 227 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
-??? note "Inquadramento e apprendistato: 15 clausole, 10 calcolate"
+??? note "Inquadramento e apprendistato: 16 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Apprendistato | Art. 36 c. 3, PDF p. 86 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Categoria di inquadramento | Art. 1 c. 7, PDF p. 8 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Categoria di inquadramento | Art. 101 c. 4, PDF p. 246 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Categoria di inquadramento | Art. 101 c. 5, PDF p. 247 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -138,9 +144,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Mansioni superiori temporanee | Art. 106 cc. 1-3, PDF p. 252 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo retributivo per promozione | Art. 94 c. 3, PDF p. 227 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 14 clausole, 13 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 15 clausole, 14 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Premio contrattuale | Art. 96 cc. 3-4, PDF p. 230 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Premio di risultato | Art. 52 c. 6, PDF p. 131 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Premio di risultato | Art. 52 comma 9 | calcolata |
     | Premio di risultato | Art. 58, point 8, PDF p. 148 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
@@ -155,7 +162,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 51 | calcolata |
     | Tredicesima | Art. 51 c. 4, PDF p. 129 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
-??? note "Orario, straordinari e turni: 45 clausole, 30 calcolate"
+??? note "Orario, straordinari e turni: 45 clausole, 31 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 114 c. 10, PDF p. 270 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -194,7 +201,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Art. 74 cc. 1-2, PDF p. 188 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Orario di lavoro | Art. 75 cc. 1-3, PDF p. 189 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Reperibilità | Art. 44 c. 2, PDF p. 116 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Straordinario | Art. 114 c. 16, PDF p. 271 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non ancora calcolata |
+    | Straordinario | Art. 114 c. 16, PDF p. 271 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Straordinario | Art. 114 cc. 2-3, PDF p. 269 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Straordinario | Art. 114 cc. 4-5, PDF p. 269 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Straordinario (4 clausole) | Art. 114 comma 15 | calcolata |
@@ -211,7 +218,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 117 comma 12 | calcolata |
     | Retribuzione delle festività | Art. 59 c. 4, PDF p. 152 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
-??? note "Ferie, permessi e congedi: 30 clausole, 25 calcolate"
+??? note "Ferie, permessi e congedi: 34 clausole, 32 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 64 c. 3, PDF p. 168 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -224,16 +231,20 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 60 c. 3, PDF p. 153 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Ferie | Art. 60 cc. 2-3, PDF p. 153 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Ferie | Art. 60 cc. 7-9, PDF p. 154 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
-    | Permessi e congedi | Appendix 13, signed p. 410 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
-    | Permessi e congedi | Appendix 4, art. 5, signed pp. 358-359 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Permessi e congedi | Art. 108 cc. 2, 4, 9; art. 38 c. 16(d), PDF pp. 99, 255-256 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 108 comma 7 | calcolata |
-    | Permessi e congedi | Art. 35 cc. 5-6, PDF p. 70 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Permessi e congedi | Art. 110 c. 3, PDF p. 260 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Permessi e congedi | Art. 35 cc. 5-6, PDF p. 70 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Permessi e congedi | Art. 60 c. 13, PDF p. 155 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata, lettura da confermare |
     | Permessi e congedi | Art. 61 | calcolata |
     | Permessi e congedi | Art. 61 c. 3, PDF p. 156 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Permessi e congedi | Art. 63, PDF p. 166 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 64 c. 6, PDF p. 168 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Permessi e congedi | Art. 64 c. 9 p. 169; Appendix 4 art. 5 pp. 358-359 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 64 comma 7 | calcolata |
     | Permessi e congedi | Art. 64 comma 9 | calcolata |
     | Permessi e congedi | Art. 65 cc. 3-10, PDF pp. 170-171 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Permessi e congedi | Art. 66 c. 14, PDF p. 174 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 67 c. 5, PDF p. 176 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi e congedi | Art. 69 comma 3 | calcolata |
     | Permessi per studio | 2019 Art. 37(2) | calcolata |
@@ -261,20 +272,20 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 66 c. 7, PDF p. 173 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Malattia | Art. 66 c. 8, PDF p. 173 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
-??? note "Maternità, paternità e famiglia: 5 clausole, 4 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 67 c. 1, PDF p. 176 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Congedo parentale (2 clausole) | Appendice 4, PDF pp. 360-361 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Permessi per motivi familiari | Appendix 13, PDF pp. 409-411 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Permessi per motivi familiari | Appendix 13, signed p. 410 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Permessi per motivi familiari | Art. 63, PDF p. 166 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 40 clausole, 32 calcolate"
+??? note "Indennità, trasferte e rimborsi: 42 clausole, 34 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di funzione | Art. 91 c. 7, PDF p. 224 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Indennità di funzione | Art. 94 c. 3, PDF p. 227 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Indennità di funzione | Art. 94 transitory norma, PDF p. 228 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Indennità di funzione | Art. 94 transitory norma, PDF p. 228 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Indennità di funzione | Art. 95 c. 2, PDF p. 229 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Indennità di funzione | Signed coordinated text PDF p. 224 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Indennità di rischio (2 clausole) | Allegato 5 | calcolata |
@@ -301,10 +312,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di trasporto | Art. 53 comma 5 | calcolata |
     | Indennità per centralinisti non vedenti | Art. 76, PDF p. 190 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Indennità per disabilità | Art. 77 comma 9 | calcolata |
+    | Indennità per incarichi particolari | Art. 38 c. 14, PDF p. 98 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Indennità per lavori in sottosuolo | Allegato 3 | calcolata |
     | Indennità per lavori in sottosuolo | Art. 53 comma 4 | calcolata |
     | Rimborso spese legali | Art. 47 c. 9, PDF p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Rimborso spese legali (2 clausole) | Art. 47 cc. 1-2, PDF p. 120 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Trasferta | Art. 117 c. 1, PDF p. 276 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non ancora calcolata |
     | Trattamento economico nel trasferimento | Art. 20 c. 3, PDF p. 43 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
 
 ??? note "Part-time e contratti a termine: 5 clausole, 2 calcolate"
@@ -316,7 +329,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Part-time | Signed art. 38 c. 16(a), PDF p. 98 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Periodo minimo di occupazione | Art. 23 c. 2, PDF p. 48 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
 
-??? note "Fondi, previdenza e welfare: 20 clausole, 9 calcolate"
+??? note "Fondi, previdenza e welfare: 21 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Borsa di studio per figli | 2019 Art. 66 | calcolata |
@@ -328,13 +341,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributo del FOC alle imprese | Art. 35 cc. 7-11 e 21, PDF pp. 70-72, 75 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Contributo per gli studi | Art. 69 comma 8 | calcolata |
     | Copertura assicurativa dei quadri | Art. 48, PDF p. 122 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
-    | Copertura non autosufficienza | Art. 72 c. 2, PDF p. 186 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Copertura non autosufficienza | Art. 72 c. 2, PDF p. 186 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Fondo di solidarietà | Allegato 10 art. 10 c. 2, PDF p. 326 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non ancora calcolata |
     | Fondo di solidarietà | Allegato 10 art. 5 c. 1(b), PDF p. 320 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Fondo di solidarietà (2 clausole) | Allegato 10 art. 6 c. 1(a), PDF p. 321 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Fondo di solidarietà | Art. 35 comma 28 | calcolata |
     | Fondo di solidarietà | Rinnovo art. 6 c. 1(b), PDF p. 14 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/173022) | calcolata |
     | Fondo pensione | Previdenza complementare declaration, PDF p. 58 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
-    | Fondo sanitario | Art. 71 cc. 1, 3-4, PDF p. 185 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
+    | Fondo sanitario | Art. 71 cc. 1, 3-5, PDF p. 185 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Previdenza complementare | Appendix 2, PDF p. 336 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Sostegno del F.O.C. | Art. 35 cc. 16-19, PDF pp. 73-75 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
 
@@ -346,9 +360,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Sospensione disciplinare | Art. 49 c. 1(c), PDF p. 123 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Trattenute sulla retribuzione | Art. 43 c. 4, PDF p. 115 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
 
-??? note "Fine del rapporto e TFR: 24 clausole, 18 calcolate"
+??? note "Fine del rapporto e TFR: 25 clausole, 19 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Cessazione del rapporto | Art. 89 c. 1, PDF p. 218 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Cessazione del rapporto | Art. 98, PDF p. 239 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Preavviso | 2015 ABI allegato 6 | non cambia la busta paga |
     | Preavviso | 2019 Art. 83 | calcolata |
@@ -360,7 +375,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 86(b) p. 215; Allegato 6(2) p. 303 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Preavviso (2 clausole) | Art. 87 c. 6, PDF p. 216 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Preavviso (2 clausole) | Art. 87(5) p. 216; Allegato 6(4) p. 305 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Preavviso | Art. 88 c. 3, PDF p. 218 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
+    | Preavviso | Art. 88 c. 3, PDF p. 217 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Preavviso | Art. 88 cc. 1-2, PDF p. 217 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Premio di fine rapporto | Art. 88 c. 4, PDF p. 217 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Trattamento di fine rapporto | Appendice n. 5, PDF p. 362 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |

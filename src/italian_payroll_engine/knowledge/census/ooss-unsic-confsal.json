@@ -893,14 +893,16 @@
       "variant": "apprentice",
       "source": {
         "document_id": "cnel-v925-2026-03-26",
-        "section": "Appendice 1, malattia e infortunio"
+        "section": "Appendice 1, malattia e infortunio (PDF p. 49)"
       },
       "discriminant": "apprentice",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Appendice 1, malattia e infortunio sickness/apprentice; collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_apprentice_first_day"
+      ],
+      "remediation": "Appendix applies the ordinary treatment; first-day payroll covered."
     },
     {
       "id": "sickness_comporto_200_730",
@@ -908,14 +910,17 @@
       "variant": "comporto_200_730",
       "source": {
         "document_id": "cnel-v925-2026-03-26",
-        "section": "Art. 52"
+        "section": "Art. 52 (PDF p. 32)"
       },
       "discriminant": "comporto_200_730",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.comporto_windows",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Replace 180 days in 365 with 200 days in 730; exclude certified serious conditions and test. Existing bundle field is partial or obsolete and does not compute the 2026 clause."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_ordinary[9-200-0.00]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_ordinary[9-201-0.00]"
+      ],
+      "remediation": "Single-spell 200/201 boundary covered; anchoring, intervening non-work days and certified exclusions need dedicated cases."
     },
     {
       "id": "sickness_day_21_180",
@@ -923,14 +928,17 @@
       "variant": "day_21_180",
       "source": {
         "document_id": "cnel-v925-2026-03-26",
-        "section": "Art. 51, I"
+        "section": "Art. 51, I (PDF p. 31)"
       },
       "discriminant": "day_21_180",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.full_pay_integration_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule matches the cited 2026 value or rate, but no exact collected CCNL-specific pytest scenario proves this variant; add such a test."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_ordinary[3-21-989.62]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_ordinary[7-180-67.17]"
+      ],
+      "remediation": "Ordinary final paid day covered; review independently."
     },
     {
       "id": "sickness_day_4_20",
@@ -938,14 +946,17 @@
       "variant": "day_4_20",
       "source": {
         "document_id": "cnel-v925-2026-03-26",
-        "section": "Art. 51, I"
+        "section": "Art. 51, I (PDF p. 31)"
       },
       "discriminant": "day_4_20",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 51, I sickness/day_4_20; collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_ordinary[3-4-267.54]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_ordinary[3-20-922.45]"
+      ],
+      "remediation": "Net target with INPS offset covered; review independently."
     },
     {
       "id": "sickness_protected",
@@ -968,14 +979,17 @@
       "variant": "waiting_first_four",
       "source": {
         "document_id": "cnel-v925-2026-03-26",
-        "section": "Art. 51, I"
+        "section": "Art. 51, I (PDF p. 31)"
       },
       "discriminant": "waiting_first_four",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.carenza_integration_rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "The engine reads the 100% waiting-day integration, but the bundle does not limit it to the first four annual episodes; model the episode counter and add a collected ooss-unsic-confsal Art. 51 test for first and fifth episodes."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_waiting_event_cap[4-72.39]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_waiting_event_cap[5-0.00]"
+      ],
+      "remediation": "Fourth and fifth ordinary events covered; full-pay protected-event override remains open."
     },
     {
       "id": "sunday_holiday_protected_absence",

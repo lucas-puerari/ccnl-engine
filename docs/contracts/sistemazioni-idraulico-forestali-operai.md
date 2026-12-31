@@ -72,7 +72,12 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 ## Cosa prevede il contratto
 
-Il testo non è ancora stato letto clausola per clausola.
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Malattia e infortunio: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Malattia | Article 62, paragraph 1 (PDF p. 22) | calcolata, lettura da confermare |
 
 ## Limiti chiusi
 

@@ -1354,7 +1354,7 @@
     "effective_until": null,
     "source": "https://redigo.info/",
     "published_at": "2026-09-11",
-    "source_hash": "f6150aa76d062912ff204d0034bb356299f2f061b92922ad987cff0b41e8299f",
+    "source_hash": "cf03bcd28178145bad1a2d9502bc482ec9ec02402a3526ea5c0b27d1461fd773",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -1919,19 +1919,22 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "sistemazioni-idraulico-forestali-operai",
-            "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)",
-            "kind": "tabella_retributiva",
-            "url": "https://redigo.info/"
+            "document_id": "ccnl-idraulico-forestale-2021-2024",
+            "title": "CCNL sistemazione idraulico-forestale e idraulico-agraria 2021-2024",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "section": "Art. 60 -- Assicurazioni sociali (trattamento INPS; nessuna integrazione datoriale nazionale)"
+          "page": "92-94",
+          "section": "Articles 60-62",
+          "quote": "in quantità non superiore alla differenza tra l’80% della retribuzione"
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-11T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2021-01-01"
-        }
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "INPS ordinary statutory sickness remains in payroll; there is no unconditional national employer top-up. CIMIF applies its own schedule and pays at most the difference up to 80% of global daily pay; the employer can instead pay the fund benefit directly. Its rate and eligibility are not specified by the national clause and direct settlement is open. Permanent operai have 180 days over 12 months; the 2025 renewal restates that limit on PDF p. 22 and names sickness among statutory advances. The apprentice operaio follows ordinary rules under Article 7. Fixed-term protection and requested unpaid leave remain open."
       },
       "comporto_windows": [
         {
