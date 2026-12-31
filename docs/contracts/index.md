@@ -39,7 +39,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | 317.554 | dicembre&nbsp;2026 | 151 su 151 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | 291.295 | novembre&nbsp;2023 | 270 su 271 | 📝&nbsp;Bozza |
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
-| [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | 210.296 | marzo&nbsp;2024 | 40 su 331 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | 210.296 | marzo&nbsp;2024 | 64 su 330 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | 192.966 | agosto&nbsp;2026 | 66 su 167 | 📝&nbsp;Bozza |
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
@@ -53,7 +53,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Area Sanità 2022-2024 — ARAN (Dirigenti Medici e Veterinari SSN)](dirigenza-sanitaria-medico-veterinaria-aran.md) | 133.021 | febbraio&nbsp;2026 | 8 su 117 | 📝&nbsp;Bozza |
 | [CCNL Telecomunicazioni — Assotelecomunicazioni (Asstel)](telecomunicazioni-asstel.md) | 132.714 | novembre&nbsp;2025 | 22 su 174 | 📝&nbsp;Bozza |
 | [CCNL Acconciatura ed Estetica — Confartigianato/CNA](acconciatura-estetica-confartigianato.md) | 129.883 | maggio&nbsp;2024 | 88 su 88 | 🤖&nbsp;AI |
-| [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | 123.298 | dicembre&nbsp;2025 | 16 su 525 | 📝&nbsp;Bozza |
+| [CCNL Igiene Ambientale — Servizi Ambientali e di Igiene Urbana](igiene-ambientale-utilitalia.md) | 123.298 | dicembre&nbsp;2025 | 49 su 525 | 📝&nbsp;Bozza |
 | [CCNL Area Alimentazione e Panificazione — Artigianato (Confartigianato/CNA)](panificazione-artigianato-confartigianato.md) | 116.360 | giugno&nbsp;2024 | 6 su 9 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori dell'industria del legno, del sughero, del mobile, dell'arredamento e delle industrie affini (Federlegno-Arredo)](legno-arredamento-federlegno.md) | 112.376 | settembre&nbsp;2026 | 38 su 268 | 📝&nbsp;Bozza |
 | [CCNL Autoferrotranvieri e Internavigatori (Mobilita/TPL)](autoferrotranvieri-internavigatori.md) | 111.699 | dicembre&nbsp;2024 | 20 su 167 | 📝&nbsp;Bozza |

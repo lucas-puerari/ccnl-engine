@@ -9,7 +9,7 @@ plus the other allowances at full value.  No seniority is declared.
 
 from __future__ import annotations
 
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -141,6 +141,44 @@ def test_igiene_ambientale_pays_edr_and_integrativa_in_full() -> None:
     assert _allowances(result) == {"EDR": _D("10.33"), "INDEMN_INT": _D("50.00")}
     assert result.period_gross == _D("1506.10")
     assert _scaling(result).inputs["unscaled"] == "EDR,INDEMN_INT"
+
+
+@pytest.mark.census("igiene-ambientale-utilitalia")
+@pytest.mark.parametrize(
+    ("level", "base", "steps"),
+    [
+        ("D2", "1439.36", ((0, 80), (14, 80), (15, 90), (29, 90))),
+        ("D1", "1807.21", ((0, 80), (14, 80), (15, 90), (29, 90))),
+        ("C2", "2007.10", ((0, 75), (11, 75), (12, 85), (23, 85), (24, 90), (29, 90))),
+        ("C1", "2148.77", ((0, 85), (11, 85), (12, 90), (23, 90), (24, 95), (35, 95))),
+        ("B2", "2316.73", ((0, 85), (12, 90), (24, 95))),
+        ("B1", "2545.29", ((0, 85), (12, 90), (24, 95))),
+        ("A2", "2804.50", ((0, 85), (12, 90), (24, 95))),
+        ("A1", "3198.56", ((0, 85), (12, 90), (24, 95))),
+        ("Q", "3518.41", ((0, 85), (12, 90), (24, 95))),
+    ],
+    ids=["D2", "D1", "C2", "C1", "B2", "B1", "A2", "A1", "Q"],
+)
+def test_igiene_pay_within_each_training_period(
+    level: str, base: str, steps: tuple[tuple[int, int], ...]
+) -> None:
+    """Art. 14 c. 5, 2022 pp. 50-51 and consolidated p. 41.
+
+    Use the March 2026 minimum of the destination level (p. 96), not the
+    pay of a lower grade. E.g. C2 at month 12: 2007.10 x 0.85 = 1706.04.
+    """
+    for elapsed, percent in steps:
+        result = regular_period(
+            month=3,
+            employment=Employment(
+                ccnl_id="igiene-ambientale-utilitalia",
+                level_code=level,
+                contract_type=Apprentice(months_elapsed=elapsed),
+            ),
+        )
+        assert _base_salary(result) == (_D(base) * percent / 100).quantize(
+            _D("0.01"), rounding=ROUND_HALF_UP
+        ), elapsed
 
 
 def test_under_classification_track_records_no_scaling() -> None:

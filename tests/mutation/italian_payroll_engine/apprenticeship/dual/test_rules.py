@@ -1,13 +1,14 @@
 """Hand oracle: first- and third-level apprentices of the Industria alimentare.
 
 FLAI text of the CCNL 2023-2027 (sha256 11792ad3…), art. 21 B and C (PDF
-pp. 56 and 58).  June 2026: level 3A T.E.M. 1,746.84, I.A.R. 95.26.
+pp. 56 and 58). June 2026: level 3A T.E.M. on p. 116 comprises base
+1,746.84, contingenza 525.83 and E.D.R. 10.33; I.A.R. is 95.26.
 
 - First level, qualifica, second school year: 55% of T.E.M. and I.A.R. at
   the conventional level 3A on the work hours, 20% on the training at the
   employer, nothing on the school hours.  60 school, 20 training and 80
   work hours: (80 x 0.55 + 20 x 0.20) / 160 = 0.30 of T.E.M. and I.A.R.;
-  1,746.84 x 0.30 = 524.052 -> 524.05, 95.26 x 0.30 = 28.578 -> 28.58.
+  by component that gives 524.05, 157.75, 3.10 and 28.58.
 - Third level, programme of 24 months: two levels below the destination in
   the first half, one below in the second; one below in a programme of at
   most 12 months.
@@ -88,9 +89,14 @@ def _first(**facts: object) -> Apprentice:
 
 
 def test_a_second_year_qualifica_apprentice() -> None:
-    """T.E.M. and I.A.R. of 3A at 0.30; no contingenza, EDR or scatti."""
+    """T.E.M. and I.A.R. of 3A at 0.30, with no seniority increment."""
     chain = _chain(_first(track="qualifica", school_year=2, hours=_HOURS))
-    assert _pay(chain) == {"base": Decimal("524.05"), "IAR": Decimal("28.58")}
+    assert _pay(chain) == {
+        "base": Decimal("524.05"),
+        "CONTINGENZA": Decimal("157.75"),
+        "EDR": Decimal("3.10"),
+        "IAR": Decimal("28.58"),
+    }
     assert chain.seniority == 0
 
 
@@ -258,13 +264,14 @@ def _period_input(apprentice: Apprentice) -> PeriodInput:
 
 
 def test_a_period_of_a_first_level_apprentice() -> None:
-    """The run posts the weighed T.E.M. and I.A.R., and no contingenza."""
+    """The run posts all components of the weighted T.E.M. and I.A.R."""
     apprentice = _first(track="qualifica", school_year=2, hours=_HOURS)
     result = PayrollEngine.bundled().calculate_period(_period_input(apprentice))
     pay = {i.item_id: i.amount for i in result.pay_items}
     assert pay["base_salary_2026-06-regular"] == Decimal("524.05")
     assert pay["allowance_IAR_2026-06-regular"] == Decimal("28.58")
-    assert "allowance_CONTINGENZA_2026-06-regular" not in pay
+    assert pay["allowance_CONTINGENZA_2026-06-regular"] == Decimal("157.75")
+    assert pay["allowance_EDR_2026-06-regular"] == Decimal("3.10")
 
 
 def test_the_request_keeps_the_programme_and_the_hours() -> None:
