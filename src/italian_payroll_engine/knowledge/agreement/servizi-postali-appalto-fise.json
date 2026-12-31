@@ -2394,7 +2394,7 @@
     "effective_from": "2023-12-21",
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
-    "source_hash": "8df9f6bf0e4871a5269b32f6a61371d1ce4ad34d5c36888ea02f5a51018cf2cd",
+    "source_hash": "985fb7e1fd2d7dd55c869650472e43ef89ad9be928542d5b3c2d64b1914431f4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3561,8 +3561,37 @@
             "verification_status": "unverified",
             "effective_from": "2023-12-21"
           },
-          "transformation": "Clerks only: full global gross wage (base, seniority and other increases) through clinical recovery, including the waiting days, with the whole INAIL payment set off and no employer advance. Chapter C excludes probation and worker fault; the payroll injury event presumes the covered case, with no worker-fault input. Manual workers use a narrower base of tabular pay and contingency only and are not represented by this override."
+          "transformation": "Clerks only: full global gross wage (base, seniority and other increases) through clinical recovery, including the waiting days, with the whole INAIL payment set off and no employer advance. Chapter C excludes probation and worker fault; the payroll injury event presumes the covered case, with no worker-fault input. Manual workers use a narrower base of tabular pay and contingency only and use a separate category rule."
         }
+      },
+      "operaio": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "slp-cisl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-2506",
+              "title": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+              "kind": "altro",
+              "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+              "published_on": "2023-12-21"
+            },
+            "page": "43",
+            "section": "Art. 25 c. 18",
+            "quote": "retribuzione base dal primo giorno lavorativo di assenza fino a guarigione clinica."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:18:25+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-12-21"
+          },
+          "transformation": "Manual workers after probation: contractual base only, excluding seniority and additional allowances, through clinical recovery with full insurer offset. The statutory waiting minimum remains due. Worker fault is not modelled."
+        },
+        "base_pay_only": true
       }
     }
   }

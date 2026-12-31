@@ -65,13 +65,13 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 28 | H442 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | terziario | 317.554 | 2026 | ✅ | — | 60 / 35 / 0 / 0 | 151 su 151 | 🤖 |
 | 29 | J241 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | credito | 291.295 | 2023 | ⏳ | base_salary (dal 01/01/2027) | 435 / 20 / 0 / 0 | 281 su 286 | 📝 |
 | 30 | B011 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | chimica | 215.950 | 2025 | ⏳ | base_salary (dal 01/07/2027) | 429 / 3 / 0 / 0 | 157 su 157 | 🤖 |
-| 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | 2024 | ✅ | — | 290 / 11 / 0 / 0 | 64 su 330 | 📝 |
+| 31 | E012 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | industria | 210.296 | 2024 | ✅ | — | 290 / 11 / 0 / 0 | 65 su 330 | 📝 |
 | 32 | H008 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | terziario | 195.873 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 110 / 11 / 0 / 0 | 153 su 153 | 🤖 |
 | 33 | S005 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | Pubblica Amministrazione — Comparto Funzioni Centrali | 192.966 | 2026 | ✅ | — | 52 / 12 / 0 / 0 | 66 su 167 | 📝 |
 | 34 | F015 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | edilizia | 178.173 | 2025 | ⚠️ | base_salary | 117 / 17 / 0 / 0 | 208 su 208 | 🤖 |
 | 35 | B371 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | gomma-plastica | 161.320 | 2025 | ✅ | — | 137 / 0 / 0 / 0 | 155 su 155 | 🤖 |
 | 36 | D014 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | industria | 157.917 | 2024 | ✅ | — | 297 / 1 / 0 / 0 | 232 su 232 | 🤖 |
-| 37 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | 146.397 | 2020 | ✅ | — | 73 / 44 / 0 / 0 | 95 su 184 | 📝 |
+| 37 | T011 | [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | Sanità privata | 146.397 | 2020 | ✅ | — | 73 / 44 / 0 / 0 | 96 su 184 | 📝 |
 | 38 | V751 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | tessile moda chimica ceramica artigianato | 143.396 | 2024 | ✅ | — | 89 / 8 / 0 / 0 | 6 su 14 | 📝 |
 | 39 | T141 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | servizi socio-assistenziali | 134.985 | 2025 | ✅ | — | 71 / 1 / 0 / 0 | 192 su 192 | 🤖 |
 | 40 | N/A | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | Pubblica Sicurezza — Forze di Polizia ad ordinamento civile | 133.775 | 2025 | ✅ | termination_notice | 73 / 130 / 0 / 0 | 16 su 64 | 📝 |
@@ -103,7 +103,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 66 | K321 | [CCNL Gas e Acqua — Utilitalia/Proxigas/Anfida/Assogas](gas-acqua-utilitalia.md) | gas e acqua | 55.914 | 2025 | ✅ | — | 60 / 15 / 0 / 0 | 10 su 109 | 📝 |
 | 67 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | vigilanza-privata | 55.327 | 2023 | ✅ | — | 67 / 2 / 0 / 0 | 119 su 119 | 🤖 |
 | 68 | HV17 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)](vigilanza-privata-assiv-sf.md) | vigilanza privata — servizi fiduciari (SF) | 55.327 | 2023 | ✅ | — | 66 / 0 / 0 / 0 | 24 su 101 | 📝 |
-| 69 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | 53.767 | 2025 | ✅ | — | 62 / 1 / 0 / 0 | 23 su 191 | 📝 |
+| 69 | D018 | [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | tessile abbigliamento moda PMI | 53.767 | 2025 | ✅ | — | 62 / 1 / 0 / 0 | 24 su 191 | 📝 |
 | 70 | H058 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | turismo — alberghi, campeggi, pubblici esercizi, agenzie di viaggi | 52.092 | 2024 | ✅ | — | 63 / 7 / 0 / 0 | 32 su 279 | 📝 |
 | 71 | B018 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | chimica | 50.006 | 2026 | ⚠️ | base_salary | 89 / 4 / 0 / 0 | 94 su 94 | 🤖 |
 | 72 | I810 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | trasporto aereo | 46.026 | 2025 | ✅ | — | 67 / 39 / 0 / 0 | 15 su 104 | 📝 |

@@ -5686,7 +5686,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "source_hash": "471d1d1bcdcb3ef797499b7f1f5b0be4c91a065d60b66d2f92458fb1ccd1a73c",
+    "source_hash": "20725efa02cae7dcc1514944a332b3674cafac23102c63d192928b58149262b2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6849,6 +6849,37 @@
               }
             ]
           }
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "after_probation": "everyone",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "autostrade-ccnl-2023-stesura-2024",
+              "title": "CCNL Autostrade e trafori 18 luglio 2023, stesura armonizzata firmata 5 luglio 2024",
+              "kind": "altro",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_AUTOSTRADE_stesura_5luglio2024_firmato.pdf",
+              "published_on": "2024-07-05",
+              "sha256": "a15133d6a3db6a0dbc9d8b48934d607ec4f3fe56c96f2c8aaf207d3f7212c2d5"
+            },
+            "page": "48",
+            "section": "Art. 22 c. 2",
+            "quote": "nica e assicura la retribuzione al 100% per tutta la durata dell’assenza\n   stessa, ovviamente dedotto quanto eventualmente egli abbia diritto a\n   percepire dagli istituti assicurativi e mutualistici."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-01-01"
+          },
+          "transformation": "After probation, full ordinary gross pay, including waiting days, through clinical recovery. Deduct the full INAIL benefit; other insurer payments are not represented."
         }
       }
     }

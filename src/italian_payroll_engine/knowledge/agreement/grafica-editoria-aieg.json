@@ -5478,7 +5478,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "687d9c598137ea7930340ceafa3ce913331fad8e816a640cd4a29bab88f81687",
+    "source_hash": "dbdcb583cd9084cf51a32b6e4f8b078fa97c19bada614d84ca02f80cbc43e251",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6626,7 +6626,36 @@
             "verification_status": "unverified",
             "effective_from": "2024-01-01"
           },
-          "transformation": "For INAIL-insured clerks, employer pays the injury day and brings ordinary pay excluding overtime to 100% net from the next day, including waiting, until temporary indemnity entitlement ends. Offset the entire indemnity. Article 12 gives no advance. The separate apprentice and manual-worker hourly rules are not represented by this override."
+          "transformation": "For INAIL-insured clerks, employer pays the injury day and brings ordinary pay excluding overtime to 100% net from the next day, including waiting, until temporary indemnity entitlement ends. Offset the entire indemnity. Article 12 gives no advance. The manual-worker payroll treatment uses a separate category rule."
+        }
+      },
+      "operaio": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "grafici-ccnl-2021-01-19",
+              "title": "CCNL Grafici editoriali, 19 gennaio 2021",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+              "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+            },
+            "page": "47, 91",
+            "section": "Parte prima, apprendistato; parte terza, operai, punto B",
+            "quote": "raggiungere il 100% della retribuzione giornaliera normale di fatto netta"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-12-19"
+          },
+          "transformation": "Manual workers and apprentices: full ordinary net pay excluding overtime, including the waiting days, through temporary indemnity. Manual workers receive the insurer advance by delegation; the apprentice clause does not separately mandate it. Ordinary work-pattern quota is used; separate hourly fifth/sixth calculations are not represented."
         }
       }
     },

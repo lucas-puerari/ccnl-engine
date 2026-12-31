@@ -1455,11 +1455,14 @@
         "section": "Art. 27"
       },
       "discriminant": "temporary_pay_difference",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.higher_duties",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher_duties/temporary_pay_difference per Art. 27 including date and eligibility; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_general_food_duty_difference[day_one]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_general_food_duty_difference[replacement_split]"
+      ],
+      "remediation": "Independently verify the standard Art. 27 reading. Caller declares the general clause and protected replacement status; special subsectors are tracked separately."
     },
     {
       "id": "late_payment_interest_and_notice",

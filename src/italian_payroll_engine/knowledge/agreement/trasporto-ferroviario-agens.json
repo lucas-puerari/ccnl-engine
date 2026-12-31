@@ -3278,7 +3278,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "2e60600ca88c9f36cc30ad65f144df3fff3e45beb92f442b6ba5d64fe29cda45",
+    "source_hash": "ec894d5cc24ef579f8d2344e3b2472f5f8444cce68791601e27e8a1cf845cb94",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4147,6 +4147,38 @@
         },
         "transformation": "Over 12 hours away, EUR 35.00 a day (1.1 d); over 4 and up to 12 hours, a flat refund of EUR 16.00 (1.2 c); abroad 30% more (1.5): 45.50 and 20.80; outside the TFR (art. 85). The residual fraction of a mission over 24 hours is paid in proportion to the daily allowance (1.1 d): that day's amount is the caller's daily_amount.",
         "note": "Scanned PDF: the quote is read from the OCR of the page."
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "prior_net_pay": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "orsa-2025",
+              "title": "CCNL Mobilità/Area AF del 22 maggio 2025",
+              "kind": "associazione",
+              "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+              "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+            },
+            "page": "84",
+            "section": "Art. 32 cc. 2 and 3",
+            "quote": "100% del trattamento economico complessivo netto calcolato come media degli ultimi tre mesi"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:18:25+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-05-22"
+          },
+          "transformation": "Full prior three-month average net pay from the first absence day through clinical recovery, with advance and offset. The stated monthly average must exclude overtime, business travel, transfer and individual mobility indemnities. Fall back to current ordinary pay with a notice."
+        }
       }
     }
   }

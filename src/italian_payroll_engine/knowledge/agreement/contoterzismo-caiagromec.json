@@ -2799,7 +2799,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "3c12b6a1db3d8d6ab8c8d1287dee26260d8c4c7f309456d32c4b2047dfe025c1",
+    "source_hash": "8a0f27d337a29d5adda7ebc26d0ccb6f094598faf24c37c299d660e2d93b0f06",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3919,7 +3919,87 @@
             "verification_status": "unverified",
             "effective_from": "2024-06-18"
           },
-          "transformation": "Recognised manual workers and apprentices in the manual category: full ordinary gross pay, including the injury date and three waiting days, through day 180 of absence counted from the day after the accident. Offset the entire INAIL benefit and do not advance it. The clerk rule is separate and cumulates absences over twelve months; not priced by this manual-worker clause. Job protection for permanent manual workers lasts to recovery or expiry of temporary benefit."
+          "transformation": "Recognised manual workers and apprentices in the manual category: full ordinary gross pay, including the injury date and three waiting days, through day 180 of absence counted from the day after the accident. Offset the entire INAIL benefit and do not advance it. The separate clerk rule also cumulates absences over twelve months. Job protection for permanent manual workers lasts to recovery or expiry of temporary benefit."
+        }
+      },
+      "impiegato": {
+        "carenza_rate": "1",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 6,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 60,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 121,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 6,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "faicisl-ccnl-contoterzismo-2024-2027",
+              "title": "CCNL Contoterzismo in agricoltura CAI-Agromec 2024-2027 (FAI-CISL, scansione)",
+              "kind": "associazione",
+              "url": "https://www.faicisl.it/attachments/article/2347/CCNL%20CONTOTERZISMO%202024-2027.pdf",
+              "published_on": "2024-01-01",
+              "sha256": "5c5e88717c711c94159a8104f5d6217ded8efb3e75dc3361952687e476175022"
+            },
+            "page": "28",
+            "section": "Art. 27 B2",
+            "quote": "sospensione per infortunio o malattia professionale si sommano quando si verificano nell'arco di"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-06-18"
+          },
+          "transformation": "Clerks: full and half gross salary in successive periods of 3, 5 or 6 months each by seniority, offsetting the insurer. Bands cover one episode, not the 12-month lookback. The over-ten-year tier uses the first completed month beyond ten years."
         }
       }
     }

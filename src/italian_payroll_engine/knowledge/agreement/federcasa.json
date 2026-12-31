@@ -2476,7 +2476,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
-    "source_hash": "9dc592c3ff0031170f8f08edb57b5aaab8022534e57f87914cdbb08f3e0a74bc",
+    "source_hash": "36bbf24ac70cdf13f5e6c74c208f2d0e3a32ec5d4ace030f2c9bba83105fd21d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3170,6 +3170,35 @@
           "effective_from": "2024-11-06"
         },
         "note": "Art. 68 does not say whether the indemnity is in the TFR base. Not modelled: the consensual early end of c. 6 and the employer's immediate end of a resignation notice of c. 7."
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cislfp-it-wp-content-uploads-2024-11-ccnl-federcasa-2022-2024-pdf",
+              "title": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "kind": "altro",
+              "url": "https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf",
+              "published_on": "2024-11-06"
+            },
+            "page": "47",
+            "section": "Art. 51 cc. 6 and 8",
+            "quote": "spetta al lavoratore la retribuzione intera sino alla guarigione clinica."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-11-06"
+          },
+          "transformation": "Full ordinary gross pay through clinical recovery, including the waiting days. Offset the entire statutory benefit; no contractual advance stated. Other insurance benefits and service illness outside the insured injury event are not represented."
+        }
       }
     }
   }

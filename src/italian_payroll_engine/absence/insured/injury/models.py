@@ -127,6 +127,9 @@ class InjuryRules(BaseModel):
             for the rest, in place of ``carenza_rate``.
         normal_pay: Whether those shares and the ``integration_bands`` are of
             the minimum, the seniority and the individual increases alone.
+        base_pay_only: Whether the target excludes seniority and all allowances.
+        prior_net_pay: Whether the target uses average monthly net pay before
+            the injury instead of current ordinary pay.
         excluded: Codes of the elements ``carenza_rate`` and the bands leave out,
             after the first ``excluded_after_days`` from the injury.
         integration_rate: Share of the pay the top-up reaches, ``None`` for none.
@@ -202,6 +205,8 @@ class InjuryRules(BaseModel):
     carenza_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     waiting_shares: tuple[Decimal, ...] = ()
     normal_pay: bool = False
+    base_pay_only: bool = False
+    prior_net_pay: bool = False
     excluded: tuple[str, ...] = ()
     excluded_after_days: int = Field(default=0, ge=0)
     integration_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))

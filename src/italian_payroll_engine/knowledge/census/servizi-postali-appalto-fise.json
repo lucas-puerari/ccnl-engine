@@ -17,7 +17,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_ordinary_injury_to_recovery[postal-clerk]"
       ],
-      "remediation": "Clerks only. The fault exception and separate tabular-plus-contingency base for manual workers remain open."
+      "remediation": "Clerk scenario. The fault exception remains open."
     },
     {
       "id": "workplace_injury_manual_workers",
@@ -30,9 +30,11 @@
       "discriminant": "manual_workers",
       "rule": "ccnl/servizi-postali-appalto-fise:workplace_injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Article 32 limits the manual target to tabular pay and contingency only; do not apply the clerk rule."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_postal_manual_worker_excludes_edr_from_target"
+      ],
+      "remediation": "Article 25 c. 18 is priced on tabular pay and contingency; independent extraction review and the fault exception remain open."
     }
   ]
 }

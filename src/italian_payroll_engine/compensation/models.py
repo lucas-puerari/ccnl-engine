@@ -174,6 +174,7 @@ class CCNLParameters(BaseModel):
     solidarity_fund: SolidarityFund | None = None
     solidarity_funds: tuple[SolidarityFund, ...] = ()
     hourly_pay: HourlyPay | None = None
+    monthly_duty_hours: RuleProvenance | None = None
     hardship: HardshipAllowances | None = None
     service_percentage: ServicePercentage | None = None
     home_work: HomeWorkRules | None = None
