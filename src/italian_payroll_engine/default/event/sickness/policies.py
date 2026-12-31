@@ -38,6 +38,9 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "no certificate that the days are of one illness: the ordinary comporto"
     ),
     "SicknessEpisode.periodic_check": absence_is_fact("an ordinary sickness absence"),
+    "SicknessEpisode.medical_visit_hours": absence_is_fact(
+        "an illness or whole-day visit, not an hourly appointment in the history"
+    ),
     "SicknessEpisode.missed_check_on": absence_is_fact(
         "no medical check missed without a reason"
     ),

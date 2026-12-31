@@ -158,6 +158,9 @@ class SicknessEpisode:
             another.  ``None`` pays the ordinary sick pay, with a notice where
             the CCNL has the clause.  Not for a suspension at zero hours, as
             above.
+        medical_visit_hours: Certified hourly appointment stored in the sickness
+            history, not a calendar day of illness. Use MedicalVisitEvent to
+            calculate an appointment in the current run.
 
     Raises:
         InvalidInputError: When the identifier is blank, a day is not a
@@ -203,6 +206,7 @@ class SicknessEpisode:
     wage_guarantee_net: Decimal | None = None
     during_notice: bool | None = None
     in_wage_guarantee: bool | None = None
+    medical_visit_hours: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         validate_episode(self)

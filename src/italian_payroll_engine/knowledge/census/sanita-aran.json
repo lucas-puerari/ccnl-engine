@@ -621,11 +621,16 @@
         "section": "Art. 54 c. 1"
       },
       "discriminant": "appointments",
-      "rule": "ccnl/sanita-aran:medical_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules.medical_visit_hours_limit",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "PDF pp. 78-79: count six permit hours as one sickness day; apply the sickness bands and preserve the hourly exception."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_medical_visits_text.py::test_hourly_visits_use_sickness_rates_and_preserve_accessories",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_medical_visits_text.py::test_six_visit_hours_cross_the_sickness_band",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_medical_visits_text.py::test_daily_visit_reduces_first_day_accessories",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_medical_visits_text.py::test_part_time_visit_limit"
+      ],
+      "remediation": "Convert certified hours to complete sickness days and apply the pay band without the hourly accessory deduction."
     },
     {
       "id": "night_work_hourly",

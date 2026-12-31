@@ -5782,7 +5782,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "149b0a79c351bba310ac2b4fd5715f5a9cb21c71ecd8c8951af6152d402faea8",
+    "source_hash": "d86afded4a2e28d377911006e9df2c2c69b09cf17a60163d7306cf0d852264d9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7699,7 +7699,8 @@
             },
             "transformation": "Scale the 270/90/180 day Art. 40 bands by agreed length over the ordinary 540 days, rounded up at tier boundaries. The payable days under the referenced statute are a separate ceiling. Pay the eligible period entirely at 100% if it is no longer than two calendar months, even if the certificate is longer. End protection and employer pay at the term or earlier cessation, without raising the ordinary comporto. A six-month term with 90 payable days gives 90 days at 100%, rather than 45 at 100%, 15 at 90%, and 30 at 50% if the paid period scaled the tiers: 16.5 equivalent daily quotas more, or EUR 1,096.72 before calendar exclusions at the SUPPORTO quota of EUR 1,728.16/26."
           }
-        }
+        },
+        "medical_visit_hours_per_day": "6"
       },
       "provenance": {
         "status": "derived",
@@ -7727,7 +7728,32 @@
       },
       "first_days_without_accessory_pay": 10,
       "hospital_convalescence_preserves_accessory": true,
-      "service_cause_full_pay": true
+      "service_cause_full_pay": true,
+      "medical_visit_hours_limit": "18",
+      "medical_visit_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2019-2021",
+            "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+            "published_on": "2022-11-02",
+            "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+          },
+          "page": "79",
+          "section": "Art. 54 cc. 1-7 and 9",
+          "quote": "sei ore di permesso fruite su base oraria corrispondono convenzionalmente ad una intera giornata lavorativa"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:35:48Z",
+          "verification_status": "unverified",
+          "effective_from": "2022-11-03"
+        },
+        "transformation": "The 18-hour annual cap (PDF p. 78) includes travel time and is prorated for part time. Count each completed six hours within the rolling window, preserving dated remainders between runs. Read the hourly visit rate at the start of the visit, using the next sickness day and without the first ten days accessory-pay cut. If an appointment straddles a threshold, keep that rate for the whole appointment: at EUR 1,728.16/156, a 7-hour visit at the end of full pay retains EUR 1.11 more than applying 90% to its last hour. A whole-day visit uses ordinary daily sickness treatment and charges the declared scheduled hours against the visit bank. Report only certified, approved appointments as MedicalVisitEvent, including travel; use SicknessEpisode when an illness certificate establishes temporary incapacity."
+      }
     },
     "notice": {
       "bands": [

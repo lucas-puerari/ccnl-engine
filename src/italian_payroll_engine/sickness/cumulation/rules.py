@@ -43,6 +43,7 @@ from italian_payroll_engine.sickness.cumulation.worker.models import (
     ShortAbsence,
     SicknessWorker,
 )
+from italian_payroll_engine.sickness.medical.counting import split_visit_days
 from italian_payroll_engine.sickness.window.rules import window_start
 
 if TYPE_CHECKING:
@@ -217,7 +218,10 @@ class CumulativeTreatment:
         """
         days = lim.counter(self.cumulation, self.worker)
         episodes = [e for e in (*self.earlier, self.episode) if self._counted(e)]
-        sick = ext.sick_days(self.cumulation, episodes, first, day, days)
+        episodes, visits = split_visit_days(
+            episodes, first, day, self.cumulation.medical_visit_hours_per_day
+        )
+        sick = visits + ext.sick_days(self.cumulation, episodes, first, day, days)
         other = self.cumulation.excluded_from_counts
         if other is not None:
             hospital = self.cumulation.hospital_excluded_from_counts

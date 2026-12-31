@@ -185,6 +185,7 @@ class SicknessCumulation(BaseModel):
     fixed_term_comporto_share: ContractShareComporto | None = None
     restart_after_full_pay_months: int | None = Field(default=None, ge=1)
     periodic_checks_outside_comporto: bool = False
+    medical_visit_hours_per_day: Decimal | None = Field(default=None, gt=0)
     qualifying_kinds: frozenset[SeriousIllnessKind] = frozenset()
     comporto_over_chain: bool = False
     prolonged: ProlongedComporto | None = None
