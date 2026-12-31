@@ -8,7 +8,7 @@
 | **Codice CNEL** | F041 |
 | **Ultimo rinnovo** | 10 luglio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 22 su 149 |
+| **Clausole con risposta** | 22 su 150 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -67,7 +67,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 21 clausole, 14 calcolate"
+??? note "Paga base: 21 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elementi retributivi fissi | Art. 8 | calcolata, lettura da confermare |
@@ -84,7 +84,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare (3 clausole) | Art. 8 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 81 | non ancora calcolata |
     | Minimo tabellare | Minimi tabellari | calcolata, lettura da confermare |
-    | Retribuzione a cottimo | Art. 66 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 66 | calcolata, lettura da confermare |
 
 ??? note "Scatti e premi di anzianità: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -92,9 +92,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 22 | calcolata |
     | Scatti di anzianità | Art. 22 | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 7 clausole, 1 calcolata"
+??? note "Inquadramento e apprendistato: 8 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Apprendistato | Apprendistato professionalizzante, trattamento economico | calcolata, lettura da confermare |
     | Categoria di inquadramento | Apprendistato | calcolata, lettura da confermare |
     | Categoria di inquadramento (2 clausole) | Apprendistato | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 5 | non ancora calcolata |
@@ -152,14 +153,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 52 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 53 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 13 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 13 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Apprendistato | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 73 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 74 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 85 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 96 | non ancora calcolata |
+    | Infortunio sul lavoro | Apprendistato | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 73 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 74 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 85 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 96 | calcolata, lettura da confermare |
     | Malattia | Apprendistato | calcolata, lettura da confermare |
     | Malattia | Art. 72 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 72 | non ancora calcolata |

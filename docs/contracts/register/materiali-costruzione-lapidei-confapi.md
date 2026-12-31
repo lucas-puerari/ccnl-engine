@@ -10,7 +10,7 @@
 | **Lavoratori** | 12.342 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 17 su 128 |
+| **Clausole con risposta** | 17 su 133 |
 
 [← Scheda del contratto](../materiali-costruzione-lapidei-confapi.md)
 

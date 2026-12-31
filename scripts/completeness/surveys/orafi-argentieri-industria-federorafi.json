@@ -33,6 +33,17 @@
       ]
     },
     {
+      "id": "absence_deduction",
+      "variant": "part_one_hours",
+      "clause": "Parte I artt. 3-4",
+      "text": 2,
+      "page": 79,
+      "quote": "ottenuto verrà moltiplicato per le ore lavorate e per quelle contrattualmente dovute.",
+      "requirement_ids": [
+        "absence_deduction_part_one_hours"
+      ]
+    },
+    {
       "id": "annual_leave",
       "variant": "apprentice_first_level",
       "clause": "Apprendistato primo livello art. 6",
@@ -357,7 +368,7 @@
       "clause": "Allegato 3 clause 5",
       "text": 2,
       "page": 106,
-      "quote": "maggiorazione del 22%",
+      "quote": "un’indennità sostitutiva del trattamento di fine rapporto nella misura del 7,4%",
       "requirement_ids": [
         "home_work_holiday_22_and_tfr_7_4"
       ]
@@ -588,7 +599,7 @@
       "clause": "Parte I art. 2",
       "text": 2,
       "page": 77,
-      "quote": "1,3%",
+      "quote": "di un utile di cottimo non inferiore alle seguenti percentuali dei minimi tabellari:",
       "requirement_ids": [
         "piecework_minimum_percentage"
       ]
@@ -1105,7 +1116,7 @@
       "clause": "Art. 34",
       "text": 2,
       "page": 60,
-      "quote": "Il lavoratore infortunato ha diritto all’intera retribuzione per la prima giornata",
+      "quote": "normale trattamento economico complessivo netto che il lavoratore di eguale\nanzianità e per pari periodo avrebbe globalmente percepito dall’azienda",
       "requirement_ids": [
         "workplace_injury_integration_and_first_day"
       ]

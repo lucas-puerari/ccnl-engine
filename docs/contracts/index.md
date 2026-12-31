@@ -22,7 +22,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA](operai-agricoli-florovivaisti.md) | circa 600.000 | maggio&nbsp;2026 | 148 su 148 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | 592.364 | giugno&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | 592.364 | giugno&nbsp;2024 | 122 su 122 | 🤖&nbsp;AI |
-| [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | 562.729 | luglio&nbsp;2024 | 15 su 127 | 📝&nbsp;Bozza |
+| [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | 562.729 | luglio&nbsp;2024 | 83 su 119 | 📝&nbsp;Bozza |
 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | 562.729 | luglio&nbsp;2024 | 169 su 169 | 🤖&nbsp;AI |
 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | 562.729 | luglio&nbsp;2024 | 167 su 167 | 🤖&nbsp;AI |
 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | 537.450 | ottobre&nbsp;2025 | 116 su 132 | 📝&nbsp;Bozza |
@@ -93,30 +93,30 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)](alimentari-pmi-unionalimentari.md) | 31.744 | maggio&nbsp;2025 | 6 su 133 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori addetti alle industrie delle pelli e dei succedanei della pelle (Assopellettieri)](pelli-cuoio-industria-assopellettieri.md) | 29.482 | - | 28 su 181 | 📝&nbsp;Bozza |
 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | 28.659 | novembre&nbsp;2024 | 86 su 86 | 🤖&nbsp;AI |
-| [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | 28.035 | aprile&nbsp;2026 | 3 su 96 | 📝&nbsp;Bozza |
+| [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | 28.035 | aprile&nbsp;2026 | 3 su 99 | 📝&nbsp;Bozza |
 | [CCNL Impianti e Attività Sportive Profit e No-profit](impianti-sportivi-sport.md) | 27.029 | gennaio&nbsp;2024 | 12 su 127 | 📝&nbsp;Bozza |
-| [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | 26.969 | luglio&nbsp;2024 | 6 su 103 | 📝&nbsp;Bozza |
-| [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | 26.969 | luglio&nbsp;2024 | 21 su 225 | 📝&nbsp;Bozza |
+| [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | 26.969 | luglio&nbsp;2024 | 6 su 105 | 📝&nbsp;Bozza |
+| [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | 26.969 | luglio&nbsp;2024 | 20 su 225 | 📝&nbsp;Bozza |
 | [CCNL Marittimi — Industria Armatoriale (CONFITARMA)](marittimi-industria-armatoriale.md) | 26.670 | luglio&nbsp;2024 | 3 su 81 | 📝&nbsp;Bozza |
 | [CCNL Industria Turistica (Federturismo Confindustria)](industria-turistica-federturismo.md) | 26.127 | dicembre&nbsp;2024 | 186 su 186 | 🤖&nbsp;AI |
-| [CCNL Lapidei — Industria (Confindustria Marmomacchine/ANEPLA)](lapidei-industria.md) | 22.667 | luglio&nbsp;2025 | 22 su 149 | 📝&nbsp;Bozza |
+| [CCNL Lapidei — Industria (Confindustria Marmomacchine/ANEPLA)](lapidei-industria.md) | 22.667 | luglio&nbsp;2025 | 22 su 150 | 📝&nbsp;Bozza |
 | [CCNL Comunicazione, Informatica e Servizi Innovativi PMI — Settore Informatico](informatica-pmi-unimatica.md) | 21.147 | aprile&nbsp;2025 | 96 su 96 | 🤖&nbsp;AI |
-| [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | 20.640 | gennaio&nbsp;2026 | 9 su 59 | 📝&nbsp;Bozza |
+| [CCNL Occhiali e Occhialeria — Industria (ANFAO)](occhiali-occhialeria-industria.md) | 20.640 | gennaio&nbsp;2026 | 9 su 61 | 📝&nbsp;Bozza |
 | [CCNL CED, ICT, Professioni Digitali e STP (Assoced-UGL)](ced-assoced.md) | 19.712 | luglio&nbsp;2025 | 19 su 100 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori dell'industria conciaria (UNIC)](concia-unic.md) | 19.318 | marzo&nbsp;2024 | 9 su 147 | 📝&nbsp;Bozza |
 | [CCNL Formazione Professionale (CNOS-FAP/CIOFS-FP/FORMA/CNF)](formazione-professionale.md) | 18.203 | marzo&nbsp;2024 | 14 su 124 | 📝&nbsp;Bozza |
 | [CCNL Laterizi e Manufatti Cementizi - Industria](laterizi-industria-f021.md) | 16.535 | ottobre&nbsp;2025 | 27 su 116 | 📝&nbsp;Bozza |
 | [CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)](alimentaristi-cooperative-e016.md) | 15.290 | maggio&nbsp;2024 | 9 su 163 | 📝&nbsp;Bozza |
-| [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | 14.074 | febbraio&nbsp;2026 | 12 su 99 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori addetti all'industria orafa, argentiera e della gioielleria (Federorafi)](orafi-argentieri-industria-federorafi.md) | 14.074 | febbraio&nbsp;2026 | 12 su 100 | 📝&nbsp;Bozza |
 | [CCNL Autostrade e Trafori Concessionari](autostrade-trafori.md) | 13.687 | gennaio&nbsp;2023 | 6 su 76 | 📝&nbsp;Bozza |
 | [CCNL Lavanderie Industriali (Assosistema Confindustria)](lavanderie-industriali-assosistema.md) | 13.251 | maggio&nbsp;2026 | 12 su 179 | 📝&nbsp;Bozza |
-| [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | 13.145 | giugno&nbsp;2025 | 24 su 225 | 📝&nbsp;Bozza |
+| [CCNL Metalmeccanica - Cooperative](metalmeccanica-cooperative.md) | 13.145 | giugno&nbsp;2025 | 25 su 227 | 📝&nbsp;Bozza |
 | [CCNL Radiotelevisivo — Settore Radiofonico](radiotelevisive-radiofonico.md) | 12.941 | gennaio&nbsp;2026 | da leggere | 📝&nbsp;Bozza |
 | [CCNL Radiotelevisivo — Settore Televisivo Multimediale](radiotelevisive-televisivo.md) | 12.941 | gennaio&nbsp;2026 | da leggere | 📝&nbsp;Bozza |
-| [CCNL Materiali da Costruzione PMI — Lapidei (CONFAPI ANIEM)](materiali-costruzione-lapidei-confapi.md) | 12.342 | novembre&nbsp;2026 | 17 su 128 | 📝&nbsp;Bozza |
+| [CCNL Materiali da Costruzione PMI — Lapidei (CONFAPI ANIEM)](materiali-costruzione-lapidei-confapi.md) | 12.342 | novembre&nbsp;2026 | 17 su 133 | 📝&nbsp;Bozza |
 | [CCNL RSA e Strutture Residenziali Socio-Assistenziali (AIOP)](rsa-aiop.md) | 11.594 | marzo&nbsp;2012 | 26 su 132 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE)](istituzioni-servizi-socio-assistenziali-anaste.md) | 10.962 | ottobre&nbsp;2026 | 99 su 99 | 🤖&nbsp;AI |
-| [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | 9.963 | maggio&nbsp;2025 | 12 su 167 | 📝&nbsp;Bozza |
+| [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | 9.963 | maggio&nbsp;2025 | 12 su 169 | 📝&nbsp;Bozza |
 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | 9.160 | luglio&nbsp;2024 | 15 su 137 | 📝&nbsp;Bozza |
 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | 8.548 | novembre&nbsp;2026 | 84 su 84 | 🤖&nbsp;AI |
 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | 8.222 | febbraio&nbsp;2026 | 11 su 148 | 📝&nbsp;Bozza |

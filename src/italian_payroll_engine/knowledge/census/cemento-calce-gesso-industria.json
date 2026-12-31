@@ -3,6 +3,23 @@
   "ccnl_id": "cemento-calce-gesso-industria",
   "requirements": [
     {
+      "id": "absence_deduction_operai_month_hours",
+      "institute": "absence_deduction",
+      "variant": "operai_month_hours",
+      "source": {
+        "document_id": "ccnl-cemento-calce-gesso-2025",
+        "section": "Art. 72 b)"
+      },
+      "discriminant": "operai_month_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cemento_gaps_text.py::test_hourly_quota_and_day_gate"
+      ],
+      "remediation": "Provide an unpaid-only month-hour multiplier of 174/175 on the named operaio wage elements. Do not normalize the explicit fraction to 1."
+    },
+    {
       "id": "absence_operai_deduction",
       "institute": "absence",
       "variant": "operai_deduction",
@@ -1588,6 +1605,21 @@
       "remediation": "Recheck art. 55 at the next renewal."
     },
     {
+      "id": "sickness_hospital_restart",
+      "institute": "sickness",
+      "variant": "hospital_restart",
+      "source": {
+        "document_id": "ccnl-cemento-calce-gesso-2025",
+        "section": "Art. 55"
+      },
+      "discriminant": "hospital_restart",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.sickness_rules.cumulation",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add the calendar-year full-pay cap while restarting at day 30; while room remains a EUR 100 day at 50% rises to EUR 100, but the same restart cannot create a ninth full-pay month."
+    },
+    {
       "id": "sickness_life_saving_comporto",
       "institute": "sickness",
       "variant": "life_saving_comporto",
@@ -1645,7 +1677,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No clause-specific bundle value and consuming engine path for Art. 55 (restart_after_gap; excerpt: mento economico di cui sopra ricomincia ex novo:). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+      "remediation": "Add a shared calendar-year cap of eight full-pay months across the six-month well gap, day-30 hospital restart and 12-month-after-full-pay restart. An unconditional restart can overpay EUR 50 on a EUR 100 day at half pay after exhausting the annual cap."
     },
     {
       "id": "sickness_standard_payment",
@@ -2520,11 +2552,13 @@
         "section": "Art. 25"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/cemento-calce-gesso-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.insured_absence.injury.apprentice_bands",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and consuming engine path for Art. 25 (apprentice; excerpt: In caso di infortunio sul lavoro l’Azienda integrerà il trattamento Inail). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cemento_gaps_text.py::test_apprentice_until_end_of_inail"
+      ],
+      "remediation": "Model the training expiry within continuous employment; the extra full target after the ordinary 18-month limit is only while apprenticeship continues."
     },
     {
       "id": "workplace_injury_first_three_days",
@@ -2535,11 +2569,13 @@
         "section": "Art. 56"
       },
       "discriminant": "first_three_days",
-      "rule": "ccnl/cemento-calce-gesso-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.insured_absence.injury.carenza_rate",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and consuming engine path for Art. 56 (first_three_days; excerpt: l’Azienda corrisponderà il 100 per cento della suddetta retribuzione.). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cemento_gaps_text.py::test_injury_waiting_and_gross_target"
+      ],
+      "remediation": "Independently verify that all three waiting days use qualifying wage only, with the accident day retained in normal pay rather than posted twice."
     },
     {
       "id": "workplace_injury_standard_18_months",
@@ -2550,11 +2586,13 @@
         "section": "Art. 56"
       },
       "discriminant": "standard_18_months",
-      "rule": "ccnl/cemento-calce-gesso-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle value and consuming engine path for Art. 56 (standard_18_months; excerpt: per un periodo massimo di 18). Encode the full source rule in the CCNL bundle, implement its engine calculation and collect a focused CCNL test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cemento_gaps_text.py::test_injury_waiting_and_gross_target"
+      ],
+      "remediation": "Add an explicit ex-premio comparator and test regular shift-average facts, with separate job protection through clinical recovery and voluntary insurance if more favourable."
     }
   ]
 }

@@ -10,7 +10,7 @@
 | **Lavoratori** | 28.035 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 3 su 96 |
+| **Clausole con risposta** | 3 su 99 |
 
 [← Scheda del contratto](../vetro-meccanizzato-assovetro.md)
 

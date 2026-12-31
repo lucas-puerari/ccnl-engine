@@ -28,6 +28,17 @@
   ],
   "institutes": [
     {
+      "id": "absence_deduction",
+      "variant": "part_day",
+      "clause": "Titolo IV art. 3",
+      "text": 0,
+      "page": 106,
+      "quote": "La retribuzione dei lavoratori è determinata in misura fissa mensile.",
+      "requirement_ids": [
+        "absence_deduction_part_day"
+      ]
+    },
+    {
       "id": "annual_leave",
       "variant": "anzianita_5_16_22",
       "clause": "Art. 10",
@@ -1250,6 +1261,17 @@
     },
     {
       "id": "piecework",
+      "variant": "national_floor",
+      "clause": "Titolo IV art. 2",
+      "text": 0,
+      "page": 106,
+      "quote": "Nelle aziende cooperative non sono previste forme di retribuzione a cottimo.",
+      "requirement_ids": [
+        "piecework_national_floor"
+      ]
+    },
+    {
+      "id": "piecework",
       "variant": "siderurgia_fermata",
       "clause": "Art. 8 1.B",
       "text": 0,
@@ -2464,7 +2486,7 @@
       "clause": "Titolo VI, art. 1",
       "text": 0,
       "page": 122,
-      "quote": "fino al raggiungimento\ndel normale trattamento economico complessivo netto",
+      "quote": "del normale trattamento economico complessivo netto che il lavoratore avrebbe percepito se avesse lavorato",
       "requirement_ids": [
         "workplace_injury_integrazione_netto"
       ]

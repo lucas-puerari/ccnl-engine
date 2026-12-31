@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "de26685016c48c1bbeb6e8ed33ab36afcccc6e442852b2b86ab8e30ec6c507ef",
+    "source_hash": "c90683437038b733261d380920b29e4584ff52887842d73bfc77377bc588019e",
     "source_type": "contracting_party"
   },
   "meta": {
@@ -4375,6 +4375,159 @@
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-concia-unic-time-supplements"
         }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "after_probation": "everyone",
+        "seniority_bands": [
+          {
+            "seniority_months_from": 0,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 3,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 8,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 36,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 4,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 10,
+                "rate": "0"
+              }
+            ]
+          },
+          {
+            "seniority_months_from": 72,
+            "bands": [
+              {
+                "day_from": 1,
+                "rate": "1"
+              },
+              {
+                "month_from": 5,
+                "rate": "0.5"
+              },
+              {
+                "month_from": 12,
+                "rate": "0"
+              }
+            ]
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-b101-148617",
+              "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+              "published_on": "2021-01-21",
+              "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+            },
+            "page": "76-77",
+            "section": "Art. 60 B-C",
+            "quote": "intera retribuzione netta per i primi tre mesi e metà di essa per i successivi cinque mesi"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-03-01"
+          },
+          "transformation": "For recognized accidents after probation, full waiting pay (worker-favourable: the first full-pay period includes uninsured waiting days); then top up INAIL to full net for 3/4/5 calendar months and half net until 8/10/12. At exactly 36/72 months use the higher band, the worker-favourable reading of overlapping upper bounds. The ordinary same-wage comparator is used; the exact Group 1 tax/contribution comparator and the full-pay-only advance require separate rules. Renewal 2024 p. 8 replaces the invalidating illness paragraph but not these injury pay clauses."
+        }
+      }
+    },
+    "piecework": {
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": null,
+            "value": "0.04"
+          }
+        ]
+      },
+      "guarantees": {
+        "settling": {
+          "share": "0.85",
+          "with_minimum": true
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b101-148617",
+            "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "published_on": "2021-01-21",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          },
+          "page": "67-69",
+          "section": "Art. 49 points 1-2, 5, 7-8, 12-13",
+          "quote": "un utile di cottimo non inferiore al 4% dei minimi di paga base"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+          "verification_status": "unverified",
+          "effective_from": "2024-03-01"
+        },
+        "transformation": "4% of base minimum divided by 173 times eligible hours. For a missed minimum the caller attests absence of worker fault and no timely tariff-change exclusion. Paced workers have the same minimum. At settlement, the caller declares the 40-day window and prior quarter average; where both minima apply, keep the higher one, the worker-favourable reading. Do not mix settled and settling tariff results. The 2024 renewal does not replace Art. 49."
+      }
+    },
+    "union_dues": {
+      "reference": "december",
+      "payments": 12,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-b101-148617",
+            "title": "CCNL per gli addetti delle aziende conciarie, testo definitivo 21 gennaio 2021 (vigenza 1/11/2019-30/6/2023), deposito CNEL B101 n. 148617 (PDF in the fileContent of the archive API response)",
+            "kind": "cnel",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/148617",
+            "published_on": "2021-01-21",
+            "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
+          },
+          "page": "31",
+          "section": "Art. 19",
+          "quote": "pari all’1%, sul minimo tabellare e sull’IPO in vigore al 31 di-\ncembre dell’anno precedente."
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+          "verification_status": "unverified",
+          "effective_from": "2024-03-01"
+        },
+        "transformation": "Use the caller-declared delegation amount: 1% of the previous December minimum and IPO, on 12 regular payments. The existing allowance selector would take current IPO; that differs at a renewal and must not be used. The 2024 renewal does not replace Art. 19."
       }
     }
   },
