@@ -471,7 +471,7 @@
         "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[portinaio]",
         "tests/knowledge/italian_payroll_engine/employment/test_edilizia_cna_custodians_text.py::test_the_minimi_of_the_custodians_are_not_held[usciere]"
       ],
-      "remediation": "DECLARED RESIDUAL edilizia-artigianato-cna/minimi_letter_b_custodians: the clause is applied by a blocker, not by an amount. No signed text after 2004 prints the minimi; level 1 is 9.31 an hour, the measure of 2004 would be about 8.17."
+      "remediation": "DECLARED RESIDUAL edilizia-artigianato-cna/minimi_letter_b_custodians: the clause is applied by a blocker, not by an amount. NOT FOUND: signed current national Annex A letter B minima and plain-text provincial caretaker wage tables in caretakers-tables/. National Art. 14 B gives 1/208 of monthly contingency, not a 90% or 80% multiplier on total pay. Keep the national refusal; do not substitute level 1 or a historical amount."
     },
     {
       "id": "base_salary_levels_1_7_2026_2027",

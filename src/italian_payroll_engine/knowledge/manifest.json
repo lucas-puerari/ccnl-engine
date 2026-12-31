@@ -3338,7 +3338,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "d39640c7adde4b3f99dc702e0ed552aeada426e46b4ddcd0ad679e2666e34853",
+      "source_hash": "8bc2bc712a4d6428a5e95ebf304a947a35b79af0a38ad8f15bc0b459b781fc22",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/edilizia-artigianato-cna.json.gz",
