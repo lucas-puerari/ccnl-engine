@@ -79,7 +79,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: apprenticeship type and percentages not publicly available from any free source (paywalled). Modelled as apprenticeship: [] with no rules defined.",
+        "text": "Art. 10: professional levels 4 and 5 regular pay and apprentice sickness waiting days are modelled. The 70% hospital benefit for a stay longer than 15 days and the legacy durations for levels 1 through 3 are not modelled. State actual training progression and completion when prior service counts.",
         "capability": "base_salary",
         "monetary_impact": "no"
       },
@@ -223,6 +223,38 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "apprentice_amount": {
+        "periods": [
+          {
+            "valid_from": "2011-02-08",
+            "valid_until": null,
+            "value": "0",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "recapito-fise-ccnl-2010-2012",
+                  "title": "CCNL Recapito corrispondenza privati FISE 2010-2012",
+                  "kind": "associazione",
+                  "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+                  "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+                },
+                "page": "20,22",
+                "section": "Art. 10",
+                "quote": "Al raggiungimento della metà del periodo considerato, l’apprendista sarà inquadrato al livello\nimmediatamente superiore a quello iniziale, con l’eccezione degli apprendisti con destinazione\nfinale al quinto livello, i quali saranno inquadrati al sesto livello per tutto il periodo.\n\nLa retribuzione degli apprendisti è esclusivamente composta da: retribuzione tabellare, indennità\ndi contingenza ed EDR ex Accordo Interconfederale 31 luglio 1992."
+              },
+              "transformation": "Level 5 remains at level 6 for 30 months. Level 4 starts two grades below and advances one grade at halfway through 36 months. Count the signed grades including 5S. Credit documented prior training in the same duties with gaps no longer than a year when stating progress and the actual end. Absences longer than 28 days extend training by the whole absence. The listed monthly components exclude seniority increments during training; the normal extra-month rules still apply. The longer legacy terms for destinations 1 through 3 are not applied.",
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "effective_from": "2011-02-08",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
       }
     },
     "accrual_rule": {
@@ -347,7 +379,103 @@
       }
     }
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_level_5",
+      "destination_levels": [
+        "5"
+      ],
+      "ladder": [
+        "6",
+        "5",
+        "5S",
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 30,
+      "suspension_extension_over_days": 28,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "recapito-fise-ccnl-2010-2012",
+            "title": "CCNL Recapito corrispondenza privati FISE 2010-2012",
+            "kind": "associazione",
+            "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+            "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+          },
+          "page": "20,22",
+          "section": "Art. 10",
+          "quote": "Al raggiungimento della metà del periodo considerato, l’apprendista sarà inquadrato al livello\nimmediatamente superiore a quello iniziale, con l’eccezione degli apprendisti con destinazione\nfinale al quinto livello, i quali saranno inquadrati al sesto livello per tutto il periodo.\n\nLa retribuzione degli apprendisti è esclusivamente composta da: retribuzione tabellare, indennità\ndi contingenza ed EDR ex Accordo Interconfederale 31 luglio 1992."
+        },
+        "transformation": "Level 5 remains at level 6 for 30 months. Level 4 starts two grades below and advances one grade at halfway through 36 months. Count the signed grades including 5S. Credit documented prior training in the same duties with gaps no longer than a year when stating progress and the actual end. Absences longer than 28 days extend training by the whole absence. The listed monthly components exclude seniority increments during training; the normal extra-month rules still apply. The longer legacy terms for destinations 1 through 3 are not applied.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2011-02-08",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    {
+      "type": "under_classification",
+      "name": "professional_level_4",
+      "destination_levels": [
+        "4"
+      ],
+      "ladder": [
+        "6",
+        "5",
+        "5S",
+        "4"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 18,
+          "levels_below": 2
+        },
+        {
+          "months_from": 18,
+          "months_until": null,
+          "levels_below": 1
+        }
+      ],
+      "training_months": 36,
+      "suspension_extension_over_days": 28,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "recapito-fise-ccnl-2010-2012",
+            "title": "CCNL Recapito corrispondenza privati FISE 2010-2012",
+            "kind": "associazione",
+            "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+            "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+          },
+          "page": "20,22",
+          "section": "Art. 10",
+          "quote": "Al raggiungimento della metà del periodo considerato, l’apprendista sarà inquadrato al livello\nimmediatamente superiore a quello iniziale, con l’eccezione degli apprendisti con destinazione\nfinale al quinto livello, i quali saranno inquadrati al sesto livello per tutto il periodo.\n\nLa retribuzione degli apprendisti è esclusivamente composta da: retribuzione tabellare, indennità\ndi contingenza ed EDR ex Accordo Interconfederale 31 luglio 1992."
+        },
+        "transformation": "Level 5 remains at level 6 for 30 months. Level 4 starts two grades below and advances one grade at halfway through 36 months. Count the signed grades including 5S. Credit documented prior training in the same duties with gaps no longer than a year when stating progress and the actual end. Absences longer than 28 days extend training by the whole absence. The listed monthly components exclude seniority increments during training; the normal extra-month rules still apply. The longer legacy terms for destinations 1 through 3 are not applied.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2011-02-08",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "levels": [
     {
       "code": "1",
@@ -1796,7 +1924,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "c23c5b9b87b7fc7803b4832e7d15c64faff7dc10549ec782a60e25c40f523fad",
+    "source_hash": "6ce6158d2256b92177efbc0d088520c4185d8393232ae59b68dc70084bc62c6d",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2709,6 +2837,50 @@
           "quote": "Per gli operai di qualsiasi livello, 1 mese di preavviso a prescindere dalla loro anzianità di servizio. […] Nei casi di dimissioni del lavoratore e di cessazione dell'azienda il periodo di preavviso è ridotto a 15 giorni. […] I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese. […] un'indennità pari all'importo della retribuzione per il periodo di mancato preavviso."
         },
         "transformation": "Ordinary dismissal and resignation of permanent staff. Clerical bands by level and service; level-1 quadri follow the clerical term under the level-1 classification in Art. 13. Manual staff have one calendar month on ordinary dismissal or 15 calendar days on resignation or stated business closure. Pay only the missing term from the first midmonth or month-end boundary after receipt. The employer as recipient may end a resignation notice without payment; unilateral release by the dismissed worker is not modeled as an event. Art. 58 was not replaced in the local 2015 and 2023 renewal texts. Its TFR clause credits time as seniority; it does not expressly add the indemnity itself to the pay base."
+      }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "0.60",
+      "full_pay_integration_rate": "0",
+      "max_duration_days": 180,
+      "comporto_windows": [
+        {
+          "seniority_months_from": 0,
+          "window_months": 36,
+          "comporto_days": 365
+        }
+      ],
+      "carenza_by_event": {
+        "from_event": 4,
+        "rates": [
+          "0"
+        ]
+      },
+      "entitlement": {
+        "service_months": 3
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "recapito-fise-ccnl-2010-2012",
+            "title": "CCNL Recapito corrispondenza privati FISE 2010-2012",
+            "kind": "associazione",
+            "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+            "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+          },
+          "page": "22",
+          "section": "Art. 10",
+          "quote": "durante il\nperiodo di malattia l'apprendista avrà diritto per i primi 3 giorni di malattia, limitatamente a tre\neventi morbosi in ragione di anno"
+        },
+        "transformation": "Pay 60% of gross waiting days for the first three events of the calendar year, from the fourth service month. Keep Art. 46 protection. The separate 70% benefit for stays longer than 15 days is not represented.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2011-02-08",
+          "verification_status": "unverified"
+        }
       }
     }
   },

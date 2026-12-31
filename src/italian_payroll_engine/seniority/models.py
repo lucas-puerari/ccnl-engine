@@ -108,6 +108,8 @@ class SeniorityIncrements(BaseModel):
     apprenticeship to the increments after the worker is kept on; it does
     not award increments during the apprenticeship. The caller supplies the
     past duration separately from subsequent recognised service.
+    ``apprenticeship_credit_excluded_months`` leaves that many initial
+    training months out of the duration before applying the share.
     ``counted_after`` leaves out of the increments the first months of service
     of who holds a role (Logistica art. 4 bis c. 3: a hire of a plan agreed
     with the unions matures them "a decorrere dal 4° anno di assunzione").
@@ -168,6 +170,7 @@ class SeniorityIncrements(BaseModel):
     apprentice_level_amount: bool = False
     apprentice_pct_scaled: bool = False
     apprenticeship_credit_share: Decimal | None = Field(default=None, ge=0, le=1)
+    apprenticeship_credit_excluded_months: int = Field(default=0, ge=0)
     counted_after: Mapping[str, int] = Field(default_factory=dict)
     mid_month_days: int | None = Field(default=None, ge=1, le=27)
     effective_from: Literal["next_january"] | None = None

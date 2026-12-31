@@ -5,8 +5,7 @@ read on 19 October 2026): the reference income is the TFR net of the
 revaluations already taxed, over the years and fraction of year of
 service, "moltiplicando il risultato per dodici".  Art. 2120 c. 1 c.c.:
 "computandosi come mese intero le frazioni di mese uguali o superiori a 15
-giorni".  From 2027 the testo unico of D.Lgs. 117/2026 replaces art. 19
-TUIR, so the bundle carries no 2027 rules.
+giorni". From 2027 the settlement cites arts. 19 and 21 of D.Lgs. 117/2026.
 """
 
 from __future__ import annotations
@@ -38,9 +37,19 @@ def test_each_rule_cites_its_article() -> None:
     assert sections == ["art. 17 c. 1 lett. a)", "art. 19 c. 1", "art. 2120 c. 1"]
 
 
-def test_no_rules_from_2027() -> None:
-    """The TUIR article the rules cite is repealed from 1 January 2027."""
-    assert load_tfr_settlement_rules(2027) is None
+def test_2027_rules_follow_the_new_code() -> None:
+    """The multiplier and the short fixed-term reduction are stated directly."""
+    rules = load_tfr_settlement_rules(2027)
+    assert rules is not None
+    assert rules.reference_income.multiplier == Decimal(12)
+    assert rules.fixed_term_deduction is not None
+    assert rules.fixed_term_deduction.per_year == Decimal("61.97")
+    assert rules.fixed_term_deduction.max_months == 24
+
+
+def test_no_rules_after_the_bundled_years() -> None:
+    """A different year must have its own rules."""
+    assert load_tfr_settlement_rules(2028) is None
     assert settlement_rules(None) == ()
 
 

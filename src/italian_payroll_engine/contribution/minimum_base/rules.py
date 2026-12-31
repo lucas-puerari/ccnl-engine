@@ -89,26 +89,29 @@ def _exclusion(position: MonthPosition) -> MinimumBaseReason | None:
 
 
 def _needs_monthly_count(rule: MinimumBaseRule, position: MonthPosition) -> bool:
-    """Keep the notice unless a short full-time span has no disputed rest day.
+    """Keep the notice unless the full-time partial span has a known day count.
 
     Returns:
         Whether the unsourced monthly multiplier is still needed. INPS circ.
         6/2026 sections 1 and 12.1 apply the daily floor, but do not settle
-        how to treat rest days in a public partial month. On a weekday-only
-        span the five- and six-day readings agree; absences are tested apart.
+        how to treat rest days in a public partial month. Use a stated schedule;
+        otherwise the five- and six-day readings agree on a weekday-only span.
+        Absences are tested apart.
     """
     if rule.monthly_days is not None:
         return False
     span = position.span
     return (
-        span is None
-        or position.counted_hours is not None
+        position.counted_hours is not None
         or position.part_time is not None
         or (
             position.weekly_hours is not None
             and position.full_time_weekly_hours is None
         )
-        or any(day.weekday() >= 5 for day in span_dates(span))
+        or (
+            position.scheduled_days is None
+            and (span is None or any(day.weekday() >= 5 for day in span_dates(span)))
+        )
     )
 
 

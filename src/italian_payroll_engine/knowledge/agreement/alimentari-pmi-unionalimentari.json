@@ -87,7 +87,7 @@
       },
       {
         "kind": "info",
-        "text": "SIMPLIFICATION: Art. 14 industrial bakery has the printed 36-, 34- and 28-month pay tracks. Name the signed track and state the actual training end if shortened; other progressions and P5 (no second lower bakery level) are not modeled. Outside bakery, Art. 14 sends professional apprenticeship pay to the 22 December 2016 interconfederal agreement, which is not established by the available text."
+        "text": "SIMPLIFICATION: Art. 14 industrial bakery has the printed 36-, 34- and 28-month pay tracks. Name the signed track and state the actual training end if shortened; P5 uses the bakery wage floor P6 when a second lower level does not exist. Outside bakery, Art. 14 sends professional apprenticeship pay to the 22 December 2016 interconfederal agreement, which is not established by the available text."
       },
       {
         "kind": "info",
@@ -1023,7 +1023,7 @@
           "section": "Art. 14, Panificazione industriale, trattamento economico",
           "quote": "28 17 8 3"
         },
-        "transformation": "For the 28-month bakery programme to P4 pay two levels below for 17 months, one below for eight, and destination for three. Leave P5 out: its first period has no second lower level in the bakery pay table.",
+        "transformation": "For the 28-month bakery programme to P4 pay two levels below for 17 months, one below for eight, and destination for three.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -1032,6 +1032,65 @@
           "verification_status": "unverified"
         }
       }
+    },
+    {
+      "type": "under_classification",
+      "name": "bakery_28_floor",
+      "destination_levels": [
+        "P5"
+      ],
+      "subsectors": [
+        "panificazione_industriale"
+      ],
+      "training_months": 28,
+      "suspension_extension_over_days": 9,
+      "suspension_extension_total_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 17,
+          "levels_below": 1
+        },
+        {
+          "months_from": 17,
+          "months_until": 25,
+          "levels_below": 1
+        },
+        {
+          "months_from": 25,
+          "months_until": null,
+          "levels_below": 0
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "unionalimentari-ccnl-2026-03-18",
+            "title": "CCNL piccola e media industria alimentare Unionalimentari-Confapi 2024-2028, testo firmato Roma 18 marzo 2026 (scansione, copia UILA)",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "pages": [],
+            "published_on": "2026-03-18",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+          },
+          "page": "70,71",
+          "section": "Art. 14, Panificazione industriale, trattamento economico",
+          "quote": "28 17 8 3\n\n4° e 5° 28 mesi"
+        },
+        "transformation": "The signed agreement explicitly admits level P5 for 28 months. Its own sector has no second lower grade, so pay its lowest published grade, P6, rather than borrowing a grade from another sector or extrapolating a lower wage. The second period still pays one grade below, then P5 from month 25.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2026-03-18",
+          "verification_status": "unverified"
+        }
+      },
+      "ladder": [
+        "P6",
+        "P5"
+      ]
     }
   ],
   "levels": [
@@ -6563,7 +6622,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
-    "source_hash": "56cc7d260b460aac235ec2b17ed5745b27c0d94f085e696d60504a98266af680",
+    "source_hash": "835c596b780b76125db875e425d33cca7590c5565997fc82e2f88380201a1ab4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

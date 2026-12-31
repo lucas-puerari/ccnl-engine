@@ -220,7 +220,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Seniority: 10 biennial scatti per Art. 18 CCNL (FLAI PDF + Confederdia confirmed). Cadence biennale (24 months). Amounts effective 2025-01-01 per Dec 2024 economic renewal.
     
-    SIMPLIFICATION: Art. 9 defines national professional apprenticeship pay for Area 2 levels 3, 4A, 4B and 5. Annex 4 describes training profiles. The ordinary notice bands do not govern apprentices; this pay track does not determine apprenticeship notice. State the actual training end where shortened.
+    SIMPLIFICATION: Art. 9 defines national professional apprenticeship pay for Area 2 levels 3, 4A, 4B and 5. Annex 4 describes training profiles. The ordinary notice bands are withheld for an active apprentice; Art. 9 does not give a replacement duration. State the actual training end where shortened.
     
     Headcount: ~1,822 workers (AIA, CNEL archive 2023).
     

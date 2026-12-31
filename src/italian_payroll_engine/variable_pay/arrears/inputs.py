@@ -52,9 +52,9 @@ class ArrearsEvent:
         on_termination: Whether the sum is paid once because of the end of
             the employment (art. 17 c. 1 lett. a TUIR: Federturismo
             Allegato 9, the ratei of the premio di anzianità): taxed
-            separately at :attr:`separate_tax_rate`, the rate of the TFR
-            (art. 19 c. 2), whatever year it refers to, and in the INPS
-            base.
+            separately at the TFR rate (art. 19 c. 2), whatever year it
+            refers to, and in the INPS base. Use :attr:`separate_tax_rate`
+            if supplied, otherwise the rate of the TFR settled in the run.
         in_tfr_base: Whether the sum enters the TFR base of the run, as the
             pay it settles did or would have (art. 2120 c. 2 c.c.: every sum
             "corrisposte in dipendenza del rapporto di lavoro, a titolo non

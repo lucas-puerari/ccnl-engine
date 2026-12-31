@@ -121,7 +121,7 @@
       },
       {
         "kind": "info",
-        "text": "layer_2 out_of_scope: no apprenticeship data found in available public sources. Full CCNL PDF required."
+        "text": "Art. 40 pays the specialized Area D worker qualifying at D116 at the rate of the D107 profile for the 12-month training term. Destinations in Areas A, B and C remain out of scope until the lower pay profiles are established."
       },
       {
         "kind": "source",
@@ -1227,7 +1227,8 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
-      }
+      },
+      "apprentice_level_amount": true
     },
     "accrual_rule": {
       "min_days": 15,
@@ -1291,7 +1292,55 @@
       ]
     }
   },
-  "apprenticeship": [],
+  "apprenticeship": [
+    {
+      "type": "under_classification",
+      "name": "professional_specialized_worker",
+      "destination_levels": [
+        "D116"
+      ],
+      "categories": [
+        "operaio"
+      ],
+      "ladder": [
+        "D107",
+        "D115",
+        "D116"
+      ],
+      "training_months": 12,
+      "suspension_extension_over_days": 30,
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": null,
+          "levels_below": 2
+        }
+      ],
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "15,47,48,49",
+          "section": "Art. 40 and Area D profiles",
+          "quote": "operai specializzati area D aventi diritto al parametro 116.\n\nspondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a\nmansioni corrispondenti a quelle oggetto del contratto di apprendistato."
+        },
+        "transformation": "Article 40 admits the specialized worker profile, not the office profile sharing parameter 116. Read immediately lower profiles by the Area D ordering: driver 115 is one step, qualified manual worker 107 two steps. The first and only training year therefore pays D107. Do not count D117 separately because it is the senior parameter of the same specialized profile. Extend for continuous suspension over 30 days. Art. 40 uses Art. 115 notice from training end. No piecework. Other destinations need profile mappings.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      }
+    }
+  ],
   "levels": [
     {
       "code": "D100",
@@ -5325,7 +5374,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
-    "source_hash": "4c7fd75ebd1475ec52cdd8924217849e8dcaafd9c9896a3475052bfe236ddc76",
+    "source_hash": "83a0a040b19abf2e3c569f8145f258fb5a767183cf455f3f7e677adeecbae6de",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -6490,7 +6539,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-snebi-notice"
         }
-      }
+      },
+      "apprentice_end_by_level": true
     },
     "insured_absence": {
       "injury": {
@@ -6521,6 +6571,47 @@
           "transformation": "Recognised service injury: full gross pay throughout temporary inability, less the insurer indemnity, ordinarily advanced on payroll. Current ordinary pay is used; changes after the injury, other insurer payments and uninsured service cases are not represented."
         }
       }
+    },
+    "apprentice_sickness_rules": {
+      "carenza_integration_rate": "1",
+      "full_pay_integration_rate": "1",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "snebi-ccnl-2023-2026-flai",
+            "title": "CCNL Consorzi di bonifica 2023-2026, FLAI copy",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Bonifica_2026.pdf",
+            "sha256": "558ceea951e7e87041ca50e1cb173ec12a5dcf8cee7a267d7fe79800d2c2e097"
+          },
+          "page": "199,200",
+          "section": "Apprenticeship facsimile, Art. 8",
+          "quote": "garantita, qualora abbia superato il periodo di prova, mediante integra-\nzione delle somme a tale titolo corrisposte dagli Istituti previdenziali ed\nassistenziali, l’intera retribuzione per un periodo di settanta giorni di\ncalendario."
+        },
+        "transformation": "The facsimile tops up sickness and non-work injury to full pay for 70 calendar days outside probation. Use the ordinary relapse counting and protection, with no company sickness integration after the 70 paid days. Art. 8 does not change ordinary work injury treatment.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "effective_from": "2025-07-01",
+          "verification_status": "unverified"
+        }
+      },
+      "cumulation": {
+        "window_years": 1,
+        "reset_after_days": 92,
+        "comporto_over_chain": true,
+        "reduced_integration_rate": "0",
+        "bands": [
+          {
+            "seniority_months_from": 0,
+            "full_pay_days": 70,
+            "comporto_days": 450
+          }
+        ]
+      },
+      "after_probation": "apprentices"
     }
   }
 }

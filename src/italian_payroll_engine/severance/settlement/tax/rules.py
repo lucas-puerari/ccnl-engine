@@ -166,12 +166,12 @@ def separate_tax(
     advanced, withheld = fund.advances_taxable or _ZERO, fund.advances_tax or _ZERO
     base = taxable + advanced
     brackets = ctx.contract.year_rules.irpef_brackets
-    reference, rate = average_rate(base, months, brackets, rules)
+    reference, rate, brackets_year = average_rate(base, months, brackets, rules)
     deduction = fixed_term_deduction(ctx, rules, months)
     cessation = cessation_deduction(rules, reference)
     inputs["reference_income"] = money(reference)
     inputs["average_rate"] = rate
-    inputs["brackets_year"] = str(ctx.contract.year_rules.year)
+    inputs["brackets_year"] = brackets_year
     inputs["fixed_term_deduction"] = deduction
     inputs["cessation_deduction"] = cessation
     if advanced or withheld:
@@ -240,17 +240,23 @@ def average_rate(
     months: int,
     brackets: Sequence[Bracket],
     rules: TfrSettlementRules,
-) -> tuple[Decimal, Decimal]:
-    """Return the reference income and the average rate of ``taxable``.
+) -> tuple[Decimal, Decimal, str]:
+    """Return reference income, unrounded average rate and chosen scale year.
 
     Returns:
-        The reference income (taxable over the years of service times the
-        multiplier) and the average rate (gross IRPEF on it at the brackets
-        of the year over it, not rounded); zeros without a taxable or a
-        month of service.
+        The reference income (taxable over years of service times the
+        multiplier), the lower gross tax divided by it and the scale year.
+        Keep the current scale on a tie or when no rate is due.
     """
+    year = str(rules.year)
     if taxable <= _ZERO or months <= 0:
-        return _ZERO, _ZERO
+        return _ZERO, _ZERO, year
     years = Decimal(months) / _MONTHS
     reference = taxable * rules.reference_income.multiplier / years
-    return reference, _exact_marginal_tax(reference, brackets) / reference
+    tax = _exact_marginal_tax(reference, brackets)
+    safeguard = rules.safeguard_scale
+    if safeguard is not None:
+        historical = _exact_marginal_tax(reference, safeguard.brackets)
+        if historical < tax:
+            return reference, historical / reference, str(safeguard.as_of.year)
+    return reference, tax / reference, year

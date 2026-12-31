@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
@@ -80,6 +81,7 @@ from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.personal_withholding.foreign.services import (
     foreign_salary_issue,
 )
+from italian_payroll_engine.provenance.statute.services import income_tax_citation
 from italian_payroll_engine.reconciliation.validators import check_period
 from italian_payroll_engine.seniority.promotion.services import seniority_issues
 from italian_payroll_engine.severance.revaluation.services import tfr_revaluation_issues
@@ -276,6 +278,8 @@ def _result(
     )
     limitations, issues = run_limitations(ctx, report, events.totals, issues)
     fund = occupational_fund(ctx)
+    payment_year = ctx.request.payment_date.year
+    tax = amounts.tax_computation
     return PeriodResult(
         period_id=ctx.request.period_id,
         payment_date=ctx.request.payment_date,
@@ -291,11 +295,20 @@ def _result(
         ledger_entries=entries,
         capability_report=report,
         contribution_breakdown=amounts.contribution_breakdown,
-        tax_computation=amounts.tax_computation,
+        tax_computation=replace(
+            tax,
+            components=tuple(
+                replace(item, fonte=income_tax_citation(item.fonte, payment_year))
+                for item in tax.components
+            ),
+        ),
         benefit_breakdown=_benefits(events, entries),
         run=ctx.request.run,
         bundle_version=bundle_version,
-        issues=issues,
+        issues=tuple(
+            replace(issue, message=income_tax_citation(issue.message, payment_year))
+            for issue in issues
+        ),
         decisions=with_open_facts(all_decisions, issues),
         rulesets=run_rulesets(ctx, sources),
         limitations=limitations,

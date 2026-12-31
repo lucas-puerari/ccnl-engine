@@ -78,8 +78,8 @@ def training_end(
 
     Returns:
         The stated end, also on a track of no set length (Commercio art. 53:
-        the caller knows the end of the plan) or when only the qualified
-        worker's cap is modelled and no track is named. Otherwise the end
+        the caller knows the end of the plan) or when the qualified pay cap
+        needs only a dated end and no track is named. Otherwise the end
         follows the hire, duration and qualifying suspensions; ``None``
         while the months are within the training and no end is stated, or
         when no single track covers the level.
@@ -143,14 +143,14 @@ def training_end(
 
 
 def _can_use_declared_completion(ccnl: CCNL, apprentice: Apprentice) -> bool:
-    """Check whether only the qualified pay rule is modelled.
+    """Check whether the cap accepts a dated completion without a training track.
 
     Returns:
-        Whether a dated completion can be used without a training track.
+        Whether the qualified pay cap can use the employer's actual date.
     """
     return (
-        not ccnl.apprenticeship
-        and ccnl.parameters.net_cap_after_training
+        ccnl.parameters.net_cap_after_training
+        and apprentice.training_ends_on is not None
         and apprentice.track is None
     )
 

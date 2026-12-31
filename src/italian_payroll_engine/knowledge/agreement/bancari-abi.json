@@ -19567,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "7ca1e74c4515307b8a619ec22bc73a8c984d96273204083e396701052e38202f",
+    "source_hash": "cc97e58d42637e21e7c57acf84ca7823b16d75f8d68be1ff340baa1fe051175c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -22198,6 +22198,70 @@
           "review_id": "2026-12-28-gpt-6-sol-extended-missions"
         }
       },
+      "by_role": {
+        "integration_2019": {
+          "bands": [
+            {
+              "hours_from": "0",
+              "hours_until": null,
+              "italy": {
+                "periods": [
+                  {
+                    "valid_from": "2020-01-01",
+                    "valid_until": null,
+                    "value": "79.40"
+                  }
+                ]
+              }
+            }
+          ],
+          "tfr_base": "none",
+          "categories": [
+            "impiegato"
+          ],
+          "long_mission_discount": "0.15",
+          "mission_diaria": {
+            "larger_town_rates": [
+              {
+                "population_from": 200001,
+                "amount": "87.34"
+              },
+              {
+                "population_from": 500001,
+                "amount": "95.29"
+              },
+              {
+                "population_from": 1000001,
+                "amount": "103.22"
+              }
+            ],
+            "two_thirds_after_hours": "10"
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "abi-coordinated-2015",
+                "title": "Coordinated ABI agreement of 31 March 2015",
+                "kind": "altro",
+                "url": "https://www.fiditoscana.it/wp-content/uploads/2016/11/CCNL-ABI-31-marzo-2015.pdf",
+                "published_on": "2015-03-31",
+                "sha256": "206de6317de9a61024bdab6cc388b3e2b10f573e00c6c6daf86ddf9b19f547eb"
+              },
+              "page": "140",
+              "section": "Annex 7, preserved by current art. 100 transition c. 5",
+              "quote": "Centri fino a 200.000           133,66          79,40          62,75          58,88"
+            },
+            "transformation": "Select the preserved former second-area level-three daily rates by destination population. The caller declares the integration_2019 role; the separate stated pay element does not infer that role.",
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-31T09:52:15+01:00",
+              "verification_status": "unverified",
+              "model": "gpt-6.2-sol"
+            }
+          }
+        }
+      },
       "by_level": {
         "1e2A": {
           "bands": [
@@ -22285,6 +22349,36 @@
       }
     },
     "notice": {
+      "levels_by_role": [
+        {
+          "level": "1e2A",
+          "role": "integration_2019",
+          "table_level": "3A1",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "abi-coordinated-2015",
+                "title": "Coordinated ABI agreement of 31 March 2015",
+                "kind": "altro",
+                "url": "https://www.fiditoscana.it/wp-content/uploads/2016/11/CCNL-ABI-31-marzo-2015.pdf",
+                "published_on": "2015-03-31",
+                "sha256": "206de6317de9a61024bdab6cc388b3e2b10f573e00c6c6daf86ddf9b19f547eb"
+              },
+              "page": "137-139",
+              "section": "Annex 6, preserved by current art. 100 transition c. 5",
+              "quote": "3ª e 2ª area professionale, 3°          2 mesi            trattamento     1/2 mensilità per ogni anno,"
+            },
+            "transformation": "The non-manual former second-area level-three cohort shares the third area's notice tables for incapacity, retirement, justified dismissal and death. Keep the actual unified-area wage and apply the caller's pension facts to the substituted table.",
+            "extraction": {
+              "method": "ai",
+              "extraction_timestamp": "2026-12-31T09:52:15+01:00",
+              "verification_status": "unverified",
+              "model": "gpt-6.2-sol"
+            }
+          }
+        }
+      ],
       "bands": [
         {
           "levels": [
@@ -25059,6 +25153,73 @@
       }
     },
     "insured_absence": {
+      "wage_support": {
+        "rate": "0.60",
+        "limits": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": "2027-01-01",
+            "bands": [
+              {
+                "below": "2592.03",
+                "maximum": "1407.77"
+              },
+              {
+                "through": "4097.35",
+                "maximum": "1622.62"
+              }
+            ],
+            "default_maximum": "2049.90",
+            "general_maximum": "1423.69",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "inps-circular-4-2026",
+                  "title": "INPS Circular 4 of 28 January 2026",
+                  "kind": "inps_circolare",
+                  "url": "https://servizi2.inps.it/CircolariZIP/Circolare%20numero%204%20del%2028-01-2026.pdf",
+                  "published_on": "2026-01-28",
+                  "sha256": "2bb466099b968b515e3a573b23662206697b48111d1b799700094f07d0b68568"
+                },
+                "page": "3-4",
+                "section": "Sections 2 and 3(a)",
+                "quote": "Compresa tra 2.592,03 – 4.097,35                                   1.622,62"
+              },
+              "transformation": "Apply the fund ceiling for the reference gross monthly pay band. Compare with the general (not weather) wage guarantee after its statutory reduction. Do not apply the emergency allowance reduction to the ordinary fund benefit.",
+              "extraction": {
+                "method": "ai",
+                "extraction_timestamp": "2026-12-31T09:52:15+01:00",
+                "verification_status": "unverified",
+                "model": "gpt-6.2-sol"
+              }
+            }
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            },
+            "page": "326",
+            "section": "Fondo Credito regulations, art. 10 c. 2",
+            "quote": "sostegno del reddito calcolato nella misura del 60% della"
+          },
+          "transformation": "Apply 60% to gross reference pay for the authorised lost hours, within the dated ceilings and subject to the more favourable general wage guarantee. The employer states contractual gross monthly and hourly reference pay from the last payslip and the hours of the month.",
+          "extraction": {
+            "method": "ai",
+            "extraction_timestamp": "2026-12-31T09:52:15+01:00",
+            "verification_status": "unverified",
+            "model": "gpt-6.2-sol"
+          }
+        }
+      },
       "injury": {
         "carenza_rate": "1",
         "after_probation": "everyone",

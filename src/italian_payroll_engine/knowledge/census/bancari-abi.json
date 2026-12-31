@@ -422,11 +422,14 @@
         "section": "Art. 100 transition c. 5, signed PDF p. 244"
       },
       "discriminant": "legacy_2a3_2015_preserved_rules",
-      "rule": "",
-      "calculation": "The former 2A3 cohort keeps art. 35 c. 16, art. 97 c. 1 and annexes 6 and 7 of the 2015 agreement.",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The 31 December 2019 former 2A3 cohort keeps art. 35 c. 16, art. 97 c. 1 and annexes 6 and 7 of the 2015 agreement. Those predecessor provisions are NOT FOUND in the supplied texts. Do not substitute current notice or mission tables for them."
+      "rule": "ccnl/bancari-abi:work_rules.notice.levels_by_role",
+      "calculation": "Select the preserved notice table and mission allowances for the stated cohort.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_abi_preserved_tables_text.py::test_former_second_area_uses_the_preserved_notice",
+        "tests/knowledge/italian_payroll_engine/termination/test_abi_preserved_tables_text.py::test_former_second_area_uses_the_preserved_mission_band[200000-62.75-79.40]"
+      ],
+      "remediation": "State Employment.roles with integration_2019 for the preserved cohort, alongside any pension role. The same-named protected pay element does not declare eligibility. The 2015 job rotation provisions do not set pay."
     },
     {
       "id": "base_salary_monthly_payment_date",
@@ -3427,11 +3430,14 @@
         "section": "Annex 10 art. 10 c. 2, signed PDF p. 326"
       },
       "discriminant": "ordinary_income_support",
-      "rule": "",
-      "calculation": "60% of lost gross with printed starting caps EUR 1,140, 1,314 and 1,660, indexed yearly and subject to the more favourable wage-guarantee treatment.",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "60% of lost gross with printed starting caps EUR 1,140, 1,314 and 1,660, indexed yearly and subject to the more favourable wage-guarantee treatment. Renewal art. 6 p. 17 corroborates. Current indexed values and an ABI payment or advance path are not sourced or implemented; contribution rows are not benefits."
+      "rule": "ccnl/bancari-abi:work_rules.insured_absence.wage_support",
+      "calculation": "Advance 60% of reference pay for lost hours subject to the prorated monthly cap and the more favourable general wage guarantee.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_ordinary_support_text.py::test_ordinary_support_advances_the_capped_or_more_favourable_amount[2592.02-16-351.94]",
+        "tests/knowledge/italian_payroll_engine/fund/test_abi_ordinary_support_text.py::test_ordinary_support_advances_the_capped_or_more_favourable_amount[1600-10-301.31]"
+      ],
+      "remediation": "Use one WageSupportEvent per month with employer-certified eligibility, reference pay, scheduled and unworked hours and the current deduction. Dated ceilings are sourced for 2026 only; work outside the fund claim and direct INPS payments are not calculated."
     },
     {
       "id": "study_leave_annual_20_hours",

@@ -33,11 +33,12 @@ from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.fact.inputs import PublicEndOfService
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import TerminationTFREvent
+from italian_payroll_engine.events import NoticeIndemnityEvent, TerminationTFREvent
 from italian_payroll_engine.inputs import (
     NoPensionFund,
     SeniorityFact,
     SenioritySource,
+    TerminationCause,
     TfrFundBalance,
 )
 from italian_payroll_engine.ledger.models import AccountKind
@@ -269,6 +270,32 @@ def test_a_reference_income_above_the_first_bracket_takes_its_average_rate() -> 
     assert due.reason_code == "tfr_due"
     assert separate.inputs["months_of_service"] == "73"
     assert separate.amount == _money(taxable * rate)
+
+
+def test_the_safeguard_rate_taxes_tfr_and_notice_paid_to_survivors() -> None:
+    """At EUR 90,000 the rate is 30,490 / 90,000 for both payments."""
+    end = date(2026, 1, 31)
+    result = _run(
+        employment_period=EmploymentPeriod(
+            date(2014, 2, 1), end, TerminationCause.DEATH
+        ),
+        events=(
+            TerminationTFREvent(end, eligible_death_survivor=True),
+            NoticeIndemnityEvent(end),
+        ),
+        # The run accrues EUR 143.81 after the contribution on notice.
+        tfr_fund=TfrFundBalance(2025, Decimal("89856.19"), Decimal(0), Decimal(0)),
+    )
+    _, tfr_tax = _settlement(result)
+    (notice_tax,) = (
+        d for d in result.decisions if d.reason_code == "taxed_at_tfr_rate"
+    )
+    assert tfr_tax.inputs["reference_income"] == Decimal(90000)
+    assert tfr_tax.inputs["brackets_year"] == "2006"
+    assert tfr_tax.amount == Decimal(30490)
+    assert notice_tax.inputs["taxable"] == Decimal("4406.84")
+    assert notice_tax.inputs["rate"] == Decimal(30490) / Decimal(90000)
+    assert notice_tax.amount == Decimal("1492.94")
 
 
 _ADVANCED = TfrFundBalance(

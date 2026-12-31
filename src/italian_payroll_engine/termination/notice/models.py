@@ -53,6 +53,17 @@ from italian_payroll_engine.termination.notice.validators import grows, ladders
 __all__ = ["NoticeRules"]
 
 
+class NoticeLevelByRole(BaseModel):
+    """Use another level's notice table, but keep the worker's own pay base."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    level: str
+    role: str
+    table_level: str
+    provenance: RuleProvenance
+
+
 class NoticeRules(BaseModel):
     """The notice of a CCNL, by level, cause and length of service.
 
@@ -130,6 +141,8 @@ class NoticeRules(BaseModel):
         housed_bands: The bands of a worker who has an independent dwelling
             of the employer (``Employment.service_lodging``), in place of
             ``bands`` (Lavoro domestico art. 40 c. 3); empty for none.
+        apprentices_excluded: Whether the ordinary notice does not apply to
+            an active apprentice and the agreement gives no substitute.
         apprentice_bands: The bands of an apprentice, in place of ``bands``
             (Chimica PMI art. 62: "un mese"); empty for none.
         probation_notice: The notice within the probation of some workers.
@@ -197,6 +210,7 @@ class NoticeRules(BaseModel):
     protected_resignation_month_end: bool = False
     doubled_after_maternity_days: int | None = Field(default=None, ge=1)
     housed_bands: tuple[NoticeBand, ...] = ()
+    apprentices_excluded: bool = False
     apprentice_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
     dismissal_without_notice_role: str | None = None
@@ -216,6 +230,20 @@ class NoticeRules(BaseModel):
     just_cause_resignation: JustCauseResignation | None = None
     ownership_doubling: OwnershipDoubling | None = None
     provenance: RuleProvenance
+    levels_by_role: tuple[NoticeLevelByRole, ...] = ()
+
+    def level_override(
+        self, level: str, roles: frozenset[str]
+    ) -> NoticeLevelByRole | None:
+        """Look up the notice table for a protected cohort.
+
+        Returns:
+            The first substitution for this level and role, if any.
+        """
+        return next(
+            (r for r in self.levels_by_role if r.level == level and r.role in roles),
+            None,
+        )
 
     @model_validator(mode="after")
     def _band_only_start(self) -> Self:

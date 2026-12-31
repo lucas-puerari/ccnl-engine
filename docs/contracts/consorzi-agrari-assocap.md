@@ -65,6 +65,11 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 0 | 1 | 2 livelli sotto |
     | 1 | fine | un livello sotto |
 
+??? note "Per il livello 4: professional level four"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.

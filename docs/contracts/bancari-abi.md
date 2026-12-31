@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 novembre 2023 |
 | **Scadenza** | 31 marzo 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 284 su 286 |
+| **Clausole con risposta** | 286 su 286 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -62,7 +62,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 35 clausole, 27 calcolate"
+??? note "Paga base: 35 clausole, 28 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per formazione | 2019 Art. 37(2)(b), newly hired part-time induction | calcolata |
@@ -76,7 +76,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Allegato 2 marzo 2026 | calcolata |
     | Minimo tabellare (2 clausole) | Appendix 1, PDF p. 334 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 100 c. 3, PDF p. 243 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Minimo tabellare | Art. 100 transition c. 5, PDF p. 244 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non ancora calcolata |
+    | Minimo tabellare | Art. 100 transition c. 5, PDF p. 244 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 106 c. 3, PDF p. 252 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 107 c. 5, PDF p. 254 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Minimo tabellare | Art. 113 c. 8, PDF p. 268 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
@@ -328,7 +328,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Part-time | Signed art. 38 c. 16(a), PDF p. 98 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Periodo minimo di occupazione | Art. 23 c. 2, PDF p. 48 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
 
-??? note "Fondi, previdenza e welfare: 21 clausole, 11 calcolate"
+??? note "Fondi, previdenza e welfare: 21 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Borsa di studio per figli | 2019 Art. 66 | calcolata |
@@ -341,7 +341,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributo per gli studi | Art. 69 comma 8 | calcolata |
     | Copertura assicurativa dei quadri | Art. 48, PDF p. 122 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Copertura non autosufficienza | Art. 72 c. 2, PDF p. 186 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
-    | Fondo di solidarietà | Allegato 10 art. 10 c. 2, PDF p. 326 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non ancora calcolata |
+    | Fondo di solidarietà | Allegato 10 art. 10 c. 2, PDF p. 326 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Fondo di solidarietà | Allegato 10 art. 5 c. 1(b), PDF p. 320 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | non cambia la busta paga |
     | Fondo di solidarietà (2 clausole) | Allegato 10 art. 6 c. 1(a), PDF p. 321 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
     | Fondo di solidarietà | Art. 35 comma 28 | calcolata |

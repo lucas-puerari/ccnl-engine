@@ -62,6 +62,108 @@ Uno scatto ogni 24 mesi, al massimo 7.
 | **F1** | 18,58 € | 1° giugno 2025 |
 | **F2** | 18,22 € | 1° giugno 2025 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello D3: professional standard d3"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per il livello D3: professional certificate d3"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | come il livello finale |
+
+??? note "Per il livello D2: professional standard d2"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | 2 livelli sotto |
+    | 24 | fine | un livello sotto |
+
+??? note "Per il livello D2: professional certificate d2"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+??? note "Per il livello D1: professional standard d1"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | 3 livelli sotto |
+    | 24 | fine | 2 livelli sotto |
+
+??? note "Per il livello D1: professional certificate d1"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | 2 livelli sotto |
+
+??? note "Per il livello C2: professional standard c2"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per il livello C2: professional certificate c2"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | come il livello finale |
+
+??? note "Per il livello C1: professional standard c1"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | 2 livelli sotto |
+    | 24 | fine | un livello sotto |
+
+??? note "Per il livello C1: professional certificate c1"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+??? note "Per il livello B3: professional standard b3"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | un livello sotto |
+    | 24 | fine | come il livello finale |
+
+??? note "Per il livello B3: professional certificate b3"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | come il livello finale |
+
+??? note "Per il livello B2: professional standard b2"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | 2 livelli sotto |
+    | 24 | fine | un livello sotto |
+
+??? note "Per il livello B2: professional certificate b2"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+??? note "Per il livello B1: professional standard b1"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 24 | 3 livelli sotto |
+    | 24 | fine | 2 livelli sotto |
+
+??? note "Per il livello B1: professional certificate b1"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | 2 livelli sotto |
+
+??? note "Per il livello B2: professional technical administrative degree b2"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | come il livello finale |
+
+??? note "Per il livello B1: professional technical administrative degree b1"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.

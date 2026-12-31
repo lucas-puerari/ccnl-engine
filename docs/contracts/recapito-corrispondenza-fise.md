@@ -47,6 +47,21 @@ Uno scatto ogni 24 mesi, al massimo 8.
 | **5** | 29,44 € | 1° febbraio 2024 |
 | **6** | 28,41 € | 1° febbraio 2024 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello 5: professional level 5"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
+??? note "Per il livello 4: professional level 4"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 18 | 2 livelli sotto |
+    | 18 | fine | un livello sotto |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
@@ -43,12 +44,15 @@ def _worked_week(ctx: RunContext, on: date) -> WorkedWeek:
     )
 
 
-def run_absent_time(ctx: RunContext, span: tuple[date, date]) -> AbsentTime:
+def run_absent_time(
+    ctx: RunContext, span: tuple[date, date], *, exact_days: bool = False
+) -> AbsentTime:
     """Return the time the unpaid absences of the run leave without pay.
 
     Args:
         ctx: Context of the run.
         span: First and last employed day of the month.
+        exact_days: Use scheduled days instead of the six-day convention.
 
     Returns:
         The days and the hours, not known for an absence of a reason the
@@ -60,4 +64,5 @@ def run_absent_time(ctx: RunContext, span: tuple[date, date]) -> AbsentTime:
     work = ctx.contract.ccnl.work_rules
     rules = None if work is None else work.absence_rules
     paid = () if rules is None else (r.reason for r in rules.reasons if r.shares)
-    return absent_time(absences, span, _worked_week(ctx, span[0]), frozenset(paid))
+    week = replace(_worked_week(ctx, span[0]), exact_days=exact_days)
+    return absent_time(absences, span, week, frozenset(paid))

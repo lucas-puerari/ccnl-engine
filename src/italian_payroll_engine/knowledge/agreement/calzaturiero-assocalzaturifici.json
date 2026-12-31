@@ -2092,7 +2092,7 @@
     "effective_from": "2024-08-01",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
-    "source_hash": "35f68a2907026f56a2f880324e6e84913691ae1a6076521ef75f003221d42f72",
+    "source_hash": "666908e128a6535b336227a328b097021b234b4c559649de270cd5fe98827b53",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3569,6 +3569,55 @@
           "extraction_timestamp": "2026-12-31T07:54:13.228154+00:00",
           "verification_status": "unverified"
         }
+      }
+    },
+    "sickness_rules_by_role": {
+      "intermedio": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_26",
+        "tiers": [
+          {
+            "month_from": 7,
+            "integration_rate": "0.5",
+            "calendar_months": true
+          }
+        ],
+        "max_duration_days": 909,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-2024.pdf",
+              "title": "CCNL Calzaturiero 2024, testo coordinato",
+              "kind": "associazione",
+              "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+              "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+            },
+            "page": "133",
+            "section": "Art. 97",
+            "quote": "In caso di interruzione del servizio per malattia, il lavoratore non in prova ha diritto alla corresponsione dell’intera retribuzione normale di fatto per i primi 6 mesi di assenza ed alla metà di essa per il periodo eccedente il 6° mese sino al termine della conservazione del posto di lavoro."
+          },
+          "transformation": "For a declared intermedio, outside probation and CIG, pay 100% of normal actual net pay through the sixth month and 50% from the seventh until job protection expires. Keep the general Art. 58 protection window. Count calendar months in an unbroken episode and 30-day months for linked episodes. Reading for industry: use the contractual role intermedio and the INPS category impiegato (no ordinary INPS sickness indemnity). The industry contribution table distinguishes operai (2.22%) and impiegati (zero), but an INPS source expressly placing industrial intermedi in the latter column was not found. The CCNL does not grant statutory coverage; its offset applies only to amounts legally due.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T08:23:55.924142+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-17"
+          }
+        },
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "window_days": 909,
+            "comporto_days": 394,
+            "hospital_excluded": true
+          }
+        ],
+        "net_basis": true,
+        "after_probation": true
       }
     }
   },

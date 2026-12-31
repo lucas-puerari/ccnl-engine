@@ -179,6 +179,8 @@ class MonthPosition:
             fourteenth on its own.
         span: First and last employed day of a partly employed month whose
             pay the run posts; ``None`` for a fully employed month.
+        scheduled_days: Days scheduled by an explicit weekly pattern in a
+            partial month without a sourced monthly multiplier.
         absent: Time of the month the unpaid absences leave without pay.
         suspended: A sickness or an insured leave falls in the run.
         benefit: INPS or INAIL pays a benefit for some of its days.
@@ -227,6 +229,7 @@ class MonthPosition:
     worked: bool = True
     indemnified: bool = False
     supplementary_hours: Decimal = Decimal(0)
+    scheduled_days: int | None = None
 
     @property
     def part_unknown(self) -> bool:

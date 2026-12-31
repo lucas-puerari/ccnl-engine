@@ -133,6 +133,15 @@ def test_the_bands_of_the_contract(
     assert found.bands == (expected,)
 
 
+def test_exclusion_only_withholds_the_active_apprentices_notice() -> None:
+    """The ordinary rule still applies if the apprentice has been kept on."""
+    work = load_ccnl("organizzazioni-allevatori-aia").work_rules
+    assert work is not None
+    assert work.notice is not None
+    assert apprentice_notice(work.notice, Apprentice(8)) is None
+    assert apprentice_notice(work.notice, Permanent()) is work.notice
+
+
 def test_no_notice_in_the_ccnl_stays_none() -> None:
     """Nothing to choose from."""
     assert apprentice_notice(None, Apprentice(8)) is None
