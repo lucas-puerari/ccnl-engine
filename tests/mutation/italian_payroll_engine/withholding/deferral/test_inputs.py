@@ -42,7 +42,10 @@ class TestRequest:
         """The signature date is a date."""
         with pytest.raises(InvalidInputError, match="signed_on") as error:
             ShortfallDeferralRequest(signed_on="2026-12-10")  # type: ignore[arg-type]
-        assert error.value.feature == "shortfall_deferral"
+        assert (error.value.feature, error.value.field) == (
+            "shortfall_deferral",
+            "ShortfallDeferralRequest.signed_on",
+        )
 
     @pytest.mark.parametrize(
         "signed_on", [date(2026, 1, 1), date(2026, 12, 31), date(2027, 2, 28)]
@@ -107,7 +110,10 @@ class TestDeferredShortfall:
         values[field] = "2025-12-10"
         with pytest.raises(InvalidInputError) as error:
             DeferredShortfall(**values)
-        assert error.value.feature == "shortfall_deferral"
+        assert (error.value.feature, error.value.field) == (
+            "shortfall_deferral",
+            f"DeferredShortfall.{field}",
+        )
 
     def test_accepts_a_conguaglio_of_february(self) -> None:
         """A conguaglio made on the February pay of N+1 is in time."""

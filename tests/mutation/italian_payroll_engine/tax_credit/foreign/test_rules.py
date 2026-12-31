@@ -22,6 +22,7 @@ from italian_payroll_engine.tax_credit.foreign.rules import (
     foreign_credit_rule,
     foreign_tax_credit,
 )
+from italian_payroll_engine.types import present
 
 _RULES = load_year_rules(2026, TaxSector.INDUSTRIA, 50)
 _TAXABLE = Decimal(40000)
@@ -123,26 +124,42 @@ def test_rule_follows_the_norm_in_force(
 
 
 @pytest.mark.parametrize(
-    ("used", "credit"),
+    ("used", "tax", "credit", "version"),
     [
-        # 2025: imposta lorda 6,000 on 30,000, 10,000 from France: quota 2,000.
-        (Decimal(0), Decimal("1500.00")),
-        # The 2025 netta of 4,000 less 3,000 already used leaves 1,000.
-        (Decimal(3000), Decimal("1000.00")),
+        (0, 1500, 1500, None),
+        (3000, 1500, 1000, None),
+        (0, 2500, 2000, "2026.3"),
     ],
 )
 def test_income_of_an_earlier_year_takes_that_year_tax(
-    used: Decimal, credit: Decimal
+    used: int, tax: int, credit: int, version: str | None
 ) -> None:
-    """Art. 165 c. 7: quota and netta of 2025, deducted from 2026."""
+    """The earlier quota is €6,000 times one third, with €4,000 less used as room."""
     earlier = EarlierYearTax(
-        2025, Decimal(6000), Decimal(4000), Decimal(30000), credit_used=used
+        2025, Decimal(6000), Decimal(4000), Decimal(30000), credit_used=Decimal(used)
     )
-    paid = ForeignTaxPaid("FR", Decimal(10000), Decimal(1500), earlier=earlier)
+    paid = ForeignTaxPaid("FR", Decimal(10000), Decimal(tax), earlier=earlier)
+    identity = (
+        None
+        if version is None
+        else present(_RULES.ruleset).model_copy(update={"version": version})
+    )
+    rules = _RULES.model_copy(update={"ruleset": identity})
 
-    result = foreign_tax_credit((paid,), _TAXABLE, _ANNUAL, _RULES)
+    result = foreign_tax_credit((paid,), _TAXABLE, _ANNUAL, rules)
 
     assert result is not None
-    assert result.amount == credit
-    assert result.decision.inputs["fr_2025_quota"] == Decimal("2000.00")
-    assert result.decision.inputs["fr_2025_credit"] == credit
+    assert result.amount == Decimal(credit)
+    assert (result.decision.rule, result.decision.rule_version) == (
+        "tuir-art165-c1",
+        version or "2026",
+    )
+    assert result.decision.inputs == {
+        "taxable_income": Decimal(40_000),
+        "irpef_gross": Decimal(10_000),
+        "irpef_net": Decimal(7_000),
+        "fr_2025_income": Decimal(10_000),
+        "fr_2025_tax": Decimal(tax),
+        "fr_2025_quota": Decimal(2_000),
+        "fr_2025_credit": Decimal(credit),
+    }
