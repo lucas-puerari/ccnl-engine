@@ -3,6 +3,23 @@
   "ccnl_id": "vetro-meccanizzato-assovetro",
   "requirements": [
     {
+      "id": "absence_deduction_operai_hours",
+      "institute": "absence_deduction",
+      "variant": "operai_hours",
+      "source": {
+        "document_id": "cnel-b132-192160",
+        "section": "Art. 29 b"
+      },
+      "discriminant": "operai_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.absence_rules_by_category.operaio",
+      "calculation": "absence_deduction",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_hourly_absence"
+      ],
+      "remediation": "Confirm the sourced group 3 method before enabling full-day posting; group 2 requires separate selection if supplied with an operaio legal category."
+    },
+    {
       "id": "annual_leave_cavo_automatico_shift",
       "institute": "annual_leave",
       "variant": "cavo_automatico_shift",
@@ -815,7 +832,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the Art. 31, punto 22 piecework/concottimisti clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+      "remediation": "A participating indirect worker needs a declared agreed contribution share distinct from a time-work average guarantee. At 25% of EUR 40 shared profit the share is EUR 10."
     },
     {
       "id": "piecework_minimum_12_percent",
@@ -826,11 +843,13 @@
         "section": "Art. 31, punto 2"
       },
       "discriminant": "minimum_12_percent",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the Art. 31, punto 2 piecework/minimum_12_percent clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_secondary_workings_floor"
+      ],
+      "remediation": "For mechanized first workings, locate the 29 May 2001 contingency amounts by level and allow IPO as an included wage element alongside existing base_deduction. EUR 12 base less EUR 2 historical contingency plus EUR 1 IPO gives EUR 10.56 profit per 8 hours at 12%."
     },
     {
       "id": "piecework_nonattributable_shortfall",
@@ -845,7 +864,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the Art. 31, punto 4 piecework/nonattributable_shortfall clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+      "remediation": "After the grade base floor is available, retain the event for a shortage not attributable to the worker; model any rate revision already requested separately. Against a EUR 10.56 floor and EUR 4 profit, top-up is EUR 6.56."
     },
     {
       "id": "piecework_settling_guarantee",
@@ -856,11 +875,13 @@
         "section": "Art. 31"
       },
       "discriminant": "settling_guarantee",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the Art. 31 piecework/settling_guarantee clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_settling"
+      ],
+      "remediation": "Caller supplies the settling phase, hours, average profit and actual profit. Separately implement the ordinary floor where the exact IPO base is available."
     },
     {
       "id": "production_bonus_deduction_table",
@@ -951,6 +972,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Add the Art. 20 bis shift_work/former_shift_allowance clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+    },
+    {
+      "id": "sickness_hospital_comporto",
+      "institute": "sickness",
+      "variant": "hospital_comporto",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 52 B"
+      },
+      "discriminant": "hospital_comporto",
+      "rule": "ccnl/vetro-meccanizzato-assovetro:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Extend HospitalComportoRule with one qualifying suspension per 36 months, at least 20 hospital days and an endpoint at 60 days from onset. Distinguish the eligible therapy suspension of up to 360 days from ordinary hospital days."
     },
     {
       "id": "sickness_impiegati_speciali",
@@ -1414,11 +1450,13 @@
         "section": "Art. 53, C"
       },
       "discriminant": "impiegati_speciali",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.injury_rules_by_category.impiegato",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the Art. 53, C workplace_injury/impiegati_speciali clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_clerical_injury"
+      ],
+      "remediation": "Verify cover and deduct awards from employer provident arrangements in addition to the recognized INAIL amount."
     },
     {
       "id": "workplace_injury_operai",
@@ -1429,11 +1467,13 @@
         "section": "Art. 53, C"
       },
       "discriminant": "operai",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json# (no consuming src/italian_payroll_engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the Art. 53, C workplace_injury/operai clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_injury"
+      ],
+      "remediation": "Add conditional advance eligibility and final award reconciliation. At EUR 60 INAIL the change is EUR 60 in cash timing, not employer cost. Exact six-year anniversary differs by up to one month of top-up."
     },
     {
       "id": "workplace_injury_relapse",
@@ -1448,7 +1488,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the Art. 53, C workplace_injury/relapse clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
+      "remediation": "Add a relapse link keyed to the same event within two months after return to work, with 3.5, 4.5 or 6 months of full pay by exact seniority. A further day with EUR 100 target and EUR 75 indemnity adds EUR 25."
     }
   ]
 }

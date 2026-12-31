@@ -18,6 +18,12 @@
       "url": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/230224_VETRO_RINNOVO%20ACCORDO%20CCNL%20tabelle%20retributive%202023-2025.pdf",
       "version": "Tabelle firmate rinnovo 10 febbraio 2023",
       "signed_on": "2023-02-10"
+    },
+    {
+      "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/192160",
+      "sha256": "256b910bd089e0fb4d873e7f16e61a074c6727c4194533bac13dde16f717d89e",
+      "version": "Signed coordinated CCNL 21 May 2024",
+      "signed_on": "2024-05-21"
     }
   ],
   "institutes": [
@@ -1053,6 +1059,28 @@
       "quote": "in caso di ricaduta nello stesso evento entro il periodo massimo di 2 mesi",
       "requirement_ids": [
         "workplace_injury_relapse"
+      ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "operai_hours",
+      "clause": "Art. 29 b",
+      "text": 3,
+      "page": 96,
+      "quote": "retribuzione oraria ottenuta applicando il coefficiente orario 1/173 di cui al precedente art. 28.",
+      "requirement_ids": [
+        "absence_deduction_operai_hours"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_comporto",
+      "clause": "Art. 52 B",
+      "text": 1,
+      "page": 121,
+      "quote": "ricovero ospedaliero",
+      "requirement_ids": [
+        "sickness_hospital_comporto"
       ]
     }
   ],
