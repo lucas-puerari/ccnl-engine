@@ -36,3 +36,25 @@ def test_confirmed_net_cap(month: int, expected: Decimal) -> None:
         ),
     )
     assert result.period_gross == expected
+
+
+@pytest.mark.parametrize(
+    ("level", "months", "expected"),
+    [
+        ("2", 11, "1558.00"),
+        ("2", 12, "1699.25"),
+        ("3", 11, "1762.14"),
+        ("3", 12, "1804.36"),
+    ],
+)
+def test_art_31_training_pay(level: str, months: int, expected: str) -> None:
+    """Use the textile ladder and the early destination step for level 2."""
+    year, month = divmod(2026 * 12 + 2 - months, 12)
+    result = commercio_run(
+        ccnl_id="tessile-pmi-uniontessile",
+        level_code=level,
+        category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(year, month + 1, 1)),
+        contract_type=Apprentice(months, suspension_days=()),
+    )
+    assert result.period_gross == Decimal(expected)

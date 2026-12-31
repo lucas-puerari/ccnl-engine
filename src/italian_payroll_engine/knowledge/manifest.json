@@ -133,7 +133,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-pmi-unionalimentari",
       "ruleset_version": "2026.2",
-      "source_hash": "56cc7d260b460aac235ec2b17ed5745b27c0d94f085e696d60504a98266af680",
+      "source_hash": "835c596b780b76125db875e425d33cca7590c5565997fc82e2f88380201a1ab4",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/alimentari-pmi-unionalimentari.json.gz"
@@ -473,7 +473,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/cinema-audiovisivi-industria",
       "ruleset_version": "2025.1",
-      "source_hash": "3794a95b8675b73f352f8097840189f789ef21252d3833432d240da8f7054da2",
+      "source_hash": "f03283c848119368464c850bdaeabae3560db7113086fcd0f23b11f942422449",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/cinema-audiovisivi-industria.json.gz"
@@ -541,7 +541,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-agrari-assocap",
       "ruleset_version": "2026.2",
-      "source_hash": "074b1edf059a7bbb6dc09ba2a3c1b372c3e8533a34beb6220e549f456c8c89a0",
+      "source_hash": "dc7a90341123adaa01789f4c070c4ce7325fb7d95ad9a285e80d9191542a8d54",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/consorzi-agrari-assocap.json.gz"
@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "4c7fd75ebd1475ec52cdd8924217849e8dcaafd9c9896a3475052bfe236ddc76",
+      "source_hash": "83a0a040b19abf2e3c569f8145f258fb5a767183cf455f3f7e677adeecbae6de",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -1666,7 +1666,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "d3c7db9c5fd3f9fcc9f65112178b1f69abeb7abab949f24b15de8d1995048548",
+      "source_hash": "e160f6e87719870249771e42c3f4009d0f6b724487225628ad760e0b1a51cb59",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"
@@ -1870,7 +1870,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/recapito-corrispondenza-fise",
       "ruleset_version": "2026.2",
-      "source_hash": "c23c5b9b87b7fc7803b4832e7d15c64faff7dc10549ec782a60e25c40f523fad",
+      "source_hash": "6ce6158d2256b92177efbc0d088520c4185d8393232ae59b68dc70084bc62c6d",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/recapito-corrispondenza-fise.json.gz"
@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "8be3a34d03687565998217e6289713d23959ba624980b3bf53269196144c9204",
+      "source_hash": "cce6125f54b3fcb5409f84f0d6ad6187e814214097eedb5f58176055e3b3ae85",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
@@ -2176,7 +2176,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "ccnl/trasporto-ferroviario-agens",
       "ruleset_version": "2026.2",
-      "source_hash": "ec894d5cc24ef579f8d2344e3b2472f5f8444cce68791601e27e8a1cf845cb94",
+      "source_hash": "cd026879336bf429a40065dbb6c8ad29317ddae1a0cd281ad55246e6d070e25c",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/trasporto-ferroviario-agens.json.gz"
@@ -5630,7 +5630,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "115f514611304d85676e09418fe8d714369f4362696541161ab8e8c5638a102e",
+      "source_hash": "aa4d48d1e3deab167d5252ea3896ae61bdcb72b35fe0c7bb2843675f3031d229",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "limitation/engine.json.gz",

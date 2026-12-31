@@ -160,7 +160,7 @@ Nessun limite ancora valido registrato per questo contratto.
 ### Senza effetto sugli importi
 
 !!! note ""
-    SIMPLIFICATION: apprenticeship type and percentages not publicly available from any free source (paywalled). Modelled as apprenticeship: [] with no rules defined.
+    Art. 10: professional levels 4 and 5 regular pay and apprentice sickness waiting days are modelled. The 70% hospital benefit for a stay longer than 15 days and the legacy durations for levels 1 through 3 are not modelled. State actual training progression and completion when prior service counts.
 
 ### Di tutto il motore
 

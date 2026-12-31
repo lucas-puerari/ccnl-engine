@@ -207,7 +207,7 @@ Nessun limite ancora valido registrato per questo contratto.
     VV.PP. (Venditori Viaggiatori e Piazzisti) levels excluded; only Jan-2026 data available from primary sources, historical tranches not found.
 
 !!! note ""
-    APPRENTICESHIP: not modelled (set to []). Primary source for post-2024 apprenticeship rules not identified.
+    Art. 31 professional pay uses the declared subsector pay ladder and standard 12, 12 and 12 month periods (level 2 and 2bis reach destination in period two). State the actual end and elapsed training for earlier individual transitions, credit for prior training or sickness extensions.
 
 ### Di tutto il motore
 

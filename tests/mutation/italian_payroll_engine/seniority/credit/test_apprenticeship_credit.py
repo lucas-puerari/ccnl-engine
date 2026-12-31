@@ -7,6 +7,8 @@ EUR 21.59. With no credit the first increment would pay in January 2027.
 The production agreement is left unchanged: the rule is copied in memory.
 """
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
@@ -18,7 +20,6 @@ from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.seniority.credit.rules import credited_increment_months
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.seniority.services import run_seniority
@@ -29,6 +30,7 @@ from tests.unit.italian_payroll_engine.compensation.element.builders import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _ORIGINAL = load_ccnl("metalmeccanico-confapi")
 _RULES = _ORIGINAL.parameters.seniority_increments.model_copy(
@@ -88,6 +90,19 @@ def test_fractional_credit_moves_first_increment_to_february() -> None:
     assert _amount(date(2025, 2, 1), 36) == Decimal("21.59")
     assert _amount(date(2025, 2, 1), 0) == Decimal(0)
     assert _amount(date(2027, 1, 1), 0) == Decimal("21.59")
+
+
+def test_initial_training_months_are_excluded_from_credit() -> None:
+    """A 36-month term credits 12 months; a shorter term cannot subtract service."""
+    rules = _RULES.model_copy(
+        update={
+            "apprenticeship_credit_share": Decimal(1),
+            "apprenticeship_credit_excluded_months": 24,
+        }
+    )
+    assert credited_increment_months(12, rules, _request(36)) == 24
+    assert credited_increment_months(12, rules, _request(24)) == 12
+    assert credited_increment_months(12, rules, _request(18)) == 12
 
 
 def test_unknown_duration_is_noticed_and_apprentices_do_not_get_credit() -> None:
