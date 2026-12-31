@@ -239,18 +239,14 @@ class CumulativeTreatment:
             )
         return sick - lim.counted_out(self.cumulation, episodes, first, day, days)
 
-    def window_days(self, day: date, months: int | None = None) -> int:
+    def window_days(self, day: date) -> int:
         """Return the sick days within the window that ends on ``day``.
 
         Returns:
-            The recorded sick days from the start of the window (of
-            ``months`` when given, the pay window), plus the episode up to
-            ``day``.
+            The recorded sick days from the start of the window, plus the
+            episode up to ``day``.
         """
-        first = (
-            self.window_first(day) if months is None else window_start(day, 0, months)
-        )
-        return self._sick_days_from(first, day)
+        return self._sick_days_from(self.window_first(day), day)
 
     def comporto_count(self, day: date) -> int:
         """Return the sick days the comporto counts on ``day``.

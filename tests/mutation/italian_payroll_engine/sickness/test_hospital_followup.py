@@ -133,6 +133,76 @@ def test_extension_accepts_only_one_short_gap(
     assert continuous_extension(treatment, current.ended_on, 30) == extra
 
 
+@pytest.mark.parametrize(
+    ("nth", "beyond", "rate"),
+    [
+        (30, False, _ONE),
+        (31, False, _HALF),
+        (35, False, _HALF),
+        (36, True, _ONE),
+    ],
+)
+def test_the_extra_days_are_paid_at_the_reduced_rate(
+    nth: int, beyond: bool, rate: Decimal
+) -> None:
+    """Thirty protected days, then five more at half pay, then no protection."""
+    band = _CUMULATION.bands[0].model_copy(update={"full_pay_days": 40})
+    rule = _CUMULATION.model_copy(
+        update={"continuous_extension_days": 5, "bands": (band,)}
+    )
+    episode = SicknessEpisode("long", _FIRST, _FIRST + 39 * _D)
+    treated = CumulativeTreatment(_RULES, rule, episode, ()).day(
+        nth, _FIRST + (nth - 1) * _D
+    )
+    assert (treated.beyond_comporto, treated.rate) == (beyond, rate)
+
+
+@pytest.mark.parametrize("reset", [None, 60])
+def test_therapy_days_leave_only_the_protection_count(reset: int | None) -> None:
+    """Of ten days three in hospital leave both counts, two of therapy only one."""
+    rule = _CUMULATION.model_copy(
+        update={
+            "reset_after_days": reset,
+            "excluded_from_counts": CountExclusions(
+                therapy_days=True,
+                therapy_comporto_only=True,
+                certified_hospital=True,
+                provenance=_PROVENANCE,
+            ),
+        }
+    )
+    episode = SicknessEpisode(
+        "treated",
+        _FIRST,
+        _FIRST + 9 * _D,
+        serious_illness=True,
+        hospital_stays=((_FIRST, _FIRST + 2 * _D),),
+        excluded_comporto_days=(_FIRST + 5 * _D, _FIRST + 6 * _D),
+    )
+    treatment = CumulativeTreatment(_RULES, rule, episode, ())
+    assert treatment.chain_days(episode.ended_on) == 7
+    assert treatment.window_days(episode.ended_on) == 5
+
+
+@pytest.mark.parametrize(
+    ("first", "last", "counted"),
+    [
+        (date(2026, 3, 1), date(2026, 3, 5), 5),
+        (date(2026, 6, 28), date(2026, 7, 3), 3),
+    ],
+)
+def test_the_pay_year_starts_on_its_month(
+    first: date, last: date, counted: int
+) -> None:
+    """A pay year from July: March is in the year before, July opens the next."""
+    band = _CUMULATION.bands[0].model_copy(update={"pay_year_start_month": 7})
+    rule = _CUMULATION.model_copy(update={"bands": (band,)})
+    treatment = CumulativeTreatment(
+        _RULES, rule, SicknessEpisode("year", first, last), ()
+    )
+    assert treatment.chain_days(last) == counted
+
+
 def test_onset_suspension_respects_therapy_endpoint_and_deduplicates() -> None:
     """Two contiguous stay certificates qualify and overlap counts only once."""
     rule = HospitalComportoRule(
