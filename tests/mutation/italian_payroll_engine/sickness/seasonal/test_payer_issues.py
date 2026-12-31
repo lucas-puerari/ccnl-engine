@@ -11,8 +11,9 @@ import pytest
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import classify_days
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
+from italian_payroll_engine.sickness.indemnity.models import FixedTermSickLimit
 from italian_payroll_engine.sickness.integration.models import SicknessRules
-from italian_payroll_engine.sickness.issue.rules import payer_issues
+from italian_payroll_engine.sickness.issue.rules import fixed_term_fact, payer_issues
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay
 
@@ -58,3 +59,24 @@ def test_the_notices_need_a_day_inps_pays(
     """The waiting days owe nothing to INPS, so nobody asks who pays them."""
     issues = payer_issues(_EPISODE, pay, rules)
     assert [(i.code, i.capability) for i in issues] == codes
+
+
+def test_a_known_payer_clause_asks_for_the_missing_contract_fact() -> None:
+    """An unstated contract fact rather than a silent clause leaves the payer open."""
+    ccnl = _RULES.ccnl.model_copy(update={"seasonal_advanced": False})
+    issues = payer_issues(_EPISODE, _PAY, replace(_RULES, ccnl=ccnl))
+    assert [
+        (i.code, i.fact) for i in issues if i.code == "inps_seasonal_payer_unknown"
+    ] == [("inps_seasonal_payer_unknown", "peak_period")]
+
+
+def test_a_direct_fixed_term_indemnity_requests_agricultural_days() -> None:
+    """The agricultural register fact is distinct from general prior worked days."""
+    limit = FixedTermSickLimit(short_work_days=30, paid_directly=True)
+    inps = _RULES.inps.model_copy(update={"fixed_term": limit})
+    issue = fixed_term_fact(_EPISODE, replace(_RULES, inps=inps, fixed_term=True))
+    assert issue is not None
+    assert (issue[0], issue[2]) == (
+        "sickness_agricultural_days_unknown",
+        "agricultural_days",
+    )

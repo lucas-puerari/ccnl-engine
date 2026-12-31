@@ -5,6 +5,8 @@ March 2026 level 1: minimum 1117.36 + ex contingenza 512.87 =
 40/6 hours; Sundays and holidays do not receive the employer coefficient.
 """
 
+from __future__ import annotations
+
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
@@ -31,6 +33,7 @@ from italian_payroll_engine.period.services import (
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
+from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
@@ -41,9 +44,11 @@ from italian_payroll_engine.sickness.integration.hourly.rules import (
     hourly_employer_pay,
 )
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.owed.models import OwedSickPay
 from italian_payroll_engine.sickness.pay.handlers import episode_pay
 from italian_payroll_engine.sickness.pay.hourly.rules import hourly_segment_pay
 from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
+from italian_payroll_engine.types import present
 from tests.integration.italian_payroll_engine.sickness.builders import sickness_episode
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
@@ -262,7 +267,8 @@ def test_a_missed_check_takes_the_share_of_each_day() -> None:
     assert paid == Decimal("37.95")
 
 
-def test_hourly_exclusion_leaves_inps_advance_unchanged() -> None:
+@pytest.mark.parametrize("hourly", [True, False])
+def test_hourly_exclusion_leaves_inps_advance_unchanged(hourly: bool) -> None:
     """EUR 5.00 advanced by INPS stays EUR 5.00; excluded employer pays zero."""
     day = date(2026, 3, 2)
     segment = SickDaySegment(
@@ -280,13 +286,45 @@ def test_hourly_exclusion_leaves_inps_advance_unchanged() -> None:
             _hourly_rule(),
             segment,
             SicknessEpisode("ill", day, day),
-            SicknessTerms(),
+            SicknessTerms(paid_by_the_hour=hourly),
             MonthlyPayChain(Decimal(1730), Decimal(0), ()),
             Decimal(173),
-            excluded=True,
+            excluded=hourly,
         )
         == paid
     )
+
+
+def test_hourly_replacement_respects_the_missed_check_share() -> None:
+    """Days 4 to 6 pay zero, half and half: one day at €25.30, INPS unchanged."""
+    first, last = date(2026, 3, 5), date(2026, 3, 7)
+    segment = SickDaySegment(
+        first, last, 4, SickDayKind.INDEMNIFIED, Decimal(".5"), Decimal(".5")
+    )
+    episode = SicknessEpisode(
+        "sample", date(2026, 3, 2), date(2026, 3, 11), missed_check_on=first
+    )
+    ordinary = present(present(load_ccnl("edilizia-ance").work_rules).sickness_rules)
+    ccnl = ordinary.model_copy(
+        update={
+            "owed": OwedSickPay(missed_check_days=4, missed_check_share=Decimal(".5")),
+            "after_probation": False,
+        }
+    )
+    terms = SicknessTerms(
+        rules=SickPayRules(load_sick_pay_rates(), True, ccnl), paid_by_the_hour=True
+    )
+    actual = hourly_segment_pay(
+        (Decimal(50), Decimal(20), Decimal(0)),
+        _hourly_rule(),
+        segment,
+        episode,
+        terms,
+        MonthlyPayChain(Decimal(1730), Decimal(0), ()),
+        Decimal(173),
+        excluded=False,
+    )
+    assert actual == (Decimal(50), Decimal("25.30"), Decimal(0))
 
 
 @pytest.mark.parametrize(

@@ -10,16 +10,19 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from decimal import Decimal
+from typing import TypedDict
 
 import pytest
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.facade import AbsenceEvent
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.sickness.month.validators import (
     QUOTA_MISMATCH,
     WITH_UNPAID_ABSENCE,
+    _posted_units,
     _quota_issue,
     check_absences_off_sick_days,
     month_issues,
@@ -28,6 +31,13 @@ from italian_payroll_engine.sickness.term.rules import (
     DailyQuota,
     SicknessTerms,
 )
+
+
+class _QuotaOptions(TypedDict, total=False):
+    """Optional relationship between absence and sickness quotas."""
+
+    one_quota: bool
+
 
 _BY_26 = DailyQuota(DailyDivisorMethod.BY_26, Decimal(26))
 _BY_30 = DailyQuota(DailyDivisorMethod.BY_30, Decimal(30))
@@ -174,7 +184,13 @@ def test_an_unpaid_absence_beside_sick_days_is_an_issue() -> None:
         _days(date(2026, 3, 2), date(2026, 3, 6)),
         Decimal(5),
     )
-    assert [i.code for i in issues] == [WITH_UNPAID_ABSENCE]
+    (issue,) = issues
+    assert (issue.code, issue.capability, issue.status, issue.cause) == (
+        WITH_UNPAID_ABSENCE,
+        "sickness",
+        CalculationStatus.PROVISIONAL,
+        IssueCause.CONDITION,
+    )
 
 
 @pytest.mark.parametrize(
@@ -187,8 +203,13 @@ def test_an_unpaid_absence_on_a_sick_day_is_rejected(
 ) -> None:
     """A day cannot be both: 6 March and 1-2 March touch the 2-6 March episode."""
     absence = AbsenceEvent(first, Decimal(8), Decimal("12.75"), end_date=last)
-    with pytest.raises(InvalidInputError, match="falls on days of sickness"):
+    with pytest.raises(InvalidInputError) as raised:
         check_absences_off_sick_days((_EPISODE, absence))
+    assert (raised.value.code, raised.value.field, raised.value.feature) == (
+        "invalid_input",
+        "AbsenceEvent.event_date",
+        "sickness",
+    )
 
 
 def test_an_unpaid_absence_on_another_day_is_accepted() -> None:
@@ -230,7 +251,11 @@ def test_the_days_of_an_absence_at_the_quota_are_not_worked() -> None:
         (_EPISODE,), terms, sick, Decimal(12), absent=absent, pay_left=True
     )
     assert [i.code for i in left] == [QUOTA_MISMATCH]
-    assert "no payable day is worked" in left[0].message
+    assert (left[0].capability, left[0].status, left[0].cause) == (
+        "sickness",
+        CalculationStatus.PROVISIONAL,
+        IssueCause.CONDITION,
+    )
 
     march = _days(date(2026, 3, 1), date(2026, 3, 30))
     by_30 = _terms(_MARCH, _BY_30)
@@ -242,18 +267,40 @@ def test_the_days_of_an_absence_at_the_quota_are_not_worked() -> None:
 
 
 @pytest.mark.parametrize(
-    ("one_quota", "codes"), [(True, []), (False, [WITH_UNPAID_ABSENCE])]
+    ("one_quota", "codes"), [(None, []), (True, []), (False, [WITH_UNPAID_ABSENCE])]
 )
 def test_an_absence_at_the_ccnl_quota_counts_like_the_sickness(
-    one_quota: bool, codes: list[str]
+    one_quota: bool | None, codes: list[str]
 ) -> None:
     """No issue on the quota of the sickness; one when the CCNL has two."""
     absence = AbsenceEvent(date(2026, 3, 10), Decimal(8), working_days=1)
+    options: _QuotaOptions = {} if one_quota is None else {"one_quota": one_quota}
     issues = month_issues(
         (_EPISODE, absence),
         _terms(_MARCH, _BY_26),
         _days(date(2026, 3, 2), date(2026, 3, 6)),
         Decimal(5),
-        one_quota=one_quota,
+        **options,
     )
     assert [i.code for i in issues] == codes
+
+
+@pytest.mark.parametrize(
+    ("quota", "expected"), [(_BY_26, Decimal(14)), (_HOURLY, Decimal("91.2"))]
+)
+def test_partial_month_posts_units_in_the_quota_convention(
+    quota: DailyQuota, expected: Decimal
+) -> None:
+    """16-31 March has 12 weekdays at 7.6 hours, or 14 days including Saturdays."""
+    assert _posted_units(_HIRED_16_MARCH, quota) == expected
+
+
+def test_a_worked_saturday_is_not_covered_by_sick_days() -> None:
+    """By 26, a Saturday remains worked even after the whole 26 units are taken."""
+    sick = _days(*_MARCH) - {date(2026, 3, 7)}
+    (issue,) = month_issues((_EPISODE,), _terms(_MARCH, _BY_26), sick, Decimal(26))
+    assert (issue.code, issue.capability, issue.status) == (
+        QUOTA_MISMATCH,
+        "sickness",
+        CalculationStatus.PROVISIONAL,
+    )

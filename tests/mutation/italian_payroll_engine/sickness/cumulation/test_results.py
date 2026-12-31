@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import Mock
 
 import pytest
 
@@ -17,7 +18,11 @@ from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from italian_payroll_engine.sickness.cumulation.results import cumulation_report
+from italian_payroll_engine.sickness.cumulation.results import (
+    _stays_reach,
+    _unknown_days,
+    cumulation_report,
+)
 from italian_payroll_engine.sickness.cumulation.rules import (
     CumulativeTreatment,
     SicknessWorker,
@@ -113,9 +118,15 @@ def test_the_band_can_change_within_the_days_paid() -> None:
     [
         ((date(2026, 4, 1), date(2026, 4, 30)), False),
         ((date(2026, 5, 1), date(2026, 5, 31)), True),
+        ((date(2026, 7, 2), date(2026, 7, 31)), True),
         ((date(2026, 7, 3), date(2026, 7, 31)), False),
     ],
-    ids=["within_full_pay", "crosses_day_122", "past_the_comporto"],
+    ids=[
+        "within_full_pay",
+        "crosses_day_122",
+        "last_protected_day",
+        "past_the_comporto",
+    ],
 )
 def test_reduced_days_paid(span: tuple[date, date], reduced: bool) -> None:
     """From 1 January: day 123 is 3 May, day 184 (past the comporto) 3 July."""
@@ -176,14 +187,120 @@ def test_unknown_history_reaches_only_a_chain_it_could_link_to() -> None:
     assert not report.history_reach
 
 
-def test_short_absences_before_the_known_history_could_reduce_one() -> None:
-    """Known from 1 February: January could hold three short absences."""
-    worker = replace(_KNOWN, known_from=date(2026, 2, 1), hired_on=date(2026, 1, 1))
-    short = SicknessEpisode("s", date(2026, 3, 2), date(2026, 3, 3))
-    report = cumulation_report(
-        _treatment(short, worker), (date(2026, 3, 2), date(2026, 3, 3))
+@pytest.mark.parametrize(
+    ("known", "hired", "exempt", "reach"),
+    [
+        (1, date(2025, 12, 31), None, False),
+        (2, date(2026, 1, 1), None, True),
+        (2, date(2026, 1, 1), False, True),
+        (2, date(2026, 1, 1), True, False),
+        (2, date(2026, 1, 2), None, False),
+    ],
+)
+def test_short_absences_before_the_known_history_could_reduce_one(
+    known: int, hired: date, exempt: bool | None, reach: bool
+) -> None:
+    """Five days qualify if January is incomplete and exemption is not known true."""
+    worker = replace(_KNOWN, known_from=date(2026, 1, known), hired_on=hired)
+    short = SicknessEpisode(
+        "s", date(2026, 3, 2), date(2026, 3, 6), short_absence_exempt=exempt
     )
-    assert report.history_reach
+    report = cumulation_report(
+        _treatment(short, worker), (short.started_on, short.ended_on)
+    )
+    assert report.history_reach is reach
+
+
+@pytest.mark.parametrize(
+    ("hired", "march_start", "reach"),
+    [
+        (date(2025, 9, 1), 3, False),
+        (date(2025, 9, 13), 2, False),
+        (date(2025, 7, 14), 3, False),
+        (date(2025, 7, 13), 3, True),
+    ],
+)
+def test_unknown_days_must_pass_a_limit_to_matter(
+    hired: date, march_start: int, reach: bool
+) -> None:
+    """61 days reset the chain; 110 + 12 = 122 and 171 + 12 = 183 just fit."""
+    worker = replace(_IMPORTED, hired_on=hired)
+    episode = SicknessEpisode(
+        "m", date(2026, 3, march_start), date(2026, 3, march_start + 11)
+    )
+    assert (
+        cumulation_report(
+            _treatment(episode, worker), (episode.started_on, episode.ended_on)
+        ).history_reach
+        is reach
+    )
+
+
+def test_unknown_days_can_be_zero() -> None:
+    """No import gap, or hire on the first imported day, both give zero unknown."""
+    assert _unknown_days(_treatment(), _MARCH.ended_on) == 0
+    worker = replace(_IMPORTED, hired_on=_IMPORTED.known_from)
+    assert _unknown_days(_treatment(worker=worker), _MARCH.ended_on) == 0
+
+
+@pytest.mark.parametrize("serious", [True, False])
+def test_serious_bands_determine_whether_unknown_seniority_matters(
+    serious: bool, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The known treatment has 123 days, over 122 unless the serious band applies."""
+    first = _CUMULATION.bands[0].model_copy(
+        update={
+            "serious_full_pay_days": 150,
+            "serious_comporto_days": 200,
+        }
+    )
+    cumulation = _CUMULATION.model_copy(
+        update={"bands": (first, *_CUMULATION.bands[1:])}
+    )
+    episode = SicknessEpisode("long", date(2026, 1, 1), date(2026, 5, 3))
+    treatment = CumulativeTreatment(_RULES, cumulation, episode, (), SicknessWorker())
+    monkeypatch.setattr(
+        CumulativeTreatment, "special_eligible", Mock(return_value=serious)
+    )
+    report = cumulation_report(treatment, (episode.started_on, episode.ended_on))
+    assert report.seniority_reach is not serious
+
+
+def test_stays_on_the_first_day_of_the_window_still_matter() -> None:
+    """One older episode touches the inclusive opening day of the window."""
+    episode = SicknessEpisode(
+        "long", date(2026, 1, 1), date(2026, 7, 3), hospital_stays=()
+    )
+    prior = SicknessEpisode("prior", date(2023, 7, 4), date(2023, 7, 4))
+    assert _stays_reach(_treatment(episode, _KNOWN, prior), episode.ended_on)
+
+
+@pytest.mark.parametrize(
+    ("last_day", "serious", "reach"),
+    [(13, False, False), (14, False, True), (14, True, False)],
+)
+def test_unknown_seniority_at_the_ordinary_and_serious_window_limits(
+    last_day: int, serious: bool, reach: bool, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """170 earlier days plus 13 or 14 reach 183 or 184; the serious limit is 200."""
+    first = _CUMULATION.bands[0].model_copy(update={"serious_comporto_days": 200})
+    cumulation = _CUMULATION.model_copy(
+        update={"bands": (first, *_CUMULATION.bands[1:])}
+    )
+    earlier = SicknessEpisode("prior", date(2026, 1, 1), date(2026, 6, 19))
+    episode = SicknessEpisode("current", date(2026, 9, 1), date(2026, 9, last_day))
+    treatment = CumulativeTreatment(
+        _RULES, cumulation, episode, (earlier,), SicknessWorker()
+    )
+    monkeypatch.setattr(
+        CumulativeTreatment, "special_eligible", Mock(return_value=serious)
+    )
+    report = cumulation_report(treatment, (episode.started_on, episode.ended_on))
+    assert (report.chain_days, report.window_days, report.seniority_reach) == (
+        last_day,
+        170 + last_day,
+        reach,
+    )
 
 
 def test_an_exemption_unstated_where_it_matters() -> None:
