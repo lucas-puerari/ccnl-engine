@@ -34,7 +34,9 @@ from italian_payroll_engine.termination.notice.band.services import (
 )
 from italian_payroll_engine.termination.notice.debt.rules import worker_debt_effect
 from italian_payroll_engine.termination.notice.early_end.rules import owed_period
-from italian_payroll_engine.termination.notice.end.exemption import exempt_ending
+from italian_payroll_engine.termination.notice.end.exemption.handlers import (
+    exempt_ending,
+)
 from italian_payroll_engine.termination.notice.end.validators import checked_end
 from italian_payroll_engine.termination.notice.fixed_term.handlers import (
     handle_fixed_term_end,

@@ -12,7 +12,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.events import OvertimeEvent
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-from italian_payroll_engine.working_time.overtime.assignment import (
+from italian_payroll_engine.working_time.overtime.assignment.rules import (
     assignment_absorption,
 )
 from italian_payroll_engine.working_time.types import OvertimeKind

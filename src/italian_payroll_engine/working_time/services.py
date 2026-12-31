@@ -38,7 +38,7 @@ from italian_payroll_engine.event.facade import (
 )
 from italian_payroll_engine.event.standard.handlers import _standard_event_gross
 from italian_payroll_engine.types import present
-from italian_payroll_engine.working_time.overtime.assignment import (
+from italian_payroll_engine.working_time.overtime.assignment.rules import (
     assignment_absorption,
 )
 from italian_payroll_engine.working_time.overtime.exclusion.rules import (

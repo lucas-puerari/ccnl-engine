@@ -17,7 +17,7 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 from italian_payroll_engine.leave.handlers import LEAVE, PAID_IN_MONTHLY_PAY
-from italian_payroll_engine.leave.study.days import day_permit
+from italian_payroll_engine.leave.study.days.handlers import day_permit
 from italian_payroll_engine.leave.study.models import StudyPermitKind
 
 if TYPE_CHECKING:

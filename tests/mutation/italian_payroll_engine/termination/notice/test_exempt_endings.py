@@ -16,7 +16,9 @@ from italian_payroll_engine.event.handlers import _EventHandlerCtx
 from italian_payroll_engine.events import NoticeIndemnityEvent
 from italian_payroll_engine.inputs import FixedTerm
 from italian_payroll_engine.pay_item.facade import CompetencePeriod
-from italian_payroll_engine.termination.notice.end.exemption import exempt_ending
+from italian_payroll_engine.termination.notice.end.exemption.handlers import (
+    exempt_ending,
+)
 from italian_payroll_engine.termination.notice.services import NoticeTerms
 from italian_payroll_engine.types import present
 

@@ -13,7 +13,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import _EventHandlerCtx
 from italian_payroll_engine.events import StudyPermitEvent, StudyPermitKind
 from italian_payroll_engine.inputs import FixedTerm
-from italian_payroll_engine.leave.study.days import day_permit
+from italian_payroll_engine.leave.study.days.handlers import day_permit
 from italian_payroll_engine.leave.study.validators import day_permit_errors
 from italian_payroll_engine.leave.term.models import TermLeaveDates
 from italian_payroll_engine.types import present

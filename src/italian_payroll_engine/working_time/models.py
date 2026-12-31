@@ -15,7 +15,9 @@ from italian_payroll_engine.working_time.hourly.models import (
     HourlyVariants,
 )
 from italian_payroll_engine.working_time.overlap import rules as overlap
-from italian_payroll_engine.working_time.overtime.assignment import AssignmentAbsorption
+from italian_payroll_engine.working_time.overtime.assignment.rules import (
+    AssignmentAbsorption,
+)
 from italian_payroll_engine.working_time.overtime.day.rules import DailyCount
 from italian_payroll_engine.working_time.overtime.elastic.models import ElasticAllowance
 from italian_payroll_engine.working_time.overtime.limit.models import AnnualLimits
