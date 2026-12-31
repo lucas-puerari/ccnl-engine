@@ -10,7 +10,7 @@
 | **Lavoratori** | 42.620 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 17 su 137 |
+| **Clausole con risposta** | 21 su 137 |
 
 [← Scheda del contratto](../calzaturiero-assocalzaturifici.md)
 

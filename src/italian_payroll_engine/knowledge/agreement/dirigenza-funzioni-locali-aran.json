@@ -542,7 +542,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
-    "source_hash": "e65fd7d29988a6be65f934f57f312fd4b4ad656c35b491b78d91f1a5fc50ae46",
+    "source_hash": "f2f01f9f0a63f8f8eedef0ac2839e10141cfce918c4899eef98c7e0799157a75",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1490,6 +1490,38 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "inail_by_employer": true,
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "1"
+          },
+          {
+            "month_from": 18,
+            "rate": "0",
+            "open_point": "Employer injury pay stops after month 18 pending review. Confirm the employer granted the particularly serious case extension before paying any further days, within the 36-month outside cap."
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-ccnl-area-funzioni-locali-2016-2018",
+              "title": "CCNL Area Funzioni Locali 2016-2018",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/CCNL-Area-Funzioni-Locali.pdf",
+              "sha256": "b8ea493408be4c5d850c960a7c58a6d04a83f01c9aa4524a4b46a9b0f1a7dc76",
+              "published_on": "2020-12-17"
+            },
+            "page": "31",
+            "section": "Art. 22 cc. 1-2, 5-6",
+            "quote": "In tale periodo spetta l’intera retribuzione di cui all’art. 20 comma 10 lett. a)."
+          },
+          "transformation": "Full monthly pay through certified recovery, subject to the separate Art. 20(1)-(2) protection. After 18 months of this injury, withhold employer pay pending manual review of any employer-granted extension, limited to a further 18 months. Evaluable result pay is outside this rule. Waiting days are paid in full. An ordinary INAIL indemnity offsets the contractual pay; State management has no daily indemnity under DM 10 October 1985 Art. 2."
+        }
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",

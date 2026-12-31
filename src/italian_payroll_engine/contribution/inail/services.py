@@ -117,7 +117,7 @@ def inail_premium(ctx: RunContext, base: Decimal) -> InailPremium:
         )
     employer = ctx.request.employer
     rate = None if employer is None else employer.inail_rate
-    if rate is InailCoverage.NOT_APPLICABLE:
+    if isinstance(rate, InailCoverage):
         return InailPremium(
             decisions=(_ruled_out(ctx, INAIL_NOT_APPLICABLE, rate.value),)
         )

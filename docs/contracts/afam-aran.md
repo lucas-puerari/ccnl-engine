@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 74 su 77 |
+| **Clausole con risposta** | 81 su 82 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -67,12 +67,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Art. 12 c. 1 | non cambia la busta paga |
     | Straordinario | Art. 37 | calcolata |
 
-??? note "Ferie, permessi e congedi: 15 clausole, 9 calcolate"
+??? note "Ferie, permessi e congedi: 18 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anno sabbatico retribuito | Art. 29 | non cambia la busta paga |
-    | Aspettativa non retribuita | Art. 5 c. 1 | calcolata, lettura da confermare |
+    | Aspettativa non retribuita | Art. 167 c. 9 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Aspettativa non retribuita | Art. 5 c. 1 | calcolata |
     | Congedo per vittime di violenza | Art. 17(1),(3)-(5),(9) | calcolata |
+    | Ferie | Art. 160 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 162 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 163 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 164 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
@@ -81,6 +83,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 9(5) | calcolata |
     | Ferie | Art. 9(6) | calcolata |
     | Permessi per matrimonio e lutto | Art. 10 | non cambia la busta paga |
+    | Permessi per matrimonio e lutto | Art. 4 | non cambia la busta paga |
     | Permessi per visite mediche | Art. 104(1)-(7) | non cambia la busta paga |
     | Permessi per visite mediche | Art. 170 | calcolata |
     | Permessi personali e familiari | Art. 102(1),(3)-(4) | non cambia la busta paga |
@@ -94,7 +97,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 11(9) | calcolata |
     | Malattia | Art. 13 | calcolata |
     | Malattia | Art. 167 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
-    | Malattia | Art. 7 | calcolata, lettura da confermare |
+    | Malattia | Art. 7 | calcolata |
     | Permessi per visite mediche | Art. 170 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 4 clausole, 4 calcolate"
@@ -127,21 +130,23 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità professionale (2 clausole) | Art. 18, Tabelle D3-D6 | calcolata |
     | Indennità professionale | Tabella D3 | calcolata |
     | Retribuzione in caso di trasferimento | Art. 9 c. 1 | non cambia la busta paga |
-    | Retribuzione in caso di trasferimento | Art. 9 c. 5 | calcolata, lettura da confermare |
+    | Retribuzione in caso di trasferimento | Art. 9 c. 5 | calcolata |
 
 ??? note "Part-time e contratti a termine: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Part-time | Art. 42 | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 101(3) | calcolata |
+    | Multa disciplinare | Art. 154 c. 3 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
 
-??? note "Fine del rapporto e TFR: 5 clausole, 3 calcolate"
+??? note "Fine del rapporto e TFR: 6 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Cessazione del rapporto | Art. 10 cc. 4, 6 | calcolata, lettura da confermare |
     | Cessazione del rapporto | Art. 17 | non cambia la busta paga |
     | Preavviso | Art. 16 | calcolata |
     | Trattamento di fine rapporto | Art. 16 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf) | calcolata |

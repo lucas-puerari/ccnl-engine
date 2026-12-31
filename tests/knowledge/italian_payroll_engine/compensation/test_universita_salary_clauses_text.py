@@ -1,10 +1,13 @@
 """University salary clauses, signed 2008, 2024 and 2026 texts."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import BonusEvent
 from italian_payroll_engine.inputs import IndividualElement, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import march_run
@@ -62,6 +65,31 @@ def test_cel_receives_the_current_linguistic_expert_salary() -> None:
     assert [
         item.amount for item in result.pay_items if item.kind == "base_salary_earning"
     ] == [Decimal("1582.13")]
+
+
+@pytest.mark.parametrize(
+    ("year", "monthly"),
+    [(2024, "1511.69"), (2025, "1546.91"), (2026, "1582.13"), (2027, "1618.59")],
+)
+def test_cel_supported_salary_tables(year: int, monthly: str) -> None:
+    """December 2025 B2 p. 54 and July 2026 B2 p. 22: annual rates over 12."""
+    level = load_ccnl("universita-aran").level_by_code("CEL")
+    assert level.base_salary.value_at(date(year, 1, 1)) == Decimal(monthly)
+
+
+def test_cel_retained_supplement_is_not_absorbed_again() -> None:
+    """CEL sequence Art. 2, pp. 4-5: EUR 100 - EUR 87.71 = EUR 12.29."""
+    supplement = IndividualElement(
+        "cel_university_supplement", Decimal("12.29"), absorbable=False
+    )
+    result = march_run(
+        "universita-aran", "CEL", WorkerCategory.IMPIEGATO, elements=(supplement,)
+    )
+    assert [
+        item.amount
+        for item in result.pay_items
+        if "cel_university_supplement" in item.item_id
+    ] == [Decimal("12.29")]
 
 
 def test_promotion_preserves_caller_stated_personal_difference() -> None:

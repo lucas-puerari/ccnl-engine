@@ -128,7 +128,7 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: art. 27 overlaps the 5th impiegati level in the 6th/5th and 5th/4th paragraphs; the JSON instead uses I1–I6/I6Q, and the contradictory level mapping cannot be established. Its cited 2023 text predates the 2025 renewal.",
+        "text": "TERMINATION NOTICE: Art. 27 of the coordinated 2025-2028 text (pp. 60-61) lists fifth-level impiegati twice. Apply the worker-favourable term in each direction: six months for dismissal (eight after ten years), two months for ordinary resignation. Art. 36 (p. 70) places quadri within level six. Art. 34 (p. 68) excludes notice in probation; Art. 27 provides an employer-paid indemnity for resignation with just cause and for death.",
         "capability": "termination_notice"
       },
       {
@@ -1768,10 +1768,127 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/?c=9",
     "published_at": "2026-09-11",
-    "source_hash": "071459c22726b6a5e913c28577c860af11038b617e874b8af88d7369174f6e5c",
+    "source_hash": "ed2493d28e60632121acc9c882c7fe52c3c82147f22cd48286d762d53ec15a2f",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "I5",
+            "I6",
+            "I6Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 6
+        },
+        {
+          "levels": [
+            "I5",
+            "I6",
+            "I6Q"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 8
+        },
+        {
+          "levels": [
+            "I4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 4
+        },
+        {
+          "levels": [
+            "I4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 6
+        },
+        {
+          "levels": [
+            "I1",
+            "I2",
+            "I3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "up_to_months": 120,
+          "months": 2
+        },
+        {
+          "levels": [
+            "I1",
+            "I2",
+            "I3"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "months": 4
+        },
+        {
+          "levels": [
+            "I6",
+            "I6Q"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 3
+        },
+        {
+          "levels": [
+            "I4",
+            "I5"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 2
+        },
+        {
+          "levels": [
+            "I1",
+            "I2",
+            "I3"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 1
+        }
+      ],
+      "starts": "same_day",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-idraulico-forestale-2025-2028",
+            "title": "Coordinated forestry agreement 2025-2028",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+            "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6"
+          },
+          "page": "60-61, 68, 70",
+          "section": "Arts. 27, 34-36",
+          "quote": "I termini di preavviso, che decorrono dalla data di ricevimento della comunicazione, sono così stabiliti: • 6 mesi in caso di licenziamento e 3 mesi in caso di dimissioni per gli impiegati di 6° e 5° livello; • 4 mesi in caso di licenziamento e 2 mesi in caso di dimissioni per gli impiegati e per gli operai di 5° e 4° livello; • 2 mesi in caso di licenziamento ed 1 mese in caso di dimissioni per tutti gli altri lavoratori. Per gli impiegati con anzianità di servizio superiore a dieci anni i termini di preavviso, in caso di licenziamento, sono aumentati di due mesi. In caso di mancato preavviso in tutto od in parte nei termini suddetti, è dovuta dall’una all’altra parte una indennità sostitutiva equivalente all’importo della retribuzione che sarebbe spettata per il periodo di preavviso. […] La stessa indennità è dovuta dal datore di lavoro nel caso di cessazione del rapporto per la morte del lavoratore. […] Nel caso di dimissioni in tronco per giusta causa, al lavoratore è dovuta l’indennità di mancato preavviso. […] Durante il periodo di prova ciascuna delle parti può recedere dal contratto senza l’obbligo del preavviso […] nell’ambito del predetto livello degli impiegati"
+        },
+        "transformation": "Calendar months from receipt; pay for the unworked portion. The fifth level appears twice: the longer dismissal term and shorter resignation term favour the employee. The second dismissal band starts strictly after 120 months. The quadro is a sixth-level impiegato. No ordinary notice in probation or for just cause; death and resignation for just cause use the employer-paid dismissal indemnity."
+      }
+    },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",
       "overtime_bands": [

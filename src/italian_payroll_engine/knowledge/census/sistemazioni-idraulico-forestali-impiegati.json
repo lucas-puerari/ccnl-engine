@@ -1,5 +1,23 @@
 {
   "schema_version": 1,
   "ccnl_id": "sistemazioni-idraulico-forestali-impiegati",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "termination_notice_indefinite",
+      "institute": "termination_notice",
+      "variant": "indefinite",
+      "source": {
+        "document_id": "ccnl-idraulico-forestale-2025-2028",
+        "section": "Arts. 27, 34-36"
+      },
+      "discriminant": "Permanent clerks and quadri by level, cause and service",
+      "rule": "Calendar months from receipt. Dismissal: six months for I5/I6/I6Q, four for I4 and two for I1-I3; add two strictly after ten years. Ordinary resignation: three months for I6/I6Q, two for I4/I5 and one for I1-I3. Pay the unworked portion. No ordinary notice in probation or for just cause; death and resignation for just cause carry an employer-paid indemnity.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_forestali_impiegati_notice_text.py::test_fifth_level_dismissal_indemnity"
+      ],
+      "remediation": "Art. 27 lists fifth-level clerks twice: the longer dismissal term and the shorter resignation term favour the employee. Art. 36 places quadri within level six."
+    }
+  ]
 }

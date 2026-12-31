@@ -2516,6 +2516,39 @@
       "remediation": "156 divisor implies standard 36-hour week but weekly hours are not explicit; add 36-hour rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
     },
     {
+      "id": "workplace_injury_distinct_comporto",
+      "institute": "workplace_injury",
+      "variant": "distinct_comporto",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 39 c. 5"
+      },
+      "discriminant": "distinct_comporto",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[ordinary-funzioni-centrali-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[state-funzioni-centrali-aran]"
+      ],
+      "remediation": "Injury does not enter ordinary sickness history under either payer."
+    },
+    {
+      "id": "workplace_injury_eligible_accessories",
+      "institute": "workplace_injury",
+      "variant": "eligible_accessories",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+        "section": "Art. 39 c. 2"
+      },
+      "discriminant": "eligible_accessories",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Classify eligible fixed and recurring accessory pay under Art. 37(10)(a), including duration and hospital or convalescence qualifications; add tests of each inclusion and exclusion."
+    },
+    {
       "id": "workplace_injury_full_pay",
       "institute": "workplace_injury",
       "variant": "full_pay",
@@ -2524,11 +2557,14 @@
         "section": "Art. 39(2)"
       },
       "discriminant": "full_pay",
-      "rule": "ccnl/funzioni-centrali-aran:workplace_injury (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay full eligible base and accessory amounts until certified clinical recovery. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[ordinary-funzioni-centrali-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[state-funzioni-centrali-aran]"
+      ],
+      "remediation": "Fixed contractual pay only: full waiting days, followed by the ordinary INAIL offset or full employer pay in State management. See the separate open rows for excluded components and special cases."
     }
   ]
 }

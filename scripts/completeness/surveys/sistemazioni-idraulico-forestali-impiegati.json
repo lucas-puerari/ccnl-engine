@@ -1,0 +1,25 @@
+{
+  "ccnl_id": "sistemazioni-idraulico-forestali-impiegati",
+  "texts": [
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Idraulico-Forestale-2025-2028.pdf",
+      "sha256": "2d18f9e215d4d51cfee66aa514c1c83a7d60e1d7c48b1b1f1a9764f00658e1e6",
+      "version": "Coordinated forestry agreement 2025-2028",
+      "signed_on": "2025-12-04"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "termination_notice",
+      "variant": "indefinite",
+      "clause": "Arts. 27, 34-36",
+      "page": 60,
+      "quote": "Per gli impiegati con anzianità di servizio superiore a dieci anni i termini di preavviso, in caso di licenziamento, sono aumentati di due mesi.",
+      "requirement_ids": [
+        "termination_notice_indefinite"
+      ]
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "Termination notice only; the remainder of the agreement was not surveyed here."
+}

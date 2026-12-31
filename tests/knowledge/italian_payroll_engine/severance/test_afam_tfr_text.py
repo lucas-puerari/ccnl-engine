@@ -16,6 +16,8 @@ The thirteenth rateo is 1,698.52 / 12 = 141.54 and then
 These are TFR wages, not a second severance grant.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -34,11 +36,13 @@ from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
+    PublicEndOfService,
     SeniorityFact,
     SenioritySource,
     TerminationCause,
     WorkerCategory,
 )
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("afam-aran")
 
@@ -85,3 +89,29 @@ def test_cessation_uses_only_the_salary_matured_at_that_date() -> None:
     assert new_tabellare == Decimal("1729.56")
     assert old_base == Decimal("1967.04")
     assert new_base == Decimal("2008.97")
+
+
+def test_secondment_preserves_accruals_as_continuous_employment() -> None:
+    """2010 Art. 9(5), p. 6: March still counts during a secondment.
+
+    January 2020 to March 2026 is 74 elapsed months. The pension base is
+    EUR 1,698.52 + EUR 36.96 seniority + EUR 126.98 CIA = EUR 1,862.46.
+    On an eligible TFR base of EUR 1,862.46, 6.91% gives EUR 128.70.
+    """
+    result = commercio_run(
+        ccnl_id="afam-aran",
+        level_code="ASSISTENTE",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(date(2020, 1, 1)),
+        public_end_of_service=PublicEndOfService.TFR_INPS,
+    )
+    decisions = {decision.capability: decision for decision in result.decisions}
+    assert decisions["seniority"].inputs["months_at_run"] == "74"
+    assert decisions["tfr"].inputs["base"] == Decimal("1862.46")
+    assert decisions["tfr"].inputs["quota"] == Decimal("128.70")
+    (pension_base,) = (
+        component.base
+        for component in result.contribution_breakdown.components
+        if component.name == "ivs_employee"
+    )
+    assert pension_base == Decimal("1862.46")

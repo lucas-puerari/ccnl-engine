@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 40 |
+| **Clausole con risposta** | 8 su 42 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -98,11 +98,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Trattenute sindacali | Art. 11 cc. 1-4 CCNL 8/7/2019 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 3 clausole, 0 calcolate"
+??? note "Fine del rapporto e TFR: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità per licenziamento illegittimo | Art. 33 cc. 1-3 CCNL 8/7/2019 | non ancora calcolata |
     | Preavviso | Art. 21 c. 5 CCNL 8/7/2019 | non ancora calcolata |
+    | Preavviso | Art. 29(1)-(4) | calcolata |
+    | Preavviso | Art. 32(1)-(4) | calcolata |
     | Trattamento di fine rapporto | Art. 8 c. 3 | non ancora calcolata |
 
 ## Per saperne di più

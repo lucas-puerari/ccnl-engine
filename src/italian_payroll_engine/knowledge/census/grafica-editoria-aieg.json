@@ -1760,9 +1760,11 @@
       "discriminant": "apprentice_15_days",
       "rule": "ccnl/grafica-editoria-aieg:termination_notice (no clause-specific bundle value or wired engine path)",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15-day end-of-apprenticeship notice or payment in lieu."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_graphics_notice_text.py::test_apprenticeship_end_notice"
+      ],
+      "remediation": "Manual workers: next contractual working week, no paid waiting days; value scheduled hours only. The four-week band is selected only for an ordinary cessation stated as closure; transfers and insolvency cases are not encoded. Clerical A/B/C and editorial 1-7 use the first or fifteenth; quadri use group A. Graphic D/E and editorial 8 remain unpriced because the ladders are incomplete. Art. 11 and 13 expressly include notice indemnity in the TFR base."
     },
     {
       "id": "termination_notice_impiegati_groups",
@@ -1773,11 +1775,28 @@
         "section": "Parte terza art. 13"
       },
       "discriminant": "impiegati_groups",
-      "rule": "ccnl/grafica-editoria-aieg:termination_notice (no clause-specific bundle value or wired engine path)",
+      "rule": "Clerical D after five years, E and editorial level 8 remain unpriced.",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement signed level/tenure notice grid (A 2.5/3.5/4.5 months, B 1.5/2/2.5, C 1/1.5/2) and first-or-15th start; no first-or-16th substitute."
+      "remediation": "Clerical D after five years, E and editorial level 8 remain unpriced."
+    },
+    {
+      "id": "termination_notice_impiegati_groups_regular_scope",
+      "institute": "termination_notice",
+      "variant": "impiegati_groups_regular_scope",
+      "source": {
+        "document_id": "grafici-ccnl-2021-01-19",
+        "section": "Parte terza art. 13"
+      },
+      "discriminant": "impiegati_groups",
+      "rule": "Clerical A/B/C, editorial levels 1-7 and quadri only.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_graphics_notice_text.py::test_clerical_start"
+      ],
+      "remediation": "Manual workers: next contractual working week, no paid waiting days; value scheduled hours only. The four-week band is selected only for an ordinary cessation stated as closure; transfers and insolvency cases are not encoded. Clerical A/B/C and editorial 1-7 use the first or fifteenth; quadri use group A. Graphic D/E and editorial 8 remain unpriced because the ladders are incomplete. Art. 11 and 13 expressly include notice indemnity in the TFR base."
     },
     {
       "id": "termination_notice_operai_2_3_weeks",
@@ -1790,9 +1809,11 @@
       "discriminant": "operai_2_3_weeks",
       "rule": "ccnl/grafica-editoria-aieg:termination_notice (no clause-specific bundle value or wired engine path)",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 2/3-week operai notice, starting first day of next working week; TFR inclusion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_graphics_notice_text.py::test_notice_starts_with_the_worker_week[ordinary]"
+      ],
+      "remediation": "Manual workers: next contractual working week, no paid waiting days; value scheduled hours only. The four-week band is selected only for an ordinary cessation stated as closure; transfers and insolvency cases are not encoded. Clerical A/B/C and editorial 1-7 use the first or fifteenth; quadri use group A. Graphic D/E and editorial 8 remain unpriced because the ladders are incomplete. Art. 11 and 13 expressly include notice indemnity in the TFR base."
     },
     {
       "id": "termination_notice_operai_cessation",
@@ -1803,11 +1824,28 @@
         "section": "Trasferimento di azienda — Cessazione di attività"
       },
       "discriminant": "operai_cessation",
-      "rule": "ccnl/grafica-editoria-aieg:termination_notice (no clause-specific bundle value or wired engine path)",
+      "rule": "The company-transfer variant and the insolvency exclusions are not implemented.",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model 4-week notice for operai on closure or transfer, excluding bankruptcy/compulsory liquidation. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+      "remediation": "The company-transfer variant and the insolvency exclusions are not implemented."
+    },
+    {
+      "id": "termination_notice_operai_cessation_regular_scope",
+      "institute": "termination_notice",
+      "variant": "operai_cessation_regular_scope",
+      "source": {
+        "document_id": "grafici-accordo-2023-12-19",
+        "section": "Trasferimento di azienda — Cessazione di attività"
+      },
+      "discriminant": "operai_cessation",
+      "rule": "Four weeks on stated qualifying cessation of activity.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_graphics_notice_text.py::test_notice_starts_with_the_worker_week[closure]"
+      ],
+      "remediation": "Manual workers: next contractual working week, no paid waiting days; value scheduled hours only. The four-week band is selected only for an ordinary cessation stated as closure; transfers and insolvency cases are not encoded. Clerical A/B/C and editorial 1-7 use the first or fifteenth; quadri use group A. Graphic D/E and editorial 8 remain unpriced because the ladders are incomplete. Art. 11 and 13 expressly include notice indemnity in the TFR base."
     },
     {
       "id": "termination_tfr_annual_13_5",

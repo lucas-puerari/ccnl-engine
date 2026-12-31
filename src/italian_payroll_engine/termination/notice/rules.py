@@ -11,6 +11,7 @@ from italian_payroll_engine.termination.notice.types import NoticeStart
 
 if TYPE_CHECKING:
     from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
     from italian_payroll_engine.termination.notice.band.models import NoticeBand
 
 __all__ = [
@@ -144,19 +145,29 @@ _MONTH_STARTS = {
 }
 
 
-def first_day(starts: NoticeStart, received_on: date) -> date:
+def first_day(
+    starts: NoticeStart, received_on: date, work_pattern: WorkPattern | None = None
+) -> date:
     """Return the first day of a notice ``starts`` gives an act of ``received_on``.
 
     Returns:
         The day itself for :attr:`NoticeStart.SAME_DAY`; the next Monday,
-        or the next 1st, 15th or 16th of a month the start names; the day
-        after otherwise.
+        or the next 1st, 15th, 16th or last day of a month the start names;
+        or the first scheduled weekday of the next week; the day after
+        otherwise. An unstated schedule uses Monday for an internal date
+        only; the pricing path asks for the schedule before computing pay.
     """
     if starts is NoticeStart.SAME_DAY:
         return received_on
     if starts is NoticeStart.MONDAY:
         return next_monday(received_on)
+    if starts is NoticeStart.NEXT_WORKING_WEEK:
+        hours = () if work_pattern is None else work_pattern.weekday_hours or ()
+        offset = next((index for index, value in enumerate(hours) if value), 0)
+        return next_monday(received_on) + timedelta(days=offset)
     day = received_on + _DAY
+    if starts is NoticeStart.FIFTEENTH_OR_MONTH_END:
+        return half_or_end(day)
     days = _MONTH_STARTS.get(starts)
     while days is not None and day.day not in days:
         day += _DAY
@@ -164,7 +175,11 @@ def first_day(starts: NoticeStart, received_on: date) -> date:
 
 
 def notice_period(
-    band: NoticeBand, received_on: date, starts: NoticeStart = NoticeStart.DAY_AFTER
+    band: NoticeBand,
+    received_on: date,
+    starts: NoticeStart = NoticeStart.DAY_AFTER,
+    *,
+    work_pattern: WorkPattern | None = None,
 ) -> NoticePeriod:
     """Return the notice ``band`` opens on an act received on ``received_on``.
 
@@ -206,6 +221,6 @@ def notice_period(
         last = add_months(anchor, band.months) + timedelta(days=band.days) - _DAY
         first = received_on + _DAY
         return NoticePeriod(first, last, band, added_days=(anchor - first).days)
-    first = first_day(starts, received_on)
+    first = first_day(starts, received_on, work_pattern)
     last = add_months(first, band.months) + timedelta(days=band.days) - _DAY
     return NoticePeriod(first, last, band)
