@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 144 su 144 |
+| **Clausole con risposta** | 146 su 148 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -107,18 +107,21 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 26 clausole, 17 calcolate"
+??? note "Ferie, permessi e congedi: 29 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
     | Aspettativa non retribuita | Art. 33 | calcolata |
+    | Aspettativa non retribuita | Art. 94 c. 10 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Congedo per disintossicazione | Art. 40 c. 1 b | non cambia la busta paga |
     | Ferie | Art. 109 c. 9 | calcolata |
     | Ferie | Art. 21 c. 10 | calcolata |
     | Ferie | Art. 22 c. 2 a | calcolata |
     | Ferie | Art. 28 cc. 1-5 | calcolata |
+    | Ferie | Art. 89 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 94 c. 9 | non cambia la busta paga |
     | Ferie | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Ferie | Art. 95 c. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata, lettura da confermare |
     | Ferie | Art. 95 c. 15 | calcolata |
     | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | calcolata |
     | Ferie | Art. 95 cc. 3-5 | calcolata |
@@ -156,7 +159,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 31 c. 4 | calcolata |
     | Congedo per malattia del figlio | Art. 31 c. 5 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 24 clausole, 17 calcolate"
+??? note "Indennità, trasferte e rimborsi: 25 clausole, 18 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per incarico aggiuntivo | Art. 75 c. 9 | calcolata |
@@ -173,6 +176,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità di responsabilità | Art. 117 c. 1 | calcolata |
     | Indennità di responsabilità | Art. 91 cc. 2-4 | calcolata |
     | Indennità di rischio radiologico | Art. 92 | calcolata |
+    | Indennità fissa contrattuale | Art. 120 c. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata, lettura da confermare |
     | Indennità fissa contrattuale | Art. 2 cc. 2, 3 | non cambia la busta paga |
     | Indennità lavoratori somministrati | Art. 106 c. 4 | calcolata |
     | Retribuzione di posizione | Art. 75 cc. 5-6 | calcolata |

@@ -105,6 +105,23 @@
       "remediation": "2008 art. 21(10), p. 18: vertical part-time leave days are scaled to the worked days of the full week."
     },
     {
+      "id": "annual_leave_preserved_area_progression",
+      "institute": "annual_leave",
+      "variant": "preserved_area_progression",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 89 c. 2"
+      },
+      "discriminant": "preserved_area_progression",
+      "rule": "conserva le giornate di ferie maturate e non fruite",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_university_probation_leave_text.py::test_area_promotion_preserves_unused_paid_leave"
+      ],
+      "remediation": "Physical p. 108: enter the new area without closing the existing employment or cashing out paid leave. The opening balance retains the unused days."
+    },
+    {
       "id": "annual_leave_probation_termination",
       "institute": "annual_leave",
       "variant": "probation_termination",
@@ -118,6 +135,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "2024 p. 110 Art. 94 c. 9 replaces 2008 Art. 20 c. 9: no automatic probation leave cashout is owed by payroll; Art. 95 c. 15 governs exceptions."
+    },
+    {
+      "id": "annual_leave_recall_expenses",
+      "institute": "annual_leave",
+      "variant": "recall_expenses",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 95 c. 11"
+      },
+      "discriminant": "recall_expenses",
+      "rule": "spese documentate per il viaggio di rientro in sede",
+      "calculation": "annual_leave",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Physical p. 114: reimburses documented return travel, onward travel back to the leave location and costs of interrupted leave. Distinguish an employer-approved reimbursement from unused-leave cashout and from a daily mission allowance; do not infer a rate."
     },
     {
       "id": "annual_leave_termination",
@@ -576,6 +608,21 @@
       "state": "not_applicable",
       "scenarios": [],
       "remediation": "2019-2021 art. 97(1)(a),(4) pp. 114-115: \"giorni otto all’anno\" with \"l’intera retribuzione\"; monthly pay remains whole, no separate exam leave amount is owed."
+    },
+    {
+      "id": "fixed_allowance_decentralised_monthly",
+      "institute": "fixed_allowance",
+      "variant": "decentralised_monthly",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 120 c. 5"
+      },
+      "discriminant": "decentralised_monthly",
+      "rule": "Restano confermati i valori della indennità di cui all’art. 41, comma 4 del CCNL",
+      "calculation": "fixed_allowance",
+      "state": "unverified",
+      "scenarios": [],
+      "remediation": "Physical p. 143: the monthly allowance remains distinct from Ateneo and is financed by the decentralised fund of the three non-EP areas. Art. 87(3) excludes it from organisational position allowance absorption. No national worker rate is stated here. Verify the applicable local terms and payroll treatment."
     },
     {
       "id": "hardship_allowance_university",
@@ -2323,6 +2370,23 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_universita_ateneo_leave_text.py::test_current_ateneo_allowance_by_area[FUNZIONARIO-3026.46-3135.56-252.21-261.30]"
       ],
       "remediation": "2024 art. 116(1) p. 136 \"ulteriormente incrementa\": 2025 B3 p. 53 includes the increment in 2026 area totals; 2026 B3 p. 20 adds 2027 increases."
+    },
+    {
+      "id": "unpaid_leave_new_public_probation",
+      "institute": "unpaid_leave",
+      "variant": "new_public_probation",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2024-01-2024_01_18_comp-ir_2019-2021-pdf",
+        "section": "Art. 94 c. 10"
+      },
+      "discriminant": "new_public_probation",
+      "rule": "conservazione del posto, senza retribuzione, presso l’amministrazione di",
+      "calculation": "unpaid_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_university_probation_leave_text.py::test_original_university_post_pays_nothing_during_new_probation"
+      ],
+      "remediation": "Physical p. 113: the originating post is kept unpaid through the formal probation at the destination, after confirmation at the originating employer. Price the approved dates as ordinary unpaid absence, without ending the originating employment."
     },
     {
       "id": "unpaid_leave_other_employment",

@@ -34,6 +34,50 @@
   ],
   "institutes": [
     {
+      "id": "annual_leave",
+      "variant": "preserved_area_progression",
+      "clause": "Art. 89 c. 2",
+      "text": 0,
+      "page": 108,
+      "quote": "conserva le giornate di ferie maturate e non fruite",
+      "requirement_ids": [
+        "annual_leave_preserved_area_progression"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "new_public_probation",
+      "clause": "Art. 94 c. 10",
+      "text": 0,
+      "page": 113,
+      "quote": "conservazione del posto, senza retribuzione, presso l’amministrazione di",
+      "requirement_ids": [
+        "unpaid_leave_new_public_probation"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "recall_expenses",
+      "clause": "Art. 95 c. 11",
+      "text": 0,
+      "page": 114,
+      "quote": "il dipendente ha diritto al rimborso delle\n   spese documentate per il viaggio di rientro in sede",
+      "requirement_ids": [
+        "annual_leave_recall_expenses"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "decentralised_monthly",
+      "clause": "Art. 120 c. 5",
+      "text": 0,
+      "page": 143,
+      "quote": "Restano confermati i valori della indennità di cui all’art. 41, comma 4 del CCNL",
+      "requirement_ids": [
+        "fixed_allowance_decentralised_monthly"
+      ]
+    },
+    {
       "id": "agency_work_allowance",
       "variant": "performance",
       "clause": "Art. 106 c. 4",
@@ -2393,6 +2437,6 @@
       "reason": "Scheduling and rest procedures, without an additional national pay rate."
     }
   ],
-  "perimeter_verified": false,
-  "perimeter_reason": "Read the March 2025 CEL sequence, PDF pp. 1-5, and the July 2026 renewal, PDF pp. 1-35. The January 2024 extract lacks the university differential values on PDF p. 223, and the 2006-2009 university extract has no usable text on PDF p. 54. The surviving legacy perimeter is not fully audited."
+  "perimeter_verified": true,
+  "perimeter_reason": "Mapped the October 2008 university text, PDF pp. 6-66, Arts. 1-94, and back matter pp. 67-79; April 2018 common Arts. 1-21, pp. 10-35, and university Arts. 42-67, pp. 60-92; January 2024 common Arts. 1-29, pp. 10-45, and university Arts. 81-122, pp. 98-145. Prior coverage supplies the March 2025 CEL sequence pp. 1-5, December 2025 common and university Arts. 1-10 and 17-23, and July 2026 renewal pp. 1-35. October 2008 p. 54 is footer-only between Arts. 76 and 77. January 2024 Annex G p. 223 lacks extracted figures, which are not verified; open census rows remain open."
 }
