@@ -150,7 +150,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentaristi-cooperative-e016",
       "ruleset_version": "2026.2",
-      "source_hash": "76089f2b6affb0ef39a7255e0862e51fdb0e957ea162f0c789187d1e2e913677",
+      "source_hash": "9c91c9a4cb504d06de09bbb368407d56f6e641f22a023f157b642cf56053280f",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/alimentaristi-cooperative-e016.json.gz"
@@ -2578,7 +2578,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "8a719d1f77736545dfa4f903378f278666e79b2447240c8349d18bbf6fa9ca00",
+      "source_hash": "781410de94a157c87e666e718845d2e69ad078b0a1155bbc1801b4d668b50a66",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/alimentaristi-cooperative-e016.json.gz",
