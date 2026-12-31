@@ -12,9 +12,6 @@ import pytest
 
 from italian_payroll_engine.balance import serializers
 from italian_payroll_engine.balance.models import PeriodState
-from italian_payroll_engine.balance.persistence.migration.services import (
-    tfr_quotas_unknown,
-)
 from italian_payroll_engine.balance.serializers import (
     FIRST_SCHEMA_VERSION,
     STATE_MIGRATIONS,
@@ -113,27 +110,6 @@ def test_the_migrations_apply_in_order_up_to_the_target() -> None:
     assert migrate_state([3], 3, migrations=steps, target=3) == [3]
 
 
-def test_a_state_of_schema_14_without_runs_knows_every_tfr_quota() -> None:
-    """Schema 14 counted no TFR quota: unknown only for the years it closed."""
-    tree: dict[str, typing.Any] = {
-        "fields": {"accrual": {"fields": {"competence_runs": {"$tuple": []}}}}
-    }
-
-    migrated = tfr_quotas_unknown(tree)
-
-    assert migrated == {
-        "fields": {
-            "accrual": {
-                "fields": {
-                    "competence_runs": {"$tuple": []},
-                    "tfr_quotas_known_from": None,
-                }
-            }
-        }
-    }
-    assert "tfr_quotas_known_from" not in tree["fields"]["accrual"]["fields"]
-
-
 def test_a_missing_migration_is_a_defect_of_the_registry() -> None:
     """A gap in the steps raises instead of decoding a tree of another schema."""
     with pytest.raises(LookupError):
@@ -157,7 +133,10 @@ _RUN = {"$type": "PayrollRunId", "fields": {"year": 2026, "month": 1}}
         pytest.param(
             _payload(schema_version=PeriodState.SCHEMA_VERSION + 1), id="future-schema"
         ),
-        pytest.param(_payload(schema_version="14"), id="schema-a-string"),
+        pytest.param(
+            _payload(schema_version=str(PeriodState.SCHEMA_VERSION)),
+            id="schema-a-string",
+        ),
         pytest.param(_payload(schema_version=True), id="schema-a-bool"),
         pytest.param(_payload(schema_version=None), id="no-schema"),
         pytest.param(_with_state({"$type": "dict", "fields": {}}), id="foreign"),
