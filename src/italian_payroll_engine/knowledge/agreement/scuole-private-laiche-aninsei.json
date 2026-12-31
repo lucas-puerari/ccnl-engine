@@ -5527,7 +5527,7 @@
     "effective_from": "2024-06-15",
     "effective_until": null,
     "source": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
-    "source_hash": "196ccbc61f9dd831a52b1cf5333370ca92acc43ba98e6332439bca5a85997ac1",
+    "source_hash": "40dc8ed0819d5f5ba67443cf7bee438b90127a01d231672b21d202575701d209",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6124,7 +6124,36 @@
           "review_id": "2026-12-31-claude-sonnet-unpaid-day"
         },
         "note": "The contract calls this the daily quota. A general unpaid-day posting clause was not located. Hourly divisors 165, 156, 147, 139, 104 and 78 correspond to 38, 36, 34, 32, 24 and 18 weekly hours."
-      }
+      },
+      "reasons": [
+        {
+          "reason": "sickness_unpaid_extension",
+          "suspends_accrual": true,
+          "approved_leave_months": 6,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+                "title": "CCNL ANINSEI 1 settembre 2024 – 31 dicembre 2027, firmato 15 giugno 2024",
+                "kind": "associazione",
+                "url": "https://foe.it/files/2024/07/CCNL-ANINSEI_2024-2027cd.pdf",
+                "sha256": "7ded0d5d6b5a3dc5763084517f7fb520e293b4f0a7d9b85be96648d537c35b65"
+              },
+              "page": "71",
+              "section": "Parte II, Art. 43",
+              "quote": "senza retribuzione, non superiore a mesi 6."
+            },
+            "transformation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 6 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use after ordinary protection where the employee made a documented request. The extension is not a continued sick-pay event.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:28:37Z",
+              "verification_status": "unverified"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "30",

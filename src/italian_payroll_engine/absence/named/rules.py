@@ -30,6 +30,7 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.window.rules import day_after_months
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -83,6 +84,23 @@ def tfr_goes_on(ccnl: CCNL | None, event: object) -> bool:
     return any(r.reason == event.reason and r.tfr_accrues for r in rules.reasons)
 
 
+def _approved_leave(event: AbsenceEvent, months: int) -> AbsenceEvent:
+    """Set full unpaid treatment for an approved leave within its calendar cap.
+
+    Raises:
+        InvalidInputError: When the dates or the stated pay contradict the leave.
+    """
+    if (event.end_date or event.event_date) >= day_after_months(
+        event.event_date, months
+    ):
+        msg = f"Approved leave {event.reason!r} cannot exceed {months} calendar months"
+        raise InvalidInputError(msg, field="AbsenceEvent.end_date", feature="absence")
+    if event.no_pay_due is False:
+        msg = f"Approved leave {event.reason!r} is unpaid"
+        raise InvalidInputError(msg, field="AbsenceEvent.no_pay_due", feature="absence")
+    return replace(event, no_pay_due=True)
+
+
 def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEvent, ...]:
     """Return ``events`` with the leaves the CCNL names suspending the accrual.
 
@@ -110,7 +128,8 @@ def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEven
                 )
             )
             continue
-        if suspending_leave(ccnl, event) is None or not isinstance(event, AbsenceEvent):
+        clause = suspending_leave(ccnl, event)
+        if clause is None or not isinstance(event, AbsenceEvent):
             named.append(event)
             continue
         if event.suspends_accrual is False:
@@ -120,6 +139,9 @@ def with_named_leaves(events: Iterable[WorkEvent], ccnl: CCNL) -> tuple[WorkEven
                 "keeps out of the seniority: leave it out or state True"
             )
             raise InvalidInputError(msg, field=path, feature="absence")
+        months = clause.approved_leave_months
+        if months is not None:
+            event = _approved_leave(event, months)
         named.append(replace(event, suspends_accrual=True))
     return tuple(named)
 

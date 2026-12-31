@@ -1237,11 +1237,13 @@
         "section": "Parte II, Art. 43"
       },
       "discriminant": "unpaid_extension",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Track documented employee request for up to six unpaid months after 180 days; the period counts for no contractual purpose. No daily wage is due in this extension."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.absence_rules.reasons",
+      "calculation": "Approved, protected unpaid leave: stop pay and accrual separately from sickness.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_requested_unpaid_leave_text.py::test_approved_leave_stops_pay_and_accrual[scuole-private-laiche-aninsei]"
+      ],
+      "remediation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 6 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use after ordinary protection where the employee made a documented request. The extension is not a continued sick-pay event."
     },
     {
       "id": "solidarity_integration_lost_pay_half",

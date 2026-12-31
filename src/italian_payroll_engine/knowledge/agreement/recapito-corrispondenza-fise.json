@@ -1924,7 +1924,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "456ba5f3ef19aa2e1b0a200daa40e128882ff6006b3d856b24c4dbed05a17e6d",
+    "source_hash": "315266e4ed69faf90c1522082d13fa420b54d8d4243646ddbc952dc10b320748",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2436,6 +2436,35 @@
             "note": "Local text: pay-tables-check/ccnl-recapito-2011-02-08.txt. Text SHA-256: 985c32233e852b618f06d2ebf0e53f303bd17854dd89ea5433cbf8e9e2a3e104."
           },
           "base_excluded": []
+        }
+      ],
+      "reasons": [
+        {
+          "reason": "sickness_unpaid_extension",
+          "suspends_accrual": true,
+          "approved_leave_months": 4,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "recapito-fise-2011-signed",
+                "title": "CCNL Recapito Privato FISE, 8 febbraio 2011",
+                "kind": "associazione",
+                "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+                "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+              },
+              "page": "46",
+              "section": "Art. 46, Norme comuni cc. 4 and 7",
+              "quote": "Su richiesta dell'interessato l'azienda concederà un periodo d'aspettativa non retribuita"
+            },
+            "transformation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 4 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use after ordinary protection for documented particularly serious illness or repeated lengthy inpatient stays. Do not select this option for the separate 24-month treatment in paragraphs 5 and 6.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:28:37Z",
+              "verification_status": "unverified"
+            }
+          }
         }
       ]
     },

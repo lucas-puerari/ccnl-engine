@@ -2773,7 +2773,7 @@
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "b3224ccb920332717c1cdd1dd5e3ebc8822ce36810d435a3f9b842d44a5673fc",
+    "source_hash": "f85efba54c45d5e4037880d4c9eea55b233ae937615de87bae36647d879e0916",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3719,6 +3719,35 @@
               "review_id": "2026-12-31-ai-opus-unpaid-day"
             },
             "transformation": "General hourly consolidated minimum, seniority, merit and other monthly compensation."
+          }
+        }
+      ],
+      "reasons": [
+        {
+          "reason": "sickness_unpaid_extension",
+          "suspends_accrual": true,
+          "approved_leave_months": 24,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-confimi-meccanica-2021",
+                "title": "CCNL Confimi Impresa Meccanica 7 giugno 2021",
+                "kind": "associazione",
+                "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+              },
+              "page": "174",
+              "section": "Art. 48, Aspettativa",
+              "quote": "prolungabile fino ad un massimo di 24 mesi per una sola volta nel triennio di riferimento"
+            },
+            "transformation": "Declared reading: AbsenceEvent.reason sickness_unpaid_extension records a documented, approved protected leave separately from sickness. Dates are capped at 24 calendar months per stated spell; the leave pays and accrues nothing. No new approval is inferred, and separately supplied periods are not aggregated. Use it only after the ordinary or extended protection is exhausted, with the prior written request and current documentation. The employer confirms the once-per-three-year check. Fractionated life-saving therapies and the special disability extension are not automatically allocated.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:28:37Z",
+              "verification_status": "unverified"
+            }
           }
         }
       ]

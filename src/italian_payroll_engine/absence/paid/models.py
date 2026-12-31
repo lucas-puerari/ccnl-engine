@@ -73,6 +73,8 @@ class AbsenceReason(BaseModel):
         valid_until: Exclusive end date of a superseded absence clause.
         longest_days: Calendar days of one absence the shares cover, when the
             clause pays the first ones alone.
+        approved_leave_months: Maximum calendar months of an approved unpaid
+            leave. Stating its reason confirms eligibility and approval.
         hourly_base: Whether the days divide the pay of the hourly base,
             where the clause on the other absences names more elements.
         provenance: The clause.
@@ -90,11 +92,15 @@ class AbsenceReason(BaseModel):
     roles: frozenset[str] = frozenset()
     valid_until: date | None = None
     longest_days: int | None = Field(default=None, ge=1)
+    approved_leave_months: int | None = Field(default=None, ge=1)
     hourly_base: bool = False
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _one_effect(self) -> Self:
+        if self.approved_leave_months is not None and not self.suspends_accrual:
+            msg = "approved unpaid leave must suspend accrual"
+            raise ValueError(msg)
         if self.retains_seniority and (not self.suspends_accrual or self.tfr_accrues):
             msg = "retained seniority needs suspended accrual without TFR pay"
             raise ValueError(msg)
