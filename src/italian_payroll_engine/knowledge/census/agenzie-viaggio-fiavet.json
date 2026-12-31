@@ -1409,11 +1409,13 @@
         "section": "Articolo 59 comma 4"
       },
       "discriminant": "apprentice_end",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice.apprentice_end_days",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 30-day apprentice-end notice and substitute indemnity; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_apprenticeship_notice_runs_for_thirty_days_from_the_training_end"
+      ],
+      "remediation": "Start the 30-day notice at the apprenticeship term and retain apprenticeship pay over that notice."
     },
     {
       "id": "termination_notice_good_cause_resignation",
@@ -1439,26 +1441,31 @@
         "section": "Articolo 189"
       },
       "discriminant": "level_and_tenure",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle notice bands match the text and collected tests exercise over-ten-years levels 1, 2 and 4, but no exact test covers all 15 level/tenure bands; collect the others."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_notice_table_has_all_three_tenure_bands_for_both_causes",
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_unworked_notice_is_paid_on_dismissal_and_withheld_on_resignation"
+      ],
+      "remediation": "Select one of three service bands per level group for either party and start on the next first or sixteenth."
     },
     {
       "id": "termination_notice_maternity_resignation",
       "institute": "termination_notice",
       "variant": "maternity_resignation",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 174 comma 5"
       },
       "discriminant": "maternity_resignation",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement notice indemnity on eligible parental resignation; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_protected_resignation_pays_the_contractual_dismissal_band"
+      ],
+      "remediation": "Use the contractual dismissal band on certified protected resignation; the worker does not owe notice."
     },
     {
       "id": "termination_notice_no_notice_after_comporto",
@@ -1486,9 +1493,11 @@
       "discriminant": "substitute_and_deduction",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_unworked_notice_is_paid_on_dismissal_and_withheld_on_resignation"
+      ],
+      "remediation": "Pay normal wages for unworked dismissal notice or deduct the matching debt when ordinary resignation notice is not worked."
     },
     {
       "id": "termination_tfr_general",

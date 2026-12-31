@@ -99,7 +99,7 @@
       "valid_to": "2027-12-31",
       "ruleset_id": "ccnl/agenzie-viaggio-fiavet",
       "ruleset_version": "2026.2",
-      "source_hash": "37c62f2ba1992f245315d2e7fc37d4f5f24f88eb6976abe76b47274b42a19562",
+      "source_hash": "aeb0de7e2cb4bd73c5079e8608c40115b16694c740c79eba3019bc984d54d01f",
       "source_type": "institutional_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/agenzie-viaggio-fiavet.json.gz"
@@ -2518,7 +2518,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3edd22ed7add0b7cad8009fb30e6eb5692a37692a959ad46c44774f972d61a0b",
+      "source_hash": "e205432d1d8bb2e260f3e41b4da13d1966c947a83c1556fc3a1d843f407ad9e2",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/agenzie-viaggio-fiavet.json.gz",

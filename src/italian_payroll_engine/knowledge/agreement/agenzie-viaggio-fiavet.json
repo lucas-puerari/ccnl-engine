@@ -4526,7 +4526,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "37c62f2ba1992f245315d2e7fc37d4f5f24f88eb6976abe76b47274b42a19562",
+    "source_hash": "aeb0de7e2cb4bd73c5079e8608c40115b16694c740c79eba3019bc984d54d01f",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -5576,32 +5576,30 @@
       ],
       "starts": "first_or_sixteenth",
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "cnel-109727-fiavet-2019",
-            "title": "CCNL per i dipendenti delle imprese di viaggi e turismo (FIAVET), 24 luglio 2019, CNEL H04Z",
-            "kind": "cnel",
-            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/109727",
-            "sha256": "1b62f2f580ad1224285f10d899341f6dcf89b51914dd0b7eac5572dd9b2cca2b"
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
           },
-          "page": "73-74",
-          "section": "Art. 189 (preavviso), art. 190 (indennità sostitutiva)",
-          "quote": "I termini di preavviso, tanto per il caso di licenziamento quanto per quello di dimissioni, a decorrere dal primo o dal sedicesimo giorno di ciascun mese, sono i seguenti: a) fino a 5 anni di servizio compiuti: [...] AeB quattro mesi 1 due mesi 2e3 un mese 4e5 20 giorni 6S, 6 e 7 15 giorni b) oltre i 5 anni e fino a 10 anni di servizio compiuti: [...] cinque mesi [...] tre mesi [...] 45 giorni [...] 30 giorni [...] 20 giorni c) oltre i 10 anni di servizio compiuti: [...] sei mesi [...] quattro mesi [...] due mesi [...] 45 giorni [...] 20 giorni"
+          "page": "31, 72-73",
+          "section": "Art. 59 c. 4, Arts. 189-190",
+          "quote": "con un preavviso di trenta giorni decorrente dal medesimo termine. Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato."
         },
-        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started.",
+        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 59 c. 4: a withdrawal at the end of apprenticeship takes 30 days from the end of training; the normal level notice is displaced for this case only.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-13T10:00:00Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-13T12:00:00Z",
-          "verification_status": "verified",
-          "review_id": "2026-12-13-ai-fiavet-notice",
-          "effective_from": "2019-07-24"
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:07:04Z",
+          "effective_from": "2019-07-24",
+          "verification_status": "unverified"
         }
       },
-      "start_deferred_on_dismissal": true
+      "start_deferred_on_dismissal": true,
+      "apprentice_end_days": 30
     },
     "paid_training": {
       "apprentices_only": true,
