@@ -10,13 +10,13 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from italian_payroll_engine.sickness.integration.entitlement.models import (
     SicknessEntitlement,
 )
 from italian_payroll_engine.sickness.integration.models import SicknessRules
-from italian_payroll_engine.sickness.issue.condition import condition_issues
+from italian_payroll_engine.sickness.issue.condition.rules import condition_issues
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 if TYPE_CHECKING:

@@ -1029,7 +1029,7 @@
       },
       "discriminant": "fixed_term_comporto",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.sickness_rules.cumulation.fixed_term_comporto_share",
-      "calculation": "src/italian_payroll_engine/sickness/integration/cumulation.py",
+      "calculation": "src/italian_payroll_engine/sickness/integration/cumulation/models.py",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_autoscuole_ordinary.py::test_the_pay_of_a_fixed_term_ends_with_its_comporto[the-minimum]",
@@ -1126,7 +1126,7 @@
       },
       "discriminant": "tbc_exclusion",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autoscuole-unasca.json#work_rules.sickness_rules.cumulation.excluded_from_counts",
-      "calculation": "src/italian_payroll_engine/sickness/cumulation/exclusions.py",
+      "calculation": "src/italian_payroll_engine/sickness/cumulation/exclusions/rules.py",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_autoscuole_ordinary.py::test_the_days_of_tuberculosis_stay_out_of_the_counts"

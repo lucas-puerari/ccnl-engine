@@ -12,7 +12,7 @@ from italian_payroll_engine.sickness.base.inputs import (
     InpsSicknessBase,
     SpettacoloSicknessBase,
 )
-from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.validators import (
     require_bool,
     require_date,

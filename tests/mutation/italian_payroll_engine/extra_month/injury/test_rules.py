@@ -15,7 +15,7 @@ from italian_payroll_engine.events import WorkInjuryEvent
 from italian_payroll_engine.extra_month.injury.rules import late_injury_days
 from italian_payroll_engine.extra_month.qualification.services import non_accruing_days
 from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.types import present
 
 _DOMESTIC = load_ccnl("lavoro-domestico-convivente")

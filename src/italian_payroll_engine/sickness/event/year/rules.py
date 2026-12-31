@@ -15,7 +15,7 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.sickness.history import relapse_chain
+from italian_payroll_engine.sickness.history.models import relapse_chain
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment

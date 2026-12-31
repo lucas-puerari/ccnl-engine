@@ -11,7 +11,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.issue.probation.rules import (
     Probation,
     probation_at,

@@ -16,7 +16,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.sickness.cumulation.doubling.rules import (
     doubled_window_days,
 )
-from italian_payroll_engine.sickness.cumulation.exclusions import excluded_days
+from italian_payroll_engine.sickness.cumulation.exclusions.rules import excluded_days
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _RULES = load_ccnl("informatica-pmi-unimatica").work_rules

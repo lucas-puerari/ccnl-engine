@@ -14,7 +14,7 @@ from italian_payroll_engine.provenance.source.models import (
     SourceKind,
     SourceLocation,
 )
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.issue.continuous.rules import continuous_issues
 from italian_payroll_engine.sickness.models import SicknessEpisode
 

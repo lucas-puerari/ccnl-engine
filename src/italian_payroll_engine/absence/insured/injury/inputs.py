@@ -12,7 +12,7 @@ from decimal import Decimal
 
 from italian_payroll_engine.absence.insured.inputs import clip
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 from italian_payroll_engine.validators import (
     parse_enum,
     require_date,

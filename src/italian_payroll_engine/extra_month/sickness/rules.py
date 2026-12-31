@@ -19,7 +19,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.agreement.facade import CCNL
     from italian_payroll_engine.event.facade import WorkEvent
-    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
     from italian_payroll_engine.sickness.models import SicknessEpisode
 
 __all__ = ["late_sickness_days"]

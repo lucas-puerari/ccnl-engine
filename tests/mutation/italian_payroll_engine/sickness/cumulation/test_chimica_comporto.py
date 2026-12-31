@@ -20,11 +20,13 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import MissingRequiredFactError
-from italian_payroll_engine.sickness.cumulation.events import continuous_events
-from italian_payroll_engine.sickness.cumulation.extended import disability_unknown
+from italian_payroll_engine.sickness.cumulation.events.rules import continuous_events
+from italian_payroll_engine.sickness.cumulation.extended.rules import disability_unknown
 from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
-from italian_payroll_engine.sickness.integration.cumulation import SicknessCumulation
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.integration.cumulation.models import (
+    SicknessCumulation,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:

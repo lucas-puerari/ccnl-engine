@@ -30,13 +30,13 @@ from italian_payroll_engine.sickness.cumulation.contract.rules import (
     FIXED_TERM,
     fixed_term_issues,
 )
-from italian_payroll_engine.sickness.cumulation.hospital_issues import (
+from italian_payroll_engine.sickness.cumulation.hospital_issues.rules import (
     HOSPITAL_STAY,
     HOSPITAL_STAY_UNKNOWN,
     stays_issue,
 )
 from italian_payroll_engine.sickness.cumulation.past.rules import still_accrued
-from italian_payroll_engine.sickness.cumulation.year.count import unsummed
+from italian_payroll_engine.sickness.cumulation.year.count.rules import unsummed
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.results import CumulationReport

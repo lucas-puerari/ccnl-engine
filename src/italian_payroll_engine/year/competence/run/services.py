@@ -36,7 +36,7 @@ from italian_payroll_engine.extra_month.reduced_pay.services import reduced_shar
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.period.inputs import PeriodInput
 from italian_payroll_engine.period.request.opening_state import with_other_employers
-from italian_payroll_engine.sickness.cumulation.worker import worker_facts
+from italian_payroll_engine.sickness.cumulation.worker.models import worker_facts
 from italian_payroll_engine.sickness.variant.rules import with_sickness_variant
 from italian_payroll_engine.year.competence.run.accrual.rules import plan_unpaid_days
 from italian_payroll_engine.year.competence.run.accrual.services import PlanRatei

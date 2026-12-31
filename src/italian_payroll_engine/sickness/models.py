@@ -23,8 +23,8 @@ from italian_payroll_engine.sickness.base.inputs import (
     InpsSicknessBase,
     SpettacoloSicknessBase,
 )
-from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.validators import validate_episode
 
 __all__ = ["SeriousIllnessKind", "SicknessEpisode", "SicknessHistory"]
