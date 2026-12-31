@@ -449,15 +449,18 @@
       "institute": "fourteenth_month",
       "variant": "all",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 158"
       },
       "discriminant": "all",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.fourteenth_accrual",
       "calculation": "src/italian_payroll_engine: fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_july_fourteenth_and_christmas_thirteenth_pay_a_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_unpaid_absence_reduces_both_ratei"
+      ],
+      "remediation": "Pay the June 30 pay basis in July for the July-to-June accrual window; remove unpaid days when counting ratei."
     },
     {
       "id": "fourteenth_month_maternity_paternity_full",
@@ -468,11 +471,14 @@
         "section": "Articolo 158 comma 6"
       },
       "discriminant": "maternity_paternity_full",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.parental_leave_accrual",
       "calculation": "src/italian_payroll_engine: fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 14th accrual for maternity/paternity from July 2024; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_maternity_and_paternity_keep_both_payments_whole[maternity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_maternity_and_paternity_keep_both_payments_whole[paternity]"
+      ],
+      "remediation": "Count compulsory maternity, alternative paternity and compulsory paternity toward the full 14th from signing."
     },
     {
       "id": "fourteenth_month_parental_from_dec_2027",
@@ -483,11 +489,14 @@
         "section": "Articolo 158 comma 6"
       },
       "discriminant": "parental_from_dec_2027",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.parental_leave_accrual",
       "calculation": "src/italian_payroll_engine: fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 14th parental-leave accrual starting December 2027; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_parental_leave_fourteenth_switches_in_december_2027[before-december-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_parental_leave_fourteenth_switches_in_december_2027[from-december-2027]"
+      ],
+      "remediation": "Exclude parental leave from the 14th before December 2027, then include it starting December 1."
     },
     {
       "id": "function_allowance_quadri",
@@ -1640,15 +1649,18 @@
       "institute": "thirteenth_month",
       "variant": "all",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 157"
       },
       "discriminant": "all",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.accrual_rule",
       "calculation": "src/italian_payroll_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_july_fourteenth_and_christmas_thirteenth_pay_a_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_unpaid_absence_reduces_both_ratei"
+      ],
+      "remediation": "Pay the Christmas month at current pay and deduct non-protected unpaid periods when accruing twelfths."
     },
     {
       "id": "thirteenth_month_maternity_paternity_parental_full",
@@ -1659,11 +1671,15 @@
         "section": "Articolo 157 comma 4"
       },
       "discriminant": "maternity_paternity_parental_full",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.parental_leave_accrual",
       "calculation": "src/italian_payroll_engine: thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full 13th accrual and payment for maternity, paternity and parental leave; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_maternity_and_paternity_keep_both_payments_whole[maternity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_maternity_and_paternity_keep_both_payments_whole[paternity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_parental_leave_fourteenth_switches_in_december_2027[before-december-2027]"
+      ],
+      "remediation": "Keep full Christmas accrual during maternity, both paternity leaves and parental leave under the 2024 clause."
     },
     {
       "id": "training_fund_quadrifor",

@@ -305,9 +305,9 @@
       "id": "fourteenth_month",
       "variant": "all",
       "clause": "Articolo 158",
-      "text": 0,
-      "page": 61,
-      "quote": "A tutto il personale sarà corrisposta una mensilità della retribuzione in atto al 30 giugno di ciascun anno",
+      "text": 1,
+      "page": 31,
+      "quote": "azienda per i dodici mesi precedenti il 1° luglio.",
       "requirement_ids": [
         "fourteenth_month_all"
       ]
@@ -1141,9 +1141,9 @@
       "id": "thirteenth_month",
       "variant": "all",
       "clause": "Articolo 157",
-      "text": 0,
-      "page": 61,
-      "quote": "una gratifica pari ad una mensilità di retribuzione in atto",
+      "text": 1,
+      "page": 30,
+      "quote": "gratifica pari ad una mensilità di retribuzione in atto",
       "requirement_ids": [
         "thirteenth_month_all"
       ]

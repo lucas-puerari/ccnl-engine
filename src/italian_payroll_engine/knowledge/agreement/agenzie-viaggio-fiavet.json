@@ -543,26 +543,26 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "agenzie-viaggio-fiavet-ccnl-testo",
-            "title": "Ipotesi di Accordo per il Rinnovo del Contratto Collettivo Nazionale di Lavoro per i Dipendenti da Aziende del Settore Turismo (Agenzie di Viaggio e Turismo - Confcommercio, Accordo di Rinnovo 26 luglio 2024)",
-            "kind": "altro",
+            "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+            "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+            "kind": "associazione",
             "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
-            "published_on": "2024-07-26",
             "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
           },
           "page": "27",
-          "section": "Articolo 157 – Tredicesima mensilità",
-          "quote": "In caso di prestazione lavorativa ridotta e/o di rapporti di lavoro iniziati e/o conclusi nel corso dell'anno, ai fini della determinazione dei ratei di tredicesima, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni. La frazione inferiore ai quindici giorni non verrà considerata."
+          "section": "Art. 157 c. 3",
+          "quote": "Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti"
         },
-        "transformation": "A whole month accrues a rateo; the days of the months served in part are summed: a rateo for each 30 days and one for a remainder of 15 days or more.",
+        "transformation": "Do not count unpaid absence days toward accrued twelfths of the 13th or 14th (Art. 158 c. 5, p. 28). Cumulate the calendar days of the resulting partial months per Arts. 157 c. 2 and 158 c. 4. Protected absences follow cc. 4 and 6 respectively.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
-          "effective_from": "2024-07-01",
-          "verification_status": "unverified"
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:59:33Z",
+          "verification_status": "unverified",
+          "effective_from": "2024-07-26"
         }
-      }
+      },
+      "unpaid_periods_deducted": true
     },
     "fourteenth_accrual": {
       "first_month": 7,
@@ -821,6 +821,35 @@
           "extraction_timestamp": "2026-12-31T02:54:35Z",
           "verification_status": "unverified",
           "effective_from": "2019-07-24"
+        }
+      }
+    },
+    "parental_leave_accrual": {
+      "kinds": [
+        "fourteenth"
+      ],
+      "accrues_from": "2027-12-01",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+            "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+            "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+          },
+          "page": "28",
+          "section": "Art. 158 c. 6",
+          "quote": "A far data dall’1.12.2027 i periodi di congedo parentale saranno computati ai fini della integrale maturazione e corresponsione della quattordicesima mensilità."
+        },
+        "transformation": "Count maternity and both paternity leaves from signature. Parental leave counts for the 13th under Art. 157 c. 4 (p. 27) and for the 14th only from December 1, 2027.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:59:33Z",
+          "verification_status": "unverified",
+          "effective_from": "2024-07-26"
         }
       }
     }
@@ -4497,7 +4526,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "624f7350c2d53fd64d078401243e5e7fa00fcda526e58c1057dc436df0057e83",
+    "source_hash": "893cb1af8322767da96d1825a82ab39a587ac5fb0d23f527213117e5bfc05086",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
