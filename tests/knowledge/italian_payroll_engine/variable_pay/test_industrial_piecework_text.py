@@ -62,6 +62,26 @@ def test_tabular_floor(agreement: str, level: str, amount: str) -> None:
     assert paid(result, "_piecework_minimum") == Decimal(amount)
 
 
+@pytest.mark.parametrize(
+    ("agreement", "level", "amount"),
+    [
+        pytest.param(
+            "vetro-meccanizzato-assovetro", "E2", "8.09",
+            marks=pytest.mark.census("vetro-meccanizzato-assovetro"),
+            id="vetro-meccanizzato-assovetro",
+        ),
+        pytest.param(
+            _MATERIALI, "5", "13.90", marks=pytest.mark.census(_MATERIALI),
+            id=_MATERIALI,
+        ),
+    ],
+)
+def test_new_piecework_floors(agreement: str, level: str, amount: str) -> None:
+    """Eight hours: (1,974.57 - 517.12) x 12% /173, or 2,014.85 x 15% /174."""
+    event = PieceworkEvent(_DAY, Decimal(8), Decimal(0))
+    assert paid(_regular(agreement, level, event), "_piecework_minimum") == Decimal(amount)
+
+
 @pytest.mark.census("metalmeccanico-confimi-pmi")
 def test_confimi_settling() -> None:
     """Art. 33(10): 8 hours at the prior quarter's EUR 2/hour, less EUR 3 paid."""
