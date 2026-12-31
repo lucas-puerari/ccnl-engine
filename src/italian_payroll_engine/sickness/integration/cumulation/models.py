@@ -181,6 +181,12 @@ class SicknessCumulation(BaseModel):
     fixed_term_paid_period: PaidPeriodProportion | None = None
     fixed_term_whole: RuleProvenance | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
+    restart_after_well_months: int | None = Field(default=None, ge=1)
+    restart_provenance: RuleProvenance | None = None
+    continuous_extension_days: int = Field(default=0, ge=0)
+    continuous_extension_gap_months: int = Field(default=0, ge=0)
+    certified_extension_days: int = Field(default=0, ge=0)
+    extension_provenance: RuleProvenance | None = None
     fixed_term_comporto_days: int | None = Field(default=None, ge=1)
     fixed_term_comporto_share: ContractShareComporto | None = None
     restart_after_full_pay_months: int | None = Field(default=None, ge=1)

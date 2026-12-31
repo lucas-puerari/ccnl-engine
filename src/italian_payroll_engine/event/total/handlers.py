@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.day.results import DECLARED_DAILY_QUOTA
 from italian_payroll_engine.absence.month.room.rules import deduction_order
 from italian_payroll_engine.absence.payer.models import DayCover
 from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
@@ -188,7 +189,11 @@ class _EventAccumulator:
         self.items.extend(result.items)
         self.intents.extend(result.intents)
         self.decisions.extend(result.decisions)
-        self.issues.extend(result.issues)
+        self.issues.extend(
+            issue
+            for issue in result.issues
+            if issue != DECLARED_DAILY_QUOTA or issue not in self.issues
+        )
         feature = EVENT_FEATURES.get(type(event))
         if feature is not None and _has_effect(result):
             self.executed.add(feature)

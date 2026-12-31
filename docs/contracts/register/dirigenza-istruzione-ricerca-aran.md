@@ -10,7 +10,7 @@
 | **Lavoratori** | 8.126 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 8 su 42 |
+| **Clausole con risposta** | 8 su 43 |
 
 [← Scheda del contratto](../dirigenza-istruzione-ricerca-aran.md)
 
@@ -141,7 +141,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     
     Nessun straordinario: principio di onnicomprensività della retribuzione dirigenziale PA (Art. 3 D.Lgs. 165/2001). overtime_bands vuoto è corretto.
     
-    Assenza non retribuita: prassi PA divisore 30 (mensile/30 per giorno di assenza). Modellato con by_30, coerente con le altre aree ARAN dirigenza.
+    Without a caller rate, an ordinary whole-day absence now deducts 1/30 of monthly pay per stated day, with a non-blocking notice.
     
     Malattia: 100% mesi 1-9, 90% mesi 10-12, 50% mesi 13-18, comporto max 18 mesi (540 gg) — CCNL Area IR 2022-2024 (stessa disciplina delle altre aree ARAN). Modellato con SicknessTier; ogni giorno di malattia riceve il tasso del mese dell'episodio in cui cade, anche in un periodo di paga a cavallo di una soglia (review of 2026-10-30)
     

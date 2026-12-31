@@ -668,6 +668,28 @@
         "findings": [
           "The ordinary hours on the Sunday of who rests on another day were paid 50%, the rate of the festive work. Art. 27 says they are not festive work: no premium. The overtime of that Sunday was already paid as on a weekday."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]",
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+            "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+          }
+        ],
+        "findings": [
+          "Art. 65: for the operai one hundred and seventy-fourth of the month for each hour not worked. Arts. 96 and 112 give intermedi and impiegati the same divisor; for them charging the hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -6364,7 +6386,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "840e0d4f54d6927c44cbfe5ca97d67a7fca8f0f1037af5f6e29256964abafef9",
+    "source_hash": "a5c79761375ec3e6ca31bf2b44f5889b82b35fd72789ce48633f3abfb87853b6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6955,7 +6977,38 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 174,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-legno-industria-2010-signed",
+                "title": "CCNL Legno industria 12 maggio 2010, signed text",
+                "kind": "associazione",
+                "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+              },
+              "section": "Art. 112, impiegati",
+              "page": "137",
+              "quote": "Per determinare la quota oraria dello stipendio mensile di cui ai punti a), b) e c) si divide lo stipendio stesso per 174 (centosettantaquattro)."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "General hourly quota on monthly pay elements a), b) and c); Art. 96 gives intermedi the same divisor."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
@@ -7670,6 +7723,99 @@
           "note": "Not modelled: the 45 days more of conservation for certified disability and serious illnesses (art. 111, 2026); the fixed-term comporto of a third of the contract (art. 32)."
         }
       }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_26",
+        "daily_hours": null,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-legno-industria-2010-signed",
+              "title": "CCNL Legno industria 12 maggio 2010, signed text",
+              "kind": "associazione",
+              "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+              "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+            },
+            "section": "General unpaid-day rule not found; see Art. 23 and Art. 96",
+            "page": "68, 127",
+            "quote": "quota giornaliera pari a 1/26"
+          },
+          "note": "The quota in limits/sources/text-2022.txt p. 68 is for holidays. Art. 96 p. 127 divides monthly pay of intermedi by 174 for the hourly quota. Neither is evidence for a general unpaid-day posting; retain the derived fallback.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-09-08T00:00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-01-01"
+          }
+        },
+        "unpaid_day": [
+          {
+            "method": "hours",
+            "divisor": 174,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-legno-industria-2010-signed",
+                  "title": "CCNL Legno industria 12 maggio 2010, signed text",
+                  "kind": "associazione",
+                  "url": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/04/Ccnl-Legno-Industria-definitivo1.pdf",
+                  "sha256": "591296abac43a018b9ffe08f60a521584129d9717e87a46583b8125a58d067bf"
+                },
+                "section": "Art. 65",
+                "page": "104",
+                "quote": "verrà detratta una quota pari ad un 174mo della retribuzione mensile per ciascuna delle ore non lavorate."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
+              },
+              "transformation": "Express deduction for scheduled hours not worked or covered by paid time."
+            }
+          }
+        ]
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2020-10-19",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "cnel-federlegno-2020",
+                  "title": "Accordo collettivo 2020 (PDF embedded in API response)",
+                  "kind": "cnel",
+                  "sha256": "8d8025b07d251200c21febaa09807b88cb0d8a3a5b24e6510e8f22616a2e0a50",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/134696",
+                  "published_on": "2020-10-19"
+                },
+                "page": "11",
+                "section": "Art. 5",
+                "quote": "pari all’1% su tutti gli\nelementi della retribuzione, saranno effettuate ogni mese, sulle relative competenze del lavoratore."
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Use posted gross earnings less unpaid absences, including variable pay and actual proration, on monthly runs. The November 2026 fee for eligible nonmembers and earlier company collection schedules are separate."
+            }
+          }
+        ]
+      },
+      "paid_gross": true
     }
   }
 }

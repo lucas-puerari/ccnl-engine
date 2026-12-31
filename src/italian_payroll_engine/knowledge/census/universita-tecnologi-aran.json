@@ -1012,6 +1012,24 @@
       "remediation": "2024 Art. 101(3b), p. 120: hourly visits do not lose accessory pay; no guaranteed accessory item exists in the sequence."
     },
     {
+      "id": "ordinary_unpaid_day_declared_quota",
+      "institute": "absence",
+      "variant": "whole_unpaid_day",
+      "source": {
+        "document_id": "ccnl-funzioni-centrali-2022-2024",
+        "section": "Comparto Funzioni Centrali, Art. 29(4) (per analogia)"
+      },
+      "discriminant": "AbsenceEvent.working_days without a caller rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-tecnologi-aran.json#work_rules.absence_rules",
+      "calculation": "absence",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[friday-universita-tecnologi-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[through_monday-universita-tecnologi-aran]"
+      ],
+      "remediation": "No ordinary unpaid-day quota is stated. The engine deducts 1/30 of monthly cash pay per stated day with a non-blocking notice. A caller rate wins. Independently review the analogy and confirm the scope of the reading."
+    },
+    {
       "id": "overtime_no_extra_pay_except_rest",
       "institute": "overtime",
       "variant": "no_extra_pay_except_rest",

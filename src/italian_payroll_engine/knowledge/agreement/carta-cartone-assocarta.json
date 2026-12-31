@@ -3079,7 +3079,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
-    "source_hash": "1ed1540e03e18e799f30603ec1afe4647080932cefa2f683bdb04c511eddeb8c",
+    "source_hash": "21ce1fdaafacb1351c96ba0738cbdbdc0e3c51a79b785bc148d4f3b93e733842",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3633,7 +3633,34 @@
           "verification_status": "unverified",
           "effective_from": "2021-07-28"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "carta-cartone-assocarta-ipsoa-2021",
+                "title": "Carta, aziende industriali, CCNL 28 July 2021 (IPSOA text)",
+                "kind": "altro",
+                "url": "https://tuttolavoro.ipsoa.it/index.php"
+              },
+              "section": "Art. 99",
+              "page": "92",
+              "quote": "Agli effetti contrattuali, previdenziali e fiscali, la conversione degli importi da mensili a orari verrà determinata, per tutti i lavoratori, dividendo gli importi mensili stessi per 173."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "General monthly-to-hourly conversion for all workers."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",

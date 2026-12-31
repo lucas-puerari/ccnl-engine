@@ -52,7 +52,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-07-19 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-02-01 |
 
 ## Storia dei controlli
@@ -75,6 +75,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-11 | claude-opus-5-5 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-14: claude-opus-5-5"
     **Ambito:** Second review of the agricoltura group: minimi conglobati of the eight levels in the four tranches, monthly payments, fixed-term operai and scatti, against the signed verbale of 19 July 2024.
@@ -173,6 +174,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** The Sunday of a worker who rests on another day: art. 28 (PDF p. 67), art. 46 (PDF p. 94) and art. 58 (PDF p. 107), page images.
 
     - The overtime on a Sunday of who rests on another day was paid as the overtime of a weekday. The Sundays are festive days of the CCNL with no exception for a rest on another day: 50% for an operaio, 60% for an impiegato, at night 65%.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Impiegati: for the contract institutes the day is the month divided by 26. The same divisor is given for the operai, not entered here.
 
 ## Minimi con descrizione
 

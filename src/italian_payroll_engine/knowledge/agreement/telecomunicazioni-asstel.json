@@ -2343,7 +2343,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "903c1ac068bc07e24c163d93e5b39edf8b122dfbe9ef5f6986590c77fb90b6ef",
+    "source_hash": "7ab6b87c5a2a2f8937a7647a1e29689534aa19d0158dec15bb766e9ad91fdce2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3658,6 +3658,31 @@
             },
             "transformation": "Count hospital and certified therapy dates toward the 60-day first allowance, illnesses over 15 consecutive days toward the separate 60-day allowance, and distinct dates toward the combined 90-day limit. Pay excluded dates at the full rate; do not change job protection. State ordinary and day-hospital stays as hospital_stays and certified therapy dates as excluded_comporto_days."
           }
+        },
+        "continuous_extension_days": 120,
+        "continuous_extension_gap_months": 2,
+        "certified_extension_days": 120,
+        "extension_provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-tlc-2025-11-11",
+              "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+              "kind": "associazione",
+              "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+              "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+              "published_on": "2025-11-11"
+            },
+            "page": "96",
+            "section": "Art. 36(10)",
+            "quote": "pari a 120 giorni di calendario, al 50% della retribuzione."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
         }
       },
       "provenance": {
@@ -4046,6 +4071,281 @@
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-tlc-notice"
         }
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2026-01-01",
+            "valid_until": null,
+            "value": "0.01",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-tlc-2025-11-11",
+                  "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+                  "kind": "cnel",
+                  "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+                  "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                  "published_on": "2025-11-11"
+                },
+                "page": "22",
+                "section": "Art. 13(2, 4)",
+                "quote": "è stabilito nella misura dell’1% da calcolare sul minimo tabellare ed ex indennità di contingenza"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Use the four printed minima (table b, p. 154), each less its EUR 10.33 EDR. Exclude both the bundled and separate sector elements and the function allowance. Withhold on 13 payments and skip a run without pay, without recovery."
+            }
+          }
+        ]
+      },
+      "requires_pay": true,
+      "payments": 13,
+      "level_bases": {
+        "D1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "2477.60"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "2546.27"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "2614.94"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "2749.54"
+            }
+          ]
+        },
+        "C4": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "2477.60"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "2546.27"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "2614.94"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "2749.54"
+            }
+          ]
+        },
+        "C3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "2258.17"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "2319.24"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "2380.31"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "2500.01"
+            }
+          ]
+        },
+        "C2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "2004.41"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "2056.74"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "2109.07"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "2211.63"
+            }
+          ]
+        },
+        "C1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "1938.40"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "1988.40"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "2038.40"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "2136.40"
+            }
+          ]
+        },
+        "B2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "1795.56"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "1840.64"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "1885.72"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "1974.07"
+            }
+          ]
+        },
+        "B1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "1660.17"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "1700.53"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "1740.89"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "1820.00"
+            }
+          ]
+        },
+        "A2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "1521.52"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "1557.06"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "1592.60"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "1662.26"
+            }
+          ]
+        },
+        "A1": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": "2026-12-01",
+              "value": "1365.07"
+            },
+            {
+              "valid_from": "2026-12-01",
+              "valid_until": "2027-07-01",
+              "value": "1395.19"
+            },
+            {
+              "valid_from": "2027-07-01",
+              "valid_until": "2028-12-01",
+              "value": "1425.31"
+            },
+            {
+              "valid_from": "2028-12-01",
+              "valid_until": null,
+              "value": "1484.35"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-tlc-2025-11-11",
+            "title": "CCNL 11 novembre 2025, testo coordinato 29 ottobre 2026",
+            "kind": "cnel",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "published_on": "2025-11-11"
+          },
+          "page": "154",
+          "section": "Tabella b",
+          "quote": "Tabella b) Riepilogo Retribuzione Contrattuale Parte Generale"
+        },
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Subtract the EUR 10.33 printed EDR from the row minimum including contingency; do not add ERS."
       }
     }
   }

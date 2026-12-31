@@ -1228,11 +1228,16 @@
         "section": "Art. 51"
       },
       "discriminant": "cemento_hospital_restart",
-      "rule": "ccnl/materiali-costruzione-lapidei-confapi:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use the Cemento wage grid and apply a cap shared by all restarts: six or eight full-pay months in the calendar year by seniority. While under cap EUR 50 rises to EUR 100 on a EUR 100 half-pay day."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.subsector_rules.cemento.sickness_rules.cumulation",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_confapi_cement_restart[first0-hired0-180]",
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_confapi_cement_restart[first0-hired1-240]",
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_confapi_cement_restart[first1-hired0-180]",
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_confapi_cement_restart[first1-hired1-240]"
+      ],
+      "remediation": "Apply the Cemento economic grid only when EmployerProfile.subsector is cemento, not to ordinary Lapidei workers. Restart pay on hospital day 30, after six calendar months well or 12 calendar months after full pay ended. The shared calendar-year cap is 180 or 240 days by seniority. The independent job-protection window does not restart. The underlying salary/other institutes remain Lapidei unless separately supplied; the Cemento wage grid is not bundled."
     },
     {
       "id": "sickness_comporto_14_of_30",

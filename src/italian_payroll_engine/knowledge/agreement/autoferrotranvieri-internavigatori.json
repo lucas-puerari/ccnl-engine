@@ -11638,7 +11638,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "9c65a44bcd8caba82af584cc3f73f95f338e7ead7646fdd97a2877a04c0d5dcc",
+    "source_hash": "4d9a4f56ec04b4a890f8ea3423921dbed21a298b2de485f49e5ec1259a83d4c4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -13060,6 +13060,693 @@
             "review_id": "2026-12-23-ai-autoferrotranvieri-internavigatori-work-injury-pay"
           }
         }
+      }
+    },
+    "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2024-12-11",
+            "valid_until": null,
+            "value": "0.007",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-tpl-2015",
+                  "title": "Ipotesi di accordo nazionale 28 novembre 2015",
+                  "kind": "cnel",
+                  "sha256": "db379d5488a7deff0f0647e9e599042c5ff049059f266ba8621c49e36e149f7a",
+                  "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl_tpl.pdf",
+                  "published_on": "2015-11-28"
+                },
+                "page": "14",
+                "section": "Art. 6(5)",
+                "quote": "L’importo minimo del contributo sindacale, applicato anche alla 13° e alla 14° mensilità, è pari allo 0,70% da\n      calcolare sulla somma delle seguenti voci retributive:"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "unverified"
+              },
+              "transformation": "Compute the floor on tabular salary plus contingency including the 1992 EDR, plus seniority, on 14 payments. Use columns A/C/E plus G of the March 2025 table, not the bundle that also pays TDR, canteen and function allowances; the distinct EDR 2024 is not the EDR in column G. A stated higher amount applies. Alternative company collection or annual alignment arrangements are outside this calculation. The caller supplies the effective delegation month after notice."
+            }
+          }
+        ]
+      },
+      "floor": true,
+      "seniority": true,
+      "payments": 14,
+      "level_bases": {
+        "100": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1208.63"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1242.92"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1300.06"
+            }
+          ]
+        },
+        "110": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1280.45"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1318.16"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1381.02"
+            }
+          ]
+        },
+        "116": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1321.53"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1361.30"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1427.59"
+            }
+          ]
+        },
+        "121": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1355.73"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1397.22"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1466.36"
+            }
+          ]
+        },
+        "123": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1372.07"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1414.24"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1484.53"
+            }
+          ]
+        },
+        "129": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1413.11"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1457.34"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1531.05"
+            }
+          ]
+        },
+        "130": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1419.98"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1464.55"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1538.84"
+            }
+          ]
+        },
+        "135": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1454.18"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1500.47"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1577.61"
+            }
+          ]
+        },
+        "138": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1478.12"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1525.43"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1604.29"
+            }
+          ]
+        },
+        "139": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1484.96"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1532.62"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1612.05"
+            }
+          ]
+        },
+        "140": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1491.80"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1539.80"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1619.80"
+            }
+          ]
+        },
+        "143": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1512.32"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1561.35"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1643.06"
+            }
+          ]
+        },
+        "145": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1526.03"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1575.74"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1658.60"
+            }
+          ]
+        },
+        "151": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1567.10"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1618.87"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1705.16"
+            }
+          ]
+        },
+        "153": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1580.78"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1633.24"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1720.67"
+            }
+          ]
+        },
+        "154": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1587.62"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1640.42"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1728.42"
+            }
+          ]
+        },
+        "155": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1594.46"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1647.60"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1736.17"
+            }
+          ]
+        },
+        "158": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1618.03"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1672.20"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1762.49"
+            }
+          ]
+        },
+        "160": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1631.71"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1686.57"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1778.00"
+            }
+          ]
+        },
+        "165": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1665.94"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1722.51"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1816.80"
+            }
+          ]
+        },
+        "170": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1703.16"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1761.45"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1858.59"
+            }
+          ]
+        },
+        "175": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1737.39"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1797.39"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1897.39"
+            }
+          ]
+        },
+        "178": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1757.91"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1818.94"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1920.65"
+            }
+          ]
+        },
+        "180": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1771.62"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1833.33"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1936.19"
+            }
+          ]
+        },
+        "183": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1793.03"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1855.77"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1960.34"
+            }
+          ]
+        },
+        "188": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1827.27"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1891.73"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "1999.16"
+            }
+          ]
+        },
+        "190": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1842.83"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1907.97"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "2016.54"
+            }
+          ]
+        },
+        "193": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1863.38"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1929.55"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "2039.84"
+            }
+          ]
+        },
+        "202": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1928.97"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "1998.23"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "2113.66"
+            }
+          ]
+        },
+        "205": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1949.49"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "2019.78"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "2136.92"
+            }
+          ]
+        },
+        "210": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "1983.72"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "2055.72"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "2175.72"
+            }
+          ]
+        },
+        "230": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "2124.63"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "2203.49"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "2334.92"
+            }
+          ]
+        },
+        "250": {
+          "periods": [
+            {
+              "valid_from": "2024-12-11",
+              "valid_until": "2025-03-01",
+              "value": "2265.91"
+            },
+            {
+              "valid_from": "2025-03-01",
+              "valid_until": "2026-08-01",
+              "value": "2351.62"
+            },
+            {
+              "valid_from": "2026-08-01",
+              "valid_until": null,
+              "value": "2494.48"
+            }
+          ]
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "tpl-march-2025-table",
+            "title": "Tabelle retributive 20 marzo 2025",
+            "kind": "cnel",
+            "sha256": "eb9da8754a054188c81000196da7c1e1d513fc35f5817cd9bc9751032577078a",
+            "url": "https://www.agens.it/wp-content/uploads/2025/03/Inf.-003_25-All.-4.pdf",
+            "published_on": "2025-03-20"
+          },
+          "page": "1",
+          "section": "Tabella n. 1",
+          "quote": "+ EDR (A.I. 31"
+        },
+        "extraction": {
+          "method": "manual",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Add the published tabular salary columns A, C or E and the contingency with 1992 EDR column G for each classification."
       }
     }
   },

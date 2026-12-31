@@ -49,7 +49,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2026-08-06 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-06-01 |
 
 ## Storia dei controlli
@@ -69,6 +69,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -139,6 +140,11 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** Art. 47, Infortuni sul lavoro e malattie professionali; art. 48, Trattamento economico, PDF pp. 170-171, 173-175, on the page images: the pay of a work injury.
 
     - Art. 47 brings the pay of a work injury to the whole net pay and has the firm advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Art. 34: for the contract institutes the hour is the month divided by 173. The text states no separate rule for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

@@ -1376,11 +1376,14 @@
         "section": "pp. 44"
       },
       "discriminant": "one_percent_minimum_ipo",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.union_dues",
       "calculation": "src/italian_payroll_engine: union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Read named table allowances at the same prior December date as the table minimum. Current allowance handling reads July IPO of EUR 62.86 instead of December EUR 60.13, which overwithholds EUR 0.03 for D2. Until then use the exact delegated amount."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_ceramica_union_dues_text.py::test_dues_use_prior_december_on_regular_pay[regular-19.35]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_ceramica_union_dues_text.py::test_dues_use_prior_december_on_regular_pay[thirteenth-0]"
+      ],
+      "remediation": "Independent review of the prior December minimum and IPO base is pending."
     },
     {
       "id": "worker_category_apprentice_duration_levels",

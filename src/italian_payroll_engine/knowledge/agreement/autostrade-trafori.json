@@ -6371,10 +6371,68 @@
                 "effective_from": "2026-06-26"
               },
               "transformation": "Read in u3/ocr2026/p17.txt through p20.txt. The ordinary gross target starts without a waiting deduction after probation and is reduced by the competent insurer. For reported qualifying conditions under DM 278/2000 the full rate covers the entire 365 or 426 day entitlement: compared with the ordinary reduced tier, EUR 25 more per EUR 100 gross day before offsets. With completed months the month-120 bucket takes the more favourable tier: EUR 25 more on ordinary days 184 to 213 per EUR 100 gross day. The current 547-day counter is rolling per paid day, not anchored to onset of each episode. Separate fixed-term accrual of 7 full and 7 reduced days per rounded month, programmed part-time days, and requested 122 or 182 unpaid days are not represented."
+            },
+            "hospital_daily_allowance": {
+              "amount": "2.58",
+              "role": "canteen_replacement",
+              "stay_day": 6,
+              "ordinary_day": 31,
+              "continuation_share": "0.80",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "autostrade-2023-07-18",
+                    "title": "CCNL di filiera Autostrade 18 luglio 2023",
+                    "kind": "associazione",
+                    "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                    "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5",
+                    "published_on": "2023-07-18"
+                  },
+                  "page": "173",
+                  "section": "Art. 82(23, 30–32)",
+                  "quote": "dal sesto giorno di ricovero"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-31T00:00:00Z",
+                  "verification_status": "unverified"
+                },
+                "transformation": "Post the EUR 2.58 meal replacement separately for eligible daily-paid allowance recipients, declared by the canteen_replacement role, for absence workdays from hospital day six at full rate, then at 80% after discharge or for an ordinary illness from day 31. Other Art. 82 allowances require their distinct site or duty rates; hourly part-time eligibility, schedules beyond the declared week and travel overlaps require separate facts and are not presumed."
+              }
             }
           }
         }
-      ]
+      ],
+      "hospital_daily_allowance": {
+        "amount": "2.58",
+        "role": "canteen_replacement",
+        "stay_day": 6,
+        "ordinary_day": 31,
+        "continuation_share": "0.80",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "autostrade-2023-07-18",
+              "title": "CCNL di filiera Autostrade 18 luglio 2023",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5",
+              "published_on": "2023-07-18"
+            },
+            "page": "173",
+            "section": "Art. 82(23, 30–32)",
+            "quote": "dal sesto giorno di ricovero"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Post the EUR 2.58 meal replacement separately for eligible daily-paid allowance recipients, declared by the canteen_replacement role, for absence workdays from hospital day six at full rate, then at 80% after discharge or for an ordinary illness from day 31. Other Art. 82 allowances require their distinct site or duty rates; hourly part-time eligibility, schedules beyond the declared week and travel overlaps require separate facts and are not presumed."
+        }
+      }
     },
     "sunday_holidays": {
       "holidays": [

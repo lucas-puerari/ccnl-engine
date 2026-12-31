@@ -482,6 +482,27 @@
         "findings": [
           "The conflict between the clause and art. 2121 c.c. was left open. It is decided (the ratei stay, maintainer decision of 2026-12-23) and the reading not taken is in the provenance with its amount. No amount changes: the run paid the ratei already."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+          }
+        ],
+        "findings": [
+          "Art. 68 point 6: the day is the month divided by 26, on the elements of point 1.1 and letter d of point 1.2."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4153,7 +4174,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "cd026879336bf429a40065dbb6c8ad29317ddae1a0cd281ad55246e6d070e25c",
+    "source_hash": "69beb3afb89c6ffce44a52fe6c7b296355d941650a6c337a5addd4830456430b",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4723,7 +4744,41 @@
           "effective_from": "2025-05-22"
         },
         "note": "Art. 68 limits the base to point 1.1 and point 1.2(d). A general unpaid-day posting clause was not located. Any use for a deduction must exclude other remuneration."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 26,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "orsa-2025",
+                "title": "CCNL Mobilità/Area AF del 22 maggio 2025",
+                "kind": "associazione",
+                "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+                "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
+              },
+              "section": "Art. 68(6) (PDF page)",
+              "page": "117",
+              "quote": "La retribuzione giornaliera e oraria si ottiene dividendo rispettivamente per 26 e per 160 la retribuzione mensile determinata dagli elementi retributivi di cui al punto 1.1, ed alla lettera d) del punto 1.2 del presente articolo."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Contractual minimum, seniority, pensionable personal allowances and professional salary only."
+          },
+          "base_excluded": [
+            "IND_FUN"
+          ]
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "30",

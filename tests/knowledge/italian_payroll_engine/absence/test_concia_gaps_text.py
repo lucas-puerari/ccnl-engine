@@ -57,13 +57,14 @@ def test_piecework_settling() -> None:
     assert paid(result, "_piecework_minimum") == Decimal("13.60")
 
 
-def test_delegated_dues() -> None:
-    """Caller supplies (2001.99 + 120.59) x 1% = EUR 21.23 from December 2025."""
+@pytest.mark.parametrize("agreed", [None, Decimal("21.23")], ids=["table", "override"])
+def test_delegated_dues(agreed: Decimal | None) -> None:
+    """December 2025: (2001.99 + 120.59) x 1% = EUR 21.23, excluding EDR."""
     employment = Employment(
         ccnl_id=_AGREEMENT, level_code="D1", contract_type=Permanent()
     )
     delegated = replace(
-        employment, union_dues_from=date(2026, 1, 1), union_dues_amount=Decimal("21.23")
+        employment, union_dues_from=date(2026, 1, 1), union_dues_amount=agreed
     )
     plain = regular_period(employment=employment, month=3)
     dues = regular_period(employment=delegated, month=3)

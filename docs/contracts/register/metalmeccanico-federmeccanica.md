@@ -51,7 +51,7 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-11-22 |
-| **Ultimo controllo** | 2026-12-26 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-06-01 |
 
 ## Storia dei controlli
@@ -130,6 +130,7 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | gpt-6-sol (ai) | flagged |
 | 2026-12-26 | gpt-6-sol (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-10: claude-opus-5-5"
     **Ambito:** Whole file. The values checked were not recorded; no value was marked verified.
@@ -577,6 +578,11 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
     - Note 7: the Ministry prints 29.36% whole; the parts of the INPS rate (23.81% and the 4.65, 5.25 and 5.55%) are on no page the second model had.
     - Note 12 said that the file has no amounts of the trasferta: it has them from June 2021. The rates of the on-call duty from June 2022 to May 2025, missing in the file, are printed in the minutes of 2022, 2023 and 2024.
     - Note 26: the quarter as the window of the piecework average in a sickness and the TFR past the comporto are readings, open; the second model finds them possible and not settled by the words.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Section IV title IV art. 3: for the contract institutes the hour is the month divided by 173. The text states no separate rule for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

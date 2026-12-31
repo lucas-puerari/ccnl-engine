@@ -129,6 +129,8 @@ In un episodio di malattia, `serious_illness_kind` registra una condizione docum
 
 ::: italian_payroll_engine.events.TravelAllowanceEvent
 
+::: italian_payroll_engine.events.WageSupportEvent
+
 ::: italian_payroll_engine.events.WeatherStopDay
 
 ::: italian_payroll_engine.events.WeatherStopEvent

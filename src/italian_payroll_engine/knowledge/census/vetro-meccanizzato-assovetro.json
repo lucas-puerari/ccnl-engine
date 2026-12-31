@@ -1004,11 +1004,13 @@
         "section": "Art. 52 B"
       },
       "discriminant": "hospital_comporto",
-      "rule": "ccnl/vetro-meccanizzato-assovetro:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Extend HospitalComportoRule with one qualifying suspension per 36 months, at least 20 hospital days and an endpoint at 60 days from onset. Distinguish the eligible therapy suspension of up to 360 days from ordinary hospital days."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.sickness_rules.cumulation.hospital_comporto",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_glass_suspension"
+      ],
+      "remediation": "Only the first qualifying sickness event in 36 months suspends job protection. Count hospital days of stays of at least 20 days and through day 60 from onset, merging contiguous stay certificates. Through day 360 from onset also leave out qualified certified therapy dates as stated in excluded_comporto_days. No second suspension within the same window and no restart of the economic bands."
     },
     {
       "id": "sickness_impiegati_speciali",

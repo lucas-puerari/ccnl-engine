@@ -248,6 +248,8 @@ def post_run(
     worker_debt: Decimal = Decimal(0),
     board: Decimal = Decimal(0),
     fine: Decimal = Decimal(0),
+    *,
+    inps_base: Decimal = Decimal(0),
 ) -> RunPostings:
     """Cap the withholding to the pay left and post the base lines of the run.
 
@@ -300,7 +302,10 @@ def post_run(
         ),
     )
     union_items, union_entries, union_issues, union_decisions = post_union_dues(
-        ctx, pay_items, all_entries + personal.entries + taken_entries
+        ctx,
+        pay_items,
+        all_entries + personal.entries + taken_entries,
+        inps_base=inps_base,
     )
     personal = replace(
         personal,

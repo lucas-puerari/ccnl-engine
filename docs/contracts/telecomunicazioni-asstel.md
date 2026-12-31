@@ -154,13 +154,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti per studio | Art. 33 | non ancora calcolata |
     | Permessi retribuiti per studio (2 clausole) | Art. 34 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per cure degli invalidi | Art. 39 | non ancora calcolata |
     | Infortunio sul lavoro | Art. 37 | calcolata |
-    | Malattia (3 clausole) | Art. 36 | calcolata, lettura da confermare |
-    | Malattia (4 clausole) | Art. 36 | non ancora calcolata |
+    | Malattia (5 clausole) | Art. 36 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 36 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -201,13 +201,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo di solidarietà (5 clausole) | Allegato 6 | non ancora calcolata |
     | Fondo sanitario (4 clausole) | Art. 55 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 5 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Permessi sindacali retribuiti | Art. 10 comma 2 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 9 comma 2 | non ancora calcolata |
     | Trattenuta disciplinare (2 clausole) | Art. 46 | non ancora calcolata |
-    | Trattenute sindacali | Art. 13 comma 2 | non ancora calcolata |
+    | Trattenute sindacali | Art. 13 comma 2 | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 12 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |

@@ -731,7 +731,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://trasparenza.lavoro.gov.it/archiviofile/minlavoro/2025_10_28_CCNL_A_FC_2022-2024_Pubblicazione-1%20vigente.pdf",
-    "source_hash": "e284309ac5b94bd89a6b19ca3351d8dcba320c358c5d5e3e05349b3a6275c03b",
+    "source_hash": "ac2a603a1f15ca83b5d1a21110ffe584b2410e4703344c643e6b3101ad0935e1",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -903,8 +903,15 @@
           "section": "Art. 29 c. 4 (retribuzione giornaliera)",
           "quote": "4. La retribuzione giornaliera si ottiene dividendo la corrispondente retribuzione mensile per 30."
         },
-        "transformation": "The CCNL of the Area Funzioni Centrali (2016-2018, 2019-2021 and 2022-2024) states no daily pay and no deduction for a day without pay. The day takes the 1/30 the comparto of the same administrations states (CCNL Comparto Funzioni Centrali art. 29 c. 4, quoted). For the managers a ministry pays, art. 364 R.D. 827/1924 counts the months of the fixed payments of the State \"tutti di trenta giorni\"."
-      }
+        "transformation": "The CCNL of the Area Funzioni Centrali (2016-2018, 2019-2021 and 2022-2024) states no daily pay and no deduction for a day without pay. The day takes the 1/30 the comparto of the same administrations states (CCNL Comparto Funzioni Centrali art. 29 c. 4, quoted). For the managers a ministry pays, art. 364 R.D. 827/1924 counts the months of the fixed payments of the State \"tutti di trenta giorni\". Declared reading by analogy. A weekend day is charged only when the stated absence covers it.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T08:57:23+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "declared_reading": true
     },
     "leave_rules": {
       "default_annual_days": "28",

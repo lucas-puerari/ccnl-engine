@@ -50,7 +50,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 1. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2026-04-09 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-07-01 |
 
 ## Storia dei controlli
@@ -76,6 +76,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 1. Vedi le [note di questo co
 | 2026-12-22 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-22 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-09-17: maintainer"
     **Ambito:** Whole file. The values checked were not recorded.
@@ -188,6 +189,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 1. Vedi le [note di questo co
 
     - The overtime on the Sunday of who rests on another day was paid as festive overtime, 65%. Art. 19 counts as festive the Sunday 'senza riposo compensativo' only: out of the shifts the rate of a weekday, 18%, 22% and 30%, at night 50%; in the shifts 38%, at night 58%, the higher premium absorbing the lower.
     - The ordinary hours of that Sunday had no rate and stopped the run: 10%, and 38% in shifts.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Art. 28: divisor 173; art. 29: for group 3 the hours not worked are withheld at one hundred and seventy-third; the unpaid short leave is one twenty-fifth a day. For the other groups charging the hours is our reading.
 
 ## Minimi con descrizione
 

@@ -2231,11 +2231,13 @@
         "section": "Art. 6 comma 5"
       },
       "discriminant": "delegated",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement opt-in union deduction of 0.70% of tabellare, contingenza + EDR and seniority on 14 months; collect test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_transport_dues"
+      ],
+      "remediation": "Compute the floor on tabular salary plus contingency including the 1992 EDR, plus seniority, on 14 payments. Use columns A/C/E plus G of the March 2025 table, not the bundle that also pays TDR, canteen and function allowances; the distinct EDR 2024 is not the EDR in column G. A stated higher amount applies. Alternative company collection or annual alignment arrangements are outside this calculation. The caller supplies the effective delegation month after notice."
     },
     {
       "id": "union_leave_anav",
