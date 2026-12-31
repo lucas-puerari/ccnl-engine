@@ -30,7 +30,7 @@ def _exam(day: date, before: int) -> StudyPermitEvent:
 def test_day_counter_must_not_be_supplied_in_hours() -> None:
     """The input distinguishes hours of attendance from previous permit days."""
     with pytest.raises(InvalidInputError, match="days_taken_before"):
-        StudyPermitEvent(_DAY, _KIND, Decimal(6))
+        StudyPermitEvent(_DAY, _KIND, Decimal(6), days_taken_before=-1)
     with pytest.raises(InvalidInputError, match="days, not hours"):
         StudyPermitEvent(_DAY, _KIND, Decimal(6), Decimal(1), days_taken_before=0)
     with pytest.raises(InvalidInputError, match="only to exam and selection"):
@@ -75,6 +75,10 @@ def test_annual_grant_is_checked_before_monthly_pay(
     assert decision.inputs["days_granted"] == cap
     assert decision.amount == 0
     assert not result.items
+    missing = day_permit(StudyPermitEvent(_DAY, _KIND, Decimal(6)), allowance, context)
+    (issue,) = missing.issues
+    assert issue.blocks
+    assert issue.fact == "days_taken_before"
     with pytest.raises(InvalidInputError, match="exceeds the paid grant"):
         day_permit(_exam(_DAY, cap), allowance, context)
     with pytest.raises(InvalidInputError, match="no annual day grant"):

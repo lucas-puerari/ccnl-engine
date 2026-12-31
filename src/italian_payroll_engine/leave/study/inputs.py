@@ -72,7 +72,13 @@ class StudyPermitEvent:
         )
         field = f"{_OWNER}.days_taken_before"
         if kind is StudyPermitKind.EXAM_SELECTION:
-            require_int(self.days_taken_before, field, feature=_FEATURE, minimum=0)
+            require_int(
+                self.days_taken_before,
+                field,
+                feature=_FEATURE,
+                minimum=0,
+                optional=True,
+            )
             if self.hours_taken_before:
                 msg = "State prior exam permits in days, not hours"
                 raise InvalidInputError(

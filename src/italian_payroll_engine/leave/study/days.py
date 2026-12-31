@@ -7,12 +7,13 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
+    CalculationIssue,
     CalculationStatus,
+    IssueCause,
 )
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.leave.handlers import LEAVE, PAID_IN_MONTHLY_PAY
-from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
@@ -26,7 +27,8 @@ def day_permit(
     """Check one certified paid day against its annual grant.
 
     Returns:
-        The leave decision; approved time is already in ordinary monthly pay.
+        The leave decision or a missing-use blocker; approved time is already
+        in ordinary monthly pay.
 
     Raises:
         InvalidInputError: When the annual grant is exhausted or not a day bank.
@@ -36,7 +38,20 @@ def day_permit(
         msg = "The agreement has no annual day grant for this permit"
         raise InvalidInputError(msg, field="StudyPermitEvent.kind", feature=LEAVE)
     grant = Decimal(cap)
-    before = present(event.days_taken_before)
+    before = event.days_taken_before
+    if before is None:
+        return EventEffect(
+            issues=[
+                CalculationIssue(
+                    code="exam_day_use_unknown",
+                    message="State prior paid exam days in the same calendar year",
+                    status=CalculationStatus.INCOMPLETE,
+                    capability=LEAVE,
+                    cause=IssueCause.CONDITION,
+                    fact="days_taken_before",
+                )
+            ]
+        )
     divisor = allowance.four_day_week_divisor
     if ctx.hourly.full_time_week_days == 4 and divisor is not None:
         grant = (grant * 4 / divisor).to_integral_value(rounding=ROUND_CEILING)

@@ -18,6 +18,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 from italian_payroll_engine.leave.handlers import LEAVE, PAID_IN_MONTHLY_PAY
 from italian_payroll_engine.leave.study.days import day_permit
+from italian_payroll_engine.leave.study.models import StudyPermitKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.leave.study.inputs import StudyPermitEvent
@@ -69,7 +70,7 @@ def _handle_study_permit(event: StudyPermitEvent, ctx: _EventHandlerCtx) -> Even
             than the CCNL grants the worker.
     """
     allowance = _allowance(event, ctx)
-    if event.days_taken_before is not None:
+    if event.kind is StudyPermitKind.EXAM_SELECTION:
         return day_permit(event, allowance, ctx)
     ratio = None if ctx.leave is None else ctx.leave.part_time_ratio
     granted = allowance.hours_for(ratio)
