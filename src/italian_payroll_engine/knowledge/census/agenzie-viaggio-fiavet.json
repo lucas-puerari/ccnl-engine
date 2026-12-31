@@ -849,11 +849,13 @@
         "section": "Articolo 8 rinnovo 2024"
       },
       "discriminant": "anti_violence_assembly_1",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one additional paid annual assembly hour; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[anti-violence]"
+      ],
+      "remediation": "Pay the approved additional anti-violence assembly hour, separate from the ordinary ten-hour pool."
     },
     {
       "id": "paid_permits_bereavement_5_plus_3",
@@ -882,11 +884,13 @@
         "section": "Articolo 189"
       },
       "discriminant": "dismissal_job_search",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement two daily search hours during dismissal notice; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[job-search]"
+      ],
+      "remediation": "Pay two approved job-search hours per day during worked dismissal notice. Read the unqualified permit as paid: EUR 19.08 more per day at March level 4."
     },
     {
       "id": "paid_permits_marriage_15_days",
@@ -931,11 +935,13 @@
         "section": "Allegato RSU, art. 7 bis"
       },
       "discriminant": "rsu",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement paid leave for union delegates under workforce-specific quotas; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[rsu]"
+      ],
+      "remediation": "Pay approved RSU mandate hours; art. 45 grants one annual hour per employee up to 200, otherwise eight hours per month. Caller confirms eligible delegate."
     },
     {
       "id": "paid_permits_safety_representative_functions",
@@ -946,11 +952,13 @@
         "section": "Allegato sicurezza punto 9"
       },
       "discriminant": "safety_representative_functions",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement count eligible safety representative functions as paid time; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[functions]"
+      ],
+      "remediation": "Pay eligible representative duties as work time after notice and recording; the statutory duties listed in points 4 bis and 6 bis do not use their quotas."
     },
     {
       "id": "paid_permits_safety_representative_over_15",
@@ -961,11 +969,13 @@
         "section": "Allegato sicurezza punto 4 bis"
       },
       "discriminant": "safety_representative_over_15",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 30 or 40 hours according to workforce, seasonally prorated; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[over-15]"
+      ],
+      "remediation": "Pay approved RLS hours: annual 30 (16-30 staff) or 40 (over 30); prorate seasonal opening with floors of nine and twelve hours."
     },
     {
       "id": "paid_permits_safety_representative_up_to_15",
@@ -976,11 +986,13 @@
         "section": "Allegato sicurezza punto 6 bis"
       },
       "discriminant": "safety_representative_up_to_15",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 12, 16 or 24 hours according to workforce, seasonally prorated; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[up-to-15]"
+      ],
+      "remediation": "Pay approved RLS hours: annual 12/16/24 for 1-5/6-10/11-15 staff; prorate seasonal opening with respective floors of four, five and seven hours."
     },
     {
       "id": "paid_permits_study_150_hours",
@@ -1008,11 +1020,13 @@
         "section": "Articolo 49 comma 3"
       },
       "discriminant": "union_assembly",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pay up to ten assembly hours annually; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[union-assembly]"
+      ],
+      "remediation": "Preserve hourly pay for approved assembly time: ten hours annually, at most three per meeting in units over 15."
     },
     {
       "id": "paid_permits_union_representative",
@@ -1023,11 +1037,14 @@
         "section": "Articoli 45-46"
       },
       "discriminant": "union_representative",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement track paid union representative leave by role and workforce size; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[union-committee]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[rsa]"
+      ],
+      "remediation": "Pay approved union committee leave up to 70 hours per year regardless of agency size; the RSU allowance is cumulative."
     },
     {
       "id": "paid_permits_unused_and_prorated",
@@ -1073,11 +1090,13 @@
         "section": "Allegato sicurezza punto 10"
       },
       "discriminant": "safety_representative_32",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_training",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 32 additional paid training hours for safety delegates; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_representative_permits_text.py::test_approved_hours_keep_ordinary_pay[training]"
+      ],
+      "remediation": "Keep pay for the separate 32-hour safety representative course; these are not hours from the mandate allowance."
     },
     {
       "id": "part_time_elastic_annual_allowance",

@@ -5297,7 +5297,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "f9f63b680423fb5f0a520154b03f9f6a55f71c1434f067678eae2e8f686d8d80",
+    "source_hash": "99d7665a130ce62c459cb595e85f459e51a0950192775c02375da1232aab0a0e",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -5956,6 +5956,356 @@
               "verified_by": "claude-opus-5-6",
               "verified_at": "2026-12-31T03:32:01Z",
               "review_id": "2026-12-31-ai-fiavet-hours-and-absences-reading"
+            }
+          }
+        },
+        {
+          "reason": "anti_violence_assembly",
+          "shares": [
+            {
+              "valid_from": "2024-07-26",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_anti_violence_assembly"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+                "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a",
+                "document_id": "fiavet-2024-07-26",
+                "title": "Ipotesi di accordo firmata 26 luglio 2024, deposito CNEL",
+                "kind": "cnel"
+              },
+              "page": "10",
+              "section": "Art. 8",
+              "quote": "Si prevede un'ora di assemblea retribuita annua sul tema della violenza e molestie, aggiuntiva al monte orario previsto"
+            },
+            "transformation": "Pay the approved additional anti-violence assembly hour, separate from the ordinary ten-hour pool. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2024-07-26"
+            }
+          }
+        },
+        {
+          "reason": "union_assembly",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_union_assembly"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "25",
+              "section": "Art. 49 c. 3",
+              "quote": "I lavoratori hanno anche diritto a partecipare alle assemblee durante l'orario di lavoro fino a dieci ore all'anno normalmente retribuite."
+            },
+            "transformation": "Preserve hourly pay for approved assembly time: ten hours annually, at most three per meeting in units over 15. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "dismissal_job_search",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_dismissal_job_search"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "73",
+              "section": "Art. 189 c. 2",
+              "quote": "un permesso straordinario di due ore giornaliere per le pratiche relative alla ricerca di altra occupazione"
+            },
+            "transformation": "Pay two approved job-search hours per day during worked dismissal notice. Read the unqualified permit as paid: EUR 19.08 more per day at March level 4. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "union_rsu",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_union_rsu"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "95",
+              "section": "RSU annex art. 7 bis",
+              "quote": "i componenti delle R.S.U. hanno diritto, per l'espletamento del loro mandato, a permessi retribuiti"
+            },
+            "transformation": "Pay approved RSU mandate hours; art. 45 grants one annual hour per employee up to 200, otherwise eight hours per month. Caller confirms eligible delegate. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "union_committee",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_union_committee"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "24",
+              "section": "Art. 45 c. 2",
+              "quote": "Per le imprese di viaggi e turismo i permessi o congedi retribuiti vanno concessi, indipendentemente dal numero dei dipendenti occupati nell'azienda, nella misura massima di settanta ore per anno."
+            },
+            "transformation": "Pay approved union committee leave up to 70 hours per year regardless of agency size; the RSU allowance is cumulative. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "union_rsa",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_union_rsa"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "25",
+              "section": "Art. 46 cc. 1, 4",
+              "quote": "i permessi saranno di un'ora all'anno per ciascun dipendente"
+            },
+            "transformation": "Pay approved RSA hours where no RSU exists: one annual hour per employee up to 200, otherwise eight hours monthly for eligible delegates. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative_functions",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_safety_representative_functions"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "107",
+              "section": "Safety annex point 9",
+              "quote": "Tempo di lavoro retribuito per i componenti della rappresentanza dei lavoratori per la sicurezza"
+            },
+            "transformation": "Pay eligible representative duties as work time after notice and recording; the statutory duties listed in points 4 bis and 6 bis do not use their quotas. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative_over_15",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_safety_representative_over_15"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "104",
+              "section": "Safety annex point 4 bis",
+              "quote": "- 30 ore annue nelle aziende o unità produttive da 16 a 30 dipendenti;"
+            },
+            "transformation": "Pay approved RLS hours: annual 30 (16-30 staff) or 40 (over 30); prorate seasonal opening with floors of nine and twelve hours. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative_up_to_15",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_safety_representative_up_to_15"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "105-106",
+              "section": "Safety annex point 6 bis",
+              "quote": "- 12 ore annue in aziende fino a 5 dipendenti;"
+            },
+            "transformation": "Pay approved RLS hours: annual 12/16/24 for 1-5/6-10/11-15 staff; prorate seasonal opening with respective floors of four, five and seven hours. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "safety_representative_training",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "roles": [
+            "approved_safety_representative_training"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "108",
+              "section": "Safety annex point 10",
+              "quote": "la formazione non può comportare oneri economici a carico del rappresentante della sicurezza e si svolge mediante permessi retribuiti aggiuntivi"
+            },
+            "transformation": "Keep pay for the separate 32-hour safety representative course; these are not hours from the mandate allowance. The caller supplies only approved hours within the allowance; headcount and quota eligibility are not inferred.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:51:48",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
             }
           }
         }
