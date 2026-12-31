@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.absence.inputs import DISCIPLINARY_SUSPENSION
 from italian_payroll_engine.events import AbsenceEvent, LeaveBucket
 from italian_payroll_engine.inputs import (
     IndividualElement,
@@ -50,6 +51,43 @@ def test_legacy_allowance_and_absorption() -> None:
     assert gross_before_public_tfr(basic) == Decimal("2303.38")
     medium = _run(roles=frozenset({"legacy_coordination", "incarico_medio"}))
     assert gross_before_public_tfr(medium) == Decimal("2405.04")
+
+
+def test_paid_precautionary_days_are_credited_once_to_the_sanction() -> None:
+    """Art. 67 cc. 1-3 p. 80: five pending days keep EUR 2,298.21.
+
+    A final three-day sanction credits the three days already served. The
+    other two remain paid: 2,298.21 - 3 x 2,298.21/26 = EUR 2,033.03.
+    """
+    reason = "paid_precautionary_suspension"
+    first, last = date(2026, 3, 2), date(2026, 3, 6)
+    pending = sanita_run(
+        3,
+        AbsenceEvent(first, Decimal(36), end_date=last, working_days=5, reason=reason),
+    )
+    final = sanita_run(
+        3,
+        AbsenceEvent(
+            first,
+            Decimal("21.6"),
+            end_date=date(2026, 3, 4),
+            working_days=3,
+            reason=DISCIPLINARY_SUSPENSION,
+            no_pay_due=True,
+        ),
+        AbsenceEvent(
+            date(2026, 3, 5),
+            Decimal("14.4"),
+            end_date=last,
+            working_days=2,
+            reason=reason,
+        ),
+    )
+
+    assert pending.unpaid_absence_deduction == 0
+    assert gross_before_public_tfr(pending, paid=True) == Decimal("2298.21")
+    assert final.unpaid_absence_deduction == Decimal("265.18")
+    assert gross_before_public_tfr(final, paid=True) == Decimal("2033.03")
 
 
 def test_criminal_clearance_posts_declared_arrears() -> None:

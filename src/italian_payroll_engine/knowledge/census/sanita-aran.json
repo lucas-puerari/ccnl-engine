@@ -638,11 +638,13 @@
         "section": "Art. 67 cc. 1-3"
       },
       "discriminant": "paid_precautionary",
-      "rule": "ccnl/sanita-aran:disciplinary_suspension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules.reasons",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain pay during the inquiry and reconcile only the final unpaid sanction, crediting time already served."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_paid_precautionary_days_are_credited_once_to_the_sanction"
+      ],
+      "remediation": "PDF p. 80: pay pending days up to 30. Reclassify only the sanctioned dates once; reconcile previously paid credited days in their original periods."
     },
     {
       "id": "disciplinary_suspension_ten_days_unpaid",
