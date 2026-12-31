@@ -17,7 +17,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.una_tantum.decisions import CAPABILITY
 from italian_payroll_engine.compensation.una_tantum.policies import (
     due_installments,
     exit_cause_missing,
@@ -30,6 +29,7 @@ from italian_payroll_engine.compensation.una_tantum.rules import (
     subsector_missing,
     una_tantum_events,
 )
+from italian_payroll_engine.compensation.una_tantum.services import CAPABILITY
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,

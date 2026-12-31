@@ -32,11 +32,11 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.apprenticeship.rules import apprentice_pay_level
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.una_tantum.decisions import _status
 from italian_payroll_engine.compensation.una_tantum.rules import (
     reductions_missing,
     una_tantum_events,
 )
+from italian_payroll_engine.compensation.una_tantum.services import _status
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.apprentice.inputs import ApprenticeshipProgramme
 from italian_payroll_engine.errors import InvalidInputError

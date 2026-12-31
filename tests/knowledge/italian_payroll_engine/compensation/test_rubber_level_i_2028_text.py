@@ -13,7 +13,9 @@ import pytest
 from italian_payroll_engine import Employment
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.entry.role.rules import with_role_transitions
-from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.compensation.entry.transition.rules import (
+    transitioned_level,
+)
 from italian_payroll_engine.inputs import (
     NoPensionFund,
     Permanent,

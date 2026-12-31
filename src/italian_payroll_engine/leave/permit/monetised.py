@@ -19,7 +19,10 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.element.indemnity import in_tfr, outside_tfr
+from italian_payroll_engine.compensation.element.indemnity.rules import (
+    in_tfr,
+    outside_tfr,
+)
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.extra_month.settlement.services import ExtraMonthSettlement
 from italian_payroll_engine.ledger.models import AccountKind

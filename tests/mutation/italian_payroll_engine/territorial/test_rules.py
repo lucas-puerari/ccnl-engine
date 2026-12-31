@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.hourly.base import eligible
+from italian_payroll_engine.compensation.hourly.base.rules import eligible
 from italian_payroll_engine.compensation.hourly.models import (
     HourlyPercentage,
     PercentageSettlement,

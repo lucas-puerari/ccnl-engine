@@ -25,7 +25,7 @@ from italian_payroll_engine import (
     PeriodResult,
 )
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.hourly.base import percentage_due
+from italian_payroll_engine.compensation.hourly.base.rules import percentage_due
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import MissingRequiredFactError
 from italian_payroll_engine.inputs import (

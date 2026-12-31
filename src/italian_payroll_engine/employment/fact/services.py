@@ -32,12 +32,14 @@ from italian_payroll_engine.compensation.entry.step.rules import (
     chain_entry,
     hired_within_wait,
 )
-from italian_payroll_engine.compensation.equalisation.issues import equalisation_issues
+from italian_payroll_engine.compensation.equalisation.validators import (
+    equalisation_issues,
+)
 from italian_payroll_engine.compensation.legacy_section.services import section_issues
-from italian_payroll_engine.compensation.option_element.issues import (
+from italian_payroll_engine.compensation.option_element.validators import (
     option_element_issues,
 )
-from italian_payroll_engine.compensation.presence.issues import presence_issues
+from italian_payroll_engine.compensation.presence.validators import presence_issues
 from italian_payroll_engine.compensation.provincial_pay.rules import (
     provincial_wage_issue,
 )
@@ -46,7 +48,7 @@ from italian_payroll_engine.compensation.seasonal.validators import (
     seasonal_business_issue,
     seasonal_rate_excluded_issue,
 )
-from italian_payroll_engine.compensation.sunday_holiday.issues import (
+from italian_payroll_engine.compensation.sunday_holiday.validators import (
     sunday_holiday_issues,
 )
 from italian_payroll_engine.compensation.task.validators import task_issues

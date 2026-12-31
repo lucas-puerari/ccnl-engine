@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from italian_payroll_engine.compensation.hourly.base import hourly_elements
+from italian_payroll_engine.compensation.hourly.base.rules import hourly_elements
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.sickness.day.rules import SickDayKind
 

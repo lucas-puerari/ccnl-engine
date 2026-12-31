@@ -10,7 +10,9 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.sunday_holiday.posting import SundayHoliday
+from italian_payroll_engine.compensation.sunday_holiday.posting.services import (
+    SundayHoliday,
+)
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.fact.shift import rules
 from italian_payroll_engine.employment.fact.shift.rules import (

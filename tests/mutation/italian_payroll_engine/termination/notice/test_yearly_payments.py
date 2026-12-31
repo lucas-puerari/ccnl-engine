@@ -21,7 +21,9 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.compensation.element.indemnity import extra_months_unpaid
+from italian_payroll_engine.compensation.element.indemnity.rules import (
+    extra_months_unpaid,
+)
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.employment.period.inputs import TerminationCause

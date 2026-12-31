@@ -1723,7 +1723,7 @@
       },
       "discriminant": "Employment.seniority and level_code",
       "rule": "parameters.seniority_increments.on_promotion",
-      "calculation": "compensation.entry.transition",
+      "calculation": "compensation.entry.transition.rules",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_metal_crafts_sixth_level_text.py::test_the_matured_scatti_take_the_amount_of_the_fifth[after]"
@@ -3617,7 +3617,7 @@
       },
       "discriminant": "Employment.level_code, category, level_started_on and employment_period",
       "rule": "levels[code=6].transition_category_months",
-      "calculation": "compensation.entry.transition",
+      "calculation": "compensation.entry.transition.rules",
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_metal_crafts_sixth_level_text.py::test_the_fifth_level_comes_by_the_months[impiegato-twelve-months]",

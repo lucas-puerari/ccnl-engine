@@ -845,8 +845,8 @@
       "calculation": "src/italian_payroll_engine: loyalty_premium",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[disciplinary]",
-        "tests/mutation/italian_payroll_engine/compensation/loyalty/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[dismissal]",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[disciplinary]",
+        "tests/mutation/italian_payroll_engine/compensation/loyalty/termination/test_aniem_dismissal.py::test_a_dismissal_pays_the_whole_months_since_the_award[dismissal]",
         "tests/mutation/italian_payroll_engine/compensation/loyalty/test_rules.py::test_actual_uninterrupted_service_controls_award_month[edilizia-pmi-confapi-aniem]"
       ],
       "remediation": "Recheck Art. 65."

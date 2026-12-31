@@ -576,7 +576,7 @@
         "section": "Art. 4"
       },
       "discriminant": "Reduced contractual hours divided by corresponding full-time hours; prorate eligible compensation.",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary; src/italian_payroll_engine/compensation/proration/hourly_rules.py",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/energia-petrolio-confindustria.json#levels[*].base_salary; src/italian_payroll_engine/compensation/proration/hourly/rules.py",
       "calculation": "part_time",
       "state": "unverified",
       "scenarios": [],

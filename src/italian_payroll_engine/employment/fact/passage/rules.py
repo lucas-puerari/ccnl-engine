@@ -12,7 +12,7 @@ import calendar
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.compensation.cohort.rules import hire_date
-from italian_payroll_engine.compensation.entry.service import months_later
+from italian_payroll_engine.compensation.entry.service.rules import months_later
 from italian_payroll_engine.decision.models import (
     CalculationIssue,
     CalculationStatus,

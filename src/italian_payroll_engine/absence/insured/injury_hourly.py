@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from italian_payroll_engine.compensation.hourly.base import hourly_elements
+from italian_payroll_engine.compensation.hourly.base.rules import hourly_elements
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:

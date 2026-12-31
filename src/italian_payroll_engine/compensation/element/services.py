@@ -12,7 +12,7 @@ from italian_payroll_engine.apprenticeship.completion import completed_contract
 from italian_payroll_engine.apprenticeship.dual.rules import dual_chain
 from italian_payroll_engine.apprenticeship.rules import _apprentice_chain
 from italian_payroll_engine.compensation.element.rules import _level_chain
-from italian_payroll_engine.compensation.element.seniority_helpers import (
+from italian_payroll_engine.compensation.element.seniority.rules import (
     _cohort_rules,
     _reprices_on_promotion,
     _seniority_count,
@@ -22,7 +22,7 @@ from italian_payroll_engine.compensation.element.supplement.rules import (
 )
 from italian_payroll_engine.compensation.element.types import ApprenticeshipScaling
 from italian_payroll_engine.compensation.entry.rules import entry_level
-from italian_payroll_engine.compensation.entry.transition import (
+from italian_payroll_engine.compensation.entry.transition.rules import (
     require_preserved_seniority,
     transitioned_level,
 )
