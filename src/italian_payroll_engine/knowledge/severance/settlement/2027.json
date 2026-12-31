@@ -135,7 +135,50 @@
         "effective_from": "2027-01-01",
         "effective_until": "2027-12-31",
         "verification_status": "unverified"
-      }
+      },
+      "corroboration": [
+        {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "dm-mef-2008-03-20-tfr",
+              "title": "D.M. Economia e Finanze 20 marzo 2008, riduzione del prelievo fiscale sul TFR (G.U. n. 78 del 2 aprile 2008)",
+              "kind": "gazzetta",
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2008/04/02/78/sg/pdf",
+              "sha256": "42ff4882b7410895e81b130d01b1c1d97a33bc99daeb81cce0cd2290cb0bf37d"
+            },
+            "section": "Art. 1 c. 2",
+            "quote": "nelle prime quattro cifre decimali.",
+            "page": "4"
+          },
+          "transformation": "Truncate positive ratios to the first four decimal places.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T12:38:38.377070+00:00",
+            "verification_status": "unverified"
+          }
+        },
+        {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "dlgs-117-2026-art376",
+              "title": "D.Lgs. 19 giugno 2026 n. 117, art. 376",
+              "kind": "dlgs",
+              "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117~art376",
+              "sha256": "ddf5bf9e705869f956645f86534ac3f018643b9acb30e11cf26181438135b31b"
+            },
+            "section": "Art. 376 c. 2",
+            "quote": "il riferimento si intende alle corrispondenti disposizioni del presente testo unico"
+          },
+          "transformation": "The savings rule supports referring the decree to Art. 21 c. 8. Continued application remains assumed because the decree is not expressly retained.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T12:38:38.377070+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      ]
     }
   },
   "safeguard_scale": {
@@ -170,8 +213,8 @@
         "section": "art. 21 c. 11, unpaginated",
         "quote": "si applicano, se più favorevoli, le aliquote e gli scaglioni di reddito vigenti al 31 dicembre 2006."
       },
-      "transformation": "Compare gross progressive IRPEF on the same reference income before deductions. Use the 31 December 2006 scale only if its tax is lower. Above EUR 100,000, use 43% (39% plus 4% solidarity contribution), our prudent reading for the employer.",
-      "note": "Safeguard source: .private/research/topics/tuir-2027/articles.json, art. 21. Scale source: .private/research/topics/tuir-2027/old-art13-2006.html, unpaginated, art. 13 c. 1 (SHA-256 819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff). The primary text for the solidarity contribution and contemporary returns were not found locally.",
+      "transformation": "Compare gross progressive IRPEF on the same reference income before deductions. Use the 31 December 2006 scale only if its tax is lower. Above EUR 100,000, use 43%, including the 4% solidarity contribution. The contemporary tax circular supplies the rate and confirms its use in TFR.",
+      "note": "Safeguard source: .private/research/topics/tuir-2027/articles.json, art. 21. Scale source: .private/research/topics/tuir-2027/old-art13-2006.html, unpaginated, art. 13 c. 1 (SHA-256 819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff).",
       "extraction": {
         "method": "ai",
         "model": "gpt-6.2-sol",
@@ -179,7 +222,51 @@
         "effective_from": "2027-01-01",
         "effective_until": "2027-12-31",
         "verification_status": "unverified"
-      }
+      },
+      "corroboration": [
+        {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ae-circular-2e-2005",
+              "title": "Agenzia delle Entrate, circolare 2/E del 3 gennaio 2005",
+              "kind": "altro",
+              "url": "https://def.finanze.it/DocTribFrontend/getContent.do?id=%7B4A899ECF-F700-4BBA-9661-9ABC078FBFA0%7D",
+              "sha256": "95f79c94f52052795e83389ad6f6bbec425dfa5bdba2693c97ae82c040168093"
+            },
+            "section": "Section 4, comparison table, printed p. 15",
+            "quote": "39 +4 per cento",
+            "page": "16"
+          },
+          "transformation": "On the portion over EUR 100,000, 39% plus 4% gives 43%, not 47%.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T12:38:38.377070+00:00",
+            "verification_status": "unverified"
+          }
+        },
+        {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ae-circular-2e-2005",
+              "title": "Agenzia delle Entrate, circolare 2/E del 3 gennaio 2005",
+              "kind": "altro",
+              "url": "https://def.finanze.it/DocTribFrontend/getContent.do?id=%7B4A899ECF-F700-4BBA-9661-9ABC078FBFA0%7D",
+              "sha256": "95f79c94f52052795e83389ad6f6bbec425dfa5bdba2693c97ae82c040168093"
+            },
+            "section": "Section 4, printed p. 16",
+            "quote": "il contributo rileva ai fini della determinazione dell’aliquota media da applicare al TFR",
+            "page": "17"
+          },
+          "transformation": "The solidarity contribution enters the calculation of the average TFR rate.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T12:38:38.377070+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      ]
     }
   },
   "ruleset": {
@@ -191,6 +278,6 @@
     "source": "D.Lgs. 117/2026 artt. 19 and 21; art. 2120 c.c.; D.M. 20 March 2008",
     "source_type": "official_primary",
     "provisional": true,
-    "source_hash": "a37b503cda4afe48781e5fc6f5c8586ff7e74bae447f82ae66b2cbdc85c71e8a"
+    "source_hash": "8a48e9056254a0153e039c135a8e9516efe28f6c5577fb8378608794d9e0d85f"
   }
 }

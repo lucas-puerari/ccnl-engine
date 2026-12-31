@@ -145,7 +145,30 @@
         "verified_by": "claude-opus-5-5",
         "verified_at": "2026-12-12T09:00:00Z",
         "verification_status": "verified"
-      }
+      },
+      "corroboration": [
+        {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "dm-mef-2008-03-20-tfr",
+              "title": "D.M. Economia e Finanze 20 marzo 2008, riduzione del prelievo fiscale sul TFR (G.U. n. 78 del 2 aprile 2008)",
+              "kind": "gazzetta",
+              "url": "https://www.gazzettaufficiale.it/eli/gu/2008/04/02/78/sg/pdf",
+              "sha256": "42ff4882b7410895e81b130d01b1c1d97a33bc99daeb81cce0cd2290cb0bf37d"
+            },
+            "section": "Art. 1 c. 2",
+            "quote": "nelle prime quattro cifre decimali.",
+            "page": "4"
+          },
+          "transformation": "Truncate positive ratios to the first four decimal places.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T12:38:38.377070+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      ]
     }
   },
   "safeguard_scale": {
@@ -181,7 +204,7 @@
         "section": "art. 1 c. 9",
         "quote": "si applicano, se più favorevoli, le aliquote e gli scaglioni di reddito vigenti al 31 dicembre 2006."
       },
-      "transformation": "Compare the gross progressive IRPEF on the same reference income before deductions and use the 31 December 2006 scale only if its tax is lower. Brackets of D.P.R. 917/1986 art. 13 c. 1 as in force on that day: 23% to 26,000, 33% to 33,500, 39% above. Above EUR 100,000 use 43%, a declared prudent reading: the 4% solidarity contribution of L. 311/2004 art. 1 c. 350 was still in force on that day and is repealed by art. 1 c. 8 of this law.",
+      "transformation": "Compare the gross progressive IRPEF on the same reference income before deductions and use the 31 December 2006 scale only if its tax is lower. Brackets of D.P.R. 917/1986 art. 13 c. 1 as in force on that day: 23% to 26,000, 33% to 33,500, 39% above. Above EUR 100,000, use 43%, including the 4% solidarity contribution. The contemporary tax circular supplies the rate and confirms its use in TFR.",
       "note": "Bracket source: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2006-12-31, sha256 819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff. From 2027 the same rule is art. 21 c. 11 D.Lgs. 117/2026.",
       "extraction": {
         "method": "ai",
@@ -190,7 +213,51 @@
         "effective_from": "2026-01-01",
         "effective_until": "2026-12-31",
         "verification_status": "unverified"
-      }
+      },
+      "corroboration": [
+        {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ae-circular-2e-2005",
+              "title": "Agenzia delle Entrate, circolare 2/E del 3 gennaio 2005",
+              "kind": "altro",
+              "url": "https://def.finanze.it/DocTribFrontend/getContent.do?id=%7B4A899ECF-F700-4BBA-9661-9ABC078FBFA0%7D",
+              "sha256": "95f79c94f52052795e83389ad6f6bbec425dfa5bdba2693c97ae82c040168093"
+            },
+            "section": "Section 4, comparison table, printed p. 15",
+            "quote": "39 +4 per cento",
+            "page": "16"
+          },
+          "transformation": "On the portion over EUR 100,000, 39% plus 4% gives 43%, not 47%.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T12:38:38.377070+00:00",
+            "verification_status": "unverified"
+          }
+        },
+        {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ae-circular-2e-2005",
+              "title": "Agenzia delle Entrate, circolare 2/E del 3 gennaio 2005",
+              "kind": "altro",
+              "url": "https://def.finanze.it/DocTribFrontend/getContent.do?id=%7B4A899ECF-F700-4BBA-9661-9ABC078FBFA0%7D",
+              "sha256": "95f79c94f52052795e83389ad6f6bbec425dfa5bdba2693c97ae82c040168093"
+            },
+            "section": "Section 4, printed p. 16",
+            "quote": "il contributo rileva ai fini della determinazione dell’aliquota media da applicare al TFR",
+            "page": "17"
+          },
+          "transformation": "The solidarity contribution enters the calculation of the average TFR rate.",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T12:38:38.377070+00:00",
+            "verification_status": "unverified"
+          }
+        }
+      ]
     }
   },
   "ruleset": {
@@ -201,6 +268,6 @@
     "published_at": "2026-10-19",
     "source": "D.P.R. 917/1986 (TUIR) artt. 17 c. 1 lett. a and 19 c. 1; c.c. art. 2120 c. 1; L. 244/2007 art. 2 c. 514 and D.M. 20 March 2008",
     "source_type": "official_primary",
-    "source_hash": "2e1d18542ad93caedd2ec122b94314d9ccae036618ed210404b79c4cd0a2f6e0"
+    "source_hash": "5c7803e597f9b2b570330f893098bcfc975ec5d508da9497cee23d6a8c8114de"
   }
 }
