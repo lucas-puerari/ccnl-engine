@@ -21,7 +21,7 @@ from italian_payroll_engine.inputs import (
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 def test_existing_provincial_supplement_is_added_to_national_pay() -> None:

@@ -13,7 +13,7 @@ from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkInj
 from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 def test_injury_uses_the_last_day_of_the_shared_annual_pool() -> None:

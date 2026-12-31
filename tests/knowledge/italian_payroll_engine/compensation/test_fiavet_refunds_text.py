@@ -12,7 +12,7 @@ from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
 from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 _AGREEMENT = "agenzie-viaggio-fiavet"
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 
 @pytest.mark.parametrize(
