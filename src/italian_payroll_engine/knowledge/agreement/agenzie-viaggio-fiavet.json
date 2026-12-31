@@ -592,6 +592,237 @@
           "review_id": "2026-12-24-ai-agenzie-viaggio-fiavet-fourteenth-accrual"
         }
       }
+    },
+    "hourly_pay": {
+      "rates": [
+        {
+          "role": "extra",
+          "level": "4",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-01",
+                "valid_until": null,
+                "value": "13.80",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                      "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                      "kind": "associazione",
+                      "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                      "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                    },
+                    "page": "59",
+                    "section": "Art. 152 c. 2",
+                    "quote": "4 13,80"
+                  },
+                  "transformation": "The July 2019 fallback table gives the gross inclusive hourly rate.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T02:54:35Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-07-24"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "5",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-01",
+                "valid_until": null,
+                "value": "13.15",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                      "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                      "kind": "associazione",
+                      "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                      "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                    },
+                    "page": "59",
+                    "section": "Art. 152 c. 2",
+                    "quote": "5 13,15"
+                  },
+                  "transformation": "The July 2019 fallback table gives the gross inclusive hourly rate.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T02:54:35Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-07-24"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "6S",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-01",
+                "valid_until": null,
+                "value": "12.58",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                      "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                      "kind": "associazione",
+                      "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                      "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                    },
+                    "page": "59",
+                    "section": "Art. 152 c. 2",
+                    "quote": "6s 12,58"
+                  },
+                  "transformation": "The July 2019 fallback table gives the gross inclusive hourly rate.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T02:54:35Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-07-24"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "6",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-01",
+                "valid_until": null,
+                "value": "12.42",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                      "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                      "kind": "associazione",
+                      "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                      "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                    },
+                    "page": "59",
+                    "section": "Art. 152 c. 2",
+                    "quote": "6 12,42"
+                  },
+                  "transformation": "The July 2019 fallback table gives the gross inclusive hourly rate.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T02:54:35Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-07-24"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "role": "extra",
+          "level": "7",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2019-07-01",
+                "valid_until": null,
+                "value": "11.63",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                      "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                      "kind": "associazione",
+                      "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                      "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                    },
+                    "page": "59",
+                    "section": "Art. 152 c. 2",
+                    "quote": "7 11,63"
+                  },
+                  "transformation": "The July 2019 fallback table gives the gross inclusive hourly rate.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T02:54:35Z",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-07-24"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "minimum_service_hours": "4",
+      "minimum_service_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "59",
+          "section": "Art. 152 cc. 1-3",
+          "quote": "il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore"
+        },
+        "transformation": "National fallback rates for the extra role; pay at least four hours per service. Rate includes leave, additional months and TFR. When a higher territorial rate applies, state its difference as an hourly element. The 2024 renewal does not replace Art. 152.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:54:35Z",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+            "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+          },
+          "page": "59",
+          "section": "Art. 152 cc. 1-3",
+          "quote": "il compenso orario omnicomprensivo lordo rapportato ad un servizio minimo di quattro ore"
+        },
+        "transformation": "National fallback rates for the extra role; pay at least four hours per service. Rate includes leave, additional months and TFR. When a higher territorial rate applies, state its difference as an hourly element. The 2024 renewal does not replace Art. 152.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:54:35Z",
+          "verification_status": "unverified",
+          "effective_from": "2019-07-24"
+        }
+      }
     }
   },
   "levels": [
@@ -1236,6 +1467,186 @@
           "effective_from": "2020-01-01"
         },
         "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 18) gives this level 'funzioni di direzione esecutiva': impiegato."
+      },
+      "base_salary_by_subsector": {
+        "agenzie_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2024-07-01",
+              "value": "1889.40",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 1: subtract EUR 17.04 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-09-01",
+              "value": "1950.87",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 1: subtract EUR 17.04 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-09-01",
+              "value": "2000.05",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 1: subtract EUR 17.04 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-06-01",
+              "value": "2049.23",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 1: subtract EUR 17.04 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "2086.11",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 1: subtract EUR 17.04 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "2135.29",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 1: subtract EUR 17.04 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1451,6 +1862,186 @@
           "effective_from": "2020-01-01"
         },
         "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 19) gives this level 'funzioni di coordinamento e controllo' of services and offices: impiegato."
+      },
+      "base_salary_by_subsector": {
+        "agenzie_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2024-07-01",
+              "value": "1726.46",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 2: subtract EUR 16.01 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-09-01",
+              "value": "1782.64",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 2: subtract EUR 16.01 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-09-01",
+              "value": "1827.59",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 2: subtract EUR 16.01 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-06-01",
+              "value": "1872.54",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 2: subtract EUR 16.01 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1906.25",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 2: subtract EUR 16.01 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1951.20",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 2: subtract EUR 16.01 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1665,6 +2256,186 @@
           "effective_from": "2020-01-01"
         },
         "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, pp. 19-20) has at this level the 'mansioni di concetto' and, apart from them, the 'lavoratori specializzati provetti' of a 'tecnico pratica' training, though every job it names is clerical. The caller states the category."
+      },
+      "base_salary_by_subsector": {
+        "agenzie_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2024-07-01",
+              "value": "1628.91",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 3: subtract EUR 14.46 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-09-01",
+              "value": "1681.90",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 3: subtract EUR 14.46 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-09-01",
+              "value": "1724.29",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 3: subtract EUR 14.46 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-06-01",
+              "value": "1766.68",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 3: subtract EUR 14.46 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1798.47",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 3: subtract EUR 14.46 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1840.86",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 3: subtract EUR 14.46 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -1879,6 +2650,186 @@
           "effective_from": "2020-01-01"
         },
         "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 21) has at this level work 'di natura amministrativa, tecnico-pratica o di vendita', though every job it names is clerical. The caller states the category."
+      },
+      "base_salary_by_subsector": {
+        "agenzie_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2024-07-01",
+              "value": "1537.26",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 4: subtract EUR 13.43 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-09-01",
+              "value": "1587.26",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 4: subtract EUR 13.43 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-09-01",
+              "value": "1627.26",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 4: subtract EUR 13.43 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-06-01",
+              "value": "1667.26",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 4: subtract EUR 13.43 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1697.26",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 4: subtract EUR 13.43 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1737.26",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 4: subtract EUR 13.43 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -2093,6 +3044,186 @@
           "effective_from": "2020-01-01"
         },
         "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, pp. 21-22) has at this level both the 'fatturista' and the 'autista'. The caller states the category."
+      },
+      "base_salary_by_subsector": {
+        "agenzie_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2024-07-01",
+              "value": "1441.89",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 5: subtract EUR 12.39 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-09-01",
+              "value": "1488.78",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 5: subtract EUR 12.39 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-09-01",
+              "value": "1526.29",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 5: subtract EUR 12.39 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-06-01",
+              "value": "1563.80",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 5: subtract EUR 12.39 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1591.93",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 5: subtract EUR 12.39 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1629.44",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 5: subtract EUR 12.39 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -2307,6 +3438,186 @@
           "effective_from": "2020-01-01"
         },
         "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 22) has at this level the 'trasferimento manuale di pratiche, anche mediante guida di mezzi di trasporto' and names no category. The caller states the category."
+      },
+      "base_salary_by_subsector": {
+        "agenzie_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2024-07-01",
+              "value": "1386.49",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6S: subtract EUR 11.88 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-09-01",
+              "value": "1431.58",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6S: subtract EUR 11.88 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-09-01",
+              "value": "1467.65",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6S: subtract EUR 11.88 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-06-01",
+              "value": "1503.72",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6S: subtract EUR 11.88 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1530.77",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6S: subtract EUR 11.88 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1566.84",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6S: subtract EUR 11.88 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -2521,6 +3832,186 @@
           "effective_from": "2020-01-01"
         },
         "transformation": "Category: art. 55 c. 3 of the CCNL of 24 July 2019 (PDF p. 30) keeps the 'differenziazioni tra mansioni impiegatizie e mansioni non impiegatizie'. Art. 54 as rewritten by the renewal of 2024 (signed copy, p. 22) has at this level the 'custode' and the 'portiere' and names no category. The caller states the category."
+      },
+      "base_salary_by_subsector": {
+        "agenzie_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2024-07-01",
+              "value": "1367.19",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6: subtract EUR 11.36 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-09-01",
+              "value": "1411.64",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6: subtract EUR 11.36 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-09-01",
+              "value": "1447.20",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6: subtract EUR 11.36 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-06-01",
+              "value": "1482.76",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6: subtract EUR 11.36 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1509.43",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6: subtract EUR 11.36 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1544.99",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 6: subtract EUR 11.36 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            }
+          ]
+        }
       }
     },
     {
@@ -2735,6 +4226,186 @@
           "verification_status": "unverified",
           "effective_from": "2020-01-01"
         }
+      },
+      "base_salary_by_subsector": {
+        "agenzie_minori": {
+          "periods": [
+            {
+              "valid_from": "2024-06-01",
+              "valid_until": "2024-07-01",
+              "value": "1280.96",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 7: subtract EUR 10.85 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2024-07-01",
+              "valid_until": "2025-09-01",
+              "value": "1322.61",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 7: subtract EUR 10.85 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2025-09-01",
+              "valid_until": "2026-09-01",
+              "value": "1355.93",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 7: subtract EUR 10.85 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2026-09-01",
+              "valid_until": "2027-06-01",
+              "value": "1389.25",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 7: subtract EUR 10.85 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-06-01",
+              "valid_until": "2027-12-01",
+              "value": "1414.24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 7: subtract EUR 10.85 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            },
+            {
+              "valid_from": "2027-12-01",
+              "valid_until": null,
+              "value": "1447.56",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                    "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                    "kind": "associazione",
+                    "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                    "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+                  },
+                  "page": "57-58",
+                  "section": "Art. 148 cc. 1-3",
+                  "quote": "I valori di paga base per le agenzie minori sono ridotti delle seguenti misure:"
+                },
+                "transformation": "Level 7: subtract EUR 10.85 from the bundled wage when the employer declares the minor-agency profile of c. 2. Clause 3 says contingency is included; do not subtract it again or post it separately.",
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T02:54:35Z",
+                  "verification_status": "unverified",
+                  "effective_from": "2019-07-24"
+                },
+                "note": "At level 4, March 2026: EUR 1627.26, rather than EUR 1627.01 if the EUR 0.25 contingency difference were deducted again. No reduction for QA or QB is listed."
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -2826,7 +4497,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "ffdc51b56f9fe6f91788aadbcae7b8e68dab2e28e00776a1df3378208cef90f4",
+    "source_hash": "4a328553b5799b3343edaf1024317c256cf67ff1e56043f1f010971a2e47eb8e",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

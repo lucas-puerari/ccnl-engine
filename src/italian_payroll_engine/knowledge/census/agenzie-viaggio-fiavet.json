@@ -103,9 +103,16 @@
       "discriminant": "current_levels_2024_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels[*].base_salary reproduces table including QA 2395.44 on Sep 2026 and 7 1400.10; collect exact test for every level/tranche."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_june_2024_starting_minima",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[july-2024]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[september-2025]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[september-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[june-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[december-2027]"
+      ],
+      "remediation": "Apply the dated increases to each of the ten June 2024 minima; the September tranches are in 2025 and 2026."
     },
     {
       "id": "base_salary_daily_divisor_26",
@@ -131,11 +138,18 @@
         "section": "Articolo 152"
       },
       "discriminant": "extra_and_surroga",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.hourly_pay",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement level-specific minimum hourly extra-work rates (€13.80/13.15/12.58/12.42/11.63 for levels 4–7), minimum four hours, including deferred compensation and TFR; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-6s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_local_amount_is_added_to_national_floor"
+      ],
+      "remediation": "Pay each extra service at least four hours at its inclusive hourly rate; add any better local amount stated by the employer."
     },
     {
       "id": "base_salary_higher_duties",
@@ -179,11 +193,13 @@
         "section": "Articolo 148 comma 3"
       },
       "discriminant": "minor_agency_contingency",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary_by_subsector.agenzie_minori",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apply minor-agency contingency values; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-4]"
+      ],
+      "remediation": "Treat contingency as already bundled in the minor-agency minimum; do not subtract a separate contingency difference."
     },
     {
       "id": "base_salary_minor_agency_reduction",
@@ -194,11 +210,20 @@
         "section": "Articolo 148"
       },
       "discriminant": "minor_agency_reduction",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary_by_subsector.agenzie_minori",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement subtract minor-agency level-specific reductions from current minimum; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-6s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-7]"
+      ],
+      "remediation": "Use the reduced pay table only for the declared direct-selling minor-agency profile; no reduction is listed for QA or QB."
     },
     {
       "id": "base_salary_part_time_pro_rata",
