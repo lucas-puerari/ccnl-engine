@@ -1313,11 +1313,11 @@
         "section": "Art. 63"
       },
       "discriminant": "agricultural_otd_extra_legem_80_percent",
-      "rule": "No Art. 63 agricultural_otd_extra_legem_80_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 63 agricultural_otd_extra_legem_80_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[temporary-direct]"],
+      "remediation": "Confirm that the declared provincial conventional wage is used for the fixed-term target and the direct statutory offset."
     },
     {
       "id": "sickness_agricultural_oti_180_in_12",
@@ -1328,11 +1328,11 @@
         "section": "Art. 62"
       },
       "discriminant": "agricultural_oti_180_in_12",
-      "rule": "No Art. 62 agricultural_oti_180_in_12 value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 62 agricultural_oti_180_in_12 eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_ordinary_retention_separate_spells[operative]"],
+      "remediation": "Check that different ordinary spells share one 180-day job-protection limit in the preceding 12 months."
     },
     {
       "id": "sickness_agricultural_oti_extra_legem_80_percent",
@@ -1343,11 +1343,11 @@
         "section": "Art. 63"
       },
       "discriminant": "agricultural_oti_extra_legem_80_percent",
-      "rule": "No Art. 63 agricultural_oti_extra_legem_80_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 63 agricultural_oti_extra_legem_80_percent eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[permanent-direct]"],
+      "remediation": "Recheck the 1 February national plus supplementary daily wage and the subtraction of the advanced statutory amount."
     },
     {
       "id": "sickness_agricultural_oti_oncological_12_in_18",
@@ -1373,11 +1373,11 @@
         "section": "Art. 12"
       },
       "discriminant": "extra_legem_coverage",
-      "rule": "No Art. 12 extra_legem_coverage value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 12 extra_legem_coverage eligibility, amounts and calculation basis in the agreement bundle and engine; collect an exact-CCNL test."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[fund]"],
+      "remediation": "A declared fund member posts no employer supplement; confirm local arrangements before designating the payer."
     },
     {
       "id": "sickness_florovivaisti_otd_30_days_45_paid",
@@ -1452,9 +1452,9 @@
       "discriminant": "impiegati_comporto_12_in_18",
       "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Add an exact-CCNL Art. 50 impiegati_comporto_12_in_18 test asserting the bundle value and payroll applicability."
+      "state": "implemented",
+      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_ordinary_retention_separate_spells[clerk]"],
+      "remediation": "Retest the 18-month protection counter independently of the 12-month pay counter when Art. 50 is amended."
     },
     {
       "id": "sickness_impiegati_paid_bands_3_5_6_months",
@@ -1469,9 +1469,12 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_coop_agricole_impiegati.py::test_the_bands[0-91-184]"
+        "tests/mutation/italian_payroll_engine/sickness/cumulation/test_coop_agricole_impiegati.py::test_the_bands[0-91-184]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_50_clerical_bands[three-months]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_50_clerical_bands[five-months]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_50_clerical_bands[six-months]"
       ],
-      "remediation": "Check Art. 50 impiegati_paid_bands_3_5_6_months against the bundle and collect an exact-CCNL calculation test for eligibility, amount and basis."
+      "remediation": "Recheck the 3, 5 and 6 month full-to-half transitions using the 12-month account, including the protected unpaid remainder."
     },
     {
       "id": "sunday_holiday_abolished_holidays_oti",
