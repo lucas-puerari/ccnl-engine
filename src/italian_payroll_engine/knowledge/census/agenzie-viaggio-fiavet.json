@@ -851,11 +851,11 @@
         "section": "Articolo 129"
       },
       "discriminant": "bereavement_5_plus_3",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement up to 5 paid days plus 3 for travel distance; collect exact test."
+      "remediation": "The five-day and distance extension reasons are priced with a stated hourly fact; automatic absence valuation still needs source verification."
     },
     {
       "id": "paid_permits_dismissal_job_search",
@@ -881,11 +881,11 @@
         "section": "Articolo 128"
       },
       "discriminant": "marriage_15_days",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Implement 15 paid marriage/civil-union days except probation; collect exact test."
+      "remediation": "The 15-day approved marriage reason pays in full with a stated hourly fact; automatic absence valuation awaits source verification."
     },
     {
       "id": "paid_permits_parental_leave_accrual",
@@ -973,11 +973,13 @@
         "section": "Articolo 131"
       },
       "discriminant": "study_150_hours",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.study_permits.right_to_study",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement study leave up to 150 hours over three years subject to 50-employee threshold; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_approved_study_hours_keep_pay_up_to_the_three_year_quota"
+      ],
+      "remediation": "Pay up to 150 hours over three years after employer approval; the employer certifies the 50-worker threshold, course and aggregate limits."
     },
     {
       "id": "paid_permits_union_assembly",

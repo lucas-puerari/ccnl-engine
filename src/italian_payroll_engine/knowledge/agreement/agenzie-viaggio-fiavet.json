@@ -5284,7 +5284,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "60399f4946ad0e0f7f28bb41c7631e91d4dd7a079c2ba569fac8b14f78089d54",
+    "source_hash": "354e0c152707f03441980f69520ffee64dfb8ba32399231bca53cb7b8b200290",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -5800,7 +5800,111 @@
           "effective_from": "2019-01-01"
         },
         "note": "Art. 145 applies the divisor to unpaid absences. Art. 146 divides monthly pay by 172 for a 40-hour week or by 192 for a 45-hour week. The derived day rule is cited but will not auto-post."
-      }
+      },
+      "reasons": [
+        {
+          "reason": "marriage_leave",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "longest_days": 15,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "51-52",
+              "section": "Art. 128",
+              "quote": "ha diritto ad un congedo straordinario retribuito di quindici giorni di calendario per contrarre matrimonio o unione civile."
+            },
+            "transformation": "Use for the certified paid part starting three days before the celebration, outside probation. An optional additional five days are unpaid and stated separately.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:24:52Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          },
+          "roles": [
+            "approved_marriage_leave"
+          ]
+        },
+        {
+          "reason": "family_emergency_leave",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "longest_days": 5,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "52",
+              "section": "Art. 129 c. 1",
+              "quote": "con un limite massimo di cinque giorni di calendario."
+            },
+            "transformation": "Pay the employer-certified eligible days for a documented family emergency or major calamity, up to five. An approved distance extension is a different reason.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:24:52Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "family_emergency_travel_leave",
+          "shares": [
+            {
+              "valid_from": "2019-07-24",
+              "share": "1"
+            }
+          ],
+          "longest_days": 8,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "52",
+              "section": "Art. 129 c. 1",
+              "quote": "ulteriori tre giorni di calendario in relazione alla distanza del luogo da raggiungere."
+            },
+            "transformation": "Use this reason for the entire approved span, including up to three additional calendar days for the distance; do not stack both reasons.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:24:52Z",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -6500,6 +6604,37 @@
             }
           }
         ]
+      }
+    },
+    "study_permits": {
+      "right_to_study": {
+        "hours": "150",
+        "years": 3,
+        "part_time_proportional": false,
+        "required_role": "approved_study_permit",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "52-53",
+            "section": "Art. 131 cc. 1-12",
+            "quote": "per un massimo di centocinquanta ore pro capite in un triennio"
+          },
+          "transformation": "Use the approved study permit role only outside probation, for an employer of at least 50 and a documented eligible course. The employer checks the global budget, 2% concurrency and the attendance of twice the paid hours. Do not reduce the per-person limit for part time: the text gives 150 hours per person.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:24:52Z",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
       }
     }
   },
