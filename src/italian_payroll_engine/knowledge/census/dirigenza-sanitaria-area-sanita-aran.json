@@ -131,13 +131,13 @@
         "section": "Art. 11(3)"
       },
       "discriminant": "ordinary",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:base_salary",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_salary_tranche2"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-area-sanita-aran-specificity]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Check the EUR 3,846.60 monthly tabellare against the EUR 50,005.77 annual rate over thirteen payments."
     },
     {
       "id": "base_salary_trainee_prorated",
@@ -193,13 +193,13 @@
         "section": "Art. 16(1)"
       },
       "discriminant": "all",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:complex_director_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[1]",
       "calculation": "complex_director_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-area-sanita-aran-director]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Check that a non-medical complex-structure director receives the full national EUR 858.23 monthly instalment."
     },
     {
       "id": "consultation_proceeds_diagnostic_fifty_percent_cap",
@@ -420,13 +420,13 @@
         "section": "Art. 15(3)"
       },
       "discriminant": "nonmedical",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:health_specificity",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[0]",
       "calculation": "health_specificity",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-area-sanita-aran-specificity]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Divide the stipulated EUR 1,614.46 non-medical specificity allowance by thirteen to pay EUR 124.19 a month."
     },
     {
       "id": "hourly_divisor_all",

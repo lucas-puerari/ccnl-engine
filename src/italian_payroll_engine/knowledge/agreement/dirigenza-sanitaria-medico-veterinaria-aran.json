@@ -225,6 +225,62 @@
         "periods": [
           {
             "valid_from": "2019-12-19",
+            "valid_until": "2020-01-01",
+            "value": "3564.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "aran-area-sanita-2019-2021",
+                  "kind": "amministrazione",
+                  "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                  "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                },
+                "page": "97",
+                "section": "Art. 61(1)",
+                "quote": "dal 1° gennaio 2019 di € 83,00;"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T04:26:04+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2019-12-19"
+              },
+              "transformation": "Art. 85(3) of the agreement signed 19 December 2019, PDF p. 105: EUR 45,260.77 / 13 plus the retroactive EUR 83 monthly increase."
+            }
+          },
+          {
+            "valid_from": "2020-01-01",
+            "valid_until": "2021-01-01",
+            "value": "3610.60",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "aran-area-sanita-2019-2021",
+                  "kind": "amministrazione",
+                  "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                  "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                },
+                "page": "97",
+                "section": "Art. 61(1)",
+                "quote": "rideterminato dal 1° gennaio 2020 in € 129,00;"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T04:26:04+00:00",
+                "verification_status": "unverified",
+                "effective_from": "2020-01-01"
+              },
+              "transformation": "Art. 85(3) of the agreement signed 19 December 2019, PDF p. 105: EUR 45,260.77 / 13 plus the retroactive EUR 129 monthly increase."
+            }
+          },
+          {
+            "valid_from": "2021-01-01",
             "valid_until": "2024-01-01",
             "value": "3616.60",
             "provenance": {
@@ -262,19 +318,24 @@
               "status": "derived",
               "location": {
                 "source_document": {
-                  "document_id": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
-                  "title": "2026-02-27-ccnl-area-sanita-2022-2024-3-pdf",
+                  "document_id": "aran-ccnl-area-sanita-2022-2024",
                   "kind": "amministrazione",
-                  "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf"
+                  "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                  "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                  "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
                 },
-                "section": "Tabella retributiva"
+                "page": "17",
+                "section": "Art. 11(3)",
+                "quote": "il nuovo valore a regime annuo lordo per 13 mensilità dello stipendio tabellare è rideterminato in € 50.005,77."
               },
               "extraction": {
-                "method": "manual",
-                "extraction_timestamp": "2026-09-07T15:03:36",
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T04:26:04+00:00",
                 "verification_status": "unverified",
-                "effective_from": "2020-01-01"
-              }
+                "effective_from": "2024-01-01"
+              },
+              "transformation": "EUR 50,005.77 divided by thirteen and rounded to cents."
             }
           }
         ]
@@ -292,13 +353,36 @@
               },
               {
                 "valid_from": "2022-01-01",
-                "valid_until": "2024-12-31",
+                "valid_until": "2025-01-01",
                 "value": "704.79"
               },
               {
-                "valid_from": "2024-12-31",
+                "valid_from": "2025-01-01",
                 "valid_until": null,
-                "value": "728.15"
+                "value": "728.15",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-ccnl-area-sanita-2022-2024",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                      "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+                    },
+                    "page": "23",
+                    "section": "Art. 15(1)",
+                    "quote": "è rideterminata in euro 9.466,00."
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:26:04+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2025-01-01"
+                  },
+                  "transformation": "EUR 9,466.00 divided by thirteen from the year following 31 December 2024, not on 31 December itself."
+                }
               }
             ]
           },
@@ -2410,7 +2494,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "0c194f68b657355f958dc32e8f27e80f5a1c1614b28ec7538ccca876b1d2a635",
+    "source_hash": "062294a27b4e27834871ee4e1e70446f2334c55e0d1f903dbd0e4dd67e8b25a3",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

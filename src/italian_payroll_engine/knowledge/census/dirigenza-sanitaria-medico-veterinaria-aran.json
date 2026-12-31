@@ -206,11 +206,13 @@
         "section": "Art. 11 c. 3"
       },
       "discriminant": "ordinary",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].base_salary.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].base_salary.periods",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 2019 €45,260.77 rate is absent: the first stored salary derives from the 2021 renewal, not the 2019 table. Add an exact CCNL/clause pytest case after correction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-medico-veterinaria-aran-specificity]"
+      ],
+      "remediation": "Check the EUR 3,846.60 monthly tabellare against the EUR 50,005.77 annual rate over thirteen payments."
     },
     {
       "id": "base_salary_specialist_32_hours",
@@ -266,11 +268,13 @@
         "section": "Art. 16"
       },
       "discriminant": "director",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[1].monthly.periods[2]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[1]",
       "calculation": "src/italian_payroll_engine: complex_structure_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-medico-veterinaria-aran-director]"
+      ],
+      "remediation": "Pay EUR 858.23 for the complex-structure director appointment from January 2024."
     },
     {
       "id": "consultancy_2019_95_percent",
@@ -1361,11 +1365,13 @@
         "section": "Art. 85.3"
       },
       "discriminant": "2019_ordinary",
-      "rule": "No executable bundle field for Art. 85.3 (salary_2019_ordinary); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].base_salary.periods",
       "calculation": "src/italian_payroll_engine: salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 85.3 (salary_2019_ordinary) with '45.260,77', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_ordinary_salary_2020_and_2021[dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Apply the Art. 85 base plus the retroactive Art. 61 increase to reach EUR 3,610.60 in January 2020."
     },
     {
       "id": "sickness_comporto_rolling_three_years",
@@ -1453,11 +1459,13 @@
         "section": "Art. 90bis.1"
       },
       "discriminant": "2019_medical",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[0].monthly.periods[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[0].monthly.periods[0]",
       "calculation": "src/italian_payroll_engine: specificity",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "2019 source €8,476.34/13 differs from stored €652.03/month; reconcile dates and rounding. Add an exact CCNL/clause pytest case after correction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_ordinary_medical_specificity_changes_in_january"
+      ],
+      "remediation": "Check the historical EUR 652.03 medical specificity rate before the January 2022 increase."
     },
     {
       "id": "specificity_allowance_medical_veterinary",
@@ -1468,11 +1476,13 @@
         "section": "Art. 15 c. 1"
       },
       "discriminant": "medical_veterinary",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[0].monthly.periods[2]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[0].monthly.periods[2]",
       "calculation": "src/italian_payroll_engine: specificity_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-medico-veterinaria-aran-specificity]"
+      ],
+      "remediation": "Start the EUR 728.15 medical specificity instalment in January 2025, not on 31 December 2024."
     },
     {
       "id": "specificity_allowance_medical_veterinary_ex_ii",
@@ -1483,11 +1493,13 @@
         "section": "Art. 15 c. 2"
       },
       "discriminant": "medical_veterinary_ex_ii",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[3].monthly.periods[3]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[3].monthly.periods[3]",
       "calculation": "src/italian_payroll_engine: specificity_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-medico-veterinaria-aran-former-ii]"
+      ],
+      "remediation": "Pay EUR 1,015.57 instead of ordinary medical specificity to an ex-II-level manager in 2026."
     },
     {
       "id": "specificity_allowance_other_health",
