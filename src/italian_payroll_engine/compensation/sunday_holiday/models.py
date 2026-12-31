@@ -250,4 +250,6 @@ class SundayHolidayPay(BaseModel):
         if not roles or roles.isdisjoint(self.statutory_only_roles):
             return self
         law = tuple(code for code in self.holidays if code in STATUTORY)
-        return self.model_copy(update={"holidays": law, "added_from": ()})
+        return self.model_copy(
+            update={"holidays": law, "added_from": (), "sunday_paid": None}
+        )

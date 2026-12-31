@@ -56,3 +56,14 @@ def test_shift_retains_the_statutory_day_but_no_added_holiday() -> None:
     assert rule.for_roles(frozenset({"other"})) is rule
     assert rule.holidays_on(day) == frozenset({"04-25", "10-04", "11-01"})
     assert rule.for_roles(frozenset({"shift"})).holidays_on(day) == frozenset({"04-25"})
+
+
+def test_shift_drops_the_sunday_list_of_the_clause_too() -> None:
+    """1 November 2026 is a Sunday the law does not pay a shift worker for."""
+    rule = _RULE.model_copy(
+        update={"statutory_only_roles": ("shift",), "sunday_paid": ("11-01",)}
+    )
+    sunday = date(2026, 11, 1)
+    assert rule.holidays_on(sunday) == frozenset({"11-01"})
+    shift = rule.for_roles(frozenset({"shift"}))
+    assert shift.holidays_on(sunday) == frozenset({"04-25"})
