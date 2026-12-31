@@ -18,7 +18,7 @@ _FOOD = "alimentari-federalimentare"
 _START = date(2026, 1, 1)
 
 
-@pytest.mark.census(_TPL)
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 def test_transport_dues() -> None:
     """Level 175: (1257.77 + 539.62) x 0.7% = 12.58, not 13.34."""
     plain = run("regular", 7, ccnl=_TPL, employment={"level_code": "175"})
@@ -31,7 +31,7 @@ def test_transport_dues() -> None:
     assert plain.period_net - dues.period_net == Decimal("12.58")
 
 
-@pytest.mark.census(_TLC)
+@pytest.mark.census("telecomunicazioni-asstel")
 def test_telecom_dues() -> None:
     """C1: (1948.73 minus 10.33 EDR) x 1% = 19.38, not 19.89."""
     plain = run("regular", 7, ccnl=_TLC, employment={"level_code": "C1"})
@@ -44,7 +44,7 @@ def test_telecom_dues() -> None:
     assert plain.period_net - dues.period_net == Decimal("19.38")
 
 
-@pytest.mark.census(_WOOD)
+@pytest.mark.census("legno-arredamento-federlegno")
 def test_wood_dues() -> None:
     """AE1: (1230.69 + 512.16 + 10.33 + 250) x 1% = 20.03."""
     events = (BonusEvent(date(2026, 7, 1), Decimal(250)),)
@@ -62,7 +62,7 @@ def test_wood_dues() -> None:
     assert plain.period_net - dues.period_net == Decimal("20.03")
 
 
-@pytest.mark.census(_FOOD)
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("roles", "expected"), [((), "17.56"), (("sales_representative",), "16.71")]
 )
@@ -83,7 +83,7 @@ def test_food_dues(roles: tuple[str, ...], expected: str) -> None:
     assert plain.period_net - dues.period_net == Decimal(expected)
 
 
-@pytest.mark.census(_FOOD)
+@pytest.mark.census("alimentari-federalimentare")
 def test_sugar_dues() -> None:
     """Sugar: (1445.65 + 519.99 + 10.33 + 78.84) rounds to 2055; 0.8% is 16.44."""
     profile = {"subsector": "saccarifero"}

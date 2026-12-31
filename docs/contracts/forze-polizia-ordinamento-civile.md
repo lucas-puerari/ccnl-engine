@@ -97,11 +97,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi per attività scientifica | Art. 27 | non ancora calcolata |
     | Permessi per donazione organi | Art. 11 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 3 clausole, 0 calcolate"
+??? note "Malattia e infortunio: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Malattia | Art. 16 | non ancora calcolata |
-    | Malattia | Art. 17 | non ancora calcolata |
+    | Malattia | Art. 17 | calcolata, lettura da confermare |
     | Malattia | Art. 29 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 0 calcolate"

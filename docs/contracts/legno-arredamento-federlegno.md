@@ -362,7 +362,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario (2 clausole) | Art. 57 bis | non ancora calcolata |
     | Fondo sanitario | Art. 57 bis [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 13 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 13 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assemblea sindacale retribuita (2 clausole) | Art. 2.3 | non ancora calcolata |
@@ -373,7 +373,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sanzione disciplinare | Art. 115 | non ancora calcolata |
     | Trattenuta per sanzione disciplinare | Art. 79 | non ancora calcolata |
     | Trattenuta per sanzione disciplinare | Art. 98 | non ancora calcolata |
-    | Trattenuta sindacale dell’1% | Art. 5 | non ancora calcolata |
+    | Trattenuta sindacale dell’1% | Art. 5 | calcolata, lettura da confermare |
     | Trattenuta sindacale mensile | Art. 5 union dues | non ancora calcolata |
     | Trattenute sindacali | Art. 5 | non ancora calcolata |
     | Trattenute sindacali | Quota di servizio sindacale [↗](https://www.filcacisl.it/sindacato/wp-content/uploads/2026/09/contratto-legno-industria.pdf) | non ancora calcolata |

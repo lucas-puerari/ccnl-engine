@@ -177,7 +177,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti per formazione | Art. 25 | non ancora calcolata |
     | Permessi retribuiti per studio (3 clausole) | Art. 60 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 12 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Allegato 10, art. 7 | non ancora calcolata |
@@ -185,7 +185,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Infortunio sul lavoro (2 clausole) | Art. 56 | calcolata, lettura da confermare |
     | Malattia | Art. 25 | non ancora calcolata |
     | Malattia (2 clausole) | Art. 55 | calcolata |
-    | Malattia (5 clausole) | Art. 55 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 55 | calcolata, lettura da confermare |
+    | Malattia (3 clausole) | Art. 55 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

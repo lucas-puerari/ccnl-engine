@@ -4766,7 +4766,8 @@
       "calculation": "union_dues",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_food_dues"
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_food_dues[roles0-17.56]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_food_dues[roles1-16.71]"
       ],
       "remediation": "Apply 0.85% to base pay, contingency and seniority before absence deductions. Count the named 1991 monthly production premium only if already declared as IndividualElement code production_premium_1991, and omit it for sales roles sales_representative or travelling_salesperson. The sales-specific salary grid is not bundled. For declared EmployerProfile.subsector saccarifero use the sugar annex instead; otherwise use the general rule. Delegation validity and revocation are caller facts."
     },

@@ -75,14 +75,14 @@ def _restart(
     assert treatment.comporto_count(day_30) == count + 30
 
 
-@pytest.mark.census(_CEMENT)
+@pytest.mark.census("cemento-calce-gesso-industria")
 @pytest.mark.parametrize("first", [date(2025, 1, 1), date(2025, 5, 1)])
 def test_cement_restart(first: date) -> None:
     """Day 30 pays 100 unless 240 full-pay days were used in that year."""
     _restart(_CEMENT, first, 240)
 
 
-@pytest.mark.census(_CONFAPI)
+@pytest.mark.census("materiali-costruzione-lapidei-confapi")
 @pytest.mark.parametrize(
     ("hired", "count"), [(date(2024, 1, 1), 180), (date(2010, 1, 1), 240)]
 )
@@ -92,7 +92,7 @@ def test_confapi_cement_restart(hired: date, count: int, first: date) -> None:
     _restart(_CONFAPI, first, count, sector="cemento", hired=hired)
 
 
-@pytest.mark.census(_GLASS)
+@pytest.mark.census("vetro-meccanizzato-assovetro")
 def test_glass_suspension() -> None:
     """The first 20 stay days leave 270 protection days used, the next day is unpaid."""
     start = date(2025, 1, 1)
@@ -112,7 +112,7 @@ def test_glass_suspension() -> None:
     assert treatment.day(41, later + 40 * _DAY).beyond_comporto
 
 
-@pytest.mark.census(_TLC)
+@pytest.mark.census("telecomunicazioni-asstel")
 @pytest.mark.parametrize(
     ("certified", "last"),
     [(None, 485), (SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY, 605)],
@@ -129,7 +129,7 @@ def test_telecom_extension(certified: SeriousIllnessKind | None, last: int) -> N
     assert treatment.day(last + 1, end).beyond_comporto
 
 
-@pytest.mark.census(_ROAD)
+@pytest.mark.census("autostrade-trafori")
 def test_motorway_allowance() -> None:
     """Day six and the next workday after discharge: 2.58 + 2.58 x 80% = 4.64."""
     start = date(2026, 7, 1)
@@ -146,7 +146,7 @@ def test_motorway_allowance() -> None:
     assert amount(paid, "_daily_allowance") == Decimal("4.64")
 
 
-@pytest.mark.census(_POLICE)
+@pytest.mark.census("forze-polizia-ordinamento-civile")
 def test_police_certified_service() -> None:
     """After 549 ordinary days, a certified stay and therapy each pay 100."""
     start = date(2024, 1, 1)
@@ -169,3 +169,28 @@ def test_police_certified_service() -> None:
         paid = treatment.day(1, day)
         assert not paid.beyond_comporto
         assert paid.rate * _WAGE == 100
+
+
+@pytest.mark.census("cemento-calce-gesso-industria")
+@pytest.mark.parametrize("well", [True, False], ids=["well-gap", "full-pay-ended"])
+def test_cement_elapsed_restarts(well: bool) -> None:
+    """Six well months or 12 since full pay ended raise the next day to 100."""
+    first = date(2024, 1, 1)
+    prior = SicknessEpisode("prior", first, first + 239 * _DAY)
+    when = date(2025, 3, 1) if well else date(2025, 9, 1)
+    intervening = (
+        ()
+        if well
+        else tuple(
+            SicknessEpisode(str(i), d, d)
+            for i, d in enumerate((
+                date(2024, 11, 1),
+                date(2025, 3, 1),
+                date(2025, 7, 1),
+            ))
+        )
+    )
+    event = SicknessEpisode("new", when, when)
+    treatment = _treatment(_CEMENT, event, prior, *intervening)
+    assert treatment.paid_rate(when) * _WAGE == 100
+    assert treatment.comporto_count(when) == 241 + len(intervening)

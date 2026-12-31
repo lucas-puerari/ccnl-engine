@@ -1619,7 +1619,8 @@
       "calculation": "sickness_rules",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_cement_restart"
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_cement_restart[first0]",
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_cement_restart[first1]"
       ],
       "remediation": "Restart the economic progression only on day 30, after six calendar months without sickness, or 12 calendar months since full pay ended. Across all triggers cap full pay at 240 counted calendar days per calendar year; then apply the reduced band. Job protection retains its separate rolling count. Use existing reported stay and sickness history. The separate serious illness treatment is not part of this extraction."
     },
@@ -1681,7 +1682,8 @@
       "calculation": "sickness_rules",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_cement_restart"
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_cement_elapsed_restarts[well-gap]",
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_cement_elapsed_restarts[full-pay-ended]"
       ],
       "remediation": "Restart the economic progression only on day 30, after six calendar months without sickness, or 12 calendar months since full pay ended. Across all triggers cap full pay at 240 counted calendar days per calendar year; then apply the reduced band. Job protection retains its separate rolling count. Use existing reported stay and sickness history. The separate serious illness treatment is not part of this extraction."
     },

@@ -1867,7 +1867,7 @@
       "calculation": "sickness_rules",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension"
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension[None-485]"
       ],
       "remediation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
     },
@@ -1899,7 +1899,7 @@
       "calculation": "sickness_rules",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension"
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension[certified_related_life_saving_therapy-605]"
       ],
       "remediation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
     },
