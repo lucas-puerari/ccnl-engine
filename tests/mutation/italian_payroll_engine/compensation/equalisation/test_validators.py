@@ -128,3 +128,40 @@ def test_only_facts_material_to_the_due_element(
         == expected
     )
     assert all(issue is None or issue.capability == "base_salary" for issue in issues)
+
+
+@pytest.mark.parametrize(
+    ("bargaining", "difference", "expected"),
+    [
+        (True, True, ["equalisation_service_unknown"]),
+        (True, False, []),
+        (None, True, []),
+    ],
+)
+def test_an_element_less_the_second_level_pay_asks_for_the_dates(
+    *, bargaining: bool | None, difference: bool, expected: list[str]
+) -> None:
+    """A firm with second-level pay owes the difference: no date, no payment."""
+    ctx = build_context(_req(11), bundled_repository(), bundled_policies())
+    element = EqualisationElement(
+        code="yearly",
+        yearly=Decimal(120),
+        paid_in_month=11,
+        second_level_difference=difference,
+        provenance=RuleProvenance(status=ProvenanceStatus.MISSING, note="test"),
+    )
+    ccnl = ctx.contract.ccnl
+    params = ccnl.parameters.model_copy(update={"equalisation_element": element})
+    ctx = replace(
+        ctx,
+        request=replace(
+            ctx.request,
+            employer=replace(ctx.request.employer, second_level_premium=bargaining),
+            employment_period=None,
+        ),
+        contract=replace(
+            ctx.contract, ccnl=ccnl.model_copy(update={"parameters": params})
+        ),
+    )
+    issues = [issue.code for issue in equalisation_issues(ctx) if issue is not None]
+    assert issues == expected
