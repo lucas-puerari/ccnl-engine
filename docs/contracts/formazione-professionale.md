@@ -138,10 +138,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 17 B.1 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 17 E.2 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 51 c.4 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 51 c.4 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 49 c.4 | calcolata |
     | Permessi per visite mediche | Art. 45 c.4 | non ancora calcolata |
     | Retribuzione durante la disintossicazione | Art. 63 c.3 | non ancora calcolata |

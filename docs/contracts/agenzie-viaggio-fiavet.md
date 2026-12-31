@@ -9,8 +9,8 @@
 | **Ultimo rinnovo** | 26 luglio 2024 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 71 su 119 |
-| **Ultimo controllo** | 25 dicembre 2026 |
+| **Clausole con risposta** | 83 su 119 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -124,7 +124,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Premio di risultato | Articolo 11 | calcolata |
     | Quattordicesima | Articolo 158 | calcolata |
     | Quattordicesima (2 clausole) | Articolo 158 comma 6 | calcolata |
-    | Ratei delle mensilità aggiuntive | Articolo 78 comma 5 | calcolata, lettura da confermare |
+    | Ratei delle mensilità aggiuntive | Articolo 78 comma 5 | calcolata |
     | Tredicesima | Articolo 157 | calcolata |
     | Tredicesima | Articolo 157 comma 4 | calcolata |
 
@@ -133,13 +133,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Lavoro notturno | Articolo 114 | non cambia la busta paga |
     | Orario di lavoro | Articolo 106 comma 4 | calcolata |
-    | Straordinario | Articolo 110 comma 4 | calcolata, lettura da confermare |
-    | Straordinario | Articolo 110 comma 8 | calcolata, lettura da confermare |
+    | Straordinario | Articolo 110 comma 4 | calcolata |
+    | Straordinario | Articolo 110 comma 8 | calcolata |
     | Straordinario | Articolo 116 comma 1 | calcolata |
     | Straordinario | Articolo 116 comma 2 | calcolata |
     | Straordinario | Articolo 116 comma 3 | calcolata |
     | Straordinario | Articolo 117 comma 1 | non ancora calcolata |
-    | Straordinario | Articolo 78 comma 5 | calcolata, lettura da confermare |
+    | Straordinario | Articolo 78 comma 5 | calcolata |
 
 ??? note "Domeniche e festività: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -157,7 +157,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Articolo 124 | calcolata |
     | Ferie | Articolo 125 comma 9 | calcolata |
     | Ferie | Articolo 125 commi 5 e 7 | calcolata |
-    | Ferie | Articolo 78 comma 5 | calcolata, lettura da confermare |
+    | Ferie | Articolo 78 comma 5 | calcolata |
     | Permessi retribuiti | Allegato RSU, art. 7 bis | non ancora calcolata |
     | Permessi retribuiti | Allegato sicurezza punto 4 bis | non ancora calcolata |
     | Permessi retribuiti | Allegato sicurezza punto 6 bis | non ancora calcolata |
@@ -166,8 +166,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Articolo 108 | calcolata |
     | Permessi retribuiti | Articolo 108 comma 7 | calcolata |
     | Permessi retribuiti | Articolo 108 commi 5-7 | calcolata |
-    | Permessi retribuiti | Articolo 128 | calcolata, lettura da confermare |
-    | Permessi retribuiti | Articolo 129 | calcolata, lettura da confermare |
+    | Permessi retribuiti | Articolo 128 | calcolata |
+    | Permessi retribuiti | Articolo 129 | calcolata |
     | Permessi retribuiti | Articolo 131 | calcolata |
     | Permessi retribuiti | Articolo 189 | non ancora calcolata |
     | Permessi retribuiti | Articolo 49 comma 3 | non ancora calcolata |
@@ -211,9 +211,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Part-time e contratti a termine: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Clausole elastiche part-time | Articolo 81 comma 6 | calcolata, lettura da confermare |
-    | Clausole elastiche part-time | Articolo 81 comma 7 | calcolata, lettura da confermare |
-    | Clausole elastiche part-time | Articolo 82 comma 2 | calcolata, lettura da confermare |
+    | Clausole elastiche part-time | Articolo 81 comma 6 | calcolata |
+    | Clausole elastiche part-time | Articolo 81 comma 7 | calcolata |
+    | Clausole elastiche part-time | Articolo 82 comma 2 | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -229,10 +229,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Articolo 161 commi 2-4 | calcolata |
     | Sostegno al reddito bilaterale | Allegato fondo sostegno reddito, punti 12-15 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 3 clausole, 2 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenuta per assenza | Articolo 145 | non ancora calcolata |
+    | Trattenuta per assenza | Articolo 145 | calcolata |
     | Trattenute sindacali | Articoli 38-41 | calcolata |
     | Trattenute sindacali | Articolo 53 | calcolata |
 
@@ -248,7 +248,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 182 | non ancora calcolata |
     | Trattamento di fine rapporto | Articolo 194 | non ancora calcolata |
     | Trattamento di fine rapporto | Articolo 198 comma 3 | non ancora calcolata |
-    | Trattamento di fine rapporto | Articolo 78 comma 5 | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Articolo 78 comma 5 | calcolata |
 
 ## Per saperne di più
 

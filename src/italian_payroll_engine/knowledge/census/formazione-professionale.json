@@ -354,8 +354,10 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.absence_rules",
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Compare branch of src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.absence_rules with the text and collect an exact variant-specific test."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_formazione_gaps_text.py::test_signed_hourly_and_daily_quota"
+      ],
+      "remediation": "Independently verify that the conventional daily quota can be used for a general unpaid-day deduction; Art. 28 defines the quota, while Art. 29 specifically uses the hourly rate for strikes."
     },
     {
       "id": "base_salary_disability_reassignment",
@@ -1886,11 +1888,13 @@
         "section": "Art. 51 c.4"
       },
       "discriminant": "sick_pay",
-      "rule": "ccnl/formazione-professionale:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause values and calculation path in src/italian_payroll_engine/knowledge/agreement/formazione-professionale.json; implement Art. 51 c.4 (workplace_injury/sick_pay) and collect a scenario for this variant."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_formazione_gaps_text.py::test_injury_waiting_and_direct_inail"
+      ],
+      "remediation": "Post the full employer prepayment and later recover actual direct INAIL under Art. 51 c. 6; EUR 51.44 for one insured day in the example. Independent retention and discretionary grave-case leave are not priced."
     }
   ]
 }

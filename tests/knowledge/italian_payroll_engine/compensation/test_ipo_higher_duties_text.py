@@ -14,11 +14,13 @@ both at the higher level for the days of the higher duties: the difference
 each clause sets.
 
 March 2026, higher duties from the 10th to the 20th; each stretch is rounded
-to the cent.  Ceramica at 1/26 (7, 10 and 9 days):
-- D2 to C2: base 504.83 + 800.96 + 649.07 = 1954.86; IPO 60.13 and 67.18,
-  16.19 + 25.84 + 20.81 = 62.84;
-- D2 to D1: base 1875.08 throughout; IPO 60.13 and 154.67, 16.19 + 59.49 +
-  20.81 = 96.49.
+to the cent. Ceramica Art. 66 (pp. 76-77) follows scheduled hours rather than
+26 nominal days. The three stretches hold 6, 9 and 7 of the 22 weekdays,
+all eight hours; the monthly shares sum to one:
+- D2 to C2: base 511.39 + 851.93 + 596.62 = 1959.94; IPO 60.13 and 67.18,
+  16.40 + 27.48 + 19.13 = 63.01;
+- D2 to D1: base 1875.08 throughout; IPO 60.13 and 154.67, 16.40 + 63.27 +
+  19.13 = 98.80.
 Chimica at 1/22 of the weekdays (6, 9 and 7): D2 to D1, base with the IPO
 614.94 + 965.56 + 717.43 = 2297.93.  The elemento perequativo of 31.00 is
 the same on both levels, so the month keeps it whole: split by 6/22, 9/22
@@ -85,15 +87,15 @@ def _pay(
             _CERAMICA,
             "D2",
             "C2",
-            ("1875.08", "2082.50", "1954.86"),
-            ("60.13", "67.18", "62.84"),
+            ("1875.08", "2082.50", "1959.94"),
+            ("60.13", "67.18", "63.01"),
         ),
         (
             _CERAMICA,
             "D2",
             "D1",
             ("1875.08", "1875.08", "1875.08"),
-            ("60.13", "154.67", "96.49"),
+            ("60.13", "154.67", "98.80"),
         ),
         (_CHIMICA, "D2", "D1", ("2254.77", "2360.26", "2297.93"), None),
     ],

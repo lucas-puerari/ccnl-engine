@@ -4609,7 +4609,7 @@
     "effective_from": "2023-12-01",
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=E016",
-    "source_hash": "76089f2b6affb0ef39a7255e0862e51fdb0e957ea162f0c789187d1e2e913677",
+    "source_hash": "9c91c9a4cb504d06de09bbb368407d56f6e641f22a023f157b642cf56053280f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -5032,18 +5032,51 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "alimentaristi-cooperative-e016",
-            "title": "CCNL Alimentaristi Cooperative (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/alimentari---cooperative"
+            "document_id": "alimentaristi-cooperative-2024-renewal",
+            "title": "Accordo di rinnovo 14 maggio 2024",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2024/05/CCNL-cooperazione-alimentare-Accordo-firmato-2023-2027.pdf",
+            "sha256": "b823ac0b7fbc784ab7a49cbbe1e88601b1a0fd926d777a6ef9af45bd23d783c3",
+            "published_on": "2024-05-14"
           },
-          "section": "Divisore giornaliero 26 (cooperative alimentari)"
+          "page": "49",
+          "section": "Art. 45 A), Chiarimento a verbale b)",
+          "quote": "La retribuzione giornaliera si ottiene dividendo quella mensile per 26"
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:09:00+01:00",
           "verification_status": "unverified",
-          "effective_from": "2024-01-01"
+          "effective_from": "2023-12-01"
+        },
+        "transformation": "The general daily pay divisor is 26. The actual wage deduction paragraph prices each missed normal hour at monthly pay divided by 173. An eight-hour day of missed schedule thus uses 8/173; /26 is the general daily definition, not an instruction to replace those hours. Whole-day input remains gated; preserve the insured quota pending independent reading."
+      },
+      "hours": {
+        "method": "each_hour",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "alimentaristi-cooperative-2024-renewal",
+              "title": "Accordo di rinnovo 14 maggio 2024",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2024/05/CCNL-cooperazione-alimentare-Accordo-firmato-2023-2027.pdf",
+              "sha256": "b823ac0b7fbc784ab7a49cbbe1e88601b1a0fd926d777a6ef9af45bd23d783c3",
+              "published_on": "2024-05-14"
+            },
+            "page": "49",
+            "section": "Art. 45 A), Chiarimento a verbale b)",
+            "quote": "premesso che la retribuzione oraria si ottiene dividendo quella mensile\nper 173, le quote relative alle ore normali non lavorate 0 comunque non retribuibili"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-12-01"
+          },
+          "transformation": "Each missed hour is deducted using the monthly wage divided by 173; a full day stated as hours uses the scheduled hours, not the general daily divisor."
         }
       }
     },
@@ -5789,6 +5822,104 @@
           "review_id": "2026-12-22-ai-alimentaristi-cooperative-notice"
         }
       }
-    }
+    },
+    "injury_rules_by_category": {
+      "operaio": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "alimentaristi-cooperative-2020-signed",
+              "title": "CCNL 2 dicembre 2020, testo 2019-2023",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+              "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a",
+              "published_on": "2020-12-02"
+            },
+            "page": "48",
+            "section": "Art. 42",
+            "quote": "fino alla cessazione\ndella indennità di invalidità temporanea erogata dal predetto istituto assicuratore"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-12-01"
+          },
+          "transformation": "Ordinary recognized injury for operaio after probation: full waiting and net top-up until temporary incapacity indemnity ceases. Worker-favourable full waiting since the clause starts at the first day of absence. No injury advance stated. 2024 renewal revises non-work sickness but does not replace Art. 42."
+        },
+        "after_probation": "everyone"
+      }
+    },
+    "subsector_rules": {
+      "saccarifero": {
+        "injury_rules_by_category": {
+          "operaio": {
+            "carenza_rate": "1",
+            "net_basis": false,
+            "integration_rate": "1",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "alimentaristi-cooperative-2020-signed",
+                  "title": "CCNL 2 dicembre 2020, testo 2019-2023",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                  "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a",
+                  "published_on": "2020-12-02"
+                },
+                "page": "82",
+                "section": "Saccarifero point 15 A",
+                "quote": "100% della retribuzione normale."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+                "verification_status": "unverified",
+                "effective_from": "2023-12-01"
+              },
+              "transformation": "The sugar protocol replaces Art. 42. Its target is read as gross (worker-favourable where net is not specified); starts from the first absence, includes waiting, through temporary incapacity. No advance named. Renewal of 2024 p. 41 changes sugar suspension, not this injury clause. The separate planned 48-hour non-flexible beet campaign comparator is not priced."
+            },
+            "after_probation": "everyone"
+          },
+          "impiegato": {
+            "carenza_rate": "1",
+            "net_basis": false,
+            "integration_rate": "1",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "alimentaristi-cooperative-2020-signed",
+                  "title": "CCNL 2 dicembre 2020, testo 2019-2023",
+                  "kind": "associazione",
+                  "url": "https://www.flai.it/wp-content/uploads/2023/07/CCNL-cooperazione-alimentare-2023.pdf",
+                  "sha256": "a38eb5c832d99cddb4c6fe1b31c24b72291c8362b8633aa3c523c6a189fc043a",
+                  "published_on": "2020-12-02"
+                },
+                "page": "82",
+                "section": "Saccarifero point 15 A",
+                "quote": "Agli impiegati le Aziende corrisponderanno o integreranno la normale retribuzione"
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+                "verification_status": "unverified",
+                "effective_from": "2023-12-01"
+              },
+              "transformation": "Gross normal pay until recovery or declaration of disability. The pay clause names no probation exemption for clerks; pay in probation as the worker-favourable reading. No advance named. The 2024 renewal does not revise this clause."
+            }
+          }
+        }
+      }
+    },
+    "insured_absence": {}
   }
 }

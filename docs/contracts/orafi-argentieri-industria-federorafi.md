@@ -8,7 +8,7 @@
 | **Codice CNEL** | C021 |
 | **Ultimo rinnovo** | 10 febbraio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 99 |
+| **Clausole con risposta** | 12 su 100 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -60,7 +60,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 12 clausole, 7 calcolate"
+??? note "Paga base: 12 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Art. 47 Elemento perequativo | non ancora calcolata |
@@ -69,7 +69,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare (4 clausole) | Art. 47 tabella | calcolata |
     | Minimo tabellare | Art. 47, tabella | calcolata, lettura da confermare |
     | Minimo tabellare | Parte I art. 3 | calcolata, lettura da confermare |
-    | Retribuzione a cottimo (2 clausole) | Parte I art. 2 | non ancora calcolata |
+    | Retribuzione a cottimo (2 clausole) | Parte I art. 2 | calcolata, lettura da confermare |
     | Superminimo aziendale | Art. 10 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 7 clausole, 3 calcolate"
@@ -142,10 +142,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Sez. II art. 1 | non ancora calcolata |
     | Permessi sindacali retribuiti | Sez. II art. 4 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 34 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 34 | calcolata, lettura da confermare |
     | Malattia | Allegato 9 art. 10 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 35 | calcolata, lettura da confermare |
     | Malattia | Art. 35 | non ancora calcolata |
@@ -179,10 +179,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Art. 42 | non ancora calcolata |
     | Previdenza complementare (2 clausole) | Art. 44 | calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 21 | non ancora calcolata |
+    | Trattenuta per assenza | Parte I artt. 3-4 | non ancora calcolata |
     | Trattenute disciplinari | Art. 16 | non ancora calcolata |
     | Trattenute sindacali | Sez. II art. 6 | non ancora calcolata |
 
@@ -195,11 +196,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Parte prima art. 7 | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Parte I art. 9 | non ancora calcolata |
 
-??? note "Altro: 2 clausole, 0 calcolate"
+??? note "Altro: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Lavoro a domicilio | Allegato 3 clause 4 | non ancora calcolata |
-    | Lavoro a domicilio | Allegato 3 clause 5 | non ancora calcolata |
+    | Lavoro a domicilio | Allegato 3 clause 4 | calcolata, lettura da confermare |
+    | Lavoro a domicilio | Allegato 3 clause 5 | calcolata, lettura da confermare |
 
 ## Per saperne di più
 

@@ -8,7 +8,7 @@
 | **Codice CNEL** | B122 |
 | **Ultimo rinnovo** | 22 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 103 |
+| **Clausole con risposta** | 6 su 105 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -66,7 +66,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 16 clausole, 6 calcolate"
+??? note "Paga base: 16 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Art. 6 | non ancora calcolata |
@@ -80,7 +80,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | p. 77 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 26 | non ancora calcolata |
     | Retribuzione a cottimo | p. 51 | non ancora calcolata |
-    | Retribuzione a cottimo (2 clausole) | pp. 50 | non ancora calcolata |
+    | Retribuzione a cottimo | pp. 50 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo | pp. 50 | non ancora calcolata |
     | Retribuzione per fermo attività (2 clausole) | Art. 30 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 2 clausole, 1 calcolata"
@@ -156,11 +157,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti (2 clausole) | pp. 43 | non ancora calcolata |
     | Permessi retribuiti | pp. 44 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 3 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | p. 56 | non ancora calcolata |
-    | Malattia | Art. 37 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 38 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | p. 56 | calcolata, lettura da confermare |
+    | Malattia (2 clausole) | Art. 37 | calcolata, lettura da confermare |
     | Malattia | p. 55 | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 1 calcolata"

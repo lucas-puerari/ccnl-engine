@@ -8,7 +8,7 @@
 | **Codice CNEL** | F032 |
 | **Ultimo rinnovo** | 8 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 167 |
+| **Clausole con risposta** | 12 su 169 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -177,15 +177,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti per formazione | Art. 25 | non ancora calcolata |
     | Permessi retribuiti per studio (3 clausole) | Art. 60 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Allegato 10, art. 7 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 25 | non ancora calcolata |
-    | Infortunio sul lavoro (2 clausole) | Art. 56 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 25 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro (2 clausole) | Art. 56 | calcolata, lettura da confermare |
     | Malattia | Art. 25 | non ancora calcolata |
     | Malattia (2 clausole) | Art. 55 | calcolata |
-    | Malattia (4 clausole) | Art. 55 | non ancora calcolata |
+    | Malattia (5 clausole) | Art. 55 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -227,7 +227,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo pensione (4 clausole) | Art. 61 | non ancora calcolata |
     | Fondo sanitario | Art. 61 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 11 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 12 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 66 | non ancora calcolata |
@@ -239,6 +239,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 6 A | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 61 | non ancora calcolata |
     | Sospensione disciplinare | Art. 66 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 72 b) | non ancora calcolata |
     | Trattenute per danni materiali | Art. 64 | non ancora calcolata |
     | Trattenute sindacali | Art. 19 | non ancora calcolata |
 

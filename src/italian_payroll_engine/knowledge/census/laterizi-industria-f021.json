@@ -11,11 +11,13 @@
         "section": "Art. 78"
       },
       "discriminant": "operai",
-      "rule": "ccnl/laterizi-industria-f021:absence_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.absence_rules_by_category.operaio",
       "calculation": "absence_deduction",
       "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching F021 value/engine computation: bundle #work_rules.absence_rules specifies daily divisor but not proportional deduction for hours not worked; add the hourly absence rule and an F021 test."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_gaps_text.py::test_ordinary_hour_and_unverified_day"
+      ],
+      "remediation": "Allow a by_month_hours method scoped to unpaid absence only. Applying it to the shared category divisor changes an unrelated maternity top-up from EUR 38.87 to EUR 0 in August. Review the derived Art. 78 reading without switching the insured divisor."
     },
     {
       "id": "annual_leave_impiegati_cashout",
@@ -888,11 +890,13 @@
         "section": "Art. 69"
       },
       "discriminant": "operai_minimum_15",
-      "rule": "ccnl/laterizi-industria-f021:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 69 (un utile di cottimo non inferiore al 15% dei minimi tabellari vigenti.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_gaps_text.py::test_piecework_minimum"
+      ],
+      "remediation": "Verify the base-table exclusion of allowances. The caller attests uncontrollable tariff loss and consolidates all settled tariffs across the pay period."
     },
     {
       "id": "relocation_company_housing",
@@ -1793,11 +1797,13 @@
         "section": "Art. 9"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/laterizi-industria-f021:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.insured_absence.injury.apprentice_bands",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 9 (In caso di infortunio sul lavoro è corrisposta la stessa integrazione spettante ai lavoratori di cui agli articoli 77 e 93 del vigente CCNL); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_gaps_text.py::test_apprentice_has_no_ordinary_pay_cutoff"
+      ],
+      "remediation": "Capture the end of apprenticeship for an event spanning conversion where employment remains continuous, and independently verify the cross-reference in Art. 9."
     },
     {
       "id": "workplace_injury_normal_net_18_months",
@@ -1808,11 +1814,13 @@
         "section": "Art. 32"
       },
       "discriminant": "normal_net_18_months",
-      "rule": "ccnl/laterizi-industria-f021:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 32 (fino al raggiungimento della normale retribuzione netta, per un periodo massimo di diciotto mesi); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_gaps_text.py::test_injury_waiting_and_net_target"
+      ],
+      "remediation": "Add employer authorization and insurer reimbursement facts for the conditional advance, not a blanket advance; validate clinical job protection independently of the 18-month pay limit."
     },
     {
       "id": "workplace_injury_rescue_overtime",

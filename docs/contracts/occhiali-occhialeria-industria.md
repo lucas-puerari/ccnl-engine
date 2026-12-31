@@ -8,7 +8,7 @@
 | **Codice CNEL** | D271 |
 | **Ultimo rinnovo** | 30 gennaio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 59 |
+| **Clausole con risposta** | 9 su 61 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -70,7 +70,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 6 clausole, 3 calcolate"
+??? note "Paga base: 6 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Allegato 2 | non ancora calcolata |
@@ -78,7 +78,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 44 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 75 | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Allegato 10, Art. 4 | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 73 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 73 | calcolata, lettura da confermare |
 
 ??? note "Scatti e premi di anzianità: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -126,10 +126,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi per studio | Art. 59 | non ancora calcolata |
     | Riduzione dell'orario di lavoro | Art. 31 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 53 | non ancora calcolata |
+    | Infortunio sul lavoro (2 clausole) | Art. 53 | calcolata, lettura da confermare |
     | Malattia | Art. 24 | calcolata |
     | Malattia | Art. 52 | calcolata |
     | Malattia | Art. 77 | calcolata |
@@ -164,9 +164,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Previdenza complementare | Art. 47 | calcolata |
     | Previdenza complementare | Art. 47 | non cambia la busta paga |
 
-??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Trattenuta per assenza | Art. 75 b | calcolata, lettura da confermare |
     | Trattenuta per danni | Art. 67 | non ancora calcolata |
     | Trattenute sindacali | Art. 17 | non ancora calcolata |
 

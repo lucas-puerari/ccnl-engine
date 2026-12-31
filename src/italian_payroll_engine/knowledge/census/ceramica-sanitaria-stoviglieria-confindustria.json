@@ -56,15 +56,13 @@
         "section": "Capitolo VII Art. 36"
       },
       "discriminant": "ex_chimici",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
-      "state": "implemented",
+      "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[0-20]",
-        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[119-20]",
-        "tests/knowledge/italian_payroll_engine/fund/test_ceramica_cap7_foncer_fasie_text.py::test_four_weeks_then_five_beyond_ten_years[120-25]"
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_sanitaria_text.py::test_vertical_annual_leave"
       ],
-      "remediation": "Recheck Capitolo VII at the next renewal."
+      "remediation": "Add distinct rounding at termination for a fraction above 15 days; ongoing accrual uses completed months."
     },
     {
       "id": "annual_leave_impiegati",
@@ -105,11 +103,13 @@
         "section": "Parte V"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.leave_rules",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_sanitaria_text.py::test_vertical_annual_leave"
+      ],
+      "remediation": "Test ex-festivity proration independently from weekly leave. Do not infer the bank for an irregular vertical rotation from a five-day week alone."
     },
     {
       "id": "base_salary_force_majeure_interruptions",
@@ -317,11 +317,13 @@
         "section": "Capitolo VII Art. 66"
       },
       "discriminant": "unpaid_hour_divisor_ex_chimici",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#parameters.hourly_divisor.periods",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.absence_rules",
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "No collected exact test for this CCNL and clause."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_sanitaria_text.py::test_hourly_absence"
+      ],
+      "remediation": "Keep full-day posting gated until independent rereading of Chapter VII Art. 66. Verify local schedules outside forty normal hours separately."
     },
     {
       "id": "board_lodging_company_canteen",
@@ -1140,7 +1142,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "remediation": "Add a recurring loss-based pay element when an age- and tenure-qualified worker transfers permanently to time work. Half of EUR 80 loss is EUR 40 a month."
     },
     {
       "id": "piecework_minor_training",
@@ -1155,7 +1157,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "remediation": "Accept the qualifying training year and the actual qualified worker piecework profit as comparator. In year one, 35% of EUR 20 gives EUR 7."
     },
     {
       "id": "piecework_operai_minimum",
@@ -1166,11 +1168,13 @@
         "section": "Art. 26"
       },
       "discriminant": "operai_minimum",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_sanitaria_text.py::test_piecework"
+      ],
+      "remediation": "Add a piecework base that includes IPO. An hourly minimum of EUR 10 with EUR 1 of IPO yields EUR 3.52 for 8 hours, not EUR 3.20."
     },
     {
       "id": "relocation_transfer",
@@ -1392,7 +1396,7 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "remediation": "Add a cumulative 36-month cap in agreed scheduled service days or hours. VerticalLimits.year_share uses calendar days, and vertical_agreed_share checks only the last year. At 150 agreed annual units the contractual ceiling is 120 across the applicable window, not 292 calendar days."
     },
     {
       "id": "sickness_salvavita_2024",
@@ -3400,11 +3404,13 @@
         "section": "Art. 38"
       },
       "discriminant": "advance",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.injury_rules_by_role.inail_advance_confirmed",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_sanitaria_text.py::test_inail_advance_if_declared"
+      ],
+      "remediation": "Confirm the role is declared only when the worker delegates payment, the advance is contribution-exempt and repayment is guaranteed within 60 days after claim closure. At EUR 60 direct INAIL the advance shifts EUR 60 cash timing but adds zero employer cost. Accept and reconcile the final award and handle recovery of an unpaid advance separately."
     },
     {
       "id": "workplace_injury_compensation",
@@ -3415,11 +3421,13 @@
         "section": "Art. 38"
       },
       "discriminant": "compensation",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching bundle value and engine calculation for this clause/cohort; implement the quoted rule and collect an exact CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_sanitaria_text.py::test_injury"
+      ],
+      "remediation": "Keep recognition and final award reconcile separate from standard top-up. Model exact three- and six-year anniversary boundaries and add separate clinical retention and occupational disease duration."
     }
   ]
 }
