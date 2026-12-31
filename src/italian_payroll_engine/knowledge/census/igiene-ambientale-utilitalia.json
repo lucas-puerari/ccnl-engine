@@ -2846,24 +2846,28 @@
       "discriminant": "holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_public_holiday_night_pay"
+      ],
+      "remediation": "Price four public holiday night hours separately at 175% of the hourly base, paying €89.00."
     },
     {
       "id": "night_work_normal_33_percent",
       "institute": "night_work",
       "variant": "normal_33_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 12"
       },
       "discriminant": "normal_33_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0]",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands[U_NIGHT_0] is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/night_work_normal_33_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_ordinary_night_premium"
+      ],
+      "remediation": "Price the ordinary night increment alone at 33%, not at the weekday night overtime rate."
     },
     {
       "id": "night_work_ordinary",
@@ -2876,9 +2880,11 @@
       "discriminant": "ordinary",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.supplement_bands",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains an analogous rule, but no collected variant-specific test proves agreement and calculation; verify source values, eligibility and collect a scenario."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_ordinary_night_premium"
+      ],
+      "remediation": "Add €16.78 for four ordinary night hours whose basic pay is already in the monthly salary."
     },
     {
       "id": "night_work_shift_start_4_am_5_to_6",
@@ -3142,30 +3148,34 @@
       "institute": "overtime",
       "variant": "holiday_day_65_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "holiday_day_65_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_holiday_day_65_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[holiday-83.92]"
+      ],
+      "remediation": "Pay four daytime holiday overtime hours at 165% of the individual hourly base, €83.92."
     },
     {
       "id": "overtime_holiday_night_75_percent",
       "institute": "overtime",
       "variant": "holiday_night_75_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "holiday_night_75_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_holiday_night_75_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night_holiday-89.00]"
+      ],
+      "remediation": "Use the holiday night overtime rate of 175% and pay €89.00 for four hours."
     },
     {
       "id": "overtime_long_haul",
@@ -3202,60 +3212,68 @@
       "institute": "overtime",
       "variant": "weekday_above_150_33_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "weekday_above_150_33_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_weekday_above_150_33_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before3-169.10]"
+      ],
+      "remediation": "Pay €169.10 for ten weekday daytime overtime hours once 150 have already been exceeded."
     },
     {
       "id": "overtime_weekday_first_75_13_percent",
       "institute": "overtime",
       "variant": "weekday_first_75_13_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "weekday_first_75_13_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_weekday_first_75_13_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before0-143.68]"
+      ],
+      "remediation": "Pay €143.68 for ten weekday daytime overtime hours within the first 75 of the year."
     },
     {
       "id": "overtime_weekday_next_75_20_percent",
       "institute": "overtime",
       "variant": "weekday_next_75_20_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "weekday_next_75_20_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_weekday_next_75_20_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_the_yearly_tiers[before4-152.58]"
+      ],
+      "remediation": "Pay €152.58 for ten weekday daytime overtime hours immediately after the first 75."
     },
     {
       "id": "overtime_weekday_night_50_percent",
       "institute": "overtime",
       "variant": "weekday_night_50_percent",
       "source": {
-        "document_id": "igiene-ambientale-consolidato-2026",
+        "document_id": "servizi-ambientali-2022-05-18",
         "section": "Art. 19 comma 3"
       },
       "discriminant": "weekday_night_50_percent",
       "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.time_supplements.overtime_bands is read by the corresponding engine calculation; collect a test for igiene-ambientale-utilitalia/overtime_weekday_night_50_percent asserting this clause’s amount, eligibility and dates (and reconcile source values where different). No variant-specific collected pytest node is established."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/working_time/test_igiene_overtime.py::test_night_and_festivo[night-76.29]"
+      ],
+      "remediation": "Pay €76.29 for four weekday night overtime hours, using the separate 50% enhancement."
     },
     {
       "id": "overtime_weekday_tiers",

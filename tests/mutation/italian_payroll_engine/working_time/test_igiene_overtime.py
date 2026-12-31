@@ -17,8 +17,12 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.event.facade import OvertimeEvent
-from italian_payroll_engine.working_time.inputs import OvertimeKind
+from italian_payroll_engine.event.facade import (
+    HolidayWorkEvent,
+    NightShiftEvent,
+    OvertimeEvent,
+)
+from italian_payroll_engine.working_time.inputs import HolidayWorkKind, OvertimeKind
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 pytestmark = pytest.mark.census("igiene-ambientale-utilitalia")
@@ -43,6 +47,7 @@ def _overtime(event: OvertimeEvent) -> tuple[Decimal, set[str]]:
         (Decimal(70), "148.13"),
         (Decimal(145), "160.84"),
         (Decimal(200), "169.10"),
+        (Decimal(75), "152.58"),
     ],
 )
 def test_the_yearly_tiers(before: Decimal, amount: str) -> None:
@@ -73,3 +78,26 @@ def test_night_and_festivo(kind: OvertimeKind, amount: str) -> None:
     """50% at night, 65% on a festivo by day, 75% at night."""
     paid, _ = _overtime(OvertimeEvent(_DAY, Decimal(4), kind=kind))
     assert paid == Decimal(amount)
+
+
+def test_ordinary_night_premium() -> None:
+    """Art. 19 c. 12, 2022 p. 85 and consolidated p. 82: four hours at 33%.
+
+    Already paid in the monthly salary: 2148.77 / 169 × 4 × .33 = 16.78 extra.
+    """
+    ccnl = ("igiene-ambientale-utilitalia", "C1")
+    baseline = _run(ccnl=ccnl)
+    worked = _run(NightShiftEvent(_DAY, hours=Decimal(4)), ccnl=ccnl)
+    assert worked.period_gross - baseline.period_gross == Decimal("16.78")
+
+
+def test_public_holiday_night_pay() -> None:
+    """Art. 19 c. 7, consolidated p. 81: four holiday night hours at 75%.
+
+    Pay the hours separately: 2148.77 / 169 × 4 × 1.75 = 89.00 extra.
+    """
+    ccnl = ("igiene-ambientale-utilitalia", "C1")
+    event = HolidayWorkEvent(_DAY, hours=Decimal(4), kind=HolidayWorkKind.NIGHT_HOLIDAY)
+    assert _run(event, ccnl=ccnl).period_gross - _run(
+        ccnl=ccnl
+    ).period_gross == Decimal("89.00")
