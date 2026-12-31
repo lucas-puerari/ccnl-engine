@@ -2531,7 +2531,7 @@
           "QD4"
         ],
         "employer": {
-          "monthly": {
+          "annual": {
             "periods": [
               {
                 "valid_from": "2023-07-01",
@@ -2560,11 +2560,21 @@
           },
           "extraction": {
             "method": "manual",
-            "extraction_timestamp": "2026-12-31T07:44:22+01:00",
+            "extraction_timestamp": "2026-12-31T08:52:36+01:00",
             "verification_status": "unverified"
           },
-          "transformation": "Post the EUR 361.52 annual amount only when the firm certifies an actual covered health fund payment for QD3 or QD4 in the due regular run. Article 71 concerns an annual assistance budget, not necessarily a fund remittance; former ACRI firms are excluded and equivalent company arrangements are not cumulative. Do not retain the code on later runs. The 10% solidarity contribution is a statutory employer cost, not wage or TFR. Solidarity follows art. 12 L. 153/1969 as amended by D.Lgs. 314/1997 and art. 9-bis D.L. 103/1991 converted by L. 166/1991."
-        }
+          "transformation": "Art. 71 sets an annual assistance budget of EUR 361.52 for QD3 and QD4, not a monthly remittance. Declared payroll convention: charge once on the regular March payroll only when the firm certifies that this payment is due. No contractual month is set. Former ACRI firms are excluded; equivalent company arrangements do not cumulate. The 10% statutory solidarity is employer cost only, not wages or TFR."
+        },
+        "charged_in_month": {
+          "periods": [
+            {
+              "valid_from": "2023-07-01",
+              "valid_until": null,
+              "value": "3"
+            }
+          ]
+        },
+        "regular_only": true
       },
       {
         "code": "casdic_long_term_care",
@@ -3580,14 +3590,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -4580,14 +4590,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -6680,14 +6690,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -8780,14 +8790,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -10880,14 +10890,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -12980,14 +12990,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -15080,14 +15090,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -17180,14 +17190,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -18120,14 +18130,14 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "65, 211",
-              "section": "Art. 31 declaration and art. 84 c. 5",
+              "page": "65, 211, 219",
+              "section": "Art. 31 declaration; art. 84 c. 5; art. 90 cc. 2-4",
               "quote": "euro annui la misura dell'elemento di garanzia"
             },
-            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5.",
+            "transformation": "Art. 31 states EUR 258 annually with no payment cadence; retain 12 x EUR 21.50 as a declared reading. Employer second_level_premium=False certifies absence of both second-level and other collective pay. Withhold the guarantee when the caller states negative_performance_appraisal in Employment.roles under art. 84 c. 5. Art. 90 includes continuous remuneration for quadri, including this recurring element when due; the exhaustive areas list omits it.",
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:36:22+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             }
           },
@@ -19557,7 +19567,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "2098d1b104d574a0018ee0203828feaa4effb61edd7854d1c10a129eeb862c0f",
+    "source_hash": "7ca1e74c4515307b8a619ec22bc73a8c984d96273204083e396701052e38202f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -21311,6 +21321,29 @@
             "verified_at": "2026-12-27T17:07:50+01:00",
             "review_id": "2026-12-27-gpt-6-sol-ferie-end"
           }
+        },
+        "whole_month_absence": {
+          "location": {
+            "page": "155",
+            "section": "Art. 60 c. 13",
+            "quote": "sono i mesi interi di assenza.",
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "pages": [],
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            }
+          },
+          "transformation": "Keep the ferie twelfth for an otherwise qualifying month with a partial unpaid absence, including a suspension; drop it for a wholly unpaid payroll month. Retain the separate whole-service rule for hires and exits and the sickness rule.",
+          "status": "derived",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+            "verification_status": "unverified"
+          }
         }
       },
       "termination": {
@@ -21339,6 +21372,29 @@
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-12-27T17:07:50+01:00",
             "review_id": "2026-12-27-gpt-6-sol-ferie-end"
+          }
+        },
+        "reduction_cashout": {
+          "location": {
+            "page": "255-256, 270-271",
+            "section": "Art. 108 cc. 2, 4 and 9; art. 114 cc. 10 and 15",
+            "quote": "differenza (23 ore annuali).",
+            "source_document": {
+              "document_id": "cnel-221747",
+              "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+              "pages": [],
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+            }
+          },
+          "transformation": "Declared reading: settle unused worked reduction hours at ordinary hourly pay on exit. The text does not state their lapse or expressly price their settlement. The art. 114 overtime premium is not applied.",
+          "status": "derived",
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+            "verification_status": "unverified"
           }
         }
       },
@@ -21419,7 +21475,7 @@
           "abolished_quadro_reduction_through": 2026,
           "day_hours": "7.4",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "cnel-221747",
@@ -21429,20 +21485,20 @@
                 "published_on": "2025-07-14",
                 "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
               },
-              "page": "156-157",
-              "section": "Art. 61 cc. 1, 4-5",
+              "page": "156-157, 379-380",
+              "section": "Art. 61 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
               "quote": "che dette ex festività ricorrano in giorni in cui sia prevista la prestazione lavorativa ordinaria per l’interessato, secondo l'orario settimanale contrattualmente stabilito per il medesimo; che la lavoratrice/lavoratore abbia diritto per quei giorni all'intero trattamento economico. In via transitoria, per gli anni 2012-2026 il numero di permessi per ex festività dei quadri direttivi è ridotto di una giornata"
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-28T18:30:46+01:00",
-              "verification_status": "verified",
-              "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-28T18:30:46+01:00",
-              "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+              "verification_status": "unverified"
             },
-            "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027."
-          }
+            "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027. Also waive the first qualifying day for permanent or apprentice area staff on the 36-hour schedule with no banked reduction (Appendix 10 art. 4)."
+          },
+          "abolished_reduction_weeks": [
+            "36"
+          ]
         }
       ],
       "permit_deadline": {
@@ -21543,10 +21599,10 @@
           },
           "extraction": {
             "method": "manual",
-            "extraction_timestamp": "2026-12-31T07:31:45+01:00",
+            "extraction_timestamp": "2026-12-31T08:52:36+01:00",
             "verification_status": "unverified"
           },
-          "transformation": "Credit 23 annual hours, except 15.5 during 2012-2026 when the weekly election is unavailable. Use the specific calendar-year entitlement in art. 108 c. 9; art. 35 c. 5 separately dates fund financing through 31 March 2026 unless extended. Credit monthly twelfths by calendar service, including paid absences, weighted by the ordinary part-time hours in each stretch. Exclude 36-hour weeks and quadri; callers state classification passages by period. Separate this rest balance from additional work: art. 114 c. 10 does not provide cashout of these hours."
+          "transformation": "Credit 23 annual hours, except 15.5 during 2012-2026 under art. 108 c. 9, which does not distinguish fixed terms. The fund contribution has a separate permanent and apprentice scope. Credit monthly twelfths by calendar service and ordinary part-time hours, without reducing paid absences. Declared reading by analogy with ferie: only a wholly unpaid month loses its twelfth. Exclude 36-hour weeks and quadri from accrual. Unused reduction hours are paid at ordinary hourly pay on exit, a declared reading: art. 114 c. 10 concerns additional work, and no lapse is stated for this bank."
         },
         "schedules": {
           "day_shift_allowance_schedule_37_hours": {
@@ -21568,13 +21624,14 @@
               },
               "extraction": {
                 "method": "manual",
-                "extraction_timestamp": "2026-12-31T07:32:59+01:00",
+                "extraction_timestamp": "2026-12-31T08:52:36+01:00",
                 "verification_status": "unverified"
               },
-              "transformation": "The employer certifies the 37-hour extra-standard day-shift allowance schedule through Employment.roles. Read the special 11-hour bank as replacing the ordinary art. 108 election, prorated in the same manner; a 36-hour week does not qualify."
+              "transformation": "The employer certifies the 37-hour extra-standard day-shift allowance schedule through Employment.roles. Declared reading: the 11-hour bank replaces the ordinary art. 108 election and is prorated in the same manner; a 36-hour week does not qualify. Art. 110 c. 3 does not expressly settle stacking or a separate FOC charge."
             }
           }
-        }
+        },
+        "skip_wholly_unpaid_month": true
       }
     },
     "leave_rules_by_category": {
@@ -21657,6 +21714,29 @@
               "verified_at": "2026-12-27T17:07:50+01:00",
               "review_id": "2026-12-27-gpt-6-sol-ferie-end"
             }
+          },
+          "whole_month_absence": {
+            "location": {
+              "page": "155",
+              "section": "Art. 60 c. 13",
+              "quote": "sono i mesi interi di assenza.",
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "pages": [],
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              }
+            },
+            "transformation": "Keep the ferie twelfth for an otherwise qualifying month with a partial unpaid absence, including a suspension; drop it for a wholly unpaid payroll month. Retain the separate whole-service rule for hires and exits and the sickness rule.",
+            "status": "derived",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+              "verification_status": "unverified"
+            }
           }
         },
         "termination": {
@@ -21685,6 +21765,29 @@
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-27T17:07:50+01:00",
               "review_id": "2026-12-27-gpt-6-sol-ferie-end"
+            }
+          },
+          "reduction_cashout": {
+            "location": {
+              "page": "255-256, 270-271",
+              "section": "Art. 108 cc. 2, 4 and 9; art. 114 cc. 10 and 15",
+              "quote": "differenza (23 ore annuali).",
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "pages": [],
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              }
+            },
+            "transformation": "Declared reading: settle unused worked reduction hours at ordinary hourly pay on exit. The text does not state their lapse or expressly price their settlement. The art. 114 overtime premium is not applied.",
+            "status": "derived",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+              "verification_status": "unverified"
             }
           }
         },
@@ -22133,6 +22236,31 @@
               }
             ],
             "two_thirds_after_hours": "10"
+          },
+          "documented_refunds": {
+            "third_work_period_expense": {
+              "location": {
+                "page": "276",
+                "section": "Art. 117 c. 1",
+                "quote": "nel quale caso spetta il rimborso delle spese tranviarie",
+                "source_document": {
+                  "document_id": "cnel-221747",
+                  "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+                  "kind": "cnel",
+                  "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                  "pages": [],
+                  "published_on": "2025-07-14",
+                  "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+                }
+              },
+              "transformation": "The unified-area auxiliary or manual worker must be on a three-period day for special services agreed with company union bodies. The caller certifies eligibility, submits the actual third-period tram expense and states any exempt portion; the engine does not presume a tax exemption.",
+              "status": "derived",
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+                "verification_status": "unverified"
+              }
+            }
           }
         }
       },
@@ -25107,30 +25235,31 @@
         }
       },
       "gender_violence": {
-        "employer_months": 1,
         "employer_rate": "1",
         "provenance": {
-          "status": "derived",
           "location": {
-            "page": "166",
-            "section": "Art. 63",
-            "quote": "2015, n. 80, è elevato a 4 mesi.",
+            "page": "166, 410",
+            "section": "Art. 63 and Appendix 13",
+            "quote": "giornate nelle quali è prevista attività lavorativa",
             "source_document": {
               "document_id": "cnel-221747",
-              "title": "Signed ABI coordinated CCNL, 14 July 2025",
+              "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
               "kind": "cnel",
               "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
-              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76",
-              "published_on": "2025-07-14"
+              "pages": [],
+              "published_on": "2025-07-14",
+              "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
             }
           },
+          "transformation": "Art. 63 extends Appendix 13 to four months, counted on scheduled working days within the same three years. INPS Circular 65/2016 counts the first three as 90 working days; the fourth adds 30 working-day equivalents. Hourly days count by halves. The caller certifies the schedule and protection window. Declared reading: the employer pays the additional leave at 100% of ordinary pay, with accruals preserved; the text does not assign that cost or rate.",
+          "status": "derived",
           "extraction": {
             "method": "manual",
-            "extraction_timestamp": "2026-12-31T07:34:58+01:00",
+            "extraction_timestamp": "2026-12-31T08:52:36+01:00",
             "verification_status": "unverified"
-          },
-          "transformation": "Art. 63 expressly raises the statutory leave to four months, overriding the three months in Appendix 13. The text does not assign the cost. Read the additional calendar month as paid by the employer at 100% of ordinary pay, with accruals preserved. The statutory INPS limit remains 90 working-day equivalents; hourly days count by halves."
-        }
+          }
+        },
+        "employer_days": 30
       }
     },
     "probation_exit": {
@@ -25252,6 +25381,29 @@
               "verified_at": "2026-12-27T17:07:50+01:00",
               "review_id": "2026-12-27-gpt-6-sol-ferie-end"
             }
+          },
+          "whole_month_absence": {
+            "location": {
+              "page": "155",
+              "section": "Art. 60 c. 13",
+              "quote": "sono i mesi interi di assenza.",
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "pages": [],
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              }
+            },
+            "transformation": "Keep the ferie twelfth for an otherwise qualifying month with a partial unpaid absence, including a suspension; drop it for a wholly unpaid payroll month. Retain the separate whole-service rule for hires and exits and the sickness rule.",
+            "status": "derived",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+              "verification_status": "unverified"
+            }
           }
         },
         "termination": {
@@ -25280,6 +25432,29 @@
               "verified_by": "gpt-6-sol",
               "verified_at": "2026-12-27T17:07:50+01:00",
               "review_id": "2026-12-27-gpt-6-sol-ferie-end"
+            }
+          },
+          "reduction_cashout": {
+            "location": {
+              "page": "255-256, 270-271",
+              "section": "Art. 108 cc. 2, 4 and 9; art. 114 cc. 10 and 15",
+              "quote": "differenza (23 ore annuali).",
+              "source_document": {
+                "document_id": "cnel-221747",
+                "title": "Signed coordinated CCNL of 14 July 2025, CNEL 221747",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747",
+                "pages": [],
+                "published_on": "2025-07-14",
+                "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
+              }
+            },
+            "transformation": "Declared reading: settle unused worked reduction hours at ordinary hourly pay on exit. The text does not state their lapse or expressly price their settlement. The art. 114 overtime premium is not applied.",
+            "status": "derived",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+              "verification_status": "unverified"
             }
           }
         },
@@ -25360,7 +25535,7 @@
             "abolished_quadro_reduction_through": 2026,
             "day_hours": "7.4",
             "provenance": {
-              "status": "verified",
+              "status": "derived",
               "location": {
                 "source_document": {
                   "document_id": "cnel-221747",
@@ -25370,20 +25545,20 @@
                   "published_on": "2025-07-14",
                   "sha256": "f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76"
                 },
-                "page": "156-157",
-                "section": "Art. 61 cc. 1, 4-5",
+                "page": "156-157, 379-380",
+                "section": "Art. 61 cc. 1, 4-5 and Appendix 10 art. 4 cc. 1 and 3",
                 "quote": "che dette ex festività ricorrano in giorni in cui sia prevista la prestazione lavorativa ordinaria per l’interessato, secondo l'orario settimanale contrattualmente stabilito per il medesimo; che la lavoratrice/lavoratore abbia diritto per quei giorni all'intero trattamento economico. In via transitoria, per gli anni 2012-2026 il numero di permessi per ex festività dei quadri direttivi è ridotto di una giornata"
               },
               "extraction": {
                 "method": "manual",
-                "extraction_timestamp": "2026-12-28T18:30:46+01:00",
-                "verification_status": "verified",
-                "verified_by": "gpt-6-sol",
-                "verified_at": "2026-12-28T18:30:46+01:00",
-                "review_id": "2026-12-28-gpt-6-sol-ex-holidays"
+                "extraction_timestamp": "2026-12-31T08:52:36+01:00",
+                "verification_status": "unverified"
               },
-              "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027."
-            }
+              "transformation": "Credit a 7.4-hour day only on each eligible scheduled abolished holiday with full pay; exclude unpaid days. For a quadro in 2012-2026 skip the first eligible day of each year, crediting any later qualifying days. No reduction from 2027. Also waive the first qualifying day for permanent or apprentice area staff on the 36-hour schedule with no banked reduction (Appendix 10 art. 4)."
+            },
+            "abolished_reduction_weeks": [
+              "36"
+            ]
           }
         ],
         "permit_deadline": {
@@ -25483,10 +25658,10 @@
             },
             "extraction": {
               "method": "manual",
-              "extraction_timestamp": "2026-12-31T07:31:45+01:00",
+              "extraction_timestamp": "2026-12-31T08:52:36+01:00",
               "verification_status": "unverified"
             },
-            "transformation": "Credit 23 annual hours, except 15.5 during 2012-2026 when the weekly election is unavailable. Use the specific calendar-year entitlement in art. 108 c. 9; art. 35 c. 5 separately dates fund financing through 31 March 2026 unless extended. Credit monthly twelfths by calendar service, including paid absences, weighted by the ordinary part-time hours in each stretch. Exclude 36-hour weeks and quadri; callers state classification passages by period. Separate this rest balance from additional work: art. 114 c. 10 does not provide cashout of these hours."
+            "transformation": "Credit 23 annual hours, except 15.5 during 2012-2026 under art. 108 c. 9, which does not distinguish fixed terms. The fund contribution has a separate permanent and apprentice scope. Credit monthly twelfths by calendar service and ordinary part-time hours, without reducing paid absences. Declared reading by analogy with ferie: only a wholly unpaid month loses its twelfth. Exclude 36-hour weeks and quadri from accrual. Unused reduction hours are paid at ordinary hourly pay on exit, a declared reading: art. 114 c. 10 concerns additional work, and no lapse is stated for this bank."
           },
           "schedules": {
             "day_shift_allowance_schedule_37_hours": {
@@ -25508,13 +25683,14 @@
                 },
                 "extraction": {
                   "method": "manual",
-                  "extraction_timestamp": "2026-12-31T07:32:59+01:00",
+                  "extraction_timestamp": "2026-12-31T08:52:36+01:00",
                   "verification_status": "unverified"
                 },
-                "transformation": "The employer certifies the 37-hour extra-standard day-shift allowance schedule through Employment.roles. Read the special 11-hour bank as replacing the ordinary art. 108 election, prorated in the same manner; a 36-hour week does not qualify."
+                "transformation": "The employer certifies the 37-hour extra-standard day-shift allowance schedule through Employment.roles. Declared reading: the 11-hour bank replaces the ordinary art. 108 election and is prorated in the same manner; a 36-hour week does not qualify. Art. 110 c. 3 does not expressly settle stacking or a separate FOC charge."
               }
             }
-          }
+          },
+          "skip_wholly_unpaid_month": true
         }
       }
     },

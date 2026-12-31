@@ -192,6 +192,7 @@ def accrual_facts(ctx: RunContext, rules: LeaveRules) -> AccrualFacts:
             month.year, month.month, period, off | cut.permits, _week_hours(request)
         ),
         full_time_week=None if week is None else week.value,
+        fixed_term=isinstance(request.contract_type, FixedTerm),
         subsector=request.employer.subsector,
         qualifying_shifts=request.qualifying_shifts,
         weekly_shifts=request.weekly_shifts,

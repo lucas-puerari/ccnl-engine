@@ -18,6 +18,7 @@ __all__ = [
     "basis_of",
     "faults_of",
     "quota_of",
+    "reduction_cashout_due",
 ]
 
 _ZERO = Decimal(0)
@@ -39,6 +40,21 @@ def basis_of(rules: LeaveRules, terms: SettlementTerms) -> LeaveTermination | No
     return rules.termination
 
 
+def reduction_cashout_due(terms: SettlementTerms) -> bool:
+    """Check the clause for the separate working-time reduction bank.
+
+    Returns:
+        True on exit when the agreement provides this cashout.
+    """
+    rules = terms.leave.rules
+    basis = None if rules is None else rules.termination
+    return (
+        terms.deadline is None
+        and basis is not None
+        and basis.reduction_cashout is not None
+    )
+
+
 def _bucket_basis(
     bucket: LeaveBucket, rules: LeaveRules, terms: SettlementTerms
 ) -> LeaveTermination | None:
@@ -53,6 +69,8 @@ def _bucket_basis(
         original basis for ferie, the other permits and the other banks.
     """
     basis = basis_of(rules, terms)
+    if basis is not None and bucket is LeaveBucket.WORKING_TIME_REDUCTION:
+        return basis.model_copy(update={"permits_hourly": True})
     bank = rules.banked_overtime
     if (
         basis is not None

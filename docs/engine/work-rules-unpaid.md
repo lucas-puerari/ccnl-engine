@@ -70,4 +70,6 @@ Vedi [ore di assenza](work-rules-absence-hours.md) per limiti giornalieri e orar
 
 ### Assenza { #absenceevent }
 
+Per Bancari ABI, l'aspettativa per riabilitazione dell'art. 66 c. 14 (p. 174) spetta solo al personale a tempo indeterminato. Una struttura sanitaria pubblica deve accertare la tossicodipendenza o l'alcolismo cronico e il lavoratore deve impegnarsi a seguire un programma terapeutico e di riabilitazione. Il chiamante attesta queste condizioni e indica l'assenza senza paga, fino a tre anni. Non occorre l'approvazione del datore.
+
 Passa `hours`, `hourly_rate` se nota, `working_days` per giorni interi e `end_date` per un intervallo. Senza tariffa il motore usa la quota del CCNL: giorni per quota con divisore giornaliero; ore per base oraria con divisore a ore. Con `by_month_hours` usa i giorni da lunedì a venerdì o, per le ore, il mensile diviso per le ore del tempo pieno nel mese. La quota per ore può fermarsi alla quota del giorno (`up_to_day`) o valere per ogni ora (`each_hour`). Il CCNL può escludere voci dal mensile usato per calcolarla. La quota a giorni richiede una fonte verificata; quella oraria può derivare da una regola analoga. L’assenza senza paga riduce l’imponibile INPS e la base TFR.

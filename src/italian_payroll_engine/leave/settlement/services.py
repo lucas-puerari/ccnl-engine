@@ -35,7 +35,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.leave.reduction.services import unused_reduction
+from italian_payroll_engine.leave.reduction.services import reduction_cashout_notice
 from italian_payroll_engine.leave.settlement.decision.services import (
     settlement_decision as _decision,
 )
@@ -43,7 +43,12 @@ from italian_payroll_engine.leave.settlement.models import (
     LeaveSettlement,
     SettlementTerms,
 )
-from italian_payroll_engine.leave.settlement.rules import basis_of, faults_of, quota_of
+from italian_payroll_engine.leave.settlement.rules import (
+    basis_of,
+    faults_of,
+    quota_of,
+    reduction_cashout_due,
+)
 from italian_payroll_engine.leave.settlement.unsettled.rules import (
     HOURLY_ELEMENTS_UNKNOWN,
     LEAVE_HISTORY_UNKNOWN,
@@ -72,15 +77,21 @@ _TWELVE = Decimal(12)
 _ONE = Decimal(1)
 
 
-def _residuals(account: LeaveAccount) -> dict[LeaveBucket, Decimal]:
+def _residuals(
+    account: LeaveAccount, terms: SettlementTerms
+) -> dict[LeaveBucket, Decimal]:
     """Return the residual twelfths of each bucket not yet settled.
 
     Returns:
         Bucket to the sum of the residual twelfths of its balances.
     """
     residuals: dict[LeaveBucket, Decimal] = {}
+    include_reduction = reduction_cashout_due(terms)
     for balance in account.unsettled():
-        if balance.bucket is LeaveBucket.WORKING_TIME_REDUCTION:
+        if (
+            not include_reduction
+            and balance.bucket is LeaveBucket.WORKING_TIME_REDUCTION
+        ):
             continue
         residuals[balance.bucket] = (
             residuals.get(balance.bucket, _ZERO) + balance.residual_twelfths
@@ -270,18 +281,17 @@ def settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettleme
     Returns:
         The cashout, or a zero-payment settlement with the article notice.
     """
-    residuals = _residuals(account)
+    residuals = _residuals(account, terms)
     inputs: dict[str, Decimal | str] = {
         f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
     }
     settled = _cashout_not_declared(account, terms, inputs)
-    if settled is None:
-        settled = _settle_leave(account, terms)
-    unused = unused_reduction(account)
-    return replace(settled, issues=settled.issues + unused) if unused else settled
+    return _settle_leave(account, terms, residuals) if settled is None else settled
 
 
-def _settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlement:
+def _settle_leave(
+    account: LeaveAccount, terms: SettlementTerms, residuals: dict[LeaveBucket, Decimal]
+) -> LeaveSettlement:
     """Pay the residual leave of ``account`` on the run that closes the employment.
 
     Returns:
@@ -289,7 +299,6 @@ def _settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlem
         that cannot be, each with its blocker; nothing paid without a rule.
     """
     rules = terms.leave.rules
-    residuals = _residuals(account)
     inputs: dict[str, Decimal | str] = {
         f"{bucket}_residual": value / _TWELVE for bucket, value in residuals.items()
     }
@@ -339,5 +348,8 @@ def _settle_leave(account: LeaveAccount, terms: SettlementTerms) -> LeaveSettlem
         inps_base=total if treatment.inps else _ZERO,
         tfr_base=tfr_base,
         irpef_base=total if treatment.irpef else _ZERO,
-        issues=bucket_issues(faults, residuals, decision.capability),
+        issues=bucket_issues(faults, residuals, decision.capability)
+        + reduction_cashout_notice(
+            sound.get(LeaveBucket.WORKING_TIME_REDUCTION, _ZERO)
+        ),
     )

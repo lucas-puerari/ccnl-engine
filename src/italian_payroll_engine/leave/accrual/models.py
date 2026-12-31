@@ -120,6 +120,7 @@ class AccrualFacts:
     operaio_months: int | None = None
     part_time_ratio: Decimal | None = None
     full_time_week: Decimal | None = None
+    fixed_term: bool = False
     subsector: str | None = None
     qualifying_shifts: bool | None = None
     weekly_shifts: int | None = None
