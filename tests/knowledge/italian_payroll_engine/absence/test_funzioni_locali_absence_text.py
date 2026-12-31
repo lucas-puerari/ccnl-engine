@@ -22,9 +22,14 @@ import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    DisciplinaryFineEvent,
+    WorkInjuryEvent,
+)
 from italian_payroll_engine.inputs import WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import (
+    amounts,
     commercio_run,
     gross_before_public_tfr,
 )
@@ -37,7 +42,7 @@ pytestmark = pytest.mark.census("funzioni-locali-aran")
 _DAY = date(2026, 3, 2)
 
 
-def _run(*events: AbsenceEvent | WorkInjuryEvent) -> PeriodResult:
+def _run(*events: AbsenceEvent | DisciplinaryFineEvent | WorkInjuryEvent) -> PeriodResult:
     return commercio_run(
         *events,
         ccnl_id="funzioni-locali-aran",
@@ -129,6 +134,21 @@ def test_injury_waiting_days_and_first_inail_day(
         assert decision.inputs["indemnity_advanced"] == "no"
         assert gross_before_public_tfr(result, paid=True) + offset == Decimal("2051.69")
     assert result.closing_state.accrual.sickness_episodes == ()
+
+
+@pytest.mark.parametrize(
+    ("assessed", "withheld"),
+    [("40.00", "40.00"), ("52.61", "51.79")],
+    ids=["within-cap", "over-cap"],
+)
+def test_disciplinary_fine_caps_four_tabular_hours(assessed: str, withheld: str) -> None:
+    """2019-2021 Art. 72(3), p. 89: 4 x 2,019.63 / 156 = 51.79."""
+    result = _run(DisciplinaryFineEvent(_DAY, Decimal(assessed)))
+    assert gross_before_public_tfr(result, paid=True) == Decimal("2051.69")
+    assert amounts(result, "disciplinary_fine") == [Decimal(withheld)]
+    decision = next(d for d in result.decisions if d.capability == "disciplinary_fine")
+    assert decision.inputs["ccnl_cap_hours"] == Decimal(4)
+    assert decision.inputs["ccnl_cap"] == Decimal("51.79")
 
 
 def test_injury_absolute_limit_after_extended_protection() -> None:

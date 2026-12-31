@@ -1362,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "9328832a501e55bcaaa750a11779db1e58afc94d1faa6f444f6cf7fc97b71c41",
+    "source_hash": "238f69adf3aca7b0ce79664660eb1c8fa32f2256551b23f7ab273a544f7218cb",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2239,6 +2239,42 @@
         "transformation": "No statutory extra daily quota under L. 260/1949 art. 5 c. 3. This does not change contractual holidays, pay for work performed, or compensatory rest. Final judgments already formed when L. 266/2005 took effect are saved and are outside the bundled calculation."
       }
     },
+    "fine_caps": [
+      {
+        "levels": [
+          "OPERATORI",
+          "OPERATORI_ESPERTI",
+          "ISTRUTTORI",
+          "FUNZIONARI_EQ"
+        ],
+        "hours": "4",
+        "of_minimum": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2019-2021",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_16_COMP-FL_2019-2021.pdf",
+              "published_on": "2022-11-16",
+              "sha256": "8cea8d673cf66299d55169c60b1624417c804cf294b0045b234e35a2e76b764d"
+            },
+            "page": "89",
+            "section": "Art. 72 c. 3",
+            "quote": "della multa di importo pari a quattro ore di retribuzione"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-17"
+          },
+          "note": "Art. 72 c. 3 does not specify which Art. 74 c. 2 notion of pay applies. Take the narrower tabular base (Art. 74 c. 2(a), PDF p. 94), which is better for the worker. March 2026 Istruttore: four hours at 2,019.63/156 cap the fine at EUR 51.79; including the 32.06 compartment allowance would make the cap EUR 52.61. Later agreements leave Art. 72 in force."
+        }
+      }
+    ],
     "capability_basis": {
       "travel_allowance": {
         "kind": "none_in_ccnl",

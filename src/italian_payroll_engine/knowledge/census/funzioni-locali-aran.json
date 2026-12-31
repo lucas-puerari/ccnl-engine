@@ -566,14 +566,14 @@
       "variant": "acquittal_reconciliation",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 50(8)"
+        "section": "2022-2024 Art. 50(8), PDF p. 67"
       },
       "discriminant": "acquittal_reconciliation",
       "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/acquittal_reconciliation identified (checked Art. 50(8)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disciplinary_suspension/acquittal_reconciliation from Art. 50(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Compute restored fixed pay less the amount already paid and any later sanction; keep attendance premiums and overtime out of the settlement."
     },
     {
       "id": "disciplinary_suspension_fines",
@@ -581,14 +581,17 @@
       "variant": "fines",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 72(3)"
+        "section": "2019-2021 Art. 72(3), PDF p. 89"
       },
       "discriminant": "fines",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/fines identified (checked Art. 72(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model disciplinary_suspension/fines from Art. 72(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.fine_caps limits an imposed fine to four hours. The unqualified word retribuzione is read as tabular pay, the lower cap for the worker.",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_disciplinary_fine_caps_four_tabular_hours[within-cap]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_disciplinary_fine_caps_four_tabular_hours[over-cap]"
+      ],
+      "remediation": "Preserve the assessed fine below four tabular hours; where it exceeds the cap, withhold only the capped amount from net pay."
     },
     {
       "id": "disciplinary_suspension_half_pay",
@@ -596,14 +599,14 @@
       "variant": "half_pay",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 50(7)"
+        "section": "2022-2024 Art. 50(7), PDF p. 67"
       },
       "discriminant": "half_pay",
       "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/half_pay identified (checked Art. 50(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disciplinary_suspension/half_pay from Art. 50(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Allow the criminal-suspension calculator to use the local day divisor for half tabular salary plus any full RIA or family allowance."
     },
     {
       "id": "disciplinary_suspension_no_pay",
@@ -611,14 +614,14 @@
       "variant": "no_pay",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 50(1)"
+        "section": "2022-2024 Art. 50(1), (7), PDF pp. 66-67"
       },
       "discriminant": "no_pay",
       "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/no_pay identified (checked Art. 50(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disciplinary_suspension/no_pay from Art. 50(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node. The deduction of the days is the unpaid absence of art. 74 c. 4 (test_funzioni_locali_absence_text.py)."
+      "remediation": "Suspend normal salary when work is judicially barred, but apply the separate Art. 50(7) indemnity rather than leaving the worker at zero."
     },
     {
       "id": "education_allowance_educator_plus_200",
