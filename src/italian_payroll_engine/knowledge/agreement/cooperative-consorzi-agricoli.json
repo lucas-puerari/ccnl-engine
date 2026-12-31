@@ -2071,7 +2071,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "b8884ff0b0f82db85d87b424d21e56b4f49391d3c6b6e8fb558fb7159f97479b",
+    "source_hash": "8dc85414962764f97e368f5c7d9a696d5ecb497c5e0dca74dbdd7d23728ee521",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3014,13 +3014,17 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "cooperative-consorzi-agricoli",
-            "title": "CCNL Cooperative e Consorzi Agricoli (Fedagripesca/Legacoop Agroalimentare/AGCI-Agrital)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/agricoltura---cooperative-dal-010706"
+            "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+            "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+            "kind": "associazione",
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+            "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
           },
-          "section": "Divisore giornaliero 26 (cooperative agricole)"
+          "page": "96, 110",
+          "section": "Arts. 48 and 60",
+          "quote": "retribuzione giornaliera si ottiene dividendo quella mensile per 26"
         },
+        "transformation": "Articles 48 and 60 define the daily quota as monthly pay divided by 26 and hourly pay as monthly pay divided by 169 for clerks and permanent manual workers. Article 60, PDF p. 110: 'Quella oraria si ottiene dividendo la paga mensile per 169.' Neither clause explicitly addresses the deduction for a full unpaid day; keep it derived.",
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-08T00:00:00",
@@ -3177,6 +3181,48 @@
             "verified_at": "2026-12-04T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-04-ai-cooperative-consorzi-agricoli-time-supplements"
+          }
+        }
+      }
+    },
+    "sickness_rules_by_role": {
+      "florovivaista": {
+        "carenza_integration_rate": "0",
+        "full_pay_integration_rate": "0",
+        "max_duration_days": 180,
+        "inps_regime": "agricoltura",
+        "annual_daily_share": "0.25",
+        "daily_share_min_days": 3,
+        "daily_share_annual_max_days": 90,
+        "daily_share_reference_month": 2,
+        "permanent_only": true,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 12,
+            "comporto_days": 180
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+              "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "115-116",
+            "section": "Art. 62, Operai florovivaisti",
+            "quote": "per un periodo massimo di 90 giorni in un anno, all’erogazione\nda parte del datore di lavoro, di una indennità giornaliera, nella misura\ndel 25%"
+          },
+          "transformation": "For declared permanent nursery workers, add 25% of the stated national plus supplementary daily table wage in force on 1 February, from the first day of a recognized illness lasting more than three days; cap at 90 days per calendar year. Use the calendar year in the worker's favour where 'in un anno' does not specify the window. Ordinary job protection is 180 days in 12 months. Article 12(c), PDF p. 43, names both articles 62 and 63 and preserves local arrangements: treat declared applicable cassa coverage as payment outside payroll. The fixed-term actual work streak and certified oncology window are not modelled.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
           }
         }
       }
@@ -3380,6 +3426,39 @@
             "verified_at": "2026-12-10T19:31:56Z",
             "review_id": "2026-12-10-ai-cooperative-consorzi-agricoli-impiegati-sickness"
           }
+        }
+      }
+    },
+    "insured_absence": {},
+    "injury_rules_by_role": {
+      "operaio_agricolo": {
+        "not_fixed_term": true,
+        "february_wage": true,
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "0.80"
+          },
+          {
+            "day_from": 14,
+            "rate": "1"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+              "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "117",
+            "section": "Art. 63, Infortuni sul lavoro",
+            "quote": "dell’80% della somma dei salari giornalieri tabellari, nazionale ed inte-"
+          },
+          "note": "Permanent agricultural manual workers: statutory waiting pay, 80% of the February wage thereafter and 100% from the fifteenth day of incapacity, counting the accident date as day one. A declared cassa member gets the supplement outside payroll."
         }
       }
     }

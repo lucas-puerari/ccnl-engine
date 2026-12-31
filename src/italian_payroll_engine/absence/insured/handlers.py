@@ -66,6 +66,7 @@ from italian_payroll_engine.absence.insured.term.policies import term_issues
 from italian_payroll_engine.absence.insured.term.rules import with_percentages
 from italian_payroll_engine.absence.part_time.week.rules import READING
 from italian_payroll_engine.absence.payer.rules import day_cover
+from italian_payroll_engine.absence.weekly.rules import quota_week_issues
 from italian_payroll_engine.compensation.hourly.absence.handlers import post_absence
 from italian_payroll_engine.compensation.hourly.absence.rules import span_days
 from italian_payroll_engine.decision.models import (
@@ -308,6 +309,7 @@ def _handle_work_injury(event: WorkInjuryEvent, ctx: _EventHandlerCtx) -> EventE
     effect.issues.extend((*asked, *probation_issues(rules, terms, event.injury_on)))
     effect.issues.extend((*left_open, *insurer_issues(clause, rules, pay.indemnity)))
     effect.issues.extend((*asked_days, *asked_wage, *comporto_issues, *payer_issues))
+    effect.issues.extend(quota_week_issues(held.quota, INJURY))
     effect.sickness_episode = recorded
     with_injury_ratei(effect, event, span, terms, rules, pay, ctx, advanced=advanced)
     days = span_days(span[0], span[1], event.injury_on, 0)

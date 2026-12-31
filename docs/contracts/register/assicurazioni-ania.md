@@ -10,7 +10,7 @@
 | **Lavoratori** | 57.281 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 11 su 192 |
+| **Clausole con risposta** | 12 su 193 |
 
 [← Scheda del contratto](../assicurazioni-ania.md)
 

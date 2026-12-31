@@ -8,7 +8,7 @@
 | **Codice CNEL** | K321 |
 | **Ultimo rinnovo** | 8 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 105 |
+| **Clausole con risposta** | 10 su 108 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -153,14 +153,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Protocollo CISAL 16 febbraio 2026 | non ancora calcolata |
     | Permessi retribuiti | Protocollo UGL 12 febbraio 2026 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 32 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 32 | calcolata |
+    | Infortunio sul lavoro | Art. 32(11) | non cambia la busta paga |
     | Infortunio sul lavoro | Art. 33 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 35(5), Art. 23(2) | calcolata |
     | Malattia | Art. 13 | non ancora calcolata |
     | Malattia | Art. 32 | calcolata |
     | Malattia | Art. 32 | calcolata, lettura da confermare |
+    | Malattia | Art. 32(2-3) | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
