@@ -91,7 +91,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 12 clausole, 6 calcolate"
+??? note "Paga base: 12 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo della retribuzione | Art. 74 | non ancora calcolata |
@@ -103,7 +103,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 8 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 90 | non ancora calcolata |
     | Minimo tabellare | Protocollo fibrocemento (3) | non ancora calcolata |
-    | Retribuzione a cottimo | Art. 69 | non ancora calcolata |
+    | Retribuzione a cottimo | Art. 69 | calcolata, lettura da confermare |
     | Retribuzione per interruzione del lavoro | Art. 73 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 9 clausole, 1 calcolata"
@@ -174,11 +174,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 15 | non ancora calcolata |
     | Permessi retribuiti | Protocollo fibrocemento (2) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 11 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (2 clausole) | Art. 32 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 9 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 32 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 32 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 9 | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 33 | calcolata |
     | Malattia (2 clausole) | Art. 33 | non ancora calcolata |
     | Malattia | Art. 77 | calcolata |

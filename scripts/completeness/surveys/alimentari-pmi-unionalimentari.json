@@ -1458,7 +1458,7 @@
       "clause": "art. 37",
       "text": 0,
       "page": 132,
-      "quote": "fino al raggiungimento del normale trattamento economico",
+      "quote": "fino al raggiungimento del normale trattamento economico\ncomplessivo netto che il lavoratore avrebbe globalmente percepito dall'inizio dell'assenza",
       "requirement_ids": [
         "workplace_injury_full_net_inail_topup"
       ]
@@ -1472,6 +1472,28 @@
       "quote": "per morte: euro 35.000,00 elevati a euro 38.000,00 dal 1° gennaio 2022;",
       "requirement_ids": [
         "workplace_injury_salespeople_death_or_invalidity_capital"
+      ]
+    },
+    {
+      "id": "absence_rules",
+      "variant": "unworked_hours",
+      "clause": "art. 45 b",
+      "text": 0,
+      "page": 142,
+      "quote": "b) le quote relative alle ore normali non lavorate o comunque non retribuibili nell'ambito\ndell’orario contrattuale saranno calcolate dividendo per 173 la retribuzione mensile e da\nquesta detratte.",
+      "requirement_ids": [
+        "absence_rules_unworked_hours"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "industrial_bakery",
+      "clause": "art. 36, panificazione industriale",
+      "text": 0,
+      "page": 129,
+      "quote": "le Parti fanno riferimento alle norme di legge e alle disposizioni applicative dell'Istituto\ninteressato.",
+      "requirement_ids": [
+        "workplace_injury_industrial_bakery"
       ]
     }
   ],

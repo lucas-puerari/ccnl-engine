@@ -13,39 +13,46 @@
       "discriminant": "unpaid_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules",
       "calculation": "absence_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Derived source does not unlock day posting. March 2026 level 4: EUR 1640.69 / 26 = EUR 63.10, versus the rejected day. Hourly deduction is unchanged at EUR 9.54 for a 40-hour week."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_an_unpaid_day_takes_a_twenty_sixth"
+      ],
+      "remediation": "Art. 145 c. 2: one twenty-sixth of the month for each unpaid day, EUR 63.10 at level 4."
     },
     {
       "id": "additional_months_supplementary_conguaglio",
       "institute": "additional_months",
       "variant": "supplementary_conguaglio",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 78 comma 5"
       },
       "discriminant": "supplementary_conguaglio",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: additional_months",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[supplementary]"
+      ],
+      "remediation": "Art. 78 c. 5: the 30% settles the 13th and 14th; the windows of the two months do not move."
     },
     {
       "id": "annual_leave_paid_and_accrual",
       "institute": "annual_leave",
       "variant": "paid_and_accrual",
       "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 125"
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 125 commi 5 e 7"
       },
       "discriminant": "paid_and_accrual",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_annual_leave_monthly_credit_and_pay",
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_ferie_and_permits_cumulate_short_calendar_months"
+      ],
+      "remediation": "Keep ordinary wages during annual leave and cumulate short calendar months, granting a rateo on a remainder of at least 15 days."
     },
     {
       "id": "annual_leave_parental_leave_accrual",
@@ -56,26 +63,30 @@
         "section": "Articolo 125 comma 9"
       },
       "discriminant": "parental_leave_accrual",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual leave continues to accrue through parental leave; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_full_parental_month_keeps_both_leave_credits"
+      ],
+      "remediation": "Credit annual leave during parental leave as service under the renewed Article 125."
     },
     {
       "id": "annual_leave_supplementary_conguaglio",
       "institute": "annual_leave",
       "variant": "supplementary_conguaglio",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 78 comma 5"
       },
       "discriminant": "supplementary_conguaglio",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[supplementary]"
+      ],
+      "remediation": "Art. 78 c. 5: the 30% settles the pay of the ferie; no other leave payment follows."
     },
     {
       "id": "annual_leave_twenty_six_days",
@@ -88,9 +99,11 @@
       "discriminant": "twenty_six_days",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.default_annual_days",
       "calculation": "src/italian_payroll_engine: annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.default_annual_days needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_annual_leave_monthly_credit_and_pay"
+      ],
+      "remediation": "Grant one twelfth of 26 days for a full month on the contractual six-day counting basis."
     },
     {
       "id": "base_salary_current_levels_2024_2027",
@@ -103,9 +116,16 @@
       "discriminant": "current_levels_2024_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle levels[*].base_salary reproduces table including QA 2395.44 on Sep 2026 and 7 1400.10; collect exact test for every level/tranche."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_june_2024_starting_minima",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[july-2024]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[september-2025]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[september-2026]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[june-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_renewal_table_adds_each_printed_tranche[december-2027]"
+      ],
+      "remediation": "Apply the dated increases to each of the ten June 2024 minima; the September tranches are in 2025 and 2026."
     },
     {
       "id": "base_salary_daily_divisor_26",
@@ -118,9 +138,11 @@
       "discriminant": "daily_divisor_26",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.daily_divisor_method needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_daily_divisor_sets_the_contractual_holiday_quota"
+      ],
+      "remediation": "Divide monthly pay by 26 for the contractual daily quota; actual unpaid day posting has a separate verification gate."
     },
     {
       "id": "base_salary_extra_and_surroga",
@@ -131,26 +153,35 @@
         "section": "Articolo 152"
       },
       "discriminant": "extra_and_surroga",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.hourly_pay",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement level-specific minimum hourly extra-work rates (€13.80/13.15/12.58/12.42/11.63 for levels 4–7), minimum four hours, including deferred compensation and TFR; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-6s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_service_pays_each_four_hour_floor_inclusively[level-7]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_extra_local_amount_is_added_to_national_floor"
+      ],
+      "remediation": "Pay each extra service at least four hours at its inclusive hourly rate; add any better local amount stated by the employer."
     },
     {
       "id": "base_salary_higher_duties",
       "institute": "base_salary",
       "variant": "higher_duties",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 56"
       },
       "discriminant": "higher_duties",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/compensation/change",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher duties level, and absorbability of retained excess; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_higher_duties_text.py::test_fiavet_prices_higher_duties_at_the_new_daily_rate"
+      ],
+      "remediation": "Pay the higher level for declared days of higher duties; record permanent assignment as a level change when it takes effect."
     },
     {
       "id": "base_salary_hourly_divisor_172_192",
@@ -179,11 +210,13 @@
         "section": "Articolo 148 comma 3"
       },
       "discriminant": "minor_agency_contingency",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary_by_subsector.agenzie_minori",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apply minor-agency contingency values; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-4]"
+      ],
+      "remediation": "Treat contingency as already bundled in the minor-agency minimum; do not subtract a separate contingency difference."
     },
     {
       "id": "base_salary_minor_agency_reduction",
@@ -194,11 +227,20 @@
         "section": "Articolo 148"
       },
       "discriminant": "minor_agency_reduction",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary_by_subsector.agenzie_minori",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement subtract minor-agency level-specific reductions from current minimum; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-3]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-5]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-6s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-6]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_minor_agency_reduces_the_bundled_minimum_once[level-7]"
+      ],
+      "remediation": "Use the reduced pay table only for the declared direct-selling minor-agency profile; no reduction is listed for QA or QB."
     },
     {
       "id": "base_salary_part_time_pro_rata",
@@ -211,9 +253,11 @@
       "discriminant": "part_time_pro_rata",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_the_monthly_minimum_is_proportional_to_hours"
+      ],
+      "remediation": "Apply the contracted-to-full-time weekly ratio to the monthly minimum."
     },
     {
       "id": "base_salary_post_partum_part_time",
@@ -226,9 +270,9 @@
       "discriminant": "post_partum_part_time",
       "rule": "",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement prorate salary during post-partum agreed part time; collect exact test."
+      "remediation": "2019 Art. 180 p. 70 “trasformare temporaneamente”: eligibility for temporary part time, not a distinct payroll rate."
     },
     {
       "id": "base_salary_probation_floor",
@@ -239,11 +283,13 @@
         "section": "Articolo 105 comma 3"
       },
       "discriminant": "probation_floor",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].base_salary",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement enforce minimum in probation; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_wage_tables_text.py::test_probation_pays_the_contractual_level_minimum"
+      ],
+      "remediation": "Use the same minimum for the worker’s level during probation; there is no separate probation rate."
     },
     {
       "id": "base_salary_student_local_agreement",
@@ -256,9 +302,9 @@
       "discriminant": "student_local_agreement",
       "rule": "",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement read local student rate and compute short fixed-term pay; collect exact test."
+      "remediation": "2019 Art. 100 p. 43 “la contrattazione integrativa può prevedere”: no national student rate; local agreement decides pay."
     },
     {
       "id": "base_salary_weekend_part_time",
@@ -271,39 +317,45 @@
       "discriminant": "weekend_part_time",
       "rule": "",
       "calculation": "src/italian_payroll_engine: base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement weekend reduced-hours pay; collect exact test."
+      "remediation": "2019 Art. 83 p. 39: “almeno otto ore settimanali”. Weekend hiring eligibility and scheduling only; ordinary part-time pay still applies."
     },
     {
       "id": "bilateral_funds_contribution",
       "institute": "bilateral_funds",
       "variant": "contribution",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 22 comma 1"
       },
       "discriminant": "base salary plus contingency, fourteen instalments",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds",
       "calculation": "src/italian_payroll_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute 0.20% employee and 0.20% employer contribution on pay plus contingency for 14 payments; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_bilateral_fund_each_side_contributes_two_per_thousand[ordinary]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_bilateral_fund_each_side_contributes_two_per_thousand[extra-month]"
+      ],
+      "remediation": "Apply 0.20% each to the bundled wage over fourteen payments when the bilateral contribution is remitted."
     },
     {
       "id": "bilateral_funds_nonpayment_edr",
       "institute": "bilateral_funds",
       "variant": "nonpayment_edr",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 22 comma 3"
       },
       "discriminant": "employer does not remit bilateral contributions",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds",
       "calculation": "src/italian_payroll_engine: bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay nonabsorbable 0.60% EDR for 14 payments upon nonpayment; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_omitted_bilateral_contribution_becomes_regular_pay[ordinary]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_omitted_bilateral_contribution_becomes_regular_pay[extra-month]"
+      ],
+      "remediation": "Replace a missed bilateral remittance with 0.60% non-absorbable ordinary pay on fourteen payments, including the TFR base."
     },
     {
       "id": "bilateral_income_support_pass_through_employer",
@@ -329,11 +381,13 @@
         "section": "Articolo 11"
       },
       "discriminant": "company negotiated results agreement",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/variable_pay",
       "calculation": "src/italian_payroll_engine: bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement agreement-driven variable results award and verify with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_local_result_bonus_does_not_accrue_other_entitlements"
+      ],
+      "remediation": "Take the certified local award as a productivity bonus; do not accrue other entitlements on it."
     },
     {
       "id": "cash_handling_responsible_cashier",
@@ -344,11 +398,13 @@
         "section": "Articolo 159"
       },
       "discriminant": "responsible_cashier",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].fixed_allowances",
       "calculation": "src/italian_payroll_engine: cash_handling",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 5% minimum for responsible cashiers; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_cashier_allowance_only_uses_the_bundled_minimum"
+      ],
+      "remediation": "Use the cashier role only for continuous till or exchange duties with full shortage liability; apply 5% to the bundled minimum."
     },
     {
       "id": "company_supplement_provincial_existing",
@@ -385,15 +441,15 @@
       "institute": "equalisation_element",
       "variant": "no_integrative_agreement",
       "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 13"
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 13 commi 1-9"
       },
       "discriminant": "absence of company or regional supplementary agreement; applicable premium trigger",
       "rule": "",
       "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement premium bands, eligibility, pro-rating, absorption and exceptions; collect a test."
+      "remediation": "The EUR 222 level-4 local target is not the November fallback. Compute it only against agreed objectives and local due dates."
     },
     {
       "id": "equalisation_element_november_2027_fallback",
@@ -404,26 +460,35 @@
         "section": "Articolo 13 comma 10"
       },
       "discriminant": "november_2027_fallback",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.equalisation_element",
       "calculation": "src/italian_payroll_engine: equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 186/158/140/112 in November 2027 if agreement not reached by Oct 2026; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_november_2027_fallback_pays_the_printed_band[qa]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_november_2027_fallback_pays_the_printed_band[level-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_november_2027_fallback_pays_the_printed_band[level-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_november_2027_fallback_pays_the_printed_band[level-6s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_fallback_is_adjusted_for_service_and_absorption"
+      ],
+      "remediation": "Pay the November 2027 fallback only for eligible workers; adjust for prior-year days, part time and eligible absorption."
     },
     {
       "id": "fourteenth_month_all",
       "institute": "fourteenth_month",
       "variant": "all",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 158"
       },
       "discriminant": "all",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.fourteenth_accrual",
       "calculation": "src/italian_payroll_engine: fourteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_july_fourteenth_and_christmas_thirteenth_pay_a_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_unpaid_absence_reduces_both_ratei"
+      ],
+      "remediation": "Pay the June 30 pay basis in July for the July-to-June accrual window; remove unpaid days when counting ratei."
     },
     {
       "id": "fourteenth_month_maternity_paternity_full",
@@ -434,11 +499,14 @@
         "section": "Articolo 158 comma 6"
       },
       "discriminant": "maternity_paternity_full",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.parental_leave_accrual",
       "calculation": "src/italian_payroll_engine: fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 14th accrual for maternity/paternity from July 2024; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_maternity_and_paternity_keep_both_payments_whole[maternity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_maternity_and_paternity_keep_both_payments_whole[paternity]"
+      ],
+      "remediation": "Count compulsory maternity, alternative paternity and compulsory paternity toward the full 14th from signing."
     },
     {
       "id": "fourteenth_month_parental_from_dec_2027",
@@ -449,11 +517,14 @@
         "section": "Articolo 158 comma 6"
       },
       "discriminant": "parental_from_dec_2027",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.parental_leave_accrual",
       "calculation": "src/italian_payroll_engine: fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 14th parental-leave accrual starting December 2027; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_parental_leave_fourteenth_switches_in_december_2027[before-december-2027]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_parental_leave_fourteenth_switches_in_december_2027[from-december-2027]"
+      ],
+      "remediation": "Exclude parental leave from the 14th before December 2027, then include it starting December 1."
     },
     {
       "id": "function_allowance_quadri",
@@ -464,11 +535,14 @@
         "section": "Articolo 140"
       },
       "discriminant": "quadri",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].fixed_allowances",
       "calculation": "src/italian_payroll_engine: function_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 75 A / EUR 70 B absorbable allowance; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_quadri_allowance_and_absorption_only_in_paid_months[qa]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_quadri_allowance_and_absorption_only_in_paid_months[qb]"
+      ],
+      "remediation": "Pay EUR 75 for QA and EUR 70 for QB, offset by individual pay only in the instalments in which that pay is due."
     },
     {
       "id": "gender_violence_leave_employer_extra_3_months",
@@ -479,11 +553,14 @@
         "section": "Congedi vittime violenza comma 7"
       },
       "discriminant": "employer_extra_3_months",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.gender_violence",
       "calculation": "src/italian_payroll_engine: gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement three extra paid employer-funded months subject to documented eligibility; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_extended_protection_leave_pays_and_preserves_accruals[split]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_extended_protection_leave_pays_and_preserves_accruals[employer]"
+      ],
+      "remediation": "On request, pay the additional protected leave on the last fixed and continuing wages, separately from the INPS share."
     },
     {
       "id": "gender_violence_leave_inps_100_and_accrual",
@@ -494,41 +571,32 @@
         "section": "Congedi vittime violenza commi 5-6"
       },
       "discriminant": "inps_100_and_accrual",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.gender_violence",
       "calculation": "src/italian_payroll_engine: gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement advance full fixed continuous earnings through INPS and accrue 13th, 14th, leave, TFR; collect exact test."
-    },
-    {
-      "id": "gender_violence_leave_protected_3_months",
-      "institute": "gender_violence_leave",
-      "variant": "protected_3_months",
-      "source": {
-        "document_id": "fiavet-2024-07-26",
-        "section": "Congedi per le donne vittime di violenza di genere"
-      },
-      "discriminant": "protected_3_months",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: gender_violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement three-month protected leave and corresponding statutory allowance; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_extended_protection_leave_pays_and_preserves_accruals[inps]"
+      ],
+      "remediation": "Preserve the contractual fourteenth payment and other accruals during protected leave; statutory indemnity is advanced."
     },
     {
       "id": "health_fund_fixed_term_opt_in",
       "institute": "health_fund",
       "variant": "fixed_term_opt_in",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 161 comma 7"
       },
       "discriminant": "fixed_term_opt_in",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds",
       "calculation": "src/italian_payroll_engine: health_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement optional fixed-term enrollment and recovery of unworked-month dues; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_fixed_term_est_recovers_full_unworked_months[enrolled]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_fixed_term_est_recovers_full_unworked_months[no-request]",
+        "tests/knowledge/italian_payroll_engine/fund/test_fiavet_bilateral_and_allowances_text.py::test_fixed_term_est_recovers_full_unworked_months[exactly-three-months]"
+      ],
+      "remediation": "Enroll a requesting worker on a term over three months and recover the full contribution for remaining idle months at termination."
     },
     {
       "id": "health_fund_nonpayment_edr",
@@ -544,12 +612,12 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_unpaid_owes_the_element",
-        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[agenzie-viaggio-fiavet-fondo_est-130.21]",
+        "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_hour_of_overtime_holds_the_element[agenzie-viaggio-fiavet-fondo_est-130.95]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_a_part_timer_has_it_whole_only_where_the_text_says_so[agenzie-viaggio-fiavet-fondo_est-16.00-8.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_payments_beyond_the_twelve_months[agenzie-viaggio-fiavet-fondo_est-16.00-16.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_omitted_fund_proportion_text.py::test_the_ratei_of_the_end_have_their_part[agenzie-viaggio-fiavet-fondo_est-4.00-12.00]"
       ],
-      "remediation": "Recheck arts. 139 and 161 at the next renewal."
+      "remediation": "Recheck the non-assorbable EST substitute on renewal and distinguish it from the bilateral fund substitute."
     },
     {
       "id": "health_fund_ordinary_and_part_time",
@@ -569,7 +637,7 @@
         "tests/knowledge/italian_payroll_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_paid_posts_both_shares[2026-10.00]",
         "tests/knowledge/italian_payroll_engine/fund/test_fiavet_health_funds_text.py::test_fondo_est_paid_posts_both_shares[2027-13.00]"
       ],
-      "remediation": "Recheck arts. 139 and 161 at the next renewal."
+      "remediation": "Recheck ordinary and part-time EST shares and entry fees when Article 161 is amended."
     },
     {
       "id": "health_fund_quadri",
@@ -586,7 +654,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/fund/test_fiavet_health_funds_text.py::test_quas_rates_of_art_139"
       ],
-      "remediation": "Recheck arts. 139 and 161 at the next renewal."
+      "remediation": "Recheck the annual Qu.A.S. contributions for QA and QB when Article 139 is amended."
     },
     {
       "id": "maternity_holiday_integration",
@@ -597,41 +665,30 @@
         "section": "Articolo 121"
       },
       "discriminant": "holiday_integration",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.maternity",
       "calculation": "src/italian_payroll_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement integrate maternity statutory holiday allowance; collect exact test."
-    },
-    {
-      "id": "maternity_leave_inps_80",
-      "institute": "maternity",
-      "variant": "leave_inps_80",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 174 comma 9"
-      },
-      "discriminant": "leave_inps_80",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.capability_basis",
-      "calculation": "src/italian_payroll_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Bundle capability basis does not encode 80% statutory INPS maternity indemnity; implement and test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_maternity_top_up_covers_named_holidays_with_the_month"
+      ],
+      "remediation": "Cover holidays in compulsory maternity within the daily integration; do not pay the same shortfall separately."
     },
     {
       "id": "maternity_net_100_five_months",
       "institute": "maternity",
       "variant": "net_100_five_months",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 175"
       },
       "discriminant": "net_100_five_months",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.maternity",
       "calculation": "src/italian_payroll_engine: maternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement top up five maternity months to 100% net including 13th; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_five_month_top_up_for_maternity_or_alternative_paternity"
+      ],
+      "remediation": "Integrate compulsory maternity to 100% of daily net remuneration in the first five calendar months."
     },
     {
       "id": "night_work_night_interval",
@@ -644,24 +701,9 @@
       "discriminant": "night_interval",
       "rule": "",
       "calculation": "src/italian_payroll_engine: night_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement identify night-work hours; collect exact test."
-    },
-    {
-      "id": "nursing_breaks_inps_paid",
-      "institute": "nursing_breaks",
-      "variant": "inps_paid",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 177"
-      },
-      "discriminant": "inps_paid",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: nursing_breaks",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement advance reimbursed paid nursing breaks; collect exact test."
+      "remediation": "2019 Art. 114 p. 47 “tra le ore 22:00 e le 6:00 del mattino”: classification interval, no ordinary night differential in this article."
     },
     {
       "id": "overtime_holiday_40",
@@ -678,7 +720,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[holiday-26.71]"
       ],
-      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
+      "remediation": "Retain the Fiavet-only 40% holiday overtime rate and check the seasonal rest exception on renewal."
     },
     {
       "id": "overtime_multiperiod_exemption",
@@ -689,11 +731,14 @@
         "section": "Articolo 110 comma 4"
       },
       "discriminant": "multiperiod_exemption",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement exclude up to 48 hours for 20 scheduled weeks of flexitime; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_hours_within_the_multiweek_programme_have_no_premium[weekday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_hours_within_the_multiweek_programme_have_no_premium[saturday]"
+      ],
+      "remediation": "Art. 110 cc. 4 and 7: the hours of the programme are in the pay of the month."
     },
     {
       "id": "overtime_multiperiod_threshold",
@@ -704,11 +749,13 @@
         "section": "Articolo 110 comma 8"
       },
       "discriminant": "multiperiod_threshold",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apply programmed period threshold; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_hours_beyond_the_multiweek_programme_are_overtime"
+      ],
+      "remediation": "Art. 110 c. 8: overtime starts from the first hour past the programme."
     },
     {
       "id": "overtime_night_50",
@@ -725,22 +772,24 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[night-28.62]"
       ],
-      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
+      "remediation": "Retain 50% for qualifying night overtime; regular service shifts do not take this rate."
     },
     {
       "id": "overtime_part_time_supplementary_30",
       "institute": "overtime",
       "variant": "part_time_supplementary_30",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 78 comma 5"
       },
       "discriminant": "part_time_supplementary_30",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 30% supplementary rate inclusive of 13th, 14th, leave and TFR accrual; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[supplementary]"
+      ],
+      "remediation": "Art. 78 c. 5: two hours at 130% are EUR 24.80 at level 4."
     },
     {
       "id": "overtime_seasonal_compensatory_rest",
@@ -772,7 +821,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[weekday-24.80]"
       ],
-      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
+      "remediation": "Apply 30% to ordinary overtime and recheck the first tier on renewal."
     },
     {
       "id": "paid_permits_annual_104",
@@ -783,11 +832,13 @@
         "section": "Articolo 108"
       },
       "discriminant": "annual_104",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.permits",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement accrue 104 annual paid reduced-hours permits; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_permit_hours_include_former_holidays"
+      ],
+      "remediation": "Accrue 104 annual permit hours, including 32 for abolished holidays, without creating a second paid pool."
     },
     {
       "id": "paid_permits_anti_violence_assembly_1",
@@ -813,11 +864,14 @@
         "section": "Articolo 129"
       },
       "discriminant": "bereavement_5_plus_3",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement up to 5 paid days plus 3 for travel distance; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_approved_special_leave_keeps_the_monthly_minimum[family]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_approved_special_leave_keeps_the_monthly_minimum[family-distance]"
+      ],
+      "remediation": "Art. 129 c. 1: five calendar days paid whole, three more for the distance."
     },
     {
       "id": "paid_permits_dismissal_job_search",
@@ -835,21 +889,6 @@
       "remediation": "Implement two daily search hours during dismissal notice; collect exact test."
     },
     {
-      "id": "paid_permits_election_duty",
-      "institute": "paid_permits",
-      "variant": "election_duty",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 130"
-      },
-      "discriminant": "election_duty",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement treat election-office attendance as worked days; collect exact test."
-    },
-    {
       "id": "paid_permits_marriage_15_days",
       "institute": "paid_permits",
       "variant": "marriage_15_days",
@@ -858,11 +897,13 @@
         "section": "Articolo 128"
       },
       "discriminant": "marriage_15_days",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 15 paid marriage/civil-union days except probation; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_approved_special_leave_keeps_the_monthly_minimum[marriage]"
+      ],
+      "remediation": "Art. 128: fifteen calendar days paid whole, outside the probation; five more unpaid on request."
     },
     {
       "id": "paid_permits_parental_leave_accrual",
@@ -873,11 +914,13 @@
         "section": "Articolo 108 comma 7"
       },
       "discriminant": "parental_leave_accrual",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.permits",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement accrue 104 annual hours through maternity paternity and parental leave; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_full_parental_month_keeps_both_leave_credits"
+      ],
+      "remediation": "Retain permit credit for a month of parental leave despite the general rule excluding unpaid absences."
     },
     {
       "id": "paid_permits_rsu",
@@ -948,11 +991,13 @@
         "section": "Articolo 131"
       },
       "discriminant": "study_150_hours",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.study_permits.right_to_study",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement study leave up to 150 hours over three years subject to 50-employee threshold; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_paid_permits_text.py::test_approved_study_hours_keep_pay_up_to_the_three_year_quota"
+      ],
+      "remediation": "Pay up to 150 hours over three years after employer approval; the employer certifies the 50-worker threshold, course and aggregate limits."
     },
     {
       "id": "paid_permits_union_assembly",
@@ -993,11 +1038,14 @@
         "section": "Articolo 108 commi 5-7"
       },
       "discriminant": "unused_and_prorated",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.leave_rules.permit_deadline",
       "calculation": "src/italian_payroll_engine: paid_permits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pay unused permits and prorate short employment, excluding unpaid absences; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_carried_permits_pay_the_current_hourly_quotient_in_june",
+        "tests/knowledge/italian_payroll_engine/leave/test_fiavet_leave_text.py::test_ferie_and_permits_cumulate_short_calendar_months"
+      ],
+      "remediation": "Carry unused permits no later than June where elected; pay leftovers at the current hourly quota and cumulate part-month service."
     },
     {
       "id": "paid_training_apprentice_outside_shift",
@@ -1032,21 +1080,6 @@
       "remediation": "Implement 32 additional paid training hours for safety delegates; collect exact test."
     },
     {
-      "id": "parental_leave_inps_30",
-      "institute": "parental_leave",
-      "variant": "inps_30",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 174 comma 9"
-      },
-      "discriminant": "inps_30",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement advance statutory parental indemnity subject to current law; collect exact test."
-    },
-    {
       "id": "part_time_elastic_annual_allowance",
       "institute": "part_time_elastic",
       "variant": "annual_allowance",
@@ -1055,11 +1088,15 @@
         "section": "Articolo 82 comma 2"
       },
       "discriminant": "annual_allowance",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.elastic_allowance",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement alternative annual allowance at least EUR 120 in monthly instalments; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_elastic_allowance_pays_a_monthly_twelfth",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_elastic_allowance_replaces_only_the_one_and_a_half_percent[moved]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_elastic_allowance_replaces_only_the_one_and_a_half_percent[added]"
+      ],
+      "remediation": "Art. 82 c. 2: at least EUR 120 a year by twelfths, in place of the 1.5% alone."
     },
     {
       "id": "part_time_elastic_increase_31_5",
@@ -1070,11 +1107,13 @@
         "section": "Articolo 81 comma 7"
       },
       "discriminant": "increase_31_5",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 31.5% increase-of-hours premium; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[added]"
+      ],
+      "remediation": "Art. 81 c. 7: the added hours are paid with 31.5% more; two are EUR 25.09."
     },
     {
       "id": "part_time_elastic_shift_1_5",
@@ -1085,11 +1124,13 @@
         "section": "Articolo 81 comma 6"
       },
       "discriminant": "shift_1_5",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: part_time_elastic",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 1.5% changed scheduling premium; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[moved]"
+      ],
+      "remediation": "Art. 81 c. 6: 1.5% on the moved hours, already in the pay of the month; two are EUR 0.29."
     },
     {
       "id": "paternity_alternative_maternity_topup",
@@ -1100,26 +1141,13 @@
         "section": "Articolo 174 comma 2 lettera b"
       },
       "discriminant": "alternative paternity due to death, illness, abandonment or exclusive care",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.maternity",
       "calculation": "src/italian_payroll_engine: paternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply maternity treatment to alternative paternal leave; collect exact test."
-    },
-    {
-      "id": "paternity_obligatory_100",
-      "institute": "paternity",
-      "variant": "obligatory_100",
-      "source": {
-        "document_id": "fiavet-2024-07-26",
-        "section": "Articolo 174 comma 2 lettera c"
-      },
-      "discriminant": "10 working days or 20 for multiple birth",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: paternity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Advance INPS-funded 100% wage for 10 or 20 days and verify by collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_insured_leave_text.py::test_five_month_top_up_for_maternity_or_alternative_paternity"
+      ],
+      "remediation": "Apply the same five-month net top-up when alternative paternity replaces compulsory maternity."
     },
     {
       "id": "pension_fund_fonte",
@@ -1136,7 +1164,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/pension_fund/test_fonte_enrolment_fees_text.py::test_fiavet_art_160"
       ],
-      "remediation": "Recheck art. 160 c. 3 at the next renewal: 0.55% each of the TFR base. The enrolment fee, 11.88 EUR of the employer and 3.62 of the worker (Fon.Te. instructions of 28 November 2025, p. 11), falls in the month of PensionFundEnrolment.enrolled_on."
+      "remediation": "Check the 0.55% shares on TFR pay on renewal. The enrolment month posts EUR 11.88 employer and EUR 3.62 worker entry fees."
     },
     {
       "id": "relocation_family_head",
@@ -1147,11 +1175,13 @@
         "section": "Articolo 185"
       },
       "discriminant": "family_head",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.relocation_months.family",
       "calculation": "src/italian_payroll_engine: relocation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement one month wages plus travel, goods and up to six months lost rent for family head; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_residence_transfer_allowance[family]"
+      ],
+      "remediation": "Post one month of normal pay when the transferee heads a household with dependants; keep documented refunds separate."
     },
     {
       "id": "relocation_without_dependents",
@@ -1162,11 +1192,13 @@
         "section": "Articolo 185 comma 2"
       },
       "discriminant": "without_dependents",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.relocation_months.alone",
       "calculation": "src/italian_payroll_engine: relocation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement half-month relocation indemnity plus documented expenses; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_residence_transfer_allowance[alone]"
+      ],
+      "remediation": "Pay half a month for the transferee who does not meet the family condition; the right to refunds is unchanged."
     },
     {
       "id": "seniority_military_recall",
@@ -1209,9 +1241,13 @@
       "discriminant": "six_triennial",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.seniority_increments",
       "calculation": "src/italian_payroll_engine: seniority",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.seniority_increments needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_increments_text.py::test_first_step_starts_next_month_and_no_seventh_step_accrues",
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_increments_text.py::test_first_step_uses_service_after_age_eighteen",
+        "tests/knowledge/italian_payroll_engine/seniority/test_fiavet_increments_text.py::test_promotion_reprices_prior_steps_only_at_the_next_maturity"
+      ],
+      "remediation": "Grant six triennial steps, starting the next month; count from age 18 where applicable and reprice after promotion at the next maturity."
     },
     {
       "id": "seniority_war_veteran_credit",
@@ -1260,7 +1296,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_fiavet_sickness_bands_text.py::test_the_targets_of_art_165"
       ],
-      "remediation": "Recheck art. 165 at the next renewal."
+      "remediation": "Recheck the Fiavet sickness band beginning on the twenty-first day when Article 165 is amended."
     },
     {
       "id": "sickness_days_1_to_20",
@@ -1277,7 +1313,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_fiavet_sickness_bands_text.py::test_the_targets_of_art_165"
       ],
-      "remediation": "Recheck art. 165 at the next renewal."
+      "remediation": "Recheck the initial Fiavet sickness band and its waiting days on amendment of Article 165."
     },
     {
       "id": "sickness_oncological_extra",
@@ -1335,9 +1371,13 @@
       "discriminant": "november_fourth",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_fourth_of_november_on_its_own_date[fourth-on-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_fourth_of_november_on_its_own_date[ordinary-day]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_fourth_of_november_worked_pays_hours_without_premium"
+      ],
+      "remediation": "Pay actual November 4 hours without a premium, or one daily quota on weekly rest; cash is not due when compensatory rest is granted."
     },
     {
       "id": "sunday_holiday_paid_holiday",
@@ -1350,9 +1390,12 @@
       "discriminant": "paid_holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.sunday_holidays needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_paid_holiday_keeps_salary_and_pays_extra_on_rest[easter-monday-on-rest]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_paid_holiday_keeps_salary_and_pays_extra_on_rest[easter-monday-off-rest]"
+      ],
+      "remediation": "Keep the full monthly minimum for an unworked listed holiday and add one contractual day if it falls on weekly rest."
     },
     {
       "id": "sunday_holiday_sunday_10",
@@ -1365,9 +1408,11 @@
       "discriminant": "sunday_10",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.supplement_bands[U_SUNDAY_1]",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle U_SUNDAY_1 provides 10% on Sunday ordinary hours with alternative weekly rest, read by working_time/supplement; collect a FIAVET-specific test checking the base (paga base plus contingenza), hours and rest condition."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_ordinary_sunday_work_with_rest_elsewhere"
+      ],
+      "remediation": "Pay 10% of the hourly bundled minimum on ordinary Sunday hours with rest elsewhere; a personal supplement is outside that base."
     },
     {
       "id": "sunday_holiday_worked_holiday_40",
@@ -1380,9 +1425,11 @@
       "discriminant": "worked_holiday_40",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.supplement_bands[U_HOLIDAY_0]",
       "calculation": "src/italian_payroll_engine: sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle U_HOLIDAY_0 computes ordinary festive hours at 40% extra with hours paid apart; collect a FIAVET-specific test checking normal holiday pay plus the worked hours at 140%, distinct from festive overtime."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_holidays_text.py::test_worked_holiday_pays_hours_at_one_hundred_forty_percent"
+      ],
+      "remediation": "Pay holiday hours separately from monthly wages and add the Fiavet 40% premium, posting each component to cents."
     },
     {
       "id": "telework_expenses_communication_costs",
@@ -1408,11 +1455,13 @@
         "section": "Articolo 59 comma 4"
       },
       "discriminant": "apprentice_end",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice.apprentice_end_days",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 30-day apprentice-end notice and substitute indemnity; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_apprenticeship_notice_runs_for_thirty_days_from_the_training_end"
+      ],
+      "remediation": "Start the 30-day notice at the apprenticeship term and retain apprenticeship pay over that notice."
     },
     {
       "id": "termination_notice_good_cause_resignation",
@@ -1438,26 +1487,31 @@
         "section": "Articolo 189"
       },
       "discriminant": "level_and_tenure",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle notice bands match the text and collected tests exercise over-ten-years levels 1, 2 and 4, but no exact test covers all 15 level/tenure bands; collect the others."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_notice_table_has_all_three_tenure_bands_for_both_causes",
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_unworked_notice_is_paid_on_dismissal_and_withheld_on_resignation"
+      ],
+      "remediation": "Select one of three service bands per level group for either party and start on the next first or sixteenth."
     },
     {
       "id": "termination_notice_maternity_resignation",
       "institute": "termination_notice",
       "variant": "maternity_resignation",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 174 comma 5"
       },
       "discriminant": "maternity_resignation",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice.bands",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement notice indemnity on eligible parental resignation; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_protected_resignation_pays_the_contractual_dismissal_band"
+      ],
+      "remediation": "Use the contractual dismissal band on certified protected resignation; the worker does not owe notice."
     },
     {
       "id": "termination_notice_no_notice_after_comporto",
@@ -1485,24 +1539,11 @@
       "discriminant": "substitute_and_deduction",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
       "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice needs an exact collected scenario checking the signed text values and all variant conditions."
-    },
-    {
-      "id": "termination_tfr_general",
-      "institute": "termination_tfr",
-      "variant": "general",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 198"
-      },
-      "discriminant": "general",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement calculate TFR on every termination under statute; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_unworked_notice_is_paid_on_dismissal_and_withheld_on_resignation"
+      ],
+      "remediation": "Pay normal wages for unworked dismissal notice or deduct the matching debt when ordinary resignation notice is not worked."
     },
     {
       "id": "termination_tfr_marriage_resignation",
@@ -1550,49 +1591,39 @@
       "remediation": "Implement historical pre-June 1982 amounts and monthly rounding; collect exact test."
     },
     {
-      "id": "termination_tfr_probation",
-      "institute": "termination_tfr",
-      "variant": "probation",
-      "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 105 comma 2"
-      },
-      "discriminant": "probation",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pay TFR on termination during probation; collect exact test."
-    },
-    {
       "id": "termination_tfr_supplementary_conguaglio",
       "institute": "termination_tfr",
       "variant": "supplementary_conguaglio",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 78 comma 5"
       },
       "discriminant": "supplementary_conguaglio",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Account for 30% flat-rate conguaglio of part-time supplementary work in deferred accruals; collect test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_part_time_text.py::test_part_time_hours_pay_the_contractual_premium[supplementary]"
+      ],
+      "remediation": "Art. 78 c. 5: the 30% settles the TFR; the hours accrue none and bear the 0.50% of the law."
     },
     {
       "id": "thirteenth_month_all",
       "institute": "thirteenth_month",
       "variant": "all",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articolo 157"
       },
       "discriminant": "all",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.accrual_rule",
       "calculation": "src/italian_payroll_engine: thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.additional_months needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_july_fourteenth_and_christmas_thirteenth_pay_a_month",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_unpaid_absence_reduces_both_ratei"
+      ],
+      "remediation": "Pay the Christmas month at current pay and deduct non-protected unpaid periods when accruing twelfths."
     },
     {
       "id": "thirteenth_month_maternity_paternity_parental_full",
@@ -1603,11 +1634,15 @@
         "section": "Articolo 157 comma 4"
       },
       "discriminant": "maternity_paternity_parental_full",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.parental_leave_accrual",
       "calculation": "src/italian_payroll_engine: thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement full 13th accrual and payment for maternity, paternity and parental leave; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_maternity_and_paternity_keep_both_payments_whole[maternity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_maternity_and_paternity_keep_both_payments_whole[paternity]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_extra_months_text.py::test_parental_leave_fourteenth_switches_in_december_2027[before-december-2027]"
+      ],
+      "remediation": "Keep full Christmas accrual during maternity, both paternity leaves and parental leave under the 2024 clause."
     },
     {
       "id": "training_fund_quadrifor",
@@ -1635,11 +1670,13 @@
         "section": "Articolo 184 comma 2"
       },
       "discriminant": "domestic_full_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.rate",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[full]"
+      ],
+      "remediation": "A whole day on domestic assignment pays 15% of a twenty-sixth of monthly pay."
     },
     {
       "id": "travel_allowance_domestic_partial_day",
@@ -1650,11 +1687,14 @@
         "section": "Articolo 184 comma 2"
       },
       "discriminant": "domestic_partial_day",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.partial_rate",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[partial]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[six-hours]"
+      ],
+      "remediation": "Use the 10% daily share only when a domestic absence exceeds six hours and is shorter than a day."
     },
     {
       "id": "travel_allowance_habitual_traveller",
@@ -1665,11 +1705,14 @@
         "section": "Articolo 184 comma 3"
       },
       "discriminant": "habitual_traveller",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.habitual_discount",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.habitual_rate",
       "calculation": "src/italian_payroll_engine: travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.habitual_discount needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[habitual-full]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_travel_text.py::test_mission_allowance[habitual-partial]"
+      ],
+      "remediation": "Use a flat 10% daily share for habitual domestic travel, not a second reduction of the partial-day rate."
     },
     {
       "id": "travel_allowance_international",
@@ -1684,7 +1727,7 @@
       "calculation": "src/italian_payroll_engine: travel_allowance",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.travel_allowance.daily_share.abroad_rate needs an exact collected scenario checking the signed text values and all variant conditions."
+      "remediation": "Full non-habitual days pay 20%; partial and habitual trips abroad still need a foreign-rate override instead of the domestic 10%."
     },
     {
       "id": "travel_reimbursement_mission_expenses",
@@ -1699,7 +1742,7 @@
       "calculation": "src/italian_payroll_engine: travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement actual travel, lodging and meal costs on work missions; collect exact test."
+      "remediation": "Support documented travel, necessary board and lodging, and authorized, proven mission costs as refunds separate from the diaria."
     },
     {
       "id": "travel_reimbursement_probation_out_of_province",
@@ -1729,7 +1772,7 @@
       "calculation": "src/italian_payroll_engine: travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement reimburse recall travel expenses; collect exact test."
+      "remediation": "Price actual documented early return and any second trip back to the holiday location separately from vacation pay."
     },
     {
       "id": "travel_reimbursement_transfer_return",
@@ -1744,7 +1787,7 @@
       "calculation": "src/italian_payroll_engine: travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement return trip if relocated employee dismissed and returns within six months; collect exact test."
+      "remediation": "Provide a separate documented return-cost refund when a dismissed transferee returns within six months, or later in force majeure."
     },
     {
       "id": "union_contributions_covelco",
@@ -1755,11 +1798,14 @@
         "section": "Articoli 38-41"
       },
       "discriminant": "covelco",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.health_funds",
       "calculation": "src/italian_payroll_engine: union_contributions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement calculate optional union assistance levy and opt-out; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fiavet_union_withholding_text.py::test_covelco_uses_current_pay_and_both_shares[september]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fiavet_union_withholding_text.py::test_covelco_uses_current_pay_and_both_shares[christmas]"
+      ],
+      "remediation": "Withhold 0.10% of paid wages and match it with 0.10% employer share; a written refusal leaves both shares out."
     },
     {
       "id": "union_contributions_member_authorized",
@@ -1770,11 +1816,14 @@
         "section": "Articolo 53"
       },
       "discriminant": "member_authorized",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.union_dues",
       "calculation": "src/italian_payroll_engine: union_contributions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement calculate authorized union membership deduction; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fiavet_union_withholding_text.py::test_union_dues_use_the_january_minimum_after_a_raise[september]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_fiavet_union_withholding_text.py::test_union_dues_use_the_january_minimum_after_a_raise[christmas]"
+      ],
+      "remediation": "Apply the signed delegation, using 1% of the January bundled minimum for fourteen payments unless a higher amount is authorized."
     },
     {
       "id": "welfare_benefits_fallback_2027",
@@ -1785,11 +1834,13 @@
         "section": "Articolo 13 comma 12"
       },
       "discriminant": "fallback_2027",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.equalisation_element.welfare_yearly",
       "calculation": "src/italian_payroll_engine: welfare_benefits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 140 agreed welfare alternative to 2027 fallback, part-time prorated; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_agreed_welfare_replaces_cash_and_is_prorated"
+      ],
+      "remediation": "Settle the guarantee in welfare only after a local agreement; prorate the EUR 140 base for part-time workers."
     },
     {
       "id": "worker_category_apprentice_duration_levels",
@@ -1867,24 +1918,28 @@
       "discriminant": "mixed_duties",
       "rule": "",
       "calculation": "src/italian_payroll_engine: worker_category",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement resolve prevailing mixed duties for pay level; collect exact test."
+      "remediation": "2019 Art. 57 p. 30 “si farà riferimento all’attività prevalente”: classification fact supplied by employer, no separate pay formula."
     },
     {
       "id": "worker_category_quadri_and_impiegati",
       "institute": "worker_category",
       "variant": "quadri_and_impiegati",
       "source": {
-        "document_id": "fiavet-2019-07-24",
+        "document_id": "fiavet-2024-07-26",
         "section": "Articoli 54-55"
       },
       "discriminant": "quadri_and_impiegati",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#levels[*].category",
       "calculation": "src/italian_payroll_engine: worker_category",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement select appropriate category and level from professional duties; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/employment/test_fiavet_categories_text.py::test_the_category_of_each_level",
+        "tests/knowledge/italian_payroll_engine/employment/test_fiavet_categories_text.py::test_the_illness_of_a_level_five[operaio]",
+        "tests/knowledge/italian_payroll_engine/employment/test_fiavet_categories_text.py::test_the_illness_of_a_level_five[impiegato]"
+      ],
+      "remediation": "Preserve fixed categories on unambiguous levels and require the actual category for mixed profiles affecting insurance."
     },
     {
       "id": "working_time_discontinuous_45",
@@ -1895,11 +1950,13 @@
         "section": "Articolo 106 comma 4"
       },
       "discriminant": "discontinuous_45",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.week_divisors",
       "calculation": "src/italian_payroll_engine: working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement distinguish 45-hour discontinuous roles from ordinary 40 hours; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_fiavet_hourly_divisor_text.py::test_the_divisor_follows_the_normal_week[forty-five-hours-192]"
+      ],
+      "remediation": "Use the 45-hour normal week for the listed discontinuous jobs and the 192 divisor; employer identifies qualifying duties."
     },
     {
       "id": "workplace_injury_carenza_60",
@@ -1935,7 +1992,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_employer_waiting_pay_and_insurer_advance[13-113.59-44.51]"
       ],
-      "remediation": "The full INAIL indemnity is advanced only for permanent staff. INAIL authorization, reimbursement and recovery of refused amounts (installments or final-pay balance) are not modelled; one refused day in March 2026 exposes EUR 44.51."
+      "remediation": "Permanent-staff advancement exists; INAIL authorization and recovery of refused amounts are still open (one refused March day: EUR 44.51)."
     },
     {
       "id": "workplace_injury_shared_retention",
@@ -1950,7 +2007,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Count sickness and injury together for calendar-year 180-day job protection, outside probation and notice, capped at season or engagement for fixed-term. Support employee-requested certified unpaid extension up to 120 days with no accrual, on the art. 170 conditions. No employer pay during extension; a rejected protected day risks loss of employment."
+      "remediation": "Combine sickness and injury in the 180-day calendar-year protection; retain the fixed-term cap and certified unpaid extension under Article 170."
     }
   ]
 }

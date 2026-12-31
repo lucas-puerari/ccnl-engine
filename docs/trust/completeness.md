@@ -18,9 +18,9 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 |---|---|---|---|---|---|
 | [commercio-confcommercio](../contracts/register/commercio-confcommercio.md#prove) | ai_verified | 130/130 | 0 | 0 | 4 |
 | [metalmeccanico-federmeccanica](../contracts/register/metalmeccanico-federmeccanica.md#prove) | ai_verified | 104/104 | 0 | 0 | 3 |
-| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 81/82 | 1 requisiti, 1 esame | 0 | 3 |
-| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 141/141 | 18 esame | 0 | 3 |
-| [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 172/172 | 2 esame | 0 | 3 |
+| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 91/104 | 13 requisiti, 13 esame | 0 | 3 |
+| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 144/144 | 18 esame | 0 | 3 |
+| [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 180/193 | 13 requisiti, 14 esame | 0 | 3 |
 | [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 146/148 | 2 requisiti, 3 esame | 0 | 3 |
 | [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 136/137 | 1 requisiti, 1 esame | 0 | 3 |
 | [lavoro-domestico-convivente](../contracts/register/lavoro-domestico-convivente.md#prove) | ai_verified | 69/69 | 0 | 0 | 5 |
@@ -29,7 +29,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [operai-agricoli-florovivaisti](../contracts/register/operai-agricoli-florovivaisti.md#prove) | ai_verified | 148/148 | 0 | 0 | 3 |
 | [pubblici-esercizi-fipe-angem](../contracts/register/pubblici-esercizi-fipe-angem.md#prove) | ai_verified | 153/153 | 0 | 0 | 3 |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md#prove) | ai_verified | 122/122 | 0 | 0 | 3 |
-| [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 15/127 | 112 requisiti, 111 esame | 0 | 3 |
+| [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 83/119 | 36 requisiti, 35 esame | 0 | 3 |
 | [turismo-federalberghi](../contracts/register/turismo-federalberghi.md#prove) | ai_verified | 169/169 | 0 | 0 | 3 |
 | [turismo-federalberghi-alberghi-minori](../contracts/register/turismo-federalberghi-alberghi-minori.md#prove) | ai_verified | 167/167 | 0 | 0 | 3 |
 | [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 116/132 | 16 requisiti, 18 esame | 0 | 4 |
@@ -37,7 +37,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [logistica-trasporto-confetra-viaggiante](../contracts/register/logistica-trasporto-confetra-viaggiante.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
 | [metalmeccanico-artigianato](../contracts/register/metalmeccanico-artigianato.md#prove) | ai_verified | 203/203 | 0 | 0 | 3 |
 | [metalmeccanico-confapi](../contracts/register/metalmeccanico-confapi.md#prove) | ai_verified | 185/185 | 0 | 0 | 4 |
-| [funzioni-locali-aran](../contracts/register/funzioni-locali-aran.md#prove) | draft | 12/169 | 157 requisiti, 157 esame | 0 | 3 |
+| [funzioni-locali-aran](../contracts/register/funzioni-locali-aran.md#prove) | draft | 61/169 | 108 requisiti, 108 esame | 0 | 3 |
 | [cooperative-sociali](../contracts/register/cooperative-sociali.md#prove) | ai_verified | 117/117 | 0 | 0 | 3 |
 | [multiservizi-anip](../contracts/register/multiservizi-anip.md#prove) | draft | 78/81 | 3 requisiti, 3 esame | 2 | 3 |
 | [multiservizi-cooperative-confapi](../contracts/register/multiservizi-cooperative-confapi.md#prove) | ai_verified | 78/78 | 0 | 0 | 4 |
@@ -48,11 +48,11 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [chimica-farmaceutica-federchimica](../contracts/register/chimica-farmaceutica-federchimica.md#prove) | ai_verified | 157/157 | 0 | 0 | 4 |
 | [alimentari-federalimentare](../contracts/register/alimentari-federalimentare.md#prove) | draft | 40/331 | 291 requisiti, 294 esame | 0 | 3 |
 | [dmo-federdistribuzione](../contracts/register/dmo-federdistribuzione.md#prove) | ai_verified | 153/153 | 0 | 0 | 4 |
-| [funzioni-centrali-aran](../contracts/register/funzioni-centrali-aran.md#prove) | draft | 16/168 | 152 requisiti, 153 esame | 0 | 3 |
+| [funzioni-centrali-aran](../contracts/register/funzioni-centrali-aran.md#prove) | draft | 66/167 | 101 requisiti, 102 esame, 1 periodo | 0 | 3 |
 | [edilizia-artigianato-cna](../contracts/register/edilizia-artigianato-cna.md#prove) | ai_verified | 208/208 | 0 | 1 | 3 |
 | [gomma-plastica-federazione-gomma-plastica](../contracts/register/gomma-plastica-federazione-gomma-plastica.md#prove) | ai_verified | 155/155 | 0 | 0 | 3 |
 | [tessile-smi](../contracts/register/tessile-smi.md#prove) | ai_verified | 232/232 | 0 | 0 | 3 |
-| [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#prove) | draft | 28/185 | 157 requisiti, 157 esame | 0 | 3 |
+| [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#prove) | draft | 95/184 | 89 requisiti, 89 esame | 0 | 3 |
 | [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#prove) | draft | 6/14 | 8 requisiti, 9 esame | 0 | 3 |
 | [uneba-uneba](../contracts/register/uneba-uneba.md#prove) | ai_verified | 192/192 | 0 | 0 | 3 |
 | [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 16/64 | 48 requisiti, 49 esame, 1 funzioni | 0 | 3 |
@@ -78,52 +78,52 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [terziario-confesercenti](../contracts/register/terziario-confesercenti.md#prove) | ai_verified | 256/256 | 0 | 0 | 4 |
 | [scuole-private-laiche-aninsei](../contracts/register/scuole-private-laiche-aninsei.md#prove) | draft | 26/131 | 105 requisiti, 103 esame | 0 | 3 |
 | [elettrico-elettricita-futura](../contracts/register/elettrico-elettricita-futura.md#prove) | draft | 12/246 | 234 requisiti, 235 esame | 0 | 3 |
-| [cooperative-consorzi-agricoli](../contracts/register/cooperative-consorzi-agricoli.md#prove) | draft | 19/141 | 122 requisiti, 124 esame | 0 | 3 |
-| [assicurazioni-ania](../contracts/register/assicurazioni-ania.md#prove) | draft | 11/192 | 181 requisiti, 181 esame | 0 | 3 |
-| [carta-cartone-assocarta](../contracts/register/carta-cartone-assocarta.md#prove) | draft | 10/166 | 156 requisiti, 157 esame | 0 | 3 |
-| [gas-acqua-utilitalia](../contracts/register/gas-acqua-utilitalia.md#prove) | draft | 6/105 | 99 requisiti, 99 esame | 0 | 3 |
+| [cooperative-consorzi-agricoli](../contracts/register/cooperative-consorzi-agricoli.md#prove) | draft | 21/141 | 120 requisiti, 122 esame | 0 | 3 |
+| [assicurazioni-ania](../contracts/register/assicurazioni-ania.md#prove) | draft | 12/193 | 181 requisiti, 181 esame | 0 | 3 |
+| [carta-cartone-assocarta](../contracts/register/carta-cartone-assocarta.md#prove) | draft | 10/166 | 156 requisiti, 155 esame | 0 | 3 |
+| [gas-acqua-utilitalia](../contracts/register/gas-acqua-utilitalia.md#prove) | draft | 10/108 | 98 requisiti, 98 esame | 0 | 3 |
 | [vigilanza-privata-assiv](../contracts/register/vigilanza-privata-assiv.md#prove) | ai_verified | 119/119 | 0 | 0 | 3 |
-| [vigilanza-privata-assiv-sf](../contracts/register/vigilanza-privata-assiv-sf.md#prove) | draft | 24/101 | 77 requisiti, 78 esame | 0 | 3 |
+| [vigilanza-privata-assiv-sf](../contracts/register/vigilanza-privata-assiv-sf.md#prove) | draft | 24/101 | 77 requisiti, 76 esame | 0 | 3 |
 | [tessile-pmi-uniontessile](../contracts/register/tessile-pmi-uniontessile.md#prove) | draft | 23/191 | 168 requisiti, 169 esame | 0 | 3 |
 | [turismo-confesercenti](../contracts/register/turismo-confesercenti.md#prove) | draft | 32/279 | 247 requisiti, 245 esame | 0 | 3 |
 | [chimica-affini-pmi-unionchimica](../contracts/register/chimica-affini-pmi-unionchimica.md#prove) | ai_verified | 94/94 | 0 | 1 | 3 |
-| [trasporto-aereo-assaeroporti](../contracts/register/trasporto-aereo-assaeroporti.md#prove) | draft | 15/104 | 89 requisiti, 90 esame | 0 | 3 |
+| [trasporto-aereo-assaeroporti](../contracts/register/trasporto-aereo-assaeroporti.md#prove) | draft | 15/104 | 89 requisiti, 87 esame | 0 | 3 |
 | [panificazione-assipan](../contracts/register/panificazione-assipan.md#prove) | draft | 9/72 | 63 requisiti, 61 esame | 0 | 3 |
 | [calzaturiero-assocalzaturifici](../contracts/register/calzaturiero-assocalzaturifici.md#prove) | draft | 21/137 | 116 requisiti, 116 esame, 1 funzioni | 0 | 3 |
 | [scuole-materne-fism](../contracts/register/scuole-materne-fism.md#prove) | ai_verified | 112/112 | 0 | 0 | 3 |
 | [portieri-fabbricati-confedilizia](../contracts/register/portieri-fabbricati-confedilizia.md#prove) | ai_verified | 93/93 | 0 | 0 | 3 |
-| [bcc-credito-cooperativo](../contracts/register/bcc-credito-cooperativo.md#prove) | draft | 20/127 | 107 requisiti, 108 esame | 0 | 3 |
+| [bcc-credito-cooperativo](../contracts/register/bcc-credito-cooperativo.md#prove) | draft | 20/127 | 107 requisiti, 107 esame | 0 | 3 |
 | [energia-petrolio-confindustria](../contracts/register/energia-petrolio-confindustria.md#prove) | draft | 4/69 | 65 requisiti, 66 esame | 0 | 3 |
-| [scuole-private-agidae](../contracts/register/scuole-private-agidae.md#prove) | draft | 12/98 | 86 requisiti, 87 esame | 0 | 3 |
+| [scuole-private-agidae](../contracts/register/scuole-private-agidae.md#prove) | draft | 12/98 | 86 requisiti, 81 esame | 0 | 3 |
 | [metalmeccanico-confimi-pmi](../contracts/register/metalmeccanico-confimi-pmi.md#prove) | draft | 9/275 | 266 requisiti, 269 esame | 0 | 3 |
-| [autorimesse-ic35](../contracts/register/autorimesse-ic35.md#prove) | draft | 11/99 | 88 requisiti, 89 esame | 0 | 3 |
-| [alimentari-pmi-unionalimentari](../contracts/register/alimentari-pmi-unionalimentari.md#prove) | draft | 6/131 | 125 requisiti, 125 esame | 0 | 3 |
-| [pelli-cuoio-industria-assopellettieri](../contracts/register/pelli-cuoio-industria-assopellettieri.md#prove) | draft | 28/181 | 153 requisiti, 155 esame | 0 | 4 |
+| [autorimesse-ic35](../contracts/register/autorimesse-ic35.md#prove) | draft | 11/99 | 88 requisiti, 83 esame | 0 | 3 |
+| [alimentari-pmi-unionalimentari](../contracts/register/alimentari-pmi-unionalimentari.md#prove) | draft | 6/133 | 127 requisiti, 124 esame | 0 | 3 |
+| [pelli-cuoio-industria-assopellettieri](../contracts/register/pelli-cuoio-industria-assopellettieri.md#prove) | draft | 28/181 | 153 requisiti, 148 esame | 0 | 4 |
 | [comunicazione-artigianato-confartigianato](../contracts/register/comunicazione-artigianato-confartigianato.md#prove) | ai_verified | 86/86 | 0 | 0 | 3 |
-| [vetro-meccanizzato-assovetro](../contracts/register/vetro-meccanizzato-assovetro.md#prove) | draft | 3/96 | 93 requisiti, 96 esame, 1 funzioni | 0 | 3 |
+| [vetro-meccanizzato-assovetro](../contracts/register/vetro-meccanizzato-assovetro.md#prove) | draft | 3/99 | 96 requisiti, 93 esame, 1 funzioni | 0 | 3 |
 | [impianti-sportivi-sport](../contracts/register/impianti-sportivi-sport.md#prove) | draft | 12/127 | 115 requisiti, 116 esame | 0 | 3 |
-| [ceramica-industria-confindustria](../contracts/register/ceramica-industria-confindustria.md#prove) | draft | 6/103 | 97 requisiti, 97 esame | 0 | 3 |
-| [ceramica-sanitaria-stoviglieria-confindustria](../contracts/register/ceramica-sanitaria-stoviglieria-confindustria.md#prove) | draft | 21/225 | 204 requisiti, 205 esame | 0 | 3 |
+| [ceramica-industria-confindustria](../contracts/register/ceramica-industria-confindustria.md#prove) | draft | 6/105 | 99 requisiti, 92 esame | 0 | 3 |
+| [ceramica-sanitaria-stoviglieria-confindustria](../contracts/register/ceramica-sanitaria-stoviglieria-confindustria.md#prove) | draft | 20/225 | 205 requisiti, 200 esame | 0 | 3 |
 | [marittimi-industria-armatoriale](../contracts/register/marittimi-industria-armatoriale.md#prove) | draft | 3/81 | 78 requisiti, 78 esame | 0 | 3 |
 | [industria-turistica-federturismo](../contracts/register/industria-turistica-federturismo.md#prove) | ai_verified | 186/186 | 0 | 0 | 3 |
-| [lapidei-industria](../contracts/register/lapidei-industria.md#prove) | draft | 22/149 | 127 requisiti, 129 esame, 1 funzioni | 0 | 3 |
+| [lapidei-industria](../contracts/register/lapidei-industria.md#prove) | draft | 22/150 | 128 requisiti, 121 esame, 1 funzioni | 0 | 3 |
 | [informatica-pmi-unimatica](../contracts/register/informatica-pmi-unimatica.md#prove) | ai_verified | 96/96 | 0 | 0 | 3 |
-| [occhiali-occhialeria-industria](../contracts/register/occhiali-occhialeria-industria.md#prove) | draft | 9/59 | 50 requisiti, 51 esame | 0 | 3 |
+| [occhiali-occhialeria-industria](../contracts/register/occhiali-occhialeria-industria.md#prove) | draft | 9/61 | 52 requisiti, 48 esame | 0 | 3 |
 | [ced-assoced](../contracts/register/ced-assoced.md#prove) | draft | 19/100 | 81 requisiti, 81 esame | 0 | 3 |
-| [concia-unic](../contracts/register/concia-unic.md#prove) | draft | 9/147 | 138 requisiti, 138 esame | 0 | 3 |
-| [formazione-professionale](../contracts/register/formazione-professionale.md#prove) | draft | 14/124 | 110 requisiti, 111 esame | 0 | 3 |
-| [laterizi-industria-f021](../contracts/register/laterizi-industria-f021.md#prove) | draft | 27/116 | 89 requisiti, 90 esame | 0 | 3 |
-| [alimentaristi-cooperative-e016](../contracts/register/alimentaristi-cooperative-e016.md#prove) | draft | 9/163 | 154 requisiti, 152 esame | 0 | 3 |
-| [orafi-argentieri-industria-federorafi](../contracts/register/orafi-argentieri-industria-federorafi.md#prove) | draft | 12/99 | 87 requisiti, 88 esame | 0 | 3 |
+| [concia-unic](../contracts/register/concia-unic.md#prove) | draft | 9/147 | 138 requisiti, 134 esame | 0 | 3 |
+| [formazione-professionale](../contracts/register/formazione-professionale.md#prove) | draft | 14/124 | 110 requisiti, 109 esame | 0 | 3 |
+| [laterizi-industria-f021](../contracts/register/laterizi-industria-f021.md#prove) | draft | 27/116 | 89 requisiti, 86 esame | 0 | 3 |
+| [alimentaristi-cooperative-e016](../contracts/register/alimentaristi-cooperative-e016.md#prove) | draft | 9/163 | 154 requisiti, 148 esame | 0 | 3 |
+| [orafi-argentieri-industria-federorafi](../contracts/register/orafi-argentieri-industria-federorafi.md#prove) | draft | 12/100 | 88 requisiti, 83 esame | 0 | 3 |
 | [autostrade-trafori](../contracts/register/autostrade-trafori.md#prove) | draft | 6/76 | 70 requisiti, 71 esame, 1 limiti, 1 funzioni | 0 | 3 |
 | [lavanderie-industriali-assosistema](../contracts/register/lavanderie-industriali-assosistema.md#prove) | draft | 12/179 | 167 requisiti, 168 esame | 0 | 3 |
-| [metalmeccanica-cooperative](../contracts/register/metalmeccanica-cooperative.md#prove) | draft | 24/225 | 201 requisiti, 202 esame | 0 | 3 |
+| [metalmeccanica-cooperative](../contracts/register/metalmeccanica-cooperative.md#prove) | draft | 25/227 | 202 requisiti, 197 esame | 0 | 3 |
 | [radiotelevisive-radiofonico](../contracts/register/radiotelevisive-radiofonico.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
 | [radiotelevisive-televisivo](../contracts/register/radiotelevisive-televisivo.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
-| [materiali-costruzione-lapidei-confapi](../contracts/register/materiali-costruzione-lapidei-confapi.md#prove) | draft | 17/128 | 111 requisiti, 114 esame | 0 | 3 |
+| [materiali-costruzione-lapidei-confapi](../contracts/register/materiali-costruzione-lapidei-confapi.md#prove) | draft | 17/133 | 116 requisiti, 118 esame | 0 | 3 |
 | [rsa-aiop](../contracts/register/rsa-aiop.md#prove) | draft | 26/132 | 106 requisiti, 107 esame, 1 periodo | 0 | 3 |
 | [istituzioni-servizi-socio-assistenziali-anaste](../contracts/register/istituzioni-servizi-socio-assistenziali-anaste.md#prove) | ai_verified | 99/99 | 0 | 0 | 3 |
-| [cemento-calce-gesso-industria](../contracts/register/cemento-calce-gesso-industria.md#prove) | draft | 12/167 | 155 requisiti, 155 esame | 0 | 3 |
+| [cemento-calce-gesso-industria](../contracts/register/cemento-calce-gesso-industria.md#prove) | draft | 12/169 | 157 requisiti, 153 esame | 0 | 3 |
 | [ortofrutticoli-agrumari](../contracts/register/ortofrutticoli-agrumari.md#prove) | draft | 15/137 | 122 requisiti, 123 esame | 0 | 3 |
 | [autoscuole-unasca](../contracts/register/autoscuole-unasca.md#prove) | ai_verified | 84/84 | 0 | 0 | 3 |
 | [dirigenza-funzioni-locali-aran](../contracts/register/dirigenza-funzioni-locali-aran.md#prove) | draft | 11/148 | 137 requisiti, 132 esame, 1 funzioni | 0 | 3 |

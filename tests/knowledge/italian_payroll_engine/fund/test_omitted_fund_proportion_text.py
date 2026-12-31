@@ -25,8 +25,8 @@ By hand, March 2026, hired on 1 January 2020, ten hours of overtime by day:
   2,049.65; / 168 x 13 = 158.60. With the 25.00: 158.22. Drivers C3: 1,971.61 + 74.37
   + 50.00 + 30.00 = 2,125.98: 164.51; with the 25.00: 164.12.
 - Studi, level 3: 1,706.37 + 44.00 + 43.00 = 1,793.37; / 170 x 11.5 = 121.32.
-- Agenzie di viaggio, level 4: 1,640.69 + 66.10 + 16.00 = 1,722.79; / 172 x 13 =
-  130.21.
+- Agenzie di viaggio, level 4, both EST and EBNT unremitted: 1,640.69 + 66.10
+  + 16.00 + 9.84 = 1,732.63; / 172 x 13 = 130.95.
 - CED, level 4: the hour on 1,732.26 + 30.00, / 173 x 10 = 101.86, and 15% of the
   minimo, 1,732.26 / 173 x 1.5 = 15.02 (arts. 104, 167 and 168). With the 40.00:
   102.44 + 15.02.
@@ -138,7 +138,7 @@ def _more(ccnl_id: str, omitted: str, **case: Any) -> Decimal:  # noqa: ANN401
         (_DRIVERS, "sanarti", "164.12"),
         (_STUDI, "cadiprof", "121.32"),
         (_STUDI, "ebipro", "121.32"),
-        (_TRAVEL, "fondo_est", "130.21"),
+        (_TRAVEL, "fondo_est", "130.95"),
         (_CED, "ebce", "116.88"),
         (_CED, "easi", "117.46"),
     ],

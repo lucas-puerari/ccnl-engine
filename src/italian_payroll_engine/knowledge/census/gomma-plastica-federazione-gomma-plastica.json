@@ -1339,7 +1339,11 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_rubber_elastic_bank_text.py::test_elastic_part_time_premiums",
-        "tests/knowledge/italian_payroll_engine/compensation/test_rubber_six_clause_decisions.py::test_elastic_increase_pays_sixteen_per_cent"
+        "tests/knowledge/italian_payroll_engine/compensation/test_rubber_six_clause_decisions.py::test_elastic_increase_pays_sixteen_per_cent",
+        "tests/knowledge/italian_payroll_engine/working_time/test_rubber_elastic_bank_text.py::test_four_elastic_hours_are_paid[moved]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_rubber_elastic_bank_text.py::test_four_elastic_hours_are_paid[moved-short]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_rubber_elastic_bank_text.py::test_four_elastic_hours_are_paid[added]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_rubber_elastic_bank_text.py::test_four_elastic_hours_are_paid[added-short]"
       ],
       "remediation": "Signed base Art. 10 cc. 5-6 and final clarification, PDF pp. 35-36; 2025 renewal Art. 10 c. 5, PDF p. 30. The 10%/16% c. 5 premium is NOT due when the worker requests a time change for personal need. For level I and four relocated hours this removes EUR 3.80 at the EUR 1,644.73 monthly Art. 19 c. 2 base. Added hours still receive ordinary pay, not simply disappear from the event input. The 20% short-notice rate applies only to hours in the days between effective and normal seven-day notice: two qualifying and two later hours earn EUR 5.70 instead of EUR 7.61 when all four are incorrectly flagged short. Caller supplies the qualifying events; request origin and notice dates are not engine fields. Banked hours are also stated by caller. Read by gpt-6-sol on 2026-12-27T19:25:25+01:00. The caller can omit the relocated-hours premium event when the worker requested the change for personal need. Renewal Art. 10 c. 5 p. 30: \"maggiorazione del 16\", the old 10% struck out on the page; on four level-I hours including the EUR 30 result substitute, EUR 1644.73 / 173 * 4 * 1.16 = EUR 44.11. Employer states increased hours and the annual 30% limit."
     },

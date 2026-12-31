@@ -518,6 +518,34 @@
           "review_id": "2026-12-19-ai-pelli-egr"
         }
       }
+    },
+    "home_work": {
+      "role": "home_worker",
+      "indirect_share": "0.225",
+      "tfr_share": "0.074",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          },
+          "page": "111-112",
+          "section": "Art. 73 E-F",
+          "quote": "22,50%"
+        },
+        "transformation": "Pay stated full tariff including applicable inside-worker components but excluding seniority for accessory pay. On tariff earnings apply 22.50% indirect substitute, 7.40% TFR substitute. The separately exempt 2% expense reimbursement is not posted. Enter the complete approved tariff as pay rather than inferring technical minutes or accessory values.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T01:58:17.768408+00:00",
+          "effective_from": "2023-04-01",
+          "verification_status": "unverified"
+        }
+      }
     }
   },
   "levels": [
@@ -2505,7 +2533,7 @@
     "effective_from": "2023-04-01",
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
-    "source_hash": "967943e9594c07234febc0163a582f9f2ba9bd0312c58163fd4ec37202c0278c",
+    "source_hash": "7771112f46a471557b608b44cf1cc44d19a2e44344a7531001d6fbd556b7f976",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -3208,16 +3236,9 @@
       }
     },
     "sickness_rules": {
-      "carenza_integration_rate": "1",
+      "carenza_integration_rate": "0.50",
       "full_pay_integration_rate": "1",
       "daily_divisor_method": "by_month_hours",
-      "tiers": [
-        {
-          "month_from": 7,
-          "month_until": null,
-          "integration_rate": "0"
-        }
-      ],
       "max_duration_days": 395,
       "comporto_windows": [
         {
@@ -3226,30 +3247,54 @@
           "comporto_days": 395
         }
       ],
+      "after_probation": true,
+      "net_basis": true,
+      "day_bands": [
+        {
+          "day_from": 1,
+          "day_until": 4,
+          "integration_rate": "0.50",
+          "gross_basis": true
+        },
+        {
+          "day_from": 4,
+          "day_until": 21,
+          "integration_rate": "0.90"
+        },
+        {
+          "day_from": 21,
+          "day_until": 181,
+          "integration_rate": "1"
+        },
+        {
+          "day_from": 181,
+          "integration_rate": "0"
+        }
+      ],
+      "full_from_first_day_over": 21,
+      "full_from_first_day_until": 20,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-pelli-ombrelli-ipotesi-2021-03-01",
-            "title": "Ipotesi di accordo 1 marzo 2021 per il rinnovo del CCNL per gli addetti delle industrie manifatturiere delle pelli e succedanei e ombrelli e ombrelloni (Assopellettieri, Confindustria Moda / FEMCA-CISL, FILCTEM-CGIL, UILTEC-UIL), ADAPT",
-            "kind": "associazione",
-            "url": "https://farecontrattazione.adapt.it/wp-content/uploads/2022/01/CCNL-Pelli-Ombrelli-1-3-2021.pdf",
-            "published_on": "2021-03-01",
-            "sha256": "c7203938272c11c600058b57ee6d7fda115667234b25c725ed02c1541cfc473f"
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
           },
-          "page": "17",
-          "section": "Art. 57 C - Conservazione del posto",
-          "quote": "Al lavoratore ammalato sarà conservato il posto con decorrenza dell’anzianità a tutti gli effetti contrattuali per tredici mesi. [...] L’obbligo di conservazione del posto per l’azienda cesserà comunque ove nell’arco di 30 mesi si raggiungano i limiti predetti anche con più malattie."
+          "page": "95, 116, 121",
+          "section": "Artt. 57 C, 74 F, 80",
+          "quote": "il 50% della retribuzione normale di fatto;"
         },
-        "transformation": "Art. 57 C: the job is kept thirteen months (395 days, months of 365/12 days), the sick days of the 30 months that end on the day summed, one illness alike. The pay is not in this text (the ipotesi omits letter B): the 100% integration for 180 days of an illness is carried over from the file, unverified, and ends on day 180 by a tier of rate 0 from the seventh month. Read on 2026-10-31. The day follows the hours of the month: the 'Mensilizzazione del salario' note, letter F (PDF p. 116, page image of the text of 22 December 2023), deducts sickness and injury in hourly quotas of 'retribuzione mensile diviso per ore lavorative del mese'. The note is written for the operai; for the others the same day follows art. 46.",
+        "transformation": "Ordinary qualified operaio: 50% gross waiting days, 90% net days 4 to 20, 100% net days 21 to 180; the latter rate applies from day one when the episode exceeds 21 days. Existing 395-day count is retained for thirteen months within 30 months pending exact calendar count. The later gross benefit conditional on INPS exhaustion is not encoded.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-31T12:00:00Z",
-          "effective_from": "2021-03-01",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T01:58:17.768411+00:00",
+          "effective_from": "2023-04-01",
           "verification_status": "unverified"
-        },
-        "note": "The pay of Art. 57 B and the 2023 renewal (signed 26.05.2023, which extends the comporto of serious illnesses) were not obtained; the 15 months of the serious illnesses on life-saving therapy are not modelled. The source cited before (CNEL 20098.pdf) is the UNILAVORO PMI / UNIPEL / FILP-CONFSAL CCNL, not this one."
+        }
       }
     },
     "parental_hourly": {
@@ -4058,6 +4103,206 @@
           "verified_at": "2026-12-19T18:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-19-ai-pelli-travel-hours"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-d111-20201",
+              "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+            },
+            "page": "92-93",
+            "section": "Art. 56",
+            "quote": "fino a raggiungere il 100%"
+          },
+          "transformation": "Read with the first absence day on p. 92: after the paid accident day, each waiting day reaches full pay; this worker-favourable reading gives effect to the first-day language even when no insurer indemnity is due. Thereafter the employer tops recognised INAIL up to full normal actual net pay through clinical recovery. No duty to advance stated; final certificates govern reconciliation. Signed November 2026 replacement not found.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T01:58:17.768286+00:00",
+            "effective_from": "2023-04-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "piecework": {
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2023-04-01",
+            "valid_until": null,
+            "value": "0.0314"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "cnel-d111-20201",
+            "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+            "kind": "cnel",
+            "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+            "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+          },
+          "page": "118",
+          "section": "Art. 77 B",
+          "quote": "della percentuale del 3,14%"
+        },
+        "transformation": "The eligible pieceworked hours earn at least 3.14% of the hourly category minimum as additional profit. Use a piecework event for shortage beyond the workers ability or will; declare actual profit alone when that condition is not met. Collective tariff presumption and special settling are separate.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T01:58:17.768404+00:00",
+          "effective_from": "2023-04-01",
+          "verification_status": "unverified"
+        }
+      }
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_month_hours",
+        "max_duration_days": 395,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "comporto_days": 395
+          }
+        ],
+        "after_probation": true,
+        "tiers": [
+          {
+            "month_from": 5,
+            "integration_rate": "0.50",
+            "calendar_months": true
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-d111-20201",
+              "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+            },
+            "page": "95, 132",
+            "section": "Artt. 57 C, 97",
+            "quote": "corresponsione di metà retribuzione di fatto"
+          },
+          "transformation": "Four calendar months at full gross pay per illness, then half within the Art. 57 retention period. Hospital employer cost cap, TBC and CIG coordination are separate.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T01:58:17.768415+00:00",
+            "effective_from": "2023-04-01",
+            "verification_status": "unverified"
+          }
+        }
+      },
+      "quadro": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_month_hours",
+        "max_duration_days": 395,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "comporto_days": 395
+          }
+        ],
+        "after_probation": true,
+        "tiers": [
+          {
+            "month_from": 5,
+            "integration_rate": "0.50",
+            "calendar_months": true
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-d111-20201",
+              "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+            },
+            "page": "95, 132",
+            "section": "Artt. 57 C, 97",
+            "quote": "corresponsione di metà retribuzione di fatto"
+          },
+          "transformation": "Four calendar months at full gross pay per illness, then half within the Art. 57 retention period. Hospital employer cost cap, TBC and CIG coordination are separate.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T01:58:17.768417+00:00",
+            "effective_from": "2023-04-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "sickness_rules_by_role": {
+      "intermedio": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "daily_divisor_method": "by_month_hours",
+        "max_duration_days": 395,
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "comporto_days": 395
+          }
+        ],
+        "after_probation": true,
+        "tiers": [
+          {
+            "month_from": 5,
+            "integration_rate": "0.50",
+            "calendar_months": true
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-d111-20201",
+              "title": "CCNL pelli e succedanei, ombrelli e ombrelloni (Assopellettieri, Filctem, Femca, Uiltec), testo definitivo 22/12/2023",
+              "kind": "cnel",
+              "url": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
+              "sha256": "f81f9d1fb9118271af0d597ec48802c931af6f063e8ae16c89f90fe1cc4ca954"
+            },
+            "page": "95, 126-127",
+            "section": "Artt. 57 C, 88",
+            "quote": "corresponsione dell’intera retribuzione di fatto peri primi 4 mesi"
+          },
+          "transformation": "With declared intermedio role: four calendar months at full gross pay per illness, then half. Any recognized insurer entitlement offsets the target; role does not assign statutory INPS coverage. Hospital employer cost cap is separate.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T01:58:17.768419+00:00",
+            "effective_from": "2023-04-01",
+            "verification_status": "unverified"
+          }
         }
       }
     }

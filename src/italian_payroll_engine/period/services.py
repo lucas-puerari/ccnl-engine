@@ -32,9 +32,9 @@ from italian_payroll_engine.period.payslip.services import check_excess_leave_wi
 from italian_payroll_engine.period.posting.services import post_run, run_credits
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.result.services import assemble_result
-from italian_payroll_engine.period.step.accrual import run_accruals
+from italian_payroll_engine.period.step.accrual.services import run_accruals
 from italian_payroll_engine.period.step.arrears.services import run_arrears
-from italian_payroll_engine.period.step.employer import run_employer_charges
+from italian_payroll_engine.period.step.employer.services import run_employer_charges
 from italian_payroll_engine.period.step.renewal.services import run_renewal
 from italian_payroll_engine.period.step.services import (
     run_amounts,

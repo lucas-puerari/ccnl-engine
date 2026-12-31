@@ -23,8 +23,8 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.facade import EmployeeWithholdingItem
 from italian_payroll_engine.pay_item.services import _make_entry, _require_resolution
+from italian_payroll_engine.termination.notice.band.services import NOTICE
 from italian_payroll_engine.termination.notice.debt.rules import WITHHELD
-from italian_payroll_engine.termination.notice.selection import NOTICE
 from italian_payroll_engine.withholding.cap.services import run_net
 
 if TYPE_CHECKING:

@@ -7,7 +7,7 @@ import pytest
 
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
-from italian_payroll_engine.seniority.earned import EarnedIncrements
+from italian_payroll_engine.seniority.earned.models import EarnedIncrements
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     amounts,

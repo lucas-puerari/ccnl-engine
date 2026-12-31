@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
-from italian_payroll_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.period.context.request.chain.services import base_chain
 
 if TYPE_CHECKING:
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain

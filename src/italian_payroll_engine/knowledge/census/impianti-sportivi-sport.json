@@ -1613,7 +1613,7 @@
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect an exact impianti-sportivi-sport pytest node for worker_category_apprentice_v_first_half; apprenticeship/ladder.py; CONFLICT: V is one level below throughout in the bundle, whereas Art. 30 prescribes V first half at VI and second half at V; do not claim equality."
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node for worker_category_apprentice_v_first_half; apprenticeship/ladder/rules.py; CONFLICT: V is one level below throughout in the bundle, whereas Art. 30 prescribes V first half at VI and second half at V; do not claim equality."
     },
     {
       "id": "worker_category_apprentice_vi",
@@ -1628,7 +1628,7 @@
       "calculation": "worker_category",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect an exact impianti-sportivi-sport pytest node for worker_category_apprentice_vi; apprenticeship/ladder.py; VI track exists, but Art. 30 treatment and lowest available level need textual reconciliation."
+      "remediation": "Collect an exact impianti-sportivi-sport pytest node for worker_category_apprentice_vi; apprenticeship/ladder/rules.py; VI track exists, but Art. 30 treatment and lowest available level need textual reconciliation."
     },
     {
       "id": "worker_category_athlete_first_18_months",
@@ -1868,7 +1868,7 @@
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_apprentice.py::test_apprentice_month_uses_the_80_and_90_bands[impianti-sportivi-sport]"
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_apprentice.py::test_apprentice_month_uses_the_80_and_90_bands[impianti-sportivi-sport]"
       ],
       "remediation": "Recheck the linked test and bundle values against Art. 105"
     },

@@ -1007,17 +1007,6 @@
       ]
     },
     {
-      "id": "parental_leave",
-      "variant": "seniority_accrual",
-      "clause": "Dichiarazione congiunta n. 2",
-      "text": 0,
-      "page": 37,
-      "quote": "l’intero periodo di congedo parentale è computato nell'anzianità di\nservizio e non comporta la riduzione di ferie, riposi, tredicesima mensilità",
-      "requirement_ids": [
-        "parental_leave_seniority_accrual"
-      ]
-    },
-    {
       "id": "park_guard",
       "variant": "allowance",
       "clause": "Art. 58(1)(c)",

@@ -18,7 +18,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
-from italian_payroll_engine.fund.health.default import CAPABILITY
+from italian_payroll_engine.fund.health.default.policies import CAPABILITY
 from italian_payroll_engine.fund.health.suspension.rules import (
     SUSPENDED,
     WELFARE_IN_LEAVE,

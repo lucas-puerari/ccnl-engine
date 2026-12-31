@@ -37,7 +37,7 @@ from italian_payroll_engine.events import (
     SicknessEpisode,
     WorkEvent,
 )
-from italian_payroll_engine.fund.health.default import IDLE_SHARE
+from italian_payroll_engine.fund.health.default.policies import IDLE_SHARE
 from italian_payroll_engine.fund.health.suspension.rules import SUSPENDED
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,

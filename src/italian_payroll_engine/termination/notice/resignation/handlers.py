@@ -19,7 +19,7 @@ from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _require_resolution
 from italian_payroll_engine.pay_item.severance.models import ResignationIndemnityItem
-from italian_payroll_engine.termination.notice.selection import NOTICE, _issue
+from italian_payroll_engine.termination.notice.band.services import NOTICE, _issue
 
 if TYPE_CHECKING:
     from datetime import date

@@ -1,0 +1,198 @@
+"""Rate of the part-time supplementary hours past a yearly share.
+
+Federmeccanica (CCNL 5 February 2021, p. 58): 10% until the supplementary
+hours exceed 50% of the agreed annual part-time hours, 20% on the excess;
+Logistica Confetra art. 56: 18% up to 30% of the agreed annual hours, 40% on
+the excess.  The supplementary hours worked earlier in the year and the
+agreed annual hours are facts of the timesheet
+(``OvertimeEvent.supplementary_hours_before`` and ``agreed_annual_hours``);
+without them only the base band applies and the run has a missing-fact
+issue.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from decimal import Decimal
+from typing import TYPE_CHECKING, Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.decision.models import (
+    CalculationIssue,
+    CalculationStatus,
+    IssueCause,
+)
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.types import OvertimeKind
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.agreement.facade import CCNL
+    from italian_payroll_engine.event.facade import OvertimeEvent
+
+__all__ = [
+    "SUPPLEMENTARY_UNKNOWN",
+    "SUPPLEMENTARY_VARIANT",
+    "DailyShare",
+    "ExcessRate",
+    "SupplementaryExcess",
+    "excess_rate",
+    "missing_fact",
+    "with_daily_share",
+]
+
+#: Variant of the CCNL limitation the missing facts were recorded under.
+SUPPLEMENTARY_VARIANT = "part_time_supplementary_rate"
+#: Issue of supplementary hours whose share of the year is not known.
+SUPPLEMENTARY_UNKNOWN = "overtime_supplementary_share_unknown"
+_ZERO = Decimal(0)
+
+
+class DailyShare(BaseModel):
+    """The yearly share of a part time of so many hours a day.
+
+    Attributes:
+        up_to: Hours a day of the longest part time it is for, ``None`` for a
+            longer one.
+        share: Share of the agreed annual part-time hours.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    up_to: Decimal | None = Field(gt=0)
+    share: Decimal = Field(gt=0, le=1)
+
+
+class SupplementaryExcess(BaseModel):
+    """The rate of the supplementary hours past a share of the annual hours.
+
+    Attributes:
+        share: Share of the agreed annual part-time hours past which the
+            supplementary hours of the year take ``rate``; ``None`` with
+            ``daily_shares``.
+        daily_shares: The share by the hours of the working day, the shortest
+            first and the last of no limit (Chimica art. 3 D 10: half up to four
+            hours a day, 10% past six).
+        rate: Premium of each supplementary hour past the share, in place
+            of the base band, from its decorrenza.
+        provenance: Source of the clause.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    share: Decimal | None = Field(default=None, gt=0, le=1)
+    daily_shares: tuple[DailyShare, ...] = ()
+    rate: TimeSeries
+    provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _one_measure(self) -> Self:
+        if (self.share is None) != bool(self.daily_shares):
+            msg = "supplementary_excess needs a share or daily_shares, not both"
+            raise ValueError(msg)
+        limits = [s.up_to for s in self.daily_shares]
+        stated = [x for x in limits if x is not None]
+        if limits and (limits[-1] is not None or stated != sorted(set(stated))):
+            msg = "daily_shares go up by hours, and the last has no limit"
+            raise ValueError(msg)
+        if len(stated) + 1 < len(limits):
+            msg = "one of the daily_shares alone has no limit"
+            raise ValueError(msg)
+        return self
+
+    def share_of(self, daily: Decimal | None) -> Decimal:
+        """Return the yearly share of a part time of ``daily`` hours a day.
+
+        Returns:
+            The share; that of the longest day when ``daily`` is not known.
+        """
+        if self.share is not None:
+            return self.share
+        found = (
+            s.share
+            for s in self.daily_shares
+            if s.up_to is None or (daily is not None and daily <= s.up_to)
+        )
+        return next(found)
+
+
+def with_daily_share(ccnl: CCNL, daily: Decimal | None) -> CCNL:
+    """Return ``ccnl`` with the yearly share of a day of ``daily`` hours.
+
+    Returns:
+        ``ccnl`` itself when its share does not follow the hours of the day.
+    """
+    rules = ccnl.work_rules
+    supplements = None if rules is None else rules.time_supplements
+    rule = None if supplements is None else supplements.supplementary_excess
+    if rules is None or supplements is None or rule is None or not rule.daily_shares:
+        return ccnl
+    own = rule.model_copy(update={"share": rule.share_of(daily), "daily_shares": ()})
+    supplements = supplements.model_copy(update={"supplementary_excess": own})
+    work = rules.model_copy(update={"time_supplements": supplements})
+    return ccnl.model_copy(update={"work_rules": work})
+
+
+@dataclass(frozen=True)
+class ExcessRate:
+    """The supplementary hours of an event past the yearly share.
+
+    Attributes:
+        hours: Hours of the event past the share.
+        threshold: Supplementary hours of the year at which the share ends.
+        rate: Premium of those hours.
+        unknown: Whether a fact the split needs is missing.
+    """
+
+    hours: Decimal = _ZERO
+    threshold: Decimal = _ZERO
+    rate: Decimal = _ZERO
+    unknown: bool = False
+
+
+def excess_rate(
+    event: OvertimeEvent, rule: SupplementaryExcess | None
+) -> ExcessRate | None:
+    """Return the hours of ``event`` past the yearly share of ``rule``.
+
+    Returns:
+        ``None`` for an event that is not supplementary work or a CCNL
+        without the clause in force on its day; otherwise the excess,
+        ``unknown`` when the earlier hours or the annual hours are missing.
+    """
+    if rule is None or event.kind not in {
+        OvertimeKind.SUPPLEMENTARY,
+        OvertimeKind.SUPPLEMENTARY_NIGHT,
+    }:
+        return None
+    period = rule.rate.period_at(event.event_date)
+    if period is None or period.is_gap:
+        return None
+    rate = rule.rate.value_at(event.event_date)
+    before, annual = event.supplementary_hours_before, event.agreed_annual_hours
+    if before is None or annual is None:
+        return ExcessRate(rate=rate, unknown=True)
+    threshold = annual * present(rule.share)
+    past = max(before + event.hours - max(before, threshold), _ZERO)
+    return ExcessRate(hours=past, threshold=threshold, rate=rate)
+
+
+def missing_fact(code: str, fact: str) -> CalculationIssue:
+    """Return the issue of a fact the overtime rule of the year needs.
+
+    Returns:
+        An incomplete missing-fact issue of the overtime.
+    """
+    return CalculationIssue(
+        code=code,
+        message=(
+            f"state OvertimeEvent.{fact}: the CCNL rate of the year depends on "
+            "it, and without it the base band is paid"
+        ),
+        status=CalculationStatus.INCOMPLETE,
+        capability="overtime",
+        fact=fact,
+        cause=IssueCause.FACT,
+    )

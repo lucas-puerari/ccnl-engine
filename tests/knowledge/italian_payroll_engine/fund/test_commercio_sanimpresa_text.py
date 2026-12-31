@@ -28,7 +28,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.fund.health.default import PROVINCE_UNSTATED
+from italian_payroll_engine.fund.health.default.policies import PROVINCE_UNSTATED
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,

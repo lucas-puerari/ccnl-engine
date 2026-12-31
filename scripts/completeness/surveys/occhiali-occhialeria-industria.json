@@ -669,6 +669,28 @@
       "requirement_ids": [
         "workplace_injury_full_net_until_recovery"
       ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "operai_mobile_hours",
+      "clause": "Art. 75 b",
+      "text": 0,
+      "page": 91,
+      "quote": "proporzionale alle ore non lavorate.",
+      "requirement_ids": [
+        "absence_deduction_operai_mobile_hours"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "conditional_inail_advance",
+      "clause": "Art. 53",
+      "text": 2,
+      "page": 23,
+      "quote": "rimborso entro 3 mesi",
+      "requirement_ids": [
+        "workplace_injury_conditional_inail_advance"
+      ]
     }
   ],
   "exclusions": [

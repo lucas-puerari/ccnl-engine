@@ -9,7 +9,7 @@ from italian_payroll_engine.contribution.inail.types import InailCoverage
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
     from italian_payroll_engine.employer.inputs import EmployerProfile
 
 __all__ = ["injury_payer"]

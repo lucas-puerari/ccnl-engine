@@ -8,7 +8,9 @@ from typing import Any
 
 import pytest
 
-from italian_payroll_engine.balance.migrations import STATE_MIGRATIONS
+from italian_payroll_engine.balance.persistence.migration.services import (
+    STATE_MIGRATIONS,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.hours.rules import (

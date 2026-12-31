@@ -64,8 +64,6 @@ KNOWLEDGE_DIR: Final = (
 STATUSES: Final = ("verified", "derived", "assumed", "missing")
 #: Readiness of a CCNL whose values were checked, by an AI model or a person.
 CLEARED: Final = ("ai_verified", "human_verified")
-#: Code prefix of the overtime bands; other bands are ordinary work supplements.
-OVERTIME_PREFIX: Final = "OT_"
 
 _INPS = ("inps_employee", "inps_employer")
 
@@ -418,12 +416,11 @@ def _is_first_tier(band: dict[str, object]) -> bool:
     """Return whether ``band`` can give the multiplier of an overtime event.
 
     Returns:
-        ``True`` for an ``OT_*`` percentage band with no hour threshold and
-        no context condition.
+        ``True`` for a percentage band with no hour threshold and no context
+        condition.
     """
     return (
-        str(band.get("code", "")).startswith(OVERTIME_PREFIX)
-        and band.get("kind") == "percentage"
+        band.get("kind") == "percentage"
         and band.get("hour_threshold_per_day") is None
         and band.get("hour_threshold_per_week") is None
         and not band.get("required_context_kinds")

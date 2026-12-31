@@ -13,8 +13,8 @@ from italian_payroll_engine.sickness.holiday.rules import covered_target_holiday
 if TYPE_CHECKING:
     from datetime import date
 
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
-    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
+    from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
     from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.employer.inputs import EmployerProfile
     from italian_payroll_engine.employment.category.models import WorkerCategory

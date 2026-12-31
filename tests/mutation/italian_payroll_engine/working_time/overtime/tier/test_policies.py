@@ -18,11 +18,11 @@ from italian_payroll_engine.event.facade import (
     OvertimeKind,
     ShiftWorkEvent,
 )
-from italian_payroll_engine.working_time.event_kinds import ShiftKind
 from italian_payroll_engine.working_time.models import WorkKind
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
 from italian_payroll_engine.working_time.overtime.tier.policies import exception_notices
+from italian_payroll_engine.working_time.types import ShiftKind
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_handlers import _run
 
 _BANDS = CCNLOvertimeBands.of(load_ccnl("metalmeccanico-federmeccanica"), 2026)

@@ -34,7 +34,7 @@ from italian_payroll_engine.fund.health.alternative.rules import (
     one_per_group,
 )
 from italian_payroll_engine.fund.health.coverage.rules import covers_worker
-from italian_payroll_engine.fund.health.default import (
+from italian_payroll_engine.fund.health.default.policies import (
     CAPABILITY,
     FACT,
     by_default,

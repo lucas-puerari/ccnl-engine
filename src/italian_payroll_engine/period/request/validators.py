@@ -24,7 +24,7 @@ from italian_payroll_engine.period.request.events.validators import (
     event_errors,
     settled_errors,
 )
-from italian_payroll_engine.period.request.meal import validate_meal_days
+from italian_payroll_engine.period.request.meal.validators import validate_meal_days
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.validators import require_decimal
 

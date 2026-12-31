@@ -8,7 +8,7 @@ from italian_payroll_engine.agreement.validity.rules import rule_scope
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.change.rules import month_change
 from italian_payroll_engine.errors import MissingRuleError, UnknownLevelError
-from italian_payroll_engine.period.context.agreement.hire_day import reading_day
+from italian_payroll_engine.period.context.agreement.hire_day.rules import reading_day
 from italian_payroll_engine.year.competence.run.services import run_request
 from italian_payroll_engine.year.coverage.models import UncoveredRun
 
@@ -104,7 +104,7 @@ def _check_level(
 
     The series are read on the day the run reads them: the first of the
     month, or the hire day of a level whose table starts inside it
-    (:func:`~italian_payroll_engine.period.context.agreement.hire_day.reading_day`).
+    (:func:`~italian_payroll_engine.period.context.agreement.hire_day.rules.reading_day`).
 
     Raises:
         UnknownLevelError: When the level is absent.

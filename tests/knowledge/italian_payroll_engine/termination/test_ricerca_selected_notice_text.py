@@ -74,6 +74,30 @@ def test_failure_to_return_forfeits_employer_notice() -> None:
     )
 
 
+def test_fixed_term_exit_in_first_half_of_probation_owes_no_notice() -> None:
+    """2024 Art. 142(2), p. 171: the waiver applies at any point in probation."""
+    first, end = date(2026, 3, 1), date(2026, 3, 4)
+    result = commercio_run(
+        NoticeIndemnityEvent(end),
+        ccnl_id="enti-ricerca-aran",
+        level_code="VI",
+        category=WorkerCategory.IMPIEGATO,
+        employment_period=EmploymentPeriod(
+            first,
+            end,
+            ended_by=TerminationCause.DISMISSAL,
+            just_cause=False,
+            probation_until=date(2026, 3, 14),
+        ),
+        contract_type=FixedTerm(term_ends_on=date(2026, 4, 14)),
+    )
+    waived = next(
+        d for d in result.decisions if d.reason_code == "notice_not_owed_in_probation"
+    )
+    assert waived.amount == Decimal("0.00")
+    assert not any(_notice(result))
+
+
 def test_trial_exit_and_expiry_owe_no_notice() -> None:
     """2024 arts. 124 c. 6 and 141 c. 11: zero on trial exit or term expiry."""
     for result in (

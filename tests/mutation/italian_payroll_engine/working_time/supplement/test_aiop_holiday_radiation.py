@@ -37,7 +37,7 @@ from italian_payroll_engine.event.facade import (
 )
 from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, WorkerCategory
 from italian_payroll_engine.period.results import PeriodResult
-from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from italian_payroll_engine.working_time.types import HolidayWorkKind
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 _REST = HolidayWorkKind.HOLIDAY_COMPENSATORY_REST

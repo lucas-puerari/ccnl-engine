@@ -27,8 +27,8 @@ from datetime import date
 from decimal import Decimal
 from typing import final
 
-from italian_payroll_engine.balance.competence.hours import checked_hours
-from italian_payroll_engine.balance.competence.order import check_next
+from italian_payroll_engine.balance.competence.hours.validators import checked_hours
+from italian_payroll_engine.balance.competence.order.validators import check_next
 from italian_payroll_engine.balance.competence.validators import (
     Span,
     checked_episodes,

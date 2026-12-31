@@ -29,7 +29,7 @@ from italian_payroll_engine.sickness.owed.rules import share_without
 if TYPE_CHECKING:
     from datetime import date
 
-    from italian_payroll_engine.absence.insured.injury_models import (
+    from italian_payroll_engine.absence.insured.injury.models import (
         InjuryIntegrationBand,
         InjuryRules,
     )

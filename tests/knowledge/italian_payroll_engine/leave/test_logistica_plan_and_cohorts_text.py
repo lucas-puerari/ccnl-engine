@@ -43,7 +43,7 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from italian_payroll_engine.seniority.earned import EarnedIncrements
+from italian_payroll_engine.seniority.earned.models import EarnedIncrements
 from tests.knowledge.italian_payroll_engine.balance.builders import fresh_tax_year
 
 if TYPE_CHECKING:

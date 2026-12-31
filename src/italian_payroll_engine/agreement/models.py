@@ -21,7 +21,10 @@ from italian_payroll_engine.agreement.validators import (
     _collect_transition_dates,
 )
 from italian_payroll_engine.apprenticeship.dual.models import DualTrack
-from italian_payroll_engine.apprenticeship.ladder import category_ladders, ladder_level
+from italian_payroll_engine.apprenticeship.ladder.rules import (
+    category_ladders,
+    ladder_level,
+)
 from italian_payroll_engine.apprenticeship.models import (
     ApprenticeshipPercentage,
     ApprenticeshipTrack,

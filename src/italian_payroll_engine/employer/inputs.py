@@ -13,8 +13,8 @@ from italian_payroll_engine.compensation.second_level.inputs import (
 )
 from italian_payroll_engine.contribution.inail.types import InailCoverage
 from italian_payroll_engine.contribution.zone.models import AgriculturalZone
-from italian_payroll_engine.employer.headcount import Headcount
-from italian_payroll_engine.employer.validation import normalised_fields
+from italian_payroll_engine.employer.headcount.models import Headcount
+from italian_payroll_engine.employer.validators import normalised_fields
 from italian_payroll_engine.fund.health.stated.inputs import FundRate
 from italian_payroll_engine.regime.models import EmployerActivity
 from italian_payroll_engine.types import FrozenDict

@@ -137,6 +137,23 @@
       "remediation": "Recheck art. 76 at the next renewal."
     },
     {
+      "id": "apprenticeship_confirmed_net_cap",
+      "institute": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "source": {
+        "document_id": "ccnl-lapidei-industria-rinnovo-2013",
+        "section": "Apprendistato professionalizzante, trattamento economico"
+      },
+      "discriminant": "confirmed_net_cap",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.net_cap_after_training",
+      "calculation": "apprenticeship",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_confirmed_apprentice_cap"
+      ],
+      "remediation": "Check the factual contribution-relief period after conversion and compare against an ordinary worker at the same actual level, not the pre-conversion grade. Distinguish the contribution ceiling from after-tax pay."
+    },
+    {
       "id": "base_salary_apprentice_c_as_final_six_months",
       "institute": "base_salary",
       "variant": "apprentice_c_as_final_six_months",
@@ -247,11 +264,13 @@
         "section": "Art. 10"
       },
       "discriminant": "hourly_divisor_local",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#parameters.hourly_divisor",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.absence_rules",
       "calculation": "base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "174 is encoded and used for hourly pay; add a test of the Art. 10 hourly wage formula (the existing absence test covers a different clause)."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_hourly_absence"
+      ],
+      "remediation": "Ordinary 174 and five-day schedule are sourced; independently check any provincial, local or plant agreement selecting a shorter full-time week and its corresponding divisor."
     },
     {
       "id": "base_salary_intermedi_temporary_higher",
@@ -1262,11 +1281,13 @@
         "section": "Art. 66"
       },
       "discriminant": "minimum_15_percent",
-      "rule": "ccnl/lapidei-industria:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_piecework"
+      ],
+      "remediation": "Validate same-process transfer with unchanged conditions before taking the average guarantee; for a long job, the agreed forecast determines whether the provisional 90% is already paid."
     },
     {
       "id": "quarry_allowance_operai_three_percent",
@@ -1384,11 +1405,13 @@
         "section": "Art. 84"
       },
       "discriminant": "intermedi_standard",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules.cumulation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.sickness_rules_by_role.intermedio",
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle models the cited values, but no collected variant-specific test proves them; add a test."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_intermediate_sickness"
+      ],
+      "remediation": "Verify the lawful INPS classification independently of the intermedio role; when no insurer is liable the employer pays the full target rather than deducting an assumed indemnity. Add an exact five-month active-service restart."
     },
     {
       "id": "sickness_operai_serious_pathologies",
@@ -2183,11 +2206,13 @@
         "section": "Apprendistato"
       },
       "discriminant": "apprentice_category",
-      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement surviving 2013 apprenticeship terms and collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_injury[apprentice]"
+      ],
+      "remediation": "Check the category at injury and separately implement any proportional advance or recovery that would alter employer burden for a covered apprentice."
     },
     {
       "id": "workplace_injury_impiegati_quadri_full_net_12_months",
@@ -2198,11 +2223,13 @@
         "section": "Art. 96"
       },
       "discriminant": "impiegati_quadri_full_net_12_months",
-      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_injury[impiegato]"
+      ],
+      "remediation": "Confirm compulsory coverage and keep any noncovered clerical contract outside indemnity offset."
     },
     {
       "id": "workplace_injury_inail_advance_conditional",
@@ -2213,11 +2240,13 @@
         "section": "Art. 74"
       },
       "discriminant": "inail_advance_conditional",
-      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.injury_rules_by_role.operai_inail_advance_confirmed",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_inail_advance_if_declared"
+      ],
+      "remediation": "Confirm the role is declared only when all operai have delegated payment, contributions are exempt and the formal insurer agreement guarantees reimbursement within 90 days after claim closure. At EUR 60 direct INAIL the advance shifts EUR 60 cash timing but adds zero employer cost. Accept and reconcile the final award and handle recovery of an unpaid advance separately."
     },
     {
       "id": "workplace_injury_intermedi_full_net_12_months",
@@ -2228,11 +2257,13 @@
         "section": "Art. 85"
       },
       "discriminant": "intermedi_full_net_12_months",
-      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_injury[intermedio]"
+      ],
+      "remediation": "Track requested proportional advances of the employer supplement separately from the recognized insurer payment."
     },
     {
       "id": "workplace_injury_operai_full_net_12_months",
@@ -2243,11 +2274,13 @@
         "section": "Art. 73"
       },
       "discriminant": "operai_full_net_12_months",
-      "rule": "ccnl/lapidei-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/lapidei-industria.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No clause-specific bundle parameter or engine calculation found; encode the quoted rule and collect a CCNL-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_lapidei_text.py::test_injury[operaio]"
+      ],
+      "remediation": "Match a final INAIL certificate to the payment and determine when independent retention ceases; do not extend the twelve-month employer complement."
     },
     {
       "id": "workplace_interruption_intermedi_cig_topup",

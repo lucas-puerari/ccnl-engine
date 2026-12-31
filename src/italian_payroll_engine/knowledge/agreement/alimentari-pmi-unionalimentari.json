@@ -6369,7 +6369,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
-    "source_hash": "8e3a754125ea24c863eb5742c70c17d6f92d87723cfb0fa19c9e8ce110643dd9",
+    "source_hash": "95eddbaf9c4dbfc9b9d0d93404053923ce1b71757cdfc7752499cd20422f2497",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -16202,24 +16202,55 @@
       }
     },
     "absence_rules": {
-      "daily_divisor_method": "by_26",
-      "daily_hours": null,
+      "daily_divisor_method": "by_hourly",
+      "daily_hours": "8",
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "alimentari-pmi-unionalimentari",
-            "title": "CCNL Dipendenti Piccola e Media Industria Alimentare (Unionalimentari-Confapi)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/alimentari---piccola-industria"
+            "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+            "title": "CCNL 2024-2028, coordinato e firmato 18 marzo 2026",
+            "kind": "associazione",
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+            "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
           },
-          "section": "Divisore giornaliero 26 (settore industria alimentare)"
+          "section": "Art. 45 b; EGR and bakery incentive (pp. 153-154)",
+          "page": "142",
+          "quote": "b) le quote relative alle ore normali non lavorate o comunque non retribuibili nell'ambito\ndell’orario contrattuale saranno calcolate dividendo per 173 la retribuzione mensile e da\nquesta detratte."
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2025-06-01"
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "note": "Unworked normal hours times monthly pay divided by 173. Include EDR in the monthly base, exclude items already inclusive of their incidence. Eight hours on an ordinary five-day 40-hour week; other schedules supply actual lost hours. Art. 45 is an unpaid-hour rule, not a daily basis for insured absence: keep /26 for sickness, injury and maternity pending independent reading."
+      },
+      "base_excluded": [
+        "EGR",
+        "PREMIO_OBIETTIVI_PANIFICAZIONE"
+      ],
+      "hours": {
+        "method": "each_hour",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+              "title": "CCNL 2024-2028, coordinato e firmato 18 marzo 2026",
+              "kind": "associazione",
+              "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+              "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+            },
+            "section": "Art. 45 b",
+            "page": "142",
+            "quote": "b) le quote relative alle ore normali non lavorate o comunque non retribuibili nell'ambito\ndell’orario contrattuale saranno calcolate dividendo per 173 la retribuzione mensile e da\nquesta detratte."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "note": "Each hour not worked under the contractual schedule is deducted; no independent daily cap."
         }
       }
     },
@@ -16298,7 +16329,8 @@
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-alimentari-pmi-unionalimentari-seniority-threshold"
         }
-      }
+      },
+      "daily_divisor_method": "by_26"
     },
     "sunday_holidays": {
       "holidays": [
@@ -16851,6 +16883,66 @@
             "verified_at": "2026-12-24T09:23:31Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-alimentari-pmi-unionalimentari-maternity-top-up"
+          }
+        }
+      },
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "after_probation": "everyone",
+        "excluded": [
+          "EGR",
+          "PREMIO_OBIETTIVI_PANIFICAZIONE"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+              "title": "CCNL 2024-2028, coordinato e firmato 18 marzo 2026",
+              "kind": "associazione",
+              "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+              "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+            },
+            "section": "Art. 37",
+            "page": "132",
+            "quote": "fino al raggiungimento del normale trattamento economico\ncomplessivo netto che il lavoratore avrebbe globalmente percepito dall'inizio dell'assenza"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "note": "The ordinary recognized non-contributory award is advanced assuming ordinary recovery through INAIL settlement. Full waiting pay is the worker-favourable reading of from the start of absence. The ordinary recognized event receives the full net target after probation. Nonrecoverable awards, actual award corrections and the apprentice gross and first-day comparator need separate handling."
+        }
+      }
+    },
+    "subsector_rules": {
+      "panificazione_industriale": {
+        "injury_rules": {
+          "advanced": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "uila-ccnl-alimentari-pmi-unionalimentari-2026",
+                "title": "CCNL 2024-2028, coordinato e firmato 18 marzo 2026",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/CCNL-piccola-e-media-industria-alimentare-28-05-2025q.pdf",
+                "sha256": "1cec66bff121aef674237795a22e01653d3ca8fe7cd17297061e627a80c86dae"
+              },
+              "section": "Art. 36, industrial bakery treatment",
+              "page": "129",
+              "quote": "le Parti fanno riferimento alle norme di legge e alle disposizioni applicative dell'Istituto\ninteressato."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "Industrial bakery has statutory ordinary injury pay and an advance when non-contributory and recoverable. The Art. 14 apprenticeship exception needs an independent apprentice-specific selector."
           }
         }
       }

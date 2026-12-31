@@ -269,7 +269,7 @@
       "clause": "Art. 28 c.5",
       "text": 0,
       "page": 42,
-      "quote": "dividendo",
+      "quote": "La quota giornaliera si determina convenzionalmente, dividendo\n          la retribuzione mensile per 26.",
       "requirement_ids": [
         "base_salary_daily_divisor"
       ]
@@ -1380,7 +1380,7 @@
       "clause": "Art. 51 c.4",
       "text": 0,
       "page": 58,
-      "quote": "retribuzione nella misura e con le",
+      "quote": "Durante il periodo di invalidità temporanea assoluta l’Ente corri-\n         sponderà al dipendente la retribuzione nella misura e con le mo-\n         dalità di cui al precedente art. 49, comma 4.",
       "requirement_ids": [
         "workplace_injury_sick_pay"
       ]

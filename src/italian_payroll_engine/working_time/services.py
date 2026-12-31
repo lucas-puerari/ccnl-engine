@@ -41,12 +41,12 @@ from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.overtime.exclusion.rules import (
     role_exclusion_notices,
 )
-from italian_payroll_engine.working_time.overtime.hourly import (
+from italian_payroll_engine.working_time.overtime.hourly.rules import (
     HOURLY_RATE_DERIVED,
     hourly_paid,
 )
 from italian_payroll_engine.working_time.overtime.limit.rules import limit_notices
-from italian_payroll_engine.working_time.overtime.multiweek import (
+from italian_payroll_engine.working_time.overtime.multiweek.rules import (
     with_multiweek_premium,
 )
 from italian_payroll_engine.working_time.overtime.policies import (
@@ -54,12 +54,12 @@ from italian_payroll_engine.working_time.overtime.policies import (
     overtime_issues,
     resolve_overtime_rate,
 )
-from italian_payroll_engine.working_time.overtime.quota import (
+from italian_payroll_engine.working_time.overtime.quota.rules import (
     EXEMPT_QUOTA_UNKNOWN,
     quota_premium,
 )
 from italian_payroll_engine.working_time.overtime.rest_day.rules import rest_day_notices
-from italian_payroll_engine.working_time.overtime.supplementary import (
+from italian_payroll_engine.working_time.overtime.supplementary.rules import (
     SUPPLEMENTARY_UNKNOWN,
     excess_rate,
     missing_fact,
@@ -67,7 +67,7 @@ from italian_payroll_engine.working_time.overtime.supplementary import (
 from italian_payroll_engine.working_time.overtime.tier.policies import exception_notices
 from italian_payroll_engine.working_time.overtime.validators import check_banked
 from italian_payroll_engine.working_time.results import TimeWorkEvent, WorkResolution
-from italian_payroll_engine.working_time.supplement.added import added_supplement
+from italian_payroll_engine.working_time.supplement.added.rules import added_supplement
 from italian_payroll_engine.working_time.supplement.policies import (
     resolve_supplement,
     supplement_decision,

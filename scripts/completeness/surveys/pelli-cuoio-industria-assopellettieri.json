@@ -1083,7 +1083,7 @@
       "clause": "Art. 73",
       "text": 0,
       "page": 112,
-      "quote": "maggiora- zione del\n22,50%",
+      "quote": "22,50% da competarsi",
       "requirement_ids": [
         "piecework_home_worker_flat_substitute_2023"
       ]
@@ -1993,10 +1993,10 @@
     {
       "id": "workplace_injury",
       "variant": "net_100",
-      "clause": "Art. 56",
+      "clause": "Art. 56, treatment up to clinical recovery",
       "text": 0,
       "page": 93,
-      "quote": "fino a raggiungere il 100% delle retribuzione neita normale di fatto",
+      "quote": "fino a raggiungere il 100%",
       "requirement_ids": [
         "workplace_injury_net_100"
       ]

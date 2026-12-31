@@ -15,9 +15,9 @@ from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.seniority.age.models import SeniorityAge
 from italian_payroll_engine.seniority.cadence.models import CadenceChange
-from italian_payroll_engine.seniority.cohort.apprentice import ApprenticeCohort
+from italian_payroll_engine.seniority.cohort.apprentice.models import ApprenticeCohort
 from italian_payroll_engine.seniority.cohort.models import FrozenCohort, InServiceCohort
-from italian_payroll_engine.seniority.definitions import (
+from italian_payroll_engine.seniority.definitions.models import (
     PromotionRepricing,
     RaisedMaximum,
     SeniorityTier,

@@ -12,6 +12,12 @@
       "sha256": "586ec86c279b9cf2484217d15e0e663985d32c3ed31a4e649e1574a1f594004b",
       "version": "Stesura CCNL 3 agosto 2022",
       "signed_on": "2022-08-03"
+    },
+    {
+      "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+      "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e",
+      "version": "Coordinated CCNL 2024-2027",
+      "signed_on": "2024-07-19"
     }
   ],
   "institutes": [
@@ -327,9 +333,9 @@
       "id": "base_salary",
       "variant": "daily_26_hourly_169_operai",
       "clause": "Art. 60",
-      "text": 0,
-      "page": 14,
-      "quote": "mensile per 169.\n\na\n\nPer gli operai agricoli e florovivaisti con rapporto di lavoro a tempo determinato,\ngli e",
+      "text": 2,
+      "page": 110,
+      "quote": "giornaliera si ottiene dividendo quella mensile per 26. Quella oraria si\nottiene dividendo la paga mensile per 169.",
       "requirement_ids": [
         "base_salary_daily_26_hourly_169_operai"
       ]
@@ -437,9 +443,9 @@
       "id": "sickness",
       "variant": "florovivaisti_oti_25_percent_90_days",
       "clause": "Art. 62",
-      "text": 0,
-      "page": 18,
-      "quote": "di una indennità giornaliera, nella misura del 25% della somma dei salari giornalieri\ntabellari, nazionale ed integrativo, relativi alla qualific",
+      "text": 2,
+      "page": 116,
+      "quote": "per un periodo massimo di 90 giorni in un anno, all’erogazione\nda parte del datore di lavoro, di una indennità giornaliera, nella misura\ndel 25%",
       "requirement_ids": [
         "sickness_florovivaisti_oti_25_percent_90_days"
       ]
@@ -1175,8 +1181,8 @@
       "variant": "agricultural_oti_extra_legem_80_percent",
       "clause": "Art. 63",
       "text": 1,
-      "page": 84,
-      "quote": "nnità di legge (nazionale e regionale) ed integrazione, pari all'80%\ndel salario medio convenzionale previsto dai decreti ministeriali.\n\n         Infortuni sul lav",
+      "page": 117,
+      "quote": "dell’80% della somma dei salari giornalieri tabellari",
       "requirement_ids": [
         "workplace_injury_agricultural_oti_extra_legem_80_percent"
       ]
@@ -1504,9 +1510,9 @@
       "id": "base_salary",
       "variant": "impiegati_daily_26_hourly_169",
       "clause": "Art. 48",
-      "text": 1,
-      "page": 66,
-      "quote": "retribuzione oraria si ottiene dividendo l'importo mensile per 169. L'articolazione delle\nvoci riguardanti i minimi di stipendio di cui al 3° comma dovrà essere",
+      "text": 2,
+      "page": 96,
+      "quote": "retribuzione giornaliera si ottiene dividendo quella mensile per 26, men-\ntre la quota di retribuzione oraria si ottiene dividendo l’importo mensile\nper 169.",
       "requirement_ids": [
         "base_salary_impiegati_daily_26_hourly_169"
       ]

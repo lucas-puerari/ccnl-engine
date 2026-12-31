@@ -23,7 +23,7 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
-from italian_payroll_engine.working_time.event_kinds import HolidayWorkKind
+from italian_payroll_engine.working_time.types import HolidayWorkKind
 
 
 def _supplement(kind: HolidayWorkKind) -> tuple[Decimal, Decimal]:

@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.named.rules import with_named_leaves
 from italian_payroll_engine.absence.named.validators import within_their_clause
-from italian_payroll_engine.apprenticeship.completion import (
+from italian_payroll_engine.apprenticeship.completion.rules import (
     contribution_contract,
     training_end,
 )
@@ -45,7 +45,10 @@ from italian_payroll_engine.period.context.agreement.category.services import (
 )
 from italian_payroll_engine.period.context.agreement.services import load_contract
 from italian_payroll_engine.period.context.outcome.services import with_outcomes
-from italian_payroll_engine.period.context.request.chain import base_chain, ratei_chain
+from italian_payroll_engine.period.context.request.chain.services import (
+    base_chain,
+    ratei_chain,
+)
 from italian_payroll_engine.period.context.request.duties.services import (
     pay_stated_hours,
     with_level_hours,

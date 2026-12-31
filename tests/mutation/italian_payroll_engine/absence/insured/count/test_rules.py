@@ -17,7 +17,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import MaternityLeaveEvent
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.absence.insured.maternity_rules import MaternityRules
+    from italian_payroll_engine.absence.insured.maternity.models import MaternityRules
 
 
 def _rules() -> MaternityRules:

@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.employment.change.services import hours_ratio
 from italian_payroll_engine.extra_month.balance.models import prior_weight
-from italian_payroll_engine.extra_month.leave_share import with_leave_share
+from italian_payroll_engine.extra_month.leave_share.rules import with_leave_share
 from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.reduced_pay.rules import with_reduced_pay
 from italian_payroll_engine.extra_month.schedule.models import ExtraMonthKind

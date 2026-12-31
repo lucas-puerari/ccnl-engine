@@ -10,7 +10,7 @@
 | **Lavoratori** | 26.969 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 6 su 103 |
+| **Clausole con risposta** | 6 su 105 |
 
 [← Scheda del contratto](../ceramica-industria-confindustria.md)
 

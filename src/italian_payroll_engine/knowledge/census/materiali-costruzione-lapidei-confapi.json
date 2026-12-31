@@ -3,6 +3,36 @@
   "ccnl_id": "materiali-costruzione-lapidei-confapi",
   "requirements": [
     {
+      "id": "absence_deduction_cemento_month_hours",
+      "institute": "absence_deduction",
+      "variant": "cemento_month_hours",
+      "source": {
+        "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+        "section": "Art. 24"
+      },
+      "discriminant": "cemento_month_hours",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add Cemento classification and wage inputs and multiply the unpaid-only month-hour share by 174/175; use continuous-worker hours for the discontinuous case."
+    },
+    {
+      "id": "absence_deduction_laterizi_month_hours",
+      "institute": "absence_deduction",
+      "variant": "laterizi_month_hours",
+      "source": {
+        "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+        "section": "Art. 24"
+      },
+      "discriminant": "laterizi_month_hours",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:absence_deduction",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add Laterizi classification and wages and an unpaid-only month-hour divisor. Its 174/174 cancels, unlike Cemento; the bundled Lapidei hourly formula must not be used on this cohort."
+    },
+    {
       "id": "annual_leave_apprentice",
       "institute": "annual_leave",
       "variant": "apprentice",
@@ -986,6 +1016,21 @@
       "remediation": "Recheck the linked test and clause at next renewal."
     },
     {
+      "id": "piecework_minimum_unlocated",
+      "institute": "piecework",
+      "variant": "minimum_unlocated",
+      "source": {
+        "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+        "section": "Art. 18"
+      },
+      "discriminant": "minimum_unlocated",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:piecework",
+      "calculation": "piecework",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Locate the operative signed minimum percentage and wage base before pricing the reference. Each single percentage point of an EUR 80 shift base would add EUR 0.80; no percentage has been established."
+    },
+    {
       "id": "probation_notice_exemption",
       "institute": "probation",
       "variant": "notice_exemption",
@@ -1164,6 +1209,21 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Pay extra half hour if paid 30-minute rotating-shift meal break not taken."
+    },
+    {
+      "id": "sickness_cemento_hospital_restart",
+      "institute": "sickness",
+      "variant": "cemento_hospital_restart",
+      "source": {
+        "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+        "section": "Art. 51"
+      },
+      "discriminant": "cemento_hospital_restart",
+      "rule": "ccnl/materiali-costruzione-lapidei-confapi:sickness",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Use the Cemento wage grid and apply a cap shared by all restarts: six or eight full-pay months in the calendar year by seniority. While under cap EUR 50 rises to EUR 100 on a EUR 100 half-pay day."
     },
     {
       "id": "sickness_comporto_14_of_30",
@@ -1943,7 +2003,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Advance INAIL during pay periods subject to reimbursement terms."
+      "remediation": "Capture the firm’s INAIL reimbursement agreement and actual indemnity; e.g. EUR 60 shifts from insurer cash to a payroll advance when exempt and refundable within 60 days after case closure, with recovery if the worker defaults."
     },
     {
       "id": "workplace_injury_lapidei_12_months",
@@ -1954,11 +2014,28 @@
         "section": "Art. 50"
       },
       "discriminant": "lapidei_12_months",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/materiali-costruzione-lapidei-confapi.json#work_rules.injury_rules_by_category.operaio",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_materiali_confapi_gaps_text.py::test_lapidei_injury_waiting_and_net_target"
+      ],
+      "remediation": "Confirm full waiting under the open wording and separate clinical retention from the 12-month economic period. A later actual award or third-party insurance is not supplied as a payroll fact."
+    },
+    {
+      "id": "workplace_injury_laterizi_cemento_18_months",
+      "institute": "workplace_injury",
+      "variant": "laterizi_cemento_18_months",
+      "source": {
+        "document_id": "aluil-it-wp-content-uploads-2026-02-ccnl-materialicostruzione-testo-completo-pdf",
+        "section": "Art. 50"
+      },
+      "discriminant": "laterizi_cemento_18_months",
       "rule": "ccnl/materiali-costruzione-lapidei-confapi:workplace_injury",
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Top up INAIL to full net factual wage up to 12 months; retain 13th and service."
+      "remediation": "Enable the separate wage grids and then branch the 18-month net pay limit by sector. On month 13, EUR 100 net minus EUR 60 INAIL leaves EUR 40, not the Lapidei EUR 0."
     }
   ]
 }

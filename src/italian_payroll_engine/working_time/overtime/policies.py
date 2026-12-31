@@ -14,7 +14,7 @@ sets no statutory rate, so the engine has no default multiplier:
 - without a multiplier and without such a band the run is rejected with
   :class:`~italian_payroll_engine.errors.MissingRuleError`.
 
-The band of a kind is the single percentage overtime band (code ``OT_*``)
+The band of a kind is the single percentage overtime band
 that applies to it with no hour threshold and no context condition: the
 first tier of overtime. A weekly tier of an event without its preceding
 weekly hours, and a daily tier without a daily position, remain unapplied
@@ -37,19 +37,19 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.errors import MissingRuleError
-from italian_payroll_engine.working_time.event_kinds import PREMIUM_ONLY
 from italian_payroll_engine.working_time.models import TimeSupplementKind, WorkKind
 from italian_payroll_engine.working_time.overtime.band.rules import rate_on
-from italian_payroll_engine.working_time.overtime.day.rules import follows_night_shift
-from italian_payroll_engine.working_time.overtime.decisions import (
+from italian_payroll_engine.working_time.overtime.band.services import (
     CCNL_BAND_APPLIED,
     band_decision,
 )
+from italian_payroll_engine.working_time.overtime.day.rules import follows_night_shift
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.overtime.tier.rules import (
     tier_position,
     tier_rate,
 )
+from italian_payroll_engine.working_time.types import PREMIUM_ONLY
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import OvertimeEvent
@@ -69,7 +69,6 @@ __all__ = [
 
 CALLER_MULTIPLIER_DIFFERS = "caller_multiplier_differs_from_ccnl"
 TIER_NOT_APPLIED = "overtime_tier_not_applied"
-_OVERTIME_PREFIX = "OT_"
 _FALLBACK = {
     WorkKind.SUPPLEMENTARE_NOTTURNO: WorkKind.SUPPLEMENTARE,
     WorkKind.HOLIDAY_COMPENSATORY_REST: WorkKind.HOLIDAY,
@@ -174,8 +173,7 @@ def _bands_of(
         if rate is None:
             continue
         if (
-            band.code.startswith(_OVERTIME_PREFIX)
-            and band.kind is paid_as
+            band.kind is paid_as
             and kind in band.applies_to_kinds
             and not band.required_context_kinds
             and _for_worker(band, event, bands.day)

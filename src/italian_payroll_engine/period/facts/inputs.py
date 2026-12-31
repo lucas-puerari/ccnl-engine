@@ -16,10 +16,10 @@ from italian_payroll_engine.compensation.presence.inputs import (
 from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.event.facade import WORK_EVENT_TYPES
 from italian_payroll_engine.family.inputs import FamilyComposition
-from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.surtax.jurisdiction.types import check_surtax_codes
 from italian_payroll_engine.termination.notice.inputs import single_notice
-from italian_payroll_engine.territorial.province import check_province_code
+from italian_payroll_engine.territorial.province.validators import check_province_code
 from italian_payroll_engine.validators import (
     reject,
     require_date,

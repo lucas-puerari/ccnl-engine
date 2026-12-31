@@ -8,7 +8,7 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.absence.insured.injury_pay import injury_pay
+from italian_payroll_engine.absence.insured.injury.services import injury_pay
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.paternity.rules import paternity_pay
 from italian_payroll_engine.absence.insured.rules import MonthPay, maternity_pay

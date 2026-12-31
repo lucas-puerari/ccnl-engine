@@ -36,7 +36,7 @@ L'API pubblica comprende `italian_payroll_engine` e cinque moduli namespace. Rie
 | `italian_payroll_engine.events` | Eventi di lavoro di `PeriodFacts.events` e tipi necessari agli eventi |
 | `italian_payroll_engine.results` | Tipi da leggere nel risultato: garanzie, blocchi, decisioni, limiti, funzioni mancanti, conti del registro e versamenti |
 | `italian_payroll_engine.catalog` | Contratti inclusi, identità e stato di verifica dell'insieme di regole, catalogo delle funzioni, prima dell'esecuzione |
-| `italian_payroll_engine.repository` | Interfacce e adattatori del repository per caricare insiemi di regole |
+| `italian_payroll_engine.repository.ports` | Interfacce e adattatori del repository per caricare insiemi di regole |
 
 Ogni nome ha un solo percorso tra i sei moduli: niente alias. Aggiungi un nome al namespace pertinente, salvo che serva all'esempio con una richiesta nella docstring della radice o sia un errore. Restano interni i tipi raggiungibili dai tipi pubblici che chi chiama non costruisce, non usa nel pattern matching né intercetta, come stato interno e varianti delle voci paga.
 

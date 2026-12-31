@@ -19,7 +19,7 @@ from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.events import WorkInjuryEvent
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+    from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 
 _START, _LAST = date(2026, 1, 1), date(2026, 10, 1)
 _OCTOBER = (date(2026, 10, 1), date(2026, 10, 31))

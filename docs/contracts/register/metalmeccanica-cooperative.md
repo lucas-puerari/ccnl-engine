@@ -10,7 +10,7 @@
 | **Lavoratori** | 13.145 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 24 su 225 |
+| **Clausole con risposta** | 25 su 227 |
 
 [← Scheda del contratto](../metalmeccanica-cooperative.md)
 

@@ -13,7 +13,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.errors import MissingRuleError
-from italian_payroll_engine.working_time.event_kinds import PREMIUM_ONLY
+from italian_payroll_engine.working_time.types import PREMIUM_ONLY
 
 if TYPE_CHECKING:
     from decimal import Decimal

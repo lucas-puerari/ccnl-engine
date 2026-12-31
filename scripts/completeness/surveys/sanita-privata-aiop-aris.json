@@ -1650,17 +1650,6 @@
     },
     {
       "id": "termination_tfr",
-      "variant": "post_1982_statutory_and_base",
-      "clause": "Art. 73",
-      "text": 0,
-      "page": 99,
-      "quote": "Per tutto il personale per il periodo successivo al 31 maggio 1982 si applica la legge n. 297/1982 e s.m.i.",
-      "requirement_ids": [
-        "termination_tfr_post_1982_statutory_and_base"
-      ]
-    },
-    {
-      "id": "termination_tfr",
       "variant": "pre_1982_impiegati",
       "clause": "Art. 73",
       "text": 0,

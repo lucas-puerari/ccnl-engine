@@ -1,7 +1,7 @@
 """Monthly pay of a first- or third-level apprentice.
 
 Each pay element of the level the hours are paid at is weighed by the
-hours of the month (:mod:`~italian_payroll_engine.apprenticeship.dual.share`): the
+hours of the month (:mod:`~italian_payroll_engine.apprenticeship.dual.share.rules`): the
 school hours are unpaid, the training at the employer takes the training
 share, the work the rate of the period.
 """
@@ -11,9 +11,12 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.apprenticeship.dual.held import held
+from italian_payroll_engine.apprenticeship.dual.held.rules import held
 from italian_payroll_engine.apprenticeship.dual.models import BASE, SENIORITY
-from italian_payroll_engine.apprenticeship.dual.share import weighed, weighed_allowance
+from italian_payroll_engine.apprenticeship.dual.share.rules import (
+    weighed,
+    weighed_allowance,
+)
 from italian_payroll_engine.compensation.element.rules import _level_chain
 from italian_payroll_engine.compensation.ladder.rules import level_below
 from italian_payroll_engine.errors import (

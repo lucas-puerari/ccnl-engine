@@ -22,7 +22,7 @@ from italian_payroll_engine.absence.insured.parental.handlers import (
     _fact_issues,
     _parental_limitations,
 )
-from italian_payroll_engine.absence.insured.parental.hourly.agreement import (
+from italian_payroll_engine.absence.insured.parental.hourly.agreement.validators import (  # noqa: E501
     agreement_issue,
 )
 from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
@@ -32,7 +32,9 @@ from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
     _limitations,
 )
 from italian_payroll_engine.absence.insured.parental.hourly.rules import allocate_hours
-from italian_payroll_engine.absence.insured.parental.income import income_check
+from italian_payroll_engine.absence.insured.parental.income.rules import (
+    income_check,
+)
 from italian_payroll_engine.absence.insured.parental.rules import allocate
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.insured.public.rules import (

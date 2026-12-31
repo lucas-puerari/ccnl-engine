@@ -14,7 +14,7 @@ import pytest
 from pydantic import ValidationError
 
 from italian_payroll_engine.absence.insured.average.rules import average_top_up
-from italian_payroll_engine.absence.insured.injury_pay import injury_pay
+from italian_payroll_engine.absence.insured.injury.services import injury_pay
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.models import InjuryRules
 from italian_payroll_engine.absence.insured.rules import InsuredPay, MonthPay

@@ -19,7 +19,9 @@ from italian_payroll_engine import (
     PeriodInput,
 )
 from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
-from italian_payroll_engine.balance.migrations import STATE_MIGRATIONS
+from italian_payroll_engine.balance.persistence.migration.services import (
+    STATE_MIGRATIONS,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.event.handlers import (
     EventEffect,
@@ -49,7 +51,7 @@ from italian_payroll_engine.regime.nurse.rules import (
 )
 from italian_payroll_engine.regime.requirement.rules import RegimeFacts
 from italian_payroll_engine.variable_pay.loaders import load_variable_pay_rules
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
+from italian_payroll_engine.working_time.types import OvertimeKind
 from tests.integration.italian_payroll_engine.default.builders import _january
 from tests.knowledge.italian_payroll_engine.period.builders import CONCIA_D2
 

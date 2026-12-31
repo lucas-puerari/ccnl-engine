@@ -29,7 +29,6 @@ from operator import itemgetter
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.errors import MissingRuleError
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 from italian_payroll_engine.working_time.overtime.day.rules import (
     DailyCount,
     DayEvents,
@@ -37,6 +36,7 @@ from italian_payroll_engine.working_time.overtime.day.rules import (
     daily_overtime_before,
 )
 from italian_payroll_engine.working_time.overtime.week.rules import extra_hours_before
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import OvertimeEvent

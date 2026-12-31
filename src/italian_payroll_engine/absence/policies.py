@@ -55,7 +55,7 @@ from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS, absent_units
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
-from italian_payroll_engine.working_time.hourly.components import in_kind
+from italian_payroll_engine.working_time.hourly.components.rules import in_kind
 from italian_payroll_engine.working_time.hourly.validators import (
     Unstated,
     reject_underived,

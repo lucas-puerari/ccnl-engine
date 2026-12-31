@@ -12,7 +12,7 @@ from italian_payroll_engine.ledger.models import AccountKind
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from italian_payroll_engine.comparison.totals.items import UnreconciledItem
+    from italian_payroll_engine.comparison.totals.items.rules import UnreconciledItem
     from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["TOTALS", "TotalDifference", "TotalsComparison", "read_total"]
@@ -109,7 +109,7 @@ class TotalsComparison:
             comparison within tolerance can still have ``payable`` false.
         unreconciled: The items of the other payslip the caller listed that
             no pay item of the run matches, with the total each moves and
-            why (:mod:`~italian_payroll_engine.comparison.totals.items`).
+            why (:mod:`~italian_payroll_engine.comparison.totals.items.rules`).
     """
 
     differences: tuple[TotalDifference, ...]

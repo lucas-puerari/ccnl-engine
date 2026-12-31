@@ -66,13 +66,13 @@
       "calculation": "assistance_contribution",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_on_statement.py::test_named_without_a_rate_it_is_a_notice",
-        "tests/mutation/italian_payroll_engine/fund/health/test_on_statement.py::test_the_contribution_on_the_thirteenth",
-        "tests/mutation/italian_payroll_engine/fund/health/test_on_statement.py::test_the_stated_rate[employer-alone]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_on_statement.py::test_the_stated_rate[gross-pay]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_on_statement.py::test_the_stated_rate[minimum]",
-        "tests/mutation/italian_payroll_engine/fund/health/test_on_statement.py::test_the_worker_share_is_off_the_net_pay",
-        "tests/mutation/italian_payroll_engine/fund/health/test_on_statement.py::test_unnamed_it_is_a_notice"
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_named_without_a_rate_it_is_a_notice",
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_contribution_on_the_thirteenth",
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[employer-alone]",
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[gross-pay]",
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_stated_rate[minimum]",
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_the_worker_share_is_off_the_net_pay",
+        "tests/mutation/italian_payroll_engine/fund/health/default/test_on_statement.py::test_unnamed_it_is_a_notice"
       ],
       "remediation": "Art. 259 leaves the measure to separate agreements, not found signed. The fund ascom_covelco is posted only when the employer names it in EmployerProfile.contractual_funds (maintainer decision of 22 December 2026), at the rate and on the base it states in EmployerProfile.fund_rates, with a notice when either is missing. Encode a rate when a signed agreement or an INPS document prints it."
     },
@@ -423,7 +423,7 @@
       "calculation": "contractual_funds",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/fund/health/test_run.py::test_one_calculation_feeds_every_step",
+        "tests/mutation/italian_payroll_engine/fund/health/run/test_run.py::test_one_calculation_feeds_every_step",
         "tests/mutation/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_13th_pays_the_ebt_and_both_elements",
         "tests/mutation/italian_payroll_engine/fund/health/test_services_turismo_fipe.py::test_commercio_fondo_est_carries_the_solidarity_contribution"
       ],
@@ -1168,9 +1168,9 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_parental_text.py::test_the_parental_leave_reduces_neither_extra_month_nor_leave",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
-        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_a_silent_ccnl_applies_the_criterion",
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_no_hourly_leave_on_a_day_of_nursing_rest",
+        "tests/mutation/italian_payroll_engine/absence/insured/parental/hourly/cumulation/test_clause.py::test_the_run_makes_the_days_with_the_ccnl_hours"
       ],
       "remediation": "Recheck the linked test against art. 202 when the text changes"
     },
@@ -2551,8 +2551,8 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[False-expected0]",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_the_measures_of_art_193[True-expected1]",
-        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
-        "tests/mutation/italian_payroll_engine/absence/insured/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date",
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_confcommercio_injury_holiday_reaches_gross_quota",
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_injury_holiday.py::test_confcommercio_march_injury_patron_requires_employer_date",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_text.py::test_no_top_up_after_the_180th_day",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_ratei_text.py::test_no_rateo_after_the_180th_day[ends-on-day-180]",
         "tests/knowledge/italian_payroll_engine/absence/test_commercio_injury_ratei_text.py::test_no_rateo_after_the_180th_day[whole-year]"

@@ -34,7 +34,7 @@ from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,
 )
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
@@ -44,6 +44,7 @@ from italian_payroll_engine.pay_item.services import (
     _require_resolution,
     _treatment_from_resolution,
 )
+from italian_payroll_engine.termination.notice.band.services import NOTICE, _issue
 from italian_payroll_engine.termination.notice.fixed_term.debt.rules import (
     early_end_debt,
     fault_notice,
@@ -54,7 +55,6 @@ from italian_payroll_engine.termination.notice.fixed_term.rules import (
     owed_share,
 )
 from italian_payroll_engine.termination.notice.protection.rules import in_probation
-from italian_payroll_engine.termination.notice.selection import NOTICE, _issue
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:

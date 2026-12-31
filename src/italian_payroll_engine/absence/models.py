@@ -1,12 +1,14 @@
 """Absence rule models for CCNL contracts."""
 
+from __future__ import annotations
+
 from decimal import Decimal
 from enum import StrEnum
 from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.absence.paid.models import AbsenceReason
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
@@ -120,6 +122,8 @@ class AbsenceRules(BaseModel):
     count the hours of the month an absence of hours is divided by;
     ``provenance`` links this rule to its source CCNL article;
     ``week_days_methods`` the methods of a stated full-time week;
+    ``weekly_daily_quota`` measures a day as the hourly quota times the
+    dated contractual weekly hours divided by the working days of the week;
     ``half_month_categories`` the worker categories whose partly employed
     month of at least half its payable days is paid the monthly pay less
     the quotas of the days not covered (Attività minerarie operai art. 9
@@ -150,6 +154,7 @@ class AbsenceRules(BaseModel):
     daily_hours: Decimal | None = None
     provenance: RuleProvenance | None = None
     week_days_methods: tuple[WeekDaysMethod, ...] = ()
+    weekly_daily_quota: bool = False
     half_month_categories: tuple[WorkerCategory, ...] = ()
     reasons: tuple[AbsenceReason, ...] = ()
     hours: AbsentHours | None = None

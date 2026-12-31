@@ -19,8 +19,8 @@
       "id": "additional_months",
       "variant": "supplementary_conguaglio",
       "clause": "Articolo 78 comma 5",
-      "text": 0,
-      "page": 37,
+      "text": 1,
+      "page": 25,
       "quote": "il conguaglio relativo alla gratifica natalizia, alla gratifica di ferie, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto",
       "requirement_ids": [
         "additional_months_supplementary_conguaglio"
@@ -29,10 +29,10 @@
     {
       "id": "annual_leave",
       "variant": "paid_and_accrual",
-      "clause": "Articolo 125",
-      "text": 0,
-      "page": 51,
-      "quote": "Al personale è dovuta durante le ferie la normale retribuzione in atto.",
+      "clause": "Articolo 125 commi 5 e 7",
+      "text": 1,
+      "page": 27,
+      "quote": "di mese saranno cumulate.",
       "requirement_ids": [
         "annual_leave_paid_and_accrual"
       ]
@@ -52,8 +52,8 @@
       "id": "annual_leave",
       "variant": "supplementary_conguaglio",
       "clause": "Articolo 78 comma 5",
-      "text": 0,
-      "page": 37,
+      "text": 1,
+      "page": 25,
       "quote": "il conguaglio relativo alla gratifica natalizia, alla gratifica di ferie, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto",
       "requirement_ids": [
         "annual_leave_supplementary_conguaglio"
@@ -107,9 +107,9 @@
       "id": "base_salary",
       "variant": "higher_duties",
       "clause": "Articolo 56",
-      "text": 0,
-      "page": 30,
-      "quote": "il lavoratore assegnato al livello superiore ha diritto alla retribuzione contrattuale del nuovo livello",
+      "text": 1,
+      "page": 24,
+      "quote": "corrispondente all'attività svolta e l'assegnazione diviene definitiva",
       "requirement_ids": [
         "base_salary_higher_duties"
       ]
@@ -206,9 +206,9 @@
       "id": "bilateral_funds",
       "variant": "contribution",
       "clause": "Articolo 22 comma 1",
-      "text": 0,
+      "text": 1,
       "page": 15,
-      "quote": "la quota contrattuale di servizio per il relativo finanziamento è fissata nella misura globale dello 0,40 per cento di paga base e contingenza, per quattordici mensilità",
+      "quote": "lo 0,20 per cento a carico del lavoratore.",
       "requirement_ids": [
         "bilateral_funds_contribution"
       ]
@@ -217,9 +217,9 @@
       "id": "bilateral_funds",
       "variant": "nonpayment_edr",
       "clause": "Articolo 22 comma 3",
-      "text": 0,
+      "text": 1,
       "page": 15,
-      "quote": "l'azienda che omette il versamento delle suddette quote è tenuta a corrispondere al lavoratore un elemento distinto della retribuzione, non assorbibile",
+      "quote": "assorbibile, di importo pari allo 0,60% di paga base e contingenza per 14 mensilità,",
       "requirement_ids": [
         "bilateral_funds_nonpayment_edr"
       ]
@@ -305,9 +305,9 @@
       "id": "fourteenth_month",
       "variant": "all",
       "clause": "Articolo 158",
-      "text": 0,
-      "page": 61,
-      "quote": "A tutto il personale sarà corrisposta una mensilità della retribuzione in atto al 30 giugno di ciascun anno",
+      "text": 1,
+      "page": 31,
+      "quote": "azienda per i dodici mesi precedenti il 1° luglio.",
       "requirement_ids": [
         "fourteenth_month_all"
       ]
@@ -368,23 +368,12 @@
       ]
     },
     {
-      "id": "gender_violence_leave",
-      "variant": "protected_3_months",
-      "clause": "Congedi per le donne vittime di violenza di genere",
-      "text": 1,
-      "page": 11,
-      "quote": "per un periodo massimo di tre mesi, così come previsto dalla citata norma di",
-      "requirement_ids": [
-        "gender_violence_leave_protected_3_months"
-      ]
-    },
-    {
       "id": "health_fund",
       "variant": "fixed_term_opt_in",
       "clause": "Articolo 161 comma 7",
-      "text": 0,
-      "page": 63,
-      "quote": "È consentita l’iscrizione di lavoratori dipendenti assunti con contratto a tempo determinato di durata iniziale superiore a tre mesi",
+      "text": 1,
+      "page": 32,
+      "quote": "determinato di durata iniziale superiore a tre mesi,",
       "requirement_ids": [
         "health_fund_fixed_term_opt_in"
       ]
@@ -435,22 +424,11 @@
     },
     {
       "id": "maternity",
-      "variant": "leave_inps_80",
-      "clause": "Articolo 174 comma 9",
-      "text": 0,
-      "page": 68,
-      "quote": "una indennità a carico dell'INPS pari all'80% della retribuzione",
-      "requirement_ids": [
-        "maternity_leave_inps_80"
-      ]
-    },
-    {
-      "id": "maternity",
       "variant": "net_100_five_months",
       "clause": "Articolo 175",
-      "text": 0,
-      "page": 68,
-      "quote": "raggiungere complessivamente la misura del cento per cento della retribuzione giornaliera netta",
+      "text": 1,
+      "page": 41,
+      "quote": "cento per cento della retribuzione giornaliera netta",
       "requirement_ids": [
         "maternity_net_100_five_months"
       ]
@@ -464,17 +442,6 @@
       "quote": "Il periodo notturno comprende l’intervallo tra le ore 22:00 e le ore 6:00 del mattino.",
       "requirement_ids": [
         "night_work_night_interval"
-      ]
-    },
-    {
-      "id": "nursing_breaks",
-      "variant": "inps_paid",
-      "clause": "Articolo 177",
-      "text": 0,
-      "page": 69,
-      "quote": "Per detti riposi è dovuta dall'INPS un'indennità pari all'intero ammontare della retribuzione",
-      "requirement_ids": [
-        "nursing_breaks_inps_paid"
       ]
     },
     {
@@ -525,8 +492,8 @@
       "id": "overtime",
       "variant": "part_time_supplementary_30",
       "clause": "Articolo 78 comma 5",
-      "text": 0,
-      "page": 37,
+      "text": 1,
+      "page": 25,
       "quote": "applicando al compenso per il lavoro supplementare la maggiorazione percentuale del trenta per cento",
       "requirement_ids": [
         "overtime_part_time_supplementary_30"
@@ -596,17 +563,6 @@
       "quote": "un permesso straordinario di due ore giornaliere per le pratiche relative alla ricerca di altra occupazione",
       "requirement_ids": [
         "paid_permits_dismissal_job_search"
-      ]
-    },
-    {
-      "id": "paid_permits",
-      "variant": "election_duty",
-      "clause": "Articolo 130",
-      "text": 0,
-      "page": 52,
-      "quote": "sono considerati, a tutti gli effetti, giorni di attività lavorativa",
-      "requirement_ids": [
-        "paid_permits_election_duty"
       ]
     },
     {
@@ -742,17 +698,6 @@
       ]
     },
     {
-      "id": "parental_leave",
-      "variant": "inps_30",
-      "clause": "Articolo 174 comma 9",
-      "text": 0,
-      "page": 68,
-      "quote": "una indennità pari al 30% della retribuzione",
-      "requirement_ids": [
-        "parental_leave_inps_30"
-      ]
-    },
-    {
       "id": "part_time_elastic",
       "variant": "annual_allowance",
       "clause": "Articolo 82 comma 2",
@@ -794,17 +739,6 @@
       "quote": "si applicano al",
       "requirement_ids": [
         "paternity_alternative_maternity_topup"
-      ]
-    },
-    {
-      "id": "paternity",
-      "variant": "obligatory_100",
-      "clause": "Articolo 174 comma 2 lettera c",
-      "text": 1,
-      "page": 34,
-      "quote": "tutto il periodo un'indennità giornaliera pari al 100% della",
-      "requirement_ids": [
-        "paternity_obligatory_100"
       ]
     },
     {
@@ -1073,17 +1007,6 @@
     },
     {
       "id": "termination_tfr",
-      "variant": "general",
-      "clause": "Articolo 198",
-      "text": 0,
-      "page": 76,
-      "quote": "In ogni caso di cessazione del rapporto di lavoro il prestatore di lavoro ha diritto ad un trattamento di fine rapporto.",
-      "requirement_ids": [
-        "termination_tfr_general"
-      ]
-    },
-    {
-      "id": "termination_tfr",
       "variant": "marriage_resignation",
       "clause": "Articolo 194",
       "text": 0,
@@ -1117,21 +1040,10 @@
     },
     {
       "id": "termination_tfr",
-      "variant": "probation",
-      "clause": "Articolo 105 comma 2",
-      "text": 0,
-      "page": 44,
-      "quote": "senza obbligo di preavviso e con diritto al trattamento di fine rapporto",
-      "requirement_ids": [
-        "termination_tfr_probation"
-      ]
-    },
-    {
-      "id": "termination_tfr",
       "variant": "supplementary_conguaglio",
       "clause": "Articolo 78 comma 5",
-      "text": 0,
-      "page": 37,
+      "text": 1,
+      "page": 25,
       "quote": "il conguaglio relativo alla gratifica natalizia, alla gratifica di ferie, alla retribuzione del periodo di ferie ed al trattamento di fine rapporto",
       "requirement_ids": [
         "termination_tfr_supplementary_conguaglio"
@@ -1141,9 +1053,9 @@
       "id": "thirteenth_month",
       "variant": "all",
       "clause": "Articolo 157",
-      "text": 0,
-      "page": 61,
-      "quote": "una gratifica pari ad una mensilità di retribuzione in atto",
+      "text": 1,
+      "page": 30,
+      "quote": "gratifica pari ad una mensilità di retribuzione in atto",
       "requirement_ids": [
         "thirteenth_month_all"
       ]
@@ -1350,9 +1262,9 @@
       "id": "worker_category",
       "variant": "quadri_and_impiegati",
       "clause": "Articoli 54-55",
-      "text": 0,
-      "page": 26,
-      "quote": "I lavoratori sono inquadrati nella classificazione unica articolata su dieci livelli professionali, di cui due relativi alla categoria quadri",
+      "text": 1,
+      "page": 16,
+      "quote": "I lavoratori sono inquadrati nella classificazione unica articolata su dieci livelli",
       "requirement_ids": [
         "worker_category_quadri_and_impiegati"
       ]

@@ -6,7 +6,7 @@ from decimal import Decimal
 import pytest
 from pydantic import ValidationError
 
-from italian_payroll_engine.absence.paid import AbsenceReason, PaidShare
+from italian_payroll_engine.absence.paid.models import AbsenceReason, PaidShare
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,

@@ -11,7 +11,7 @@ import pytest
 from italian_payroll_engine import Employment
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import AbsenceEvent
-from italian_payroll_engine.extra_month.days import twenty_sixths
+from italian_payroll_engine.extra_month.days.rules import twenty_sixths
 from italian_payroll_engine.extra_month.qualification.services import (
     month_accrual_rule,
     unknown_accrual_days,

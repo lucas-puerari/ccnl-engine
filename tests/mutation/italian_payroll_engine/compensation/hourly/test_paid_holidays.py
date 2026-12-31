@@ -20,7 +20,7 @@ from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
 )
 from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
-from italian_payroll_engine.period.facts.holiday import PaidHolidayDays
+from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.period.facts.inputs import PeriodFacts
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,

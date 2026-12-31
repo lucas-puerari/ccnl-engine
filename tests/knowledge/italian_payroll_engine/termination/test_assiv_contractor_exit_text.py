@@ -12,7 +12,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
-from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.causes.types import NaspiCase
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     TerminationCause,

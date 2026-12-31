@@ -24,7 +24,7 @@ from italian_payroll_engine.compensation.entry.transition.rules import (
 )
 from italian_payroll_engine.compensation.fixed_term.rules import with_fixed_term_tfr
 from italian_payroll_engine.compensation.payment_day.rules import with_pay_day
-from italian_payroll_engine.contribution.cigo.activity import (
+from italian_payroll_engine.contribution.cigo.activity.rules import (
     cigo_activity,
     with_activity_cigo,
 )
@@ -38,15 +38,24 @@ from italian_payroll_engine.employment.context.models import (
     TemporalContext,
 )
 from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
-from italian_payroll_engine.fund.solidarity.coverage import fund_covers, outside_cigo
+from italian_payroll_engine.fund.solidarity.coverage.rules import (
+    fund_covers,
+    outside_cigo,
+)
 from italian_payroll_engine.fund.solidarity.models import (
     select_solidarity_fund,
     with_solidarity_headcount,
     with_solidarity_tiers,
 )
-from italian_payroll_engine.period.context.agreement.elements import with_pay_elements
-from italian_payroll_engine.period.context.agreement.hire_day import from_the_hire_day
-from italian_payroll_engine.period.context.agreement.sector import with_employer_sector
+from italian_payroll_engine.period.context.agreement.elements.services import (
+    with_pay_elements,
+)
+from italian_payroll_engine.period.context.agreement.hire_day.rules import (
+    from_the_hire_day,
+)
+from italian_payroll_engine.period.context.agreement.sector.services import (
+    with_employer_sector,
+)
 from italian_payroll_engine.period.context.agreement.week.services import (
     with_role_hours,
     with_worker_week,

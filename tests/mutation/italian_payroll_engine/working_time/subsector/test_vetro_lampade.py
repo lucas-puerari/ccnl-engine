@@ -29,10 +29,10 @@ from italian_payroll_engine.inputs import (
     SeniorityFact,
     SenioritySource,
 )
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 from italian_payroll_engine.working_time.overtime.models import CCNLOvertimeBands
 from italian_payroll_engine.working_time.overtime.policies import resolve_overtime_rate
 from italian_payroll_engine.working_time.subsector.rules import with_subsector
+from italian_payroll_engine.working_time.types import OvertimeKind
 from tests.knowledge.italian_payroll_engine.irpef.other_income.builders import (
     employment_only,
 )

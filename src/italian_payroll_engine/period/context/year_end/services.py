@@ -11,7 +11,7 @@ from italian_payroll_engine.compensation.element.indemnity.rules import (
     indemnity_allowances,
 )
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.period.context.request.chain import base_chain
+from italian_payroll_engine.period.context.request.chain.services import base_chain
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.agreement.services import RunContract

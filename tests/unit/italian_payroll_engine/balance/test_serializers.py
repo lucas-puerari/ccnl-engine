@@ -11,8 +11,10 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.balance import serializers
-from italian_payroll_engine.balance.migrations import tfr_quotas_unknown
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.balance.persistence.migration.services import (
+    tfr_quotas_unknown,
+)
 from italian_payroll_engine.balance.serializers import (
     FIRST_SCHEMA_VERSION,
     STATE_MIGRATIONS,

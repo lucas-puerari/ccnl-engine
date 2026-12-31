@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.contribution.rate.rules import resolve_rates
 from italian_payroll_engine.employment.inputs import Permanent
-from italian_payroll_engine.fund.solidarity.coverage import covered_fund
+from italian_payroll_engine.fund.solidarity.coverage.rules import covered_fund
 from italian_payroll_engine.fund.solidarity.services import owed_rates
 
 if TYPE_CHECKING:

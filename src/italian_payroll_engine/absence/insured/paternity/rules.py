@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.base.rules import run_daily_base
 from italian_payroll_engine.absence.insured.days.rules import deducted_days
-from italian_payroll_engine.absence.insured.maternity_holiday import holiday_quota
+from italian_payroll_engine.absence.insured.maternity.holiday.rules import holiday_quota
 from italian_payroll_engine.absence.insured.paternity.models import statutory_days
 from italian_payroll_engine.absence.insured.rules import InsuredPay
 from italian_payroll_engine.compensation.proration.rules import SUNDAY

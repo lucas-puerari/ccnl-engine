@@ -37,7 +37,7 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.events import AbsenceEvent, PollingDutyEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,

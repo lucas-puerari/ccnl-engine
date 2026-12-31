@@ -22,6 +22,7 @@ from italian_payroll_engine.employment.category.models import (
     WorkerCategory,
     stated_category,
 )
+from italian_payroll_engine.employment.contract.fields.types import employment_fields
 from italian_payroll_engine.employment.contract.types import Contract, Permanent, _role
 from italian_payroll_engine.employment.entrusted.inputs import EntrustedWork
 from italian_payroll_engine.employment.fact.inputs import (
@@ -32,9 +33,8 @@ from italian_payroll_engine.employment.fact.inputs import (
     check_pattern_hours,
     check_within_full_time,
 )
-from italian_payroll_engine.employment.field_specs import employment_fields
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
-from italian_payroll_engine.employment.level_start import check_level_start
+from italian_payroll_engine.employment.level_start.validators import check_level_start
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.employment.rest_day.inputs import Weekday, check_rest_day
 from italian_payroll_engine.employment.rota.inputs import Rota, check_rota

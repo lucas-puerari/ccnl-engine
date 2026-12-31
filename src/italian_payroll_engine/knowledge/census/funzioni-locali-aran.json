@@ -15,7 +15,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/cashout_basis from Art. 28(18) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Price eligible residual days by vintage at one twenty-sixth of individual monthly pay, excluding the separate compartment allowance."
     },
     {
       "id": "annual_leave_donated",
@@ -30,7 +30,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/donated from Art. 31(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Transfer authorised days between donor and recipient balances without cash; protect the donor's twenty or twenty-four statutory days."
     },
     {
       "id": "annual_leave_first_three_years",
@@ -41,26 +41,34 @@
         "section": "Art. 28(4)"
       },
       "discriminant": "first_three_years",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
-      "calculation": "Bundle service_months_min=0:26, 36:28; five/six-day prorating untested.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "rule": "2022-2024 Art. 28(4-5), PDF p. 39: 26/30 days below three years of recognised public service. The tier ends on 1 January 2027 under 2025-2027 Art. 30(18), PDF p. 41.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_annual_entitlement_uses_recognised_public_service[five-entry]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_annual_entitlement_uses_recognised_public_service[six-entry]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_2027_removes_entry_reduction[five]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_2027_removes_entry_reduction[six]"
+      ],
+      "remediation": "Use recognised public service rather than hire date alone, and stop applying the two-day entry reduction in January 2027."
     },
     {
       "id": "annual_leave_five_day",
       "institute": "annual_leave",
       "variant": "five_day",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 28(2)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 30(2), PDF p. 39; previously 2022-2024 Art. 28(2), PDF p. 39"
       },
       "discriminant": "five_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 28 working days (five-day schedule); collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_annual_entitlement_uses_recognised_public_service[five-established]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_2027_removes_entry_reduction[five]"
+      ],
+      "remediation": "Credit one twelfth of the standard 28 working days for a qualifying month on a five-day week."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -71,11 +79,14 @@
         "section": "Art. 52(1)(a)"
       },
       "discriminant": "fixed_term",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day annual entitlement prorated by service in src/italian_payroll_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/fixed_term; 28/26-day annual entitlement prorated by service in src/italian_payroll_engine/leave/accrual/rules.py; fixed-term eligibility needs a contract-specific test. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 52(1)(a), PDF p. 71: credit the service proportion against the recognised-service annual entitlement. From January 2027 apply the current entitlement instead of the displaced entry reduction.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_first_fixed_term_credits_only_the_served_month[16-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_first_fixed_term_credits_only_the_served_month[15-days]"
+      ],
+      "remediation": "Credit a fixed-term month only if enough days were served, applying public-service history to choose the annual entitlement."
     },
     {
       "id": "annual_leave_four_day_week",
@@ -90,7 +101,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/four_day_week from Art. 22(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Select the authorised four-day compressed schedule and derive its annual ferie days from the ordinary week without reducing monthly pay."
     },
     {
       "id": "annual_leave_hourly_regions",
@@ -105,7 +116,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/hourly_regions from Art. 39(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Provide a region-specific hourly ferie balance for a locally authorised 202-hour option and keep its time unit distinct from leave in days."
     },
     {
       "id": "annual_leave_part_time_horizontal",
@@ -116,11 +127,13 @@
         "section": "Art. 55(9)"
       },
       "discriminant": "part_time_horizontal",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/entitlement_tiers — Five-day leave days remain 26/28; part-time hours are scaled in src/italian_payroll_engine/leave/accrual/rules.py; test horizontal part-time day count",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/part_time_horizontal; Five-day leave days remain 26/28; part-time hours are scaled in src/italian_payroll_engine/leave/accrual/rules.py; test horizontal part-time day count. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 55(9)(a), PDF p. 77: keep the full-time number of days on a horizontal schedule and price the shorter day of work.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_part_time_leave_counts_working_days[horizontal]"
+      ],
+      "remediation": "Keep the number of ferie days unchanged when the worker still works the full roster of weekdays on shorter shifts."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -131,11 +144,13 @@
         "section": "Art. 55(9-bis)(a)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/part_time_vertical identified (checked Art. 55(9-bis)(a)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model annual_leave/part_time_vertical from Art. 55(9-bis)(a) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 55(9-bis)(a), PDF p. 78: use the share of theoretical days via vertical_week_prorated for a regular weekly roster. Declare nonuniform annual schedules separately.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_part_time_leave_counts_working_days[vertical]"
+      ],
+      "remediation": "Scale by theoretical days and request the actual annual ratio when the worker does not have a repeating weekly pattern."
     },
     {
       "id": "annual_leave_prior_allowance_3_euro",
@@ -150,22 +165,25 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/prior_allowance_3_euro from Art. 30(1-bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "From January 2027 divide the prior calendar year's three eligible allowances by 312, then pay the result per leave day only at EUR 3 or above."
     },
     {
       "id": "annual_leave_six_day",
       "institute": "annual_leave",
       "variant": "six_day",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 28(3)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 30(3), PDF p. 39; previously 2022-2024 Art. 28(3), PDF p. 39"
       },
       "discriminant": "six_day",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for annual_leave/six_day identified (checked Art. 28(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model annual_leave/six_day from Art. 28(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.leave_rules.week_days_annual_days gives 32 annual days with the earlier 30-day entry tier through December 2026.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_annual_entitlement_uses_recognised_public_service[six-established]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_2027_removes_entry_reduction[six]"
+      ],
+      "remediation": "Use the six-day workweek entitlement table instead of applying the five-day allowance to Saturday workers."
     },
     {
       "id": "annual_leave_suppressed_holidays",
@@ -180,22 +198,25 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/suppressed_holidays from Art. 28(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Keep four replacement rest days in a distinct bucket and use the same eligible cashout basis as ferie for days still unspent."
     },
     {
       "id": "annual_leave_termination_proration",
       "institute": "annual_leave",
       "variant": "termination_proration",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 28(7)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 30(5), PDF p. 40; previously 2022-2024 Art. 28(7), PDF p. 40"
       },
       "discriminant": "termination_proration",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/leave_rules/default_annual_days — 28/26-day entitlement and leave accrual path exist; test actual termination-year proportion",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for annual_leave/termination_proration; 28/26-day entitlement and leave accrual path exist; test actual termination-year proportion. Verify the complete text conditions, not just the stored rate."
+      "rule": "work_rules.leave_rules.ferie_accrual credits one twelfth in the exit month only after more than fifteen calendar days served.",
+      "calculation": "annual_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_termination_month_requires_strictly_more_than_fifteen_days[15-days]",
+        "tests/knowledge/italian_payroll_engine/leave/test_local_authorities_annual_leave_text.py::test_termination_month_requires_strictly_more_than_fifteen_days[16-days]"
+      ],
+      "remediation": "Exclude a final month with exactly fifteen days served but credit the whole monthly twelfth if sixteen were served."
     },
     {
       "id": "annual_leave_unused_exit",
@@ -210,7 +231,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model annual_leave/unused_exit from Art. 28(11) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Require an employer declaration of legally eligible unused days at exit before paying the applicable vintage of the leave balance."
     },
     {
       "id": "base_salary_2024_levels",
@@ -221,11 +242,13 @@
         "section": "Art. 56(2)"
       },
       "discriminant": "2024_levels",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods/1 — 2024 monthly levels 1637.12/1704.38/1915.55/2078.47 (ascending area); level/date payroll test missing",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/levels_2024; 2024 monthly levels 1637.12/1704.38/1915.55/2078.47 (ascending area); level/date payroll test missing. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 56(2), PDF p. 80, Table B col. 1 p. 85: select the four monthly values by area from 1 January 2024.",
+      "calculation": "levels.base_salary.value_at",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_2024_classification_monthly_tables"
+      ],
+      "remediation": "Divide the 2024 annual table by twelve; exercise the tax-free wage lookup because historical public tax tables are unavailable."
     },
     {
       "id": "base_salary_2025_2027_tranches",
@@ -236,11 +259,13 @@
         "section": "Art. 35(2)"
       },
       "discriminant": "2025_2027_tranches",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
-      "calculation": "Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "rule": "2025-2027 Art. 35(2), PDF p. 48, Table B p. 55: the January table replaces the previous tabellare each year.",
+      "calculation": "levels.base_salary.value_at",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_three_annual_salary_tranches"
+      ],
+      "remediation": "Read each of the three January columns as a replacement table and check all four areas without stacking increases."
     },
     {
       "id": "base_salary_clinical_clothing_time",
@@ -255,7 +280,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model base_salary/clinical_clothing_time from Art. 105(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Count eligible required clothing and handover minutes as work, subject to the 15-minute aggregate cap."
     },
     {
       "id": "base_salary_conglobamento",
@@ -266,11 +291,13 @@
         "section": "Tabella B col. 2"
       },
       "discriminant": "conglobamento",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/conglobamento identified (checked Tabella B col. 2).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model base_salary/conglobamento from Tabella B col. 2 (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 60, PDF p. 83, Tables B-C p. 85: the January 2026 tabellare absorbs the two designated allowance shares; later Table B already includes them.",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_compartment_incorporation_moves_pay_from_allowance_to_salary"
+      ],
+      "remediation": "Include the two absorbed amounts in tabellare once and retain only the residual compartment allowance on the payslip."
     },
     {
       "id": "base_salary_hourly_daily_divisors",
@@ -278,14 +305,17 @@
       "variant": "hourly_daily_divisors",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 74(3-4)"
+        "section": "2019-2021 Art. 74(3-4), PDF p. 95"
       },
       "discriminant": "hourly_daily_divisors",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor and #/work_rules/absence_rules/daily_divisor_method",
       "calculation": "Hourly divisor 156 and daily divisor 26 match Art. 74(3-4); the hourly rate is used by working_time, the daily divisor by absence calculation.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a contract-specific test exercising both 156 hourly and 26 daily divisors including shortened-hours adjustment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[two-hours]"
+      ],
+      "remediation": "Standard hour and day tested; declare separately the reduced full-time divisor under the 1999 agreement when applicable."
     },
     {
       "id": "base_salary_part_time",
@@ -296,11 +326,13 @@
         "section": "Art. 55(10)"
       },
       "discriminant": "part_time",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Level base salary read and scaled by part-time fraction in src/italian_payroll_engine/compensation/proration/services.py; contract-specific part-time salary test missing",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/part_time; Level base salary read and scaled by part-time fraction in src/italian_payroll_engine/compensation/proration/services.py; contract-specific part-time salary test missing. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 55(10), PDF p. 79: fixed and periodic pay is reduced by the contractual part-time share.",
+      "calculation": "compensation.proration",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_fixed_pay_is_proportional_to_part_time"
+      ],
+      "remediation": "Scale both tabellare and the fixed compartment allowance by the worker's contracted hours over the full-time reference."
     },
     {
       "id": "base_salary_part_time_minimum_30pct",
@@ -308,14 +340,14 @@
       "variant": "part_time_minimum_30pct",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 55(1)"
+        "section": "2022-2024 Art. 54(1), PDF p. 76"
       },
       "discriminant": "part_time_minimum_30pct",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/part_time_minimum_30pct identified (checked Art. 55(1)).",
+      "rule": "«La prestazione lavorativa in tempo parziale non può essere inferiore al 30% di quella a tempo pieno.» This sets the minimum agreed schedule, not a wage floor payable on a shorter schedule.",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model base_salary/part_time_minimum_30pct from Art. 55(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Check the 30% minimum when agreeing the work schedule; the clause itself does not post an amount to payroll."
     },
     {
       "id": "base_salary_promoted_area",
@@ -330,7 +362,7 @@
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/promoted_area; New area level salary is available; promotion change of level and effective-date test missing. Verify the complete text conditions, not just the stored rate."
+      "remediation": "Test the new area minimum from the promotion date and handle any retained personal difference as a separate absorbable element."
     },
     {
       "id": "base_salary_reconstituted_employment",
@@ -345,7 +377,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model base_salary/reconstituted_employment from Art. 26(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Set the reconstituted worker's area minimum, leaving out the earlier RIA and personal allowances where the reinstatement clause so directs."
     },
     {
       "id": "base_salary_weekly_36_hours",
@@ -356,11 +388,13 @@
         "section": "Art. 29(1)"
       },
       "discriminant": "weekly_36_hours",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/weekly_36_hours identified (checked Art. 29(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model base_salary/weekly_36_hours from Art. 29(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2019-2021 Art. 29(1), PDF p. 39: work_rules.time_supplements.normal_week supplies the 36-hour ordinary week. State both schedules when prorating a part-time worker.",
+      "calculation": "working_time",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_ordinary_week_supplies_the_injury_reference"
+      ],
+      "remediation": "Use 36 hours as the contractual reference for the ordinary week; record a different certified schedule when applicable."
     },
     {
       "id": "board_lodging_assembly_meal_eligibility",
@@ -375,7 +409,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model board_lodging/assembly_meal_eligibility from Art. 11(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Include at most three hours of each certified assembly in the meal-voucher workday measure."
     },
     {
       "id": "board_lodging_free_supervision",
@@ -390,7 +424,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model board_lodging/free_supervision from Art. 27(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Identify qualifying supervision duties and grant the meal or voucher without a workday length test."
     },
     {
       "id": "board_lodging_smart_work",
@@ -405,7 +439,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model board_lodging/smart_work from Art. 41(3 bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Measure an authorised remote day by its corresponding ordinary work hours before testing entitlement to a meal voucher."
     },
     {
       "id": "board_lodging_special_shift",
@@ -420,7 +454,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model board_lodging/special_shift from Art. 27(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Accept a locally determined meal-break placement on a qualifying special shift instead of requiring a split shift in every case."
     },
     {
       "id": "board_lodging_split_shift",
@@ -435,7 +469,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model board_lodging/split_shift from Art. 27(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Check the qualifying split schedule and thirty-minute interruption, then cap the voucher at one per day."
     },
     {
       "id": "board_lodging_training",
@@ -450,7 +484,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model board_lodging/training from Art. 37(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Count the approved training period as service for the meal test, with no second voucher on a day already covered."
     },
     {
       "id": "board_lodging_travel_under_eight_hours",
@@ -465,7 +499,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model board_lodging/travel_under_eight_hours from Art. 57(1)(e) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Distinguish a qualifying short trip with a voucher from longer missions reimbursed for documented meals."
     },
     {
       "id": "bonus_pdr_high_performer",
@@ -480,7 +514,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model bonus_pdr/high_performer from Art. 48(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Validate the granted high-performance uplift against the contractual percentage of the relevant average award."
     },
     {
       "id": "bonus_pdr_organizational_individual",
@@ -495,7 +529,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model bonus_pdr/organizational_individual from Art. 59(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Post the two employer-awarded performance amounts separately and keep the allocation formula with the local award facts."
     },
     {
       "id": "bonus_pdr_part_time",
@@ -510,7 +544,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model bonus_pdr/part_time from Art. 55(11) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Respect the employer's awarded performance amount instead of automatically scaling it by the contractual part-time fraction."
     },
     {
       "id": "bonus_pdr_police_road_safety",
@@ -525,7 +559,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model bonus_pdr/police_road_safety from Art. 98(1)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Require the approved road-safety objective and the individual award amount before crediting a police incentive."
     },
     {
       "id": "company_supplement_convenzione",
@@ -540,7 +574,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model company_supplement/convenzione from Art. 18(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Load the agreed incentive for a shared-services assignment and name the entity responsible for the accessory payment."
     },
     {
       "id": "disability_allowance_blind_switchboard",
@@ -555,7 +589,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disability_allowance/blind_switchboard from Art. 49(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the ceiling to the actual allowance awarded for the eligible switchboard assignment; do not treat the maximum as a flat rate."
     },
     {
       "id": "disciplinary_suspension_acquittal_reconciliation",
@@ -563,14 +597,14 @@
       "variant": "acquittal_reconciliation",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 50(8)"
+        "section": "2022-2024 Art. 50(8), PDF p. 67"
       },
       "discriminant": "acquittal_reconciliation",
       "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/acquittal_reconciliation identified (checked Art. 50(8)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disciplinary_suspension/acquittal_reconciliation from Art. 50(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Compute restored fixed pay less the amount already paid and any later sanction; keep attendance premiums and overtime out of the settlement."
     },
     {
       "id": "disciplinary_suspension_fines",
@@ -578,14 +612,17 @@
       "variant": "fines",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 72(3)"
+        "section": "2019-2021 Art. 72(3), PDF p. 89"
       },
       "discriminant": "fines",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/fines identified (checked Art. 72(3)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model disciplinary_suspension/fines from Art. 72(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.fine_caps limits an imposed fine to four hours. The unqualified word retribuzione is read as tabular pay, the lower cap for the worker.",
+      "calculation": "disciplinary_fine",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_disciplinary_fine_caps_four_tabular_hours[within-cap]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_disciplinary_fine_caps_four_tabular_hours[over-cap]"
+      ],
+      "remediation": "Preserve the assessed fine below four tabular hours; where it exceeds the cap, withhold only the capped amount from net pay."
     },
     {
       "id": "disciplinary_suspension_half_pay",
@@ -593,14 +630,14 @@
       "variant": "half_pay",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 50(7)"
+        "section": "2022-2024 Art. 50(7), PDF p. 67"
       },
       "discriminant": "half_pay",
       "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/half_pay identified (checked Art. 50(7)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disciplinary_suspension/half_pay from Art. 50(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Allow the criminal-suspension calculator to use the local day divisor for half tabular salary plus any full RIA or family allowance."
     },
     {
       "id": "disciplinary_suspension_no_pay",
@@ -608,14 +645,14 @@
       "variant": "no_pay",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 50(1)"
+        "section": "2022-2024 Art. 50(1), (7), PDF pp. 66-67"
       },
       "discriminant": "no_pay",
       "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for disciplinary_suspension/no_pay identified (checked Art. 50(1)).",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model disciplinary_suspension/no_pay from Art. 50(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node. The deduction of the days is the unpaid absence of art. 74 c. 4 (test_funzioni_locali_absence_text.py)."
+      "remediation": "Suspend normal salary when work is judicially barred, but apply the separate Art. 50(7) indemnity rather than leaving the worker at zero."
     },
     {
       "id": "education_allowance_educator_plus_200",
@@ -630,7 +667,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model education_allowance/educator_plus_200 from Art. 94(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Identify the preserved educator allowance and add the EUR 200 annual increment on its contractual payment schedule."
     },
     {
       "id": "education_allowance_enhanced_time",
@@ -645,7 +682,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model education_allowance/enhanced_time from Art. 94(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Carry the enhanced-time educator allowance separately from the ordinary annual supplement and identify its existing rate."
     },
     {
       "id": "education_allowance_kindergarten_reduced_hours",
@@ -660,7 +697,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model education_allowance/kindergarten_reduced_hours from Art. 86(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Reduce the enhanced-time award by the qualifying reduction in kindergarten assignment hours, not the entire salary."
     },
     {
       "id": "educational_incentive_kindergarten_extra_weeks",
@@ -675,7 +712,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model educational_incentive/kindergarten_extra_weeks from Art. 86(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Require the local award for approved kindergarten work beyond the standard calendar and price the additional weeks separately."
     },
     {
       "id": "educational_incentive_nursery_extra_weeks",
@@ -690,7 +727,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model educational_incentive/nursery_extra_weeks from Art. 87(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Record the employer-approved nursery extension and the negotiated value of the additional weeks actually assigned."
     },
     {
       "id": "educational_incentive_school_extra_weeks",
@@ -705,7 +742,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model educational_incentive/school_extra_weeks from Art. 88(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Keep the agreed school-calendar extension award distinct from regular teaching pay and ordinary supplements."
     },
     {
       "id": "educational_incentive_support_extra_weeks",
@@ -720,7 +757,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model educational_incentive/support_extra_weeks from Art. 89(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Recognise only authorised additional support activity with a locally specified incentive amount."
     },
     {
       "id": "eq_extra_electoral_emergency_vigilance",
@@ -735,7 +772,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_extra/electoral_emergency_vigilance from Art. 17(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Preserve explicitly permitted extra pay during an EQ appointment, checking the event subtype before applying absorption."
     },
     {
       "id": "eq_extra_statutory_incentives",
@@ -750,7 +787,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_extra/statutory_incentives from Art. 17(1)(h) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the contractual non-absorption exception to the employer-declared eligible incentive, without inventing its statutory amount."
     },
     {
       "id": "eq_position_lower_area",
@@ -765,7 +802,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_position/lower_area from Art. 16(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Validate the lower-area EQ award against EUR 3,000 to 9,500 a year and spread it over thirteen payments."
     },
     {
       "id": "eq_position_no_management_instructor",
@@ -780,7 +817,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_position/no_management_instructor from Art. 19(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Record the qualifying instructor assignment in a body without management and pay its position and result awards without regrading base salary."
     },
     {
       "id": "eq_position_ordinary",
@@ -795,7 +832,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_position/ordinary from Art. 16(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Record the graded EQ assignment value within EUR 5,000 to 22,000 annually and include it on the thirteen-payment schedule."
     },
     {
       "id": "eq_position_part_time",
@@ -810,7 +847,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_position/part_time from Art. 19(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Prorate the position amount by the authorised EQ part-time share without reducing exempt result awards by default."
     },
     {
       "id": "eq_position_shared_appointment",
@@ -825,7 +862,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_position/shared_appointment from Art. 18(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Keep the participating entities and their approved shares of both position and result pay as separate input facts."
     },
     {
       "id": "eq_position_shared_travel_supplement",
@@ -840,7 +877,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_position/shared_travel_supplement from Art. 18(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Check the user's approved shared-appointment supplement against the 30% ceiling and do not duplicate reimbursed costs."
     },
     {
       "id": "eq_position_termination_on_revocation",
@@ -855,7 +892,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_position/termination_on_revocation from Art. 21(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Stop position pay on the effective revocation date and reconcile result pay against the award for the eligible interval."
     },
     {
       "id": "eq_result_annual",
@@ -870,7 +907,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_result/annual from Art. 16(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Distinguish the pool's 15% minimum allocation from the actual evaluated result award owed to one EQ holder."
     },
     {
       "id": "eq_result_interim",
@@ -885,7 +922,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model eq_result/interim from Art. 16(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Validate the interim result award within the 15% to 25% band on the substituted position and account for the appointment duration."
     },
     {
       "id": "external_service_minimum_two_euro",
@@ -900,7 +937,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model external_service/minimum_two_euro from Art. 59(3-bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the EUR 2 floor to the revised locally funded daily service award and verify its start date rather than dating it from the table alone."
     },
     {
       "id": "external_service_vigilanza",
@@ -915,7 +952,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model external_service/vigilanza from Art. 47(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Take the police service award from the local agreement, multiply by eligible days actually served and enforce the daily ceiling."
     },
     {
       "id": "fixed_allowance_compartment",
@@ -926,11 +963,14 @@
         "section": "Tabella C col. 4"
       },
       "discriminant": "compartment",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
-      "calculation": "Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "rule": "2022-2024 Table C col. 4, PDF p. 85: four area-specific residual amounts on twelve months from January 2026.",
+      "calculation": "levels.fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_residual_compartment_allowance_and_july_2027_increase",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_compartment_incorporation_moves_pay_from_allowance_to_salary"
+      ],
+      "remediation": "Pay the January 2026 residual each regular month and keep it outside the thirteenth calculation."
     },
     {
       "id": "fixed_allowance_compartment_2027",
@@ -941,11 +981,13 @@
         "section": "Art. 36-bis(1)"
       },
       "discriminant": "compartment_2027",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
-      "calculation": "Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "rule": "2025-2027 Art. 36-bis(1-3), PDF p. 49, Table C p. 56: the general rate rises in July 2027. Declare the required decree for employers covered by Art. 43.",
+      "calculation": "levels.fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_residual_compartment_allowance_and_july_2027_increase"
+      ],
+      "remediation": "Cut over the four residual rates on 1 July 2027 and check the funding prerequisite separately for employers under Art. 43."
     },
     {
       "id": "maternity_full_pay",
@@ -974,11 +1016,13 @@
         "section": "Art. 55(9-bis)(d)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for maternity/part_time_vertical identified (checked Art. 55(9-bis)(d)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model maternity/part_time_vertical from Art. 55(9-bis)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 55(9-bis)(d), PDF p. 78: keep the full calendar span including nonworking dates and pay the worker's contracted fixed amount throughout.",
+      "calculation": "maternity_leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_vertical_maternity_keeps_the_whole_contracted_month"
+      ],
+      "remediation": "Pass the entire maternity span without skipping the worker's non-rostered dates, at the contracted part-time pay."
     },
     {
       "id": "military_leave_salary_difference",
@@ -993,7 +1037,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model military_leave/salary_difference from Art. 53(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Take the positive difference between the qualifying civilian salary and the military salary actually paid for the same dates."
     },
     {
       "id": "night_work_holiday_shift",
@@ -1005,10 +1049,12 @@
       },
       "discriminant": "holiday_shift",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_HOLIDAY_SHIFT_6",
-      "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 50%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[rotating-night]"
+      ],
+      "remediation": "Use the declared night section of a festive rotation at 50%, distinct from a midweek holiday shift under letter d)."
     },
     {
       "id": "night_work_ordinary",
@@ -1025,7 +1071,7 @@
       "scenarios": [
         "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-night]"
       ],
-      "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
+      "remediation": "Use the ordinary 20% night band only outside a certified rotation and price the festive-night case separately."
     },
     {
       "id": "night_work_shift",
@@ -1037,10 +1083,12 @@
       },
       "discriminant": "shift",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_NIGHT_SHIFT_5",
-      "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 30%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "calculation": "shift_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_rotating_night_shift"
+      ],
+      "remediation": "Price hours in a certified rotating night shift at 30%, rather than the ordinary nonrotating 20%."
     },
     {
       "id": "on_call_all",
@@ -1055,7 +1103,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model on_call/all from Art. 59(2)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Trace the operative standby clause beyond the budget reference and pay authorised standby intervals apart from call-out work."
     },
     {
       "id": "overtime_daytime",
@@ -1068,9 +1116,11 @@
       "discriminant": "daytime",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 15%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[daytime]"
+      ],
+      "remediation": "Pay authorised daytime overtime at the thirteenth-inclusive hourly quota plus 15%."
     },
     {
       "id": "overtime_hourly_basis",
@@ -1085,7 +1135,7 @@
       "calculation": "overtime",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundle records 156; hourly_base_method=minimo_tabellare; full Art. 74 pay-base match still needs checking; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "remediation": "Extend the tested tabular-only example to the Art. 74(2)(b) base with qualifying differentials and personal elements, but not compartment pay."
     },
     {
       "id": "overtime_midweek_holiday",
@@ -1096,11 +1146,13 @@
         "section": "Art. 26(2)"
       },
       "discriminant": "midweek_holiday",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_FESTIVO — 30% holiday overtime band; test the midweek holiday entitlement and payment",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for overtime/midweek_holiday; 30% holiday overtime band; test the midweek holiday entitlement and payment. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 26(2), PDF p. 37: price the worker's cash election for a midweek holiday through the 30% festive overtime band, not the ordinary 20% supplement.",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[midweek-holiday]"
+      ],
+      "remediation": "State the worker's cash election before posting full holiday overtime; record equivalent rest separately when elected."
     },
     {
       "id": "overtime_night_holiday",
@@ -1113,9 +1165,11 @@
       "discriminant": "night_holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO_FESTIVO",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 50%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[night-holiday]"
+      ],
+      "remediation": "Assign overtime that is both nocturnal and festive to the 50% band, without adding the two 30% premiums."
     },
     {
       "id": "overtime_night_or_holiday",
@@ -1128,9 +1182,12 @@
       "discriminant": "night_or_holiday",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_NOTTURNO / OT_FESTIVO",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 30%; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[midweek-holiday]"
+      ],
+      "remediation": "Verify that a night on a weekday and daytime on a holiday independently use the same 30% overtime rate."
     },
     {
       "id": "overtime_nonworking_weekday",
@@ -1141,11 +1198,13 @@
         "section": "Art. 26(3)"
       },
       "discriminant": "nonworking_weekday",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/overtime_bands/OT_DIURNO — 15% weekday overtime band; test a nonworking weekday and eligibility",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for overtime/nonworking_weekday; 15% weekday overtime band; test a nonworking weekday and eligibility. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 26(3), PDF p. 37: if cash is elected on the extra nonholiday day of a five-day roster, pay ordinary weekday overtime.",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_overtime_uses_the_hour_with_its_thirteenth_share[nonworking-weekday]"
+      ],
+      "remediation": "Distinguish a nonworking Saturday on a five-day week from Sunday rest; it follows nonfestive overtime on the cash election."
     },
     {
       "id": "overtime_part_time_above_full",
@@ -1156,11 +1215,13 @@
         "section": "Art. 55(7)"
       },
       "discriminant": "part_time_above_full",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for overtime/part_time_above_full identified (checked Art. 55(7)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model overtime/part_time_above_full from Art. 55(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 55(7), PDF p. 77: hours past the normal full-time schedule are authorised overtime at the full-time hourly quota, not supplementary hours.",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_part_time_beyond_the_full_week_gets_overtime"
+      ],
+      "remediation": "Declare the hours above the full-time schedule as overtime and keep the overtime rate independent of the part-time percentage."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1192,7 +1253,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model overtime/supplemental_excess from Art. 55(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply 25% to hours beyond the contractual supplementary quota but still below full time; support the yearly vertical limit separately."
     },
     {
       "id": "overtime_supplemental_standard",
@@ -1207,7 +1268,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model overtime/supplemental_standard from Art. 55(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Price the 15% surcharge on the global actual hourly wage and distinguish the monthly quota from hours above full time."
     },
     {
       "id": "overtime_time_bank",
@@ -1222,7 +1283,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model overtime/time_bank from Art. 33(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Credit authorised banked overtime on request and schedule the premium in the following month; keep the hours available through the next year."
     },
     {
       "id": "paid_assembly_all",
@@ -1237,7 +1298,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_assembly/all from Art. 11(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Give the worker a twelve-hour annual paid assembly bank and preserve ordinary monthly pay during authorised attendance."
     },
     {
       "id": "paid_leave_brief_recovery",
@@ -1252,7 +1313,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/brief_recovery from Art. 42(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Charge only short-leave hours not recovered by the contractual deadline, not all the hours initially taken."
     },
     {
       "id": "paid_leave_exam_bereavement",
@@ -1267,7 +1328,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/exam_bereavement from Art. 31(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Maintain separate exam days and per-event bereavement permits, using the documented dates and normal pay."
     },
     {
       "id": "paid_leave_fixed_term_six_months",
@@ -1282,7 +1343,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/fixed_term_six_months from Art. 52(1)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Check six continuous months including extensions, then apply the appropriate permit-specific proration or bereavement exception."
     },
     {
       "id": "paid_leave_marriage",
@@ -1315,7 +1376,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/oncology_ten_hours from Art. 28(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Separate the contractual one-hour minimum from the statutory ten-hour bank and test the minimum under the 2025-2027 text."
     },
     {
       "id": "paid_leave_personal_18h",
@@ -1330,7 +1391,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/personal_18h from Art. 32(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Add a calendar-year eighteen-hour personal leave account and check the use of hourly versus full-day requests."
     },
     {
       "id": "paid_leave_personal_part_time",
@@ -1345,7 +1406,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/personal_part_time from Art. 32(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Scale the personal-hours bank by the prescribed part-time ratio before charging approved hours against it."
     },
     {
       "id": "paid_leave_study",
@@ -1356,11 +1417,14 @@
         "section": "Art. 34(1)"
       },
       "discriminant": "study",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for paid_leave/study identified (checked Art. 34(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model paid_leave/study from Art. 34(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 34(1), PDF p. 47: the approved standard study allowance is 150 hours per calendar year, paid in monthly salary. The authority approves award and cohort eligibility.",
+      "calculation": "leave",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_approved_standard_study_permit_keeps_monthly_pay",
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_study_permit_does_not_exceed_the_approved_bank"
+      ],
+      "remediation": "Use the standard study role only for employer-approved hours within the normal bank; reduced limits are separate variants."
     },
     {
       "id": "paid_leave_study_fixed_term",
@@ -1375,7 +1439,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/study_fixed_term from Art. 34(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Require at least six continuous months on the agreed term, then scale 150 study hours by the time contracted in the reference calendar year."
     },
     {
       "id": "paid_leave_study_part_time_student",
@@ -1390,7 +1454,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model paid_leave/study_part_time_student from Art. 34(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Scale the approved study bank by ordinary degree duration over part-time degree duration, independently of the employee's weekly hours."
     },
     {
       "id": "parental_leave_child_sick",
@@ -1437,26 +1501,32 @@
         "section": "Art. 29(2 bis)"
       },
       "discriminant": "full_thirteenth_accrual",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for parental_leave/full_thirteenth_accrual identified (checked Art. 29(2 bis)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model parental_leave/full_thirteenth_accrual from Art. 29(2 bis) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2025-2027 Art. 29(2-bis), PDF p. 37: parental leave stays in the ordinary 365ths of service even if cash pay in the month is reduced.",
+      "calculation": "thirteenth_month",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_reduced_parental_pay_does_not_reduce_the_2027_thirteenth"
+      ],
+      "remediation": "Retain all parental dates in thirteenth accrual while applying the actual reduced leave pay to the monthly salary."
     },
     {
       "id": "parental_leave_hourly",
       "institute": "parental_leave",
       "variant": "hourly",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 35(8)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 29(7), PDF p. 38; previously 2022-2024 Art. 35(8), PDF p. 50"
       },
       "discriminant": "hourly",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/parental_hourly",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records 6 hours per day full-time; prorated part-time from 2026-10-29; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_parental_last_full_day_can_be_taken_in_hours[six-hours]",
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_parental_last_full_day_can_be_taken_in_hours[half-time-three-hours]",
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_parental_minimum_is_one_hour_even_for_shorter_schedules"
+      ],
+      "remediation": "Convert six full-time leave hours or their part-time equivalent to one day, but enforce the absolute one-hour minimum."
     },
     {
       "id": "pension_contribution_police_road_fines",
@@ -1471,7 +1541,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model pension_contribution/police_road_fines from Art. 98(1)(a) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Load the employer's allocated Perseo-Sirio contribution from traffic proceeds as a separate amount and avoid duplicating ordinary pension funding."
     },
     {
       "id": "police_function_functionary",
@@ -1486,7 +1556,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model police_function/functionary from Art. 97(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Validate the function award for the qualifying Funzionari police assignment against its specific ceiling and approved payment periods."
     },
     {
       "id": "police_function_instructor",
@@ -1501,7 +1571,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model police_function/instructor from Art. 97(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Use the individual graded Istruttori police function award, capped at EUR 3,000 annually for twelve payments."
     },
     {
       "id": "protected_leave_violence",
@@ -1534,7 +1604,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model responsibility_allowance/all from Art. 59(2)(e) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Separate the employer-assigned responsibility award from standard base pay and track the effective dates of the duties."
     },
     {
       "id": "responsibility_allowance_functionaries_4000",
@@ -1549,7 +1619,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model responsibility_allowance/functionaries_4000 from Art. 84(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the designated EUR 4,000 ceiling to an approved Funzionari/EQ responsibility award, not the ordinary area's limit."
     },
     {
       "id": "responsibility_allowance_ordinary",
@@ -1564,7 +1634,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model responsibility_allowance/ordinary from Art. 84(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Check an approved ordinary-area responsibility allowance against the EUR 3,000 annual ceiling and the qualifying period."
     },
     {
       "id": "seniority_educator_instructor_350",
@@ -1579,7 +1649,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/educator_instructor_350 from Art. 92(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Add EUR 350 to the awarded educator differential for the qualifying profile without inventing a progression award."
     },
     {
       "id": "seniority_fixed_term_prior_service",
@@ -1594,7 +1664,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/fixed_term_prior_service from Art. 52(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Recognise earlier fixed-term service in the same profile and area only for institutes that count that service."
     },
     {
       "id": "seniority_legacy_differentials",
@@ -1609,7 +1679,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/legacy_differentials from Art. 78(3)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Bring forward the pre-reclassification economic progression as a separate preserved differential, not a new tenure step."
     },
     {
       "id": "seniority_licensed_functionary_200",
@@ -1624,7 +1694,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/licensed_functionary_200 from Art. 102(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Increase the awarded Funzionari differential by EUR 200 for a validated qualifying licence and position."
     },
     {
       "id": "seniority_licensed_instructor_150",
@@ -1639,7 +1709,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/licensed_instructor_150 from Art. 102(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the EUR 150 statutory-professional add-on only to the qualifying awarded Istruttori differential."
     },
     {
       "id": "seniority_police_coordinator_350",
@@ -1654,7 +1724,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/police_coordinator_350 from Art. 96(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Add EUR 350 to the awarded police coordinator differential only when the prescribed duties have been formally assigned."
     },
     {
       "id": "seniority_progression_differentials",
@@ -1669,7 +1739,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/progression_differentials from Art. 14(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Pay an awarded differential on thirteen instalments and don't trigger it solely because a service anniversary passed."
     },
     {
       "id": "seniority_progression_table_a",
@@ -1684,7 +1754,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/progression_table_a from Tabella A (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Verify the amount and count limits in the table for the applicable award date, including subsequent table replacements."
     },
     {
       "id": "seniority_ria",
@@ -1699,7 +1769,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model seniority/ria from Art. 73(1)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Store the preserved personal seniority amount and include it only in bases that name individual monthly pay."
     },
     {
       "id": "shift_work_day",
@@ -1716,7 +1786,7 @@
       "scenarios": [
         "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-locali-aran-shift]"
       ],
-      "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
+      "remediation": "Apply the 10% shift amount only to actual rostered daytime service."
     },
     {
       "id": "shift_work_rotating",
@@ -1727,11 +1797,11 @@
         "section": "Art. 25(1-2)"
       },
       "discriminant": "rotating",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands.py; test the monthly rotation eligibility of Art. 25(2)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands — 10/30/50% shift bands read by working_time/supplement/bands/rules.py; test the monthly rotation eligibility of Art. 25(2)",
       "calculation": "",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for shift_work/rotating; 10/30/50% shift bands read by working_time/supplement/bands.py; test the monthly rotation eligibility of Art. 25(2). Verify the complete text conditions, not just the stored rate."
+      "remediation": "Require the employer's monthly rotating roster classification before applying the existing day, night or holiday shift rates."
     },
     {
       "id": "sickness_final_six_months",
@@ -1748,7 +1818,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_band_windows.py::test_rate_of_the_day[funzioni-locali-aran-12-day5-0.5]"
       ],
-      "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
+      "remediation": "Verify the shift to half pay at day 361 separately from expiry of ordinary pay at day 541."
     },
     {
       "id": "sickness_first_nine_months",
@@ -1759,13 +1829,14 @@
         "section": "Art. 36(11)(a)"
       },
       "discriminant": "first_nine_months",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/full_pay_days — 270 days at full pay; test the first nine months including accessory-pay exclusion",
-      "calculation": "",
-      "state": "unverified",
+      "rule": "2022-2024 Art. 36(11)(a), PDF p. 51: work_rules.sickness_rules.cumulation pays full fixed salary for the standard first 270 days, subject to the accessory exclusion.",
+      "calculation": "sickness",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[funzioni-locali-aran]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_public_accessory_text.py::test_only_documented_accessory_pay_is_cut[funzioni-locali-aran]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[last-full-day]"
       ],
-      "remediation": "The first-ten-day compartment allowance cut has an exact test. Still verify the full 270-day boundary separately."
+      "remediation": "Verify both the initial accessory exclusion and full fixed pay at the last day of the first band."
     },
     {
       "id": "sickness_fixed_term",
@@ -1780,52 +1851,59 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model sickness/fixed_term from Art. 52(1)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Scale paid bands to statutory eligible days but reserve the first two months at full pay even for a longer certificate; cap job retention at contract length."
     },
     {
       "id": "sickness_lifesaving",
       "institute": "sickness",
       "variant": "lifesaving",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 30(1)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 28(1), (3), PDF p. 36; previously 2022-2024 Art. 30(1), (3), PDF p. 42"
       },
       "discriminant": "lifesaving",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/lifesaving identified (checked Art. 30(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness/lifesaving from Art. 30(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.sickness_rules.cumulation.excluded_from_counts pays attested therapy dates whole and leaves them out of the treatment and job-protection clocks.",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_certified_therapy_pays_full_even_at_the_ordinary_cutoff[art-30]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_certified_therapy_pays_full_even_at_the_ordinary_cutoff[art-28]"
+      ],
+      "remediation": "Declare certified therapy and qualifying side-effect dates so that they neither exhaust ordinary sickness pay nor consume comporto."
     },
     {
       "id": "sickness_medical_visit_daily",
       "institute": "sickness",
       "variant": "medical_visit_daily",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 33(6)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 32(6), PDF p. 43; previously 2022-2024 Art. 33(6), PDF p. 45"
       },
       "discriminant": "medical_visit_daily",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_daily identified (checked Art. 33(6)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness/medical_visit_daily from Art. 33(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "A whole-day MedicalVisitEvent is paid under ordinary day-one sickness and uses the stated rostered hours against the visit bank.",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_full_day_visit_loses_one_accessory_quota"
+      ],
+      "remediation": "Record the whole rostered day against the visit bank and remove one daily accessory quota."
     },
     {
       "id": "sickness_medical_visit_hourly",
       "institute": "sickness",
       "variant": "medical_visit_hourly",
       "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 33(3)(b)"
+        "document_id": "aran-fl-2025-2027",
+        "section": "2025-2027 Art. 32(3)(b), PDF p. 43; previously 2022-2024 Art. 33(3)(b), PDF p. 45"
       },
       "discriminant": "medical_visit_hourly",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/medical_visit_hourly identified (checked Art. 33(3)(b)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness/medical_visit_hourly from Art. 33(3)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "An hourly MedicalVisitEvent preserves accessory pay within the 18-hour full-time bank. Declare part-time entitlement and historical usage; the six-hour comporto conversion is not automatic.",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_hourly_visit_keeps_the_compartment_allowance"
+      ],
+      "remediation": "Preserve the monthly accessory amount for hours; track the six-hour comporto equivalent separately."
     },
     {
       "id": "sickness_next_three_months",
@@ -1842,7 +1920,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/sickness/test_band_windows.py::test_rate_of_the_day[funzioni-locali-aran-12-day4-0.9]"
       ],
-      "remediation": "Only this exact collected scenario is evidenced; other variants are not established."
+      "remediation": "Apply the 90% band at day 271; do not treat the first day of the reduced band as still whole."
     },
     {
       "id": "sickness_ordinary_comporto",
@@ -1853,11 +1931,14 @@
         "section": "Art. 36(1)"
       },
       "discriminant": "ordinary_comporto",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/sickness_rules/cumulation/bands/0/comporto_days — Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
-      "calculation": "Bundle window_years=3 and comporto_days=540; no collected node for total 18-month window.",
+      "rule": "2022-2024 Art. 36(1), PDF p. 50. The 540-day threshold is tested, but the configured lookback moves each sick day rather than ending at the start of the current episode.",
+      "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[last-half-pay-day]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[unpaid-extension]"
+      ],
+      "remediation": "Freeze the three-year history window at the start of the current episode so earlier certified days do not drop out during it."
     },
     {
       "id": "sickness_part_time_vertical",
@@ -1872,7 +1953,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model sickness/part_time_vertical from Art. 55(9-bis)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Scale job protection by theoretical working days, not weekly hours; count only rostered days on certificates and preserve the three-year history."
     },
     {
       "id": "sickness_probation",
@@ -1887,7 +1968,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model sickness/probation from Art. 21(4-5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Keep ordinary sick-pay shares during probation, but cap the sickness protection clock at six months and return the time to the probation period."
     },
     {
       "id": "sickness_third_party_recovery",
@@ -1895,14 +1976,14 @@
       "variant": "third_party_recovery",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 36(17)"
+        "section": "2022-2024 Art. 36(17), PDF p. 52"
       },
       "discriminant": "third_party_recovery",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/third_party_recovery identified (checked Art. 36(17)).",
+      "rule": "«è versato dal dipendente all'ente fino a concorrenza di quanto dallo stesso erogato»: the worker remits damages received from a third party to the authority, outside payroll.",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model sickness/third_party_recovery from Art. 36(17) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Treat recovery of third-party damages as a separate employer receivable, not a sickness deduction on the payslip."
     },
     {
       "id": "sickness_unpaid_extension",
@@ -1913,11 +1994,13 @@
         "section": "Art. 36(11)(d)"
       },
       "discriminant": "unpaid_extension",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/unpaid_extension identified (checked Art. 36(11)(d)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model sickness/unpaid_extension from Art. 36(11)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 36(3), (11)(d), PDF pp. 50-51: a granted extension is unpaid, and the existing zero replacement beyond the ordinary pay limit prices it. The employer determines the protection dates.",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_local_authorities_sickness_text.py::test_ordinary_sickness_boundaries[unpaid-extension]"
+      ],
+      "remediation": "On an approved extension retain the absence deduction without employer replacement; do not infer continued job protection."
     },
     {
       "id": "strike_deduction_hourly",
@@ -1946,11 +2029,14 @@
         "section": "Art. 25(5)(d)"
       },
       "discriminant": "midweek_shift",
-      "rule": "No matching clause-specific value or computing path in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json: Art. 25(5)(d) calls for 100%; the bundle holiday/shift bands are 20/50%, not a 100% midweek-shift band.",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add sunday_holiday/midweek_shift clause-specific rule to bundle and engine; collect an exact funzioni-locali-aran test."
+      "rule": "2022-2024 Art. 25(5)(d), (5-bis), (6), PDF p. 36, and 2019-2021 Art. 30(5)(d), PDF p. 42: service midweek_holiday_shift pays the 100% premium for hours actually worked.",
+      "calculation": "holiday_work",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[midweek-shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[midweek-shift-predecessor]"
+      ],
+      "remediation": "Declare the midweek holiday shift separately from an ordinary holiday and report any local election under Art. 7(4)(ac)."
     },
     {
       "id": "sunday_holiday_ordinary",
@@ -1962,10 +2048,13 @@
       },
       "discriminant": "ordinary",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_HOLIDAY_1",
-      "calculation": "Ordinary holiday work: bundle rate 20%; engine working_time/supplement/bands.py reads supplement bands.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact ordinary-holiday 20% pytest node and check eligibility and hourly base."
+      "calculation": "Ordinary holiday work: bundle rate 20%; engine working_time/supplement/bands/rules.py reads supplement bands.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[ordinary]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[ordinary-night]"
+      ],
+      "remediation": "Separate ordinary festive day hours at 20% from ordinary festive night hours at 30%, without the overtime rateo."
     },
     {
       "id": "sunday_holiday_rest_day",
@@ -1977,10 +2066,12 @@
       },
       "discriminant": "rest_day",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/time_supplements/supplement_bands/U_REST_DAY_3",
-      "calculation": "Rest-day work: bundle additional rate 50%; engine working_time/supplement/bands.py reads supplement bands.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact rest-day 50% pytest node; check rest eligibility and compensatory rest separately."
+      "calculation": "Rest-day work: bundle additional rate 50%; engine working_time/supplement/bands/rules.py reads supplement bands.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[rest-day]"
+      ],
+      "remediation": "Pay the additional 50% on actual missed-rest work and record the separate 24-hour compensatory rest obligation."
     },
     {
       "id": "termination_notice_death",
@@ -1988,14 +2079,16 @@
       "variant": "death",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 39(8)"
+        "section": "2022-2024 Art. 39(8), PDF p. 56"
       },
       "discriminant": "death",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/death identified (checked Art. 39(8)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/death from Art. 39(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "The stated death notice pays the employer-service band to the survivors; unused leave cashout is a distinct exit amount.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_death_notice_pays_the_employer_band"
+      ],
+      "remediation": "State the death and calculate the survivors' notice using the dismissal ladder unless a specific band applies."
     },
     {
       "id": "termination_notice_disciplinary_with_notice",
@@ -2003,14 +2096,16 @@
       "variant": "disciplinary_with_notice",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 72(9)(1)"
+        "section": "2019-2021 Art. 72(9)(1), PDF pp. 91-92"
       },
       "discriminant": "disciplinary_with_notice",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_with_notice identified (checked Art. 72(9)(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/disciplinary_with_notice from Art. 72(9)(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "The employer determines the sanction; a dismissal with notice uses the ordinary employer ladder and pays its unworked portion.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_disciplinary_dismissal_with_notice"
+      ],
+      "remediation": "Use the employer's with-notice classification and pay the unworked time; do not infer a sanction from conduct."
     },
     {
       "id": "termination_notice_disciplinary_without_notice",
@@ -2018,14 +2113,16 @@
       "variant": "disciplinary_without_notice",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 72(9)(2)"
+        "section": "2019-2021 Art. 72(9)(2), PDF p. 92"
       },
       "discriminant": "disciplinary_without_notice",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_without_notice identified (checked Art. 72(9)(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/disciplinary_without_notice from Art. 72(9)(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "A disciplinary dismissal the employer has classified as without notice generates no indemnity (EmploymentPeriod.just_cause).",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_disciplinary_dismissal_without_notice"
+      ],
+      "remediation": "Record the classification without notice as just cause and check the zero indemnity decision."
     },
     {
       "id": "termination_notice_employer_service_bands",
@@ -2033,14 +2130,19 @@
       "variant": "employer_service_bands",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 39(1)"
+        "section": "2022-2024 Art. 39(1), (3), PDF pp. 55-56"
       },
       "discriminant": "employer_service_bands",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/notice/bands",
+      "rule": "work_rules.notice.bands pays two, three or four months by service; notice starts the day after receipt.",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records up to 60 months: 2 months; up to 120: 3; thereafter: 4; dismissal only; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[five-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[over-five]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[ten-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[over-ten]"
+      ],
+      "remediation": "Check the next-day start and the boundary immediately after each inclusive service ceiling."
     },
     {
       "id": "termination_notice_fixed_term_early",
@@ -2048,14 +2150,18 @@
       "variant": "fixed_term_early",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 52(4)"
+        "section": "2022-2024 Art. 52(4), PDF pp. 72-73"
       },
       "discriminant": "fixed_term_early",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_early identified (checked Art. 52(4)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/fixed_term_early from Art. 52(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.notice.fixed_term_contract_notice: one notice day per 15 contracted days, maximum 30, half rounded up on resignation.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_fixed_term_early_notice[employer-partial-block]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_fixed_term_early_notice[worker-rounded-half]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_fixed_term_early_notice[long-term-cap]"
+      ],
+      "remediation": "Use agreed start and end dates, not the elapsed service, for the fifteen-day blocks and the ceiling."
     },
     {
       "id": "termination_notice_fixed_term_expiry",
@@ -2063,14 +2169,16 @@
       "variant": "fixed_term_expiry",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 51(10)"
+        "section": "2022-2024 Art. 51(10), PDF p. 69"
       },
       "discriminant": "fixed_term_expiry",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_expiry identified (checked Art. 51(10)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/fixed_term_expiry from Art. 51(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "An automatic expiry pays no notice. For a replacement ending on the incumbent's return, record the automatic end, not a dismissal.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_fixed_term_expires_without_notice"
+      ],
+      "remediation": "Close the term without a notice event when expiry or the substituted worker's return ends it automatically."
     },
     {
       "id": "termination_notice_indemnity_basis",
@@ -2078,14 +2186,16 @@
       "variant": "indemnity_basis",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 39(9)"
+        "section": "2022-2024 Art. 39(9), PDF p. 56"
       },
       "discriminant": "indemnity_basis",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/indemnity_basis identified (checked Art. 39(9)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/indemnity_basis from Art. 39(9) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "The ordinary Art. 39 base is individual monthly salary plus compartment allowance and the thirteenth rateo. Declare other eligible end-of-service pay and any family allowance separately.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[five-years]"
+      ],
+      "remediation": "Keep the compartment allowance on twelve months while the individual salary also supplies the thirteenth rateo."
     },
     {
       "id": "termination_notice_part_time_vertical",
@@ -2093,14 +2203,14 @@
       "variant": "part_time_vertical",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 55(9-ter)"
+        "section": "2022-2024 Art. 55(9-ter), (9-quater), PDF p. 78"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/part_time_vertical identified (checked Art. 55(9-ter)).",
+      "rule": "A full-time theoretical day count must be worked out on the actual vertical or mixed schedule. Ordinary calendar bands do not represent that conversion.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model termination_notice/part_time_vertical from Art. 55(9-ter) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Add a notice clock that converts the full-time term to theoretical workdays, then counts only days worked on the vertical or mixed schedule."
     },
     {
       "id": "termination_notice_probation",
@@ -2108,14 +2218,16 @@
       "variant": "probation",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 21(6)"
+        "section": "2022-2024 Art. 21(6), PDF p. 32"
       },
       "discriminant": "probation",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/probation identified (checked Art. 21(6)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/probation from Art. 21(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "Given a permitted exit after half of probation, the stated probation end triggers the existing zero-notice path. Eligibility to exit remains an employer fact.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_exit_after_half_of_probation_has_no_notice"
+      ],
+      "remediation": "Supply the active probation end and apply the waiver only to an exit the employer has established as valid."
     },
     {
       "id": "termination_notice_resignation_half",
@@ -2123,14 +2235,18 @@
       "variant": "resignation_half",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 39(2)"
+        "section": "2022-2024 Art. 39(2), PDF p. 55"
       },
       "discriminant": "resignation_half",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/resignation_half identified (checked Art. 39(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/resignation_half from Art. 39(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.notice.bands uses notice_divisor 2 for resignation, with a calendar month and 15 days in the middle band.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_resignation_halves_employer_notice[one-month]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_resignation_halves_employer_notice[month-and-half]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_resignation_halves_employer_notice[two-months]"
+      ],
+      "remediation": "Halve the selected service band rather than defaulting to an employer-length debt on resignation."
     },
     {
       "id": "termination_tfr_salary_tranches",
@@ -2145,7 +2261,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model termination_tfr/salary_tranches from Art. 57(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the tabellar tranches already effective at exit to the correct TFS/TFR bases and keep any later increases out."
     },
     {
       "id": "thirteenth_month_daily_accrual",
@@ -2189,10 +2305,12 @@
       },
       "discriminant": "part_year",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/accrual_rule",
-      "calculation": "Bundle service_days_365; extra_month/models.py prorates by qualifying service days over 365; no exact contract-specific collected test.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect part-year service-day and exclusion scenarios for this CCNL; check proration against the clause."
+      "calculation": "2019-2021 Art. 75(5), PDF p. 96: multiply the individual monthly base in the last month of service by qualifying service days over 365.",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_local_authorities_paid_time_text.py::test_part_year_thirteenth_is_paid_at_the_exit_rate"
+      ],
+      "remediation": "Pay the earned 365ths at the exit month's individual monthly salary rather than paying a full thirteenth or using the compartment allowance."
     },
     {
       "id": "thirteenth_month_reduced_absence",
@@ -2207,7 +2325,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add thirteenth_month/reduced_absence clause-specific rule to bundle and engine; collect an exact funzioni-locali-aran test."
+      "remediation": "Reduce thirteenth accrual for ordinary reduced-pay dates; add an exception to preserve full accrual for parental leave under the later agreement."
     },
     {
       "id": "travel_between_offices_work_time",
@@ -2222,7 +2340,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/between_offices_work_time from Art. 29(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Count authorised travel between offices as work time, then price only the resulting overtime above the ordinary schedule."
     },
     {
       "id": "travel_cap_240_days",
@@ -2237,7 +2355,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/cap_240_days from Art. 57(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Track uninterrupted days at the same mission location and stop the travel treatment after the 240th day."
     },
     {
       "id": "travel_convenzione",
@@ -2252,7 +2370,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/convenzione from Art. 18(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Reimburse the actual declared eligible expenses of the shared assignment under the applicable limits, not a fixed daily allowance."
     },
     {
       "id": "travel_driver_time",
@@ -2267,7 +2385,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/driver_time from Art. 57(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Include authorised driver's travel and vehicle custody time in the paid work count before determining overtime."
     },
     {
       "id": "travel_interrupted_leave",
@@ -2282,7 +2400,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/interrupted_leave from Art. 28(13) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Link the employer's recall to documented outward, return and wasted prepaid costs, not an automatic travel amount."
     },
     {
       "id": "travel_meals_eight_twelve_hours",
@@ -2297,7 +2415,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/meals_eight_twelve_hours from Art. 57(1)(d) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "For the historical band cap the documented cost of one eligible meal at EUR 22.26; don't pay the full limit without a receipt."
     },
     {
       "id": "travel_meals_eight_twelve_hours_2026",
@@ -2312,7 +2430,7 @@
       "calculation": "Bundle travel_allowance=none_in_ccnl; Art. 44 updates reimbursement ceiling to 24.48, distinct from flat allowance.",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/meals_eight_twelve_hours_2026 from Art. 44(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Use the later EUR 24.48 receipt cap for one meal on an eligible mission after the amendment takes effect."
     },
     {
       "id": "travel_meals_over_twelve_hours",
@@ -2327,7 +2445,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/meals_over_twelve_hours from Art. 57(1)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the historical EUR 44.26 aggregate cap to documented meal costs on qualifying longer travel."
     },
     {
       "id": "travel_meals_over_twelve_hours_2026",
@@ -2342,7 +2460,7 @@
       "calculation": "Bundle travel_allowance=none_in_ccnl; Art. 44 updates reimbursement ceiling to 48.68, distinct from flat allowance.",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/meals_over_twelve_hours_2026 from Art. 44(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Replace the aggregate cap for qualifying long missions with EUR 48.68 from the later agreement; keep the receipt total as the payable input."
     },
     {
       "id": "travel_remote_flat_rate",
@@ -2357,7 +2475,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/remote_flat_rate from Art. 57(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Pay EUR 25.82 per authorised exceptional mission day instead of reimbursing meals/lodging that cannot be obtained."
     },
     {
       "id": "travel_training",
@@ -2372,7 +2490,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model travel/training from Art. 37(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Check travel to authorised training against the applicable documented reimbursement rules, without treating it as a wage premium."
     },
     {
       "id": "union_detachment_effective_2027",
@@ -2387,7 +2505,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model union_detachment/effective_2027 from Art. 12(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Activate the replacement union guarantee on 1 January 2027 and preserve the amounts accrued under the predecessor before that date."
     },
     {
       "id": "union_detachment_guarantee",
@@ -2402,7 +2520,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model union_detachment/guarantee from Art. 46(1)(b) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the locally chosen 60% to 90% to the eligible detached worker's guarantee basis, with the appropriate dated cohort."
     },
     {
       "id": "union_detachment_part_time",
@@ -2417,7 +2535,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model union_detachment/part_time from Art. 46(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Apply the correct part-time fraction to the guaranteed detachment element and retain the underlying reference amount."
     },
     {
       "id": "union_detachment_pre_2025_cohort",
@@ -2432,7 +2550,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model union_detachment/pre_2025_cohort from Art. 12(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Recognise the eligible historical cohort and use the specified 2024 employer average for its continuing guarantee basis."
     },
     {
       "id": "unpaid_leave_disability_24_months",
@@ -2447,7 +2565,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model unpaid_leave/disability_24_months from Art. 27(5) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Exclude the contract's ordinary leave restrictions on this statutory leave and address only the contractual exception in the census."
     },
     {
       "id": "unpaid_leave_doctorate",
@@ -2462,7 +2580,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model unpaid_leave/doctorate from Art. 51(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Identify authorised doctorate leave with no salary and keep any separately funded remuneration from being treated as local payroll pay."
     },
     {
       "id": "unpaid_leave_family_two_years",
@@ -2477,7 +2595,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model unpaid_leave/family_two_years from Art. 51(3) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Record a granted family absence without salary or seniority, and handle its contractual combination with earlier leave."
     },
     {
       "id": "unpaid_leave_training",
@@ -2492,7 +2610,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model unpaid_leave/training from Art. 47(7) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Separate statutory unpaid training time from the clause's contractual restoration of sickness or service-injury treatment during an interruption."
     },
     {
       "id": "vigilance_allowance_plus_200",
@@ -2507,7 +2625,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model vigilance_allowance/plus_200 from Art. 99(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Add the yearly EUR 200 to the applicable existing police vigilance allowance without recreating the missing legacy amount."
     },
     {
       "id": "welfare_employer_program",
@@ -2522,7 +2640,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model welfare/employer_program from Art. 45(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Ask for the approved welfare benefit, eligibility and employer-funded value rather than treating a programme budget as individual pay."
     },
     {
       "id": "working_conditions_all",
@@ -2537,7 +2655,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model working_conditions/all from Art. 59(2)(c) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Identify the locally agreed work-condition exposure and affected days before posting the per-day allowance."
     },
     {
       "id": "working_conditions_daily_maximum",
@@ -2552,7 +2670,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model working_conditions/daily_maximum from Art. 84-bis(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Validate the local work-condition daily award against the EUR 15 ceiling and retain zero on days without the stated exposure."
     },
     {
       "id": "workplace_injury_all",
@@ -2560,14 +2678,19 @@
       "variant": "all",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 29(1)"
+        "section": "2022-2024 Art. 29(1), (4), PDF p. 41"
       },
       "discriminant": "all",
-      "rule": "Art. 29(1), (4), PDF p. 41: work_rules.insured_absence.injury pays the full waiting days and tops up the ordinary INAIL indemnity to full pay, with the extended 36-month outside cap.",
+      "rule": "work_rules.insured_absence.injury pays the full waiting days and tops up ordinary INAIL indemnity to fixed pay. The grave-case extension is provisional after month 18; the outside cap is 36 months. Variable accessories, recognised legacy service cause and local police special coverage require employer review.",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fixed-pay cases are covered by test_funzioni_locali_absence_text.py. Model the distinct injury protection clock and granted grave-case extension at month 18, the referenced accessory-pay conditions, recognised legacy service cause, and local police coverage. A regular day without an extension after month 18 has up to EUR 78.91 at stake before the insurer offset on EUR 2,051.69 monthly pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_injury_waiting_days_and_first_inail_day[all-waiting-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_injury_waiting_days_and_first_inail_day[first-inail-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_injury_absolute_limit_after_extended_protection",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_injury_extension_needs_review[3-True]"
+      ],
+      "remediation": "Confirm the grave-case award after month 18 and declare accessory or special coverage facts separately from ordinary INAIL."
     }
   ]
 }

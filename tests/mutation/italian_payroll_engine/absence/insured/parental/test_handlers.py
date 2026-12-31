@@ -38,13 +38,15 @@ from italian_payroll_engine.absence.insured.parental.handlers import (
     _deducted,
     _top_up_days,
 )
-from italian_payroll_engine.absence.insured.parental.holiday import (
+from italian_payroll_engine.absence.insured.parental.holiday.rules import (
     covered_parental_holidays,
     parental_holiday_extra,
     parental_holiday_units,
 )
 from italian_payroll_engine.absence.insured.parental.rules import ParentalDays
-from italian_payroll_engine.absence.insured.parental.top_up import ParentalTopUp
+from italian_payroll_engine.absence.insured.parental.top_up.rules import (
+    ParentalTopUp,
+)
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl

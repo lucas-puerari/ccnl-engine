@@ -35,7 +35,7 @@ from italian_payroll_engine.decision.models import (
     CalculationStatus,
     IssueCause,
 )
-from italian_payroll_engine.leave.settlement.decision import (
+from italian_payroll_engine.leave.settlement.decision.services import (
     settlement_decision as _decision,
 )
 from italian_payroll_engine.leave.settlement.models import (

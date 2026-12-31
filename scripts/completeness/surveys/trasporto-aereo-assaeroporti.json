@@ -126,7 +126,7 @@
       "clause": "G28 cc. 1-2",
       "text": 0,
       "page": 42,
-      "quote": "dividendo la predetta retribuzione mensile per 173.",
+      "quote": "Per calcolare la quota giornaliera della retribuzione, la retribuzione mensile di cui al punto 1)\ndell'art. G19 viene divisa per 26.\n\n2. La quota oraria si ottiene dividendo la predetta retribuzione mensile per 173.",
       "requirement_ids": [
         "base_salary_daily_hourly_divisors"
       ]
@@ -1149,7 +1149,7 @@
       "clause": "G14 c. 8",
       "text": 0,
       "page": 31,
-      "quote": "al 100% della retribuzione",
+      "quote": "l'Azienda integrerà il trattamento INAIL al 100% della retribuzione",
       "requirement_ids": [
         "workplace_injury_apprentice_100_percent"
       ]
@@ -1160,7 +1160,7 @@
       "clause": "G37 cc. 1,4-5",
       "text": 0,
       "page": 47,
-      "quote": "retribuzione mensile di fatto per tutto il",
+      "quote": "retribuzione mensile di fatto per tutto il\nperiodo dell'inabilità temporanea riconosciuto dall'INAIL.\n\nIl trattamento spettante per l'infortunio professionale è anticipato dal Datore di lavoro, salvo\nconguaglio con quanto corrisposto allo stesso titolo dall'INAIL.",
       "requirement_ids": [
         "workplace_injury_ordinary"
       ]

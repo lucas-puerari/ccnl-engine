@@ -11,7 +11,7 @@ import pytest
 from italian_payroll_engine import EmployerProfile, Headcount, PayrollRun
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
-from italian_payroll_engine.seniority.earned import EarnedIncrements
+from italian_payroll_engine.seniority.earned.models import EarnedIncrements
 from italian_payroll_engine.seniority.inputs import (
     SeniorityFact,
     SeniorityPromotion,

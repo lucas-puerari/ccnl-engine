@@ -23,7 +23,9 @@ from italian_payroll_engine import (
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.contribution.results import ContributionComponent
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.fund.solidarity.coverage import solidarity_coverage_issue
+from italian_payroll_engine.fund.solidarity.coverage.rules import (
+    solidarity_coverage_issue,
+)
 from italian_payroll_engine.inputs import FixedTerm, Permanent
 from italian_payroll_engine.period.results import PeriodResult
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire

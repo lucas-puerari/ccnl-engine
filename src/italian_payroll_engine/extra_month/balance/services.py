@@ -18,7 +18,7 @@ from italian_payroll_engine.calendar.services import standard_calendar
 from italian_payroll_engine.employment.change.services import stretch_ratio
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.extra_month.balance.models import ExtraMonthWindow
-from italian_payroll_engine.extra_month.leave_share import (
+from italian_payroll_engine.extra_month.leave_share.rules import (
     leave_share,
     maternity_share,
     with_leave_share,

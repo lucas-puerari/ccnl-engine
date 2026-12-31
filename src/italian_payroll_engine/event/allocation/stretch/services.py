@@ -53,7 +53,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.event.facade import WorkEvent
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.availability.handlers import (
         AvailabilityTerms,
     )

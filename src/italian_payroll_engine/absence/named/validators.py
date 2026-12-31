@@ -12,7 +12,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.inputs import AbsenceEvent
-from italian_payroll_engine.absence.paid import AbsenceReason
+from italian_payroll_engine.absence.paid.models import AbsenceReason
 from italian_payroll_engine.errors import InvalidInputError
 
 if TYPE_CHECKING:

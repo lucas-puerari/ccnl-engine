@@ -11,9 +11,9 @@ from italian_payroll_engine.balance.cash.account.models import RegimeCapAccount
 from italian_payroll_engine.event.total.policies import EVENT_FEATURES
 from italian_payroll_engine.pay_item.services import _ZERO
 from italian_payroll_engine.sickness.models import SicknessHistory
-from italian_payroll_engine.working_time.event_kinds import OvertimeKind
 from italian_payroll_engine.working_time.inputs import OvertimeEvent
 from italian_payroll_engine.working_time.tfr.rules import TfrShare, tfr_notices
+from italian_payroll_engine.working_time.types import OvertimeKind
 
 if TYPE_CHECKING:
     from datetime import date

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from decimal import Decimal
 
-from italian_payroll_engine.absence.insured.injury_models import InjuryRules
+from italian_payroll_engine.absence.insured.injury.models import InjuryRules
 from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
 from italian_payroll_engine.catalog.loaders import load_ccnl

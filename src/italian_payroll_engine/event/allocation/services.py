@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from decimal import Decimal
 
-from italian_payroll_engine.absence.insured.parental.hourly.cumulation import (
+from italian_payroll_engine.absence.insured.parental.hourly.cumulation.validators import (  # noqa: E501
     check_cumulation,
 )
 from italian_payroll_engine.absence.month.room.rules import (
