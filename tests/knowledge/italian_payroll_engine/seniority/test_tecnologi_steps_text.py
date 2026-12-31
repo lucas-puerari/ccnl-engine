@@ -1,5 +1,7 @@
 """Sequence art. 6, PDF pp. 6-7: evaluated steps start next January."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -39,10 +41,13 @@ pytestmark = pytest.mark.census("universita-tecnologi-aran")
         (date(2018, 3, 1), -24, 2027, 1, "367.35"),
         (date(1995, 1, 1), 0, 2026, 12, "1374.53"),
         (date(1995, 1, 1), 0, 2027, 1, "1836.80"),
+        (date(2020, 3, 1), None, 2026, 12, "0"),
+        (date(2020, 3, 1), None, 2027, 1, "367.35"),
+        (date(2020, 3, 1), -12, 2027, 1, "0"),
     ],
 )
 def test_steps_after_december_evaluation(
-    start: date, adjustment: int, year: int, month: int, expected: str
+    start: date, adjustment: int | None, year: int, month: int, expected: str
 ) -> None:
     """Six-year first step, then 6+6+6+6+7 years; Table B2 prices steps.
 
@@ -77,3 +82,12 @@ def test_steps_after_december_evaluation(
         (i.amount for i in result.pay_items if i.kind == "seniority_earning"),
         Decimal(0),
     ) == Decimal(expected)
+    notices = [
+        issue for issue in result.issues if issue.code == "step_assessment_assumed"
+    ]
+    if adjustment is None and Decimal(expected):
+        (notice,) = notices
+        assert not notice.blocks
+        assert notice.fact == "step_months_adjustment"
+    else:
+        assert not notices

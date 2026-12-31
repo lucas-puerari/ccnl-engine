@@ -30,6 +30,12 @@
       "sha256": "01412bd8eb7ce17d029392c4aee131609c8379b9cbe50c1ffe53d9c3e4846cfc",
       "version": "CCNL Istruzione e Ricerca 19 aprile 2018, SNALS accession 6 settembre 2018",
       "signed_on": "2018-04-19"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/AFAM-quadriennio.pdf",
+      "sha256": "8ac434882c0ceae5887f558babad77cbaaf631dd88eb215adf413db6035bb0ff",
+      "version": "AFAM 2006-2009 agreement signed 4 August 2010",
+      "signed_on": "2010-08-04"
     }
   ],
   "institutes": [
@@ -453,6 +459,17 @@
     },
     {
       "id": "sickness",
+      "variant": "fixed_term_thirty_days_half_pay",
+      "clause": "Art. 7 c. 1 replacing Art. 13 c. 9 of the 2005 CCNL",
+      "text": 5,
+      "page": 6,
+      "quote": "conservazione del posto per un periodo non superiore a 30 giorni annuali, retribuiti al 50%.",
+      "requirement_ids": [
+        "sickness_fixed_term_thirty_days_half_pay"
+      ]
+    },
+    {
+      "id": "sickness",
       "variant": "fixed_term_first_month_full_next_two_half",
       "clause": "Art. 13",
       "text": 3,
@@ -493,6 +510,61 @@
       "quote": "Al dipendente sospeso, ai sensi del presente articolo, sono corrisposti un'indennità\n   pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la\n   retribuzione individuale di anzianità, ove spettanti.",
       "requirement_ids": [
         "suspension_indemnity_criminal_pending"
+      ]
+    },
+    {
+      "id": "termination",
+      "variant": "retiree_pension_increases",
+      "clause": "Art. 17 c. 2, first sentence",
+      "text": 0,
+      "page": 14,
+      "quote": "nei confronti del personale\ncomunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del\npresente contratto.",
+      "requirement_ids": [
+        "termination_retiree_pension_increases"
+      ]
+    },
+    {
+      "id": "unpaid_leave",
+      "variant": "other_public_employment_or_probation",
+      "clause": "Art. 5 c. 1",
+      "text": 5,
+      "page": 5,
+      "quote": "per un anno senza assegni, per\nrealizzare, nell’ambito della P.A. l’esperienza di una diversa attività lavorativa o per\nsuperare un periodo di prova.",
+      "requirement_ids": [
+        "unpaid_leave_other_public_employment_or_probation"
+      ]
+    },
+    {
+      "id": "transfer_pay",
+      "variant": "secondment_host_pays_costs",
+      "clause": "Art. 9 c. 1",
+      "text": 5,
+      "page": 6,
+      "quote": "con oneri a carico\ndell’amministrazione utilizzatrice.",
+      "requirement_ids": [
+        "transfer_pay_secondment_host_pays_costs"
+      ]
+    },
+    {
+      "id": "transfer_pay",
+      "variant": "secondment_preserves_accruals",
+      "clause": "Art. 9 c. 5",
+      "text": 5,
+      "page": 6,
+      "quote": "Il comando non pregiudica la posizione del dipendente agli effetti della maturazione\ndell’anzianità lavorativa, dei trattamenti di fine lavoro e di pensione e dello sviluppo\nprofessionale",
+      "requirement_ids": [
+        "transfer_pay_secondment_preserves_accruals"
+      ]
+    },
+    {
+      "id": "work_hours",
+      "variant": "minimum_frontline_teaching",
+      "clause": "Art. 12 c. 1",
+      "text": 5,
+      "page": 8,
+      "quote": "in 324 ore annue. Alla didattica frontale sono dedicate non meno\ndi 250 ore complessive",
+      "requirement_ids": [
+        "work_hours_minimum_frontline_teaching"
       ]
     },
     {
@@ -890,5 +962,5 @@
     }
   ],
   "perimeter_verified": false,
-  "perimeter_reason": "All 435 pages of the four signed texts read; the signed AFAM agreements of 2006, 2010 and the intermediate renewals that these texts keep in force are not yet acquired."
+  "perimeter_reason": "Read the AFAM 2006-2009 agreement signed 4 August 2010, PDF pp. 1-18, and the July 2026 renewal, PDF pp. 1-35. Earlier and later referrals, including the 11 April 2006 agreement, are not fully audited. The older quadriennium extract and pension-fund supplement also need source-text checks."
 }

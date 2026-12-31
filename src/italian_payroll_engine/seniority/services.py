@@ -119,6 +119,7 @@ class RunSeniority:
         category_missing: Whether the increments differ by a category the
             run does not know: they are left out.
         category: Category of the worker, ``None`` when unknown.
+        assessment_missing: Whether the run pays a step without its assessment.
         frozen_missing: Whether the worker keeps increments of an old
             renewal the run does not know: the amount is the later staff's.
     """
@@ -133,6 +134,7 @@ class RunSeniority:
     category_missing: bool = False
     category: WorkerCategory | None = None
     frozen_missing: bool = False
+    assessment_missing: bool = False
 
     @property
     def required(self) -> bool:
@@ -182,6 +184,19 @@ class RunSeniority:
                 source=self.source,
                 fact="apprenticeship_months",
             )
+        if self.assessment_missing:
+            return CalculationIssue(
+                code="step_assessment_assumed",
+                capability=CAPABILITY,
+                message=(
+                    "the salary step assumes a positive assessment; state zero "
+                    "months of adjustment to confirm it, or state the documented delay"
+                ),
+                status=CalculationStatus.PROVISIONAL,
+                blocks=False,
+                source=self.source,
+                fact="step_months_adjustment",
+            )
         if not self.missing:
             return None
         gated = ", ".join(self.gated) or _NONE
@@ -227,6 +242,12 @@ def run_seniority(ctx: RunContext) -> RunSeniority:
             a.code for a in service_gated_allowances(level, request.held_roles)
         ),
         amount=ctx.chain.seniority,
+        assessment_missing=(
+            rules.requires_step_assessment
+            and bool(ctx.chain.seniority)
+            and request.seniority is not None
+            and request.seniority.step_months_adjustment is None
+        ),
         source=None if rules.provenance is None else rules.provenance.location,
         category_missing=ctx.regular_chain.seniority_by_category,
         category=ctx.worker_category,

@@ -48,7 +48,7 @@
       },
       {
         "document_id": "aranagenzia-it-wp-content-uploads-2024-07-ccnl-scuola-2006-2009-pdf",
-        "title": "CCNL Scuola 2006-2009, still in force for ferie (art. 13), malattia (art. 17) and tredicesima (art. 80).",
+        "title": "CCNL Scuola 2006-2009 (School section; comparator only for the thirteenth-month cutoff).",
         "kind": "altro",
         "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
         "pages": [],
@@ -219,25 +219,24 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
-            "kind": "associazione",
-            "url": "https://usrfvg.regione.fvg.it/export/sites/default/USRFVG/allegati/archivio_file/TS/2016/CCNL_scuola_2006_2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "4c7b272d8a2987c239d5f77e27af429c55096b71c8fa198265bac549f348dbf6"
+            "document_id": "dlcps-263-1946-art7",
+            "title": "D.Lgs.C.P.S. 25 ottobre 1946, n. 263, art. 7 (tredicesima mensilità dei personali statali), testo vigente",
+            "kind": "legge",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-25;263~art7",
+            "published_on": "1946-10-25",
+            "sha256": "504b1aa30efcf760a84efcf5ee38f0d3a53bbc08b2a63671e165ad7c1fafafe0"
           },
-          "section": "Art. 80 c. 4 (tredicesima mensilità)",
-          "quote": "la tredicesima è dovuta in ragione di un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore a 15 giorni.",
-          "page": "52"
+          "section": "Art. 7",
+          "quote": "In caso di servizio prestato per un periodo inferiore all'anno la gratificazione stessa è dovuta in ragione di un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore ai quindici giorni"
         },
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T07:59:31Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T23:15:25Z",
           "verification_status": "unverified",
-          "effective_from": "2007-11-29"
+          "effective_from": "1946-10-25"
         },
-        "note": "Kept in force by the CCNL Istruzione e Ricerca 2022-2024 of 23 December 2025, art. 1 c. 13 ('continuano a trovare applicazione [...] i CCNL dei precedenti comparti'). Copy of the ARAN text hosted by the USR Friuli Venezia Giulia. Scuola section only."
+        "note": "Declared reading: the agreements of this subsector give the thirteenth without a rule for part of a year, so the rule of the law on the State staff applies. The School agreement of 29 November 2007 (art. 80 c. 4) has the same threshold."
       }
     },
     "foreign_iis_deduction": {
@@ -1708,7 +1707,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "e4e6f4369b3ea13f6d2b8d3193612b85551eb460a0eb44c87a55bdd84a129fa3",
+    "source_hash": "18531b3791ed6f82bebf860efaad7f7754e6c1a8751b3fe9b5bf52148c44a6e1",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -1724,6 +1723,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "17.18"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "18.25"
               },
@@ -1770,7 +1774,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 18.25 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 19.04 from 1.1.2026 and 19.37 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: D3 EUR 25811.93 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.15, rounded to cents. Hourly amounts 18.25 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 19.04 from 1.1.2026 and 19.37 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11."
           }
         },
         {
@@ -1781,6 +1785,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "19.42"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "20.62"
               },
@@ -1829,7 +1838,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 20.62 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 21.52 from 1.1.2026 and 21.89 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: D3 EUR 25811.93 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.30, rounded to cents. Hourly amounts 20.62 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 21.52 from 1.1.2026 and 21.89 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -1840,6 +1849,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "22.41"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "23.80"
               },
@@ -1887,7 +1901,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 23.80 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 24.83 from 1.1.2026 and 25.26 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: D3 EUR 25811.93 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.50, rounded to cents. Hourly amounts 23.80 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'FUNZIONARI 18,25 20,62 23,80'), 24.83 from 1.1.2026 and 25.26 from 1.1.2027 ('FUNZIONARI 19,37 21,89 25,26'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -1898,6 +1912,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "15.19"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "16.13"
               },
@@ -1944,7 +1963,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 16.13 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 16.82 from 1.1.2026 and 17.11 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: C4 EUR 22831.08 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.15, rounded to cents. Hourly amounts 16.13 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 16.82 from 1.1.2026 and 17.11 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11."
           }
         },
         {
@@ -1955,6 +1974,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "17.18"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "18.23"
               },
@@ -2003,7 +2027,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 18.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 19.02 from 1.1.2026 and 19.35 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: C4 EUR 22831.08 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.30, rounded to cents. Hourly amounts 18.23 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 19.02 from 1.1.2026 and 19.35 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -2014,6 +2038,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "19.82"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "21.04"
               },
@@ -2061,7 +2090,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 21.04 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 21.94 from 1.1.2026 and 22.32 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: C4 EUR 22831.08 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.50, rounded to cents. Hourly amounts 21.04 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'COLLABORATORI 16,13 18,23 21,04'), 21.94 from 1.1.2026 and 22.32 from 1.1.2027 ('COLLABORATORI 17,11 19,35 22,32'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -2072,6 +2101,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "13.85"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "14.74"
               },
@@ -2118,7 +2152,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 14.74 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 15.40 from 1.1.2026 and 15.68 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: B4 EUR 20813.08 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.15, rounded to cents. Hourly amounts 14.74 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 15.40 from 1.1.2026 and 15.68 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11."
           }
         },
         {
@@ -2129,6 +2163,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "15.66"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "16.67"
               },
@@ -2177,7 +2216,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 16.67 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 17.41 from 1.1.2026 and 17.72 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: B4 EUR 20813.08 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.30, rounded to cents. Hourly amounts 16.67 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 17.41 from 1.1.2026 and 17.72 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         },
         {
@@ -2188,6 +2227,11 @@
             "periods": [
               {
                 "valid_from": "2024-01-01",
+                "valid_until": "2025-12-24",
+                "value": "18.07"
+              },
+              {
+                "valid_from": "2025-12-24",
                 "valid_until": "2026-01-01",
                 "value": "19.23"
               },
@@ -2235,7 +2279,7 @@
               "verified_at": "2026-10-12T16:56:05Z",
               "review_id": "2026-10-12-ai-universita"
             },
-            "transformation": "Hourly amounts 19.23 from 1.1.2024 (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 20.09 from 1.1.2026 and 20.45 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
+            "transformation": "Through 23 December 2025, CCNL 16/10/2008 art. 86(2-3), p. 61: B4 EUR 20813.08 annual tabellare (CCNL 18/01/2024 Tabella C2, p. 247, after consolidation; Allegato F, p. 222) / 12 * 13 / 12 / 156 * 1.50, rounded to cents. Hourly amounts 19.23 from 24 December 2025 (art. 2(2), p. 8 and art. 23, p. 33) (CCNL 2022-2024 Tabella B4, p. 55: 'OPERATORI 14,74 16,67 19,23'), 20.09 from 1.1.2026 and 20.45 from 1.1.2027 ('OPERATORI 15,68 17,72 20,45'), CCNL 2025-2027 art. 11. Declared reading in favour of the worker: a Sunday worked with the weekly rest on another day is a festive day; the text does not say it for this case. For a collaboratore in 2026: 2.20 euro an hour more by day, 2.92 at night."
           }
         }
       ]

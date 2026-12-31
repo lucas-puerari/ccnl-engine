@@ -33,7 +33,8 @@ def step_increase(
     def payable_count(at: date) -> int:
         months = max(
             0,
-            fact.months_in_month(at.year, at.month) + fact.step_months_adjustment,
+            fact.months_in_month(at.year, at.month)
+            + (fact.step_months_adjustment or 0),
         )
         if rules.effective_from == "next_january":
             months = next_january_months(fact, at, months)

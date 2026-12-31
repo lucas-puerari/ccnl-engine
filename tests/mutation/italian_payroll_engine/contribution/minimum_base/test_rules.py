@@ -24,7 +24,10 @@ from italian_payroll_engine.contribution.minimum_base.models import (
     MonthPosition,
 )
 from italian_payroll_engine.contribution.minimum_base.results import MinimumBaseReason
-from italian_payroll_engine.contribution.minimum_base.rules import resolve_minimum_base
+from italian_payroll_engine.contribution.minimum_base.rules import (
+    _needs_monthly_count,
+    resolve_minimum_base,
+)
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.provenance.source.models import (
     SourceDocument,
@@ -73,6 +76,54 @@ _PUBLIC = MinimumBaseRule(
     monthly_days=None,
     hourly=(HourlyMinimum(full_time_weekly_hours=_D(36), amount=_D("8.07")),),
 )
+_SHORT_SPAN = (date(2026, 3, 30), date(2026, 3, 31))
+
+
+@pytest.mark.parametrize(
+    ("position", "needs_count"),
+    [
+        (MonthPosition(_D(50)), True),
+        (MonthPosition(_D(50), span=_SHORT_SPAN, counted_hours=_D(14)), True),
+        (
+            MonthPosition(_D(50), span=_SHORT_SPAN, weekly_hours=_D(18)),
+            True,
+        ),
+        (
+            MonthPosition(
+                _D(50),
+                span=_SHORT_SPAN,
+                weekly_hours=_D(18),
+                full_time_weekly_hours=_D(36),
+            ),
+            True,
+        ),
+        (MonthPosition(_D(50), span=(date(2026, 3, 27), _SHORT_SPAN[1])), True),
+        (MonthPosition(_D(50), span=_SHORT_SPAN), False),
+        (
+            MonthPosition(
+                _D(50),
+                span=_SHORT_SPAN,
+                weekly_hours=_D(36),
+                full_time_weekly_hours=_D(36),
+            ),
+            False,
+        ),
+    ],
+)
+def test_unknown_monthly_count(position: MonthPosition, needs_count: bool) -> None:
+    """Only a weekday-only, monthly paid full-time span resolves on its dates."""
+    assert _needs_monthly_count(_PUBLIC, position) is needs_count
+    assert not _needs_monthly_count(_PRIVATE, position)
+
+
+def test_public_partial_month_with_one_unpaid_day() -> None:
+    """Monday unpaid and Tuesday paid: one daily minimum instead of EUR 50."""
+    public = _PUBLIC.model_copy(update={"daily": _D("58.20")})
+    position = MonthPosition(_D(50), span=_SHORT_SPAN, absent=AbsentTime(1, 1, None))
+    minimum = resolve_minimum_base(public, _D(50), position)
+    assert (minimum.base, minimum.days, minimum.undetermined) == (_D("58.20"), 1, False)
+
+
 #: 26 x 58.13.
 _FULL_MONTH = _D("1511.38")
 

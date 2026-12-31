@@ -24,6 +24,12 @@
       "sha256": "53f4287478134e36ad0ce7ec0b143160cab0b954aeee2da6dafde70ba2af5e2f",
       "version": "CCNL Università 16 ottobre 2008, 2006-2009",
       "signed_on": "2008-10-16"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2025/03/2025_03_18_COLL-ESP-LING-SEQ.pdf",
+      "sha256": "2d9f6fa1946332ea16a57165e7f56f7e49ef4f1d3232b170f3b2cfdb4b244123",
+      "version": "CEL sequence signed 18 March 2025",
+      "signed_on": "2025-03-18"
     }
   ],
   "institutes": [
@@ -223,6 +229,28 @@
       "quote": "Gli stipendi tabellari, come rideterminati dalla tabella B2 del CCNL 23/12/2025,",
       "requirement_ids": [
         "base_salary_university_areas"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "cel_sequence_2022",
+      "clause": "Art. 2 cc. 1, 3",
+      "text": 4,
+      "page": 4,
+      "quote": "è pari ad euro 17.000,00 annui lordi per dodici mensilità per 500 ore effettive\nannue, cui si aggiunge la tredicesima mensilità;",
+      "requirement_ids": [
+        "base_salary_cel_sequence_2022"
+      ]
+    },
+    {
+      "id": "fixed_allowance",
+      "variant": "cel_university_supplement_absorption_by_2022_increase",
+      "clause": "Art. 2 cc. 2, 3",
+      "text": 4,
+      "page": 4,
+      "quote": "L’incremento di cui al comma 1 assorbe, fino a concorrenza del suo intero\nammontare, il trattamento integrativo di Ateneo",
+      "requirement_ids": [
+        "cel_university_supplement_absorption_by_2022_increase"
       ]
     },
     {
@@ -1081,6 +1109,17 @@
       "quote": "corrispondendo al dipendente l'indennità sostitutiva del preavviso.",
       "requirement_ids": [
         "termination_notice_sickness_incapacity"
+      ]
+    },
+    {
+      "id": "termination",
+      "variant": "retiree_pension_increases",
+      "clause": "Art. 9 c. 2, first sentence",
+      "text": 2,
+      "page": 10,
+      "quote": "nei confronti del personale\ncomunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del\npresente contratto.",
+      "requirement_ids": [
+        "termination_retiree_pension_increases"
       ]
     },
     {
@@ -2343,6 +2382,6 @@
       "reason": "Scheduling and rest procedures, without an additional national pay rate."
     }
   ],
-  "perimeter_verified": true,
-  "perimeter_reason": "All 446 pages of the four signed texts read page by page; every economic clause of the universities is a census row and every clause out of scope is a reasoned exclusion."
+  "perimeter_verified": false,
+  "perimeter_reason": "Read the March 2025 CEL sequence, PDF pp. 1-5, and the July 2026 renewal, PDF pp. 1-35. The January 2024 extract lacks the university differential values on PDF p. 223, and the 2006-2009 university extract has no usable text on PDF p. 54. The surviving legacy perimeter is not fully audited."
 }

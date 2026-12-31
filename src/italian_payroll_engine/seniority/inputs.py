@@ -90,7 +90,8 @@ class SeniorityFact:
             straight to quadro too.
         step_months_adjustment: Signed number of months by which a documented
             decision moves the eligibility date of salary steps. Negative
-            delays a step; positive brings it forward. Other service-based
+            delays a step; positive brings it forward. Zero confirms no change;
+            ``None`` leaves the assessment unstated. Other service-based
             benefits continue to count the unadjusted seniority.
 
     Raises:
@@ -111,7 +112,7 @@ class SeniorityFact:
     career_months: int | None = None
     apprenticeship_months: int | None = None
     operaio_months: int | None = None
-    step_months_adjustment: int = 0
+    step_months_adjustment: int | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         require_int(self.months, "SeniorityFact.months", feature=FEATURE, minimum=0)
@@ -119,6 +120,7 @@ class SeniorityFact:
             self.step_months_adjustment,
             "SeniorityFact.step_months_adjustment",
             feature=FEATURE,
+            optional=True,
         )
         require_date(self.as_of, "SeniorityFact.as_of", feature=FEATURE)
         source = parse_enum(

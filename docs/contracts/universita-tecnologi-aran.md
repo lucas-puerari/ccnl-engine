@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 132 su 132 |
+| **Clausole con risposta** | 133 su 133 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -62,7 +62,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 20 c. 9 | calcolata |
     | Tredicesima | Tabella A | calcolata |
 
-??? note "Orario, straordinari e turni: 10 clausole, 1 calcolata"
+??? note "Orario, straordinari e turni: 11 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Orario di lavoro | Art. 3 c. 1 | calcolata |
@@ -71,6 +71,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro (2 clausole) | Art. 3 c. 2 b | non cambia la busta paga |
     | Orario di lavoro | Art. 3 c. 2 c | non cambia la busta paga |
     | Orario di lavoro | Art. 3 c. 3 | non cambia la busta paga |
+    | Orario di lavoro | Art. 3 c. 4 | non cambia la busta paga |
     | Riposo compensativo (2 clausole) | Art. 3 c. 2 b | non cambia la busta paga |
     | Straordinario | Art. 3 c. 2 d | non cambia la busta paga |
 
