@@ -5972,7 +5972,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "d94bb52eca33cfb93c1dd51f1d0f89bb9dfcd6951623ebff5d5680a61142b06a",
+    "source_hash": "6539b59b27bd644164349359665e06c4476dbc960362a1ff8a0c11595df05510",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8718,6 +8718,64 @@
       }
     },
     "study_permits": {
+      "exam_selection": {
+        "annual_days": 8,
+        "years": 1,
+        "part_time_proportional": false,
+        "four_day_week_divisor": 5,
+        "fixed_term_bank": {
+          "minimum_months": 6,
+          "round_half_up_only": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "75",
+              "section": "Art. 51 c. 1 f, h",
+              "quote": "riproporzionato in relazione alla durata temporale nell’anno del contratto a termine"
+            },
+            "transformation": "For a continuous agreed term of at least six months including extensions (c. 1 e, PDF p. 74), prorate by its calendar-year days and round fractional days of at least one half up. On a permanent appointment count same-year prior SSN fixed-term use in days_taken_before. Employers certify any vertical part-time entitlement separately.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:37:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "74",
+            "section": "Art. 50 c. 1 a",
+            "quote": "comunque connesso all’attività di servizio: giorni otto all’anno;"
+          },
+          "transformation": "One documented day per event for actual exams or selections, or eligible voluntary job-related training including online training. The eight-day bank is distinct from the hourly right to study. For the Art. 27 c. 4 experimental four-day schedule (2022-2024, PDF p. 40), take 4/5: 6.4 days, accepted as seven whole days without an express rounding rule. Against truncating to six this preserves up to EUR 132.59 for a nine-hour day at EUR 2,298.21/156; against exactly 6.4 the extra 0.6 day is worth EUR 79.55.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:37:42+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-03"
+          }
+        }
+      },
       "right_to_study": {
         "hours": "150",
         "years": 1,

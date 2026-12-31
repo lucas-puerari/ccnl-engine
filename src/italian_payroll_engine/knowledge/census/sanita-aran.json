@@ -1033,11 +1033,15 @@
         "section": "Art. 50 c. 1 a"
       },
       "discriminant": "exam_days",
-      "rule": "ccnl/sanita-aran:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.study_permits.exam_selection",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain ordinary pay for up to eight approved exam, selection or optional training days per year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_exam_days_text.py::test_approved_exam_days_keep_monthly_pay_within_the_limit[annual]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_exam_days_text.py::test_approved_exam_days_keep_monthly_pay_within_the_limit[compressed-week]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_exam_days_text.py::test_approved_exam_days_keep_monthly_pay_within_the_limit[six-month-term]"
+      ],
+      "remediation": "PDF p. 74: enter one approved exam, selection or training day with prior use; eight available before schedule and term proration. Carry eligible SSN use."
     },
     {
       "id": "paid_leave_fixed_term_six_months",
@@ -1067,7 +1071,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Prorate daily absence entitlements on the experimental four-day schedule, except marriage leave."
+      "remediation": "PDF p. 40: the four-day annual and exam banks are priced; other contractual daily entitlements need separate checks. Do not prorate marriage leave."
     },
     {
       "id": "paid_leave_marriage",

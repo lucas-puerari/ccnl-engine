@@ -27,6 +27,7 @@ class StudyPermitKind(StrEnum):
         EXAM_PREPARATION: To prepare an exam, on top of the days of the
             exams themselves (art. 10 L. 300/1970).
         RIGHT_TO_STUDY: To attend a course of study.
+        EXAM_SELECTION: A day of examination, selection or eligible elective training.
         COMPULSORY_SCHOOLING: To attend the courses that make up for the
             compulsory schooling, where the CCNL grants more hours for them
             (Terme art. 48 VI: "sono elevate fino ad un massimo di 150 ore").
@@ -37,16 +38,19 @@ class StudyPermitKind(StrEnum):
     COMPULSORY_SCHOOLING = "compulsory_schooling"
     UNIVERSITY_EXAM = "university_exam"
     GRADUATION_EXAM = "graduation_exam"
+    EXAM_SELECTION = "exam_selection"
 
 
 class StudyPermitAllowance(BaseModel):
-    """The hours of one kind of study permit a full-time worker is granted.
+    """The units of one kind of study permit a full-time worker is granted.
 
     Attributes:
         hours: Hours of the whole period.
         years: Years the hours are granted for.
         part_time_proportional: Whether a part-time worker's hours are in
             the proportion of the reduced to the full weekly hours.
+        annual_days: Whole paid days per calendar year, instead of an hourly bank.
+        four_day_week_divisor: Reference week for the compressed four-day bank.
         fixed_term_bank: Separate eligibility and proration for a fixed term.
         provenance: Source of the hours and of the proportion.
     """
@@ -58,13 +62,16 @@ class StudyPermitAllowance(BaseModel):
     part_time_proportional: bool
     per_event_hours: Decimal | None = Field(default=None, gt=0)
     required_role: str | None = None
+    annual_days: int | None = Field(default=None, ge=1)
+    four_day_week_divisor: int | None = Field(default=None, ge=5, le=6)
     fixed_term_bank: TermLeaveBank | None = None
     provenance: RuleProvenance
 
     @model_validator(mode="after")
     def _limit(self) -> StudyPermitAllowance:
-        if (self.hours is None) == (self.per_event_hours is None):
-            msg = "a study allowance needs exactly one hours limit"
+        limits = (self.hours, self.per_event_hours, self.annual_days)
+        if sum(limit is not None for limit in limits) != 1:
+            msg = "a study allowance needs exactly one hours limit or annual day limit"
             raise ValueError(msg)
         return self
 
@@ -92,6 +99,7 @@ class StudyPermits(BaseModel):
     compulsory_schooling: StudyPermitAllowance | None = None
     university_exam: StudyPermitAllowance | None = None
     graduation_exam: StudyPermitAllowance | None = None
+    exam_selection: StudyPermitAllowance | None = None
 
     def of(self, kind: StudyPermitKind) -> StudyPermitAllowance | None:
         """Return the allowance of ``kind``.
@@ -105,5 +113,6 @@ class StudyPermits(BaseModel):
             StudyPermitKind.COMPULSORY_SCHOOLING: self.compulsory_schooling,
             StudyPermitKind.UNIVERSITY_EXAM: self.university_exam,
             StudyPermitKind.GRADUATION_EXAM: self.graduation_exam,
+            StudyPermitKind.EXAM_SELECTION: self.exam_selection,
         }
         return allowances[kind]
