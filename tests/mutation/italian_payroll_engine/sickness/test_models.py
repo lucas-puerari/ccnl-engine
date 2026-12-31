@@ -2,15 +2,22 @@
 
 from __future__ import annotations
 
+from copy import copy
 from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
+from italian_payroll_engine.sickness.validators import validate_episode
 
 _A = SicknessEpisode("a", date(2026, 2, 2), date(2026, 2, 11))
+_FIRST, _LAST = _A.started_on, _A.ended_on
+_BEFORE, _AFTER = date(2026, 2, 1), date(2026, 2, 12)
+_MIDDLE = date(2026, 2, 5)
+_NOT_DATE = datetime(2026, 2, 5, tzinfo=UTC)
 
 
 class TestEpisode:
@@ -41,21 +48,163 @@ class TestEpisode:
                 "SicknessEpisode.wage_guarantee_net",
             ),
             ({"wage_guarantee_net": 1700}, "SicknessEpisode.wage_guarantee_net"),
+            ({"ended_on": _NOT_DATE}, "SicknessEpisode.ended_on"),
+            ({"certified_until": _MIDDLE}, "SicknessEpisode.certified_until"),
+            ({"certified_until": _NOT_DATE}, "SicknessEpisode.certified_until"),
+            (
+                {"same_episode_certified_on": _NOT_DATE},
+                "SicknessEpisode.same_episode_certified_on",
+            ),
+            (
+                {"medical_visit_hours": Decimal(1)},
+                "SicknessEpisode.medical_visit_hours",
+            ),
+            (
+                {"medical_visit_hours": Decimal(0), "ended_on": _FIRST},
+                "SicknessEpisode.medical_visit_hours",
+            ),
+            *[
+                ({name: 0}, f"SicknessEpisode.{name}")
+                for name in (
+                    "thermal_cure",
+                    "inps_recognized",
+                    "during_notice",
+                    "in_wage_guarantee",
+                    "serious_illness",
+                    "service_cause",
+                    "intensive_support_disability_illness",
+                    "periodic_check",
+                    "has_dependants",
+                )
+            ],
+            *[
+                (
+                    {"contractual_daily_wage_by_year": bad},
+                    "SicknessEpisode.contractual_daily_wage_by_year",
+                )
+                for bad in (
+                    [(2026, Decimal(1))],
+                    {True: Decimal(1)},
+                    {2026: 1},
+                    {2026: Decimal("NaN")},
+                    {2026: Decimal(-1)},
+                )
+            ],
+            ({"daily_contributions": -1}, "SicknessEpisode.daily_contributions"),
+            ({"daily_contributions": 1001}, "SicknessEpisode.daily_contributions"),
+            ({"prior_worked_days": -1}, "SicknessEpisode.prior_worked_days"),
+            ({"prior_worked_days": 367}, "SicknessEpisode.prior_worked_days"),
+            (
+                {"serious_illness_kind": "unspecified"},
+                "SicknessEpisode.serious_illness_kind",
+            ),
+            *[
+                (
+                    {"excluded_comporto_days": bad},
+                    "SicknessEpisode.excluded_comporto_days",
+                )
+                for bad in ((_BEFORE,), (_AFTER,), (_FIRST, _FIRST), (_NOT_DATE,))
+            ],
+            *[
+                ({"hospital_stays": (bad,)}, "SicknessEpisode.hospital_stays")
+                for bad in (
+                    (_BEFORE, _FIRST),
+                    (_LAST, _AFTER),
+                    (_MIDDLE, _FIRST),
+                    (_NOT_DATE, _LAST),
+                    (_FIRST, _NOT_DATE),
+                )
+            ],
+            *[
+                (
+                    {"hospital_stays": ((_FIRST, _MIDDLE),), "convalescence": (bad,)},
+                    "SicknessEpisode.convalescence",
+                )
+                for bad in (
+                    (_MIDDLE, _LAST),
+                    (date(2026, 2, 7), _LAST),
+                    (date(2026, 2, 6), _AFTER),
+                    (date(2026, 2, 6), _MIDDLE),
+                    (_NOT_DATE, _LAST),
+                    (date(2026, 2, 6), _NOT_DATE),
+                )
+            ],
+            ({"missed_check_on": _NOT_DATE}, "SicknessEpisode.missed_check_on"),
+            ({"missed_check_on": _BEFORE}, "SicknessEpisode.missed_check_on"),
+            ({"missed_check_on": _AFTER}, "SicknessEpisode.missed_check_on"),
+            ({"checked_until": _FIRST}, "SicknessEpisode.checked_until"),
+            (
+                {"checked_until": _MIDDLE, "missed_check_on": _MIDDLE},
+                "SicknessEpisode.checked_until",
+            ),
+            (
+                {"checked_until": _LAST, "missed_check_on": _MIDDLE},
+                "SicknessEpisode.checked_until",
+            ),
+            (
+                {"checked_until": _BEFORE, "missed_check_on": _MIDDLE},
+                "SicknessEpisode.checked_until",
+            ),
+            ({"inps_base": Decimal(1)}, "SicknessEpisode.inps_base"),
+            ({"agricultural_days": 10}, "SicknessEpisode.agricultural_days"),
         ],
     )
     def test_invalid_episode_is_rejected(
         self, kwargs: dict[str, object], field: str
     ) -> None:
-        """Blank id, datetime, reversed days, a relapse of itself, a non-bool."""
-        values: dict[str, object] = {
-            "episode_id": "a",
-            "started_on": date(2026, 2, 2),
-            "ended_on": date(2026, 2, 11),
-            **kwargs,
-        }
+        """All malformed facts are rejected by the direct validator."""
+        episode = copy(_A)
+        vars(episode).update(kwargs)
         with pytest.raises(InvalidInputError) as raised:
-            SicknessEpisode(**values)  # type: ignore[arg-type]
-        assert raised.value.field == field
+            validate_episode(episode)
+        assert (raised.value.code, raised.value.field, raised.value.feature) == (
+            "invalid_input",
+            field,
+            "sickness",
+        )
+
+    def test_inclusive_dates_and_numeric_boundaries(self) -> None:
+        """Facts on each endpoint and stated zero amounts remain valid."""
+        validate_episode(
+            SicknessEpisode(
+                "long",
+                _FIRST,
+                _LAST,
+                relapse_of="earlier",
+                certified_until=_LAST,
+                same_episode_certified_on=_FIRST,
+                hospital_stays=((_FIRST, _MIDDLE), (_LAST, _LAST)),
+                convalescence=((date(2026, 2, 6), _LAST),),
+                checked_until=_FIRST,
+                missed_check_on=_LAST,
+                excluded_comporto_days=(_FIRST, _LAST),
+                daily_contributions=1000,
+                prior_worked_days=366,
+                contractual_daily_wage_by_year={2026: Decimal(0)},
+                unjustified_absence_hours_before=Decimal(0),
+                wage_guarantee_net=Decimal(0),
+                inps_base=InpsSicknessBase(Decimal(1200), Decimal(0)),
+                inps_recognized=False,
+                short_absence_exempt=False,
+                during_notice=False,
+                in_wage_guarantee=False,
+                serious_illness=False,
+                service_cause=False,
+                intensive_support_disability_illness=False,
+                periodic_check=False,
+                has_dependants=False,
+            )
+        )
+        validate_episode(
+            SicknessEpisode(
+                "visit",
+                _LAST,
+                _LAST,
+                medical_visit_hours=Decimal(".5"),
+                daily_contributions=0,
+                prior_worked_days=0,
+            )
+        )
 
     def test_days_and_event_date(self) -> None:
         """2 to 11 February is ten days; the event date is the first."""

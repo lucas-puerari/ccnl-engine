@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 from pydantic import ValidationError
@@ -12,11 +14,30 @@ from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.holiday_bonus.models import HolidayBonus
 from italian_payroll_engine.compensation.holiday_bonus.rules import bonus_base, schedule
+from italian_payroll_engine.compensation.holiday_bonus.services import (
+    HolidayBonusSettlement,
+    bonus_needs_roles,
+    holiday_bonus,
+    pays_month,
+)
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.event.total.handlers import _EventTotals
+from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
+from italian_payroll_engine.ledger.models import AccountKind
+from italian_payroll_engine.period.context.request.services import build_context
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
+from italian_payroll_engine.period.services import bundled_policies
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
+from italian_payroll_engine.run.models import PayrollRun, RunKind
+from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 _PROVENANCE = RuleProvenance(status=ProvenanceStatus.MISSING, note="test")
 
@@ -134,3 +155,225 @@ def test_the_window_of_a_bonus() -> None:
     assert (july.accrual_window_start_month, july.payment_month) == (7, 6)
     december = schedule(_clause(payment_month=12, calendar_year=True))
     assert (december.accrual_window_start_month, december.payment_month) == (1, 12)
+
+
+def _context(
+    month: int,
+    period: EmploymentPeriod | None,
+    clause: HolidayBonus | None,
+    kind: RunKind = RunKind.REGULAR,
+    *,
+    closed: bool = False,
+    plan: PlanAccrualDays | None = None,
+) -> RunContext:
+    """Set up a 1000.50 monthly base and the chosen accrual period.
+
+    Returns:
+        The run context with a controlled bonus clause.
+    """
+    request = _req(month, category=WorkerCategory.IMPIEGATO, level="C3")
+    ctx = build_context(request, BundledKnowledgeRepository(), bundled_policies())
+    state = ctx.request.opening_state
+    if closed:
+        regular = PayrollRun.regular(2026, month).identifier
+        state = replace(
+            state, accrual=replace(state.accrual, competence_runs=(regular,))
+        )
+    request = replace(
+        ctx.request,
+        employment_period=period,
+        opening_state=state,
+        plan_accrual_days=plan,
+    )
+    ccnl = ctx.contract.ccnl
+    params = ccnl.parameters.model_copy(update={"holiday_bonus": clause})
+    ccnl = ccnl.model_copy(update={"parameters": params, "ruleset": None})
+    return replace(
+        ctx,
+        request=request,
+        contract=replace(ctx.contract, ccnl=ccnl),
+        payment=replace(ctx.payment, run_id=replace(ctx.payment.run_id, kind=kind)),
+        regular_chain=MonthlyPayChain(Decimal("1000.50"), Decimal(5), ()),
+    )
+
+
+@pytest.mark.parametrize(
+    ("kind", "closed", "expected"),
+    [
+        (RunKind.REGULAR, True, True),
+        (RunKind.TERMINATION, False, True),
+        (RunKind.TERMINATION, True, False),
+        (RunKind.THIRTEENTH, False, False),
+    ],
+)
+def test_which_run_pays_the_month(
+    kind: RunKind, *, closed: bool, expected: bool
+) -> None:
+    """The termination run pays only if regular payroll has not closed it."""
+    assert pays_month(_context(7, None, None, kind, closed=closed)) is expected
+
+
+@pytest.mark.parametrize(
+    ("period", "month", "expected"),
+    [
+        (EmploymentPeriod(_CUTOFF), 7, True),
+        (EmploymentPeriod(_CUTOFF), 6, False),
+        (EmploymentPeriod(date(2009, 1, 1)), 7, False),
+    ],
+)
+def test_roles_are_material_when_the_bonus_is_due(
+    period: EmploymentPeriod, month: int, *, expected: bool
+) -> None:
+    """An otherwise eligible employee needs the role in the payment month."""
+    clause = _clause(in_service_on=_CUTOFF, categories=(_OPERAIO,), role="was_operaio")
+    assert bonus_needs_roles(_context(month, period, clause), clause) is expected
+
+
+@pytest.mark.parametrize(
+    ("month", "period", "kind", "clause", "plan", "months", "amount", "status"),
+    [
+        (
+            7,
+            EmploymentPeriod(date(2026, 6, 1)),
+            RunKind.REGULAR,
+            _clause(),
+            None,
+            1,
+            "10.01",
+            CalculationStatus.FINAL,
+        ),
+        (
+            7,
+            EmploymentPeriod(date(2026, 7, 1)),
+            RunKind.REGULAR,
+            _clause(),
+            None,
+            0,
+            "0",
+            CalculationStatus.FINAL,
+        ),
+        (
+            12,
+            EmploymentPeriod(date(2026, 12, 1), date(2026, 12, 31)),
+            RunKind.REGULAR,
+            _clause(payment_month=12, calendar_year=True),
+            None,
+            1,
+            "10.01",
+            CalculationStatus.FINAL,
+        ),
+        (
+            6,
+            EmploymentPeriod(date(2026, 6, 1), date(2026, 6, 30)),
+            RunKind.TERMINATION,
+            _clause(),
+            None,
+            1,
+            "10.01",
+            CalculationStatus.FINAL,
+        ),
+        (
+            7,
+            EmploymentPeriod(date(2026, 6, 1), date(2026, 7, 31)),
+            RunKind.TERMINATION,
+            _clause(tfr_relevant=False),
+            None,
+            2,
+            "20.01",
+            CalculationStatus.FINAL,
+        ),
+        (
+            7,
+            EmploymentPeriod(date(2026, 5, 1)),
+            RunKind.REGULAR,
+            _clause(),
+            PlanAccrualDays(
+                frozenset(date(2026, 5, day) for day in range(1, 32)),
+                frozenset(date(2026, 6, day) for day in range(1, 31)),
+            ),
+            1,
+            "10.01",
+            CalculationStatus.PROVISIONAL,
+        ),
+        (7, None, RunKind.REGULAR, None, None, 0, "0", CalculationStatus.FINAL),
+        (
+            7,
+            None,
+            RunKind.REGULAR,
+            _clause(categories=(_OPERAIO,)),
+            None,
+            0,
+            "0",
+            CalculationStatus.FINAL,
+        ),
+    ],
+)
+def test_direct_bonus_posting(
+    month: int,
+    period: EmploymentPeriod | None,
+    kind: RunKind,
+    clause: HolidayBonus | None,
+    plan: PlanAccrualDays | None,
+    months: int,
+    amount: str,
+    status: CalculationStatus,
+) -> None:
+    """12% of 1000.50 is 120.06; one twelfth is 10.005 before rounding."""
+    ctx = _context(month, period, clause, kind, plan=plan)
+    result = holiday_bonus(ctx)
+    if months == 0:
+        assert result == HolidayBonusSettlement()
+        return
+    assert clause is not None
+    assert result.amount == Decimal(amount)
+    assert result.taxed == (True, clause.tfr_relevant, True)
+    (item,) = result.items
+    (entry,) = result.entries
+    (decision,) = result.decisions
+    assert item.item_id == f"holiday_bonus_{ctx.run_id}"
+    assert item.quantity == months
+    assert item.amount == Decimal(amount)
+    assert (entry.account, entry.pay_item_id, entry.amount) == (
+        AccountKind.CASH_EARNINGS,
+        item.item_id,
+        Decimal(amount),
+    )
+    assert (decision.capability, decision.reason_code, decision.status) == (
+        "base_salary",
+        "holiday_bonus_paid",
+        status,
+    )
+    assert (decision.rule, decision.rule_version) == (
+        "ccnl/metalmeccanico-federmeccanica:parameters.holiday_bonus",
+        "2026",
+    )
+    assert dict(decision.inputs) == {
+        "months": str(months),
+        "monthly": Decimal("1000.50"),
+        "rate": "0.12",
+    }
+    assert decision.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("flags", "bases"),
+    [((True, False, True), (17, 20, 37)), ((False, True, False), (10, 27, 30))],
+)
+def test_bonus_is_added_only_to_covered_bases(
+    flags: tuple[bool, bool, bool], bases: tuple[int, int, int]
+) -> None:
+    """A 7 bonus follows its three independent treatment flags."""
+    totals = _EventTotals(Decimal(10), Decimal(20), Decimal(30), *(Decimal(0),) * 4)
+    ctx = _context(7, None, _clause())
+    (decision,) = holiday_bonus(ctx).decisions
+    totals = replace(totals, decisions=(decision,))
+    settlement = HolidayBonusSettlement(
+        amount=Decimal(7),
+        taxed=flags,
+        decisions=(replace(decision, amount=Decimal(7)),),
+    )
+    added = settlement.added_to(totals)
+    assert (added.inps_base, added.tfr_base, added.irpef_base) == tuple(
+        map(Decimal, bases)
+    )
+    assert added.decisions == (*totals.decisions, *settlement.decisions)

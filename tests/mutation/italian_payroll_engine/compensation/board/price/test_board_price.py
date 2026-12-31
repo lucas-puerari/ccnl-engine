@@ -9,7 +9,7 @@ fini contrattuali ed assicurativi": it changes no taxable base.
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
@@ -22,6 +22,7 @@ from italian_payroll_engine.compensation.board.price.handlers import (
     BOARD_PRICE,
     _ccnl_price,
 )
+from italian_payroll_engine.compensation.board.price.inputs import BoardTakenEvent
 from italian_payroll_engine.compensation.board.price.services import (
     board_due,
     withhold_board,
@@ -33,7 +34,6 @@ from italian_payroll_engine.decision.models import (
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.events import BoardTakenEvent
 from italian_payroll_engine.inputs import EmploymentPeriod
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -164,8 +164,27 @@ def test_a_price_before_the_series_is_missing() -> None:
 @pytest.mark.parametrize(
     ("kwargs", "field"),
     [
+        (
+            {"event_date": datetime(2026, 4, 1, tzinfo=UTC), "meals": 1},
+            "BoardTakenEvent.event_date",
+        ),
         ({}, "BoardTakenEvent"),
         ({"meals": -1}, "BoardTakenEvent.meals"),
+        ({"breakfasts": True}, "BoardTakenEvent.breakfasts"),
+        ({"overnights": -1}, "BoardTakenEvent.overnights"),
+        ({"live_in": "half_board"}, "BoardTakenEvent.live_in"),
+        ({"live_in": "lodging", "meals": 2}, "BoardTakenEvent.live_in"),
+        (
+            {"live_in": "lodging", "live_in_charged": 1},
+            "BoardTakenEvent.live_in_charged",
+        ),
+        (
+            {"live_in": "lodging", "live_in_value": Decimal(0)},
+            "BoardTakenEvent.live_in_value",
+        ),
+        ({"meals": 1, "live_in_charged": True}, "BoardTakenEvent.live_in_charged"),
+        ({"meals": 1, "live_in_charged": False}, "BoardTakenEvent.live_in_charged"),
+        ({"meals": 1, "live_in_value": Decimal(5)}, "BoardTakenEvent.live_in_value"),
         ({"lodging_months": -1}, "BoardTakenEvent.lodging_months"),
         (
             {"lodging_months": 1, "lodging_month_price": Decimal(0)},
@@ -185,10 +204,61 @@ def test_a_price_before_the_series_is_missing() -> None:
 def test_the_event_rejects_an_empty_or_wrong_count(
     kwargs: dict[str, object], field: str
 ) -> None:
-    """No board at all, a negative count or a price not above zero."""
+    """Reject wrong counts, dates, prices and incompatible live-in fields."""
+    values: dict[str, object] = {"event_date": _DAY, **kwargs}
     with pytest.raises(InvalidInputError) as error:
-        BoardTakenEvent(_DAY, **kwargs)  # type: ignore[arg-type]
-    assert error.value.field == field
+        BoardTakenEvent(**values)  # type: ignore[arg-type]
+    assert (error.value.code, error.value.field, error.value.feature) == (
+        "invalid_input",
+        field,
+        "board_price",
+    )
+
+
+@pytest.mark.parametrize(
+    ("event", "expected"),
+    [
+        (
+            BoardTakenEvent(
+                _DAY,
+                meals=2,
+                breakfasts=3,
+                overnights=5,
+                lodging_months=7,
+                meal_price=Decimal("1.10"),
+                breakfast_price=Decimal("1.20"),
+                overnight_price=Decimal("3.40"),
+                lodging_month_price=Decimal(23),
+            ),
+            (
+                ("meal", 2, Decimal("1.10")),
+                ("breakfast", 3, Decimal("1.20")),
+                ("overnight", 5, Decimal("3.40")),
+                ("lodging_month", 7, Decimal(23)),
+            ),
+        ),
+        (
+            BoardTakenEvent(_DAY, overnights=1, meal_price=Decimal(2)),
+            (("overnight", 1, None),),
+        ),
+        (
+            BoardTakenEvent(
+                _DAY,
+                live_in="lodging",
+                live_in_charged=False,
+                live_in_value=Decimal(50),
+            ),
+            (),
+        ),
+        (BoardTakenEvent(_DAY, live_in="one_meal"), ()),
+    ],
+)
+def test_only_counted_board_reaches_the_unit_price_handler(
+    event: BoardTakenEvent,
+    expected: tuple[tuple[str, int, Decimal | None], ...],
+) -> None:
+    """Use each count and its own explicit or deferred price, in order."""
+    assert event.taken() == expected
 
 
 def _decision(
