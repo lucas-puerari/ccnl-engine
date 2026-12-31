@@ -34,7 +34,11 @@ _HIRE = date(2025, 1, 1)
 
 
 def _november(
-    episode: SicknessEpisode, hire: date = _HIRE, **worker: object
+    episode: SicknessEpisode,
+    hire: date = _HIRE,
+    *,
+    contract_type: Apprentice | None = None,
+    opening: PeriodState | None = None,
 ) -> PeriodResult:
     return commercio_run(
         episode,
@@ -43,7 +47,8 @@ def _november(
         month=11,
         category=WorkerCategory.IMPIEGATO,
         employment_period=EmploymentPeriod(hire),
-        **worker,
+        contract_type=contract_type or Permanent(),
+        opening=opening,
     )
 
 
