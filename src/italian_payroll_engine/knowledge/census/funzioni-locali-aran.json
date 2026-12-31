@@ -221,11 +221,13 @@
         "section": "Art. 56(2)"
       },
       "discriminant": "2024_levels",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods/1 — 2024 monthly levels 1637.12/1704.38/1915.55/2078.47 (ascending area); level/date payroll test missing",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/levels_2024; 2024 monthly levels 1637.12/1704.38/1915.55/2078.47 (ascending area); level/date payroll test missing. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 56(2), PDF p. 80, Table B col. 1 p. 85: select the four monthly values by area from 1 January 2024.",
+      "calculation": "levels.base_salary.value_at",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_2024_classification_monthly_tables"
+      ],
+      "remediation": "Divide the 2024 annual table by twelve; exercise the tax-free wage lookup because historical public tax tables are unavailable."
     },
     {
       "id": "base_salary_2025_2027_tranches",
@@ -236,11 +238,13 @@
         "section": "Art. 35(2)"
       },
       "discriminant": "2025_2027_tranches",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
-      "calculation": "Bundle: four area monthly salary periods from 2025-01-01, 2026-01-01, 2027-01-01, each Tabella B / 12 rounded cents; no exact collected payroll node.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "rule": "2025-2027 Art. 35(2), PDF p. 48, Table B p. 55: the January table replaces the previous tabellare each year.",
+      "calculation": "levels.base_salary.value_at",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_three_annual_salary_tranches"
+      ],
+      "remediation": "Read each of the three January columns as a replacement table and check all four areas without stacking increases."
     },
     {
       "id": "base_salary_clinical_clothing_time",
@@ -266,11 +270,13 @@
         "section": "Tabella B col. 2"
       },
       "discriminant": "conglobamento",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/conglobamento identified (checked Tabella B col. 2).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model base_salary/conglobamento from Tabella B col. 2 (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "2022-2024 Art. 60, PDF p. 83, Tables B-C p. 85: the January 2026 tabellare absorbs the two designated allowance shares; later Table B already includes them.",
+      "calculation": "base_salary",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_compartment_incorporation_moves_pay_from_allowance_to_salary"
+      ],
+      "remediation": "Include the two absorbed amounts in tabellare once and retain only the residual compartment allowance on the payslip."
     },
     {
       "id": "base_salary_hourly_daily_divisors",
@@ -299,11 +305,13 @@
         "section": "Art. 55(10)"
       },
       "discriminant": "part_time",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/base_salary/periods — Level base salary read and scaled by part-time fraction in src/italian_payroll_engine/compensation/proration/services.py; contract-specific part-time salary test missing",
-      "calculation": "",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect an exact funzioni-locali-aran pytest node for base_salary/part_time; Level base salary read and scaled by part-time fraction in src/italian_payroll_engine/compensation/proration/services.py; contract-specific part-time salary test missing. Verify the complete text conditions, not just the stored rate."
+      "rule": "2022-2024 Art. 55(10), PDF p. 79: fixed and periodic pay is reduced by the contractual part-time share.",
+      "calculation": "compensation.proration",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_fixed_pay_is_proportional_to_part_time"
+      ],
+      "remediation": "Scale both tabellare and the fixed compartment allowance by the worker's contracted hours over the full-time reference."
     },
     {
       "id": "base_salary_part_time_minimum_30pct",
@@ -311,14 +319,14 @@
       "variant": "part_time_minimum_30pct",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 55(1)"
+        "section": "2022-2024 Art. 54(1), PDF p. 76"
       },
       "discriminant": "part_time_minimum_30pct",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for base_salary/part_time_minimum_30pct identified (checked Art. 55(1)).",
+      "rule": "«La prestazione lavorativa in tempo parziale non può essere inferiore al 30% di quella a tempo pieno.» This sets the minimum agreed schedule, not a wage floor payable on a shorter schedule.",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model base_salary/part_time_minimum_30pct from Art. 55(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Check the 30% minimum when agreeing the work schedule; the clause itself does not post an amount to payroll."
     },
     {
       "id": "base_salary_promoted_area",
@@ -932,11 +940,14 @@
         "section": "Tabella C col. 4"
       },
       "discriminant": "compartment",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
-      "calculation": "Bundle: INDENNITA_COMPARTO from 2026-01-01 = 36.33, 32.06, 27.52, 22.68; no exact collected node.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "rule": "2022-2024 Table C col. 4, PDF p. 85: four area-specific residual amounts on twelve months from January 2026.",
+      "calculation": "levels.fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_residual_compartment_allowance_and_july_2027_increase",
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_compartment_incorporation_moves_pay_from_allowance_to_salary"
+      ],
+      "remediation": "Pay the January 2026 residual each regular month and keep it outside the thirteenth calculation."
     },
     {
       "id": "fixed_allowance_compartment_2027",
@@ -947,11 +958,13 @@
         "section": "Art. 36-bis(1)"
       },
       "discriminant": "compartment_2027",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/levels/*/fixed_allowances/INDENNITA_COMPARTO/monthly/periods — Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
-      "calculation": "Bundle: INDENNITA_COMPARTO from 2027-07-01 = 51.94, 45.83, 39.34, 32.42 by descending area; no exact collected node.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Confirm bundle computation of the whole cited variant and collect an exact variant-specific pytest node."
+      "rule": "2025-2027 Art. 36-bis(1-3), PDF p. 49, Table C p. 56: the general rate rises in July 2027. Declare the required decree for employers covered by Art. 43.",
+      "calculation": "levels.fixed_allowances",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_local_authorities_salary_text.py::test_residual_compartment_allowance_and_july_2027_increase"
+      ],
+      "remediation": "Cut over the four residual rates on 1 July 2027 and check the funding prerequisite separately for employers under Art. 43."
     },
     {
       "id": "maternity_full_pay",
