@@ -296,11 +296,13 @@
         "section": "Art. 21"
       },
       "discriminant": "first_level_internal_training",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#dual_apprenticeship",
       "calculation": "apprentice_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_salary/first_level_internal_training, including the eligibility and applicable rates in Art. 21; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_training_includes_all_of_tem_and_iar"
+      ],
+      "remediation": "Include level 3A contingenza and E.D.R. in the 20% employer-training rate; exclude school hours."
     },
     {
       "id": "apprentice_salary_first_level_work_years",
@@ -311,11 +313,22 @@
         "section": "Art. 21"
       },
       "discriminant": "first_level_work_years",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#dual_apprenticeship",
       "calculation": "apprentice_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_salary/first_level_work_years, including the eligibility and applicable rates in Art. 21; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[qualifica-2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[qualifica-3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[diploma-2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[diploma-3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[diploma-4]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[diploma-5]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[post-qualification]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[integrative-1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[integrative-2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[ifts]"
+      ],
+      "remediation": "Apply the school-year work rate to all level 3A T.E.M. components plus I.A.R. for each listed course."
     },
     {
       "id": "apprentice_salary_higher_training_and_levels",
@@ -326,11 +339,15 @@
         "section": "Art. 21"
       },
       "discriminant": "higher_training_and_levels",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#dual_apprenticeship",
       "calculation": "apprentice_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_salary/higher_training_and_levels, including the eligibility and applicable rates in Art. 21; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_higher_training_uses_the_underclassified_tem[short]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_higher_training_uses_the_underclassified_tem[long-first-half]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_higher_training_uses_the_underclassified_tem[long-second-half]"
+      ],
+      "remediation": "Use the under-classified grade for the 20% training base, including contingenza and E.D.R., in both long-programme halves and the short track."
     },
     {
       "id": "apprentice_salary_professionalizing_periods",
@@ -341,11 +358,18 @@
         "section": "Art. 21"
       },
       "discriminant": "professionalizing_periods",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#apprenticeship",
       "calculation": "apprentice_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_salary/professionalizing_periods, including the eligibility and applicable rates in Art. 21; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-5]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-4]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-3a]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-1]"
+      ],
+      "remediation": "Check each level transition against the Art. 21 duration table, including grade 5 moving directly to destination after six months."
     },
     {
       "id": "base_salary_absent_hours_divisor_173",
