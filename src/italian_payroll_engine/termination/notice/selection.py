@@ -28,6 +28,7 @@ from italian_payroll_engine.termination.notice.protection.rules import (
     probation_period,
     probation_role_unknown,
 )
+from italian_payroll_engine.termination.notice.service.qualification import former_share
 from italian_payroll_engine.termination.notice.service.rules import service_band
 from italian_payroll_engine.termination.notice.training.rules import by_role
 from italian_payroll_engine.termination.notice.workdays import period_of
@@ -126,6 +127,15 @@ def _unstated(
                 "the notice band depends on the service of the worker, which "
                 "Employment.seniority does not state: the indemnity is not computed"
             ),
+            "seniority",
+        ),
+        (
+            terms.seniority is not None
+            and terms.seniority.operaio_months is None
+            and former_share(rules, terms) is not None,
+            "notice_former_service_unknown",
+            "the notice credits part of the former operaio service; state "
+            "SeniorityFact.operaio_months, or zero for none",
             "seniority",
         ),
         (
