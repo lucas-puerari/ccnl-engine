@@ -30,7 +30,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | 531.762 | dicembre&nbsp;2024 | 151 su 151 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | 513.858 | novembre&nbsp;2024 | 203 su 203 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanici Piccola Industria (Unionmeccanica-Confapi)](metalmeccanico-confapi.md) | 383.068 | giugno&nbsp;2026 | 185 su 185 | 🤖&nbsp;AI |
-| [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | 382.820 | febbraio&nbsp;2026 | 12 su 169 | 📝&nbsp;Bozza |
+| [CCNL Comparto Funzioni Locali 2022-2024 — ARAN](funzioni-locali-aran.md) | 382.820 | febbraio&nbsp;2026 | 61 su 169 | 📝&nbsp;Bozza |
 | [CCNL Cooperative Sociali (Confcooperative/Legacoop/AGCI)](cooperative-sociali.md) | 370.134 | gennaio&nbsp;2024 | 117 su 117 | 🤖&nbsp;AI |
 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (ANIP-Confindustria)](multiservizi-anip.md) | 368.373 | giugno&nbsp;2021 | 78 su 81 | 📝&nbsp;Bozza |
 | [CCNL Servizi di Pulizia e Servizi Integrati/Multiservizi (Legacoop, Confcooperative, AGCI, Unionservizi Confapi)](multiservizi-cooperative-confapi.md) | 368.373 | giugno&nbsp;2025 | 78 su 78 | 🤖&nbsp;AI |
