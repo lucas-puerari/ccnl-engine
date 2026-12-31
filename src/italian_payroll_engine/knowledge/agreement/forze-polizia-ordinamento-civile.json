@@ -7038,7 +7038,7 @@
     "effective_from": "2022-01-01",
     "effective_until": null,
     "source": "https://www.normattiva.it/atto/caricaDettaglioAtto?atto.dataPubblicazioneGazzetta=2025-04-18&atto.codiceRedazionale=25G00046&atto.articolo.numero=0&atto.articolo.sottoArticolo=1&atto.articolo.sottoArticolo1=0&qId=1ede7c71-4666-4c74-b496-2391fce88e7f",
-    "source_hash": "7a3ee6209f09f4a727570e4952f9291e0642c9f44e0a78ac6b196177036f1a99",
+    "source_hash": "1af8612d50d9c7343b3cfe973e36b472f2c171414b95b93f7daaa08ee3c9637a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
@@ -16206,9 +16206,16 @@
           "section": "Art. 4 (pena pecuniaria)",
           "quote": "La pena pecuniaria consiste nella riduzione in misura non superiore a cinque trentesimi di una mensilità dello stipendio e degli altri assegni a carattere fisso e continuativo."
         },
-        "transformation": "The decrees that receive the agreements of the police (D.P.R. 39/2018, 57/2022 and 53/2025) do not say what a day without pay takes off. The day takes 1/30, the part of a monthly pay in which art. 4 counts a reduction of it, over the pay and the fixed allowances; art. 364 R.D. 827/1924, for the fixed payments of the State: \"Nel computo delle rate i mesi si calcolano tutti di trenta giorni\". Neither names an absence, so the value is a reading. The file had 1/26 without a source.",
-        "note": "Open point: an ordinary absence stays refused without a rate, since no text prices a day of absence. Art. 364 R.D. 827/1924 counts every month of the State's fixed payments as thirty days, but it is about closing a payment, not about an absence. With the 1/26 the file had, a hire on 16 March 2026 is 848.85 net and an exit on 13 March 938.09; with 1/30 they are 797.62 and 951.83."
-      }
+        "transformation": "The decrees that receive the agreements of the police (D.P.R. 39/2018, 57/2022 and 53/2025) do not say what a day without pay takes off. The day takes 1/30, the part of a monthly pay in which art. 4 counts a reduction of it, over the pay and the fixed allowances; art. 364 R.D. 827/1924, for the fixed payments of the State: \"Nel computo delle rate i mesi si calcolano tutti di trenta giorni\". Neither names an absence, so the value is a reading. The file had 1/26 without a source. Declared reading by analogy. A weekend day is charged only when the stated absence covers it.",
+        "note": "Without a caller rate, an ordinary whole-day absence now deducts 1/30 of monthly pay per stated day, with a non-blocking notice. Art. 364 R.D. 827/1924 counts every month of the State's fixed payments as thirty days, but it is about closing a payment, not about an absence. With the 1/26 the file had, a hire on 16 March 2026 is 848.85 net and an exit on 13 March 938.09; with 1/30 they are 797.62 and 951.83.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T08:57:23+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "declared_reading": true
     },
     "leave_rules": {
       "default_annual_days": "30",

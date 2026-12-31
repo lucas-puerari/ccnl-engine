@@ -341,6 +341,24 @@
       "remediation": "Add the specific Art. 8 rule and amounts/conditions to the bundle, connect an engine reader, and collect a CCNL-specific pytest case."
     },
     {
+      "id": "ordinary_unpaid_day_declared_quota",
+      "institute": "absence",
+      "variant": "whole_unpaid_day",
+      "source": {
+        "document_id": "dpr-737-1981",
+        "section": "D.P.R. 737/1981, Art. 4 (per analogia)"
+      },
+      "discriminant": "AbsenceEvent.working_days without a caller rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/forze-polizia-ordinamento-civile.json#work_rules.absence_rules",
+      "calculation": "absence",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[friday-forze-polizia-ordinamento-civile]",
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[through_monday-forze-polizia-ordinamento-civile]"
+      ],
+      "remediation": "No ordinary unpaid-day quota is stated. The engine deducts 1/30 of monthly cash pay per stated day with a non-blocking notice. A caller rate wins. Independently review the analogy and confirm the scope of the reading."
+    },
+    {
       "id": "organ_donor_leave_general",
       "institute": "organ_donor_leave",
       "variant": "general",
