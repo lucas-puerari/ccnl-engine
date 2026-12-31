@@ -42,6 +42,26 @@ def test_injury() -> None:
     assert decision.inputs["integration"] == Decimal("24.86")
 
 
+def test_inail_advance_if_declared() -> None:
+    """Art. 53 C p. 124: shift EUR 57.73 INAIL into payroll when eligible.
+
+    Employer costs remain EUR 265.92 + EUR 24.86 = EUR 290.78.
+    """
+    result = commercio_run(
+        WorkInjuryEvent(_FIRST, date(2026, 7, 10)),
+        ccnl_id=_AGREEMENT,
+        level_code="D3",
+        month=7,
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"operai_inail_advance_confirmed"}),
+        employment_period=_EMPLOYMENT,
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    assert decision.inputs["indemnity_advanced"] == "yes"
+    assert decision.inputs["integration"] == Decimal("24.86")
+    assert decision.amount == Decimal("348.51")
+
+
 def test_clerical_injury() -> None:
     """Art. 53 C p. 125: level D 2,091.25 / 26 minus 52.38 INAIL.
 

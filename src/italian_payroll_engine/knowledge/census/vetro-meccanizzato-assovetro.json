@@ -1442,6 +1442,23 @@
       "remediation": "Add the Art. 16 working_hours/continuous_shift clause-specific value and conditions to the bundle, implement a consuming engine path, and collect a CCNL-specific calculation test."
     },
     {
+      "id": "workplace_injury_conditional_inail_advance",
+      "institute": "workplace_injury",
+      "variant": "conditional_inail_advance",
+      "source": {
+        "document_id": "cnel-b132-135749",
+        "section": "Art. 53 C"
+      },
+      "discriminant": "conditional_inail_advance",
+      "calculation": "workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.injury_rules_by_role.operai_inail_advance_confirmed",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_inail_advance_if_declared"
+      ],
+      "remediation": "Confirm the role is declared only when the worker is in group 3, the advance is contribution-exempt and the insurer guarantees prompt reimbursement. At EUR 60 direct INAIL the advance shifts EUR 60 cash timing but adds zero employer cost. Accept and reconcile the final award and handle recovery of an unpaid advance separately."
+    },
+    {
       "id": "workplace_injury_impiegati_speciali",
       "institute": "workplace_injury",
       "variant": "impiegati_speciali",
@@ -1473,7 +1490,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_injury"
       ],
-      "remediation": "Add conditional advance eligibility and final award reconciliation. At EUR 60 INAIL the change is EUR 60 in cash timing, not employer cost. Exact six-year anniversary differs by up to one month of top-up."
+      "remediation": "Reconcile the final insurer award and add exact seniority dating. The six-year anniversary can differ by up to one month of top-up; the employer cost and advance remain separate."
     },
     {
       "id": "workplace_injury_relapse",

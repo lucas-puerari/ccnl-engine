@@ -1082,6 +1082,17 @@
       "requirement_ids": [
         "sickness_hospital_comporto"
       ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "conditional_inail_advance",
+      "clause": "Art. 53 C",
+      "text": 1,
+      "page": 124,
+      "quote": "sollecito rimborso",
+      "requirement_ids": [
+        "workplace_injury_conditional_inail_advance"
+      ]
     }
   ],
   "exclusions": [
