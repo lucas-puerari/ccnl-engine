@@ -218,7 +218,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autoferrotranvieri-internavigatori",
       "ruleset_version": "2026.2",
-      "source_hash": "bfa4e49ae1b18387cea3ec765c818a9fbe6879ccb7002c593afd4c54f3162ead",
+      "source_hash": "9c65a44bcd8caba82af584cc3f73f95f338e7ead7646fdd97a2877a04c0d5dcc",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/autoferrotranvieri-internavigatori.json.gz"
@@ -1258,7 +1258,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/lapidei-industria",
       "ruleset_version": "2026.2",
-      "source_hash": "2fb34ed107645fa896df2cbc78bea7b1ea307b89326e571e48985f74392b0be6",
+      "source_hash": "b406ff2b1820e4807094b5fae997b90609a6d00bc8bfff9f6491d191377719d9",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/lapidei-industria.json.gz"
