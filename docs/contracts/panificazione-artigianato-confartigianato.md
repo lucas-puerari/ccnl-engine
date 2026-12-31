@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | da leggere |
+| **Clausole con risposta** | 6 su 9 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -119,7 +119,25 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 ## Cosa prevede il contratto
 
-Il testo non è ancora stato letto clausola per clausola.
+Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Inquadramento e apprendistato: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Apprendistato | Art. 58 | calcolata |
+
+??? note "Malattia e infortunio: 7 clausole, 5 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Infortunio sul lavoro | Art. 46 | calcolata |
+    | Infortunio sul lavoro | Art. 46 | non ancora calcolata |
+    | Malattia (4 clausole) | Art. 46 | calcolata |
+    | Malattia | Art. 46 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Trattenuta per assenza | Art. 31 | non ancora calcolata |
 
 ## Per saperne di più
 

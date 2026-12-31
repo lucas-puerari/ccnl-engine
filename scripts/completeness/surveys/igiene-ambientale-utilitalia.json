@@ -5749,6 +5749,17 @@
     },
     {
       "id": "workplace_injury",
+      "variant": "delegated_advance",
+      "clause": "Art. 44 comma 4",
+      "text": 2,
+      "page": 122,
+      "quote": "versare all’azienda l’assegno relativo all’indennità",
+      "requirement_ids": [
+        "workplace_injury_delegated_advance"
+      ]
+    },
+    {
+      "id": "workplace_injury",
       "variant": "fixed_term",
       "clause": "Art. 11",
       "text": 0,
@@ -5784,8 +5795,8 @@
       "id": "workplace_injury",
       "variant": "full_net_salary",
       "clause": "Art. 44",
-      "text": 0,
-      "page": 123,
+      "text": 2,
+      "page": 122,
       "quote": "Per tutta la durata del periodo di conservazione del posto",
       "requirement_ids": [
         "workplace_injury_full_net_salary"

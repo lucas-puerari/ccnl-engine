@@ -146,6 +146,7 @@ def test_injury_pays_the_carenza_and_tops_inail_up() -> None:
         Decimal("297.38"),
         Decimal("56.63"),
     )
+    assert found["indemnity_advanced"] == "no"
     amounts = {k: Decimal(str(v)) for k, v in found.items() if isinstance(v, Decimal)}
     paid = amounts["carenza"] + amounts["indemnity"] + amounts["integration"]
     assert abs(paid - amounts["deduction"]) <= Decimal("0.02")

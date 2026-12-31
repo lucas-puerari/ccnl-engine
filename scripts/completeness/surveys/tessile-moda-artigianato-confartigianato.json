@@ -1,0 +1,155 @@
+{
+  "ccnl_id": "tessile-moda-artigianato-confartigianato",
+  "texts": [
+    {
+      "url": "https://www.confartigianatovicenza.it/wp-content/uploads/2026/01/01_CCNL-Area-Moda-Chimica-16.07.2024_stesura-definitiva.pdf",
+      "sha256": "a42631366ff40865c48517ad61ee7b93002a1a938945946741cff3161d30f310",
+      "version": "CCNL Area Tessile-Moda Chimica-Ceramica artigianato, signed definitive text",
+      "signed_on": "2024-07-16"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "clause": "Art. 68, point 7 - Retribuzione",
+      "page": 94,
+      "quote": "La stessa regola si applica al lavoratore ex apprendista",
+      "requirement_ids": [
+        "apprenticeship_confirmed_net_cap"
+      ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "daily_quota",
+      "clause": "Art. 37 - Determinazione della retribuzione oraria",
+      "page": 74,
+      "quote": "La retribuzione è oraria e si ottiene dividendo la retribuzione mensile per 173.",
+      "requirement_ids": [
+        "absence_deduction_daily_quota"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "textile_operai_retroactive_full_pay",
+      "clause": "Art. 109",
+      "page": 127,
+      "quote": "qualora la malattia superi i 21 giorni di calendario",
+      "requirement_ids": [
+        "sickness_textile_operai_retroactive_full_pay"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "textile_operai_waiting_days",
+      "clause": "Art. 109",
+      "page": 127,
+      "quote": "per malattia di durata inferiore a 8 giorni di calendario",
+      "requirement_ids": [
+        "sickness_textile_operai_waiting_days"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "textile_operai_gross_band",
+      "clause": "Art. 109",
+      "page": 127,
+      "quote": "l'80% della retribuzione normale di fatto",
+      "requirement_ids": [
+        "sickness_textile_operai_gross_band"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "textile_operai_net_topup",
+      "clause": "Art. 110",
+      "page": 127,
+      "quote": "100% della retribuzione normale di fatto netta",
+      "requirement_ids": [
+        "workplace_injury_textile_operai_net_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "textile_mutual_fund",
+      "clause": "Art. 110",
+      "page": 127,
+      "quote": "si potrà provvedere anche tramite i fondi mutualistici",
+      "requirement_ids": [
+        "workplace_injury_textile_mutual_fund"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "certified_disability_comporto",
+      "clause": "Art. 97",
+      "page": 116,
+      "quote": "viene elevato di ulteriori 90 giorni",
+      "requirement_ids": [
+        "sickness_certified_disability_comporto"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_illness_retention",
+      "clause": "Art. 97",
+      "page": 116,
+      "quote": "ulteriori 12 mesì in un periodo di 24 mesi",
+      "requirement_ids": [
+        "sickness_serious_illness_retention"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "clinical_retention",
+      "clause": "Art. 97",
+      "page": 116,
+      "quote": "fino alla guarigione",
+      "requirement_ids": [
+        "workplace_injury_clinical_retention"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "laundry_sector",
+      "clause": "Art. 109",
+      "page": 127,
+      "quote": "dal 9° al 180° giorno",
+      "requirement_ids": [
+        "sickness_laundry_sector"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "eyewear_operai",
+      "clause": "Art. 109",
+      "page": 127,
+      "quote": "qualora la malattia superi i 28 giorni di calendario",
+      "requirement_ids": [
+        "sickness_eyewear_operai"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "clerical_tiers",
+      "clause": "Art. 118",
+      "page": 132,
+      "quote": "retribuzione di fatto per i primi tre mesi",
+      "requirement_ids": [
+        "sickness_clerical_tiers"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "eyewear_clerical",
+      "clause": "Art. 118",
+      "page": 132,
+      "quote": "dal 1° al 180° giorno Il 100% della retribuzione",
+      "requirement_ids": [
+        "sickness_eyewear_clerical"
+      ]
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "Targeted review of the named payroll gaps; not a full survey of the agreement."
+}

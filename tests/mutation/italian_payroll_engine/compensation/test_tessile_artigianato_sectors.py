@@ -132,7 +132,8 @@ def _apprentice(track: str | None, months: int) -> Apprentice:
     [
         ("impiegati_amministrativi", 0, "1132.54"),
         ("impiegati_amministrativi", 18, "1294.34"),
-        ("impiegati_amministrativi", 36, "1617.92"),
+        # Art. 68 p. 94: after training, 1,617.92 x 0.9081 / 0.9416 = 1,560.36.
+        ("impiegati_amministrativi", 36, "1560.36"),
         (None, 18, "1213.44"),
     ],
 )

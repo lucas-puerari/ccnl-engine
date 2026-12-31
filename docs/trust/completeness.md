@@ -53,16 +53,16 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [gomma-plastica-federazione-gomma-plastica](../contracts/register/gomma-plastica-federazione-gomma-plastica.md#prove) | ai_verified | 155/155 | 0 | 0 | 3 |
 | [tessile-smi](../contracts/register/tessile-smi.md#prove) | ai_verified | 232/232 | 0 | 0 | 3 |
 | [sanita-privata-aiop-aris](../contracts/register/sanita-privata-aiop-aris.md#prove) | draft | 95/184 | 89 requisiti, 89 esame | 0 | 3 |
-| [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
+| [tessile-moda-artigianato-confartigianato](../contracts/register/tessile-moda-artigianato-confartigianato.md#prove) | draft | 6/14 | 8 requisiti, 9 esame | 0 | 3 |
 | [uneba-uneba](../contracts/register/uneba-uneba.md#prove) | ai_verified | 192/192 | 0 | 0 | 3 |
 | [forze-polizia-ordinamento-civile](../contracts/register/forze-polizia-ordinamento-civile.md#prove) | draft | 16/64 | 48 requisiti, 49 esame, 1 funzioni | 0 | 3 |
 | [dirigenza-sanitaria-area-sanita-aran](../contracts/register/dirigenza-sanitaria-area-sanita-aran.md#prove) | draft | 13/101 | 88 requisiti, 90 esame | 0 | 3 |
 | [dirigenza-sanitaria-medico-veterinaria-aran](../contracts/register/dirigenza-sanitaria-medico-veterinaria-aran.md#prove) | draft | 8/117 | 109 requisiti, 111 esame | 0 | 3 |
-| [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 21/174 | 153 requisiti, 153 esame | 0 | 3 |
+| [telecomunicazioni-asstel](../contracts/register/telecomunicazioni-asstel.md#prove) | draft | 22/174 | 152 requisiti, 152 esame | 0 | 3 |
 | [acconciatura-estetica-confartigianato](../contracts/register/acconciatura-estetica-confartigianato.md#prove) | ai_verified | 88/88 | 0 | 0 | 3 |
-| [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 11/524 | 513 requisiti, 513 esame | 0 | 3 |
-| [panificazione-artigianato-confartigianato](../contracts/register/panificazione-artigianato-confartigianato.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
-| [legno-arredamento-federlegno](../contracts/register/legno-arredamento-federlegno.md#prove) | draft | 33/267 | 234 requisiti, 293 esame | 0 | 4 |
+| [igiene-ambientale-utilitalia](../contracts/register/igiene-ambientale-utilitalia.md#prove) | draft | 16/525 | 509 requisiti, 509 esame | 0 | 3 |
+| [panificazione-artigianato-confartigianato](../contracts/register/panificazione-artigianato-confartigianato.md#prove) | draft | 6/9 | 3 requisiti, 4 esame | 0 | 3 |
+| [legno-arredamento-federlegno](../contracts/register/legno-arredamento-federlegno.md#prove) | draft | 38/268 | 230 requisiti, 290 esame | 0 | 4 |
 | [autoferrotranvieri-internavigatori](../contracts/register/autoferrotranvieri-internavigatori.md#prove) | draft | 20/167 | 147 requisiti, 148 esame, 1 funzioni | 0 | 3 |
 | [poste-italiane-k700](../contracts/register/poste-italiane-k700.md#prove) | draft | 7/156 | 149 requisiti, 149 esame | 0 | 3 |
 | [pulizia-artigianato-confartigianato](../contracts/register/pulizia-artigianato-confartigianato.md#prove) | ai_verified | 127/127 | 0 | 0 | 3 |
@@ -84,11 +84,11 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [gas-acqua-utilitalia](../contracts/register/gas-acqua-utilitalia.md#prove) | draft | 10/108 | 98 requisiti, 98 esame | 0 | 3 |
 | [vigilanza-privata-assiv](../contracts/register/vigilanza-privata-assiv.md#prove) | ai_verified | 119/119 | 0 | 0 | 3 |
 | [vigilanza-privata-assiv-sf](../contracts/register/vigilanza-privata-assiv-sf.md#prove) | draft | 24/101 | 77 requisiti, 76 esame | 0 | 3 |
-| [tessile-pmi-uniontessile](../contracts/register/tessile-pmi-uniontessile.md#prove) | draft | 18/186 | 168 requisiti, 169 esame | 0 | 3 |
+| [tessile-pmi-uniontessile](../contracts/register/tessile-pmi-uniontessile.md#prove) | draft | 23/191 | 168 requisiti, 169 esame | 0 | 3 |
 | [turismo-confesercenti](../contracts/register/turismo-confesercenti.md#prove) | draft | 32/279 | 247 requisiti, 245 esame | 0 | 3 |
 | [chimica-affini-pmi-unionchimica](../contracts/register/chimica-affini-pmi-unionchimica.md#prove) | ai_verified | 94/94 | 0 | 1 | 3 |
 | [trasporto-aereo-assaeroporti](../contracts/register/trasporto-aereo-assaeroporti.md#prove) | draft | 15/104 | 89 requisiti, 87 esame | 0 | 3 |
-| [panificazione-assipan](../contracts/register/panificazione-assipan.md#prove) | draft | 9/68 | 59 requisiti, 59 esame | 0 | 3 |
+| [panificazione-assipan](../contracts/register/panificazione-assipan.md#prove) | draft | 9/72 | 63 requisiti, 61 esame | 0 | 3 |
 | [calzaturiero-assocalzaturifici](../contracts/register/calzaturiero-assocalzaturifici.md#prove) | draft | 21/137 | 116 requisiti, 116 esame, 1 funzioni | 0 | 3 |
 | [scuole-materne-fism](../contracts/register/scuole-materne-fism.md#prove) | ai_verified | 112/112 | 0 | 0 | 3 |
 | [portieri-fabbricati-confedilizia](../contracts/register/portieri-fabbricati-confedilizia.md#prove) | ai_verified | 93/93 | 0 | 0 | 3 |

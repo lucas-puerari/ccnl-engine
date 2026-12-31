@@ -1,0 +1,105 @@
+{
+  "ccnl_id": "panificazione-artigianato-confartigianato",
+  "texts": [
+    {
+      "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+      "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e",
+      "version": "CCNL Area Alimentazione-Panificazione artigianato del 6 giugno 2024, testo firmato (UILA UIL)",
+      "signed_on": "2024-06-06"
+    }
+  ],
+  "institutes": [
+    {
+      "id": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "clause": "Art. 58",
+      "page": 68,
+      "quote": "regola si applica al lavoratore ex apprendista che continui a godere del più favorevole",
+      "requirement_ids": [
+        "apprenticeship_confirmed_net_cap"
+      ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "daily_quota",
+      "clause": "Art. 31",
+      "page": 42,
+      "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173.",
+      "requirement_ids": [
+        "absence_deduction_daily_quota"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "duration_split",
+      "clause": "Art. 46",
+      "page": 59,
+      "quote": "retribuzione a partire dal 4° giorno",
+      "requirement_ids": [
+        "sickness_duration_split"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "pay_limit",
+      "clause": "Art. 46",
+      "page": 59,
+      "quote": "giorno e fino al 180° giorno",
+      "requirement_ids": [
+        "sickness_pay_limit"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "retention",
+      "clause": "Art. 46",
+      "page": 59,
+      "quote": "un arco temporale pari a 24 mesi",
+      "requirement_ids": [
+        "sickness_retention"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "certified_disability",
+      "clause": "Art. 46",
+      "page": 60,
+      "quote": "per i lavoratori con disabilità certificata",
+      "requirement_ids": [
+        "sickness_certified_disability"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "serious_illness_unpaid_leave",
+      "clause": "Art. 46",
+      "page": 60,
+      "quote": "periodo di aspettativa non superiore a 3 mesi",
+      "requirement_ids": [
+        "sickness_serious_illness_unpaid_leave"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "net_topup",
+      "clause": "Art. 46",
+      "page": 60,
+      "quote": "complessivamente un importo pari al 100%",
+      "requirement_ids": [
+        "workplace_injury_net_topup"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "clinical_retention",
+      "clause": "Art. 46",
+      "page": 60,
+      "quote": "conservazione del posto fino a guarigione clinica",
+      "requirement_ids": [
+        "workplace_injury_clinical_retention"
+      ]
+    }
+  ],
+  "perimeter_verified": false,
+  "perimeter_reason": "Targeted review of Part I for artisan bakeries; no full perimeter survey."
+}

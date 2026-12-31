@@ -756,6 +756,46 @@
       "requirement_ids": [
         "workplace_injury_inail_advance"
       ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "daily_quota",
+      "clause": "Art. 50",
+      "page": 63,
+      "quote": "La quota oraria si ricava dividendo le retribuzioni per 173.",
+      "requirement_ids": [
+        "absence_deduction_daily_quota"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_suspends_ferie",
+      "clause": "Art. 45 ter",
+      "page": 58,
+      "quote": "ne sospendono la fruizione nel caso di ricovero ospedaliero",
+      "requirement_ids": [
+        "sickness_hospital_suspends_ferie"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "requested_unpaid_extension",
+      "clause": "Art. 46",
+      "page": 59,
+      "quote": "di durata non superiore a mesi 4 per le aziende artigiane e a mesi 6 per le aziende industriali",
+      "requirement_ids": [
+        "sickness_requested_unpaid_extension"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "occupational_disease_retention",
+      "clause": "Art. 46",
+      "page": 59,
+      "quote": "l’indennità di inabilità temporanea assoluta",
+      "requirement_ids": [
+        "workplace_injury_occupational_disease_retention"
+      ]
     }
   ],
   "exclusions": [

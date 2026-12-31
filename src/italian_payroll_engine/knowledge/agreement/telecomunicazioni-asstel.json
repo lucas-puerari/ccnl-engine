@@ -499,7 +499,28 @@
         {
           "valid_from": "2026-01-01",
           "valid_until": null,
-          "value": "173"
+          "value": "173",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-tlc-2026-coordinato-fistel",
+                "title": "CCNL TLC, testo coordinato, stesura finale 29 ottobre 2026 (Fistel CISL)",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+                "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+              },
+              "page": "103",
+              "section": "Art. 40, comma 2",
+              "quote": "si determina dividendo per 173 i minimi tabellari della classificazione unica"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:54:27Z",
+              "verification_status": "unverified"
+            }
+          }
         }
       ]
     },
@@ -2300,7 +2321,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "12454272ac39cd56e9ec508549f64eb747dede1029a184f04a08a16e9a1ed78e",
+    "source_hash": "8325625283abbf938addea8249ba68d033ac1191cd6fb17400aa114993d3ecb8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3513,19 +3534,18 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-telecomunicazioni-asstel-2017",
-            "title": "CCNL Telecomunicazioni ASSTEL",
-            "kind": "tabella_retributiva",
-            "url": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/"
+            "document_id": "ccnl-tlc-2026-coordinato-fistel",
+            "title": "CCNL TLC, testo coordinato, stesura finale 29 ottobre 2026 (Fistel CISL)",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
           },
-          "section": "Art. orario di lavoro"
+          "section": "Art. 40, commi 2-3",
+          "page": "103",
+          "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione di cui sopra per 26."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2020-01-01"
-        }
+        "transformation": "Monthly pay divided by 26 for the daily quota. Paragraph 2 divides monthly elements by 173 and adds separately defined hourly elements. The article defines pay units, not an explicit unpaid-day deduction.",
+        "note": "Text: pay-tables-check/sources/2026-coordinato.txt. Leave the unpaid-day posting pending independent review."
       }
     },
     "leave_rules": {
@@ -3600,7 +3620,7 @@
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-comporto"
         },
-        "note": "Not modelled: the 120 more days of a continuous illness and the 120 days at 50% of the life-saving therapies; the hospital stays and the illnesses over 15 days paid in full outside the pay limits (60 days each, 90 together); the absences not counting for seniority that suspend the three years (c. 18); the carenza by event of the 2025 renewal, read only in a non-primary transcription."
+        "note": "Not modelled: the 120 more days of a continuous illness and the 120 days at 50% of the life-saving therapies; the hospital stays and the illnesses over 15 days paid in full outside the pay limits (60 days each, 90 together); the absences not counting for seniority that suspend the three years (c. 18); The alleged waiting-day reduction by event was not found in the signed 2025 renewal (PDF pp. 50-53) or the 2026 coordinated Art. 36 (pp. 95-97); full ordinary waiting pay is retained."
       }
     },
     "sunday_holidays": {
