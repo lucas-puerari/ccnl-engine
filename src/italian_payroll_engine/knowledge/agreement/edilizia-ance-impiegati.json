@@ -5686,7 +5686,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "da7df6d9b1f536aa98572912f44b4d6e6679139770ae7ff9740a3569c4d7f19d",
+    "source_hash": "626dcda34c7ec91a380ce22aa05572c005c858412a40040d55f2abbbfd29a833",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6724,7 +6724,7 @@
         "hours": "1",
         "hourly_divisor": "25",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "ccnl-edilizia-industria-2010-fillea",
@@ -6738,18 +6738,16 @@
             "section": "Art. 43 Orario di lavoro - Permessi individuali (impiegati)",
             "quote": "In relazione alla festività nazionale del 4 novembre, soppressa dalla citata legge, agli impiegati per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/25 della retribuzione stessa."
           },
-          "transformation": "The impiegati are paid 1/25 of the monthly pay with the pay of November for 4 November, whatever day it falls on: one hour of a divisor of 25.",
+          "transformation": "The clause fixes a whole quota for November. Apply it only when employment covers 4 November, without annual proration.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T23:00:00Z",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:46:23Z",
             "effective_from": null,
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T23:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-ance-impiegati-premi"
+            "verification_status": "unverified"
           }
-        }
+        },
+        "requires_service_on_november_fourth": true
       }
     },
     "parental_hourly": {

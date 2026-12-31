@@ -6667,7 +6667,7 @@
     "effective_from": "2025-05-01",
     "effective_until": "2028-09-30",
     "source": "https://www.fenealuil.it/wp-content/uploads/2026/02/20251222_CCNL_EDILIZIA-ARTIGIANI-E-PMI.pdf",
-    "source_hash": "82c9b2ce3cae9d70a7cdfe1f45632c8e6bddf01fe32c1248ff3342e7b5358e2c",
+    "source_hash": "37f73c6b5de1253becd040d94967534fd436f0fc577c266d5a35bd6af8173216",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -8403,7 +8403,7 @@
         "hours": "1",
         "hourly_divisor": "25",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "feneal-ccnl-edilizia-artigiani-pmi-2025",
@@ -8416,18 +8416,16 @@
             "section": "Art. 47 lett. B (impiegati)",
             "quote": "In relazione alla festività nazionale del 4 novembre, soppressa dalla citata legge, agli impiegati per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile 1/25 della retribuzione stessa."
           },
-          "transformation": "The impiegati are paid 1/25 of the monthly pay with the pay of November for 4 November, whatever day it falls on: one hour of a divisor of 25.",
+          "transformation": "The clause fixes a whole quota for November. Apply it only when employment covers 4 November, without annual proration.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T14:00:00Z",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:46:23Z",
             "effective_from": "2025-05-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T14:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-artigianato-cna-sunday-holidays"
+            "verification_status": "unverified"
           }
-        }
+        },
+        "requires_service_on_november_fourth": true
       },
       "provenance": {
         "status": "verified",

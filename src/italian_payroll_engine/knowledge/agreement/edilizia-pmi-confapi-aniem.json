@@ -5972,7 +5972,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL%20_Aniem_Confapi%20Armonizzato_15042025.pdf",
-    "source_hash": "d19c59cd87f6500a71e8b0b637f69ebede9eeac146a1fa5ef080051b4ff1d6de",
+    "source_hash": "e2d1fb63aaf524aa404d2d749419d6e5c798667bb0990765f19c8bf9f667ca5e",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -7896,7 +7896,7 @@
         "hours": "1",
         "hourly_divisor": "25",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "edilizia-pmi-confapi-aniem-ccnl-testo",
@@ -7910,18 +7910,16 @@
             "section": "Art. 44 Orario di lavoro (impiegati)",
             "quote": "In relazione alla festività nazionale del 4 novembre, soppressa dalla citata legge, agli impiegati per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/25 della retribuzione stessa."
           },
-          "transformation": "The impiegati are paid 1/25 of the monthly pay with the pay of November for 4 November, whatever day it falls on: one hour of a divisor of 25.",
+          "transformation": "The clause fixes a whole quota for November. Apply it only when employment covers 4 November, without annual proration.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T21:00:00Z",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:46:23Z",
             "effective_from": "2025-04-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T21:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-07-ai-edilizia-pmi-confapi-aniem-sunday-holidays"
+            "verification_status": "unverified"
           }
-        }
+        },
+        "requires_service_on_november_fourth": true
       },
       "provenance": {
         "status": "verified",

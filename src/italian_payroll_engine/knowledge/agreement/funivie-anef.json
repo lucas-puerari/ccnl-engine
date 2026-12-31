@@ -2095,7 +2095,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
-    "source_hash": "53f6833e279946900f95483cdaf84c26223fd5389e859e1c6c71a2f1432721d9",
+    "source_hash": "9c607321051603dc8b89560d7da666f1399d6564e21b7c23096707a714664314",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2643,7 +2643,7 @@
         "hours": "1",
         "hourly_divisor": "26",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "funivie-anef-ccnl-2019-cnel-105982",
@@ -2656,18 +2656,16 @@
             "section": "Art. 26 - Ricorrenze festive",
             "quote": "In relazione alla festività nazionale del 4 novembre, la cui celebrazione è stata spostata dalla citata legge, ai lavoratori per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/26 della retribuzione stessa."
           },
-          "transformation": "4 November pays 1/26 of the monthly pay in November, whatever day it falls on: one unit of a divisor of 26. The renewal of 19 July 2022 (CNEL 153559) amends neither article.",
+          "transformation": "The clause fixes a whole quota for November. Apply it only when employment covers 4 November, without annual proration.",
           "extraction": {
             "method": "ai",
-            "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-28T00:00:00Z",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:46:23Z",
             "effective_from": "2019-06-06",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-28T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-28-ai-funivie"
+            "verification_status": "unverified"
           }
-        }
+        },
+        "requires_service_on_november_fourth": true
       },
       "provenance": {
         "status": "verified",

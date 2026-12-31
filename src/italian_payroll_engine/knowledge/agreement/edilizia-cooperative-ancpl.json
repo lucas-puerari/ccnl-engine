@@ -6893,7 +6893,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/212523",
-    "source_hash": "3e424361df428150267daa3447b5626276b72c7703f34752efb0c7dba2438057",
+    "source_hash": "d31ee49a53547f951007897583ac9d27b0ef03112127e62a4ed1c9442542cc28",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -8216,30 +8216,30 @@
         "hours": "1",
         "hourly_divisor": "25",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
-              "document_id": "cnel-f016-ccnl-2004-05-24",
-              "title": "CCNL cooperative di produzione e lavoro dell'edilizia, testo integrale 24 maggio 2004 (archivio CNEL)",
-              "kind": "associazione",
-              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/657",
-              "published_on": "2004-05-24",
-              "sha256": "69572a8f1c0ee22d2f1d8e23818cc3c951ab417b66eae48a28131bd7db0569f1"
+              "document_id": "ccnl-edilizia-2025-testo-coordinato-industria-cooperative",
+              "title": "CCNL edilizia industria e cooperative 21 febbraio 2025, testo coordinato (Studio Cani)",
+              "kind": "altro",
+              "url": "https://www.studiocani.com/ccnl-edilizia-industria-e-cooperative-aumento-dei-minimi-dal-1-marzo/",
+              "sha256": "917a3c2643ef1624ffc267cb7591080b47f04eb753cdc6768c1aacc2c2dedec5",
+              "published_on": "2025-02-21"
             },
-            "section": "Art. 84 Giorni festivi e riposo settimanale (impiegati)",
-            "quote": "sarà determinato dividendo la retribuzione mensile per venticinque. [...] Per la festività del 4 novembre, di cui alla legge n. 54/1977, si applica il trattamento di cui al 4° comma del presente articolo."
+            "page": "45",
+            "section": "Art. 43-bis Permessi individuali",
+            "quote": "In relazione alla festività nazionale del 4 novembre, soppressa dalla citata legge, agli impiegati per il mese di novembre è dovuto, in aggiunta alla normale retribuzione mensile, 1/25 della retribuzione stessa."
           },
+          "transformation": "The clause fixes a whole quota for November. Apply it only when employment covers 4 November, without annual proration.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-27T04:31:06Z",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:46:23Z",
             "effective_from": "2025-02-01",
-            "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-27T04:31:06Z",
-            "verification_status": "verified",
-            "review_id": "2026-12-27-ai-edilizia-cooperative-ancpl-pay"
+            "verification_status": "unverified"
           }
-        }
+        },
+        "requires_service_on_november_fourth": true
       },
       "former_days_by_hour": [
         "11-04"

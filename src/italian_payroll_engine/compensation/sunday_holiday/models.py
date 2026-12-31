@@ -30,6 +30,8 @@ class ExHolidayPay(BaseModel):
         hours: The hours of hourly pay it is (Ceramica: 8).
         hourly_divisor: The divisor of the hourly pay (Ceramica: 173).
         provenance: The CCNL clause.
+        requires_service_on_november_fourth: Whole quota only for employment
+            on 4 November, with no annual proration.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -38,6 +40,7 @@ class ExHolidayPay(BaseModel):
     hours: Decimal = Field(gt=0)
     hourly_divisor: Decimal = Field(gt=0)
     provenance: RuleProvenance
+    requires_service_on_november_fourth: bool = False
 
 
 class WeekDaysDivisor(BaseModel):
