@@ -1068,11 +1068,13 @@
         "section": "Parte operai art. 8 cc. 20-21"
       },
       "discriminant": "continued_rate",
-      "rule": "no matching bundle value or clause-specific engine computation for Parte operai art. 8 cc. 20-21",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/attivita-minerarie-assorisorse.json#work_rules.piecework.guarantees",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the clause-specific values/rule for piecework/continued_rate (Parte operai art. 8 cc. 20-21) to the agreement bundle and engine path, then add a CCNL-specific collected test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[miniere]"
+      ],
+      "remediation": "Keep the 80/85 percent settling rule. For transfer to time rate declare preserved profit only where conditions and required individual output are unchanged. Do not infer the September 1979 floor or approximately 90 percent advances."
     },
     {
       "id": "piecework_guaranteed_floor",

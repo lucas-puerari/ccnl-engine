@@ -1865,11 +1865,13 @@
         "section": "Art. 52-54"
       },
       "discriminant": "piecework",
-      "rule": "ccnl/concia-unic:thirteenth_month",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/concia-unic.json#work_rules.piecework.guarantees",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement thirteenth_month/piecework from Art. 52-54 and collect variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[concia]"
+      ],
+      "remediation": "The 4% floor and settling remain unchanged. For the ordinary thirteenth enter the preceding month profit; use the preceding 12 months in the pellicceria variant. Caller declares the eligible hours. Same-work conversions preserve declared profit."
     },
     {
       "id": "transfer_allowance_individual_family",

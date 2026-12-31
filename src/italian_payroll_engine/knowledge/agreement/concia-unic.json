@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "c90683437038b733261d380920b29e4584ff52887842d73bfc77377bc588019e",
+    "source_hash": "a927e37339a931c43ac66e1184ffb1818df94589de2102ed0c3da055d07b7012",
     "source_type": "contracting_party"
   },
   "meta": {
@@ -4475,6 +4475,10 @@
         "settling": {
           "share": "0.85",
           "with_minimum": true
+        },
+        "average": {
+          "share": "1",
+          "with_minimum": false
         }
       },
       "provenance": {
@@ -4488,19 +4492,19 @@
             "published_on": "2021-01-21",
             "sha256": "e5f478479583edd9fd8614480cc5ee5d6dc130ad29271067522ed444c8bd9cde"
           },
-          "page": "67-69",
-          "section": "Art. 49 points 1-2, 5, 7-8, 12-13",
-          "quote": "un utile di cottimo non inferiore al 4% dei minimi di paga base"
+          "page": "67-71",
+          "section": "Arts. 49 and 52",
+          "quote": "riferita al guadagno medio del mese"
         },
+        "transformation": "The 4% floor and settling remain unchanged. For the ordinary thirteenth enter the preceding month profit; use the preceding 12 months in the pellicceria variant. Caller declares the eligible hours. Same-work conversions preserve declared profit.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T03:09:00+01:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-03-01"
-        },
-        "transformation": "4% of base minimum divided by 173 times eligible hours. For a missed minimum the caller attests absence of worker fault and no timely tariff-change exclusion. Paced workers have the same minimum. At settlement, the caller declares the 40-day window and prior quarter average; where both minima apply, keep the higher one, the worker-favourable reading. Do not mix settled and settling tariff results. The 2024 renewal does not replace Art. 49."
-      }
+          "extraction_timestamp": "2026-12-31T07:59:07.185891+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "apprentices": false
     },
     "union_dues": {
       "reference": "december",

@@ -3418,7 +3418,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
-    "source_hash": "e2508e5bcd6c6ca96f7e73b6653b4ea8a6f2bc72c08136e55cfb11736d701bb1",
+    "source_hash": "2f92242b05c8b81b16723eda1d44c55e8d10555874573241a6ae7bbb50699fe7",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -4789,6 +4789,10 @@
         "long_settling": {
           "share": "0.85",
           "with_minimum": false
+        },
+        "average": {
+          "share": "1",
+          "with_minimum": false
         }
       },
       "apprentices": false,
@@ -4803,15 +4807,15 @@
             "sha256": "b532ac1e5e655c2024a1f27e717280e0670356c19d9274fdd143ea62b77afe25",
             "published_on": "2004-07-06"
           },
-          "page": "78, 80",
-          "section": "Parte operai Art. 8 points 2 and 12",
-          "quote": "non sia inferiore all'80%"
+          "page": "78, 80-81",
+          "section": "Parte operai Art. 8 points 2, 12 and 20",
+          "quote": "ha diritto alla conservazione dell'utile di  cottimo"
         },
-        "transformation": "Apply 80% of prior-quarter profit in eligible settling and 85% after two months. The ordinary floor preserves the September 1979 profit, not a national percentage. Neither that historical comparison nor advances are inferred.",
+        "transformation": "Keep the 80/85 percent settling rule. For transfer to time rate declare preserved profit only where conditions and required individual output are unchanged. Do not infer the September 1979 floor or approximately 90 percent advances.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T07:54:13.225975+00:00",
+          "extraction_timestamp": "2026-12-31T07:59:07.192609+00:00",
           "verification_status": "unverified"
         }
       }

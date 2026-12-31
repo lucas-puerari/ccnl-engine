@@ -21,6 +21,9 @@ _MINIERE = "attivita-minerarie-assorisorse"
 _LAVANDERIE = "lavanderie-industriali-assosistema"
 _LEGNO = "legno-arredamento-federlegno"
 _CALZATURE = "calzaturiero-assocalzaturifici"
+_LATERIZI = "laterizi-industria-f021"
+_CONCIA = "concia-unic"
+_MATERIALI = "materiali-costruzione-lapidei-confapi"
 _DAY = date(2026, 9, 27)
 _HIRED = date(2026, 1, 1)
 
@@ -79,6 +82,10 @@ def test_confimi_settling() -> None:
         pytest.param(
             _CALZATURE, "2", marks=pytest.mark.census(_CALZATURE), id="calzature"
         ),
+        pytest.param(
+            _LATERIZI, "C", marks=pytest.mark.census(_LATERIZI), id="laterizi"
+        ),
+        pytest.param(_MINIERE, "5", marks=pytest.mark.census(_MINIERE), id="miniere"),
     ],
 )
 def test_average_on_paid_hours(agreement: str, level: str) -> None:
@@ -95,6 +102,10 @@ def test_average_on_paid_hours(agreement: str, level: str) -> None:
         pytest.param(_CONFIMI, "4", marks=pytest.mark.census(_CONFIMI), id="confimi"),
         pytest.param(
             _LAVANDERIE, "A2", marks=pytest.mark.census(_LAVANDERIE), id="lavanderie"
+        ),
+        pytest.param(_CONCIA, "D1", marks=pytest.mark.census(_CONCIA), id="concia"),
+        pytest.param(
+            _MATERIALI, "5", marks=pytest.mark.census(_MATERIALI), id="materiali"
         ),
     ],
 )

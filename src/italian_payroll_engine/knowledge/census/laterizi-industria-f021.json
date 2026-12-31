@@ -79,11 +79,13 @@
         "section": "Art. 81"
       },
       "discriminant": "operai_piecework",
-      "rule": "ccnl/laterizi-industria-f021:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.piecework.guarantees",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No F021 bundle value or engine path for Art. 81 (sarà ragguagliata alla retribuzione ad economia maggiorata della percentuale minima di cottimo di cui all’art. 69.); add the cited variant to the bundle, implement its calculation and collect an exact F021 pytest node ID."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[laterizi]"
+      ],
+      "remediation": "Declare the full pieceworker hourly profit from the four weeks or two fortnights preceding annual maturity or termination. For ordinary piecework on ferie, declare qualifying hours without the average guarantee to apply minimum profit. Same-work conversions preserve the declared profit."
     },
     {
       "id": "apprenticeship_high_training_ten_percent",
