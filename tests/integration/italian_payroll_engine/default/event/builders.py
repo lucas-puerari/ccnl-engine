@@ -57,6 +57,8 @@ def coop_sickness_cases[C](
             employment_period=EmploymentPeriod(date(2026, 1, 1)),
             roles=frozenset({"florovivaista"}),
         ),
+        # Paid by the hour: without hours the default run would have no pay.
+        facts=replace(base.facts, ordinary_hours_worked=Decimal(120)),
     )
     stated = replace(
         default,
