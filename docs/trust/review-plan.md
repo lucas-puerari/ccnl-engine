@@ -8,7 +8,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 697 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 7 956 610 | 0 | 739 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 382 | 424 | 0 | `funzioni-centrali-aran` |
 | industria | 47 | 5 358 485 | 0 | 1265 | 4861 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
@@ -34,7 +34,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`multiservizi-cooperative-confapi`](../contracts/multiservizi-cooperative-confapi.md) | 368 373 | ai_verified | 0 | 24 | 173 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`studi-professionali-confprofessioni`](../contracts/studi-professionali-confprofessioni.md) | 317 554 | ai_verified | 0 | 35 | 60 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 195 873 | ai_verified | 0 | 11 | 110 | parte firmataria o fonte ufficiale | maintainer | 2027-04-01 |
-| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | draft | 0 | 2 | 73 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
+| [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | draft | 0 | 44 | 73 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | ai_verified | 0 | 1 | 71 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | draft | 0 | 39 | 18 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | draft | 0 | 39 | 18 | parte firmataria o fonte ufficiale | nessuno | nessuno |
