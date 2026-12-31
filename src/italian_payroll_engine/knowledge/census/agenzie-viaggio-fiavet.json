@@ -415,11 +415,13 @@
         "section": "Articolo 149"
       },
       "discriminant": "provincial_existing",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: company_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement add existing regional/provincial supplement; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#coverage.notes",
+      "calculation": "compensation",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_local_pay_text.py::test_existing_provincial_supplement_is_added_to_national_pay"
+      ],
+      "remediation": "Add the territorial amount in force at the worker’s level from a declared second-level element; the national table does not supply it."
     },
     {
       "id": "company_supplement_territorial_conglobamento",
@@ -430,11 +432,13 @@
         "section": "Articolo 16"
       },
       "discriminant": "local supplementary agreement opting for monthly deferred-pay conglobamento",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: company_supplement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Support locally agreed monthly conglobamento without folding TFR or flat-rate overtime; collect test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.monthly_extra_months",
+      "calculation": "additional_months",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_local_pay_text.py::test_local_agreement_pays_the_two_deferred_twelfths_in_march"
+      ],
+      "remediation": "Pay the two monthly ratei only when agreed locally; never cash the TFR through this mechanism or treat actual overtime as a flat sum."
     },
     {
       "id": "equalisation_element_no_integrative_agreement",
@@ -800,11 +804,15 @@
         "section": "Articolo 117 comma 1"
       },
       "discriminant": "seasonal_compensatory_rest",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement seasonal rest instead of overtime pay, including accrued deferred wages; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.rest_extension_26ths",
+      "calculation": "overtime",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_local_pay_text.py::test_seasonal_overtime_is_rested_unless_the_worker_opts_out[True-0]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_local_pay_text.py::test_seasonal_overtime_is_rested_unless_the_worker_opts_out[False-124.01]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_local_pay_text.py::test_seasonal_contract_extension_earns_partial_month_ratei"
+      ],
+      "remediation": "Bank eligible seasonal overtime without cash and price the stated extension in twenty-sixths for ferie and extra months, with separate TFR."
     },
     {
       "id": "overtime_weekday_30",
