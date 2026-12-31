@@ -894,7 +894,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement 7 full-pay plus 7 three-quarter-pay days per contract month; collect test."
+      "remediation": "Art. 21 c. 15, p. 19: add separate 7 + 7 paid-day tiers per contract month, rounding up only fractions over 15 days."
     },
     {
       "id": "sickness_part_time",
@@ -909,7 +909,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement programmed-days-only pay and part-time-specific duration; collect scenario."
+      "remediation": "Art. 21 cc. 17-19, pp. 19-20: use actual programmed shifts for pay and the annual minimum schedule for protection, not just a generic work ratio."
     },
     {
       "id": "sickness_seniority_over_ten",
@@ -922,9 +922,11 @@
       "discriminant": "seniority_over_ten",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 213 days 100% then 213 days 75% and 547-day window; collect case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autostrade_signed_bands_text.py::test_november_full_and_reduced_bands[over-ten]"
+      ],
+      "remediation": "Recheck the signed 213 + 213 day tier; the completed-month threshold also includes the exact ten-year boundary."
     },
     {
       "id": "sickness_seniority_upto_ten",
@@ -937,9 +939,12 @@
       "discriminant": "seniority_upto_ten",
       "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify 183 days 100% then 182 days 75%, INPS offset, rolling 547 days; collect case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autostrade_signed_bands_text.py::test_november_full_and_reduced_bands[up-to-ten]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autostrade_signed_bands_text.py::test_waiting_days_after_probation"
+      ],
+      "remediation": "Recheck the signed 183 + 182 day tier and after-probation scope; c. 8 onset anchoring is separate from the tested c. 5 tier."
     },
     {
       "id": "sickness_severe_disease",
@@ -950,11 +955,14 @@
         "section": "Art. 21 c. 5"
       },
       "discriminant": "severe_disease",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement severe disease 100% for full entitlement, distinguish eligibility; test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules.changes",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autostrade_signed_bands_text.py::test_november_full_and_reduced_bands[up-to-ten]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autostrade_signed_bands_text.py::test_november_full_and_reduced_bands[over-ten]"
+      ],
+      "remediation": "Confirm that the reported DM 278/2000 conditions trigger full gross pay throughout each respective protection period."
     },
     {
       "id": "sunday_holiday_sunday_turn_2026",
