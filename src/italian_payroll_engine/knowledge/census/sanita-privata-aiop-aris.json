@@ -1053,11 +1053,14 @@
         "section": "Art. 21"
       },
       "discriminant": "deposit_premium",
-      "rule": "ccnl/sanita-privata-aiop-aris:hour_bank",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bank_share",
       "calculation": "hour_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hour_bank/deposit_premium from Art. 21 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_bank_pays_the_full_premium_at_deposit[overtime]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_bank_pays_the_full_premium_at_deposit[supplementary]"
+      ],
+      "remediation": "Pay the entire premium in the deposit month while putting only the worked hours into the bank."
     },
     {
       "id": "hour_bank_unused_balance",
@@ -1068,11 +1071,14 @@
         "section": "Art. 21"
       },
       "discriminant": "unused_balance",
-      "rule": "ccnl/sanita-privata-aiop-aris:hour_bank",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.leave_rules.banked_overtime",
       "calculation": "hour_bank",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement hour_bank/unused_balance from Art. 21 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_june_pays_last_years_unused_bank_at_current_base[5-expected0]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_june_pays_last_years_unused_bank_at_current_base[6-expected1]"
+      ],
+      "remediation": "In June pay last year’s untaken bank hours at the current base, without a second premium."
     },
     {
       "id": "maternity_mandatory_80_percent",
@@ -1535,11 +1541,14 @@
         "section": "Art. 22"
       },
       "discriminant": "elastic_variation",
-      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/elastic_variation from Art. 22 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[placement]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[increase]"
+      ],
+      "remediation": "Pay 15% for the affected scheduled hours and 115% for hours added at the employer’s request; warn above 200 hours on increases."
     },
     {
       "id": "part_time_prorated_pay",
@@ -1550,11 +1559,13 @@
         "section": "Art. 22"
       },
       "discriminant": "prorated_pay",
-      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "rule": "src/italian_payroll_engine/employment/fact/inputs.py#WeeklyHours",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/prorated_pay from Art. 22 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_ordinary_half_time_salary"
+      ],
+      "remediation": "Apply the worked weekly fraction to the ordinary full-time salary."
     },
     {
       "id": "part_time_vertical_daily_allowances",
@@ -1565,11 +1576,13 @@
         "section": "Art. 22"
       },
       "discriminant": "vertical_daily_allowances",
-      "rule": "ccnl/sanita-privata-aiop-aris:part_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.supplement_bands",
       "calculation": "part_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement part_time/vertical_daily_allowances from Art. 22 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_vertical_full_night_shift_gets_the_whole_premium"
+      ],
+      "remediation": "Pay shift-related amounts on the full declared shift; do not multiply them again by the vertical part-time ratio."
     },
     {
       "id": "personal_allowance_legacy_c_to_d_transitions",
@@ -2290,11 +2303,13 @@
         "section": "Art. 22"
       },
       "discriminant": "part_time",
-      "rule": "ccnl/sanita-privata-aiop-aris:supplementary_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.time_supplements.overtime_bands",
       "calculation": "supplementary_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement supplementary_work/part_time from Art. 22 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_private_hospital_part_time_bank_text.py::test_part_time_additions[supplementary]"
+      ],
+      "remediation": "Pay declared supplemental hours at 115% of the Art. 58 hourly pay, with the 120-hour annual notice."
     },
     {
       "id": "suspension_pay_cautionary_half_salary",

@@ -5269,7 +5269,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "9f5db8fa70b16f0e690a4a3f5174413587ca4ec3a9984e703605eafd51d8e5e2",
+    "source_hash": "da76af8252908b010091b048fa8ee0bd3752277dcd671a7dc622f1a4ac20a846",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5563,6 +5563,86 @@
               "extraction_timestamp": "2026-11-01T23:40:32Z",
               "verification_status": "unverified",
               "effective_from": "2020-10-08"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTIC_PLACEMENT",
+          "description": "Employer-requested placement change",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_collocazione"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+                "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "25",
+              "section": "Art. 22",
+              "quote": "Qualora la variazione sia richiesta dal datore di lavoro, si compenserà la prestazione con una maggiorazione del 15% della retribuzione oraria globale dovuta di cui all'art. 58 per le giornate nelle quali si sia effettuata la prestazione lavorativa con variazione temporale."
+            },
+            "transformation": "Add 15% for the hours actually worked on the affected day; the ordinary wage is already paid.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:36:35Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
+            }
+          }
+        },
+        {
+          "code": "OT_ELASTIC_INCREASE",
+          "description": "Employer-requested increase in hours",
+          "kind": "percentage",
+          "rate": {
+            "periods": [
+              {
+                "valid_from": "2020-10-09",
+                "valid_until": null,
+                "value": "0.15"
+              }
+            ]
+          },
+          "applies_to_kinds": [
+            "elastica_aumento"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+                "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "kind": "associazione",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+              },
+              "page": "25",
+              "section": "Art. 22",
+              "quote": "Qualora la variazione sia richiesta dal datore di lavoro, si compenserà la prestazione con una maggiorazione del 15% della retribuzione oraria globale dovuta di cui all'art. 58 per le giornate nelle quali si sia effettuata la prestazione lavorativa con variazione temporale."
+            },
+            "transformation": "Pay added hours at their hourly base plus 15%; in a changed day, state originally scheduled hours separately as placement hours for the 15% only.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:36:35Z",
+              "verification_status": "unverified",
+              "effective_from": "2020-10-09"
             }
           }
         }
@@ -6018,6 +6098,57 @@
             "review_id": "2026-12-24-ai-sanita-privata-aiop-aris-contract-week"
           }
         }
+      },
+      "overtime_bank_share": "1",
+      "overtime_bank_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+            "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "kind": "associazione",
+            "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+            "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+          },
+          "page": "23",
+          "section": "Art. 21",
+          "quote": "Le ore accantonate, per le quali deve essere immediatamente corrisposta la maggiorazione, sono indicate mensilmente in busta paga."
+        },
+        "transformation": "Pay the full premium on the declared deposit; bank the base hour, including eligible supplemental hours.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:36:35Z",
+          "verification_status": "unverified",
+          "effective_from": "2020-10-09"
+        }
+      },
+      "annual_limits": {
+        "elastic_hours": "200",
+        "supplementary_hours": "120",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "25",
+            "section": "Art. 22",
+            "quote": "nel limite di un monte ore annuo pari a 200 ore."
+          },
+          "transformation": "Use the 200-hour annual limit when evaluating an increase; place the combined elapsed variation history in the supplied counter. Use the 120-hour annual limit for supplementary hours from Art. 22, p. 24. Compliance notices never deny payment of hours worked.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:36:35Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          }
+        }
       }
     },
     "standby_rules": {
@@ -6126,6 +6257,35 @@
           "review_id": "2026-10-15-ai-leave-sickness"
         },
         "transformation": "30 working days on a six-day count plus 'quattro giornate di ferie' in place of the festività soppresse: 34 days a year."
+      },
+      "banked_overtime": {
+        "bucket": "banca_ore",
+        "pay_month": 6,
+        "carry_years": 1,
+        "in_tfr": false,
+        "year_end": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "23",
+            "section": "Art. 21",
+            "quote": "Le Strutture corrisponderanno, entro il 30 giugno di ciascun anno, gli importi dovuti a titolo di residui orari a credito (con la paga oraria vigente a tale data) riferiti all'anno precedente eventualmente non usufruiti."
+          },
+          "transformation": "Pay prior-year untaken hours in June at the June hourly rate, without repeating the premium. Article 73 does not include banked overtime in TFR.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:36:35Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          }
+        }
       }
     },
     "sickness_rules": {
