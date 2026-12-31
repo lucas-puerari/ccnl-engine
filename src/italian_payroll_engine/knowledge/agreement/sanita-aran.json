@@ -5834,7 +5834,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "a85bc2c56c15ad3020730e20dc7f8c40b6c9a6f790d89f24a3dc621dba6bafa8",
+    "source_hash": "92919285ce2770f7c4701c0004a41e9a4c7752a4bd888853cb8e1e22c4d510df",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8090,6 +8090,35 @@
             "effective_from": "2025-10-27"
           },
           "note": "Partial blocks count when the employer owes notice; only complete blocks count before halving for a resignation. For a 91-day contract this reduces the worker deduction from EUR 330.59 to EUR 247.94 in the text case. Natural expiry and withdrawal in probation are exceptions to the notice obligation."
+        }
+      }
+    },
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": false,
+      "use_working_day_quota": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+            "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+            "published_on": "2018-05-21",
+            "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+          },
+          "page": "81",
+          "section": "Art. 68 c. 7",
+          "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
+        },
+        "transformation": "Replace ordinary wages with half the contemporaneous tabular salary (revalued under Art. 62 c. 1 of 2022-24), plus certified RIA, not DEP. Declare any family allowance separately. Use the existing 26-day quota (Art. 59 c. 3, PDF p. 87) on declared payable days of a partial month. Keep ordinary thirteenth accrual where the clause is silent, EUR 181.19 for a full March at the test nurse's rate before any personal RIA. Settle later judicial balances separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T09:20:51+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2018-05-22"
         }
       }
     },
