@@ -541,7 +541,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-agrari-assocap",
       "ruleset_version": "2026.2",
-      "source_hash": "074b1edf059a7bbb6dc09ba2a3c1b372c3e8533a34beb6220e549f456c8c89a0",
+      "source_hash": "dc7a90341123adaa01789f4c070c4ce7325fb7d95ad9a285e80d9191542a8d54",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/consorzi-agrari-assocap.json.gz"

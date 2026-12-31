@@ -23,6 +23,9 @@ from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 @pytest.mark.parametrize(
     ("level", "duration", "months", "gross"),
     [
+        ("4", 24, 0, "1757.44"),
+        ("4", 24, 12, "1757.44"),
+        ("4", 24, 24, "1902.63"),
         ("5", 24, 0, "1581.70"),
         ("5", 24, 11, "1581.70"),
         ("5", 24, 12, "1669.57"),
@@ -38,7 +41,7 @@ from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
 def test_annex_e_regular_pay(
     level: str, duration: int, months: int, gross: str
 ) -> None:
-    """Use level 5 percentages or the established half-period pay ladder."""
+    """Apply the level 5 percentages and reconcile the overlapping level 4 rules."""
     year, month = divmod(2026 * 12 + 2 - months, 12)
     hired = date(year, month + 1, 1)
     result = ENGINE.calculate_period(
