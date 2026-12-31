@@ -5260,6 +5260,34 @@
           "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the adoption of the pronta disponibilità and the profiles it covers are set by the enterprise after the consultation of art. 8 (a verbale even without agreement, art. 60, AIOP PDF pp. 126-127); the turns the employer states are paid at the art. 60 rates, the reading favourable to the worker who served them.",
           "status": "resolved"
         }
+      },
+      {
+        "kind": "info",
+        "capability": "termination_notice",
+        "text": "At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "31",
+            "section": "Art. 23(15)",
+            "quote": "pari a 15 giorni di calendario, o con corresponsione della relativa indennità sostitutiva."
+          },
+          "transformation": "At withdrawal on training completion, 15 calendar days from the end of training; not the ordinary 30-day band.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:36:35Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          }
+        }
       }
     ]
   },
@@ -5269,7 +5297,7 @@
     "effective_from": "2020-07-01",
     "effective_until": null,
     "source": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
-    "source_hash": "b18d106ad0a11460a08bd11369bac733effd2edb1956506625b1467ececc7972",
+    "source_hash": "b34d3a142a3920767a772bb5e4c92d3c2f6696ddf3136abaddced8cbcca7e15c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5340,7 +5368,35 @@
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-sanita-privata-notice"
         }
-      }
+      },
+      "fixed_term_contract_notice": {
+        "contract_days": 15,
+        "maximum_days": 30,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-2020-pdf",
+              "title": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "kind": "associazione",
+              "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+              "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442"
+            },
+            "page": "98",
+            "section": "Art. 72",
+            "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni contrattualmente stabilito e, comunque, non può superare i 30 giorni"
+          },
+          "transformation": "Use the current contracted term, not service so far. Where the final block is incomplete, round up on employer debt and down on worker debt. The 30-day cap cannot bite at one year or less.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:36:35Z",
+            "verification_status": "unverified",
+            "effective_from": "2020-10-09"
+          }
+        }
+      },
+      "apprentice_end_days": 15
     },
     "time_supplements": {
       "hourly_base_method": "gross_incl_allowances",

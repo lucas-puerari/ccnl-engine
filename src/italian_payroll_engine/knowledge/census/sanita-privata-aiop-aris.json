@@ -2369,11 +2369,13 @@
         "section": "Art. 23(15)"
       },
       "discriminant": "apprentice_end",
-      "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.notice.apprentice_end_days",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/apprentice_end from Art. 23(15) and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_notice_at_withdrawal_from_completed_apprenticeship"
+      ],
+      "remediation": "Give 15 calendar days from training completion when either party withdraws, with pay in lieu for days not worked."
     },
     {
       "id": "termination_notice_fixed_term_prorated",
@@ -2384,11 +2386,14 @@
         "section": "Art. 72"
       },
       "discriminant": "fixed_term_prorated",
-      "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.notice.fixed_term_contract_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/fixed_term_prorated from Art. 72 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_fixed_term_notice_counts_contracted_days[four-blocks]",
+        "tests/knowledge/italian_payroll_engine/termination/test_private_hospital_notice_text.py::test_fixed_term_notice_counts_contracted_days[over-one-year]"
+      ],
+      "remediation": "Use one day per 15 contracted days, with the cap of 30 for a term beyond one year."
     },
     {
       "id": "termination_notice_permanent_thirty_days",
