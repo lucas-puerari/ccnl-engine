@@ -2431,11 +2431,14 @@
         "section": "Art. 8 c. 6"
       },
       "discriminant": "research_probation",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/termination/notice/protection/rules.py#in_probation",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No notice is owed on exit at any point in the two-month research probation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_research_probation_ends_without_notice[employer]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_research_probation_ends_without_notice[worker]"
+      ],
+      "remediation": "PDF pp. 19–20: state the certified probation end; either party can withdraw within the two-month research probation with no notice or indemnity."
     },
     {
       "id": "termination_notice_retirement_age",
@@ -2824,11 +2827,13 @@
         "section": "Art. 53 c. 5"
       },
       "discriminant": "hourly_half_workday",
-      "rule": "ccnl/sanita-aran:violence_leave",
+      "rule": "src/italian_payroll_engine/absence/insured/public/handlers.py#handle_public_violence",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use half the preceding month’s average workday when paid violence leave is approved on an hourly basis."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_hourly_violence_leave_uses_half_of_the_previous_workday"
+      ],
+      "remediation": "PDF p. 77: enter half the average daily hours in the month before leave begins; the administration pays those hours and consumes half a day."
     },
     {
       "id": "violence_leave_ninety_days",

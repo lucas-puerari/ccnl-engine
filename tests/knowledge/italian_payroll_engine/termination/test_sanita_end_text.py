@@ -103,6 +103,41 @@ def test_the_indemnity_of_the_notice(
     assert Decimal(amount) in amounts_of_notice
 
 
+@pytest.mark.parametrize(
+    "cause",
+    [TerminationCause.DISMISSAL, TerminationCause.RESIGNATION],
+    ids=["employer", "worker"],
+)
+def test_research_probation_ends_without_notice(cause: TerminationCause) -> None:
+    """Research Art. 8 c. 6, PDF pp. 19-20: either party may withdraw in probation.
+
+    March is fully worked: 26744.35 / 12 + 1200 / 13 + 1% of tabular pay
+    gives 2343.30 before the public TFR reduction and final accruals.
+    """
+    result = run(
+        3,
+        NoticeIndemnityEvent(_END),
+        level="RICERCATORE_SANITARIO",
+        roles=frozenset(),
+        hired=date(2026, 3, 1),
+        ended=_END,
+        ended_by=cause,
+        probation_until=date(2026, 4, 30),
+        fixed_term=FixedTerm(term_ends_on=date(2026, 12, 31)),
+    )
+    (decision,) = (d for d in result.decisions if d.capability == "termination_notice")
+
+    assert (decision.reason_code, decision.amount) == (
+        "notice_not_owed_in_probation",
+        Decimal(0),
+    )
+    assert sum(
+        item.amount
+        for item in result.pay_items
+        if item.kind in {"base_salary_earning", "fixed_allowance_earning"}
+    ) == Decimal("2343.30")
+
+
 def test_fixed_term_resignation_notice() -> None:
     """Art. 51 c. 4, PDF p. 76: 91 days give six blocks, halved to three.
 
