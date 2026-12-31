@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
     from italian_payroll_engine.working_time.models import OvertimeBand
     from italian_payroll_engine.working_time.overtime.policies import OvertimeRate
+    from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 
 def _restated(
@@ -94,6 +95,19 @@ def _by_commission(hourly: HourlyTerms, band: OvertimeBand | None) -> bool:
     return bool(hourly.commission) and (band is None or band.hour_paid)
 
 
+def _base_options(
+    band: OvertimeBand | None,
+) -> tuple[HourlyBaseMethod | None, tuple[str, ...] | None, tuple[str, ...]]:
+    """Select the band's distinct base and rateo exclusions.
+
+    Returns:
+        The hourly base method, ordinary exclusions and rateo-only exclusions.
+    """
+    if band is None:
+        return None, None, ()
+    return band.hour_base, band.base_excluded, band.rateo_base_excluded
+
+
 def hourly_paid(
     event: OvertimeEvent, rate: OvertimeRate, hourly: HourlyTerms
 ) -> tuple[OvertimeEvent, list[CalculationDecision]]:
@@ -106,13 +120,12 @@ def hourly_paid(
     decisions: list[CalculationDecision] = []
     if paid.hourly_rate is None:
         band = rate.derived_band
-        excluded = None if band is None else band.base_excluded
-        rateo_excluded = () if band is None else band.rateo_base_excluded
+        method, excluded, rateo_excluded = _base_options(band)
         base = hourly.base(
             event.event_date,
             "OvertimeEvent.hourly_rate",
             "overtime",
-            None if band is None else band.hour_base,
+            method,
             excluded=excluded,
             rateo_excluded=rateo_excluded,
             overtime=True,

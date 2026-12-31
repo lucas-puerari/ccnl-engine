@@ -7,18 +7,19 @@ unpaid absence in January 2026 whose pay is stated, or left unknown.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.events import AbsenceEvent
+from italian_payroll_engine.events import AbsenceEvent, OvertimeEvent, OvertimeKind
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
 
     from italian_payroll_engine.events import WorkEvent
 
-__all__ = ["absence_cases", "child_sickness_cases"]
+__all__ = ["absence_cases", "child_sickness_cases", "monthly_supplementary_cases"]
 
 
 def _day_off(no_pay_due: bool | None) -> AbsenceEvent:
@@ -61,6 +62,32 @@ def child_sickness_cases[C](
                 "child_paid_days_before",
             )
             for before in (0, 30)
+        ),
+    }
+
+
+def monthly_supplementary_cases[C](
+    pair: Callable[[WorkEvent, WorkEvent, str], C],
+) -> Mapping[str, tuple[C, ...]]:
+    """Contrast an agreed monthly threshold with the default missing fact.
+
+    Returns:
+        The part-time case with and without the agreed monthly hours.
+    """
+    stated = OvertimeEvent(
+        date(2026, 1, 12),
+        Decimal(3),
+        kind=OvertimeKind.SUPPLEMENTARY,
+        supplementary_hours_before=Decimal(19),
+        agreed_monthly_hours=Decimal(80),
+    )
+    return {
+        "OvertimeEvent.agreed_monthly_hours": (
+            pair(
+                stated,
+                replace(stated, agreed_monthly_hours=None),
+                "agreed_monthly_hours",
+            ),
         ),
     }
 

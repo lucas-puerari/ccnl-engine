@@ -13,6 +13,7 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.variable_pay.travel.handlers import (
+    _band_daily_amount,
     _daily_amount,
     _meal_refund,
 )
@@ -51,6 +52,19 @@ def test_meal_daily(hours: str, cost: str, amount: str) -> None:
         eligible_meal_expenses=Decimal(cost),
     )
     assert meal_daily(event, rule) == Decimal(amount)
+
+
+def test_ordinary_duration_band_keeps_fixed_cash() -> None:
+    """Separating mission expenses does not change ordinary band selection."""
+    clause = _clause()
+    mission = clause.mission_expenses
+    assert mission is not None
+    bands = clause.model_copy(
+        update={"mission_expenses": None, "bands": mission.meal_caps}
+    )
+    terms = cast("TravelTerms", Mock(ruleset="test"))
+    event = TravelAllowanceEvent(_DAY, 1, True, "none", hours_away=Decimal(13))
+    assert _band_daily_amount(event, bands, terms) == Decimal("44.26")
 
 
 def test_meal_cap_requires_mission_duration() -> None:

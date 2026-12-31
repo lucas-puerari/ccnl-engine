@@ -22,7 +22,10 @@ from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.event.facade import OvertimeEvent
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
-from italian_payroll_engine.working_time.overtime.hourly.rules import hourly_paid
+from italian_payroll_engine.working_time.overtime.hourly.rules import (
+    _base_options,
+    hourly_paid,
+)
 from italian_payroll_engine.working_time.overtime.policies import OvertimeRate
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
@@ -87,6 +90,21 @@ class _Terms(HourlyTerms):
             supplement=supplement,
             overtime=overtime,
         )
+
+
+def test_base_options_distinguish_ordinary_and_rateo_exclusions() -> None:
+    """The rateo-only allowance stays in the ordinary hourly wage."""
+    band = _band(
+        hour_base=HourlyBaseMethod.GROSS_INCL_ALLOWANCES,
+        base_excluded=("one",),
+        rateo_base_excluded=("two",),
+    )
+    assert _base_options(band) == (
+        HourlyBaseMethod.GROSS_INCL_ALLOWANCES,
+        ("one",),
+        ("two",),
+    )
+    assert _base_options(None) == (None, None, ())
 
 
 def _terms(chain: MonthlyPayChain = _PERSONAL, **changes: Any) -> _Terms:  # noqa: ANN401
