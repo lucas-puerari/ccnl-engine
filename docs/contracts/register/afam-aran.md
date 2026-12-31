@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 91 su 105 |
+| **Clausole con risposta** | 91 su 108 |
 
 [← Scheda del contratto](../afam-aran.md)
 
@@ -45,7 +45,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 26 verified / 19 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 26 verified / 21 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -142,6 +142,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | CCNL 2022-2024 (FLC CGIL did not sign). Tabella A2 (pp. 50-51): tabellare from 1.1.2024. | altro | 2025-12-23 | [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) |
 | CCNL 2019-2021. Tabelle C1 and E1.5 (pp. 246, 256): tabellare from 1.2.2023. | altro | 2024-01-18 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) |
 | CCNL Scuola 2006-2009, still in force for ferie (art. 13), malattia (art. 17) and tredicesima (art. 80). | altro | 2007-11-29 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) |
+| CCNI Scuola 31 August 1999 | associazione | — | [↗](https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf) |
+| Fondo Scuola Espero, Scheda I costi, 17 December 2026 | altro | — | [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) |
 
 ??? note "Note di copertura"
     SCOPE: staff of the AFAM institutions (accademie, conservatori, ISIA): Aree Operatori, Assistenti, Funzionari, Elevate Qualificazioni (new classification of art. 165 CCNL 18/1/2024 from 1.5.2024, allegato J), docenti di prima fascia and ricercatori, with seven bands of anzianità di servizio (Tabella D2 of the CCNL 2022-2024 and 2025-2027) as seniority steps, from 1.1.2024.
@@ -151,6 +153,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     PENSION FUND: the AFAM staff join the Fondo Scuola Espero ('compresi i dipendenti dell'AFAM'), 1% + 1% for public employees (employer_funds ESPERO), per the fund's scheda of 28/10/2026.
     
     ALLOWANCES: RPD of the docenti (Tabella D3) and RPR of the ricercatori (D4) by band of anzianità di servizio (0-14, 15-27, 28 years and more), the CIA of operatori, assistenti and funzionari (D6), 12 instalments; the retribuzione di posizione parte fissa of the Elevate Qualificazioni (D5), annual over 12 (assumed). The banded allowances need the seniority of the worker.
+    
+    Workplace conduct, not a payroll rule. CCNL AFAM 2002-2005, Art. 18, PDF and printed p. 17: “Ciascuna istituzione dà applicazione, con proprio atto, al codice di condotta”. The institution adopts and communicates its conduct code. No payslip amount is set. The example annex was not found in local text. Evidence derived and unverified.
     
 
 ## Prove { #prove }

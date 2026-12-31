@@ -123,6 +123,8 @@ class PensionEnrolmentFee(BaseModel):
         timing: Month whose pay carries it.
         contributors_only: Whether a worker who confers the TFR alone owes
             none (Arco, scheda 'I costi').
+        paper_only: Charge only for confirmed paper enrolment, using the
+            tariff effective on the date of enrolment.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -132,6 +134,7 @@ class PensionEnrolmentFee(BaseModel):
     provenance: RuleProvenance
     timing: EnrolmentFeeTiming = EnrolmentFeeTiming.JOINING_MONTH
     contributors_only: bool = False
+    paper_only: bool = False
 
 
 class EmployerFund(BaseModel):

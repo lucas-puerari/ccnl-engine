@@ -1395,11 +1395,14 @@
         "section": "Oil Art. 27"
       },
       "discriminant": "oil_20_days_substitute",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.higher_duties_by_role.oil_industry",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher_duties/oil_20_days_substitute per Oil Art. 27, reconcile existing bundle and collect variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[oil-from-day-21]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[oil-wait]"
+      ],
+      "remediation": "Pay the general gap from day 21 of protected replacement, with no passage credit. Ordinary duties take day-one pay as the worker-favourable reading despite the section linking compensation to passage. Collect explicit protected replacement status when applicable."
     },
     {
       "id": "higher_duties_sugar_absent_teammate_wage",
@@ -1414,7 +1417,7 @@
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement higher_duties/sugar_absent_teammate_wage per Sugar Art. 27, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Declared residual, Sugar Art. 27, PDF p. 193: this is additional pay at the absent teammate's normal wage, not the higher-level pay gap. The engine does not infer a teammate wage or split it among workers."
     },
     {
       "id": "higher_duties_sugar_difference",
@@ -1425,11 +1428,13 @@
         "section": "Sugar Art. 27"
       },
       "discriminant": "sugar_difference",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.higher_duties_by_role.sugar_industry",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement higher_duties/sugar_difference per Sugar Art. 27, reconcile existing bundle and collect variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_food_general_duties_text.py::test_section_replacement_pay[sugar-from-day-one]"
+      ],
+      "remediation": "Compare actual pay without seniority and add the positive difference of both stated fixed production premiums separately. The own-level premium and eligibility for seasonal workers are not inferred."
     },
     {
       "id": "higher_duties_sugar_turnist_week",
@@ -1444,7 +1449,7 @@
       "calculation": "higher_duties",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement higher_duties/sugar_turnist_week per Sugar Art. 27, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Declared residual, Sugar Art. 27, PDF p. 193: three qualifying higher-duty days extend higher pay through the week. No automatic extension from a dated assignment without actual shifts."
     },
     {
       "id": "higher_duties_temporary_pay_difference",

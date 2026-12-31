@@ -6622,7 +6622,7 @@
     "effective_from": "2025-06-01",
     "effective_until": null,
     "source": "https://www.unionalimentari.com/",
-    "source_hash": "d9a431a833254fb59a8515bb6839307171c592f64202a948c3c0e554a734f0b8",
+    "source_hash": "36f830e40f3a3e798971ef46145d2ea9d2550299d37388876360d57348d07351",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -17266,5 +17266,133 @@
         }
       }
     }
-  }
+  },
+  "dual_apprenticeship": [
+    {
+      "name": "first_level",
+      "programme": "first_level",
+      "destination_levels": [
+        "Q",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "P1",
+        "P2",
+        "P3A",
+        "P3B",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "periods": [
+        {
+          "months_from": 0,
+          "months_until": 12,
+          "work_rate": "0.45"
+        },
+        {
+          "months_from": 12,
+          "months_until": 24,
+          "work_rate": "0.55"
+        },
+        {
+          "months_from": 24,
+          "months_until": 36,
+          "work_rate": "0.65"
+        },
+        {
+          "months_from": 36,
+          "months_until": 48,
+          "work_rate": "0.70"
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "work",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "confapi-2016-dual",
+            "title": "Accordo interconfederale Confapi 22 dicembre 2016",
+            "kind": "associazione",
+            "url": "https://www.fiscoetasse.com/BusinessCenter/download/Accordo-quadro-CONFAPI-apprendistato-2016.pdf",
+            "sha256": "0c5bdc9412f71708c80071214e44a727b989e29a51d81845f95e260186e0ed66",
+            "published_on": "2016-12-22"
+          },
+          "section": "Point 3, Art. 43",
+          "quote": "non inferiore al 45% della retribuzione di riferimento spettante per",
+          "page": "2"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:04:47Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Apply the four year-specific minima to work hours at the agreed reference level. Employer training is paid at 10% of the applicable rate; external training is unpaid."
+      }
+    },
+    {
+      "name": "third_level",
+      "programme": "third_level",
+      "destination_levels": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "Q"
+      ],
+      "periods": [
+        {
+          "programme_months_up_to": 12,
+          "work_rate": "1",
+          "levels_below": 1
+        },
+        {
+          "programme_months_over": 12,
+          "half": 1,
+          "work_rate": "1",
+          "levels_below": 2
+        },
+        {
+          "programme_months_over": 12,
+          "half": 2,
+          "work_rate": "1",
+          "levels_below": 1
+        }
+      ],
+      "company_training_rate": "0.10",
+      "company_training_on": "work",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "confapi-2016-dual",
+            "title": "Accordo interconfederale Confapi 22 dicembre 2016",
+            "kind": "associazione",
+            "url": "https://www.fiscoetasse.com/BusinessCenter/download/Accordo-quadro-CONFAPI-apprendistato-2016.pdf",
+            "sha256": "0c5bdc9412f71708c80071214e44a727b989e29a51d81845f95e260186e0ed66",
+            "published_on": "2016-12-22"
+          },
+          "section": "Point 4, Art. 45",
+          "quote": "per la prima metà del periodo di apprendistato: due livelli sotto quello di",
+          "page": "2"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T12:04:47Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "One lower level on programmes up to one year; otherwise two then one at halfway. Employer training is paid at 10% of the applicable rate; external training is unpaid. Do not invent missing grades at the bottom of a ladder. The separate industrial bakery ladder is not inferred."
+      }
+    }
+  ]
 }

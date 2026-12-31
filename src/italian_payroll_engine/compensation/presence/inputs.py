@@ -52,7 +52,11 @@ def validate_duty_days(
 
 
 def validate_presence_days(
-    work_days: int | None, site_days: int | None, *, owner: str
+    work_days: int | None,
+    site_days: int | None,
+    *,
+    owner: str,
+    eligible_days: int | None = None,
 ) -> None:
     """Check nonnegative days and that site days are a subset of work days.
 
@@ -63,6 +67,7 @@ def validate_presence_days(
     for name, value in (
         ("presence_days", work_days),
         ("site_presence_days", site_days),
+        ("allowance_eligible_days", eligible_days),
     ):
         if value is not None and (type(value) is not int or not 0 <= value <= 31):
             msg = f"{owner}.{name} must be between 0 and 31"

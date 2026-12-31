@@ -50,6 +50,7 @@ from italian_payroll_engine.sickness.day.recognition.rules import (
 from italian_payroll_engine.sickness.day.worker.rules import (
     part_lost,
     rate_below_inps,
+    training_waiting_rate,
     worker_rate,
 )
 from italian_payroll_engine.sickness.history.models import unbroken_since
@@ -176,7 +177,11 @@ def _classify(
     not_yet, stay = day_conditions(rules, ccnl, day, hospital=hospital)
     if index <= rules.inps.carenza_days:
         unpaid = not_yet or ccnl.beyond_comporto
-        carenza = _ZERO if unpaid else max(ccnl.carenza_rate, stay)
+        carenza = (
+            _ZERO
+            if unpaid
+            else max(training_waiting_rate(rules, ccnl.carenza_rate), stay)
+        )
         return _Day(SickDayKind.CARENZA, _ZERO, carenza, daily_share=daily_share)
     band = rules.inps.band_rate(index) if rules.inps_cover else _ZERO
     paid = band > _ZERO and within
@@ -186,14 +191,38 @@ def _classify(
         return _Day(SickDayKind.BEYOND_COMPORTO, rate, rate, direct)
     if ccnl.employer_unpaid:
         return _Day(SickDayKind.INDEMNIFIED, rate, rate, direct)
-    kind = SickDayKind.INDEMNIFIED
+    indemnified = _Day(SickDayKind.INDEMNIFIED, rate, rate, direct, daily_share)
     if not_yet:
-        return _Day(kind, rate, rate, direct, daily_share, ccnl_rate=_ZERO)
+        return replace(indemnified, ccnl_rate=_ZERO)
     follows = part_lost(rules.ccnl, hospital=hospital, holiday=day in rules.holidays)
     lost = band - rate if paid and follows else _ZERO
+    return _integrated_day(
+        indemnified, rules, ccnl, index, paid=paid, lost=lost, stay=stay
+    )
+
+
+def _integrated_day(
+    day: _Day,
+    rules: SickPayRules,
+    ccnl: CcnlDay,
+    index: int,
+    *,
+    paid: bool,
+    lost: Decimal,
+    stay: Decimal,
+) -> _Day:
+    """Apply the selected integration without changing the statutory rate.
+
+    Returns:
+        The day with an addition or with the existing target-based integration.
+    """
+    rate = day.inps_rate
+    additive = rules.additive_rate(index, rate)
+    if additive is not None:
+        return replace(day, worker_rate=additive, daily_share=_ZERO)
     worker = worker_rate(ccnl, rules.ccnl, rate + lost, paid, stay)
     own = rate_below_inps(ccnl, worker, rate + lost)
-    return _Day(kind, rate, worker - lost, direct, daily_share, lost, own)
+    return replace(day, worker_rate=worker - lost, lost=lost, ccnl_rate=own)
 
 
 def _job_state(day: _Day, rules: SickPayRules, index: int, length: int) -> JobState:

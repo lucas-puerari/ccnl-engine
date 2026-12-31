@@ -137,12 +137,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti (2 clausole) | Art. 56 lett. I | non ancora calcolata |
     | Permessi retribuiti | Art. 71 c. 13 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 8 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 22 c. 2 | non ancora calcolata |
     | Infortunio sul lavoro | Art. 22 c. 6 | non ancora calcolata |
-    | Malattia | Art. 21 c. 15 | non ancora calcolata |
+    | Malattia | Art. 21 c. 15 | calcolata, lettura da confermare |
     | Malattia (3 clausole) | Art. 21 c. 5 | calcolata |
     | Malattia | Art. 21 cc. 17-19 | non ancora calcolata |
     | Malattia | Art. 82(23, 30–32) | calcolata, lettura da confermare |

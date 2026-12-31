@@ -9,8 +9,8 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 736 | 3004 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| pubblica-amministrazione | 14 | 7 809 255 | 0 | 495 | 423 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1278 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| pubblica-amministrazione | 14 | 7 809 255 | 0 | 570 | 423 | 0 | `funzioni-centrali-aran` |
+| industria | 47 | 5 358 485 | 0 | 1285 | 4856 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
@@ -73,18 +73,18 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | CCNL | Lavoratori | Stato della verifica | Regole deboli | Derivate | Verificate | Fonte | Responsabile | Prossimo controllo |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`afam-aran`](../contracts/afam-aran.md) | 1 254 737 | draft | 0 | 19 | 26 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`afam-aran`](../contracts/afam-aran.md) | 1 254 737 | draft | 0 | 21 | 26 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`enti-ricerca-aran`](../contracts/enti-ricerca-aran.md) | 1 254 737 | draft | 0 | 26 | 34 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`istruzione-ricerca-aran`](../contracts/istruzione-ricerca-aran.md) | 1 254 737 | draft | 0 | 62 | 60 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-aran`](../contracts/universita-aran.md) | 1 254 737 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-tecnologi-aran`](../contracts/universita-tecnologi-aran.md) | 1 254 737 | draft | 0 | 9 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | draft | 0 | 58 | 77 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 12 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
+| [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | draft | 0 | 86 | 77 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 24 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 52 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
 | [`forze-polizia-ordinamento-civile`](../contracts/forze-polizia-ordinamento-civile.md) | 133 775 | draft | 0 | 130 | 73 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-area-sanita-aran`](../contracts/dirigenza-sanitaria-area-sanita-aran.md) | 133 021 | draft | 0 | 52 | 5 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-medico-veterinaria-aran`](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | 133 021 | draft | 0 | 37 | 40 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`dirigenza-funzioni-locali-aran`](../contracts/dirigenza-funzioni-locali-aran.md) | 8 222 | draft | 0 | 11 | 2 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`dirigenza-funzioni-locali-aran`](../contracts/dirigenza-funzioni-locali-aran.md) | 8 222 | draft | 0 | 15 | 2 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-istruzione-ricerca-aran`](../contracts/dirigenza-istruzione-ricerca-aran.md) | 8 126 | draft | 0 | 17 | 0 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-funzioni-centrali-aran`](../contracts/dirigenza-funzioni-centrali-aran.md) | 6 169 | draft | 0 | 16 | 6 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 
@@ -135,7 +135,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`metalmeccanica-cooperative`](../contracts/metalmeccanica-cooperative.md) | 13 145 | draft | 0 | 6 | 67 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`materiali-costruzione-lapidei-confapi`](../contracts/materiali-costruzione-lapidei-confapi.md) | 12 342 | draft | 0 | 9 | 101 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`cemento-calce-gesso-industria`](../contracts/cemento-calce-gesso-industria.md) | 9 963 | draft | 0 | 31 | 68 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`anas`](../contracts/anas.md) | 6 753 | draft | 0 | 18 | 41 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`anas`](../contracts/anas.md) | 6 753 | draft | 0 | 25 | 41 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`funivie-anef`](../contracts/funivie-anef.md) | 6 364 | draft | 0 | 11 | 44 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`attivita-minerarie-assorisorse`](../contracts/attivita-minerarie-assorisorse.md) | 1 670 | draft | 0 | 2 | 93 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`tabacco-apti`](../contracts/tabacco-apti.md) | 243 | draft | 0 | 24 | 49 | parte firmataria o fonte ufficiale | nessuno | nessuno |

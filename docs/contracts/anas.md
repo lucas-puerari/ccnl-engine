@@ -8,7 +8,7 @@
 | **Codice CNEL** | T511 |
 | **Ultimo rinnovo** | 18 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 4 su 108 |
+| **Clausole con risposta** | 4 su 110 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -158,15 +158,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 55 c. 2 | non ancora calcolata |
     | Congedo parentale | Art. 56 | non ancora calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 16 clausole, 3 calcolate"
+??? note "Indennità, trasferte e rimborsi: 18 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di bilinguismo | Art. 115 | non ancora calcolata |
-    | Indennità di cassa | Art. 108 | non ancora calcolata |
+    | Indennità di cassa | Art. 108 | calcolata, lettura da confermare |
+    | Indennità di cassa | Protocol point 3, printed p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
     | Indennità di missione | Art. 50 A | calcolata, lettura da confermare |
     | Indennità di missione | Art. 50 B | calcolata, lettura da confermare |
     | Indennità di missione | Art. 53 | non ancora calcolata |
-    | Indennità di rischio | Art. 108 | non ancora calcolata |
+    | Indennità di rischio | Art. 108 | calcolata, lettura da confermare |
+    | Indennità di rischio | Protocol point 3, printed p. 121 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) | calcolata, lettura da confermare |
     | Indennità di zona | Art. 109 | non ancora calcolata |
     | Indennità di zona | Art. 109 cc. 6-10 | non ancora calcolata |
     | Indennità fissa contrattuale | Art. 97 B | calcolata, lettura da confermare |
@@ -215,6 +217,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 116 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 116 c. 3 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 116 cc. 1-2 | non ancora calcolata |
+
+## Limiti chiusi
+
+- `anas_protocol_rates_missing`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/anas.md#voci-chiuse).
 
 ## Per saperne di più
 

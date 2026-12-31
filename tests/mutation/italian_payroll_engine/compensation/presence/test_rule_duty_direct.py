@@ -96,17 +96,17 @@ def test_fraction_selects_duty_and_ordinary_days() -> None:
     """Certified days override attendance; ordinary days count ferie only when due."""
     duty = ((Decimal(1), Decimal(4)),)
     assert (
-        _paid_fraction(_rule(duty_floor=Decimal("0.5")), _DAY, 3, 2, Decimal(1), None)
+        _paid_fraction(_rule(duty_floor=Decimal("0.5")), _DAY, 3, Decimal(1), None)
         is None
     )
     assert _paid_fraction(
-        _rule(duty_floor=Decimal("0.5")), _DAY, 3, 2, Decimal(1), duty
+        _rule(duty_floor=Decimal("0.5")), _DAY, 3, Decimal(1), duty
     ) == Decimal("0.5")
-    assert _paid_fraction(_rule(), _DAY, 3, 2, Decimal(1), duty) == Decimal(3)
-    assert _paid_fraction(
-        _rule(day_kind="site"), _DAY, 3, 2, Decimal(1), duty
-    ) == Decimal(2)
-    assert _paid_fraction(_rule(), _DAY, None, None, Decimal(0), None) is None
+    assert _paid_fraction(_rule(), _DAY, 3, Decimal(1), duty) == Decimal(3)
+    assert _paid_fraction(_rule(day_kind="site"), _DAY, 2, Decimal(1), duty) == Decimal(
+        2
+    )
+    assert _paid_fraction(_rule(), _DAY, None, Decimal(0), None) is None
     ferie = _rule(ferie_from=date(2026, 3, 10))
-    assert _paid_fraction(ferie, _DAY, None, None, Decimal(2), None) == Decimal(2)
-    assert _paid_fraction(ferie, date(2026, 3, 9), None, None, Decimal(2), None) is None
+    assert _paid_fraction(ferie, _DAY, None, Decimal(2), None) == Decimal(2)
+    assert _paid_fraction(ferie, date(2026, 3, 9), None, Decimal(2), None) is None

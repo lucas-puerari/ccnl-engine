@@ -79,6 +79,21 @@ def _days(days: int, share: Decimal) -> int:
     return max(int(days * share), 1)
 
 
+def proportional_limit(
+    cumulation: SicknessCumulation, worker: SicknessWorker, limit: int
+) -> int:
+    """Scale job protection independently of lookback and pay bands.
+
+    Returns:
+        The proportional calendar ceiling for an eligible vertical schedule.
+    """
+    if cumulation.vertical_comporto_proportion is None or not is_vertical(
+        worker.work_pattern, worker.week_days
+    ):
+        return limit
+    return _days(limit, _share(worker))
+
+
 def with_vertical_limits(
     cumulation: SicknessCumulation, worker: SicknessWorker
 ) -> SicknessCumulation:

@@ -29,8 +29,9 @@ class StandbyKind(StrEnum):
 
     Attributes:
         HOURS: Hours of standby, paid at the working-day rate per hour.
-        HOLIDAY_HOURS: Hours of standby on a holiday, for a CCNL that pays them
-            a share of the normal hour (``StandbyRules.hour_shares``).
+        HOLIDAY_HOURS: Hours on a public holiday or qualifying weekly rest
+            day, where the CCNL prices them through ``hour_shares`` or
+            ``holiday_turn_multiplier``.
         WORKED_DAY: Day of 16 hours on a working day.
         REST_DAY: Day of 24 hours on a rest day.
         HOLIDAY: Day of 24 hours on a public holiday.

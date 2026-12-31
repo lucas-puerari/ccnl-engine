@@ -101,9 +101,9 @@ Il bundle contiene <!-- trust:rules-missing -->0<!-- /trust:rules-missing --> re
 
 ## Limiti del modello { #model-limitations }
 
-Restano <!-- trust:limitations-holding -->25<!-- /trust:limitations-holding --> limiti. Di questi, <!-- trust:limitations-current -->7<!-- /trust:limitations-current --> possono bloccare un cedolino calcolato con le regole del <!-- trust:limitations-year -->2026<!-- /trust:limitations-year -->, <!-- trust:limitations-later -->16<!-- /trust:limitations-later --> contano solo dagli anni successivi e <!-- trust:limitations-none -->2<!-- /trust:limitations-none --> non bloccano alcun calcolo.<!-- trust:limitations-past --><!-- /trust:limitations-past -->
+Restano <!-- trust:limitations-holding -->24<!-- /trust:limitations-holding --> limiti. Di questi, <!-- trust:limitations-current -->6<!-- /trust:limitations-current --> possono bloccare un cedolino calcolato con le regole del <!-- trust:limitations-year -->2026<!-- /trust:limitations-year -->, <!-- trust:limitations-later -->16<!-- /trust:limitations-later --> contano solo dagli anni successivi e <!-- trust:limitations-none -->2<!-- /trust:limitations-none --> non bloccano alcun calcolo.<!-- trust:limitations-past --><!-- /trust:limitations-past -->
 
-<!-- trust:limitations-closed -->Limiti chiusi con una fonte: 124; limiti chiusi con una nostra scelta: 54.<!-- /trust:limitations-closed -->
+<!-- trust:limitations-closed -->Limiti chiusi con una fonte: 125; limiti chiusi con una nostra scelta: 54.<!-- /trust:limitations-closed -->
 
 Il risultato elenca i limiti che riguardano quel cedolino in `result.assurance.limitations` e i motivi di blocco in `result.blockers`. Per le clausole non ancora lette, consulta la [completezza dei contratti](completeness.md).
 

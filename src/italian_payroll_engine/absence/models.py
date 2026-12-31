@@ -158,6 +158,8 @@ class AbsenceRules(BaseModel):
     ``provenance`` links this rule to its source CCNL article;
     ``declared_reading`` opts a derived ``by_30`` rule into pricing whole
     unpaid days where the agreement does not state the daily quota;
+    ``declared_day_provenance`` cites a separate thirtieth for whole unpaid
+    days without changing the general daily rule;
     ``week_days_methods`` the methods of a stated full-time week;
     ``weekly_daily_quota`` measures a day as the hourly quota times the
     dated contractual weekly hours divided by the working days of the week;
@@ -203,6 +205,7 @@ class AbsenceRules(BaseModel):
     base_excluded: tuple[str, ...] | None = None
     unpaid_day: tuple[UnpaidDay, ...] = ()
     declared_reading: bool = False
+    declared_day_provenance: RuleProvenance | None = None
 
     @model_validator(mode="after")
     def _less_hours_by_the_hour(self) -> Self:

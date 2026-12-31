@@ -30,6 +30,12 @@
       "sha256": "55e1579703ca5cadfc56c4ae079da0820d4f760fa2812fd842a2fcd9f4e34418",
       "version": "CCNL 2013-2016",
       "signed_on": "2013-11-28"
+    },
+    {
+      "url": "https://www.fiscoetasse.com/BusinessCenter/download/Accordo-quadro-CONFAPI-apprendistato-2016.pdf",
+      "sha256": "0c5bdc9412f71708c80071214e44a727b989e29a51d81845f95e260186e0ed66",
+      "version": "Accordo interconfederale Confapi 22 dicembre 2016",
+      "signed_on": "2016-12-22"
     }
   ],
   "institutes": [
@@ -1494,6 +1500,28 @@
       "quote": "le Parti fanno riferimento alle norme di legge e alle disposizioni applicative dell'Istituto\ninteressato.",
       "requirement_ids": [
         "workplace_injury_industrial_bakery"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "first_level",
+      "clause": "Point 3, Art. 43",
+      "text": 5,
+      "page": 2,
+      "quote": "non inferiore al 45% della retribuzione di riferimento spettante per",
+      "requirement_ids": [
+        "apprentice_pay_first_level"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "third_level",
+      "clause": "Point 4, Art. 45",
+      "text": 5,
+      "page": 2,
+      "quote": "per la prima metà del periodo di apprendistato: due livelli sotto quello di",
+      "requirement_ids": [
+        "apprentice_pay_third_level"
       ]
     }
   ],

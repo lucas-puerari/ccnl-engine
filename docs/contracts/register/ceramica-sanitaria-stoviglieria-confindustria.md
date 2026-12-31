@@ -10,7 +10,7 @@
 | **Lavoratori** | 26.969 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 20 su 225 |
+| **Clausole con risposta** | 20 su 226 |
 
 [← Scheda del contratto](../ceramica-sanitaria-stoviglieria-confindustria.md)
 

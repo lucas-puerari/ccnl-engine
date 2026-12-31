@@ -13,9 +13,11 @@ from italian_payroll_engine.severance.settlement.fund.services import _Fund
 from italian_payroll_engine.severance.settlement.gap.models import _NO_RULES
 from italian_payroll_engine.severance.settlement.tax.rules import (
     _tax_gap,
+    average_rate,
     cessation_deduction,
 )
 from italian_payroll_engine.termination.inputs import TerminationTFREvent
+from italian_payroll_engine.types import Bracket
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
@@ -62,6 +64,24 @@ def test_a_year_without_the_rule_deducts_nothing() -> None:
     """The deduction is a rule of the year: none stated, none due."""
     rules = _RULES.model_copy(update={"cessation_deduction": None})
     assert cessation_deduction(rules, Decimal(1000)) == Decimal(0)
+
+
+@pytest.mark.parametrize("year", [2026, 2027])
+def test_historical_top_bracket_includes_solidarity(year: int) -> None:
+    """At 110,000, the historical scale gives 5,980 + 2,475 + 25,935 + 4,300."""
+    rules = load_tfr_settlement_rules(year)
+    assert rules is not None
+    brackets = (
+        Bracket(Decimal(28000), Decimal("0.23")),
+        Bracket(Decimal(50000), Decimal("0.33")),
+        Bracket(None, Decimal("0.43")),
+    )
+    reference, rate, scale = average_rate(Decimal(110000), 144, brackets, rules)
+    assert (reference, rate, scale) == (
+        Decimal(110000),
+        Decimal(38690) / Decimal(110000),
+        "2006",
+    )
 
 
 def test_a_year_without_rules_leaves_the_tax_open() -> None:

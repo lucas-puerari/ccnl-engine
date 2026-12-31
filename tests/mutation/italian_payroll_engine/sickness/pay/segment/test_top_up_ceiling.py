@@ -32,7 +32,12 @@ def _rules(*, net_basis: bool, gross_holiday: bool = False) -> SickPayRules:
         employer_share=None,
         rate_of_integration=False,
     )
-    return cast("SickPayRules", SimpleNamespace(ccnl=ccnl, holidays=frozenset({_DAY})))
+    return cast(
+        "SickPayRules",
+        SimpleNamespace(
+            ccnl=ccnl, holidays=frozenset({_DAY}), indemnity_additions=None
+        ),
+    )
 
 
 @pytest.mark.parametrize(

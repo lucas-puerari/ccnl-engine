@@ -20250,7 +20250,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/vetro_lampade/260409_VETRO_RINNOVO_ACCORDO_2026-2028_TABELLE.pdf",
     "source_type": "contracting_party",
-    "source_hash": "bd00d07fe8f2ed371c8d578d2c7a08bc372807c6dd534d36921cdaefb7f995ee"
+    "source_hash": "92be01195f49082c75988e276c677481d26eaa363ef7e89f195ce38a39d333d0"
   },
   "work_rules": {
     "parental_hourly": {
@@ -23168,7 +23168,31 @@
           "extraction_timestamp": "2026-12-31T02:06:22.566341+00:00",
           "effective_from": "2023-01-01",
           "verification_status": "unverified"
-        }
+        },
+        "corroboration": [
+          {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-3739",
+                "title": "CCNL vetro 29 novembre 2002, Annex 6",
+                "kind": "cnel",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/3739",
+                "sha256": "9605bb86d69ee6c340c66a2a9b27d08e833cfb6b85d18fd121ae44b8bfaef357",
+                "published_on": "2002-11-29"
+              },
+              "section": "Annex 6 points 1.1 and 1.3, text lines 8055-8185",
+              "quote": "IMPORTI DI CONTINGENZA CONGLOBATI AL 13 APRILE 2001"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T11:59:59Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Read the historical table headed 13 April as the amounts incorporated under the agreement of 29 May, referred to in Art. 31. First mechanized processing only: 12% of the existing tabular base inclusive of IPO less historical contingency. Lamps and eligibility at the tariff-group level are not inferred."
+          }
+        ]
       },
       "minimum_by_level": {
         "TR_1": {
@@ -23368,7 +23392,139 @@
               "value": "0.12"
             }
           ]
+        },
+        "F": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "E": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "E2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "E3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "D": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "D2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "D3": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "C": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "C2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "B": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "B2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "A": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
+        },
+        "A2": {
+          "periods": [
+            {
+              "valid_from": "2026-01-01",
+              "valid_until": null,
+              "value": "0.12"
+            }
+          ]
         }
+      },
+      "base_deduction": {
+        "F": "512.61",
+        "E": "514.95",
+        "E2": "517.12",
+        "E3": "517.12",
+        "D": "518.86",
+        "D2": "521.76",
+        "D3": "521.76",
+        "C": "522.29",
+        "C2": "523.53",
+        "B": "528.14",
+        "B2": "528.14",
+        "A": "532.11",
+        "A2": "532.25"
       }
     }
   }

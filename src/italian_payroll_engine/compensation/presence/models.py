@@ -19,7 +19,8 @@ class DailyPresenceAllowance(BaseModel):
 
     ``role`` requires a stated worker role; ``excluded_role`` disqualifies a
     worker holding it. Both are generic role codes supplied by the agreement.
-    ``day_kind`` selects days at work or the subset worked at the work site.
+    ``day_kind`` selects days at work, at the work site, or days the caller
+    counts under a contractual rule that may include absences.
     ``exclusive_group`` prevents simultaneously paying incompatible brackets.
     ``ferie_from`` also pays the rate on each working day of ferie taken
     from that date (Assaeroporti G24 c. 4: from 1 July 2025 the allowance
@@ -46,7 +47,7 @@ class DailyPresenceAllowance(BaseModel):
     rate: TimeSeries
     role: str | None = None
     excluded_role: str | None = None
-    day_kind: Literal["work", "site"] = "work"
+    day_kind: Literal["work", "site", "eligible"] = "work"
     exclusive_group: str | None = None
     tfr_relevant: bool = True
     ferie_from: date | None = None

@@ -76,6 +76,8 @@ def enrolment_fee_due(
     fee = fund.enrolment_fee
     if fee is None or (fee.contributors_only and enrolment.tfr_only):
         return EnrolmentFeeDue()
+    if fee.paper_only and not enrolment.paper_enrolment:
+        return NO_FEE
     joined = enrolment.enrolled_on
     run = month_number(competence)
     if joined is None:
@@ -87,16 +89,13 @@ def enrolment_fee_due(
     if hired is not None and joined < hired:
         return EnrolmentFeeDue()
     charged = max(_charged_in(fee.timing, joined, hired), first_due)
-    if charged != run or fee.employer.period_at(competence) is None:
+    tariff_on = joined if fee.paper_only else competence
+    if charged != run or fee.employer.period_at(tariff_on) is None:
         return EnrolmentFeeDue()
     employee = (
-        fee.employee.value_at(competence)
-        if fee.employee.period_at(competence)
-        else _ZERO
+        fee.employee.value_at(tariff_on) if fee.employee.period_at(tariff_on) else _ZERO
     )
-    return EnrolmentFeeDue(
-        employer=fee.employer.value_at(competence), employee=employee
-    )
+    return EnrolmentFeeDue(employer=fee.employer.value_at(tariff_on), employee=employee)
 
 
 def _charged_in(timing: EnrolmentFeeTiming, joined: date, hired: date | None) -> int:

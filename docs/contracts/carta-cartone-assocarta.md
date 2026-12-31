@@ -88,6 +88,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Elemento perequativo | Page 38 | non ancora calcolata |
     | Interessi per ritardo della paga | Art. 72 | non ancora calcolata |
+    | Minimo tabellare | Art. 100, PDF p. 137 | non ancora calcolata |
     | Minimo tabellare | Page 15 | non ancora calcolata |
     | Minimo tabellare | Page 16 | calcolata, lettura da confermare |
     | Minimo tabellare | Page 16 | non ancora calcolata |
@@ -101,7 +102,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Page 86 | non ancora calcolata |
     | Minimo tabellare | Page 91 | non ancora calcolata |
     | Minimo tabellare | Page 92 | calcolata, lettura da confermare |
-    | Minimo tabellare (2 clausole) | Page 93 | non ancora calcolata |
+    | Minimo tabellare | Page 93 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 6 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
@@ -198,12 +199,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Page 8 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 12 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 15 clausole, 7 calcolate"
+??? note "Malattia e infortunio: 15 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Page 14 | non ancora calcolata |
-    | Infortunio sul lavoro | Page 69 | calcolata, lettura da confermare |
-    | Infortunio sul lavoro | Page 90 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Apprenticeship, PDF p. 41 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 70(b), PDF p. 113 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 91, PDF p. 129 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Page 91 | non ancora calcolata |
     | Infortunio sul lavoro | Page 92 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 70 | calcolata |

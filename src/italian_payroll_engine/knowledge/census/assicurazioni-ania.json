@@ -3,6 +3,23 @@
   "ccnl_id": "assicurazioni-ania",
   "requirements": [
     {
+      "id": "absence_unpaid_day_declared_thirtieth",
+      "institute": "absence",
+      "variant": "unpaid_day_declared_thirtieth",
+      "source": {
+        "document_id": "assicurazioni-ania-text-6",
+        "section": "Chapter XV, PDF p. 34"
+      },
+      "discriminant": "unpaid_day_declared_thirtieth",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.absence_rules.declared_day_provenance",
+      "calculation": "absence",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/absence/test_declared_day.py::test_separate_declared_thirtieth_keeps_the_ordinary_rule"
+      ],
+      "remediation": "Use 1/30 of monthly pay for a whole working day of unpaid absence, a declared reading of the insurer practice rather than a national absence clause. It does not change the ordinary day quota or special settlements. The engine emits a non-blocking notice and accepts a stated rate."
+    },
+    {
       "id": "annual_leave_absence_reduction_and_illness_interruption",
       "institute": "annual_leave",
       "variant": "absence_reduction_and_illness_interruption",

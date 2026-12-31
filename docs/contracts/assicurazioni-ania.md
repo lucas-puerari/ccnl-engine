@@ -8,7 +8,7 @@
 | **Codice CNEL** | J121 |
 | **Ultimo rinnovo** | 13 maggio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 193 |
+| **Clausole con risposta** | 12 su 194 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -167,9 +167,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 112 | calcolata |
     | Domeniche e festività | art. 29 | non ancora calcolata |
 
-??? note "Ferie, permessi e congedi: 30 clausole, 3 calcolate"
+??? note "Ferie, permessi e congedi: 31 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Assenze dal lavoro | Chapter XV, PDF p. 34 | calcolata, lettura da confermare |
     | Congedo per servizio militare | art. 59 | non ancora calcolata |
     | Ferie | Art. 136 | non ancora calcolata |
     | Ferie | Art. 33 | calcolata, lettura da confermare |

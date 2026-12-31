@@ -8,7 +8,7 @@
 | **Codice CNEL** | N/A |
 | **Ultimo rinnovo** | 24 marzo 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 16 su 65 |
+| **Clausole con risposta** | 17 su 67 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -88,11 +88,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 14 | calcolata, lettura da confermare |
     | Domeniche e festività | Art. 15 | calcolata, lettura da confermare |
 
-??? note "Ferie, permessi e congedi: 6 clausole, 2 calcolate"
+??? note "Ferie, permessi e congedi: 7 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assenze dal lavoro | D.P.R. 737/1981, Art. 4 (per analogia) | calcolata, lettura da confermare |
     | Congedo per vittime di violenza | Art. 25 | calcolata |
+    | Congedo straordinario | Art. 7 c. 1 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:2026-10-13;226~art7) | non cambia la busta paga |
     | Ferie | Art. 28 | non ancora calcolata |
     | Permessi brevi | Art. 10 [↗](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf) | non ancora calcolata |
     | Permessi per attività scientifica | Art. 27 | non ancora calcolata |
@@ -151,6 +152,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Buoni pasto | Art. 7 | non ancora calcolata |
+
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Multa disciplinare | Art. 4 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1981-10-25;737~art4) | calcolata, lettura da confermare |
 
 ## Limiti chiusi
 

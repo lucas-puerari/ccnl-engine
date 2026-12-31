@@ -12,6 +12,9 @@ from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.leave.term.models import TermLeaveBank
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
+from italian_payroll_engine.sickness.comporto.diagnosis.models import (
+    DiagnosisProtection,
+)
 from italian_payroll_engine.sickness.comporto.disability.models import (
     DisabilityExtension,
 )
@@ -23,7 +26,10 @@ from italian_payroll_engine.sickness.comporto.models import (
 )
 from italian_payroll_engine.sickness.event.models import EventPay, YearBandPay
 from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
-from italian_payroll_engine.sickness.integration.band.models import SicknessDayBand
+from italian_payroll_engine.sickness.integration.band.models import (
+    IndemnityAdditions,
+    SicknessDayBand,
+)
 from italian_payroll_engine.sickness.integration.condition.models import CarenzaByEvent
 from italian_payroll_engine.sickness.integration.contract.models import (
     ContractShareComporto,
@@ -145,6 +151,7 @@ class SicknessRules(BaseModel):
             ``None`` means no upper boundary.
         site_allowance_provenance: Source of the episode-day boundaries.
         hospital_daily_allowance: Daily allowance separate from sickness integration.
+        no_fund_additions: Additions to indemnity where no regional fund exists.
         hospital_employer_share: Share of the gross daily pay the employer
             pays on each day of a hospital stay within the comporto: on top
             of the INPS share of an indemnified day, at least this share on a
@@ -210,6 +217,7 @@ class SicknessRules(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     carenza_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
+    first_training_year_waiting_rate: Decimal | None = Field(default=None, ge=0, le=1)
     full_pay_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
     tiers: tuple[SicknessTier, ...] = Field(default=())
     day_bands: tuple[SicknessDayBand, ...] = Field(default=())
@@ -240,6 +248,7 @@ class SicknessRules(BaseModel):
     integration_year_days: int | None = Field(default=None, ge=1)
     integration_year_hospital_exempt: bool = False
     comporto_windows: tuple[ComportoWindow, ...] = ()
+    diagnosis_protection: DiagnosisProtection | None = None
     vertical_window_proportional: bool = False
     comporto_bands: tuple[ComportoBand, ...] = ()
     continuous_comporto_days: int | None = Field(default=None, ge=1)
@@ -271,6 +280,7 @@ class SicknessRules(BaseModel):
     after_probation: bool | Literal["apprentices"] = False
     permanent_only: bool = False
     employer_share: Decimal | None = Field(default=None, ge=0, le=1)
+    no_fund_additions: IndemnityAdditions | None = None
     rate_of_integration: bool = False
     hourly_employer_integration: HourlyEmployerIntegration | None = None
     annual_daily_share: Decimal | None = Field(default=None, ge=0, le=1)

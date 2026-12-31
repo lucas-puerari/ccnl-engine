@@ -8,7 +8,7 @@
 | **Codice CNEL** | F032 |
 | **Ultimo rinnovo** | 8 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 169 |
+| **Clausole con risposta** | 12 su 170 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -228,7 +228,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo pensione (4 clausole) | Art. 61 | non ancora calcolata |
     | Fondo sanitario | Art. 61 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 12 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 13 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Multa disciplinare | Art. 66 | non ancora calcolata |
@@ -240,6 +240,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 6 A | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 61 | non ancora calcolata |
     | Sospensione disciplinare | Art. 66 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 42, PDF p. 132 | calcolata, lettura da confermare |
     | Trattenuta per assenza | Art. 72 b) | calcolata, lettura da confermare |
     | Trattenute per danni materiali | Art. 64 | non ancora calcolata |
     | Trattenute sindacali | Art. 19 | non ancora calcolata |

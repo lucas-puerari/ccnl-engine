@@ -175,6 +175,13 @@ def declared_day_rules(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceRules 
     rules = stated_rules(terms)
     if event.working_days is None or rules is None or not rules.declared_reading:
         return None
+    if rules.declared_day_provenance is not None:
+        rules = rules.model_copy(
+            update={
+                "daily_divisor_method": DailyDivisorMethod.BY_30,
+                "provenance": rules.declared_day_provenance,
+            }
+        )
     if (
         rules.daily_divisor_method is not DailyDivisorMethod.BY_30
         or rules.provenance is None
@@ -292,7 +299,7 @@ def day_base(
     """
     if terms.part_time or terms.hours_changes:
         terms = replace(terms, chain=terms.month_chain)
-    if declared_day_rules(event, terms) is rules:
+    if declared_day_rules(event, terms) == rules:
         return _declared_base(event, terms, rules)
     return pay_divided(event, terms, rules)
 
@@ -332,7 +339,7 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
         days,
         count,
         base,
-        declared_reading=declared_day_rules(event, terms) is rules,
+        declared_reading=declared_day_rules(event, terms) == rules,
     )
 
 

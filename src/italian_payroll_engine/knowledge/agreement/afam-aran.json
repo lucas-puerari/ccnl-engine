@@ -53,6 +53,20 @@
         "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
         "pages": [],
         "published_on": "2007-11-29"
+      },
+      {
+        "document_id": "ccni-scuola-1999-08-31",
+        "title": "CCNI Scuola 31 August 1999",
+        "kind": "associazione",
+        "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
+        "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea"
+      },
+      {
+        "document_id": "espero-cost-sheet-2026-12",
+        "title": "Fondo Scuola Espero, Scheda I costi, 17 December 2026",
+        "kind": "altro",
+        "url": "https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf",
+        "sha256": "8f0b53e0a4548c3a02f97357f159783e0d445aa99acb1c4f871a67d8a47df828"
       }
     ],
     "extraction": {
@@ -4536,6 +4550,48 @@
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-afam-espero"
           }
+        },
+        "enrolment_fee": {
+          "employer": {
+            "periods": [
+              {
+                "valid_from": "2026-12-17",
+                "valid_until": null,
+                "value": "0.00"
+              }
+            ]
+          },
+          "employee": {
+            "periods": [
+              {
+                "valid_from": "2026-12-17",
+                "valid_until": null,
+                "value": "2.58"
+              }
+            ]
+          },
+          "paper_only": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "espero-cost-sheet-2026-12",
+                "title": "Fondo Scuola Espero, Scheda I costi, 17 December 2026",
+                "kind": "altro",
+                "url": "https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf",
+                "sha256": "8f0b53e0a4548c3a02f97357f159783e0d445aa99acb1c4f871a67d8a47df828"
+              },
+              "page": "1",
+              "section": "Spese di adesione",
+              "quote": "2,58"
+            },
+            "transformation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T13:29:38.962590+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       }
     ],
@@ -6188,6 +6244,80 @@
           },
           "service_months_threshold": 336,
           "accessory_pay": true
+        },
+        {
+          "code": "TEACHER_DIRECTION_FIXED",
+          "description": "Teacher-director allowance, conservatories and academies",
+          "role": "teacher_director",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "289.56"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccni-scuola-1999-08-31",
+                "title": "CCNI Scuola 31 August 1999",
+                "kind": "associazione",
+                "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
+                "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea"
+              },
+              "page": "62",
+              "section": "Table B, fixed base and row e)",
+              "quote": "spettante in misura unica"
+            },
+            "transformation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:50:42.449847+00:00",
+              "verification_status": "unverified"
+            }
+          }
+        },
+        {
+          "code": "TEACHER_DIRECTION_ISIA",
+          "description": "Teacher-director allowance, ISIA",
+          "role": "teacher_director_isia",
+          "uncommon_role": true,
+          "months_per_year": 12,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "203.48"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccni-scuola-1999-08-31",
+                "title": "CCNI Scuola 31 August 1999",
+                "kind": "associazione",
+                "url": "https://m.flcgil.it/files/pdf/19990831/ccni-1998-2001-del-31-agosto-1999-4331021.pdf",
+                "sha256": "353de7607b16e9e2acd4e3ed96bf6fa0d8fbfa89d318f91bdf0340d572a4c2ea"
+              },
+              "page": "62",
+              "section": "Table B, fixed base",
+              "quote": "importo base in misura 4.728.000"
+            },
+            "transformation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements.",
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T12:50:42.449847+00:00",
+              "verification_status": "unverified"
+            }
+          }
         }
       ],
       "provenance": {
@@ -6234,6 +6364,10 @@
       {
         "kind": "info",
         "text": "ALLOWANCES: RPD of the docenti (Tabella D3) and RPR of the ricercatori (D4) by band of anzianità di servizio (0-14, 15-27, 28 years and more), the CIA of operatori, assistenti and funzionari (D6), 12 instalments; the retribuzione di posizione parte fissa of the Elevate Qualificazioni (D5), annual over 12 (assumed). The banded allowances need the seniority of the worker."
+      },
+      {
+        "kind": "source",
+        "text": "Workplace conduct, not a payroll rule. CCNL AFAM 2002-2005, Art. 18, PDF and printed p. 17: “Ciascuna istituzione dà applicazione, con proprio atto, al codice di condotta”. The institution adopts and communicates its conduct code. No payslip amount is set. The example annex was not found in local text. Evidence derived and unverified."
       }
     ]
   },
@@ -6243,7 +6377,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "4452fa66845260aaa0a7524e5d1150b2b9eb52a6211d1deac739c16b7845b075",
+    "source_hash": "eaf84fac2ab4a3f0c634a7d694a68348ca80478a0a7c257b46bcf61b35ea2e9f",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

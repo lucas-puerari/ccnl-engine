@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
+from typing import Literal
 
 from italian_payroll_engine.absence.insured.inputs import clip
 from italian_payroll_engine.errors import InvalidInputError
@@ -44,6 +45,29 @@ def _check_wages(wages: object) -> None:
         require_decimal(wage, f"{_WAGES}[{year}]", feature=_INJURY, positive=True)
 
 
+def _check_fund_facts(payment: object, days: object) -> None:
+    """Reject unknown fund decisions and invalid annual day counts.
+
+    Raises:
+        InvalidInputError: When a decision or count is not valid.
+    """
+    if payment is not None and (
+        not isinstance(payment, str) or payment not in {"ordinary", "surgery", "none"}
+    ):
+        field = "WorkInjuryEvent.direct_fund_payment"
+        msg = "Invalid direct fund payment"
+        raise InvalidInputError(msg, field=field, feature=_INJURY)
+    if days is None:
+        return
+    field = "WorkInjuryEvent.direct_fund_days_by_year"
+    if not isinstance(days, dict):
+        msg = "Expected counts by year"
+        raise InvalidInputError(msg, field=field, feature=_INJURY)
+    for year, count in days.items():
+        require_int(year, field, feature=_INJURY, minimum=1)
+        require_int(count, f"{field}[{year}]", feature=_INJURY, minimum=0)
+
+
 @dataclass(frozen=True, slots=True)
 class WorkInjuryEvent:
     """A temporary absolute inability after a work injury.
@@ -73,6 +97,10 @@ class WorkInjuryEvent:
             measures its top-up on that period. Omit for current ordinary pay.
         serious_illness_kind: Certified diagnosis for a contractual comporto
             extension. This does not change the INAIL indemnity.
+        direct_fund_payment: Confirmed direct payment with the ordinary or
+            surgical limit, explicit non-payment, or unstated.
+        direct_fund_days_by_year: Days already paid by the fund for other
+            injuries by calendar year; unlisted years have no earlier days.
 
     Raises:
         InvalidInputError: When a field is not of its type or the inability
@@ -89,6 +117,8 @@ class WorkInjuryEvent:
     top_up_days_in_year: int | None = None
     serious_illness_kind: SeriousIllnessKind | None = None
     prior_average_net_monthly_pay: Decimal | None = None
+    direct_fund_payment: Literal["ordinary", "surgery", "none"] | None = None
+    direct_fund_days_by_year: dict[int, int] | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         for name in (
@@ -103,6 +133,7 @@ class WorkInjuryEvent:
             path, count = f"WorkInjuryEvent.{name}", getattr(self, name)
             require_int(count, path, feature=_INJURY, minimum=0, optional=True)
         _check_wages(self.contractual_wage_by_year)
+        _check_fund_facts(self.direct_fund_payment, self.direct_fund_days_by_year)
         if self.serious_illness_kind is not None:
             kind = parse_enum(
                 self.serious_illness_kind,

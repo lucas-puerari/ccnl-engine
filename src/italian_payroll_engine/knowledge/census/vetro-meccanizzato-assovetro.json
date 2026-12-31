@@ -857,6 +857,23 @@
       "remediation": "A participating indirect worker needs a declared agreed contribution share distinct from a time-work average guarantee. At 25% of EUR 40 shared profit the share is EUR 10."
     },
     {
+      "id": "piecework_mechanized_contingency",
+      "institute": "piecework",
+      "variant": "mechanized_contingency",
+      "source": {
+        "document_id": "vetro-meccanizzato-assovetro-text-4",
+        "section": "Annex 6 points 1.1 and 1.3, text lines 8055-8185"
+      },
+      "discriminant": "mechanized_contingency",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/vetro-meccanizzato-assovetro.json#work_rules.piecework",
+      "calculation": "piecework",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_new_piecework_floors[vetro-meccanizzato-assovetro]"
+      ],
+      "remediation": "Read the historical table headed 13 April as the amounts incorporated under the agreement of 29 May, referred to in Art. 31. First mechanized processing only: 12% of the existing tabular base inclusive of IPO less historical contingency. Lamps and eligibility at the tariff-group level are not inferred."
+    },
+    {
       "id": "piecework_minimum_12_percent",
       "institute": "piecework",
       "variant": "minimum_12_percent",
@@ -869,9 +886,10 @@
       "calculation": "piecework",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_secondary_workings_floor"
+        "tests/knowledge/italian_payroll_engine/absence/test_vetro_text.py::test_secondary_workings_floor",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_new_piecework_floors[vetro-meccanizzato-assovetro]"
       ],
-      "remediation": "For mechanized first workings, locate the 29 May 2001 contingency amounts by level and allow IPO as an included wage element alongside existing base_deduction. EUR 12 base less EUR 2 historical contingency plus EUR 1 IPO gives EUR 10.56 profit per 8 hours at 12%."
+      "remediation": "Read the historical table headed 13 April as the amounts incorporated under the agreement of 29 May, referred to in Art. 31. First mechanized processing only: 12% of the existing tabular base inclusive of IPO less historical contingency. Lamps and eligibility at the tariff-group level are not inferred."
     },
     {
       "id": "piecework_nonattributable_shortfall",

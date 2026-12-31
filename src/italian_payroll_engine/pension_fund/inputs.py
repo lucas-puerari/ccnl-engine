@@ -92,6 +92,8 @@ class PensionFundEnrolment:
             ``missing_fact`` blocker.  The day does not delay the
             contributions: a run before the first one the fund collects
             takes no ``pension_fund``.
+        paper_enrolment: Confirm that the member joined on paper. Otherwise
+            a paper-only enrolment fee is not charged.
 
     Raises:
         InvalidInputError: When a field is not of its type, ``fund_code``
@@ -110,6 +112,7 @@ class PensionFundEnrolment:
     seniority_converted_on: date | None = None
     extra_deduction: Decimal | None = None
     enrolled_on: date | None = None
+    paper_enrolment: bool = False
 
     @property
     def tfr_only(self) -> bool:
@@ -132,6 +135,9 @@ class PensionFundEnrolment:
             maximum=_ONE,
         )
         require_bool(self.tfr_to_fund, f"{owner}.tfr_to_fund", feature=PENSION_FEATURE)
+        require_bool(
+            self.paper_enrolment, f"{owner}.paper_enrolment", feature=PENSION_FEATURE
+        )
         if self.tfr_only and not self.tfr_to_fund:
             msg = (
                 f"{owner} with employee_rate 0 confers the TFR alone: "

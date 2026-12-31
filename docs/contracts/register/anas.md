@@ -10,7 +10,7 @@
 | **Lavoratori** | 6.753 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 4 su 108 |
+| **Clausole con risposta** | 4 su 110 |
 
 [← Scheda del contratto](../anas.md)
 
@@ -36,14 +36,14 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 | **Calcolo di base** | ✅ |
 | **Limiti di questo contratto** | — |
 
-Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 41 verified / 18 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 41 verified / 25 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -191,6 +191,17 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
 
 Nessun limite ancora valido registrato per questo contratto.
 
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
+
+!!! note "anas/anas_protocol_rates_missing · base_salary · effetto sugli importi: unknown · chiuso con una fonte"
+    ANAS Art. 108 refers to the 1997 protocol. The historic risk and cash amounts are now computed. Later increases are not known. Continuing duty and the risk-day count are employer facts.
+
+    **Ambito registrato:** si applica `base_salary`.
+
+    **Nota di chiusura:** Resolved by the protocol in CNEL 1291, printed p. 121, and the decision to retain its historical rates pending independent review.
+
 ### Di tutto il motore
 
 I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a-result.md#model-limitations).
@@ -200,6 +211,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | Documento | Tipo | Data | Collegamento |
 |---|---|---|---|
 | https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf | altro | 2025-12-18 | [↗](https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf) |
+| ANAS coordinated CCNL 2006-2009, protocol of 14 February 1997 | cnel | — | [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/1291) |
 
 ??? note "Note di copertura"
     Split model: minimo tabellare + IIS (Indennita Integrativa Speciale, frozen). 7 levels C1-C-B2-B1-B-A1-A. Divisor 156, 13 months. 4 tranches: 01/03/2026, 01/09/2026, 01/03/2027, 01/07/2027.

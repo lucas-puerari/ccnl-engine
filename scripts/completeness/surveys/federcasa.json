@@ -6,6 +6,12 @@
       "sha256": "4c9e5b5a0a22a0712fbbe475c9cc77248f0e0a33b3c338fab6881915146c2c0c",
       "version": "CCNL 2022-2024",
       "signed_on": "2024-11-06"
+    },
+    {
+      "url": "https://www.ildiariodellavoro.it/wp-content/plugins/download-attachments/includes/download.php?id=61217",
+      "sha256": "a45ecc44ab12db77b6b10db296b66dbbb124a51c4cadee274a386c27e2bdf08d",
+      "version": "Accordo interconfederale Confindustria 18 maggio 2016",
+      "signed_on": "2016-05-18"
     }
   ],
   "institutes": [
@@ -700,6 +706,28 @@
       "quote": "spetta al lavoratore la retribuzione intera sino alla guarigione clinica.",
       "requirement_ids": [
         "workplace_injury_until_recovery"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "first_level",
+      "clause": "Point 3, Art. 43",
+      "text": 1,
+      "page": 2,
+      "quote": "non inferiore al 45% della retribuzione di riferimento spettante per",
+      "requirement_ids": [
+        "apprentice_pay_first_level"
+      ]
+    },
+    {
+      "id": "apprentice_pay",
+      "variant": "third_level",
+      "clause": "Point 4, Art. 45",
+      "text": 1,
+      "page": 3,
+      "quote": "per la prima metà del periodo di apprendistato: due livelli sotto quello di",
+      "requirement_ids": [
+        "apprentice_pay_third_level"
       ]
     }
   ],

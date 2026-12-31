@@ -19,6 +19,23 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_forestali_statutory_only_in_payroll[181-0.00]"
       ],
       "remediation": "Continuous OTI cap tested. Independent review, separate spells and direct CIMIF settlement remain open."
+    },
+    {
+      "id": "workplace_injury_cimif_direct_settlement",
+      "institute": "workplace_injury",
+      "variant": "cimif_direct_settlement",
+      "source": {
+        "document_id": "file-ccnl-idraulico-forestali-2021-txt",
+        "section": "Art. 61, printed p. 92 (PDF p. 93)"
+      },
+      "discriminant": "cimif_direct_settlement",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/sistemazioni-idraulico-forestali-operai.json#/work_rules/insured_absence/injury/direct_fund_offset",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/absence/insured/injury/test_direct_fund.py::test_only_confirmed_fund_payment_changes_top_up"
+      ],
+      "remediation": "Offset the employer top-up only if the caller confirms that CIMIF pays. The fund payment is limited by the gap to 80% of global daily wages and by the fund rates and annual limits; no payslip earning. Unknown payment leaves the full top-up and a notice."
     }
   ]
 }

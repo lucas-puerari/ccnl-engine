@@ -22,6 +22,7 @@ from italian_payroll_engine.inputs import (
     Apprentice,
     EmploymentPeriod,
     HigherDuties,
+    IndividualElement,
     SeniorityFact,
     SeniorityPromotion,
     SenioritySource,
@@ -75,6 +76,23 @@ def _duties(result: PeriodResult) -> Decimal:
 def _starts(request: PeriodCalculationRequest, kind: RunKind) -> list[tuple[int, str]]:
     split, _ = split_month(request, _CCNL, kind)
     return [(s.starts_on.day, s.level_code) for s in split.month_segments]
+
+
+@pytest.mark.census("autoferrotranvieri-internavigatori")
+@pytest.mark.parametrize(
+    ("replacement", "expected"),
+    [(False, "35.32"), (True, "0")],
+    ids=["reggenza", "substitution"],
+)
+def test_reggenza_excludes_substitution(replacement: bool, expected: str) -> None:
+    """Pay 1,367.15 - (1,288.97 + 42.86) = 35.32, or zero to a substitute."""
+    request = _request(
+        HigherDuties("110", date(2026, 3, 1), replaces_absent=replacement),
+        ccnl_id="autoferrotranvieri-internavigatori",
+        level_code="100",
+        category=WorkerCategory.OPERAIO,
+    )
+    assert _duties(_run(request)) == Decimal(expected)
 
 
 def test_the_stretches_of_the_month() -> None:
@@ -162,6 +180,22 @@ def test_an_unknown_level_and_an_apprentice() -> None:
         )
     assert raised.value.field == "Employment.higher_duties"
     assert raised.value.feature == "base_salary"
+
+
+@pytest.mark.parametrize(
+    ("role", "gap"), [("oil_industry", "0"), ("sugar_industry", "3.09")]
+)
+def test_cash_above_the_higher_minimum_leaves_only_the_section_premium(
+    role: str, gap: str
+) -> None:
+    """Excess actual pay cannot absorb a separate fixed production premium."""
+    request = _request(
+        HigherDuties("5", date(2026, 3, 1), replaces_absent=False),
+        ccnl_id="alimentari-federalimentare",
+        roles=frozenset({role}),
+        individual_elements=(IndividualElement("duty_cash", Decimal(1000)),),
+    )
+    assert _duties(_run(request)) == Decimal(gap)
 
 
 def test_the_ratei_of_an_end_during_the_duties() -> None:

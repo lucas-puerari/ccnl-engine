@@ -354,15 +354,15 @@
       "institute": "base_salary",
       "variant": "parameter_scale_thirteen_levels",
       "source": {
-        "document_id": "carta-cartone-assocarta-text-0",
-        "section": "Page 93"
+        "document_id": "carta-cartone-assocarta-text-3",
+        "section": "Art. 100, PDF p. 137"
       },
       "discriminant": "parameter_scale_thirteen_levels",
       "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json",
       "calculation": "base_salary",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Use the contractual thirteen-level parameter scale to allocate negotiated C1-centred salary increases; check each 2026–2028 tranche against the actual renewal table."
+      "remediation": "Scale: Q 250, AS 249, A 212, B1 188, B2S 182, B2 174, C1S 161, C1 153, C2 139, C3 129, D1 121, D2 111, E 100. Increments are apportioned by the level parameter divided by 153 at C1. Confirm each renewal tranche separately."
     },
     {
       "id": "base_salary_quadri_annual_guarantee_seven_percent",
@@ -2455,23 +2455,25 @@
       "institute": "workplace_injury",
       "variant": "apprentice",
       "source": {
-        "document_id": "carta-cartone-assocarta-2021",
-        "section": "Page 14"
+        "document_id": "carta-cartone-assocarta-text-3",
+        "section": "Apprenticeship, PDF p. 41"
       },
       "discriminant": "apprentice",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.apprentice_injury_rules",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Locate the signed full apprenticeship clause. Verify an apprentice-specific net target on 1/5 or 1/6 of the contractual week and the INAIL temporary award limit before adding a rule."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_carta_injury_text.py::test_net_target_and_manual_advance[apprentice]"
+      ],
+      "remediation": "No employer advance inferred. The ordinary daily quota is used; the explicit five- or six-day contractual-week basis and individual temporary-award limits are not modelled separately."
     },
     {
       "id": "workplace_injury_impiegati_net_topup",
       "institute": "workplace_injury",
       "variant": "impiegati_net_topup",
       "source": {
-        "document_id": "carta-cartone-assocarta-text-0",
-        "section": "Page 90"
+        "document_id": "carta-cartone-assocarta-text-3",
+        "section": "Art. 91, PDF p. 129"
       },
       "discriminant": "impiegati_net_topup",
       "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.insured_absence.injury",
@@ -2480,15 +2482,15 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_carta_injury_text.py::test_net_target_and_manual_advance[clerical]"
       ],
-      "remediation": "Ordinary net target implemented on an assumed basis from the IPSOA reproduction. Signed full text NOT FOUND. Confirm insured clerical scope and any actual temporary award limits. No advance inferred."
+      "remediation": "No employer advance inferred. Individual temporary-award limits are not modelled separately."
     },
     {
       "id": "workplace_injury_operai_net_topup",
       "institute": "workplace_injury",
       "variant": "operai_net_topup",
       "source": {
-        "document_id": "carta-cartone-assocarta-text-0",
-        "section": "Page 69"
+        "document_id": "carta-cartone-assocarta-text-3",
+        "section": "Art. 70(b), PDF p. 113"
       },
       "discriminant": "operai_net_topup",
       "rule": "src/italian_payroll_engine/knowledge/agreement/carta-cartone-assocarta.json#work_rules.injury_rules_by_category.operaio",
@@ -2497,7 +2499,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_carta_injury_text.py::test_net_target_and_manual_advance[manual]"
       ],
-      "remediation": "Ordinary net target implemented on an assumed basis from the IPSOA reproduction. Signed full text NOT FOUND. Confirm the 5/6-day comparator and delegated temporary award and advance. Clinical retention is distinct."
+      "remediation": "Include the employer advance. The ordinary daily quota is used; the explicit five- or six-day contractual-week basis and individual temporary-award limits are not modelled separately."
     },
     {
       "id": "workplace_injury_quadri_insurance",

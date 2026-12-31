@@ -8,7 +8,7 @@
 | **Codice CNEL** | E015 |
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 9 |
+| **Clausole con risposta** | 7 su 9 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -126,13 +126,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Apprendistato | Art. 58 | calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 5 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 46 | calcolata |
     | Infortunio sul lavoro | Art. 46 | non ancora calcolata |
-    | Malattia (4 clausole) | Art. 46 | calcolata |
-    | Malattia | Art. 46 | non ancora calcolata |
+    | Malattia (5 clausole) | Art. 46 | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

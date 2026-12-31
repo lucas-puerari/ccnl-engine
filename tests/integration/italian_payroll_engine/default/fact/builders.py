@@ -67,6 +67,9 @@ from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.period.facts.holiday.inputs import PaidHolidayDays
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.working_time.types import OvertimeKind
+from tests.integration.italian_payroll_engine.default.event.builders import (
+    coop_sickness_cases,
+)
 from tests.integration.italian_payroll_engine.withholding.builders import paid_before
 from tests.knowledge.italian_payroll_engine.period.builders import CONCIA_D2
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
@@ -446,7 +449,25 @@ def pension_cases[C](
     plain = _airport_presence(january, frozenset(), 20, None)
     airport = _airport_presence(january, frozenset({"airport_within_20km"}), 20, 20)
     operaio = _operaio(january, Decimal(160))
+    eligible = january(
+        replace(
+            CONCIA_D2,
+            ccnl_id="anas",
+            level_code="B1",
+            category=WorkerCategory.IMPIEGATO,
+            roles=frozenset({"risk_duty"}),
+        )
+    )
     return {
+        "PeriodFacts.allowance_eligible_days": (
+            case(
+                replace(
+                    eligible, facts=replace(eligible.facts, allowance_eligible_days=8)
+                ),
+                eligible,
+                "allowance_eligible_days",
+            ),
+        ),
         "PeriodFacts.presence_days": (
             case(
                 plain,
@@ -1504,13 +1525,7 @@ def sickness_cases[C](
                 "inps_recognized",
             ),
         ),
-        "EmployerProfile.extra_legem_fund_member": (
-            case(
-                _coop_fund_sickness(False),
-                _coop_fund_sickness(None),
-                "extra_legem_fund_member",
-            ),
-        ),
+        **coop_sickness_cases(case, _coop_fund_sickness),
         "SicknessEpisode.contractual_daily_wage_by_year": (
             case(
                 _florovivaisti_sickness(True, Decimal(80)),

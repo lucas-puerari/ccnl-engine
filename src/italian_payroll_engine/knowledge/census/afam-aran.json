@@ -936,6 +936,23 @@
       "remediation": "Art. 42(10-11) pp. 30-31, \"proporzionale alla prestazione lavorativa\": half-time salary and CIA halve, horizontal leave stays 26 days."
     },
     {
+      "id": "pension_fund_espero_joining_fee",
+      "institute": "pension_fund",
+      "variant": "espero_joining_fee",
+      "source": {
+        "document_id": "espero-cost-sheet-2026-12",
+        "section": "Spese di adesione"
+      },
+      "discriminant": "paper enrolment",
+      "calculation": "pension_fund",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/parameters/employer_funds/0/enrolment_fee",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[afam-aran]"
+      ],
+      "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
+    },
+    {
       "id": "personal_allowance_former_ep2_13_months",
       "institute": "personal_allowance",
       "variant": "former_ep2_13_months",
@@ -1173,7 +1190,41 @@
       "calculation": "role_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Obtain the surviving director rate from the referred instruments, NOT FOUND locally; use an approved individual monthly element, not the administrative EQ amount."
+      "remediation": "The function differential of Art. 21 is the individual figure of the teacher: the employer states it as an individual element."
+    },
+    {
+      "id": "role_allowance_teacher_director_fixed",
+      "institute": "role_allowance",
+      "variant": "teacher_director_fixed",
+      "source": {
+        "document_id": "ccni-scuola-1999-08-31",
+        "section": "Table B, fixed base and row e), p. 62"
+      },
+      "discriminant": "teacher_director",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/3",
+      "calculation": "role_allowance",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[director]"
+      ],
+      "remediation": "The teacher who directs a conservatory or an academy (role teacher_director) takes the fixed base of ITL 4,728,000 and the parameter of row e), ITL 2,000,000, 'spettante in misura unica': 6,728,000 / 1,936.27 / 12 = EUR 289.56 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
+    },
+    {
+      "id": "role_allowance_teacher_director_isia",
+      "institute": "role_allowance",
+      "variant": "teacher_director_isia",
+      "source": {
+        "document_id": "ccni-scuola-1999-08-31",
+        "section": "Table B, fixed base, p. 62"
+      },
+      "discriminant": "teacher_director_isia",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/afam-aran.json#/levels/5/fixed_allowances/4",
+      "calculation": "role_allowance",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_afam_teacher_direction.py::test_fixed_teacher_direction[isia]"
+      ],
+      "remediation": "Row e) names conservatories and academies alone: the director of an ISIA (role teacher_director_isia) takes the base, 4,728,000 / 1,936.27 / 12 = EUR 203.48 a month. DECLARED READING: the measures are those of 1999, in twelve equal parts, as no later text on disk replaces them. Art. 33 c. 5(a) includes the individual accessory compensation: it is not added again. The function differential of Art. 21 and a complexity supplement are stated by the employer as individual elements."
     },
     {
       "id": "salary_step_administrative_seniority_and_suspension",

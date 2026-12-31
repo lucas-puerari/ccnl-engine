@@ -953,18 +953,26 @@ def _third_event_of(months: int | None) -> PeriodInput:
     return _january(employment, events=events)
 
 
-def _university_pair(name: str, stated: object, facts: dict[str, Any]) -> DefaultCase:
+def _period_fact_pair(
+    name: str,
+    stated: object,
+    facts: dict[str, Any],
+    *,
+    ccnl_id: str = "universita-aran",
+    level_code: str = "FUNZIONARIO",
+    category: WorkerCategory = WorkerCategory.IMPIEGATO,
+) -> DefaultCase:
     """Contrast a stated clause fact with its missing-fact notice.
 
     Returns:
-        The January university run with and without that fact.
+        The January run with and without that fact.
     """
     request = _january(
         replace(
             CONCIA_D2,
-            ccnl_id="universita-aran",
-            level_code="FUNZIONARIO",
-            category=WorkerCategory.IMPIEGATO,
+            ccnl_id=ccnl_id,
+            level_code=level_code,
+            category=category,
         )
     )
     explicit = replace(cast("Any", request.facts), **facts, **{name: stated})
@@ -976,6 +984,21 @@ def _university_pair(name: str, stated: object, facts: dict[str, Any]) -> Defaul
 
 
 DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
+    "PeriodFacts.annual_cap_salary": (
+        _period_fact_pair(
+            "annual_cap_salary",
+            Decimal(50000),
+            {
+                "project_paid_ytd": Decimal(2500),
+                "events": (
+                    BonusEvent(date(2026, 1, 15), Decimal(12000), project_pay=True),
+                ),
+            },
+            ccnl_id="dirigenza-funzioni-locali-aran",
+            level_code="SEGRETARIO_C",
+            category=WorkerCategory.DIRIGENTE,
+        ),
+    ),
     "PeriodFacts.thirteenth_reduced_ratei": (
         DefaultCase(_reduced_thirteenth(Decimal(0)), _reduced_thirteenth(None)),
     ),
@@ -1258,26 +1281,26 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
         DefaultCase(_par_expiry(Decimal(0)), _par_expiry(None), "hourly_pay_elements"),
     ),
     "PeriodFacts.foreign_iis_monthly": (
-        _university_pair(
+        _period_fact_pair(
             "foreign_iis_monthly", Decimal(120), {"foreign_service": True}
         ),
     ),
     "PeriodFacts.meal_voucher_cost": (
-        _university_pair(
+        _period_fact_pair(
             "meal_voucher_cost",
             Decimal(10),
             {"meal_voucher_count": 3, "standard_meal_cost": Decimal(4)},
         ),
     ),
     "PeriodFacts.standard_meal_cost": (
-        _university_pair(
+        _period_fact_pair(
             "standard_meal_cost",
             Decimal(4),
             {"meal_voucher_count": 3, "meal_voucher_cost": Decimal(10)},
         ),
     ),
     "PeriodFacts.project_paid_ytd": (
-        _university_pair(
+        _period_fact_pair(
             "project_paid_ytd",
             Decimal(2500),
             {

@@ -63,9 +63,21 @@ def _excluded(treatment: CumulativeTreatment, day: date) -> frozenset[date]:
     if rules is None:
         return frozenset()
     episodes = (*treatment.earlier, treatment.episode)
-    window = (treatment.window_first(day), day)
+    window = (_pay_count_start(treatment, day), day)
     months = _months(treatment, treatment.episode.started_on)
     return excluded_pay_days(rules, episodes, window, months)
+
+
+def _pay_count_start(treatment: CumulativeTreatment, day: date) -> date:
+    """Choose the start for the economic exclusions.
+
+    Returns:
+        The start of the rolling window or, if later, of the chain.
+    """
+    first = treatment.window_first(day)
+    if treatment.cumulation.reset_after_days is None:
+        return first
+    return max(first, treatment.chain[1])
 
 
 def pay_count(treatment: CumulativeTreatment, day: date, count: int) -> int:
@@ -79,7 +91,9 @@ def pay_count(treatment: CumulativeTreatment, day: date, count: int) -> int:
     if rules is None:
         return count
     episodes = (*treatment.earlier, treatment.episode)
-    doubled = doubled_short_days(rules, episodes, (treatment.window_first(day), day))
+    doubled = doubled_short_days(
+        rules, episodes, (_pay_count_start(treatment, day), day)
+    )
     return count + doubled - len(_excluded(treatment, day))
 
 
@@ -189,7 +203,10 @@ def disability_day(
         disabled worker; ``ccnl_day`` otherwise.
     """
     rule = treatment.cumulation.disability
-    if rule is None or treatment.worker.disabled is not True:
+    if rule is None or not (
+        treatment.worker.disabled is True
+        or rule.covers_episode(treatment.episode.serious_illness_kind)
+    ):
         return ccnl_day
     if not _extension(treatment, day):
         return ccnl_day
@@ -209,7 +226,14 @@ def disability_unpaid(treatment: CumulativeTreatment, span: tuple[date, date]) -
         CCNL pays those days nothing (Unionchimica-Confapi art. 45).
     """
     rule = treatment.cumulation.disability
-    if rule is None or rule.rate or treatment.worker.disabled is not True:
+    if (
+        rule is None
+        or rule.rate
+        or not (
+            treatment.worker.disabled is True
+            or rule.covers_episode(treatment.episode.serious_illness_kind)
+        )
+    ):
         return False
     days = range((span[1] - span[0]).days + 1)
     return any(_extension(treatment, span[0] + timedelta(days=n)) for n in days)
@@ -226,7 +250,10 @@ def disability_unknown(treatment: CumulativeTreatment, day: date) -> bool:
     if treatment.worker.disabled is not None:
         return False
     if _extension(treatment, day):
-        return True
+        rule = treatment.cumulation.disability
+        return rule is not None and not rule.covers_episode(
+            treatment.episode.serious_illness_kind
+        )
     limit = treatment.comporto_limit()
     grown = disabled_limit(treatment.cumulation, True, limit)
     return limit < treatment.comporto_count(day) <= grown

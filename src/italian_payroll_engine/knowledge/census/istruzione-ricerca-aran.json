@@ -2127,11 +2127,13 @@
         "section": "March 2001 Espero agreement Art. 16 (PDF p. 484)"
       },
       "discriminant": "espero_joining_fee",
-      "rule": "una quota di iscrizione al fondo nella misura prevista dal Consiglio di Amministrazione.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/istruzione-ricerca-aran.json#/parameters/employer_funds/0/enrolment_fee",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Source the applicable board tariff, NOT FOUND in the local fund rules read here, before populating enrolment_fee. Do not use the historical INPDAP startup payment as an employee fee."
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/pension_fund/enrolment/fee/test_rules.py::test_espero_paper_enrolment[istruzione-ricerca-aran]"
+      ],
+      "remediation": "Charge EUR 2.58 once on confirmed paper enrolment from the effective date of the cost sheet. No fee for site or salary portal enrolment (Espero statute Art. 7), and zero employer share in the public sector."
     },
     {
       "id": "pension_fund_espero_member_election",

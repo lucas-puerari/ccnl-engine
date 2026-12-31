@@ -210,15 +210,17 @@
       "institute": "base_salary",
       "variant": "six_levels_2026_2027",
       "source": {
-        "document_id": "agidae-ccnl-2024-07-03",
-        "section": "Art. 16; rinnovo economico 2026"
+        "document_id": "scuole-private-agidae-text-2",
+        "section": "Economic table, PDF p. 1"
       },
       "discriminant": "six_levels_2026_2027",
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-agidae.json#levels[*].base_salary",
       "calculation": "base_salary",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Obtain signed 19 May 2026 economic renewal and pay tables, compare every 2026–2027 tranche with levels[*].base_salary, and collect tranche-specific pytest nodes."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_second_search_school_sources.py::test_agidae_economic_table"
+      ],
+      "remediation": "All six levels and four tranches agree with the signed table; OCR values await independent reading."
     },
     {
       "id": "board_lodging_convitto_night_watch_two_hours",

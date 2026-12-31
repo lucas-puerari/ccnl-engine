@@ -35,6 +35,9 @@ PENSION_FUND_DEFAULTS: Mapping[str, FieldDefault] = {
         "uses its base rate and the run has a missing_fact young_member "
         "blocker",
     ),
+    "PensionFundEnrolment.paper_enrolment": absence_is_fact(
+        "No paper membership confirmed: no paper-only enrolment fee."
+    ),
     "PensionFundEnrolment.enrolled_on": requires_fact(
         "pension_fund_contribution",
         "employment.pension_fund.enrolled_on",

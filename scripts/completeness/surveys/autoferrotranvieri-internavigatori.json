@@ -24,6 +24,18 @@
       "sha256": "eb9da8754a054188c81000196da7c1e1d513fc35f5817cd9bc9751032577078a",
       "version": "Tabelle retributive 20 marzo 2025",
       "signed_on": "2025-03-20"
+    },
+    {
+      "url": "https://www.navigazionelaghi.it/wp-content/uploads/2023/02/CCNL_AUTOFERROTRANVIERI_0.pdf",
+      "sha256": "15c5f1541b6faa29048eb3f9e5d9f5beb6f2cf08853a273da77903120815422a",
+      "version": "R.D. 148/1931, Annex A, Laghi compilation",
+      "signed_on": "1931-01-08"
+    },
+    {
+      "url": "https://www.contram.it/wp-content/uploads/2019/04/1___CCNL___23.07.1976-1-1.pdf",
+      "sha256": "0b4f185c2af7247f7550f75a13a8ccb257e4d475d0c16cc2ae8a57271e408ef4",
+      "version": "CCNL 23 luglio 1976, Title VIII",
+      "signed_on": "1976-07-23"
     }
   ],
   "institutes": [
@@ -41,10 +53,10 @@
     {
       "id": "acting_higher_grade_pay_difference",
       "variant": "reggenza_promotion",
-      "clause": "R.D. 148/1931 allegato A art. 18",
-      "text": 1,
-      "page": 178,
-      "quote": "Durante la reggenza è dovuta un’indennità pari alla differenza tra la paga o stipendio inerente alla",
+      "clause": "Annex A, Art. 18, PDF p. 176",
+      "text": 4,
+      "page": 176,
+      "quote": "Durante la reggenza è dovuta un’indennità pari alla differenza tra la paga o stipendio inerente alla qua-\nlifica del grado superiore e la paga o stipendio effettivamente percepito dall’agente.",
       "requirement_ids": [
         "acting_higher_grade_pay_difference_reggenza_promotion"
       ]
@@ -1405,9 +1417,9 @@
     {
       "id": "termination_notice",
       "variant": "anac_operai_15_days",
-      "clause": "Art. 70",
-      "text": 1,
-      "page": 26,
+      "clause": "Art. 70, PDF p. 77",
+      "text": 5,
+      "page": 77,
       "quote": "15 giorni di calendario decorrenti da qualsiasi giorno.",
       "requirement_ids": [
         "termination_notice_anac_operai_15_days"
@@ -1862,6 +1874,17 @@
       "quote": "l'azienda provvederà ad integrare mensilmente la prestazione economica a carico dell’INAIL",
       "requirement_ids": [
         "workplace_injury_permanent_inail_topup"
+      ]
+    },
+    {
+      "id": "termination_notice",
+      "variant": "statutory_resignation_acceptance",
+      "clause": "Annex A, Art. 30, PDF p. 180",
+      "text": 4,
+      "page": 180,
+      "quote": "l’accettazione è deliberata entro un mese dalla presentazione",
+      "requirement_ids": [
+        "termination_notice_statutory_resignation_acceptance"
       ]
     }
   ],

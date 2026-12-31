@@ -88,6 +88,37 @@ class _Limit:
     source: SourceLocation | None = None
 
 
+def _monthly_limit(
+    event: DisciplinaryFineEvent, ctx: _EventHandlerCtx
+) -> _Limit | None:
+    """Apply a special statutory cap without requesting an hourly divisor.
+
+    Returns:
+        The limit and source, or none when this regime does not apply.
+    """
+    terms = ctx.hourly
+    clause = ccnl_cap(event, terms)
+    if clause is None or clause.rule.monthly_thirtieths is None:
+        return None
+    days = Decimal(clause.rule.monthly_thirtieths)
+    source = clause.rule.provenance.location
+    chain = terms.month_chain or terms.chain
+    if chain is None:
+        issue = _notice(
+            "disciplinary_fine_cap_unchecked",
+            "Fixed monthly pay is unavailable for the special disciplinary fine cap.",
+        )
+        return _Limit(event.amount, issues=(issue,), source=source)
+    fixed = chain.base + chain.seniority + chain.allowances_total
+    cap = money(fixed * days / 30)
+    return _Limit(
+        cap,
+        f"{days} thirtieths of fixed monthly pay, {cap}",
+        {"fixed_monthly_pay": fixed, "cap_thirtieths": days, "cap": cap},
+        source=source,
+    )
+
+
 def _limit(event: DisciplinaryFineEvent, ctx: _EventHandlerCtx) -> _Limit:
     """Return the lowest of the legal and the CCNL cap of the fine.
 
@@ -95,6 +126,9 @@ def _limit(event: DisciplinaryFineEvent, ctx: _EventHandlerCtx) -> _Limit:
         Four hours of the hourly base, or the CCNL cap when lower; the whole
         fine and a notice without an hourly base.
     """
+    special = _monthly_limit(event, ctx)
+    if special is not None:
+        return special
     try:
         base = ctx.hourly.base(event.event_date, _FIELD, FEATURE)
     except (InvalidInputError, MissingRuleError):

@@ -178,6 +178,8 @@ class CCNLWorkRules(BaseModel):
     ``leave_rules_by_level`` the injury and leave rules of a level (the same
     protocol, arts. 12 and 6); ``injury_rules_by_role`` the injury rules
     of a stated occupation (Tessile SMI, silk finishing specialists);
+    ``apprentice_injury_rules`` override the level and category rules for
+    apprentices where the agreement gives them a separate clause;
     ``leave_rules_by_category`` the leave rules of a category (Pelli
     art. 94: the impiegati's fifth week);
     ``absence_rules_by_category`` the absence of a category (Comunicazione
@@ -248,6 +250,7 @@ class CCNLWorkRules(BaseModel):
     )
     injury_rules_by_level: Mapping[str, InjuryRules] = Field(default_factory=dict)
     injury_rules_by_role: Mapping[str, InjuryRules] = Field(default_factory=dict)
+    apprentice_injury_rules: InjuryRules | None = None
     apprentice_sickness_rules: SicknessRules | None = None
     apprentice_sickness_rules_by_category: Mapping[WorkerCategory, SicknessRules] = (
         Field(default_factory=dict)
@@ -298,6 +301,7 @@ class CCNLWorkRules(BaseModel):
     deferred_supplementary_work: RuleProvenance | None = None
     shift_premiums_on_leave: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
+    higher_duties_by_role: dict[str, HigherDutiesPay] = Field(default_factory=dict)
     replacement_retention: ReplacementRetention | None = None
     shift_averages: tuple[ShiftAverage, ...] = ()
 

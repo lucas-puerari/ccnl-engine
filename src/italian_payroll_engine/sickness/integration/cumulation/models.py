@@ -40,6 +40,9 @@ from italian_payroll_engine.sickness.integration.contract.models import (
 from italian_payroll_engine.sickness.integration.contract.paid.models import (
     PaidPeriodProportion,
 )
+from italian_payroll_engine.sickness.integration.contract.rounded.models import (
+    RoundedTermPay,
+)
 from italian_payroll_engine.sickness.integration.proportion.models import (
     ContractProportion,
 )
@@ -60,6 +63,8 @@ class SicknessCumulation(BaseModel):
 
     Attributes:
         window_years: Years of sickness the comporto is counted over.
+        episode_window_provenance: Clause anchoring the lookback to the start
+            of the current episode. Otherwise the window moves with the day.
         share_with_injury: Count sickness and work injury together for pay.
         reset_after_days: Calendar days of work after which a new episode
             starts a new treatment chain; ``None`` counts the full-pay days
@@ -164,6 +169,7 @@ class SicknessCumulation(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     window_years: int = Field(ge=1)
+    episode_window_provenance: RuleProvenance | None = None
     share_with_injury: bool = False
     reset_after_days: int | None = Field(default=None, ge=1)
     reduced_integration_rate: Decimal = Field(ge=Decimal(0), le=Decimal(1))
@@ -179,6 +185,7 @@ class SicknessCumulation(BaseModel):
     excluded_from_counts: CountExclusions | None = None
     fixed_term_proportion: ContractProportion | None = None
     fixed_term_paid_period: PaidPeriodProportion | None = None
+    fixed_term_rounded_pay: RoundedTermPay | None = None
     fixed_term_whole: RuleProvenance | None = None
     hospital_restart_day: int | None = Field(default=None, ge=1)
     restart_after_well_months: int | None = Field(default=None, ge=1)
@@ -200,6 +207,7 @@ class SicknessCumulation(BaseModel):
     pay_count: PayCountRules | None = None
     short_doubled: ShortAbsenceDoubling | None = None
     vertical: VerticalLimits | None = None
+    vertical_comporto_proportion: RuleProvenance | None = None
     disability: DisabilityExtension | None = None
     term_bands: tuple[SicknessTermBand, ...] = ()
     disabled_comporto_increase: Decimal | None = Field(default=None, gt=0, le=1)
@@ -218,6 +226,7 @@ class SicknessCumulation(BaseModel):
             or self.fixed_term_comporto_share is not None
             or self.fixed_term_proportion is not None
             or self.fixed_term_paid_period is not None
+            or self.fixed_term_rounded_pay is not None
             or self.fixed_term_whole is not None
         )
 

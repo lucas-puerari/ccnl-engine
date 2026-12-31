@@ -17,6 +17,9 @@ from italian_payroll_engine.absence.insured.inail.earnings.rules import (
     monthly_daily,
 )
 from italian_payroll_engine.absence.insured.inail.rules import netted_apart
+from italian_payroll_engine.absence.insured.injury.fund.rules import (
+    direct_fund_offset,
+)
 from italian_payroll_engine.absence.insured.injury.integration.rules import (
     holiday_extra,
     part_integration,
@@ -32,6 +35,7 @@ from italian_payroll_engine.absence.insured.waiting.rules import (
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
     from italian_payroll_engine.absence.insured.models import (
         InjuryRates,
         InjuryRules,
@@ -57,6 +61,8 @@ def injury_pay(
     rules: InjuryRules | None,
     holidays: frozenset[date] = frozenset(),
     stated_ratei: Decimal | None = None,
+    *,
+    event: WorkInjuryEvent | None = None,
 ) -> InsuredPay:
     """Return the deduction, the waiting period, the INAIL share and the top-up.
 
@@ -73,6 +79,7 @@ def injury_pay(
         holidays: Covered national weekday holidays of the injury episode.
         stated_ratei: Daily pay of the extra months in the INAIL base;
             ``None`` for a twelfth of the daily pay for each of them.
+        event: Facts of a direct fund payment when applicable.
 
     Returns:
         The amounts, each rounded to the cent.
@@ -155,6 +162,12 @@ def injury_pay(
             holidays,
             rules.holiday,
         )
+    fund = None if rules is None else rules.direct_fund_offset
+    if fund is not None:
+        offset = direct_fund_offset(
+            fund, event, pay, waiting_end + timedelta(days=1), shares
+        )
+        integration = money(max(_ZERO, integration - offset))
     return InsuredPay(
         units,
         deduction,

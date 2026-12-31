@@ -31,6 +31,8 @@ class FineCap(BaseModel):
             pay over the days of the CCNL absence rule; ``None`` with
             :attr:`hours`.
         hours: Hours of the CCNL hourly base the fine may reach, instead.
+        monthly_thirtieths: Thirtieths of fixed monthly pay, in place of
+            the general cap in hours (a special statutory regime).
         of_minimum: Whether the hours are of the minimo tabellare alone, over
             the divisor of the hourly base.
         derived_weekly_hours: Full-time weekly hours for a fine-only derived
@@ -49,6 +51,7 @@ class FineCap(BaseModel):
     category: str | None = None
     daily_share: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(1))
     hours: Decimal | None = Field(default=None, gt=Decimal(0))
+    monthly_thirtieths: int | None = Field(default=None, gt=0, le=30)
     of_minimum: bool = False
     derived_weekly_hours: Decimal | None = Field(default=None, gt=Decimal(0))
     derived_annual_hours: Decimal | None = Field(default=None, gt=Decimal(0))
@@ -65,8 +68,11 @@ class FineCap(BaseModel):
         Raises:
             ValueError: With both or neither, or a share of the minimo.
         """
-        if (self.daily_share is None) is (self.hours is None):
-            msg = "a fine cap is a daily_share or hours"
+        measures = (self.daily_share, self.hours, self.monthly_thirtieths)
+        if sum(value is not None for value in measures) != 1:
+            msg = (
+                "a fine cap needs exactly one measure: daily share, hours or thirtieths"
+            )
             raise ValueError(msg)
         if self.of_minimum and self.hours is None:
             msg = "of_minimum is of a fine cap in hours"

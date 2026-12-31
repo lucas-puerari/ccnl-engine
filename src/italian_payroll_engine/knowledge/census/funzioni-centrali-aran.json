@@ -534,11 +534,16 @@
         "section": "Tabella 8"
       },
       "discriminant": "all_certificates_2024",
-      "rule": "ccnl/funzioni-centrali-aran:bilingualism (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/1/fixed_allowances/0",
       "calculation": "bilingualism",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add €16 per month from 2024 (and an additional €16 from 2027) to bilingualism for all certificate levels."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-c1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-b1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2024-a2]"
+      ],
+      "remediation": "Caller states the eligible Ministry role at the certificate band required to access the post, not a higher certificate held. The Ministry circular does not establish a base for fiscal agencies or non-economic public bodies. Twelve monthly payments."
     },
     {
       "id": "bilingualism_all_certificates_2027",
@@ -549,11 +554,16 @@
         "section": "Tabella 6"
       },
       "discriminant": "all_certificates_2027",
-      "rule": "ccnl/funzioni-centrali-aran:bilingualism (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/1/fixed_allowances/0",
       "calculation": "bilingualism",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Apply increment 16 monthly for 12 months to all four certificate levels from 2027."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-c1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-a2]"
+      ],
+      "remediation": "Caller states the eligible Ministry role at the certificate band required to access the post, not a higher certificate held. The Ministry circular does not establish a base for fiscal agencies or non-economic public bodies. Twelve monthly payments."
     },
     {
       "id": "bilingualism_bolzano_2027",
@@ -564,11 +574,16 @@
         "section": "Art. 42"
       },
       "discriminant": "bolzano_2027",
-      "rule": "ccnl/funzioni-centrali-aran:bilingualism (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/1/fixed_allowances/0",
       "calculation": "bilingualism",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add 16 euros per month from 2027 for qualifying ministries and fiscal agencies."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-c1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-b1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2027-a2]"
+      ],
+      "remediation": "Caller states the eligible Ministry role at the certificate band required to access the post, not a higher certificate held. The Ministry circular does not establish a base for fiscal agencies or non-economic public bodies. Twelve monthly payments."
     },
     {
       "id": "bilingualism_by_certificate_2022",
@@ -579,11 +594,46 @@
         "section": "Tabella I"
       },
       "discriminant": "by_certificate_2022",
-      "rule": "ccnl/funzioni-centrali-aran:bilingualism (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels/1/fixed_allowances/0",
+      "calculation": "bilingualism",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-c1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-b2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-b1]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministry_bilingual_allowance.py::test_ministry_allowance[2022-a2]"
+      ],
+      "remediation": "Caller states the eligible Ministry role at the certificate band required to access the post, not a higher certificate held. The Ministry circular does not establish a base for fiscal agencies or non-economic public bodies. Twelve monthly payments."
+    },
+    {
+      "id": "bilingualism_fiscal_agency_base",
+      "institute": "bilingualism",
+      "variant": "fiscal_agency_base",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 57"
+      },
+      "discriminant": "fiscal_agency_base",
+      "rule": "No documented base",
       "calculation": "bilingualism",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Preserve graded 2022 increments 18.11,15.11,12.11,10.88, added to earlier rate."
+      "remediation": "NOT FOUND: The Ministry circular does not state the Art. 14 agency base."
+    },
+    {
+      "id": "bilingualism_non_economic_public_body_base",
+      "institute": "bilingualism",
+      "variant": "non_economic_public_body_base",
+      "source": {
+        "document_id": "aranagenzia-it-wp-content-uploads-2023-05-frontespizio-e-ccnl-comparto-funzioni-",
+        "section": "Art. 58"
+      },
+      "discriminant": "non_economic_public_body_base",
+      "rule": "No documented base",
+      "calculation": "bilingualism",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "NOT FOUND: Keeps the previous Art. 39 values and rules; no base in the Ministry circular."
     },
     {
       "id": "child_sickness_first_30_days",

@@ -219,7 +219,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Rimborso spese | Art. 95 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | non cambia la busta paga |
     | Vitto e alloggio (2 clausole) | Art. 21 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) | non cambia la busta paga |
 
-??? note "Fondi, previdenza e welfare: 7 clausole, 1 calcolata"
+??? note "Fondi, previdenza e welfare: 7 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Fondo pensione | March 2001 Espero agreement Art. 11(2) (PDF p. 481) | calcolata |
@@ -228,7 +228,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo pensione | March 2001 Espero agreement Art. 13(3) (PDF p. 482) | non ancora calcolata |
     | Fondo pensione | March 2001 Espero agreement Art. 14(1)-(4) (PDF p. 482) | non ancora calcolata |
     | Fondo pensione | March 2001 Espero agreement Art. 14(3) (PDF p. 482) | non ancora calcolata |
-    | Fondo pensione | March 2001 Espero agreement Art. 16 (PDF p. 484) | non ancora calcolata |
+    | Fondo pensione | March 2001 Espero agreement Art. 16 (PDF p. 484) | calcolata, lettura da confermare |
 
 ??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

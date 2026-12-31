@@ -136,6 +136,7 @@ def check_day_counts(request: PeriodCalculationRequest) -> None:
         request.presence_days,
         request.site_presence_days,
         owner="PeriodCalculationRequest",
+        eligible_days=request.allowance_eligible_days,
     )
     validate_duty_days(request.cash_duty_days, owner="PeriodCalculationRequest")
     validate_meal_days(
