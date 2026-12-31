@@ -1700,7 +1700,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/panificazione-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "4ffb1844ccb99bdea5e6f21f26a6451a2b6a41cb940b6638084f3c1e1d993269",
+      "source_hash": "b7c4c8a41e2d7ea5f45b2cc71a068edf78a770fc45fd0d5b6af6023c37d88508",
       "source_type": "contracting_party",
       "owner": "maintainer",
       "wheel_resource": "agreement/panificazione-artigianato-confartigianato.json.gz"
@@ -2108,7 +2108,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-moda-artigianato-confartigianato",
       "ruleset_version": "2026.2",
-      "source_hash": "794b105fd7e6dd7fe96b1e30a7bf555156065ff465d4fe26ce12a24564d95838",
+      "source_hash": "b639e6aae4d2c6d046123cb8dc15ad1adb50b29e36f92baa431b40210818f86e",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tessile-moda-artigianato-confartigianato.json.gz"
@@ -2125,7 +2125,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tessile-pmi-uniontessile",
       "ruleset_version": "2026.2",
-      "source_hash": "9e7e894a6958502b26a7aaabdd236e5ca52d9af2c7d9b21468abe940818e6862",
+      "source_hash": "d34bc410eabc35c6b77e06e0a6d096fbeb6bc71353b8386d55c027e65f1933bc",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tessile-pmi-uniontessile.json.gz"
