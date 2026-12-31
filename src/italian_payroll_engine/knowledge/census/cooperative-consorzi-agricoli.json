@@ -1316,7 +1316,9 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[temporary-direct]"],
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[temporary-direct]"
+      ],
       "remediation": "Confirm that the declared provincial conventional wage is used for the fixed-term target and the direct statutory offset."
     },
     {
@@ -1331,7 +1333,9 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_ordinary_retention_separate_spells[operative]"],
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_ordinary_retention_separate_spells[operative]"
+      ],
       "remediation": "Check that different ordinary spells share one 180-day job-protection limit in the preceding 12 months."
     },
     {
@@ -1346,7 +1350,9 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[permanent-direct]"],
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[permanent-direct]"
+      ],
       "remediation": "Recheck the 1 February national plus supplementary daily wage and the subtraction of the advanced statutory amount."
     },
     {
@@ -1376,7 +1382,9 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category.operaio",
       "calculation": "sickness",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[fund]"],
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_agricultural_sickness[fund]"
+      ],
       "remediation": "A declared fund member posts no employer supplement; confirm local arrangements before designating the payer."
     },
     {
@@ -1453,7 +1461,9 @@
       "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.sickness_rules_by_category",
       "calculation": "sickness",
       "state": "implemented",
-      "scenarios": ["tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_ordinary_retention_separate_spells[clerk]"],
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_ordinary_retention_separate_spells[clerk]"
+      ],
       "remediation": "Retest the 18-month protection counter independently of the 12-month pay counter when Art. 50 is amended."
     },
     {

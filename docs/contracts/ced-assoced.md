@@ -8,7 +8,7 @@
 | **Codice CNEL** | H601 |
 | **Ultimo rinnovo** | 28 luglio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 19 su 100 |
+| **Clausole con risposta** | 20 su 101 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -145,7 +145,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi e congedi | Art. 213 | non ancora calcolata |
     | Permessi e congedi | Art. 77 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 7 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 147 | calcolata, lettura da confermare |
@@ -153,6 +153,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Accordo apprendistato 2012, art. 17 (pp. 191-192) | calcolata |
     | Malattia | Accordo apprendistato 2012, art. 17 (pp. 191-192) | calcolata, lettura da confermare |
     | Malattia (2 clausole) | Art. 145 | calcolata |
+    | Malattia | Art. 145, p. 96 | calcolata |
     | Malattia | Art. 149 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 1 calcolata"
