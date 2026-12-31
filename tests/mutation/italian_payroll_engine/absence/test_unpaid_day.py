@@ -163,8 +163,13 @@ def test_month_hours_must_be_stated() -> None:
     assert day_units(_EVENT, terms, clause, _BASE) == Unstated(
         "AbsenceEvent.contract_month_hours", "contractual month hours are unknown"
     )
-    with pytest.raises(InvalidInputError, match="contractual month hours are unknown"):
+    with pytest.raises(InvalidInputError) as rejected:
         resolve_absence(_EVENT, terms)
+    assert (rejected.value.field, rejected.value.feature) == (
+        "AbsenceEvent.contract_month_hours",
+        "absence",
+    )
+    assert "AbsenceEvent.hourly_rate" in (rejected.value.remediation or "")
     irregular = replace(_EVENT, contract_month_hours=Decimal(152))
     assert day_units(irregular, terms, clause, _BASE) == (
         Decimal(8),
@@ -206,8 +211,10 @@ def test_fixed_day_cannot_price_vertical_part_time() -> None:
     """The contractual daily fraction is not that of a vertical part timer."""
     clause = _clause(UnpaidDayMethod.FIXED_DAYS, 25)
     terms = replace(_terms(clause), part_time=True, vertical=True, month_chain=_CHAIN)
-    with pytest.raises(MissingRuleError, match="vertical part time"):
+    with pytest.raises(MissingRuleError, match="vertical part time") as rejected:
         resolve_absence(_EVENT, terms)
+    assert (rejected.value.as_of, rejected.value.feature) == (_DAY, "absence")
+    assert "no_pay_due=True" in (rejected.value.remediation or "")
 
 
 @pytest.mark.parametrize("excluded", [None, ()])
@@ -234,6 +241,46 @@ def test_whole_day_has_independent_rule_and_source(
         "work_rules.time_supplements.hourly_base_method"
         if excluded is None
         else "work_rules.absence_rules.unpaid_day.base_excluded"
+    )
+
+
+@pytest.mark.parametrize(
+    ("method", "convention", "divisor", "units", "amount"),
+    [
+        (UnpaidDayMethod.HOURS, DailyDivisorMethod.BY_HOURLY, 160, 16, 200),
+        (UnpaidDayMethod.WEEK_HOURS, DailyDivisorMethod.BY_22, 25, 2, 80),
+    ],
+)
+def test_role_clause_selects_its_own_pay_and_count(
+    method: UnpaidDayMethod,
+    convention: DailyDivisorMethod,
+    divisor: int,
+    units: int,
+    amount: int,
+) -> None:
+    """Sixteen hours of the hourly base, or two days of the part-time month."""
+    clause = _clause(
+        method, 160 if method is UnpaidDayMethod.HOURS else 200
+    ).model_copy(update={"required_role": "night", "base_excluded": ("seniority",)})
+    terms = replace(
+        _terms(clause),
+        roles=frozenset({"night"}),
+        part_time=True,
+        chain=replace(_CHAIN, seniority=Decimal(100)),
+        month_chain=MonthlyPayChain(Decimal(1000), Decimal(50), ()),
+    )
+    event = replace(
+        _EVENT, hours=Decimal(16), end_date=date(2026, 3, 11), working_days=2
+    )
+    rules = applied_rules(event, terms)
+    assert isinstance(rules, AbsenceRules)
+    assert rules.daily_hours == Decimal(8)
+    quota = resolve_absence(event, terms)
+    assert quota.method is convention
+    assert (quota.divisor, quota.units, quota.amount) == (
+        Decimal(divisor),
+        Decimal(units),
+        Decimal(amount),
     )
 
 
