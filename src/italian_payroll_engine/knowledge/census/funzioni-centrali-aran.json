@@ -2235,11 +2235,14 @@
         "section": "Art. 30(4)"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/fixed_term_contract_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute one notice day per 15 contracted days, maximum 30, half for resignations. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_fixed_term_notice_per_fifteen_contracted_days[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_fixed_term_notice_per_fifteen_contracted_days[resignation]"
+      ],
+      "remediation": "Use one day per 15 contracted days, cap at 30, and round up half the resulting days for resignation."
     },
     {
       "id": "termination_notice_fixed_term_expiry_zero",
@@ -2282,9 +2285,11 @@
       "discriminant": "over_10_years",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[over-ten-years]"
+      ],
+      "remediation": "Pay four months of indemnity when service has crossed ten years."
     },
     {
       "id": "termination_notice_probation",
@@ -2295,11 +2300,13 @@
         "section": "Art. 12(6)"
       },
       "discriminant": "probation",
-      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/termination/notice/protection/rules.py",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude notice indemnity for probationary exit after half period. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_exit_after_half_of_probation_owes_no_notice"
+      ],
+      "remediation": "When the employer declares an eligible probationary exit after the midpoint, no indemnity is owed."
     },
     {
       "id": "termination_notice_statutory_retirement_zero",
@@ -2327,9 +2334,12 @@
       "discriminant": "up_to_10_years",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[six-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[ten-years]"
+      ],
+      "remediation": "At six years and the exact tenth anniversary, pay three months, starting the day after notice."
     },
     {
       "id": "termination_notice_up_to_5_years",
@@ -2342,9 +2352,11 @@
       "discriminant": "up_to_5_years",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[five-years]"
+      ],
+      "remediation": "Exercise the exact fifth anniversary: two months of full notice indemnity."
     },
     {
       "id": "termination_notice_vertical_part_time",
