@@ -8,9 +8,9 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 709 | 2989 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
-| pubblica-amministrazione | 14 | 7 809 255 | 0 | 384 | 424 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1265 | 4864 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| terziario | 45 | 7 956 610 | 0 | 697 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| pubblica-amministrazione | 14 | 7 809 255 | 0 | 389 | 424 | 0 | `funzioni-centrali-aran` |
+| industria | 47 | 5 358 485 | 0 | 1265 | 4861 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
@@ -26,7 +26,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`commercio-confcommercio`](../contracts/commercio-confcommercio.md) (riferimento) | 2 353 179 | ai_verified | 0 | 13 | 105 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
 | [`pubblici-esercizi-fipe-angem`](../contracts/pubblici-esercizi-fipe-angem.md) | 592 364 | ai_verified | 0 | 0 | 80 | parte firmataria o fonte ufficiale | maintainer | 2027-06-01 |
 | [`pubblici-esercizi-fipe-angem-ristorazione-collettiva`](../contracts/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | 592 364 | ai_verified | 0 | 5 | 72 | parte firmataria o fonte ufficiale | maintainer | 2027-06-01 |
-| [`agenzie-viaggio-fiavet`](../contracts/agenzie-viaggio-fiavet.md) | 562 729 | draft | 0 | 21 | 72 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`agenzie-viaggio-fiavet`](../contracts/agenzie-viaggio-fiavet.md) | 562 729 | draft | 0 | 9 | 64 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`turismo-federalberghi`](../contracts/turismo-federalberghi.md) | 562 729 | ai_verified | 0 | 2 | 85 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`turismo-federalberghi-alberghi-minori`](../contracts/turismo-federalberghi-alberghi-minori.md) | 562 729 | ai_verified | 0 | 2 | 75 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`cooperative-sociali`](../contracts/cooperative-sociali.md) | 370 134 | ai_verified | 0 | 59 | 80 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
@@ -79,8 +79,8 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`universita-aran`](../contracts/universita-aran.md) | 1 254 737 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`universita-tecnologi-aran`](../contracts/universita-tecnologi-aran.md) | 1 254 737 | draft | 0 | 9 | 4 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`sanita-aran`](../contracts/sanita-aran.md) | 537 450 | draft | 0 | 26 | 78 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 23 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 5 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
+| [`funzioni-locali-aran`](../contracts/funzioni-locali-aran.md) | 382 820 | draft | 0 | 21 | 22 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`funzioni-centrali-aran`](../contracts/funzioni-centrali-aran.md) (riferimento) | 192 966 | draft | 0 | 12 | 52 | parte firmataria o fonte ufficiale | maintainer | 2027-12-31 |
 | [`forze-polizia-ordinamento-civile`](../contracts/forze-polizia-ordinamento-civile.md) | 133 775 | draft | 0 | 130 | 73 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-area-sanita-aran`](../contracts/dirigenza-sanitaria-area-sanita-aran.md) | 133 021 | draft | 0 | 10 | 5 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`dirigenza-sanitaria-medico-veterinaria-aran`](../contracts/dirigenza-sanitaria-medico-veterinaria-aran.md) | 133 021 | draft | 0 | 7 | 40 | parte firmataria o fonte ufficiale | nessuno | nessuno |
@@ -98,7 +98,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`metalmeccanico-confapi`](../contracts/metalmeccanico-confapi.md) | 383 068 | ai_verified | 0 | 15 | 106 | parte firmataria o fonte ufficiale | maintainer | 2027-05-01 |
 | [`chimica-farmaceutica-federchimica`](../contracts/chimica-farmaceutica-federchimica.md) | 215 950 | ai_verified | 0 | 3 | 429 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`alimentari-federalimentare`](../contracts/alimentari-federalimentare.md) | 210 296 | draft | 0 | 10 | 290 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
-| [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | ai_verified | 0 | 0 | 137 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
+| [`gomma-plastica-federazione-gomma-plastica`](../contracts/gomma-plastica-federazione-gomma-plastica.md) | 161 320 | ai_verified | 0 | 0 | 134 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | ai_verified | 0 | 1 | 297 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | draft | 0 | 40 | 29 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | draft | 0 | 41 | 140 | aggregatore | nessuno | nessuno |

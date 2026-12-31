@@ -255,6 +255,10 @@ def test_the_cemento_areas(level: str, service: int, months: int, days: int) -> 
         ("afam-aran", "ASSISTENTE", 60, _D, 2, 0, None),
         ("afam-aran", "FUNZIONARIO", 121, _R, 4, 0, None),
         ("funzioni-centrali-aran", "FUNZIONARI", 61, _D, 3, 0, None),
+        # Funzioni Centrali, c209278 art. 28(2) p. 44: half for resignation.
+        ("funzioni-centrali-aran", "OPERATORI", 60, _R, 1, 0, None),
+        ("funzioni-centrali-aran", "OPERATORI", 61, _R, 1, 15, None),
+        ("funzioni-centrali-aran", "OPERATORI", 121, _R, 2, 0, None),
         ("funzioni-locali-aran", "ISTRUTTORI", 121, _D, 4, 0, None),
         ("sanita-aran", "OPERATORI", 120, _D, 3, 0, None),
         ("sanita-aran", "OPERATORI", 120, _R, 1, 15, None),
@@ -286,14 +290,10 @@ def test_the_second_batch_of_tables(
     assert (band.months, band.days) == (months, days)
 
 
-def test_the_central_functions_resignation_is_left_to_the_caller() -> None:
-    """Central Functions still have no bundled resignation band."""
-    assert _notice("funzioni-centrali-aran").band("OPERATORI", _R, 61) is None
-
-
-def test_the_local_functions_resignation_halves_the_middle_band() -> None:
-    """Local Functions Art. 39(2): half the three-month dismissal term."""
-    band = _notice("funzioni-locali-aran").band("OPERATORI", _R, 61)
+@pytest.mark.parametrize("slug", ["funzioni-centrali-aran", "funzioni-locali-aran"])
+def test_the_public_resignation_halves_the_middle_band(slug: str) -> None:
+    """Both public agreements: half the three-month term of the dismissal."""
+    band = _notice(slug).band("OPERATORI", _R, 61)
     assert band is not None
     assert (band.months, band.days, band.notice_divisor) == (3, 0, 2)
 
