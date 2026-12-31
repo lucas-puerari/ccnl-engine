@@ -282,10 +282,10 @@
     {
       "id": "equalisation_element",
       "variant": "no_integrative_agreement",
-      "clause": "Articolo 13, commi 1-9, 12",
-      "text": 0,
-      "page": 9,
-      "quote": "Le parti concordano di istituire un premio di risultato destinato ai lavoratori dipendenti da aziende che non rientrano nel campo di applicazione di un accordo integrativo aziendale o territoriale",
+      "clause": "Articolo 13 commi 1-9",
+      "text": 1,
+      "page": 13,
+      "quote": "L'erogazione del premio sarà connessa al raggiungimento degli obiettivi che",
       "requirement_ids": [
         "equalisation_element_no_integrative_agreement"
       ]

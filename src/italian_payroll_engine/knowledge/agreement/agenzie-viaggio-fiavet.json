@@ -5489,6 +5489,58 @@
       {
         "kind": "source",
         "text": "Art. 149 c. 1, signed 24 July 2019 p. 58: \"gli eventuali trattamenti salariali aggiuntivi regionali o provinciali\" continue as territorial SecondLevelElement inputs. The national text does not state provincial rates."
+      },
+      {
+        "kind": "source",
+        "text": "EBNT approval is required. Standard 60% of monthly base plus contingency for up to three months unless the committee approves an exception; at least 20% of the INPS unemployment benefit when integrating that benefit. Submit the approved total under BonusEvent.kind bilateral_income_support with the applicable contribution treatment; settlement or offset against future firm contributions is a separate accounting operation. Do not accrue TFR or wage ratei on this third-party funding.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+              "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "page": "92",
+            "section": "Income support annex points 12-16",
+            "quote": "L’EBNT provvederà all’erogazione dell’indennità di sostegno al reddito ai datori di lavoro"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:22:22",
+            "verification_status": "unverified",
+            "effective_from": "2019-07-24"
+          }
+        }
+      },
+      {
+        "kind": "source",
+        "text": "Targets EUR 296 QA/QB, 251 levels 1-3, 222 levels 4-5, 178 levels 6S-7. The employer attests achieved objectives, local due date, qualified worker on payroll the previous month for at least six months, effective days in reference year, part-time share, later absorbable additions and any hardship exception in the local text. Post the approved cash via BonusEvent with no TFR; apply productivity tax only where independently eligible. Reserve any different welfare form for the signed local agreement.",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "url": "https://azstcnesa0002prodwe001.blob.core.windows.net/archivio-contratti/archivio%2F2024%2F6eb60a17-3cc4-4200-8c8f-570a782c3c87%2F20396.pdf",
+              "sha256": "94af654d45d4283882ea04209791add98ba5446b8605fdd0e9f82206157a866a",
+              "document_id": "fiavet-2024-07-26",
+              "title": "Ipotesi di accordo firmata 26 luglio 2024, deposito CNEL",
+              "kind": "cnel"
+            },
+            "page": "13",
+            "section": "Art. 13 cc. 1-9",
+            "quote": "L'erogazione del premio sarà connessa al raggiungimento degli obiettivi che saranno definiti con accordo integrativo, aziendale o regionale."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T05:22:22",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-26"
+          }
+        }
       }
     ]
   },
@@ -5498,7 +5550,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "8bdd2d5361f53375f29b0267055e8f7650e52fe61a6d6c1d4b43dc87b93414da",
+    "source_hash": "08938a4b92d0cde8f648e40f6c83b17d979abe84228f8d9efc499a2f3deb4636",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

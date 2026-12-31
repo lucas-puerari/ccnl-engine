@@ -26,6 +26,7 @@ _BONUS_KINDS = (
     "contract_renewal",
     "commission",
     "family_allowance",
+    "bilateral_income_support",
 )
 
 
@@ -59,7 +60,8 @@ class BonusEvent:
             (provvigione) of the month: pay of the period, in the TFR base
             (art. 2120 c.c.). ``"family_allowance"`` is a separately stated
             family benefit, not taxable salary. ``"bonus"`` (the default)
-            applies ordinary IRPEF.
+            applies ordinary IRPEF. ``"bilateral_income_support"`` pays an
+            award approved by a bilateral fund and passed through payroll.
         agreement_signed_on: Signing date of the CCNL renewal a
             ``"contract_renewal"`` increment is paid under.  The renewal
             substitute tax applies only to renewals signed within the window
@@ -71,6 +73,9 @@ class BonusEvent:
             productivity bonus (Logistica art. 37 c. 2) with a notice, and
             without a clause leaves it out.  Only allowed with
             ``"bonus"`` and ``"productivity_bonus"``.
+        support_contributions_due: For bilateral income support, attest
+            whether the fund award is subject to ordinary INPS contributions.
+            The award is subject to ordinary IRPEF, not included in TFR.
 
     The prior-year income and the written waiver the regimes check are
     declared once in
@@ -85,15 +90,18 @@ class BonusEvent:
         "contract_renewal",
         "commission",
         "family_allowance",
+        "bilateral_income_support",
     ] = "bonus"
     agreement_signed_on: date | None = None
     tfr_relevant: bool | None = None
     project_pay: bool = False
+    support_contributions_due: bool | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         check_amount(self.event_date, self.amount, "BonusEvent", "bonus")
         require_bool(self.project_pay, "BonusEvent.project_pay", feature="bonus")
         require_choice(self.kind, _BONUS_KINDS, "BonusEvent.kind", feature="bonus")
+        self._check_support()
         require_date(
             self.agreement_signed_on,
             "BonusEvent.agreement_signed_on",
@@ -119,6 +127,20 @@ class BonusEvent:
             raise InvalidInputError(
                 msg, field="BonusEvent.tfr_relevant", feature="bonus"
             )
+
+    def _check_support(self) -> None:
+        """Require the award's actual contribution treatment on fund payments."""
+        path = "BonusEvent.support_contributions_due"
+        if self.kind == "bilateral_income_support":
+            require_bool(self.support_contributions_due, path, feature="bonus")
+        elif self.support_contributions_due is not None:
+            msg = "state the contribution treatment only for bilateral income support"
+            raise InvalidInputError(msg, field=path, feature="bonus")
+
+    @property
+    def inps_relevant(self) -> bool:
+        """Whether the standard earning retains its INPS treatment."""
+        return self.support_contributions_due is not False
 
 
 @dataclass(frozen=True)

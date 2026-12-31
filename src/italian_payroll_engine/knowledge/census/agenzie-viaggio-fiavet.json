@@ -366,11 +366,14 @@
         "section": "Allegato fondo sostegno reddito, punti 12-15"
       },
       "discriminant": "pass_through_employer",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: bilateral_income_support",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pass through EBNT-granted 60% of monthly gross pay up to three months, 20% if integrating unemployment; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#coverage.notes",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_approved_awards_text.py::test_approved_ebnt_support_passes_through_the_payslip[wage-share]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_approved_awards_text.py::test_approved_ebnt_support_passes_through_the_payslip[unemployment-top-up]"
+      ],
+      "remediation": "Pass the EBNT-approved amount through the payslip with its contribution classification, distinguishing any NASpI supplement from the benefit itself."
     },
     {
       "id": "bonus_pdr_company",
@@ -449,11 +452,13 @@
         "section": "Articolo 13 commi 1-9"
       },
       "discriminant": "absence of company or regional supplementary agreement; applicable premium trigger",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The EUR 222 level-4 local target is not the November fallback. Compute it only against agreed objectives and local due dates."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#coverage.notes",
+      "calculation": "bonus",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_approved_awards_text.py::test_local_award_uses_the_targets_and_dates_of_the_local_agreement"
+      ],
+      "remediation": "Post the verified local target award on its agreed date, prorated and offset under art. 13; do not pay these targets as the November fallback."
     },
     {
       "id": "equalisation_element_november_2027_fallback",
