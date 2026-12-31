@@ -48,6 +48,8 @@ class CountExclusions(BaseModel):
         therapy_days: Whether the stated days (therapies, T.B.C.) are left out.
         therapy_in_full: Whether each of them is paid in full, whatever the
             count of the other days has reached.
+        therapy_comporto_only: Keep the stated days in the ordinary pay
+            count even though they are excluded from job protection.
         serious_after_days: Days an episode of a serious illness must last
             for its days to be left out ("superiori ad un mese": 30);
             ``None`` leaves none out.
@@ -63,6 +65,7 @@ class CountExclusions(BaseModel):
 
     therapy_days: bool = False
     therapy_in_full: bool = False
+    therapy_comporto_only: bool = False
     serious_after_days: int | None = Field(default=None, ge=1)
     any_illness: bool = False
     serious_max_days: int = Field(default=0, ge=0)
@@ -100,6 +103,7 @@ def excluded_days(
     hospital: bool,
     other: CountExclusions | None,
     days: Callable[[date, date], int] | None = None,
+    for_pay: bool = False,
 ) -> int:
     """Return the sick days from ``first`` to ``last`` the counts leave out.
 
@@ -114,7 +118,7 @@ def excluded_days(
         left.update(_stay_days(ordered, first, last))
     if other is None:
         return _counted(left, days)
-    if other.therapy_days:
+    if other.therapy_days and not (for_pay and other.therapy_comporto_only):
         left.update(
             d
             for episode in ordered

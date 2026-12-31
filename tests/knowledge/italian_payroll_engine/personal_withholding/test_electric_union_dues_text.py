@@ -1,4 +1,4 @@
-"""Electric industry Art. 8 b), p. 19: delegated dues on 14 payments."""
+"""Delegated fixed amounts in the electric and rubber industries."""
 
 from __future__ import annotations
 
@@ -20,26 +20,28 @@ from italian_payroll_engine.period.services import (
 )
 from italian_payroll_engine.run.types import PeriodId
 
-_AGREEMENT = "elettrico-elettricita-futura"
-pytestmark = pytest.mark.census(_AGREEMENT)
+_ELECTRIC = "elettrico-elettricita-futura"
+_RUBBER = "gomma-plastica-federazione-gomma-plastica"
 
 
-def _fourteenth(amount: Decimal | None) -> PeriodResult:
+def _calculate(
+    agreement: str, level: str, amount: Decimal | None, run: PayrollRun | None
+) -> PeriodResult:
     """Calculate an extra payment with or without a delegated fixed amount.
 
     Returns:
-        The result for the fourteenth payment.
+        The result for the chosen payment.
     """
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(20)),
-            ccnl_id=_AGREEMENT,
-            level_code="B1",
+            ccnl_id=agreement,
+            level_code=level,
             opening_state=PeriodState.zero(),
             employment_period=EmploymentPeriod(date(2025, 1, 1), None),
             period_id=PeriodId(year=2026, month=6),
             payment_date=date(2026, 6, 27),
-            run=PayrollRun.fourteenth(year=2026, payment_month=6),
+            run=run,
             union_dues_amount=amount,
         ),
         repo=bundled_repository(),
@@ -49,14 +51,29 @@ def _fourteenth(amount: Decimal | None) -> PeriodResult:
     return result
 
 
+@pytest.mark.census("elettrico-elettricita-futura")
 def test_union_amount_on_fourteenth() -> None:
-    """A union sets EUR 17.50 per payment: the fourteenth net falls by EUR 17.50."""
+    """Art. 8 b): a union sets EUR 17.50, so the fourteenth net falls by EUR 17.50."""
     amount = Decimal("17.50")
-    plain = _fourteenth(None)
-    delegated = _fourteenth(amount)
+    run = PayrollRun.fourteenth(year=2026, payment_month=6)
+    plain = _calculate(_ELECTRIC, "B1", None, run)
+    delegated = _calculate(_ELECTRIC, "B1", amount, run)
     assert delegated.period_gross == plain.period_gross
     assert delegated.period_net == plain.period_net - amount
     assert [d.amount for d in plain.decisions if d.capability == "union_dues"] == []
     assert [d.amount for d in delegated.decisions if d.capability == "union_dues"] == [
         amount
     ]
+
+
+@pytest.mark.census("gomma-plastica-federazione-gomma-plastica")
+def test_rubber_dues_paid_monthly() -> None:
+    """Art. 65: a 1% delegation on EUR 1,800 yields a monthly EUR 18 deduction."""
+    amount = Decimal(18)
+    plain = _calculate(_RUBBER, "G", None, None)
+    delegated = _calculate(_RUBBER, "G", amount, None)
+    extra = _calculate(
+        _RUBBER, "G", amount, PayrollRun.thirteenth(year=2026, payment_month=6)
+    )
+    assert delegated.period_net == plain.period_net - amount
+    assert not any(d.capability == "union_dues" for d in extra.decisions)

@@ -16,6 +16,7 @@ from italian_payroll_engine.sickness.models import SicknessEpisode
 
 _ASSTEL = "telecomunicazioni-asstel"
 _CINEMA = "cinema-audiovisivi-industria"
+_SANITA = "sanita-privata-aiop-aris"
 _TODAY = date(2026, 1, 5)
 _DAILY = Decimal(100)
 
@@ -38,7 +39,7 @@ def _treatment(
     )
 
 
-@pytest.mark.census(_ASSTEL)
+@pytest.mark.census("telecomunicazioni-asstel")
 def test_asstel_protected_pay() -> None:
     """Art. 36 c. 22: after 12 x 15 ordinary days, hospital pays 100 not 50."""
     first = date(2025, 1, 1)
@@ -60,7 +61,7 @@ def test_asstel_protected_pay() -> None:
     assert stay.comporto_count(_TODAY) == 181
 
 
-@pytest.mark.census(_CINEMA)
+@pytest.mark.census("cinema-audiovisivi-industria")
 def test_cinema_protected_pay() -> None:
     """Art. 35: 91 ordinary days plus one certified therapy day pays 100 not 50."""
     earlier = (SicknessEpisode("first", date(2025, 1, 1), date(2025, 4, 1)),)
@@ -79,3 +80,24 @@ def test_cinema_protected_pay() -> None:
     assert certified.paid_rate(_TODAY) * _DAILY == Decimal(100)
     assert certified.chain_days(_TODAY) == 91
     assert certified.comporto_count(_TODAY) == 92
+
+
+@pytest.mark.census("sanita-privata-aiop-aris")
+def test_sanita_certified_stay() -> None:
+    """After 365 days, an eligible hospital day pays 100 but others pay zero."""
+    earlier = (SicknessEpisode("first", date(2025, 1, 1), date(2025, 12, 31)),)
+    stay = ((_TODAY, _TODAY),)
+    ordinary = SicknessEpisode("ordinary", _TODAY, _TODAY, hospital_stays=stay)
+    certified = SicknessEpisode(
+        "certified",
+        _TODAY,
+        _TODAY,
+        hospital_stays=stay,
+        excluded_comporto_days=(_TODAY,),
+    )
+    untreated = _treatment(_SANITA, ordinary, earlier)
+    treatment = _treatment(_SANITA, certified, earlier)
+    assert untreated.day(1, _TODAY).rate * _DAILY == Decimal(0)
+    assert treatment.day(1, _TODAY).rate * _DAILY == Decimal(100)
+    assert treatment.comporto_count(_TODAY) == 365
+    assert treatment.chain_days(_TODAY) == 366

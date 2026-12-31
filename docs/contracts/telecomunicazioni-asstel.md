@@ -154,13 +154,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti per studio | Art. 33 | non ancora calcolata |
     | Permessi retribuiti per studio (2 clausole) | Art. 34 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per cure degli invalidi | Art. 39 | non ancora calcolata |
     | Infortunio sul lavoro | Art. 37 | calcolata |
-    | Malattia (2 clausole) | Art. 36 | calcolata, lettura da confermare |
-    | Malattia (5 clausole) | Art. 36 | non ancora calcolata |
+    | Malattia (3 clausole) | Art. 36 | calcolata, lettura da confermare |
+    | Malattia (4 clausole) | Art. 36 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
