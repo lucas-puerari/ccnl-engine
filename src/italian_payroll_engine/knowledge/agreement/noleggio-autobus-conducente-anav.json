@@ -4657,7 +4657,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
-    "source_hash": "8789312d5385d40b52be6b4e61a4c5fa69f2d7d42260e6cfe44160c9ef5e473d",
+    "source_hash": "be02de296448b59e3133a6382962fe41c36802736ac3ae2e0a519a451c426919",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -5579,6 +5579,35 @@
           "effective_from": "2022-10-06"
         },
         "note": "Art. 40 c. 6 counts the worked notice in the TFR and is silent on the indemnity: tfr_base unset. Not modelled: the recipient's early end without indemnity (c. 7)."
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "anav-ccnl-2022-10-06",
+              "title": "Accordo nazionale sottoscritto 6 ottobre 2022",
+              "kind": "associazione",
+              "url": "https://anav.it/wp-content/uploads/2023/01/contratto.noleggio.anav-FILT-CGIL_06.10.2022.pdf",
+              "sha256": "d42285732f2b7918d8672b53ac57a50f46887c14c586b44d0f7fbcb97ba2bfa9"
+            },
+            "page": "54",
+            "section": "Art. 39",
+            "quote": "dall'INAIL ai sensi di legge fino a raggiungere il 100% della retribuzione globale."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:36:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-10-06"
+          },
+          "transformation": "Full global gross wage on injury day and all waiting and indemnified days through clinical recovery. Deduct all of INAIL and do not advance it. The injury paragraph has no separate apprentice or category rate. Job protection through clinical recovery is not pooled with sickness."
+        }
       }
     }
   }

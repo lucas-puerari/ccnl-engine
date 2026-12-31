@@ -2051,11 +2051,14 @@
         "section": "Art. 43"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/ortofrutticoli-agrumari:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_produce_apprentice_injury[after-probation]",
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_produce_apprentice_injury[in-probation]"
+      ],
+      "remediation": "Recognised insured injuries only. Article 25 retention and extensions remain separate from this pay scenario; no input for insurer refusals."
     },
     {
       "id": "workplace_injury_fixed_term",
@@ -2066,11 +2069,13 @@
         "section": "Art. 24"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/ortofrutticoli-agrumari:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_produce_fixed_term_injury_stops_at_end_of_employment"
+      ],
+      "remediation": "Recognised insured injuries only. Article 25 retention and extensions remain separate from this pay scenario; no input for insurer refusals."
     },
     {
       "id": "workplace_injury_permanent",
@@ -2081,11 +2086,13 @@
         "section": "Art. 24"
       },
       "discriminant": "permanent",
-      "rule": "ccnl/ortofrutticoli-agrumari:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ortofrutticoli-agrumari.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement the clause, inputs, eligibility and computation; collect a specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_produce_injury_ordinary"
+      ],
+      "remediation": "Recognised insured injuries only. Article 25 retention and extensions remain separate from this pay scenario; no input for insurer refusals."
     }
   ]
 }

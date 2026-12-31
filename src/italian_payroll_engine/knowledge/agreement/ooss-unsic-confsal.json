@@ -1541,7 +1541,7 @@
     "effective_from": "2023-01-19",
     "effective_until": null,
     "source": "https://unsic.it/wp-content/uploads/2023/02/CCNL-OOSS.pdf",
-    "source_hash": "07f45ee3654d936d4524302324d2895eade58a9120ab3d26cc8ee9273cb1cf20",
+    "source_hash": "bf3f03e9c5ade7f12c28d5f26d01b38d198d16819c437f37a238d8d3ef8bf25a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2272,6 +2272,36 @@
             "verified_at": "2026-11-29T20:00:00Z",
             "review_id": "2026-11-29-ai-ooss-unsic-confsal-time-supplements"
           }
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-v925-2026-03-26",
+              "title": "CCNL consolidato 2026-2028",
+              "kind": "associazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/239762",
+              "sha256": "1546200b784416c11ca28857e3205e38150c808eac9888203be72ff7064db5f3"
+            },
+            "page": "32, 49",
+            "section": "Art. 53, III-IV and Appendix 1",
+            "quote": "una integrazione dell’indennità corrisposta dall’INAIL fino a raggiungere complessivamente il 100%\ndella retribuzione giornaliera netta"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:25:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-03-26"
+          },
+          "transformation": "Employer pays the full injury day and brings normal net pay to 100% from the next day, including waiting days for a recognised injury, up to recovery. Set off the entire insurer benefit with no advance. The appendix applies Title IX to apprentices. Retention until clinical recovery is stated for workers who completed probation; the pay paragraphs are not so limited. An insurer refusal is not an insured-event input."
         }
       }
     }

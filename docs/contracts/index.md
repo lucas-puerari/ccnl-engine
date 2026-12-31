@@ -81,7 +81,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | 52.092 | luglio&nbsp;2024 | 32 su 279 | 📝&nbsp;Bozza |
 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | 50.006 | febbraio&nbsp;2026 | 94 su 94 | 🤖&nbsp;AI |
 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | 46.026 | giugno&nbsp;2025 | 15 su 104 | 📝&nbsp;Bozza |
-| [CCNL Panificazione e Settori Affini — Industria (Assipan/Fiesa)](panificazione-assipan.md) | 43.149 | febbraio&nbsp;2025 | 9 su 72 | 📝&nbsp;Bozza |
+| [CCNL Panificazione e Settori Affini — Industria (Assipan/Fiesa)](panificazione-assipan.md) | 43.149 | febbraio&nbsp;2025 | 8 su 72 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori addetti all'industria delle calzature](calzaturiero-assocalzaturifici.md) | 42.620 | luglio&nbsp;2024 | 21 su 137 | 📝&nbsp;Bozza |
 | [CCNL Scuole Materne — FISM](scuole-materne-fism.md) | 39.233 | luglio&nbsp;2026 | 112 su 112 | 🤖&nbsp;AI |
 | [CCNL Dipendenti da Proprietari di Fabbricati (Confedilizia)](portieri-fabbricati-confedilizia.md) | 38.063 | ottobre&nbsp;2025 | 93 su 93 | 🤖&nbsp;AI |

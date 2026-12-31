@@ -3316,7 +3316,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "published_at": "2026-09-11",
-    "source_hash": "546ec5447672ac453afcc5bfe99e7b44c46feb649d0c95f977b6739de59abcdf",
+    "source_hash": "0d795e8ef498cdb3f94fee9e109cbda8620bfa33d2c8c2fc1d8ba7e0f634efc8",
     "source_type": "contracting_party"
   },
   "work_rules": {
@@ -4250,6 +4250,59 @@
           "verified_at": "2026-11-28T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-28-ai-ortofrutticoli-agrumari-time-supplements"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "waiting_shares": [
+          "1",
+          "1",
+          "1"
+        ],
+        "after_probation": "apprentices",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 21,
+            "rate": "0.75"
+          },
+          {
+            "day_from": 90,
+            "rate": "0"
+          }
+        ],
+        "apprentice_bands": [
+          {
+            "day_from": 1,
+            "rate": "0.75"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-h341-2024",
+              "title": "CCNL per i dipendenti da aziende ortofrutticole ed agrumarie, 1 gennaio 2024 - 31 dicembre 2027 (testo depositato al CNEL, codice H341, allegato 210360)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360",
+              "sha256": "e5a14fb1b5b9d43d953ac445cdce1af5982f1b21c262b71fbc55f7d4f5f01776"
+            },
+            "page": "21-22, 39",
+            "section": "Arts. 24 and 43",
+            "quote": "il 75% per i giorni dal 22° al 90° della retribuzione giornaliera lorda"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-19"
+          },
+          "transformation": "Injury day is day 1 in the text, day 0 in the engine. Full ordinary gross pay for days 1 to 4, then offset the whole INAIL indemnity against 100% on days 5 to 21 and 75% on days 22 to 90. No top-up from day 91 and no insurer advance. Apprentices retain full waiting pay, but the post-waiting top-up is to 75% of apprentice pay until the indemnity or apprenticeship ends and only after probation. Fixed-term and seasonal pay cannot run past the contract end. Article 25 job protection and unpaid extensions are separate."
         }
       }
     }

@@ -2532,11 +2532,13 @@
         "section": "Parte terza art. 12"
       },
       "discriminant": "impiegati_full_net",
-      "rule": "ccnl/grafica-editoria-aieg:workplace_injury (no clause-specific bundle value or wired engine path)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/grafica-editoria-aieg.json#work_rules.injury_rules_by_category.impiegato",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Employer tops up INAIL to full ordinary net salary from day after injury. Add a clause-specific bundle value, engine path and collected grafica-editoria-aieg pytest scenario."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_graphics_clerk_injury"
+      ],
+      "remediation": "Ordinary insured clerks use the normal net comparator, excluding overtime. Review separately the hourly and ratei rules for operai and apprentices."
     },
     {
       "id": "workplace_injury_operai_full_net",

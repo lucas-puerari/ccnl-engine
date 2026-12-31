@@ -1824,7 +1824,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/01/tabelle-ccnl-2025.pdf",
     "source_type": "contracting_party",
-    "source_hash": "9ca5865afbf418807d520a511231e6b73a366595a0e80f003d34e9f370259198"
+    "source_hash": "a7b4dd1cd690eee06ad9958bc3422d7c2087faa2cb0c0f2a0728a98fbd53ea0a"
   },
   "work_rules": {
     "notice": {
@@ -2931,6 +2931,36 @@
           "verified_at": "2026-12-11T20:46:23Z",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-radiotelevisive-radiofonico-sickness"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "net_basis": true,
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "CCNL_RadioTv-2026.pdf",
+              "title": "CCNL imprese radiotelevisive, multimediali e multipiattaforma, testo 2026",
+              "kind": "associazione",
+              "url": "https://www.confindustriaradiotv.it/wp-content/uploads/2026/09/CCNL_RadioTv-2026.pdf",
+              "sha256": "0197f37aaed4ff2a8838d441b9d9584efdcdb8c4222ce5259c55cfba4b78f142"
+            },
+            "page": "79",
+            "section": "Art. 51",
+            "quote": "trattamento erogato dall'istituto assicuratore fino al cento per cento della retribuzio-\nne netta, dal primo giorno fino all’abilitazione al lavoro."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-01-08"
+          },
+          "transformation": "Full ordinary net pay through return to work for all employees including apprentices. Employer pays the injury day and all three waiting days. Offset the entire statutory benefit; no contractual advance in this clause. Fixed-term job retention is separate from the injury pay rule and the employment end still bounds pay. The 2023 text carried the same rate and duration in Art. 53."
         }
       }
     }

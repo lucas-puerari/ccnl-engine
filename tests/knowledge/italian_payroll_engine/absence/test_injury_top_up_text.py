@@ -30,6 +30,7 @@ by the hours of a five-day week 2 and 5.
 from __future__ import annotations
 
 from datetime import date
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -44,13 +45,18 @@ from italian_payroll_engine import (
 )
 from italian_payroll_engine.events import WorkInjuryEvent
 from italian_payroll_engine.inputs import (
+    Apprentice,
     EmploymentPeriod,
+    FixedTerm,
     NoPensionFund,
     Permanent,
     SeniorityFact,
     SenioritySource,
     WorkerCategory,
 )
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.decision.models import CalculationDecision
 
 _EDILIZIA = "edilizia-ance-impiegati"
 _FARMACIE = "farmacie-municipalizzate-assofarm"
@@ -64,24 +70,33 @@ _LEVELS = {
     "panificazione-artigianato-confartigianato": ("A2", WorkerCategory.OPERAIO),
     _RECAPITO: ("4", WorkerCategory.OPERAIO),
     "panificazione-assipan": ("IIIB", WorkerCategory.OPERAIO),
+    "grafica-editoria-aieg": ("C1", WorkerCategory.IMPIEGATO),
+    "marittimi-industria-armatoriale": ("IV", WorkerCategory.IMPIEGATO),
+    "radiotelevisive-radiofonico": ("3", WorkerCategory.IMPIEGATO),
+    "radiotelevisive-televisivo": ("4", WorkerCategory.IMPIEGATO),
+    "ortofrutticoli-agrumari": ("4", WorkerCategory.IMPIEGATO),
     "cooperative-sociali": ("C1", WorkerCategory.OPERAIO),
 }
+_PERMANENT = Permanent()
 _HIRED = date(2025, 1, 1)
 _SEVEN_YEARS = date(2019, 1, 1)
 _MARCH = WorkInjuryEvent(date(2026, 3, 4), date(2026, 3, 13))
 
 
-def _injury(
+def _decision(
     ccnl_id: str,
-    event: WorkInjuryEvent = _MARCH,
-    hired: date = _HIRED,
-    probation_until: date | None = None,
-) -> tuple[str, str, str, str]:
+    event: WorkInjuryEvent,
+    hired: date,
+    probation_until: date | None,
+    *,
+    authorised: bool,
+    contract: Apprentice | FixedTerm | Permanent = _PERMANENT,
+    ends_on: date | None = None,
+) -> CalculationDecision:
     """Run the month the injury ends in.
 
     Returns:
-        The waiting days, the INAIL indemnity, the top-up of the company and
-        whether it advances the indemnity.
+        The injury decision for the month.
     """
     level, category = _LEVELS[ccnl_id]
     result = PayrollEngine.bundled().calculate_period(
@@ -93,19 +108,39 @@ def _injury(
                 ccnl_id=ccnl_id,
                 level_code=level,
                 category=category,
-                contract_type=Permanent(),
+                contract_type=contract,
                 employment_period=EmploymentPeriod(
-                    hired, None, probation_until=probation_until
+                    hired, ends_on, probation_until=probation_until
                 ),
                 seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
                 pension_fund=NoPensionFund(),
                 tfr_treasury_fund=False,
                 roles=frozenset(),
             ),
-            employer=EmployerProfile(headcount=Headcount(20)),
+            employer=EmployerProfile(
+                headcount=Headcount(20),
+                options={"inail_advance": "authorised"} if authorised else {},
+            ),
         )
     )
     (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    return decision
+
+
+def _injury(
+    ccnl_id: str,
+    event: WorkInjuryEvent = _MARCH,
+    hired: date = _HIRED,
+    probation_until: date | None = None,
+    *,
+    authorised: bool = False,
+) -> tuple[str, str, str, str]:
+    """Read the injury payment breakdown.
+
+    Returns:
+        Waiting pay, indemnity, top-up and whether the employer advances.
+    """
+    decision = _decision(ccnl_id, event, hired, probation_until, authorised=authorised)
     paid = {key: str(value) for key, value in decision.inputs.items()}
     return (
         paid["carenza"],
@@ -179,6 +214,195 @@ def test_assipan() -> None:
     INAIL's six calendar days: 277.51 x 14 / 12 = 323.76.
     """
     assert _injury("panificazione-assipan") == ("138.49", "323.76", "0", "no")
+    assert _injury("panificazione-assipan", authorised=True) == (
+        "138.49",
+        "323.76",
+        "0",
+        "yes",
+    )
+
+
+@pytest.mark.parametrize(
+    "ccnl_id",
+    [
+        "grafica-editoria-aieg",
+        "marittimi-industria-armatoriale",
+        "panificazione-assipan",
+        "radiotelevisive-radiofonico",
+        "radiotelevisive-televisivo",
+        "ortofrutticoli-agrumari",
+    ],
+)
+def test_accident_day_has_no_deduction(ccnl_id: str) -> None:
+    """The accident day is fully paid as ordinary pay, not as a top-up."""
+    day = date(2026, 3, 9)
+    decision = _decision(
+        ccnl_id, WorkInjuryEvent(day, day), _HIRED, None, authorised=False
+    )
+    assert decision.inputs["deduction"] == 0
+
+
+@pytest.mark.census("grafica-editoria-aieg")
+def test_graphics_clerk_injury() -> None:
+    """C1 EUR 1954.44/26, waiting x3; subtract grossed-up full INAIL.
+
+    EUR 1954.44/170 x 40/6 x 13/12 x 60% = EUR 49.82.
+    EUR 75.17 - 49.82/0.9051 = EUR 20.13. On day 91 it is
+    EUR 75.17 - 62.27/0.9051 = EUR 6.37, also the last day of this case.
+    """
+    first = date(2026, 3, 9)
+    assert _injury(
+        "grafica-editoria-aieg", WorkInjuryEvent(first, date(2026, 3, 12))
+    ) == ("225.51", "0.00", "0", "no")
+    assert _injury(
+        "grafica-editoria-aieg", WorkInjuryEvent(first, date(2026, 3, 13))
+    ) == ("225.51", "49.82", "20.13", "no")
+    last = WorkInjuryEvent(date(2025, 12, 31), date(2026, 4, 1))
+    assert _injury("grafica-editoria-aieg", last) == ("0.00", "62.27", "6.37", "no")
+
+
+@pytest.mark.census("marittimi-industria-armatoriale")
+def test_shore_staff_injury() -> None:
+    """IV EUR 1940.49/26, waiting x3; subtract the entire INAIL indemnity.
+
+    EUR 1940.49/173 x 40/6 x 14/12 x 60% = EUR 52.34.
+    EUR 74.63 - 52.34 = EUR 22.29; at 75% it is 74.63 - 65.43 = EUR 9.20.
+    In July pay is EUR 1989.32/26 = EUR 76.51. The last protected day
+    tops up EUR 76.51 - 67.08 = EUR 9.43, with no top-up on the next day.
+    Three seniority increments add EUR 88.05 to the longer-band wage; two
+    covered quotients of EUR 2077.37/26 less EUR 140.09 give EUR 19.70.
+    """
+    first = date(2026, 3, 9)
+    assert _injury(
+        "marittimi-industria-armatoriale", WorkInjuryEvent(first, date(2026, 3, 13))
+    ) == ("223.90", "52.34", "22.29", "no")
+    day_91 = WorkInjuryEvent(date(2025, 12, 31), date(2026, 4, 1))
+    assert _injury("marittimi-industria-armatoriale", day_91) == (
+        "0.00",
+        "65.43",
+        "9.20",
+        "no",
+    )
+    last = WorkInjuryEvent(date(2025, 9, 1), date(2026, 7, 1))
+    assert _injury("marittimi-industria-armatoriale", last) == (
+        "0.00",
+        "67.08",
+        "9.43",
+        "no",
+    )
+    after = WorkInjuryEvent(last.injury_on, date(2026, 7, 2))
+    assert _injury("marittimi-industria-armatoriale", after) == (
+        "0.00",
+        "134.15",
+        "9.43",
+        "no",
+    )
+    assert _injury("marittimi-industria-armatoriale", after, hired=_SEVEN_YEARS) == (
+        "0.00",
+        "140.09",
+        "19.70",
+        "no",
+    )
+
+
+@pytest.mark.census("radiotelevisive-radiofonico", "radiotelevisive-televisivo")
+@pytest.mark.parametrize(
+    ("ccnl_id", "march", "last"),
+    [
+        (
+            "radiotelevisive-radiofonico",
+            ("177.91", "38.62", "16.49", "no"),
+            ("0.00", "48.27", "5.82", "no"),
+        ),
+        (
+            "radiotelevisive-televisivo",
+            ("212.48", "46.13", "19.71", "no"),
+            ("0.00", "57.66", "6.93", "no"),
+        ),
+    ],
+    ids=("radio", "television"),
+)
+def test_broadcast_injury(
+    ccnl_id: str,
+    march: tuple[str, str, str, str],
+    last: tuple[str, str, str, str],
+) -> None:
+    """Ordinary pay EUR 1541.81 or 1841.47 over 26, with three waiting days.
+
+    Insurer: monthly / 173 x 40/6 x 13/12 x 60% or 75%. On the last day
+    (91 days after injury), quotas of 59.31 and 70.82 less the grossed-up
+    48.27 and 57.66 give 5.82 and 6.93 respectively.
+    """
+    assert (
+        _injury(ccnl_id, WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 13))) == march
+    )
+    assert (
+        _injury(ccnl_id, WorkInjuryEvent(date(2025, 12, 31), date(2026, 4, 1))) == last
+    )
+
+
+@pytest.mark.census("ortofrutticoli-agrumari")
+def test_produce_injury_ordinary() -> None:
+    """EUR 1728.13/26 x 3 waiting; 66.47 - 46.62 = 19.85 afterwards.
+
+    INAIL: EUR 1728.13/173 x 40/6 x 14/12 x 60%. On injury day 90,
+    66.47 x 75% - 46.62 = EUR 3.23; on day 91 no further top-up.
+    """
+    ccnl_id = "ortofrutticoli-agrumari"
+    assert _injury(ccnl_id, WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 13))) == (
+        "199.40",
+        "46.62",
+        "19.85",
+        "no",
+    )
+    assert _injury(ccnl_id, WorkInjuryEvent(date(2026, 1, 2), date(2026, 4, 1))) == (
+        "0.00",
+        "46.62",
+        "3.23",
+        "no",
+    )
+    assert _injury(ccnl_id, WorkInjuryEvent(date(2026, 1, 2), date(2026, 4, 2))) == (
+        "0.00",
+        "93.23",
+        "3.23",
+        "no",
+    )
+
+
+@pytest.mark.census("ortofrutticoli-agrumari")
+@pytest.mark.parametrize(
+    ("probation_until", "top_up"),
+    [(None, "3.03"), (date(2026, 3, 31), "0")],
+    ids=("after-probation", "in-probation"),
+)
+def test_produce_apprentice_injury(probation_until: date | None, top_up: str) -> None:
+    """EUR 1618.40/26 x 3 waiting, then 75% of EUR 62.245 less EUR 43.66."""
+    injury = _decision(
+        "ortofrutticoli-agrumari",
+        WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 13)),
+        date(2026, 3, 1),
+        probation_until,
+        authorised=False,
+        contract=Apprentice(0, track="professionalizzante_meta", programme_months=36),
+    )
+    assert str(injury.inputs["carenza"]) == "186.74"
+    assert str(injury.inputs["integration"]) == top_up
+
+
+@pytest.mark.census("ortofrutticoli-agrumari")
+def test_produce_fixed_term_injury_stops_at_end_of_employment() -> None:
+    """Only one indemnified day (EUR 46.62) falls in the remaining term."""
+    injury = _decision(
+        "ortofrutticoli-agrumari",
+        WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 17)),
+        date(2026, 3, 1),
+        None,
+        authorised=False,
+        contract=FixedTerm(),
+        ends_on=date(2026, 3, 13),
+    )
+    assert str(injury.inputs["indemnity"]) == "46.62"
+    assert str(injury.inputs["integration"]) == "19.85"
 
 
 @pytest.mark.parametrize(

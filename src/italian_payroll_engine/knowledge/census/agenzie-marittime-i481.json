@@ -1367,11 +1367,13 @@
         "section": "Art. 32"
       },
       "discriminant": "ten_months",
-      "rule": "ccnl/agenzie-marittime-i481:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement and test workplace_injury/ten_months (Art. 32)"
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_agency_injury_stops_after_ten_months"
+      ],
+      "remediation": "The ten-month employer pay cap is separate from insurer-linked job retention; outdoor permanent-disability/death insurance is not this top-up."
     }
   ]
 }

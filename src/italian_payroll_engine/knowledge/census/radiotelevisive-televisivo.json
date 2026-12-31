@@ -1,5 +1,23 @@
 {
   "schema_version": 1,
   "ccnl_id": "radiotelevisive-televisivo",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "workplace_injury_full_net_to_recovery",
+      "institute": "workplace_injury",
+      "variant": "full_net_to_recovery",
+      "source": {
+        "document_id": "CCNL_RadioTv-2026.pdf",
+        "section": "Art. 51"
+      },
+      "discriminant": "full_net_to_recovery",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/radiotelevisive-televisivo.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_broadcast_injury[television]"
+      ],
+      "remediation": "Review the clause and the linked scenario; the fixed-term retention ceiling is distinct from the ordinary top-up."
+    }
+  ]
 }

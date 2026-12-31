@@ -2373,7 +2373,7 @@
     "effective_from": "2023-12-21",
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
-    "source_hash": "546b4619f29232d287fc7fe8d44164c7498cc5f24fccd594113be59e81c9ebf3",
+    "source_hash": "7ed5661e753b31ec1159a5f048ef3ca8860e2d50b01c74252eee900cb4e37658",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3501,6 +3501,37 @@
           "verified_at": "2026-12-22T21:45:01Z",
           "verification_status": "verified",
           "review_id": "2026-12-22-ai-servizi-postali-notice-4s"
+        }
+      }
+    },
+    "insured_absence": {},
+    "injury_rules_by_category": {
+      "impiegato": {
+        "carenza_rate": "1",
+        "after_probation": "everyone",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "slp-cisl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-2506",
+              "title": "CCNL imprese esercenti servizi postali in appalto, 21 dicembre 2023",
+              "kind": "associazione",
+              "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+              "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+            },
+            "page": "43",
+            "section": "Art. 25 cc. 11, 17 and 22",
+            "quote": "buzione globale dal primo giorno e fino a guarigione clinica, dedotto quanto even-\ntualmente corrisposto dall’INAIL."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:36:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2023-12-21"
+          },
+          "transformation": "Clerks only: full global gross wage (base, seniority and other increases) through clinical recovery, including the waiting days, with the whole INAIL payment set off and no employer advance. Chapter C excludes probation and worker fault; the payroll injury event presumes the covered case, with no worker-fault input. Manual workers use a narrower base of tabular pay and contingency only and are not represented by this override."
         }
       }
     }

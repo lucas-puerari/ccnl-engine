@@ -1,5 +1,38 @@
 {
   "schema_version": 1,
   "ccnl_id": "servizi-postali-appalto-fise",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "workplace_injury_clerks",
+      "institute": "workplace_injury",
+      "variant": "clerks",
+      "source": {
+        "document_id": "slp-cisl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-2506",
+        "section": "Art. 25 c. 22"
+      },
+      "discriminant": "clerks",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/servizi-postali-appalto-fise.json#work_rules.injury_rules_by_category.impiegato",
+      "calculation": "workplace_injury",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sector_injury_text.py::test_ordinary_injury_to_recovery[postal-clerk]"
+      ],
+      "remediation": "Clerks only. The fault exception and separate tabular-plus-contingency base for manual workers remain open."
+    },
+    {
+      "id": "workplace_injury_manual_workers",
+      "institute": "workplace_injury",
+      "variant": "manual_workers",
+      "source": {
+        "document_id": "slp-cisl-it-wp-content-uploads-2025-09-ccnl-servizi-postali-versione-stampa-2506",
+        "section": "Art. 25 c. 18"
+      },
+      "discriminant": "manual_workers",
+      "rule": "ccnl/servizi-postali-appalto-fise:workplace_injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Article 32 limits the manual target to tabular pay and contingency only; do not apply the clerk rule."
+    }
+  ]
 }
