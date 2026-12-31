@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 16 su 168 |
+| **Clausole con risposta** | 66 su 167 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
@@ -37,7 +37,7 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 21 clausole, 10 calcolate"
+??? note "Paga base: 21 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Data di pagamento dello stipendio | Art. 29(1) | non ancora calcolata |
@@ -48,14 +48,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Differenziale stipendiale | Art. 52(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Differenziale stipendiale (3 clausole) | Tabella 1 [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Divisore giornaliero | Art. 29(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
-    | Divisore orario | Art. 29(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
-    | Divisore orario | Art. 29(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
-    | Minimo tabellare | Art. 35 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 35(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Minimo tabellare | Tabella 1 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
-    | Minimo tabellare | Tabella 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
+    | Divisore orario (2 clausole) | Art. 29(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
+    | Minimo tabellare | Art. 35 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Minimo tabellare | Art. 35(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non cambia la busta paga |
+    | Minimo tabellare | Tabella 1 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Minimo tabellare | Tabella 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Minimo tabellare | Tabella 3 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
-    | Minimo tabellare | Tabella 4 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
+    | Minimo tabellare | Tabella 4 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Retribuzione base | Art. 29(2)(a) | calcolata, lettura da confermare |
     | Retribuzione base | Art. 29(2)(b) | calcolata, lettura da confermare |
     | Retribuzione base | Art. 29(2)(c) | calcolata, lettura da confermare |
@@ -75,59 +74,57 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione di risultato | Art. 78(1-2) | non ancora calcolata |
     | Retribuzione di risultato EP | Art. 16(8) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
     | Retribuzione di risultato EP | Art. 16(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Retribuzione di risultato EP | Art. 53(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Tredicesima | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
+    | Retribuzione di risultato EP | Art. 53(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non cambia la busta paga |
+    | Tredicesima | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Tredicesima | Art. 45(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
 
-??? note "Orario, straordinari e turni: 19 clausole, 10 calcolate"
+??? note "Orario, straordinari e turni: 19 clausole, 15 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Banca ore | Art. 27(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Banca ore | Art. 27(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Lavoro a turni | Art. 28(5)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
-    | Lavoro a turni | Art. 28(5)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
-    | Lavoro a turni | Art. 28(5)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
-    | Lavoro a turni | Art. 28(5)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Lavoro notturno | Art. 21(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
-    | Lavoro notturno | Art. 21(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata, lettura da confermare |
-    | Orario di lavoro | Art. 17(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
-    | Orario di lavoro | Art. 18(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
-    | Reperibilità (2 clausole) | Art. 20(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
+    | Lavoro a turni | Art. 28(5)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Lavoro a turni | Art. 28(5)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Lavoro a turni | Art. 28(5)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Lavoro notturno (2 clausole) | Art. 21(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
+    | Orario di lavoro | Art. 17(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
+    | Orario di lavoro | Art. 18(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
+    | Reperibilità (2 clausole) | Art. 20(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Ritardi e presenze | Art. 24(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Straordinario | Art. 14(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
     | Straordinario | Art. 25(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Straordinario | Art. 25(5)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
-    | Straordinario | Art. 25(5)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata, lettura da confermare |
-    | Straordinario | Art. 25(5)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata, lettura da confermare |
+    | Straordinario | Art. 25(5)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
+    | Straordinario | Art. 25(5)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Straordinario | Art. 25(5), PDF p. 31; art. 29(1), PDF p. 35 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
 
 ??? note "Domeniche e festività: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Domeniche e festività | Art. 29(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata, lettura da confermare |
-    | Riposo settimanale | Art. 21(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata, lettura da confermare |
+    | Riposo settimanale | Art. 21(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
 
-??? note "Ferie, permessi e congedi: 29 clausole, 5 calcolate"
+??? note "Ferie, permessi e congedi: 29 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per disintossicazione | Art. 45(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Congedo per disintossicazione | Art. 45(1)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Congedo per servizio militare | Art. 48(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Congedo per vittime di violenza | Art. 27(1-4) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
-    | Congedo per vittime di violenza | Art. 27(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
+    | Congedo per vittime di violenza | Art. 27(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
     | Ferie | Art. 18(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
     | Ferie | Art. 21(1-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Ferie | Art. 21(12) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Ferie | Art. 21(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
-    | Ferie | Art. 21(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Ferie | Art. 21(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
-    | Ferie | Art. 21(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
-    | Ferie | Art. 21(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
+    | Ferie | Art. 21(12) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Ferie | Art. 21(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Ferie | Art. 21(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Ferie (2 clausole) | Art. 21(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
+    | Ferie | Art. 21(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Ferie | Art. 22 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Ferie | Art. 29(10) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Ferie | Art. 29(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
+    | Ferie | Art. 29(10) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
+    | Ferie | Art. 29(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Ferie | Art. 30(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Ferie | Dichiarazione congiunta n. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
+    | Ferie | Dichiarazione congiunta n. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
     | Permessi per screening sanitario | Art. 24 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Permessi per studio | Art. 26(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
     | Permessi per studio | Art. 26(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
@@ -140,35 +137,34 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 33(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Permessi retribuiti | Art. 34(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 17 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 17 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 39 c. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Infortunio sul lavoro | Art. 39 c. 5 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Infortunio sul lavoro | Art. 39(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
-    | Malattia | Art. 24(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
-    | Malattia | Art. 24(10)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
-    | Malattia | Art. 24(10)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
-    | Malattia | Art. 24(10)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
+    | Malattia | Art. 24(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
+    | Malattia | Art. 24(10)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
+    | Malattia | Art. 24(10)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
+    | Malattia | Art. 24(10)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
     | Malattia | Art. 24(10)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
-    | Malattia | Art. 27(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
+    | Malattia | Art. 27(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Malattia | Art. 29(10)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Malattia | Art. 30(1)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Malattia | Art. 39(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
+    | Malattia | Art. 39(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Permessi per visite mediche | Art. 23(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Permessi per visite mediche | Art. 23(1-bis) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Permessi per visite mediche | Art. 23(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Permessi per visite mediche | Art. 23(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Permessi per visite mediche | Art. 27(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
 
-??? note "Maternità, paternità e famiglia: 6 clausole, 4 calcolate"
+??? note "Maternità, paternità e famiglia: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo di maternità | Art. 26(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Congedo di maternità | Art. 29(10)(d) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Congedo parentale | Art. 26(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
-    | Congedo parentale | Art. 26(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
-    | Congedo parentale | Dichiarazione congiunta n. 2 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
+    | Congedo parentale | Art. 26(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Congedo per malattia del figlio | Art. 26(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
 
 ??? note "Indennità, trasferte e rimborsi: 30 clausole, 1 calcolata"
@@ -208,7 +204,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Part-time e contratti a termine: 3 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Part-time | Art. 29(13) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
+    | Part-time | Art. 29(13) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Part-time | Art. 29(5) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Part-time | Art. 29(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
 
@@ -223,36 +219,36 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Servizio mensa | Art. 41 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Welfare aziendale | Art. 34 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 12 clausole, 1 calcolata"
+??? note "Trattenute, sindacato e sanzioni: 12 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Distacco sindacale | Art. 11 comma 6 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
     | Distacco sindacale | Art. 11 commi 1-5 [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 43(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 43(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 43(8) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 43(3) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Trattenuta disciplinare | Art. 43(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
+    | Trattenuta disciplinare | Art. 43(8) [↗](https://www.aranagenzia.it/wp-content/uploads/2023/05/Frontespizio-e-CCNL-Comparto-Funzioni-Centrali-2019-2021-1.pdf) | calcolata |
     | Trattenuta disciplinare | Art. 63(1-2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 64(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
-    | Trattenuta disciplinare | Art. 64(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
+    | Trattenuta disciplinare | Art. 64(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
+    | Trattenuta disciplinare | Art. 64(7) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
     | Trattenuta disciplinare | Art. 64(8) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Trattenuta disciplinare | Art. 65(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Trattenuta per sciopero | Art. 81(1) | calcolata |
-    | Trattenute sindacali | Art. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
+    | Trattenute sindacali | Art. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | calcolata |
 
-??? note "Fine del rapporto e TFR: 11 clausole, 5 calcolate"
+??? note "Fine del rapporto e TFR: 11 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Art. 12(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
-    | Preavviso | Art. 28(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
-    | Preavviso | Art. 28(1)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
-    | Preavviso | Art. 28(1)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata, lettura da confermare |
+    | Preavviso | Art. 12(6) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
+    | Preavviso | Art. 28(1)(a) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
+    | Preavviso | Art. 28(1)(b) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
+    | Preavviso | Art. 28(1)(c) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | calcolata |
     | Preavviso | Art. 28(8) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
     | Preavviso | Art. 28(9) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf) | non ancora calcolata |
     | Preavviso | Art. 29(11) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
-    | Preavviso | Art. 30(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | non ancora calcolata |
+    | Preavviso | Art. 30(4) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
     | Preavviso | Art. 54(10) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
     | Preavviso | Art. 68(2) [↗](https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf) | non ancora calcolata |
-    | Trattamento di fine rapporto | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata, lettura da confermare |
+    | Trattamento di fine rapporto | Art. 36(1) [↗](https://www.aranagenzia.it/wp-content/uploads/2026/08/2026_08_06_CCNL_CFC_2025-2027-1.pdf) | calcolata |
 
 ## Per saperne di più
 

@@ -10,7 +10,7 @@
 | **Lavoratori** | 562.729 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 15 su 127 |
+| **Clausole con risposta** | 83 su 119 |
 
 [← Scheda del contratto](../agenzie-viaggio-fiavet.md)
 
@@ -43,7 +43,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 64 verified / 9 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 72 verified / 21 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -51,7 +51,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-07-26 |
-| **Ultimo controllo** | 2026-12-25 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-12-01 |
 
 ## Storia dei controlli
@@ -85,6 +85,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-24 | gpt-6-sol (ai) | confirmed |
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | gpt-6-sol (ai) | flagged |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-06: claude-opus-5-5"
     **Ambito:** Apprentice seniority: artt. 64, 143 and 155 of the 2019 text (pp. 33, 57, 61).
@@ -232,6 +233,14 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - Confirmed, arts. 161 c. 12, 143, 146 and 116: 16.00 for 14 payments, in the hour and in the 30%, 130.21 for ten hours; a superminimo of 100 is in both, 136.56.
     - OPEN: the clause is silent on the part time and on the apprentices. The reader finds the 16.00 better grounded whole; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Arts. 78, 81, 82, 110, 115, 116, 120-123, 128, 129, 145 and 146 of the text of 2019, and art. 78 of the renewal of 2024: hours, holidays, paid leave and the day withheld. Read whole, against the values another model entered.
+
+    - Art. 145 c. 2 names the deduction for unpaid absences: one twenty-sixth of the month for each day.
+    - The 30% of art. 78 c. 5 settles gratifiche, ferie and TFR at a flat rate and is the same in the renewal of 2024.
+    - The renewal of 2024 leaves arts. 110, 115-123, 128, 129, 145 and 146 as they were.
+    - DECLARED READING: art. 82 c. 1 keeps the elastic premiums out of every other institute; the annual allowance of c. 2 is not named there and stays in the TFR.
 
 ## Minimi con descrizione
 

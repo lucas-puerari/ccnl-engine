@@ -15,7 +15,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement agency/ministry allowance using dated table E and applicable residual table G. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Implement agency/ministry allowance using dated table E and applicable residual table G."
     },
     {
       "id": "administration_allowance_agid_qualification",
@@ -30,7 +30,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "AGID prior qualification and individual allowance preserved; prior source needed. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "AGID prior qualification and individual allowance preserved; prior source needed."
     },
     {
       "id": "administration_allowance_cnel",
@@ -45,7 +45,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute CNEL administration allowance. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute CNEL administration allowance."
     },
     {
       "id": "administration_allowance_cnel_2022",
@@ -60,7 +60,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay CNEL monthly converted area allowances. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay CNEL monthly converted area allowances."
     },
     {
       "id": "administration_allowance_defence_interior_transport",
@@ -75,7 +75,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add ministry-specific allowance increments by inherited position and year. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Add ministry-specific allowance increments by inherited position and year."
     },
     {
       "id": "administration_allowance_enac_professional_aeronautical",
@@ -90,7 +90,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "ENAC pre-existing professional, aeronautical, entity and blind-switchboard allowances preserved; prior source values required. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "ENAC pre-existing professional, aeronautical, entity and blind-switchboard allowances preserved; prior source values required."
     },
     {
       "id": "administration_allowance_fiscal_2022",
@@ -105,7 +105,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay converted monthly agency rates: Entrate 677.38/Dogane 468.61 functionaries and other areas. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay converted monthly agency rates: Entrate 677.38/Dogane 468.61 functionaries and other areas."
     },
     {
       "id": "administration_allowance_fiscal_agencies",
@@ -120,7 +120,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute preserved agency administration allowance. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute preserved agency administration allowance."
     },
     {
       "id": "administration_allowance_ministries",
@@ -135,7 +135,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute preserved ministry administration allowance for each legacy administration/level. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute preserved ministry administration allowance for each legacy administration/level."
     },
     {
       "id": "administration_allowance_ministry_conversion_2022",
@@ -150,7 +150,7 @@
       "calculation": "administration_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reconstruct converted monthly ministry allowance from prior employer amount and area adjustments. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Reconstruct converted monthly ministry allowance from prior employer amount and area adjustments."
     },
     {
       "id": "annual_leave_donated_days",
@@ -165,7 +165,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Track donated days and receiving balance after own leave exhaustion. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Track donated days and receiving balance after own leave exhaustion."
     },
     {
       "id": "annual_leave_five_day",
@@ -178,9 +178,12 @@
       "discriminant": "five_day",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/default_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 28-day default is present; no exact five-day entitlement test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five-2027]"
+      ],
+      "remediation": "Check 28 days per complete year on a normal five-day week before and after the renewal."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -195,7 +198,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Verify partial-month fixed-term service and the 28/32-day ceiling under Art. 30(1)(a); the ordinary week-based balances are now present."
     },
     {
       "id": "annual_leave_four_day_week",
@@ -210,7 +213,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Add the compressed four-day leave conversion; confirm how full weeks and fractions consume the balance."
     },
     {
       "id": "annual_leave_holiday_recovery",
@@ -221,11 +224,16 @@
         "section": "Art. 21(4)"
       },
       "discriminant": "holiday_recovery",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue four suppressed-holiday recovery days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five-2027]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six-2027]"
+      ],
+      "remediation": "Keep four recovery days in a distinct balance: 28.8 hours on five days, 24 hours on six."
     },
     {
       "id": "annual_leave_new_public_hire_five_days_2026",
@@ -238,9 +246,13 @@
       "discriminant": "new_public_hire_five_days_2026",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "26-day tier ends 2027-01-01; engine uses employer seniority rather than service at any PA; correct seniority and add exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five-first-public-hire]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five-2027]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five]"
+      ],
+      "remediation": "Use 26 days through 2026 for first entrants below three years of qualifying service; state prior public service in seniority."
     },
     {
       "id": "annual_leave_new_public_hire_six_days_2026",
@@ -251,11 +263,15 @@
         "section": "Art. 21(4)"
       },
       "discriminant": "new_public_hire_six_days_2026",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "26-day tier is for five-day weeks only; six-day 30-day tier is missing; add it and an exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six-first-public-hire]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six-2027]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six]"
+      ],
+      "remediation": "Use 30 days through 2026 for first entrants on six days; drop that lower tier from January 2027."
     },
     {
       "id": "annual_leave_part_time_horizontal",
@@ -266,11 +282,13 @@
         "section": "Art. 29(9)"
       },
       "discriminant": "part_time_horizontal",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_part_time_leave_uses_scheduled_days_not_pay_share[horizontal]"
+      ],
+      "remediation": "Keep the same holiday count on five short days while paying the worker at their 60% salary."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -281,11 +299,13 @@
         "section": "Art. 29(10)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/vertical_week_prorated",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_part_time_leave_uses_scheduled_days_not_pay_share[vertical]"
+      ],
+      "remediation": "Apply the theoretical working-day ratio to leave; three days out of five give 16.8 days annually."
     },
     {
       "id": "annual_leave_payout_involuntary",
@@ -296,11 +316,14 @@
         "section": "Dichiarazione congiunta n. 5"
       },
       "discriminant": "payout_involuntary",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Limit unused leave termination payout to involuntary inability. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_unused_leave_cashout_requires_involuntary_inability[refused]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_unused_leave_cashout_requires_involuntary_inability[certified]"
+      ],
+      "remediation": "Require a declared inability not attributable to the worker before any residual leave is monetized."
     },
     {
       "id": "annual_leave_shift_allowance",
@@ -315,7 +338,7 @@
       "calculation": "annual_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute shift allowance on leave using preceding year shifts /12/26 with €5 daily minimum. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute shift allowance on leave using preceding year shifts /12/26 with €5 daily minimum."
     },
     {
       "id": "annual_leave_six_day",
@@ -326,11 +349,14 @@
         "section": "Art. 21(3)"
       },
       "discriminant": "six_day",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six-2027]"
+      ],
+      "remediation": "Credit 32 annual days on the six-day schedule rather than using the five-day default."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -341,11 +367,13 @@
         "section": "Art. 21(12)"
       },
       "discriminant": "termination_payout",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate accrued unused leave at termination subject to statutory limits. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_unused_leave_cashout_requires_involuntary_inability[certified]"
+      ],
+      "remediation": "Pay certified residual days only at cessation using the contractual day quota, without paying recovery days."
     },
     {
       "id": "attendance_late_unrecovered",
@@ -360,7 +388,7 @@
       "calculation": "attendance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Deduct unrecovered late time from base and supplements. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Deduct unrecovered late time from base and supplements."
     },
     {
       "id": "base_salary_agency_annual",
@@ -373,9 +401,16 @@
       "discriminant": "agency_annual",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Agency profiles have no exact collected value test; the Art. 35 row additionally requires both tables."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4S]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII3]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII2]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII1]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[ISPETTORE_SPECIALISTA]"
+      ],
+      "remediation": "Assert the 12-pay annual conversion at each effective date for all six ENAC, ANSFISA and ANSV profiles."
     },
     {
       "id": "base_salary_agency_increases",
@@ -388,9 +423,16 @@
       "discriminant": "agency_increases",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Increments can be derived by comparing dated salary periods; no direct increment value test exists."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4S]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII3]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII2]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII1]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ISPETTORE_SPECIALISTA]"
+      ],
+      "remediation": "Reconcile each agency increase to the 2024 annual base; the specialist inspector takes the former C3 baseline."
     },
     {
       "id": "base_salary_ep_position_min_max",
@@ -401,11 +443,11 @@
         "section": "Art. 35(4)"
       },
       "discriminant": "ep_position_min_max",
-      "rule": "ccnl/funzioni-centrali-aran:base_salary (no bundle value/reader)",
+      "rule": "employer budget allocation, not an individual payroll calculation",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "The tabellare is present, but the EP position package limits are not modelled; add limits and an exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "c246097 Art. 35(4), p. 53, “valori medi pro-capite”: the limits size the administration’s average EP budget, not an individual pay award."
     },
     {
       "id": "base_salary_four_area_annual",
@@ -438,9 +480,14 @@
       "discriminant": "four_area_increases",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Increments can be derived by comparing dated salary periods; no direct increment value test exists."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ELEVATE_PROFESSIONALITA]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[FUNZIONARI]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ASSISTENTI]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[OPERATORI]"
+      ],
+      "remediation": "Check each cumulative Table 1 increase against the monthly equivalent of the 2024 salary without interim rounding."
     },
     {
       "id": "base_salary_four_areas_2025_2027",
@@ -453,9 +500,30 @@
       "discriminant": "four_areas_2025_2027",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "base_salary",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Agency profiles have no exact collected value test; the Art. 35 row additionally requires both tables."
+      "state": "implemented",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ELEVATE_PROFESSIONALITA-annual0]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[FUNZIONARI-annual1]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[ASSISTENTI-annual2]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_monthly_tabellare_is_the_annual_over_twelve[OPERATORI-annual3]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4S]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII4]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII3]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII2]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[PII1]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_agency_monthly_tabellare_is_the_annual_over_twelve[ISPETTORE_SPECIALISTA]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ELEVATE_PROFESSIONALITA]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[FUNZIONARI]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ASSISTENTI]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[OPERATORI]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4S]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII4]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII3]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII2]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[PII1]",
+        "tests/mutation/italian_payroll_engine/compensation/test_funzioni_centrali_tabellare.py::test_tabellare_includes_cumulative_monthly_increases[ISPETTORE_SPECIALISTA]"
+      ],
+      "remediation": "Exercise Art. 35 through both annual tables and both cumulative increase tables at all three dates."
     },
     {
       "id": "bilingualism_all_certificates_2024",
@@ -470,7 +538,7 @@
       "calculation": "bilingualism",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add €16 per month from 2024 (and an additional €16 from 2027) to bilingualism for all certificate levels. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Add €16 per month from 2024 (and an additional €16 from 2027) to bilingualism for all certificate levels."
     },
     {
       "id": "bilingualism_all_certificates_2027",
@@ -485,7 +553,7 @@
       "calculation": "bilingualism",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply increment 16 monthly for 12 months to all four certificate levels from 2027. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Apply increment 16 monthly for 12 months to all four certificate levels from 2027."
     },
     {
       "id": "bilingualism_bolzano_2027",
@@ -500,7 +568,7 @@
       "calculation": "bilingualism",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add 16 euros per month from 2027 for qualifying ministries and fiscal agencies. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Add 16 euros per month from 2027 for qualifying ministries and fiscal agencies."
     },
     {
       "id": "bilingualism_by_certificate_2022",
@@ -515,7 +583,7 @@
       "calculation": "bilingualism",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Preserve graded 2022 increments 18.11,15.11,12.11,10.88, added to earlier rate. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Preserve graded 2022 increments 18.11,15.11,12.11,10.88, added to earlier rate."
     },
     {
       "id": "child_sickness_first_30_days",
@@ -566,7 +634,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Settle back pay on acquittal excluding presence-linked sums. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Settle back pay on acquittal excluding presence-linked sums."
     },
     {
       "id": "disciplinary_deduction_criminal_half_pay",
@@ -577,11 +645,13 @@
         "section": "Art. 64(7)"
       },
       "discriminant": "criminal_half_pay",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/criminal_suspension",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 50% tabellare plus eligible RIA and family benefit for suspension. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_custodial_suspension_replaces_pay_with_half_tabellare_and_benefits"
+      ],
+      "remediation": "Pay half the table salary and add full acquired RIA and any stated family benefit."
     },
     {
       "id": "disciplinary_deduction_criminal_suspension",
@@ -592,11 +662,13 @@
         "section": "Art. 64(1)"
       },
       "discriminant": "criminal_suspension",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/criminal_suspension",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold full salary on criminal custodial suspension pending benefits under paragraph 7. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_custodial_suspension_replaces_pay_with_half_tabellare_and_benefits"
+      ],
+      "remediation": "For a stated custodial suspension replace ordinary wages with the indemnity; do not zero the indemnity or deduct pay twice."
     },
     {
       "id": "disciplinary_deduction_four_hours_fine",
@@ -607,11 +679,13 @@
         "section": "Art. 43(3)"
       },
       "discriminant": "four_hours_fine",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/fine_caps",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct disciplinary fine up to 4 hours of pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_fine_is_capped_at_four_ordinary_hours"
+      ],
+      "remediation": "Limit a posted fine to four ordinary hourly quotas with no overtime rate or thirteenth share."
     },
     {
       "id": "disciplinary_deduction_precautionary",
@@ -626,7 +700,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay precautionary suspension; offset pay if subsequently disciplinary suspension. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay precautionary suspension; offset pay if subsequently disciplinary suspension."
     },
     {
       "id": "disciplinary_deduction_reinstatement_backpay",
@@ -641,7 +715,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reinstate back pay excluding presence-linked allowances after overturned disciplinary dismissal. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Reinstate back pay excluding presence-linked allowances after overturned disciplinary dismissal."
     },
     {
       "id": "disciplinary_deduction_suspension_six_months",
@@ -652,11 +726,13 @@
         "section": "Art. 43(8)"
       },
       "discriminant": "suspension_six_months",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/absence/inputs.py",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay for 11 days to six months suspension. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_ordered_disciplinary_suspension_deducts_the_days[eleven-days]"
+      ],
+      "remediation": "Price the first day count of the longer sanction as eleven thirtieths; the administrator supplies the authorized end date."
     },
     {
       "id": "disciplinary_deduction_suspension_ten_days",
@@ -667,11 +743,13 @@
         "section": "Art. 43(4)"
       },
       "discriminant": "suspension_ten_days",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/absence/inputs.py",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay for disciplinary suspension up to ten days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_ordered_disciplinary_suspension_deducts_the_days[ten-days]"
+      ],
+      "remediation": "Use the approved unpaid suspension dates and deduct ten thirtieths in the boundary case."
     },
     {
       "id": "entity_allowance_epne_2022",
@@ -686,7 +764,7 @@
       "calculation": "entity_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay EPNE allowance 146.06,127.06,87.59 for three areas. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay EPNE allowance 146.06,127.06,87.59 for three areas."
     },
     {
       "id": "entity_allowance_non_economic",
@@ -701,7 +779,7 @@
       "calculation": "entity_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute entity allowances for non-economic entities. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute entity allowances for non-economic entities."
     },
     {
       "id": "ep_position_appointed",
@@ -716,7 +794,7 @@
       "calculation": "ep_position",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay appointed EP position annual 11000-29000 gross including thirteenth, monthly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Add the individual EP position award over thirteen installments; separate it from the employer-budget average range."
     },
     {
       "id": "ep_result_evaluated",
@@ -731,7 +809,7 @@
       "calculation": "ep_result",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay evaluated EP result, absorbing other supplements and overtime. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay evaluated EP result, absorbing other supplements and overtime."
     },
     {
       "id": "ep_result_interim",
@@ -746,7 +824,7 @@
       "calculation": "ep_result",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Calculate interim EP award up to 20% of substituted role position pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Calculate interim EP award up to 20% of substituted role position pay."
     },
     {
       "id": "ep_result_minimum_fund_share",
@@ -757,11 +835,11 @@
         "section": "Art. 53(5)"
       },
       "discriminant": "minimum_fund_share",
-      "rule": "ccnl/funzioni-centrali-aran:ep_result (no bundle value/reader)",
+      "rule": "employer budget allocation, not an individual payroll calculation",
       "calculation": "ep_result",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Ensure at least 15% of position+result fund reserved to EP result. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "c151362 Art. 53(5), p. 68, “almeno il 15% delle risorse”: a minimum share of the employer’s position/result pool, not a worker’s entitlement."
     },
     {
       "id": "hour_bank_accrued",
@@ -776,7 +854,7 @@
       "calculation": "hour_bank",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accrue authorised hours in bank until next year and show monthly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Accrue authorised hours in bank until next year and show monthly."
     },
     {
       "id": "hour_bank_supplement_next_month",
@@ -791,7 +869,7 @@
       "calculation": "hour_bank",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Art. 27 c. 3 (PDF p. 33, printed p. 31) pays overtime and supplementary premiums on banked hours the month after work, independently of redemption. No dedicated scheduling or variant-specific test exists; the general prior-competence adjustment does not establish support for this bank rule."
+      "remediation": "Post the overtime or supplementary premium in the month after earning banked hours, regardless of when the hours are redeemed."
     },
     {
       "id": "hourly_divisor_reduced_151",
@@ -802,11 +880,13 @@
         "section": "Art. 29(3)"
       },
       "discriminant": "reduced_151",
-      "rule": "ccnl/funzioni-centrali-aran:hourly_divisor (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/week_divisors",
       "calculation": "hourly_divisor",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Only 156 standard divisor exists; reduced-week 35 hours/151 divisor missing; add conditional rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_night_pay_uses_the_full_time_week_divisor[reduced]"
+      ],
+      "remediation": "Select divisor 151 only for the contractual 35-hour full-time schedule stated by the employer."
     },
     {
       "id": "hourly_divisor_standard_156",
@@ -819,9 +899,11 @@
       "discriminant": "standard_156",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/hourly_divisor/periods",
       "calculation": "hourly_divisor",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "156 is present and read by hourly calculation; no exact CCNL-specific divisor assertion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_night_pay_uses_the_full_time_week_divisor[ordinary]"
+      ],
+      "remediation": "Check that the 36-hour employee receives the derived hour from monthly pay divided by 156."
     },
     {
       "id": "maternity_full_pay",
@@ -854,7 +936,7 @@
       "calculation": "maternity",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay whole maternity period for vertical part-time. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay whole maternity period for vertical part-time."
     },
     {
       "id": "meal_benefit_agile_day",
@@ -869,7 +951,7 @@
       "calculation": "meal_benefit",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Use scheduled hours in meal voucher eligibility on smart-work day. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Use scheduled hours in meal voucher eligibility on smart-work day."
     },
     {
       "id": "meal_benefit_assembly_eligibility",
@@ -884,7 +966,7 @@
       "calculation": "meal_benefit",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Count assembly up to three hours in eligibility for meal voucher. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Count assembly up to three hours in eligibility for meal voucher."
     },
     {
       "id": "meal_benefit_local_value",
@@ -899,7 +981,7 @@
       "calculation": "meal_benefit",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Use employer-determined voucher value subject to legacy minimum. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Use employer-determined voucher value subject to legacy minimum."
     },
     {
       "id": "meal_benefit_short_trip",
@@ -914,7 +996,7 @@
       "calculation": "meal_benefit",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Voucher on trips <8h where ordinary criteria met. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Voucher on trips <8h where ordinary criteria met."
     },
     {
       "id": "meal_voucher_seven_euros",
@@ -929,7 +1011,7 @@
       "calculation": "meal_voucher",
       "state": "absent",
       "scenarios": [],
-      "remediation": "When the administration provides vouchers instead of a canteen and the inherited eligibility conditions apply, award a non-cash voucher with nominal value EUR 7.00; add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Add the EUR 7 non-cash voucher when the administration uses vouchers and the inherited meal eligibility conditions are satisfied."
     },
     {
       "id": "meal_voucher_temporary_assignment",
@@ -944,7 +1026,7 @@
       "calculation": "meal_voucher",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Host administration provides meal voucher or canteen to temporarily assigned worker. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Host administration provides meal voucher or canteen to temporarily assigned worker."
     },
     {
       "id": "medical_leave_daily_reduction",
@@ -959,7 +1041,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply first-ten-days accessory salary deduction for daily medical leave, not hourly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Apply first-ten-days accessory salary deduction for daily medical leave, not hourly."
     },
     {
       "id": "medical_leave_oncology_10_hours",
@@ -974,7 +1056,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Grant annual ten hours to qualified oncology/chronic disability. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Grant annual ten hours to qualified oncology/chronic disability."
     },
     {
       "id": "medical_leave_over_60",
@@ -989,7 +1071,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add two hours from age 60. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Add two hours from age 60."
     },
     {
       "id": "medical_leave_part_time",
@@ -1004,7 +1086,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Prorate hours for part-time. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Prorate hours for part-time."
     },
     {
       "id": "medical_leave_standard",
@@ -1019,7 +1101,7 @@
       "calculation": "medical_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute annual medical leave allowance 18 hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute annual medical leave allowance 18 hours."
     },
     {
       "id": "military_leave_differential",
@@ -1034,7 +1116,7 @@
       "calculation": "military_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay difference between usual and military salary where legal full treatment does not apply. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay difference between usual and military salary where legal full treatment does not apply."
     },
     {
       "id": "mobility_incentive_assigned_temporary",
@@ -1049,7 +1131,7 @@
       "calculation": "mobility_incentive",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay host administration accessory compensation for temporaries. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay host administration accessory compensation for temporaries."
     },
     {
       "id": "mobility_incentive_territorial",
@@ -1064,7 +1146,7 @@
       "calculation": "mobility_incentive",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Calculate applicable negotiated relocation incentive. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Calculate applicable negotiated relocation incentive."
     },
     {
       "id": "night_work_non_shift_20",
@@ -1081,7 +1163,7 @@
       "scenarios": [
         "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-night]"
       ],
-      "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
+      "remediation": "Confirm that ordinary night work outside rotating shifts gains only 20% of the monthly hourly base."
     },
     {
       "id": "night_work_non_shift_holiday_30",
@@ -1094,9 +1176,11 @@
       "discriminant": "non_shift_holiday_30",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_2]/rate/periods",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact non-shift night-holiday test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[ordinary-holiday-night]"
+      ],
+      "remediation": "Confirm the 30% supplement for ordinary holiday night hours outside rotating shifts, with no second base hour."
     },
     {
       "id": "on_call_shorter_shift",
@@ -1107,11 +1191,13 @@
         "section": "Art. 20(6)"
       },
       "discriminant": "shorter_shift",
-      "rule": "ccnl/funzioni-centrali-aran:on_call (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/standby_rules/short_turn_premium",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate proportionately plus 10% for shorter >=4h shifts. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_standby_pays_only_available_hours[short]"
+      ],
+      "remediation": "Check the minimum four-hour turn at EUR 10 pro rata with the contractual 10% uplift."
     },
     {
       "id": "on_call_twelve_hours",
@@ -1122,11 +1208,13 @@
         "section": "Art. 20(6)"
       },
       "discriminant": "twelve_hours",
-      "rule": "ccnl/funzioni-centrali-aran:on_call (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/standby_rules/turn_rate",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay €10 for 12-hour availability shift with no overlap worked hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_standby_pays_only_available_hours[full]"
+      ],
+      "remediation": "Pay EUR 10 for twelve available hours and keep active service out of the standby event."
     },
     {
       "id": "overtime_agile_excluded",
@@ -1141,7 +1229,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Exclude overtime on smart-work days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Exclude overtime on smart-work days."
     },
     {
       "id": "overtime_daytime_15",
@@ -1158,7 +1246,7 @@
       "scenarios": [
         "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
       ],
-      "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
+      "remediation": "Check the ordinary daytime overtime premium of 15% above the thirteenth-inclusive hourly base."
     },
     {
       "id": "overtime_night_holiday_30",
@@ -1171,9 +1259,12 @@
       "discriminant": "night_holiday_30",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO,OT_FESTIVO]/rate/periods",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Both 30% bands exist but the CCNL-specific test covers only weekday overtime; add night and holiday tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_overtime_uses_one_premium_and_thirteenth_share[night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_overtime_uses_one_premium_and_thirteenth_share[holiday]"
+      ],
+      "remediation": "Pay each authorized night-only or holiday-only overtime hour at 130% of the hour including the thirteenth share."
     },
     {
       "id": "overtime_night_holiday_50",
@@ -1186,9 +1277,11 @@
       "discriminant": "night_holiday_50",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/overtime_bands[OT_NOTTURNO_FESTIVO]/rate/periods",
       "calculation": "overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact CCNL-specific night-holiday overtime test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_overtime_uses_one_premium_and_thirteenth_share[both]"
+      ],
+      "remediation": "Apply the single 50% overtime premium when both the night and holiday conditions are met."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -1222,7 +1315,7 @@
       "scenarios": [
         "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-overtime]"
       ],
-      "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
+      "remediation": "Test overtime on the monthly salary plus one twelfth for the thirteenth, before the overtime uplift."
     },
     {
       "id": "paid_leave_bereavement",
@@ -1237,7 +1330,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Grant three days bereavement for eligible relatives. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Grant three days bereavement for eligible relatives."
     },
     {
       "id": "paid_leave_disability_104",
@@ -1270,7 +1363,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Grant eight paid exam/competition days yearly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Grant eight paid exam/competition days yearly."
     },
     {
       "id": "paid_leave_family_18_hours",
@@ -1285,7 +1378,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Grant 18 hours of paid personal/family leave at full salary. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Grant 18 hours of paid personal/family leave at full salary."
     },
     {
       "id": "paid_leave_family_part_time",
@@ -1300,7 +1393,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Prorate family leave hours for part-time. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Prorate family leave hours for part-time."
     },
     {
       "id": "paid_leave_fixed_term_six_months",
@@ -1315,7 +1408,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply >=6 month eligibility and prorate paid leave on contract duration. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Apply >=6 month eligibility and prorate paid leave on contract duration."
     },
     {
       "id": "paid_leave_marriage",
@@ -1348,7 +1441,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Withhold unrecovered recoverable leave of maximum 36h yearly. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Withhold unrecovered recoverable leave of maximum 36h yearly."
     },
     {
       "id": "parental_leave_first_30_days",
@@ -1379,24 +1472,12 @@
       "discriminant": "hourly",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/parental_hourly/day_hours",
       "calculation": "parental_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Six-hour conversion is present; add exact CCNL-specific hourly/part-time test."
-    },
-    {
-      "id": "parental_leave_seniority_accrual",
-      "institute": "parental_leave",
-      "variant": "seniority_accrual",
-      "source": {
-        "document_id": "aranagenzia-it-wp-content-uploads-2026-08-2026_08_06_ccnl_cfc_2025-2027-1-pdf",
-        "section": "Dichiarazione congiunta n. 2"
-      },
-      "discriminant": "seniority_accrual",
-      "rule": "ccnl/funzioni-centrali-aran:parental_leave (no bundle value/reader)",
-      "calculation": "parental_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep leave and thirteenth accrual through parental leave. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_hourly_protected_leave_text.py::test_half_time_parental_hours_count_as_one_day[full-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_hourly_protected_leave_text.py::test_half_time_parental_hours_count_as_one_day[half-top-up]"
+      ],
+      "remediation": "Convert six full-time hours into one day, halve that quota at 50% employment and verify both sides of the top-up boundary."
     },
     {
       "id": "park_guard_allowance",
@@ -1411,7 +1492,7 @@
       "calculation": "park_guard",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute park guard allowance under preserved 2007 agreement. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute park guard allowance under preserved 2007 agreement."
     },
     {
       "id": "part_time_fixed_pay",
@@ -1424,9 +1505,12 @@
       "discriminant": "fixed_pay",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "part_time",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Base salary is read; check exact part-time prorating and date with CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_part_time_leave_uses_scheduled_days_not_pay_share[horizontal]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_part_time_leave_uses_scheduled_days_not_pay_share[vertical]"
+      ],
+      "remediation": "Check that the 60% work fraction produces EUR 1,100.74 in September on both horizontal and vertical schedules."
     },
     {
       "id": "part_time_supplementary_15",
@@ -1441,7 +1525,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute 15% above global actual hourly wage on supplementary work. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute 15% above global actual hourly wage on supplementary work."
     },
     {
       "id": "part_time_supplementary_excess_25",
@@ -1456,7 +1540,7 @@
       "calculation": "part_time",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute excess supplementary hours at 25%. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute excess supplementary hours at 25%."
     },
     {
       "id": "pay_date_monthly_20_last",
@@ -1471,7 +1555,7 @@
       "calculation": "pay_date",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Schedule ordinary monthly pay on employer-selected day from 20th to month end; move weekends/holidays to preceding business day; add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Schedule ordinary monthly pay on employer-selected day from 20th to month end; move weekends/holidays to preceding business day; add collected test."
     },
     {
       "id": "performance_pay_agency_workers",
@@ -1486,7 +1570,7 @@
       "calculation": "performance_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay eligible agency temporary worker performance/indemnity according to integrative agreement; add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay eligible agency temporary worker performance/indemnity according to integrative agreement; add collected test."
     },
     {
       "id": "performance_pay_agid_ep",
@@ -1501,7 +1585,7 @@
       "calculation": "performance_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Calculate negotiated AGID EP result allowance based on fund allocation. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Calculate negotiated AGID EP result allowance based on fund allocation."
     },
     {
       "id": "performance_pay_individual",
@@ -1516,7 +1600,7 @@
       "calculation": "performance_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accept agreed award tied to individual assessment and fund. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Accept agreed award tied to individual assessment and fund."
     },
     {
       "id": "performance_pay_sickness_discretionary",
@@ -1531,7 +1615,7 @@
       "calculation": "performance_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Use performance evaluation rather than automatic day prorating for sickness. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Use performance evaluation rather than automatic day prorating for sickness."
     },
     {
       "id": "performance_pay_top_bonus_min30",
@@ -1546,7 +1630,7 @@
       "calculation": "performance_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Calculate the additional individual performance award for top-rated staff from locally agreed terms, enforcing a minimum of 30% of the mean per-capita award for positively rated staff; add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Check the locally awarded top rating supplement against 30% of the mean individual award for positively rated staff."
     },
     {
       "id": "position_allowance_fiscal_agency_budget",
@@ -1561,7 +1645,7 @@
       "calculation": "position_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Handle fiscal agency position allowance funded over previous minimum 2500 up to 9000. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Handle fiscal agency position allowance funded over previous minimum 2500 up to 9000."
     },
     {
       "id": "position_allowance_functionary",
@@ -1576,7 +1660,7 @@
       "calculation": "position_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute position allowance 1200-3500 gross annually over thirteen months for appointed functionaries. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute position allowance 1200-3500 gross annually over thirteen months for appointed functionaries."
     },
     {
       "id": "position_allowance_negotiated_ceiling",
@@ -1591,7 +1675,7 @@
       "calculation": "position_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Accept local negotiated ceiling and whether allowance absorbs overtime. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Accept local negotiated ceiling and whether allowance absorbs overtime."
     },
     {
       "id": "rehabilitation_leave_treatment",
@@ -1606,7 +1690,7 @@
       "calculation": "rehabilitation_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay sickness-scale wage during certified addiction recovery; unpaid beyond 18 months. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay sickness-scale wage during certified addiction recovery; unpaid beyond 18 months."
     },
     {
       "id": "rehabilitation_leave_two_hours",
@@ -1621,7 +1705,7 @@
       "calculation": "rehabilitation_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Provide up to two paid daily hours during treatment. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Provide up to two paid daily hours during treatment."
     },
     {
       "id": "rest_day_non_shift_50",
@@ -1634,9 +1718,11 @@
       "discriminant": "non_shift_50",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_REST_DAY_3]/rate/periods",
       "calculation": "rest_day",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact rest-day CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[missed-rest-day]"
+      ],
+      "remediation": "Pay 50% for a non-rotating worker who misses weekly rest, in addition to the separately scheduled compensatory rest."
     },
     {
       "id": "salary_base_annual_global",
@@ -1696,7 +1782,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Tabellare exists but the differential amounts/awards are not bundled; add applicable area differentials and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Select and cap awarded salary differentials by area; ordinary table pay does not price progression alone."
     },
     {
       "id": "salary_differential_assistants_1250",
@@ -1711,7 +1797,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Tabellare exists but the differential amounts/awards are not bundled; add applicable area differentials and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay the EUR 1,250 annual differential per approved Assistenti progression; test monthly conversion and the thirteenth."
     },
     {
       "id": "salary_differential_effective_january",
@@ -1726,7 +1812,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply awarded progression retroactively to 1 January of integrated agreement year. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Apply awarded progression retroactively to 1 January of integrated agreement year."
     },
     {
       "id": "salary_differential_functionaries_2250",
@@ -1741,7 +1827,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Tabellare exists but the differential amounts/awards are not bundled; add applicable area differentials and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Test EUR 2,250 annual for each approved Funzionari differential, separate from the table salary."
     },
     {
       "id": "salary_differential_historical_position",
@@ -1756,7 +1842,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Keep 2022 conversion differences from pre-reform salary/allowances. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Keep 2022 conversion differences from pre-reform salary/allowances."
     },
     {
       "id": "salary_differential_historical_retention_promotion",
@@ -1771,7 +1857,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Preserve enough historical differential on promotion to prevent reduction in annual fixed pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Preserve enough historical differential on promotion to prevent reduction in annual fixed pay."
     },
     {
       "id": "salary_differential_operators_800",
@@ -1786,7 +1872,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Tabellare exists but the differential amounts/awards are not bundled; add applicable area differentials and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Price an approved Operatori progression at EUR 800 annually, apart from the table increase."
     },
     {
       "id": "salary_differential_retain_ria_promotion",
@@ -1801,7 +1887,7 @@
       "calculation": "salary_differential",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Retain RIA on promotion between areas. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Retain RIA on promotion between areas."
     },
     {
       "id": "screening_leave_over_50_2027",
@@ -1816,7 +1902,7 @@
       "calculation": "screening_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Grant seven hours every five years from 2027 to eligible 50+ workers. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Grant seven hours every five years from 2027 to eligible 50+ workers."
     },
     {
       "id": "seniority_ria_acquired",
@@ -1831,7 +1917,7 @@
       "calculation": "seniority",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Carry acquired RIA in monthly individual pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Carry acquired RIA in monthly individual pay."
     },
     {
       "id": "shift_work_daytime",
@@ -1848,7 +1934,7 @@
       "scenarios": [
         "tests/mutation/italian_payroll_engine/working_time/test_funzioni_supplements.py::test_the_supplements_of_the_comparti[funzioni-centrali-aran-shift]"
       ],
-      "remediation": "Bundle value matches source; exact CCNL-specific collected test exercises the computed clause."
+      "remediation": "Check that a normal rotating day shift adds 10% of the base hour and does not add a second base hour."
     },
     {
       "id": "shift_work_midweek_holiday",
@@ -1859,11 +1945,15 @@
         "section": "Art. 28(5)(d)"
       },
       "discriminant": "midweek_holiday",
-      "rule": "ccnl/funzioni-centrali-aran:shift_work (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[MIDWEEK_HOLIDAY_DAY,MIDWEEK_HOLIDAY_NIGHT,MIDWEEK_HOLIDAY_NIGHT_SHIFT]/rate/periods",
       "calculation": "shift_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate midweek holiday shift 100%. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[midweek-holiday-night-holiday-event]"
+      ],
+      "remediation": "Price actual midweek holiday rotation at 100%; use that rate for night hours instead of the narrower 50% band."
     },
     {
       "id": "shift_work_night_holiday",
@@ -1876,9 +1966,11 @@
       "discriminant": "night_holiday",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_HOLIDAY_SHIFT_6]/rate/periods",
       "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact holiday-night shift test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-holiday-night]"
+      ],
+      "remediation": "Select the 50% rotating night holiday band rather than the 30% non-rotation band."
     },
     {
       "id": "shift_work_night_or_holiday",
@@ -1889,11 +1981,14 @@
         "section": "Art. 28(5)(b)"
       },
       "discriminant": "night_or_holiday",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_SHIFT_5]/rate/periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/supplement_bands[U_NIGHT_SHIFT_5,ROTATING_HOLIDAY]/rate/periods",
       "calculation": "shift_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "No exact night/holiday shift test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-night]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_premiums_text.py::test_supplements_are_paid_on_monthly_base_only[rotating-holiday]"
+      ],
+      "remediation": "Test both ordinary night rotation and the explicit rotating holiday service at the same 30% rate."
     },
     {
       "id": "sickness_additional_unpaid",
@@ -1908,7 +2003,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Comporto ends at 540 days; additional unpaid leave eligibility/payment is not modelled; add rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Distinguish approved serious-case extension from ordinary comporto exhaustion: up to 18 more months at zero pay, preserving the job only."
     },
     {
       "id": "sickness_first_nine_months",
@@ -1921,9 +2016,11 @@
       "discriminant": "first_nine_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[last-full-day]"
+      ],
+      "remediation": "Confirm full fixed pay at day 270 on the thirtieth basis; retain the separately configured first-ten-day accessory exclusion."
     },
     {
       "id": "sickness_fixed_term",
@@ -1938,7 +2035,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Apply fixed-term sickness rules including first two months at 100%. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Allow scaled tiers with an unconditional full first two months within the paid period; the current short-certificate rule does not do that."
     },
     {
       "id": "sickness_life_saving",
@@ -1949,11 +2046,13 @@
         "section": "Art. 27(1)"
       },
       "discriminant": "life_saving",
-      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation/excluded_from_counts",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude qualifying lifesaving treatment and adverse effects from comporto and pay full salary. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_certified_life_saving_day_does_not_consume_comporto"
+      ],
+      "remediation": "Pay certified treatment or adverse-effect dates whole outside the count, even after 540 ordinary sickness days."
     },
     {
       "id": "sickness_next_six_months",
@@ -1966,9 +2065,13 @@
       "discriminant": "next_six_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[first-at-50]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[last-at-50]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[beyond-protected-days]"
+      ],
+      "remediation": "Pay 50% from day 361 to day 540, with no ordinary sickness pay on the next day."
     },
     {
       "id": "sickness_next_three_months",
@@ -1981,9 +2084,12 @@
       "discriminant": "next_three_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[first-at-90]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_ordinary_tiers[last-at-90]"
+      ],
+      "remediation": "Pay 90% on both boundaries of the three-month tier, days 271 through 360."
     },
     {
       "id": "sickness_part_time_vertical",
@@ -1998,7 +2104,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Count only theoretical work days in sickness certificate. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Count only theoretical work days in sickness certificate."
     },
     {
       "id": "sickness_recognized_service_cause",
@@ -2009,11 +2115,13 @@
         "section": "Art. 39(4)"
       },
       "discriminant": "recognized_service_cause",
-      "rule": "ccnl/funzioni-centrali-aran:sickness (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/service_cause_full_pay",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Full pay for previously recognised service-cause illness over comporto. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_recognized_service_cause_pays_full_within_the_comporto"
+      ],
+      "remediation": "Pay full salary within the protected period once the employer states a qualifying legacy service cause."
     },
     {
       "id": "sickness_rolling_comporto",
@@ -2024,11 +2132,13 @@
         "section": "Art. 24(1)"
       },
       "discriminant": "rolling_comporto",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/sickness_rules/cumulation/window_years",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "270/90/180 days and three-year window are present, but check rolling-window boundaries and accessory exclusions in exact tests."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_ministries_sickness_bands_text.py::test_rolling_window_counts_the_three_year_cutoff_not_the_day_before"
+      ],
+      "remediation": "Count previous certificates inside the three-year window and leave out the corresponding anniversary day."
     },
     {
       "id": "special_responsibility_assistants",
@@ -2043,7 +2153,7 @@
       "calculation": "special_responsibility",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay appointed assistants allowance up to 1000 per year per negotiated amount. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay appointed assistants allowance up to 1000 per year per negotiated amount."
     },
     {
       "id": "strike_deduction_minimum_hour",
@@ -2075,7 +2185,7 @@
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Track 150 paid study hours per year subject to employer 3% limit. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Track 150 paid study hours per year subject to employer 3% limit."
     },
     {
       "id": "study_leave_part_time_student",
@@ -2090,7 +2200,7 @@
       "calculation": "study_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Prorate hours for part-time university students. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Prorate hours for part-time university students."
     },
     {
       "id": "sunday_holiday_patron_saint",
@@ -2120,7 +2230,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Notice bands exist; death/incapacity indemnity event is not modelled; implement and test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Verify death indemnity and add explicit absolute-incapacity eligibility; bind any unused leave to employer certification."
     },
     {
       "id": "termination_notice_fixed_term",
@@ -2131,11 +2241,14 @@
         "section": "Art. 30(4)"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/fixed_term_contract_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Compute one notice day per 15 contracted days, maximum 30, half for resignations. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_fixed_term_notice_per_fifteen_contracted_days[dismissal]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_fixed_term_notice_per_fifteen_contracted_days[resignation]"
+      ],
+      "remediation": "Use one day per 15 contracted days, cap at 30, and round up half the resulting days for resignation."
     },
     {
       "id": "termination_notice_fixed_term_expiry_zero",
@@ -2150,7 +2263,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No notice pay when fixed-term contract naturally expires or substitute returns. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "No notice pay when fixed-term contract naturally expires or substitute returns."
     },
     {
       "id": "termination_notice_indemnity_basis",
@@ -2165,7 +2278,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Notice months are modelled; fixed/accessory indemnity basis is not fully modelled; add basis and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Add hospital-eligible fixed and recurring accessory pay to the indemnity basis; only the table and thirteenth reading were exercised."
     },
     {
       "id": "termination_notice_over_10_years",
@@ -2178,9 +2291,11 @@
       "discriminant": "over_10_years",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[over-ten-years]"
+      ],
+      "remediation": "Pay four months of indemnity when service has crossed ten years."
     },
     {
       "id": "termination_notice_probation",
@@ -2191,11 +2306,13 @@
         "section": "Art. 12(6)"
       },
       "discriminant": "probation",
-      "rule": "ccnl/funzioni-centrali-aran:termination_notice (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/termination/notice/protection/rules.py",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude notice indemnity for probationary exit after half period. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_exit_after_half_of_probation_owes_no_notice"
+      ],
+      "remediation": "When the employer declares an eligible probationary exit after the midpoint, no indemnity is owed."
     },
     {
       "id": "termination_notice_statutory_retirement_zero",
@@ -2210,7 +2327,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No notice for mandatory statutory retirement. Add collected variant test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "No notice for mandatory statutory retirement. Add collected variant test."
     },
     {
       "id": "termination_notice_up_to_10_years",
@@ -2223,9 +2340,12 @@
       "discriminant": "up_to_10_years",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[six-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[ten-years]"
+      ],
+      "remediation": "At six years and the exact tenth anniversary, pay three months, starting the day after notice."
     },
     {
       "id": "termination_notice_up_to_5_years",
@@ -2238,9 +2358,11 @@
       "discriminant": "up_to_5_years",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/notice/bands",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "A collected example covers only 61 months (3 months); add exact CCNL-specific boundary tests for remaining bands."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_ministries_notice_text.py::test_dismissal_notice_by_service[five-years]"
+      ],
+      "remediation": "Exercise the exact fifth anniversary: two months of full notice indemnity."
     },
     {
       "id": "termination_notice_vertical_part_time",
@@ -2255,7 +2377,7 @@
       "calculation": "termination_notice",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Dismissal bands exist; no exact part-time non-reduction test."
+      "remediation": "Compute worked notice in theoretical full-time days and consume only attended vertical days; retain unscaled notice duration."
     },
     {
       "id": "termination_tfr_salary_increase",
@@ -2268,9 +2390,12 @@
       "discriminant": "salary_increase",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/levels[*]/base_salary/periods",
       "calculation": "termination_tfr",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Tabellare increases exist; test TFR base reflecting those increases for this CCNL."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_salary_effects_text.py::test_renewal_table_flows_into_public_tfr[2026-1834.56-126.77]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_salary_effects_text.py::test_renewal_table_flows_into_public_tfr[2027-1873.56-129.46]"
+      ],
+      "remediation": "Carry only the increase effective in each tested January into the public TFR base and quota."
     },
     {
       "id": "thirteenth_month_ep_position",
@@ -2285,7 +2410,7 @@
       "calculation": "thirteenth_month",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Pay EP 13th based on December tabellare, RIA and position. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Pay EP 13th based on December tabellare, RIA and position."
     },
     {
       "id": "thirteenth_month_salary_increase",
@@ -2298,9 +2423,12 @@
       "discriminant": "salary_increase",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/parameters/additional_months/periods",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "13 monthly payments are configured; add an exact 2026–27 increased tabellare thirteenth calculation test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_salary_effects_text.py::test_renewal_table_flows_into_the_thirteenth[2026-1834.56]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_ministries_salary_effects_text.py::test_renewal_table_flows_into_the_thirteenth[2027-1873.56]"
+      ],
+      "remediation": "Pay the December table amount at full thirteenth accrual and check both dated increases."
     },
     {
       "id": "travel_allowance_hardship_25_82",
@@ -2315,7 +2443,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "25.82 EUR daily when food/lodging unavailable in designated operations. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "25.82 EUR daily when food/lodging unavailable in designated operations."
     },
     {
       "id": "travel_allowance_hourly",
@@ -2330,7 +2458,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Compute 22.66 per 24h and proportional part hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Compute 22.66 per 24h and proportional part hours."
     },
     {
       "id": "travel_allowance_operational_flat_2840",
@@ -2345,7 +2473,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Calculate alternative operational flat 28.40 per day. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Calculate alternative operational flat 28.40 per day."
     },
     {
       "id": "travel_allowance_reduced_70",
@@ -2360,7 +2488,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Reduce eligible allowance 70% if meals/lodging or voucher reimbursed. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Reduce eligible allowance 70% if meals/lodging or voucher reimbursed."
     },
     {
       "id": "travel_allowance_statutory_20_60",
@@ -2375,7 +2503,7 @@
       "calculation": "travel_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Statutorily eligible travel per diem, prorated by hour. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Statutorily eligible travel per diem, prorated by hour."
     },
     {
       "id": "travel_allowance_statutory_eligible",
@@ -2401,11 +2529,14 @@
         "section": "Art. 11"
       },
       "discriminant": "written union delegation and revocation",
-      "rule": "ccnl/funzioni-centrali-aran:union_contributions (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/union_dues",
       "calculation": "union_contributions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold member-set quota monthly from written delegation effective following month; add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_union_dues_start_the_month_after_written_delegation[before-delegation-starts]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_union_dues_start_the_month_after_written_delegation[effective-month]"
+      ],
+      "remediation": "Withhold the union-set amount on ordinary payslips from the next month, without changing contractual gross."
     },
     {
       "id": "union_detachment_guarantee",
@@ -2420,7 +2551,7 @@
       "calculation": "union_detachment",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement negotiated 60-90% guarantee on prior year eligible fund pay, including pre-2025 detachment cohort. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Implement negotiated 60-90% guarantee on prior year eligible fund pay, including pre-2025 detachment cohort."
     },
     {
       "id": "union_detachment_part_time",
@@ -2435,7 +2566,7 @@
       "calculation": "union_detachment",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Prorate union detachment guarantee to fraction of detachment. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Prorate union detachment guarantee to fraction of detachment."
     },
     {
       "id": "violence_leave_days_90",
@@ -2464,11 +2595,13 @@
         "section": "Art. 27(5)"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/funzioni-centrali-aran:violence_leave (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/absence/insured/violence/inputs.py",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Convert hourly violence leave at half preceding-month average hours. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_hourly_protected_leave_text.py::test_hourly_violence_leave_uses_half_of_prior_daily_hours"
+      ],
+      "remediation": "State half of the previous month’s daily average in hours; a 3.6-hour event consumes half a day and retains the hourly pay."
     },
     {
       "id": "welfare_employer_negotiated",
@@ -2483,7 +2616,7 @@
       "calculation": "welfare",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement employer-negotiated welfare benefits where taxable wage benefits are due. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "remediation": "Implement employer-negotiated welfare benefits where taxable wage benefits are due."
     },
     {
       "id": "working_time_reduced_35",
@@ -2494,11 +2627,13 @@
         "section": "Art. 18(1)"
       },
       "discriminant": "reduced_35",
-      "rule": "ccnl/funzioni-centrali-aran:working_time (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/week_divisors",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Only 156 standard divisor exists; reduced-week 35 hours/151 divisor missing; add conditional rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_night_pay_uses_the_full_time_week_divisor[reduced]"
+      ],
+      "remediation": "Preserve full monthly pay when the local rotation agreement reduces the normal working week to 35 hours."
     },
     {
       "id": "working_time_weekly_36",
@@ -2509,11 +2644,13 @@
         "section": "Art. 17(1)"
       },
       "discriminant": "weekly_36",
-      "rule": "ccnl/funzioni-centrali-aran:working_time (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/time_supplements/normal_week",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "156 divisor implies standard 36-hour week but weekly hours are not explicit; add 36-hour rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_ministries_week_and_standby_text.py::test_normal_work_week_has_36_hours"
+      ],
+      "remediation": "Use the explicit 36-hour default for a worker with no alternative schedule."
     },
     {
       "id": "workplace_injury_distinct_comporto",
@@ -2546,7 +2683,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Classify eligible fixed and recurring accessory pay under Art. 37(10)(a), including duration and hospital or convalescence qualifications; add tests of each inclusion and exclusion."
+      "remediation": "Classify fixed and recurring accessories for the injury basis and test hospital, convalescence and otherwise excluded attendance items."
     },
     {
       "id": "workplace_injury_full_pay",
@@ -2564,7 +2701,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[ordinary-funzioni-centrali-aran]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_injury_text.py::test_fixed_injury_pay_and_separate_history[state-funzioni-centrali-aran]"
       ],
-      "remediation": "Fixed contractual pay only: full waiting days, followed by the ordinary INAIL offset or full employer pay in State management. See the separate open rows for excluded components and special cases."
+      "remediation": "Full fixed pay during waiting days, followed by either ordinary INAIL offset or full employer pay in State management."
     }
   ]
 }

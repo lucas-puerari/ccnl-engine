@@ -2072,6 +2072,61 @@
       "requirement_ids": [
         "workplace_injury_inail_topup"
       ]
+    },
+    {
+      "id": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "clause": "Art. 31",
+      "text": 1,
+      "page": 6,
+      "quote": "la stessa regola vale per il lavoratore ex apprendista che continui a",
+      "requirement_ids": [
+        "apprenticeship_confirmed_net_cap"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "conditional_advance",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 89,
+      "quote": "A richiesta del lavoratore, l'azienda anticiperà",
+      "requirement_ids": [
+        "workplace_injury_conditional_advance"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "recognition_and_clinical_retention",
+      "clause": "Art. 63",
+      "text": 0,
+      "page": 89,
+      "quote": "al riconoscimento dell’infortunio o della malattia professionale",
+      "requirement_ids": [
+        "workplace_injury_recognition_and_clinical_retention"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "variable_pay_comparator",
+      "clause": "Art. 63, Chiarimento a verbale",
+      "text": 0,
+      "page": 89,
+      "quote": "qualora tali prestazioni siano state già programmate",
+      "requirement_ids": [
+        "workplace_injury_variable_pay_comparator"
+      ]
+    },
+    {
+      "id": "piecework",
+      "variant": "home_worker_same_purpose_absorption",
+      "clause": "Protocollo 1, paragraph 6",
+      "text": 0,
+      "page": 257,
+      "quote": "saranno assorbite, fino a",
+      "requirement_ids": [
+        "piecework_home_worker_same_purpose_absorption"
+      ]
     }
   ],
   "exclusions": [

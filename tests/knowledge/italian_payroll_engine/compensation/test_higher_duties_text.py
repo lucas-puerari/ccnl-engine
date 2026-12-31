@@ -18,6 +18,8 @@ same days a C2 at C1: 1671.59 x 16/26 + 1771.21 x 10/26 = 1709.90.
 Once the assignment becomes definitive the caller states the higher level.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -83,6 +85,13 @@ def test_the_fipe_month_pays_the_higher_level_for_its_days() -> None:
     """Level 5 for 10 of 26 days, level 6 for the rest."""
     assert _base("pubblici-esercizi-fipe-angem", ()) == Decimal("1458.31")
     assert _base("pubblici-esercizi-fipe-angem", _HIGHER) == Decimal("1491.21")
+
+
+@pytest.mark.census("agenzie-viaggio-fiavet")
+def test_fiavet_prices_higher_duties_at_the_new_daily_rate() -> None:
+    """2024 Art. 56, PDF p. 20: 1458.56 x 16/26 + 1538.68 x 10/26 = 1489.38."""
+    assert _base("agenzie-viaggio-fiavet", ()) == Decimal("1458.56")
+    assert _base("agenzie-viaggio-fiavet", _HIGHER) == Decimal("1489.38")
 
 
 @pytest.mark.census("industria-turistica-federturismo")

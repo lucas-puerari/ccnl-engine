@@ -1,5 +1,153 @@
 {
   "schema_version": 1,
   "ccnl_id": "panificazione-artigianato-confartigianato",
-  "requirements": []
+  "requirements": [
+    {
+      "id": "absence_deduction_daily_quota",
+      "institute": "absence_deduction",
+      "variant": "daily_quota",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 31"
+      },
+      "discriminant": "daily_quota",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Verify that the general hourly definition applies to unpaid scheduled hours. Do not copy Part II. At EUR 1,730 per month, the candidate eight-hour deduction is EUR 80, versus EUR 66.54 at 1/26."
+    },
+    {
+      "id": "apprenticeship_confirmed_net_cap",
+      "institute": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 58"
+      },
+      "discriminant": "confirmed_net_cap",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#parameters.net_cap_after_training",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_confirmed_apprentice_net_cap"
+      ],
+      "remediation": "The rule carries no reading status: another model still has to read Art. 58."
+    },
+    {
+      "id": "sickness_certified_disability",
+      "institute": "sickness",
+      "variant": "certified_disability",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 46"
+      },
+      "discriminant": "certified_disability",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+    },
+    {
+      "id": "sickness_duration_split",
+      "institute": "sickness",
+      "variant": "duration_split",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 46"
+      },
+      "discriminant": "duration_split",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_waiting_days_at_six_and_seven_days"
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+    },
+    {
+      "id": "sickness_pay_limit",
+      "institute": "sickness",
+      "variant": "pay_limit",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 46"
+      },
+      "discriminant": "pay_limit",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+    },
+    {
+      "id": "sickness_retention",
+      "institute": "sickness",
+      "variant": "retention",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 46"
+      },
+      "discriminant": "retention",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
+    },
+    {
+      "id": "sickness_serious_illness_unpaid_leave",
+      "institute": "sickness",
+      "variant": "serious_illness_unpaid_leave",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 46"
+      },
+      "discriminant": "serious_illness_unpaid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.sickness_rules",
+      "calculation": "sickness",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Represent approved unpaid leave on written request, capped at three months with no contractual accrual. An approved extra day pays EUR 0 but keeps the job."
+    },
+    {
+      "id": "workplace_injury_clinical_retention",
+      "institute": "workplace_injury",
+      "variant": "clinical_retention",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 46"
+      },
+      "discriminant": "clinical_retention",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Track clinical recovery for injury retention independently of pay; cap occupational-disease retention at the temporary indemnity period. EUR 0 payroll change from tracking one more protected injury day."
+    },
+    {
+      "id": "workplace_injury_net_topup",
+      "institute": "workplace_injury",
+      "variant": "net_topup",
+      "source": {
+        "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+        "section": "Art. 46"
+      },
+      "discriminant": "net_topup",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_panificazione_artigianato"
+      ],
+      "remediation": "Compare with Art. 46 at the next renewal."
+    }
+  ]
 }

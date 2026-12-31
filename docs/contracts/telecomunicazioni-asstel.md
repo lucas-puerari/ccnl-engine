@@ -8,7 +8,7 @@
 | **Codice CNEL** | K411 |
 | **Ultimo rinnovo** | 11 novembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 21 su 174 |
+| **Clausole con risposta** | 22 su 174 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -62,7 +62,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 37 clausole, 11 calcolate"
+??? note "Paga base: 37 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo (3 clausole) | Art. 56 | non ancora calcolata |
@@ -83,8 +83,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Art. 23 nota a verbale | non ancora calcolata |
     | Minimo tabellare | Art. 3 Parte speciale CRM/BPO | non ancora calcolata |
     | Minimo tabellare (9 clausole) | Art. 4 Parte speciale CRM/BPO | non ancora calcolata |
+    | Minimo tabellare | Art. 40 | calcolata |
     | Minimo tabellare | Art. 40 | calcolata, lettura da confermare |
-    | Minimo tabellare | Art. 40 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 4 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

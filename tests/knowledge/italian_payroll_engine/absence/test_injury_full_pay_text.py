@@ -194,15 +194,16 @@ def test_metal_crafts_without_the_category() -> None:
     assert (paid.top_up, paid.issues) == ("108.13", ("injury_category_unknown",))
 
 
+@pytest.mark.census("tessile-moda-artigianato-confartigianato")
+def test_tessile_moda_operai() -> None:
+    """Art. 110: 3 x 1551.03/26 waiting and 5 x 1551.03/26 less grossed INAIL."""
+    assert _injury(_TESSILE, "3", _OPERAIO) == ("178.97", "233.10", "40.87", "no", ())
+
+
 @pytest.mark.parametrize(
     ("level", "category", "subsector", "expected"),
     [
-        # Waiting 178.97; five twenty-sixths of 1,551.03, less the gross
-        # equivalent of INAIL's unrounded six days (1,551.03 / 173 hours,
-        # 40 hours, 60%, 13/12) at 0.9056: 40.87. The divisor comprises
-        # 9.19% INPS and 0.25% FSBA.
-        ("3", _OPERAIO, None, ("178.97", "233.10", "40.87", "no", ())),
-        # The same 5 days gross: 298.28 - 233.10 = 65.18.
+        # Five days gross: 298.28 - 233.10 = 65.18.
         ("3", _IMPIEGATO, None, ("178.97", "233.10", "65.18", "no", ())),
         # 1,572.09 a month: 302.33 - 236.27 = 66.05.
         ("3", _IMPIEGATO, "occhialeria", ("181.40", "236.27", "66.05", "no", ())),
