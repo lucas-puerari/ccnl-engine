@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import WorkerCategory
@@ -42,6 +43,7 @@ def _run(*events: AbsenceEvent | WorkInjuryEvent) -> PeriodResult:
         ccnl_id="funzioni-locali-aran",
         level_code="ISTRUTTORI",
         category=WorkerCategory.IMPIEGATO,
+        employer=EmployerProfile(Headcount(20), inail_rate=Decimal(4)),
         month=3,
     )
 
@@ -103,6 +105,7 @@ def test_a_strike_leaves_the_comparto_allowance(
         (5, "236.73", "236.73"),
         (6, "315.64", "258.65"),
     ],
+    ids=["injury-day", "first-waiting-day", "all-waiting-days", "first-inail-day"],
 )
 def test_injury_waiting_days_and_first_inail_day(
     last: int, deduction: str, replacement: str
@@ -119,6 +122,13 @@ def test_injury_waiting_days_and_first_inail_day(
     )
     assert debits == Decimal(deduction)
     assert employer_pay == Decimal(replacement)
+    if last > 2:
+        (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+        offset = Decimal("56.99" if last == 6 else "0")
+        assert decision.inputs["indemnity"] == offset
+        assert decision.inputs["indemnity_advanced"] == "no"
+        assert gross_before_public_tfr(result, paid=True) + offset == Decimal("2051.69")
+    assert result.closing_state.accrual.sickness_episodes == ()
 
 
 def test_injury_absolute_limit_after_extended_protection() -> None:

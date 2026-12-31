@@ -278,14 +278,17 @@
       "variant": "hourly_daily_divisors",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 74(3-4)"
+        "section": "2019-2021 Art. 74(3-4), PDF p. 95"
       },
       "discriminant": "hourly_daily_divisors",
       "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/parameters/hourly_divisor and #/work_rules/absence_rules/daily_divisor_method",
       "calculation": "Hourly divisor 156 and daily divisor 26 match Art. 74(3-4); the hourly rate is used by working_time, the daily divisor by absence calculation.",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a contract-specific test exercising both 156 hourly and 26 daily divisors including shortened-hours adjustment."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[a-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_an_unpaid_absence_takes_off_the_whole_pay[two-hours]"
+      ],
+      "remediation": "Standard hour and day tested; declare separately the reduced full-time divisor under the 1999 agreement when applicable."
     },
     {
       "id": "base_salary_part_time",
@@ -1895,14 +1898,14 @@
       "variant": "third_party_recovery",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 36(17)"
+        "section": "2022-2024 Art. 36(17), PDF p. 52"
       },
       "discriminant": "third_party_recovery",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for sickness/third_party_recovery identified (checked Art. 36(17)).",
+      "rule": "«è versato dal dipendente all'ente fino a concorrenza di quanto dallo stesso erogato»: the worker remits damages received from a third party to the authority, outside payroll.",
       "calculation": "",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model sickness/third_party_recovery from Art. 36(17) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Treat recovery of third-party damages as a separate employer receivable, not a sickness deduction on the payslip."
     },
     {
       "id": "sickness_unpaid_extension",
@@ -2560,14 +2563,19 @@
       "variant": "all",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 29(1)"
+        "section": "2022-2024 Art. 29(1), (4), PDF p. 41"
       },
       "discriminant": "all",
-      "rule": "Art. 29(1), (4), PDF p. 41: work_rules.insured_absence.injury pays the full waiting days and tops up the ordinary INAIL indemnity to full pay, with the extended 36-month outside cap.",
+      "rule": "work_rules.insured_absence.injury pays the full waiting days and tops up ordinary INAIL indemnity to fixed pay. The grave-case extension is provisional after month 18; the outside cap is 36 months. Variable accessories, recognised legacy service cause and local police special coverage require employer review.",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fixed-pay cases are covered by test_funzioni_locali_absence_text.py. Model the distinct injury protection clock and granted grave-case extension at month 18, the referenced accessory-pay conditions, recognised legacy service cause, and local police coverage. A regular day without an extension after month 18 has up to EUR 78.91 at stake before the insurer offset on EUR 2,051.69 monthly pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_injury_waiting_days_and_first_inail_day[all-waiting-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_injury_waiting_days_and_first_inail_day[first-inail-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_injury_absolute_limit_after_extended_protection",
+        "tests/knowledge/italian_payroll_engine/absence/test_funzioni_locali_absence_text.py::test_injury_extension_needs_review[3-True]"
+      ],
+      "remediation": "Confirm the grave-case award after month 18 and declare accessory or special coverage facts separately from ordinary INAIL."
     }
   ]
 }
