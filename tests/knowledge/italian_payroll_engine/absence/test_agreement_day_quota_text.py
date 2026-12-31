@@ -306,8 +306,9 @@ def test_one_day(
     assert work is not None
     rules = work.absence_rules
     assert rules is not None
-    signed = [u.provenance for u in rules.unpaid_day] or [rules.provenance]
-    assert all(p and p.status is ProvenanceStatus.VERIFIED for p in signed)
+    for rule in rules.unpaid_day or (rules,):
+        assert rule.provenance is not None
+        assert rule.provenance.status is ProvenanceStatus.VERIFIED
     terms = HourlyTerms(
         ccnl=ccnl,
         chain=MonthlyPayChain(
