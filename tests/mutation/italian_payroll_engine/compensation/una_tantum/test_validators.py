@@ -16,6 +16,7 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.una_tantum import validators
+from italian_payroll_engine.compensation.una_tantum.policies import installment_level
 from italian_payroll_engine.compensation.una_tantum.validators import (
     una_tantum_hire_issue,
     una_tantum_issues,
@@ -198,7 +199,7 @@ def test_role_notice_requires_a_payable_row_and_a_missing_role(
         update={"parameters": ccnl.parameters.model_copy(update={"una_tantum": (una,)})}
     )
     raw.request.roles, raw.request.employer.subsector = roles, sector
-    selection = Mock(wraps=validators.installment_level)
+    selection = Mock(wraps=installment_level)
     monkeypatch.setattr(validators, "installment_level", selection)
     issue = validators._role_issue(ctx)
     if expected:

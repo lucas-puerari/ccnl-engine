@@ -83,9 +83,9 @@ def test_sector_only_levels_and_sector_rates_build_one_sorted_ladder(
         key: [(lv.code, lv.base_salary.value_at(_DAY)) for lv in ladder]
         for key, ladder in result.items()
     } == {
-        None: [("common", 1000), ("switched", 1400)],
-        "trade": [("restricted", 1200), ("switched", 1500)],
-        "ladder:sales": [("career", 1300)],
+        None: [("common", Decimal(1000)), ("switched", Decimal(1400))],
+        "trade": [("restricted", Decimal(1200)), ("switched", Decimal(1500))],
+        "ladder:sales": [("career", Decimal(1300))],
     }
 
 

@@ -11,6 +11,7 @@ import pytest
 from italian_payroll_engine.compensation.season_end import rules
 from italian_payroll_engine.compensation.season_end.rules import season_months
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
+from italian_payroll_engine.leave.accrual.rules import month_service
 
 _NONE: frozenset[date] = frozenset()
 _26 = Decimal(26)
@@ -58,7 +59,7 @@ def test_the_absences_leave_the_fractions_alone(
     """A day absent in a whole month changes nothing, in a fraction one day."""
     absent = frozenset({date(2026, 4, 14), date(2026, 5, 5)})
     period = EmploymentPeriod(date(2026, 4, 1), date(2026, 5, 9))
-    service = Mock(wraps=rules.month_service)
+    service = Mock(wraps=month_service)
     monkeypatch.setattr(rules, "month_service", service)
     assert (
         season_months(period.started_on, date(2026, 5, 9), absent, _26)

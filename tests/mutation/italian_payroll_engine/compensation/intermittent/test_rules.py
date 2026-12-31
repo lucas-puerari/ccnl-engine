@@ -30,7 +30,10 @@ from italian_payroll_engine.compensation.intermittent.rules import (
 from italian_payroll_engine.errors import MissingRequiredFactError
 from italian_payroll_engine.leave.permit.models import PermitExtraHours, PermitHours
 from italian_payroll_engine.leave.types import LeaveBucket
-from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -265,7 +268,7 @@ def test_permit_rate_holds_the_employer_tier_and_dated_hours() -> None:
                 PermitExtraHours(
                     hours=Decimal(8),
                     valid_from=_MARCH,
-                    provenance=RuleProvenance(status="missing"),
+                    provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
                 ),
             ),
         }

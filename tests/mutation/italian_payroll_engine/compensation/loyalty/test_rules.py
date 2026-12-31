@@ -146,7 +146,11 @@ def test_historical_in_service_gate_and_monthly_manual_award() -> None:
     assert paid.items[0].kind == "bonus_earning"
     assert paid.taxed == (True, False, True)
     updated = paid.added_to(_EventTotals(*(Decimal(0),) * 7))
-    assert (updated.inps_base, updated.tfr_base, updated.irpef_base) == (6000, 0, 6000)
+    assert (updated.inps_base, updated.tfr_base, updated.irpef_base) == (
+        Decimal(6000),
+        Decimal(0),
+        Decimal(6000),
+    )
     assert loyalty_premium(eligible(date(1997, 4, 15), 2026)).amount == 0
     assert loyalty_premium(eligible(date(2001, 4, 15), 2026)).amount == 0
 

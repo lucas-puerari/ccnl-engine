@@ -10,10 +10,14 @@ from italian_payroll_engine.compensation.sunday_holiday.models import (
     AddedHolidays,
     SundayHolidayPay,
 )
-from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
 
 _RULE = SundayHolidayPay(
-    holidays=("04-25", "11-01"), provenance=RuleProvenance(status="missing")
+    holidays=("04-25", "11-01"),
+    provenance=RuleProvenance(status=ProvenanceStatus.MISSING),
 )
 
 

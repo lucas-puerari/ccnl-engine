@@ -33,6 +33,7 @@ from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.event.total.handlers import _EventTotals
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.period.context.request.services import build_context
@@ -454,7 +455,7 @@ def test_accrual_receives_days_from_the_run_opening_state_and_year_plan(
     monkeypatch.setattr(services, "run_non_accruing_days", suspended)
     monkeypatch.setattr(services, "unknown_accrual_days", unknown)
     monkeypatch.setattr(services, "worker_accrual_rule", rule)
-    monkeypatch.setattr(services.ExtraMonthAccrual, "of", accrual)
+    monkeypatch.setattr(ExtraMonthAccrual, "of", accrual)
     assert _accrual(ctx, clause, 2026) is accrual.return_value
     closed.assert_called_once_with(request.opening_state.accrual.extra_month_windows)
     suspended.assert_called_once_with(request, ccnl)

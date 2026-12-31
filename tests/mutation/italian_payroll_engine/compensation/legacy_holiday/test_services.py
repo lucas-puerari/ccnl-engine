@@ -386,8 +386,8 @@ def test_first_payable_year_and_inclusive_hire_cutoff(
     (entry,) = paid.entries
     assert item.item_id.startswith(code)
     assert (item.quantity, item.amount, item.source) == (
-        quantity,
-        expected,
+        Decimal(quantity),
+        Decimal(expected),
         f"CCNL Art. {article}",
     )
     assert entry.policy_decision_id is not None
@@ -448,7 +448,9 @@ def test_posting_uses_each_policy_base_independently(
     )
     ctx = _pricing_context(2026, 5)
     result = services._pay(ctx, "former_operaio_holidays", Decimal(1), Decimal(17))
-    assert (result.inps_base, result.tfr_base, result.irpef_base) == expected
+    assert (result.inps_base, result.tfr_base, result.irpef_base) == tuple(
+        map(Decimal, expected)
+    )
     assert (
         services._pay(ctx, "former_operaio_holidays", Decimal(1), Decimal(0)).items
         == ()
