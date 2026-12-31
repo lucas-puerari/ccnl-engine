@@ -8,7 +8,7 @@
 | **Codice CNEL** | H121 |
 | **Ultimo rinnovo** | 7 settembre 2021 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 14 su 90 |
+| **Clausole con risposta** | 14 su 91 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
@@ -173,13 +173,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Enti bilaterali (2 clausole) | Art. 97 | non ancora calcolata |
     | Fondo sanitario (2 clausole) | Art. 49 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Sospensione senza retribuzione | Art. 88 | non ancora calcolata |
     | Trattenuta disciplinare | Art. 33 | non ancora calcolata |
     | Trattenuta disciplinare | Art. 84 | non ancora calcolata |
     | Trattenuta disciplinare | Art. 86 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 33 | non ancora calcolata |
     | Trattenute sindacali | Art. 94 | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 14 clausole, 4 calcolate"

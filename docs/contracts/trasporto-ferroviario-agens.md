@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 22 maggio 2025 |
 | **Scadenza** | 31 dicembre 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 150 |
+| **Clausole con risposta** | 13 su 152 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -171,14 +171,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | artt. 43-44 | non ancora calcolata |
     | Permessi retribuiti | artt. 45-46 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 7 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 32 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 32 point 3 | non ancora calcolata |
+    | Malattia | Art. 31 point 6 | calcolata |
+    | Malattia | Art. 31 point 6 | non ancora calcolata |
+    | Malattia | Art. 31 point 8 | non ancora calcolata |
+    | Malattia | Art. 31 point 9 | non ancora calcolata |
     | Malattia (2 clausole) | Art. 31, punto 6 | calcolata, lettura da confermare |
-    | Malattia | Art. 31, punto 7 | non ancora calcolata |
-    | Malattia | art. 31 | non ancora calcolata |
-    | Malattia | artt. 31-32 | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -217,13 +218,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributi alla previdenza complementare | art. 37 | non ancora calcolata |
     | Fondo pensione | Art. 37 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 5 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 6 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Sospensione disciplinare | artt. 57-59 | non ancora calcolata |
     | Sospensione disciplinare | artt. 59-62 | non ancora calcolata |
     | Trattenuta disciplinare | Art. 57 | non ancora calcolata |
     | Trattenuta disciplinare | Artt. 60-62 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 68 point 6 | non ancora calcolata |
     | Trattenute sindacali | Art. 6 | non ancora calcolata |
 
 ??? note "Fine del rapporto e TFR: 9 clausole, 3 calcolate"

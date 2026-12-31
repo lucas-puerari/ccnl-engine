@@ -3665,7 +3665,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/183889",
-    "source_hash": "985792283a81221a469f95f9312d69cca742871ca9b74b6df4915908dee7f419",
+    "source_hash": "3005bc5bedd70458811626e10a1571267a016d2fefd6d817ce8903bc33fc9ef5",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4292,19 +4292,23 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "distribuzione-cooperativa-ancc",
-            "title": "CCNL Terziario-Distribuzione Cooperativa (ANCC-Legacoop/Confcooperative)",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/distribuzione-cooperativa"
+            "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
+            "title": "CCNL distribuzione cooperativa 2011 (UILTuCS copy)",
+            "kind": "associazione",
+            "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+            "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
           },
-          "section": "Divisore giornaliero 26 (distribuzione cooperativa)"
+          "section": "Artt. 187 and 207",
+          "page": "201, 210",
+          "quote": "Nel caso di assenze non giustificate sarà operata la trattenuta di tante quote giornaliere della retribuzione di fatto"
         },
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-08T00:00:00",
           "verification_status": "unverified",
           "effective_from": "2024-04-01"
-        }
+        },
+        "note": "Art. 187 sets 26 and hourly divisors 184, 182, 168, 167, 165 by normal schedule. Check separate minor-cooperative scope. The derived day rule is cited but will not auto-post."
       }
     },
     "leave_rules": {
@@ -4962,6 +4966,37 @@
           "effective_from": "2011-01-01"
         },
         "note": "Art. 201: the indemnity is the retribuzione di fatto of the period including the ratei of 13th and 14th; the engine pays the pay of the period. Not modelled: the employer's waiver of a resignation notice (art. 197 c. 3-4)."
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 181,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
+              "title": "CCNL distribuzione cooperativa 2011 (UILTuCS copy)",
+              "kind": "associazione",
+              "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+              "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0"
+            },
+            "section": "Artt. 164 and 166",
+            "page": "183-185",
+            "quote": "sempre nel limite massimo di 180 giorni e con le stesse modalità di erogazione."
+          },
+          "note": "Arts. 164(3)-(5) and 166(1): normal gross pay, including full three waiting days and apprentices; calendar-year common retention and reduced or refused statutory awards need separate handling. Favourable reading counts the first absence day after the fully paid accident day. The interest-free loan is not a payroll advance."
+        }
       }
     }
   }

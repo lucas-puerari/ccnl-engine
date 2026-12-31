@@ -18,6 +18,12 @@
       "sha256": "270d82eb62f1e00c4bb8521e6ca06ae7fb4221fca2d985b6237426216e1e571f",
       "version": "CCNL Mobilità/Area AF 22 maggio 2025, riproduzione FIT-CISL",
       "signed_on": "2025-05-22"
+    },
+    {
+      "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+      "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224",
+      "version": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+      "signed_on": "2025-05-22"
     }
   ],
   "institutes": [
@@ -1190,10 +1196,10 @@
     {
       "id": "sickness",
       "variant": "long_event",
-      "clause": "art. 31",
-      "text": 2,
+      "clause": "Art. 31 point 6",
+      "text": 3,
       "page": 83,
-      "quote": "nze per malattia, anche in relazione a diversi eventi morbosi, il suddetto",
+      "quote": "Qualora l’ultimo evento morboso in atto al termine del periodo di comporto risulti di durata",
       "requirement_ids": [
         "sickness_long_event"
       ]
@@ -1212,10 +1218,10 @@
     {
       "id": "sickness",
       "variant": "severe_illness",
-      "clause": "Art. 31, punto 7",
-      "text": 0,
-      "page": 82,
-      "quote": "30 mesi nell'arco temporale di 36 mesi",
+      "clause": "Art. 31 point 8",
+      "text": 3,
+      "page": 83,
+      "quote": "a 30 mesi nell’arco temporale di 36 mesi consecutivi",
       "requirement_ids": [
         "sickness_severe_illness"
       ]
@@ -1223,10 +1229,10 @@
     {
       "id": "sickness",
       "variant": "unpaid_leave",
-      "clause": "artt. 31-32",
-      "text": 2,
+      "clause": "Art. 31 point 9",
+      "text": 3,
       "page": 84,
-      "quote": "b) di un periodo continuativo non retribuito di aspettativa per motivi di salute della duraty",
+      "quote": "durata massima di 12 mesi, commisurato a quanto indicato nell’attestato di malattia",
       "requirement_ids": [
         "sickness_unpaid_leave"
       ]
@@ -1663,12 +1669,34 @@
     {
       "id": "workplace_injury",
       "variant": "full_net",
-      "clause": "Art. 32",
-      "text": 0,
-      "page": 84,
-      "quote": "100% del trattamento economico complessivo netto",
+      "clause": "Art. 32 point 3",
+      "text": 3,
+      "page": 85,
+      "quote": "100% del trattamento economico complessivo netto calcolato come media degli ultimi tre mesi",
       "requirement_ids": [
         "workplace_injury_full_net"
+      ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "daily_quota",
+      "clause": "Art. 68 point 6",
+      "text": 3,
+      "page": 118,
+      "quote": "La retribuzione giornaliera e oraria si ottiene dividendo rispettivamente per 26 e per 160 la retribuzione mensile",
+      "requirement_ids": [
+        "absence_deduction_daily_quota"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "hospital_comporto",
+      "clause": "Art. 31 point 6",
+      "text": 3,
+      "page": 83,
+      "quote": "dovute ai periodi di degenza ospedaliera continuativa di durata superiore a 20 giorni.",
+      "requirement_ids": [
+        "sickness_hospital_comporto"
       ]
     }
   ],

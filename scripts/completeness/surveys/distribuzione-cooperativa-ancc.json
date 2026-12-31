@@ -18,6 +18,12 @@
       "sha256": "684d1be0788688a5b79dd3553ce334878f3ee986bebf819f2ca87855ee9284f5",
       "version": "Protocollo 12 dicembre 2022",
       "signed_on": "2022-12-12"
+    },
+    {
+      "url": "https://uiltucs.it/wp-content/uploads/2018/12/CCNL_Cooperazione_2011.pdf",
+      "sha256": "8ecf93f628ae223f3fc7b3b0d39d89e58bf85fa8f067a698ccf93189a09329f0",
+      "version": "CCNL distribuzione cooperativa 2011 (UILTuCS copy)",
+      "signed_on": "2011-12-22"
     }
   ],
   "institutes": [
@@ -816,6 +822,50 @@
       "clause": "Art. 190",
       "requirement_ids": [
         "thirteenth_month_unpaid_periods"
+      ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "unjustified_absence",
+      "clause": "Artt. 187 and 207",
+      "text": 3,
+      "page": 210,
+      "quote": "Nel caso di assenze non giustificate sarà operata la trattenuta di tante",
+      "requirement_ids": [
+        "absence_deduction_unjustified_absence"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "first_180",
+      "clause": "Artt. 164 and 166",
+      "text": 3,
+      "page": 184,
+      "quote": "sempre nel limite massimo di 180 giorni",
+      "requirement_ids": [
+        "workplace_injury_first_180"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "cash_loan",
+      "clause": "Art. 166",
+      "text": 3,
+      "page": 184,
+      "quote": "La cooperativa anticiperà sotto forma di prestito",
+      "requirement_ids": [
+        "workplace_injury_cash_loan"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "clinical_recovery",
+      "clause": "Art. 162",
+      "text": 0,
+      "page": 61,
+      "quote": "il periodo eccedente i 180 giorni, per anno solare, sia considerato di",
+      "requirement_ids": [
+        "workplace_injury_clinical_recovery"
       ]
     }
   ],

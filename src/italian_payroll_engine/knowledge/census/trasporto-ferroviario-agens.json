@@ -3,6 +3,21 @@
   "ccnl_id": "trasporto-ferroviario-agens",
   "requirements": [
     {
+      "id": "absence_deduction_daily_quota",
+      "institute": "absence_deduction",
+      "variant": "daily_quota",
+      "source": {
+        "document_id": "ccnl-mobilita-area-af-2025-05-22",
+        "section": "Art. 68 point 6"
+      },
+      "discriminant": "daily_quota",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "General unpaid-day deduction clause NOT FOUND. If the daily quota applies, restrict it to Art. 68 point 1.1 and 1.2(d). Derived provenance cannot auto-post EUR 77.90 at March 2026 level C2."
+    },
+    {
       "id": "annual_leave_pay_base",
       "institute": "annual_leave",
       "variant": "pay_base",
@@ -1609,19 +1624,37 @@
       "remediation": "Collect an exact variant-specific pytest node proving the quoted values; check all eligibility details."
     },
     {
+      "id": "sickness_hospital_comporto",
+      "institute": "sickness",
+      "variant": "hospital_comporto",
+      "source": {
+        "document_id": "ccnl-mobilita-area-af-2025-05-22",
+        "section": "Art. 31 point 6"
+      },
+      "discriminant": "hospital_comporto",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/trasporto-ferroviario-agens.json#work_rules.sickness_rules.cumulation.hospital_comporto",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_only_a_stay_longer_than_twenty_days_preserves_protection[20-0.00]",
+        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_only_a_stay_longer_than_twenty_days_preserves_protection[21-311.60]"
+      ],
+      "remediation": "Recheck the continuous threshold and worker-favourable continued 80% in the job-protected period on amendment."
+    },
+    {
       "id": "sickness_long_event",
       "institute": "sickness",
       "variant": "long_event",
       "source": {
-        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
-        "section": "art. 31"
+        "document_id": "ccnl-mobilita-area-af-2025-05-22",
+        "section": "Art. 31 point 6"
       },
       "discriminant": "long_event",
       "rule": "ccnl/trasporto-ferroviario-agens:sickness",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add sickness_long_event quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+      "remediation": "Extend from 12 to 15 months only for the episode in progress at the ordinary cutoff if longer than 40 days; during the extension reach 50% net on Art. 68 points 1.1 and 1.2(c)-(d), e.g. EUR 40 on an EUR 80 net quota versus zero under the ordinary limit."
     },
     {
       "id": "sickness_next_three_months",
@@ -1643,30 +1676,30 @@
       "institute": "sickness",
       "variant": "severe_illness",
       "source": {
-        "document_id": "agens-rinnovo-2025-05-22",
-        "section": "Art. 31, punto 7"
+        "document_id": "ccnl-mobilita-area-af-2025-05-22",
+        "section": "Art. 31 point 8"
       },
       "discriminant": "severe_illness",
       "rule": "ccnl/trasporto-ferroviario-agens:sickness",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted sickness_severe_illness values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+      "remediation": "Qualifying oncology, multiple sclerosis, muscular dystrophy, Cooley disease, hospitalized dialysis treatment or transplant stay and post-hospital period: 30 months in 36 at 100% net for 18 months, then 70% for 12 (EUR 80 or EUR 56 on an EUR 80 net quota). Apply Art. 68 points 1.1 and 1.2(c)-(d)."
     },
     {
       "id": "sickness_unpaid_leave",
       "institute": "sickness",
       "variant": "unpaid_leave",
       "source": {
-        "document_id": "fit-cisl-ccnl-mobilita-af-2025-05-22",
-        "section": "artt. 31-32"
+        "document_id": "ccnl-mobilita-area-af-2025-05-22",
+        "section": "Art. 31 point 9"
       },
       "discriminant": "unpaid_leave",
       "rule": "ccnl/trasporto-ferroviario-agens:sickness",
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add sickness_unpaid_leave quoted value, eligibility and calculation to the bundle and engine; collect an exact CCNL-specific pytest node."
+      "remediation": "Permanent workers may ask in writing before comporto expiry for unused leave and continuous certified unpaid leave up to 12 months, up to 16 months if current illness exceeds two months. Unpaid leave has no contractual accrual; EUR 0 wage per day."
     },
     {
       "id": "standby_on_call",
@@ -2270,15 +2303,17 @@
       "institute": "workplace_injury",
       "variant": "full_net",
       "source": {
-        "document_id": "agens-rinnovo-2025-05-22",
-        "section": "Art. 32"
+        "document_id": "ccnl-mobilita-area-af-2025-05-22",
+        "section": "Art. 32 point 3"
       },
       "discriminant": "full_net",
       "rule": "ccnl/trasporto-ferroviario-agens:workplace_injury",
       "calculation": "workplace_injury",
       "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted workplace_injury_full_net values and eligibility to the agreement bundle and an engine calculation path; collect a CCNL-specific pytest node."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_railway_service_gaps_text.py::test_injury_stays_statutory_pending_three_month_net_base"
+      ],
+      "remediation": "Accept three preceding payroll net comparators excluding overtime, travel, transfer and individual mobility indemnities. Pay 100% of that average through clinically certified recovery or statutory occupational-disease entitlement; coordinate accident and waiting days and advance INAIL under DPR 1124/1965 Art. 70. At EUR 75 net daily comparator minus EUR 59.07 INAIL the residual is EUR 15.93 net; EUR 59.07 additional payroll cash is an advance, not employer cost."
     }
   ]
 }
