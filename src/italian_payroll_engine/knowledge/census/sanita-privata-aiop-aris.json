@@ -752,9 +752,9 @@
       "discriminant": "research_collaborator_comparator",
       "rule": "ccnl/sanita-privata-aiop-aris:base_salary",
       "calculation": "base_salary",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement base_salary/research_collaborator_comparator from Allegato 5 art. 24 and collect a variant-specific pytest node."
+      "remediation": "Annex 5 Art. 24 p. 130: “La natura autonoma del rapporto”; a comparator for contractor fees, not an employee salary grade."
     },
     {
       "id": "base_salary_table_one_all_levels",
@@ -841,9 +841,9 @@
       "discriminant": "research_collaborator_canteen",
       "rule": "ccnl/sanita-privata-aiop-aris:board_lodging",
       "calculation": "board_lodging",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement board_lodging/research_collaborator_canteen from Allegato 5 art. 31 and collect a variant-specific pytest node."
+      "remediation": "Annex 5 Art. 31 p. 132: “I Collaboratori possono accedere al servizio mensa”; facility access extends to contractors, not this employee payroll."
     },
     {
       "id": "bonus_pdr_annual_presence_450",
@@ -2333,9 +2333,9 @@
       "discriminant": "research_precedence_breach_30_days",
       "rule": "ccnl/sanita-privata-aiop-aris:termination_compensation",
       "calculation": "termination_compensation",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_compensation/research_precedence_breach_30_days from Allegato 5 art. 29 and collect a variant-specific pytest node."
+      "remediation": "Annex 5 Art. 29 p. 132: “una penale”; a client’s breach of a collaborator’s priority right, not an employee earning."
     },
     {
       "id": "termination_notice_apprentice_end",
@@ -2397,9 +2397,9 @@
       "discriminant": "research_collaborator_30_days",
       "rule": "ccnl/sanita-privata-aiop-aris:termination_notice",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_notice/research_collaborator_30_days from Allegato 5 art. 23 and collect a variant-specific pytest node."
+      "remediation": "Annex 5 Art. 23 p. 130: “il recesso al Collaboratore”; the client’s early exit from a research engagement, not payroll notice."
     },
     {
       "id": "termination_tfr_included_pay_components",
@@ -2415,21 +2415,6 @@
       "state": "unverified",
       "scenarios": [],
       "remediation": "Test exercises radiation and on-call entering TFR only; all art. 73 components (bonus, coordination, professional, specific, notice) need implementation and tests."
-    },
-    {
-      "id": "termination_tfr_post_1982_statutory_and_base",
-      "institute": "termination_tfr",
-      "variant": "post_1982_statutory_and_base",
-      "source": {
-        "document_id": "fondazionerimed-eu-wp-content-uploads-2023-12-ccnl-case-di-cura-private-08-10-20",
-        "section": "Art. 73"
-      },
-      "discriminant": "post_1982_statutory_and_base",
-      "rule": "ccnl/sanita-privata-aiop-aris:termination_tfr",
-      "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_tfr/post_1982_statutory_and_base from Art. 73 and collect a variant-specific pytest node."
     },
     {
       "id": "termination_tfr_pre_1982_impiegati",
