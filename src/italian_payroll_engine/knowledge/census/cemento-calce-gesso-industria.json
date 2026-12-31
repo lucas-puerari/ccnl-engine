@@ -11,13 +11,15 @@
         "section": "Art. 72 b)"
       },
       "discriminant": "operai_month_hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.absence_rules",
-      "calculation": "absence_deduction",
-      "state": "absent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cemento-calce-gesso-industria.json#work_rules.absence_rules_by_category.operaio.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_cemento_gaps_text.py::test_hourly_quota_and_day_gate"
+        "tests/knowledge/italian_payroll_engine/absence/test_cemento_gaps_text.py::test_hourly_quota_and_day_gate",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-cemento-calce-gesso-industria-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-cemento-calce-gesso-industria-operaio]"
       ],
-      "remediation": "Provide an unpaid-only month-hour multiplier of 174/175 on the named operaio wage elements. Do not normalize the explicit fraction to 1."
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold the listed monthly elements times missed hours, times 174/175, over the contractual month hours including paid hours. Not a non-operai rule."
     },
     {
       "id": "absence_operai_deduction",

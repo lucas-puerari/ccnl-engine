@@ -11,13 +11,15 @@
         "section": "Parte I artt. 3-4"
       },
       "discriminant": "part_one_hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.absence_rules",
-      "calculation": "absence_deduction",
-      "state": "absent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/orafi-argentieri-industria-federorafi.json#work_rules.absence_rules_by_category.operaio.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_hourly_quota_and_day_gate"
+        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_hourly_quota_and_day_gate",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-orafi-argentieri-industria-federorafi-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-orafi-argentieri-industria-federorafi-operaio]"
       ],
-      "remediation": "Confirm Part I application to a whole unpaid day and find an independent II/III day rule. The by_26 fallback must not become a general posted deduction from the Sunday holiday clause."
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Part I pays worked or contractually due hours at monthly earnings over 173, implying missed scheduled hours at that rate. Parts II and III are outside this clause."
     },
     {
       "id": "absence_late_arrival_quarters",
