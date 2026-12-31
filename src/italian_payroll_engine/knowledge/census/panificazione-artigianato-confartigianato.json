@@ -11,11 +11,11 @@
         "section": "Art. 31"
       },
       "discriminant": "daily_quota",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/panificazione-artigianato-confartigianato.json#work_rules.absence_rules.unpaid_day",
       "calculation": "absence_deduction",
-      "state": "absent",
+      "state": "unverified",
       "scenarios": [],
-      "remediation": "Verify that the general hourly definition applies to unpaid scheduled hours. Do not copy Part II. At EUR 1,730 per month, the candidate eight-hour deduction is EUR 80, versus EUR 66.54 at 1/26."
+      "remediation": "Read Art. 31 independently before posting the derived missed-hours rule; Part II is inapplicable. The B4 hand sum is EUR 1,589.36 times 8 over 173 = EUR 73.50, versus EUR 61.13 at 1/26."
     },
     {
       "id": "apprenticeship_confirmed_net_cap",

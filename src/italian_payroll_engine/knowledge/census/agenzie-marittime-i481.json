@@ -71,11 +71,11 @@
         "section": "Art. 20"
       },
       "discriminant": "hourly_daily_divisors",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-marittime-i481.json#parameters.hourly_divisor;work_rules.absence_rules.unpaid_day",
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Hourly divisor 168 matches Art. 20 and is read by pay logic, but work_rules.absence_rules.daily_divisor_method=by_26 disagrees with the quoted daily divisor 22. Correct the daily divisor and add an exact I481 daily/hourly pay test."
+      "remediation": "Art. 20 gives 168 per hour and 22 per day. The derived day rule and the hand-sum case are ready for independent review before posting."
     },
     {
       "id": "base_salary_monthly_levels",

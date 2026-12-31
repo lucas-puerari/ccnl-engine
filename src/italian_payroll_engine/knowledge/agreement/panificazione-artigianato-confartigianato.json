@@ -2176,7 +2176,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "292b7342cb452995c5950425339d27cf6eadbb4bcff101d4b3c879db3138b6ec",
+    "source_hash": "f14b8daf4e9395e2299198b7a2303b045756e44c3c1f72d69c9661066a52af0f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2877,7 +2877,39 @@
           "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173."
         },
         "transformation": "Monthly pay divided by 173 gives the hourly share. Scheduled hours times this share is a candidate deduction. An artisan full-day deduction clause was not located. The explicit Art. 24 Ter rule on pp. 145-146 belongs to Part II, not this artisan bundle. Retain the derived 1/26 comparator for other calculations."
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
+                "title": "CCNL Area Alimentazione-Panificazione artigianato del 6 giugno 2024, testo firmato (UILA UIL)",
+                "kind": "associazione",
+                "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+                "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+              },
+              "page": "42",
+              "section": "Part I, Art. 31",
+              "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Our reading: deduct the scheduled hours missed at the general hourly quota. The separate explicit Art. 24 Ter in Part II does not govern this artisan agreement.",
+            "note": "Local text: clause--inps_sector_rates/sources/ocr/page-042.txt."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -3598,6 +3630,27 @@
           "50% on a holiday matches: 30% and 20%.",
           "The ordinary hours of a Sunday had no premium and were refused: 75% for the bread staff, 30% for the others, 55% at night."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
+            "sha256": "8a29e01b3f000b1d1896f8303c015cdd3301538a99ea30e2397ce56da8b2724e"
+          }
+        ],
+        "findings": [
+          "art. 31: monthly pay divided by 173 for the hour. The text states no separate rule for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ],
     "review_due": "2027-01-31"

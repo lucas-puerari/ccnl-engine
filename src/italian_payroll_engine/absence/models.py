@@ -117,8 +117,9 @@ class UnpaidDay(BaseModel):
     days; for month hours it divides ``multiplier`` (a coefficient of one
     by default). For annual pay ``multiplier`` is the share of a twelfth.
     ``reason`` restricts a clause to that reason; otherwise it covers any
-    unpaid working day. ``excluded_roles`` can narrow that cohort when the
-    worker's roles are known. ``base_excluded`` can select the monthly pay
+    unpaid working day. ``required_role`` selects a cohort by a stated role;
+    ``excluded_roles`` limits a clause to workers with known roles outside
+    that list. ``base_excluded`` can select the monthly pay
     elements instead of taking the existing absence base.
     """
 
@@ -129,6 +130,7 @@ class UnpaidDay(BaseModel):
     divisor: Decimal = Field(default=Decimal(1), gt=0)
     multiplier: Decimal = Field(default=Decimal(1), gt=0)
     reason: str | None = None
+    required_role: str | None = None
     excluded_roles: tuple[str, ...] = ()
     base_excluded: tuple[str, ...] | None = None
 

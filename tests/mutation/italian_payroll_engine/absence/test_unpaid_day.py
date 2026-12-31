@@ -9,7 +9,12 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.absence.day.rules import day_method, day_units, unpaid_day
+from italian_payroll_engine.absence.day.rules import (
+    _matches_roles,
+    day_method,
+    day_units,
+    unpaid_day,
+)
 from italian_payroll_engine.absence.decision.rules import absence_decision
 from italian_payroll_engine.absence.models import (
     AbsenceRules,
@@ -123,6 +128,32 @@ def test_role_exclusions_require_known_roles() -> None:
     assert unpaid_day(_EVENT, rules, None) is None
     assert unpaid_day(_EVENT, rules, frozenset({"special"})) is None
     assert unpaid_day(_EVENT, rules, frozenset()) is clause
+
+
+def test_required_role_selects_the_specific_clause() -> None:
+    """The role-specific divisor is selected only when the role is stated."""
+    ordinary = _clause(UnpaidDayMethod.HOURS, 170)
+    night = _clause(UnpaidDayMethod.HOURS, 156).model_copy(
+        update={"required_role": "night"}
+    )
+    rules = AbsenceRules(unpaid_day=(night, ordinary))
+    assert unpaid_day(_EVENT, rules, None) is ordinary
+    assert unpaid_day(_EVENT, rules, frozenset()) is ordinary
+    assert unpaid_day(_EVENT, rules, frozenset({"other"})) is ordinary
+    assert unpaid_day(_EVENT, rules, frozenset({"night"})) is night
+
+
+def test_matches_required_and_excluded_roles() -> None:
+    """Both cohort constraints must hold, and unknown roles prove neither."""
+    general = _clause(UnpaidDayMethod.HOURS, 173)
+    scoped = general.model_copy(
+        update={"required_role": "shift", "excluded_roles": ("temporary",)}
+    )
+    assert _matches_roles(general, None)
+    assert not _matches_roles(scoped, None)
+    assert not _matches_roles(scoped, frozenset())
+    assert _matches_roles(scoped, frozenset({"shift"}))
+    assert not _matches_roles(scoped, frozenset({"shift", "temporary"}))
 
 
 def test_month_hours_must_be_stated() -> None:

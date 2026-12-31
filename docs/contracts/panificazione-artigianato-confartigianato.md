@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 6 su 9 |
-| **Ultimo controllo** | 23 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -134,10 +134,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia (4 clausole) | Art. 46 | calcolata |
     | Malattia | Art. 46 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Trattenuta per assenza | Art. 31 | non ancora calcolata |
+    | Trattenuta per assenza | Art. 31 | calcolata, lettura da confermare |
 
 ## Per saperne di più
 

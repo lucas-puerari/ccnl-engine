@@ -2856,7 +2856,7 @@
     "effective_from": "2025-09-01",
     "effective_until": null,
     "source": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
-    "source_hash": "419404ec6b20aaacd3a9aa2b5b47c38d819ef80f7b52cde4a31744746345d0a6",
+    "source_hash": "ea140890f6dea3f9822a063f7341be3f8ada313db35d35af9e36061c5501e551",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3396,23 +3396,65 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ced-assoced",
-            "title": "CCNL CED, ICT, Professioni Digitali e STP (ASSOCED)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.ccnlced.it/ccnl-ced-ict-professioni-digitali-stp/"
+            "document_id": "ced-assoced-quota-ccnl-ced-2022",
+            "title": "ced-assoced: ccnl-ced-2022.txt",
+            "kind": "altro",
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
           },
-          "section": "Divisore giornaliero 26 (settore terziario/ICT)"
+          "page": "107, 119",
+          "section": "Arts. 170 and 199",
+          "quote": "La quota giornaliera della retribuzione, sia normale che di fatto, si ottiene, in tutti i casi, dividendo l'importo mensile per il divisore convenzionale 26, fatto salvo quanto previsto dall'art. 148."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-03-09"
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "Monthly pay divided by 26; Art. 199 expressly deducts one daily share of actual pay per day of unjustified absence. Art. 148 is a sickness and injury exception.",
+        "note": "Local text: supplements/ccnl-ced-2022.txt. Text SHA-256: 1eed305b76fab9f54a048d9b4cfe14d35c74c6bd9f139a94ef3b0c59a67983a2."
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 26,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ced-assoced-quota-ccnl-ced-2022",
+                "title": "ced-assoced: ccnl-ced-2022.txt",
+                "kind": "altro",
+                "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+                "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+              },
+              "page": "119",
+              "section": "Art. 199",
+              "quote": "Nel caso di assenze non giustificate sarà operata la trattenuta di tante quote giornaliere della retribuzione di fatto di cui all'art. 170 quante sono le giornate di assenza, fatta salva l'applicazione della sanzione prevista dal successivo art. 202."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Deduct one Art. 170 share of actual monthly remuneration per day of unjustified absence.",
+            "note": "Local text: supplements/ccnl-ced-2022.txt. Text SHA-256: 1eed305b76fab9f54a048d9b4cfe14d35c74c6bd9f139a94ef3b0c59a67983a2."
+          },
+          "reason": "unjustified_absence",
+          "base_excluded": []
         }
-      }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -5319,6 +5361,27 @@
           "OPEN: the dates of the two new amounts. The reader finds better September 2025 for the 30.00 and October 2025 for the 40.00; the file reads 'dal mese successivo alla stipulazione', August, and the start of the renewal, September, the readings better for the worker.",
           "OPEN: the clause of the EASI is silent on the part time, 40.00 whole for the reader; the engine follows the law, D.Lgs. 81/2015 art. 7 c. 2."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fondoeasi.it/fondo-easi/ccnl-ced-ced-ict-professioni-digitali-e-stp/stesura-ccnl-ced-09-marzo-2022.pdf",
+            "sha256": "1ee460e786c76ced31b09153adf30a99ccb59c8587b4080b5cfb7045d150661e"
+          }
+        ],
+        "findings": [
+          "art. 199: as many daily quotas of the actual pay as the days of unjustified absence, with the divisor 26 of art. 170."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

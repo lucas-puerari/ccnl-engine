@@ -261,7 +261,6 @@ def test_laterizi_posts_only_the_unpaid_quota(days: int, expected: str) -> None:
         "cemento-calce-gesso-industria",
         "occhiali-occhialeria-industria",
         "orafi-argentieri-industria-federorafi",
-        "laterizi-industria-f021",
         "vetro-meccanizzato-assovetro",
     ],
 )

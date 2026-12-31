@@ -355,6 +355,28 @@
           "Overtime on a Sunday with the rest on another day took the weekday 35%: the Sunday is festivo, 60%.",
           "35% and 60% match the text."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules",
+          "work_rules.absence_rules_by_category"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+            "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+          }
+        ],
+        "findings": [
+          "part II art. 3: divisor 173 for operai; part III art. 3: 170 for impiegati, 156 on the night shift. The text states no separate rule for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -5456,7 +5478,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "0587a2a159515e57c410c6166f541c18b3b5ed446558476d132a1dac259d21bf",
+    "source_hash": "dbdcb583cd9084cf51a32b6e4f8b078fa97c19bada614d84ca02f80cbc43e251",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5966,7 +5988,39 @@
           "verification_status": "unverified",
           "effective_from": "2022-05-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
+                "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                "kind": "altro",
+                "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+              },
+              "page": "76",
+              "section": "Part II, Art. 3",
+              "quote": "orari verrà determinata per gli operai dividendo gli importi mensili stessi per 173."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Our reading for operai: deduct missed hours at the ordinary monthly pay divided by 173. Part III separately prices clerks at 170 or 156 for the night shift.",
+            "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "27",
@@ -6605,6 +6659,96 @@
         }
       }
     },
-    "insured_absence": {}
+    "insured_absence": {},
+    "absence_rules_by_category": {
+      "impiegato": {
+        "daily_divisor_method": "by_26",
+        "daily_hours": null,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-grafica-editoria-industria-2022",
+              "title": "CCNL Grafica ed Editoria — Industria (AIEG) 2022",
+              "kind": "tabella_retributiva",
+              "url": "https://www.lexplain.it/tabelle-retributive-grafici-editoriali-industria-2024-2026/"
+            },
+            "section": "Art. orario — divisore mensile standard"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-09-08T00:00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-05-01"
+          }
+        },
+        "unpaid_day": [
+          {
+            "method": "hours",
+            "divisor": 156,
+            "required_role": "night_shift",
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
+                  "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                  "kind": "altro",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "88",
+                "section": "Part III, Art. 3",
+                "quote": "e per l’orario collegato al turno notturno per 156 (centocinquantasei)."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T08:40:20+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
+              },
+              "transformation": "Our reading: when the missed clerical day is tied to the night shift, deduct each scheduled hour at monthly pay divided by 156.",
+              "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+            }
+          },
+          {
+            "method": "hours",
+            "divisor": 170,
+            "excluded_roles": [
+              "night_shift"
+            ],
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "grafica-editoria-aieg-quota-grafici20242026-alt",
+                  "title": "grafica-editoria-aieg: grafici20242026-alt.txt",
+                  "kind": "altro",
+                  "url": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
+                  "sha256": "b259619cbe85745389e45b0b02945b5bb7efd6f815e0a332b15b32ade36ea343"
+                },
+                "page": "88",
+                "section": "Part III, Art. 3",
+                "quote": "Per il computo della retribuzione normale oraria si dividerà la retribuzione mensile per 170 (centosettanta), e per l’orario collegato al turno notturno per 156 (centocinquantasei)."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T00:00:00Z",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T08:40:20+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
+              },
+              "transformation": "Our reading: deduct missed clerical hours at 170 when they are not tied to a night shift. Do not select this clause when the role is not stated.",
+              "note": "Local text: parental-hourly/h/grafici20242026-alt.txt. Text SHA-256: e973bd2db50c7d9301a682642d852d565ccf5ba6bc5eb02f75dc7aa5693d97fe."
+            }
+          }
+        ]
+      }
+    }
   }
 }

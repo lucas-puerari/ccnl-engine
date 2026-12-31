@@ -585,6 +585,27 @@
           "The four rates held, 35%, 60%, 70% and 80%, are not in art. 60.",
           "Weekday 30%; at night 30%, and 40% past the 8th hour of the day; on a festività 55% and 65%; on the rest day 80% and 100%."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
+          }
+        ],
+        "findings": [
+          "art. 63: monthly pay divided by 26 for the day."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3230,7 +3251,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
-    "source_hash": "7d7c16245be6c04781ebe8b718a9086cab2a582b2beaefcdda6e0e4b435ccdbb",
+    "source_hash": "9016839095b2a0f1b5a3d98d547f5e71c1bc9ffbba3760157a00d4417c4e38b8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3965,22 +3986,30 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-esercizi-cinematografici-2023-2026",
-            "title": "CCNL Esercizi Cinematografici (ANEC) 2023-2026",
-            "kind": "tabella_retributiva",
-            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf"
+            "document_id": "esercizi-cinematografici-anec-quota-ccnl-2023-2026",
+            "title": "esercizi-cinematografici-anec: ccnl-2023-2026.txt",
+            "kind": "altro",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2025/10/CCNL-Esercizi-cinematografici-2023-2026.pdf",
+            "sha256": "3bf774ddda3db69a37228fb7fb02ae6f451fe89a26ce64de78c771400185c382"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "49",
+          "section": "Art. 63, declaration on the record",
+          "quote": "La retribuzione giornaliera si ottiene dividendo quella mensile per 26."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "General daily amount, monthly pay divided by 26. The alternative 208 divisor concerns hours at short-activity employers.",
+        "note": "Local text: clause--sickness_net_basis-2/ccnl-2023-2026.txt. Text SHA-256: 136cf98a9b962dae8ddb77dd9333f2415644c1811f959a5d939c29f49f5603a8."
       }
     },
     "leave_rules": {

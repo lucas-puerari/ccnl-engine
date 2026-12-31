@@ -575,6 +575,27 @@
           "Art. 35 (p. 34): the 'cassiere della sede centrale e delle sedi periferiche'. The job lists name a cassiere at levels 3 super and 3 (p. 18) and the cassiere/commesso di punto vendita at level 4 (p. 19). The block stays there.",
           "At the levels Q, 1, 2, 4S, 5, 6 a run without the roles has a notice in place of a block. No amount changes."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+            "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+          }
+        ],
+        "findings": [
+          "art. 23 c. 13: the hourly pay is the pay of art. 33 letters a, b and c divided by 169; the function allowance is letter d and stays out. The text states no separate rule for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2840,7 +2861,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.wolterskluwer.it/",
-    "source_hash": "23fbb519e2ecdc7370bfaeffdc98a503fd63d16f4b4235eae67a6f30fe8e5ae4",
+    "source_hash": "074b1edf059a7bbb6dc09ba2a3c1b372c3e8533a34beb6220e549f456c8c89a0",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3463,7 +3484,43 @@
           "verification_status": "unverified",
           "effective_from": "2024-01-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 169,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "consorzi-agrari-assocap-quota-ccnl-consorzi-agrari-2024-2027",
+                "title": "consorzi-agrari-assocap: ccnl-consorzi-agrari-2024-2027.txt",
+                "kind": "altro",
+                "url": "https://www.faicisl.it/attachments/article/2385/CCNL%20CONSORZI%20AGRARI%202024%20-%202027.pdf",
+                "sha256": "592a52c168c4c1724cc49e7d01c1b010723c5673c5ee88ae06cf60a9074b04ea"
+              },
+              "page": "48",
+              "section": "Art. 23(13)",
+              "quote": "primo comma, del presente contratto per 169."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Our reading: deduct the hours missed at monthly pay divided by 169. Art. 23(13) uses the base, contingency and Art. 33(1)(c) items, not the function or cash allowances.",
+            "note": "Local text: parental-hourly/h/ccnl-consorzi-agrari-2024-2027.txt. Text SHA-256: 909440a4bb5a58fc7d51dfaeabb85dc180850ac68bc7160c7e06255fd6147547."
+          },
+          "base_excluded": [
+            "INDENNITA_DI_FUNZIONE",
+            "IND_CASSA"
+          ]
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "25",

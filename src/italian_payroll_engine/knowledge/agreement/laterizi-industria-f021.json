@@ -644,6 +644,27 @@
           "The renewal is inside the signing window of L. 199/2025 art. 1 c. 7: the increment of the minimo is measured, and the 5% substitute tax applies to an eligible worker.",
           "The table of February 2025 precedes this agreement and is part of the minimo before the renewal."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "art. 23: the hour is the month divided by 174 for all contract purposes. Art. 78, for the operai, has its own coefficient and stays apart."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4679,7 +4700,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
-    "source_hash": "af5b65fae0b6226feade979253796171055f54043edcd84553a650606e50724d",
+    "source_hash": "ab38f622a226b430cfedda31c8d98fb9473075b0f86f003f2ec98fb52f816597",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6852,7 +6873,39 @@
           "verification_status": "unverified",
           "effective_from": "2022-04-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 174,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "laterizi-industria-f021-quota-ccnl12.2.2020laterizi-manufatti-industria",
+                "title": "laterizi-industria-f021: CCNL12.2.2020laterizi-manufatti-industria.txt",
+                "kind": "altro",
+                "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+                "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+              },
+              "page": "40",
+              "section": "Art. 23",
+              "quote": "A tutti i fini contrattuali, la quota oraria della retribuzione mensile si ottiene dividendo l’importo per 174."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Our reading outside the specific Art. 78(b) rule for operai: price the missed hours at the ordinary hourly quota. Art. 23 uses 217.5 at 50 hours for discontinuous workers, proportionately reduced below 50. The existing weekly divisor and pay scale handle that schedule.",
+            "note": "Local text: supplements/CCNL12.2.2020laterizi-manufatti-industria.txt. Text SHA-256: 1e33ff6b3d49e5a80f740579f453e26374d834ab5e8031528de5b40c24b55a31."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "20",
