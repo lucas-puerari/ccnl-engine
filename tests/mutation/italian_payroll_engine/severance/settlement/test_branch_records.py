@@ -6,6 +6,7 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 
@@ -18,6 +19,7 @@ from italian_payroll_engine.severance.settlement.services import (
     TfrSettlement,
     _applied_rate,
     _with_tax,
+    settle_terminations,
     tfr_settlement,
 )
 from italian_payroll_engine.termination.inputs import TerminationTFREvent
@@ -131,12 +133,55 @@ def test_missing_tax_does_not_carry_a_rate() -> None:
     assert _applied_rate(settlement) is None
 
 
+@pytest.mark.parametrize("survivor", ["none", "true"])
+def test_settle_terminations_passes_same_run_advances_and_flags_only_unknown_survivors(
+    survivor: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The €300 advance joins this settlement; an unknown survivor adds a notice."""
+    event = TerminationTFREvent(date(2026, 3, 10))
+    advance = TfrAdvancePaid(date(2026, 3, 1), Decimal(300))
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(request=SimpleNamespace(events=(event,)), run_id="run"),
+    )
+    settled = Mock(
+        return_value=TfrSettlement(
+            Decimal(1100),
+            None,
+            tax=Decimal(230),
+            inputs={
+                "eligible_death_survivor": survivor,
+                "average_rate": Decimal("0.23"),
+            },
+        )
+    )
+    monkeypatch.setattr(services, "tfr_settlement", settled)
+    monkeypatch.setattr(services, "_postings", Mock(return_value=((), ())))
+    monkeypatch.setattr(services, "_payout_decision", Mock())
+    monkeypatch.setattr(services, "_tax_decision", Mock())
+
+    result = settle_terminations(
+        ctx, Decimal(400), run_to_pension_fund=False, paid=(advance,)
+    )
+
+    settled.assert_called_once_with(
+        ctx, event, Decimal(400), run_to_pension_fund=False, paid=(advance,)
+    )
+    assert result.rate == Decimal("0.23")
+    assert tuple((i.capability, i.code, i.blocks) for i in result.issues) == (
+        (("termination_tfr", "death_survivor_eligibility_unknown", False),)
+        if survivor == "none"
+        else ()
+    )
+
+
 @pytest.mark.parametrize(
     ("supplement", "months", "payout", "years", "revaluation"),
     [
         (_ZERO, "2", Decimal(1400), Decimal(2) / Decimal(12), _ZERO),
         (Decimal(600), "60", Decimal(2000), Decimal(5), _ZERO),
         (_ZERO, "2", Decimal(1400), Decimal(2) / Decimal(12), None),
+        (_ZERO, "not_computed", Decimal(1400), "not_computed", _ZERO),
     ],
 )
 def test_service_supplement_complete_record(
@@ -144,7 +189,7 @@ def test_service_supplement_complete_record(
     supplement: Decimal,
     months: str,
     payout: Decimal,
-    years: Decimal,
+    years: Decimal | str,
     revaluation: Decimal | None,
 ) -> None:
     """1000 fund + 400 quota + 600 survivor supplement = 2000; five years."""
@@ -170,12 +215,14 @@ def test_service_supplement_complete_record(
     )
     monkeypatch.setattr(services, "_quotas_before", lambda *_: _ZERO)
     monkeypatch.setattr(services, "_revaluation", lambda *_: revaluation)
-    monkeypatch.setattr(services, "_rules_of", lambda *_: rules)
+    monkeypatch.setattr(
+        services, "_rules_of", lambda *_: None if months == "not_computed" else rules
+    )
     monkeypatch.setattr(services, "advances_before", lambda *_: ())
     received: list[tuple[object, ...]] = []
 
     def death(
-        _ctx: RunContext, actual_event: TerminationTFREvent, service: int
+        _ctx: RunContext, actual_event: TerminationTFREvent, service: int | None
     ) -> tuple[Decimal, bool, int]:
         """Capture the requested survivor supplement and its service months.
 
@@ -211,4 +258,4 @@ def test_service_supplement_complete_record(
         },
     )
     assert destinations == [False]
-    assert received == [(event, 2)]
+    assert received == [(event, None if months == "not_computed" else 2)]

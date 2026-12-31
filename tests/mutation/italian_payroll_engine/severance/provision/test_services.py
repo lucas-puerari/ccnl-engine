@@ -11,16 +11,19 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import TYPE_CHECKING
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.employment.fact.inputs import (
     WeeklyHours,
 )
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.events import TfrAdvanceEvent
 from italian_payroll_engine.ledger.models import AccountKind
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
@@ -30,6 +33,7 @@ from italian_payroll_engine.period.services import (
     calculate_period,
 )
 from italian_payroll_engine.run.types import PeriodId
+from italian_payroll_engine.severance.provision.services import tfr_treasury_fund
 from italian_payroll_engine.severance.relief.services import (
     GUARANTEE_FUND_COMPONENT,
     RELIEF_COMPONENT,
@@ -38,6 +42,7 @@ from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
+    from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.period.results import PeriodResult
 
 _DOMESTIC: dict[str, object] = {
@@ -83,6 +88,24 @@ def _tfr(result: PeriodResult) -> CalculationDecision:
 
 def _codes(result: PeriodResult) -> set[str]:
     return {issue.code for issue in result.issues}
+
+
+@pytest.mark.parametrize("monthly_quota", [False, True])
+def test_quota_paid_with_the_month_is_not_routed_to_treasury(
+    *, monthly_quota: bool
+) -> None:
+    """An advance without an amount overrides the normal treasury destination."""
+    event = TfrAdvanceEvent(date(2026, 3, 10), None if monthly_quota else Decimal(100))
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(
+                tfr_treasury_fund=True, roles=None, events=(event,)
+            ),
+            contract=SimpleNamespace(ccnl=load_ccnl("turismo-federalberghi")),
+        ),
+    )
+    assert tfr_treasury_fund(ctx) is not monthly_quota
 
 
 def test_treasury_fund_takes_the_quota_net_of_the_deduction() -> None:

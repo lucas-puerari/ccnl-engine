@@ -135,13 +135,15 @@ def test_nothing_taxable_has_no_rate(taxable: Decimal, months: int) -> None:
         # Half time: 103.283 / 2 = 51.64.
         (FixedTerm(), 20, (20, 40), "51.64"),
         (FixedTerm(), 20, (40, 40), "103.28"),
+        (FixedTerm(), 20, (20, None), "103.28"),
+        (FixedTerm(), 20, (None, 40), "103.28"),
         (Permanent(), 20, None, "0"),
     ],
 )
 def test_the_deduction_of_a_short_fixed_term(
     contract: FixedTerm | Permanent,
     months: int,
-    hours: tuple[int, int] | None,
+    hours: tuple[int | None, int | None] | None,
     deduction: str,
 ) -> None:
     """Art. 19 c. 1-ter TUIR: a fixed term of up to two years, by the month."""

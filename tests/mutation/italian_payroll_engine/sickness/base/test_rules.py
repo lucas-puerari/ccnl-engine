@@ -24,6 +24,7 @@ from italian_payroll_engine.sickness.base.models import DailyBaseKind, RegimeDai
 from italian_payroll_engine.sickness.base.rules import (
     daily_base,
     episode_daily_base,
+    extra_payments,
     indemnified_days,
     weekdays_only,
 )
@@ -88,6 +89,33 @@ def test_an_operaio_hired_in_the_month_takes_the_share_of_a_whole_month() -> Non
     base = InpsSicknessBase(Decimal(900), Decimal(0), paid_days=12, full_month_pay=_PAY)
 
     assert daily_base(base, WorkerCategory.OPERAIO, _THIRTEEN) == Decimal(81)
+
+
+@pytest.mark.parametrize(("stated", "expected"), [(False, 0), (True, 2)])
+def test_extra_payments_require_a_stated_base_and_use_the_month_before(
+    stated: bool, expected: int
+) -> None:
+    """The known February base has 14 payments; March's 13 do not replace them."""
+    day = date(2026, 3, 1)
+    terms = SicknessTerms(
+        monthly_payments=TimeSeries.model_validate({
+            "periods": [
+                {
+                    "valid_from": "2026-02-01",
+                    "valid_until": "2026-03-01",
+                    "value": "14",
+                },
+                {"valid_from": "2026-03-01", "valid_until": None, "value": "13"},
+            ]
+        })
+    )
+    event = SicknessEpisode(
+        "base",
+        day,
+        day,
+        inps_base=InpsSicknessBase(_PAY, Decimal(0)) if stated else None,
+    )
+    assert extra_payments(event, terms) == Decimal(expected)
 
 
 def test_twelve_payments_have_no_share() -> None:

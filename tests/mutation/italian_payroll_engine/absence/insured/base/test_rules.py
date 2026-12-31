@@ -106,7 +106,12 @@ def test_a_base_the_leave_does_not_state_names_its_field() -> None:
     base = _base(WorkerCategory.IMPIEGATO, inps_direct=False)
 
     assert base.rmgg is None
-    assert [i.fact for i in base.issues] == ["maternity_base_pay"]
+    (issue,) = base.issues
+    assert (issue.fact, issue.capability, issue.blocks) == (
+        "maternity_base_pay",
+        "maternity_leave",
+        True,
+    )
 
 
 @pytest.mark.parametrize(
@@ -129,4 +134,5 @@ def test_a_base_the_engine_cannot_compute_explains_the_fallback(
     assert notice.code == f"{capability}_run_pay_fallback"
     assert field in notice.message
     assert notice.status is CalculationStatus.FINAL
-    assert not notice.blocks
+    assert notice.capability == capability
+    assert notice.blocks is False

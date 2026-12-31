@@ -107,9 +107,12 @@ def test_existing_integration_is_credited_before_holiday_top_up() -> None:
     assert result.integration == Decimal("523.23")
 
 
-@pytest.mark.census("studi-professionali-confprofessioni")
-def test_studi_paternity_holiday_offsets_the_full_inps_share() -> None:
-    """1 May: 3000/26 = 115.38, minus INPS 3000/30 = 100: 15.38."""
+def _paternity_holiday_pay(daily: int, *, on_holiday: bool = True) -> InsuredPay:
+    """Price the first May holiday and the following Monday.
+
+    Returns:
+        The pay of both leave days, or Monday alone when the holiday is not taken.
+    """
     rules = load_ccnl("studi-professionali-confprofessioni").work_rules
     assert rules is not None
     assert rules.insured_absence is not None
@@ -123,39 +126,36 @@ def test_studi_paternity_holiday_offsets_the_full_inps_share() -> None:
     )
     may_day = date(2026, 5, 1)
     monday = date(2026, 5, 4)
-    result = paternity_pay(
-        (may_day, monday),
+    return paternity_pay(
+        (may_day, monday) if on_holiday else (monday,),
         pay,
         load_insured_absence_rates().paternity,
-        Decimal(100),
+        Decimal(daily),
         maternity.paternity_holiday,
         load_national_holidays().between(may_day, monday),
     )
+
+
+@pytest.mark.census("studi-professionali-confprofessioni")
+def test_studi_paternity_holiday_offsets_the_full_inps_share() -> None:
+    """1 May: €115.38 minus €100 gives €15.38."""
+    result = _paternity_holiday_pay(100)
     assert result.indemnity == Decimal(200)
     assert result.integration == Decimal("15.38")
 
 
+def test_paternity_holiday_top_up_floors_at_zero() -> None:
+    """€120 INPS on a €115.38 holiday leaves no top-up."""
+    result = _paternity_holiday_pay(120)
+    assert result.indemnity == Decimal(240)
+    assert result.integration == Decimal(0)
+
+
 def test_no_paternity_top_up_outside_the_leave_days() -> None:
     """1 May not taken as leave: 100 INPS on 4 May, no holiday increment."""
-    rules = load_ccnl("studi-professionali-confprofessioni").work_rules
-    assert rules is not None
-    assert rules.insured_absence is not None
-    maternity = rules.insured_absence.maternity
-    assert maternity is not None
-    pay = MonthPay(
-        MonthlyPayChain(Decimal(3000), Decimal(0), ()),
-        DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
-        0,
-        Decimal(0),
-    )
-    result = paternity_pay(
-        (date(2026, 5, 4),),
-        pay,
-        load_insured_absence_rates().paternity,
-        Decimal(100),
-        maternity.paternity_holiday,
-        load_national_holidays().between(date(2026, 5, 1), date(2026, 5, 4)),
-    )
+    result = _paternity_holiday_pay(100, on_holiday=False)
+    assert result.indemnity == Decimal(100)
+    assert isinstance(result.integration, Decimal)
     assert result.integration == Decimal(0)
 
 
