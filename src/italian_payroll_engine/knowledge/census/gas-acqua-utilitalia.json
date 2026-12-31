@@ -1631,6 +1631,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance[unstated]"
       ],
       "remediation": "Used for insured absence. Art. 35(5) is a daily pay definition; no authority to post a general unpaid day was established."
+    },
+    {
+      "id": "workplace_injury_clinical_retention",
+      "institute": "workplace_injury",
+      "variant": "clinical_retention",
+      "source": {
+        "document_id": "ccnl-gas-acqua-2025",
+        "section": "Art. 32(11)"
+      },
+      "discriminant": "clinical_retention",
+      "rule": "",
+      "calculation": "",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Independent employment protection does not change a payslip or a run issue. Ordinary recognized inability is already paid over the event dates; pay exceptions remain separate."
     }
   ]
 }

@@ -1174,6 +1174,17 @@
       "requirement_ids": [
         "workplace_injury_contractual_week_quota"
       ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "clinical_retention",
+      "clause": "Art. 32(11)",
+      "text": 0,
+      "page": 114,
+      "quote": "sino alla guarigione clinica",
+      "requirement_ids": [
+        "workplace_injury_clinical_retention"
+      ]
     }
   ],
   "exclusions": [
