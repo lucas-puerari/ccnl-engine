@@ -65,6 +65,30 @@ def net_daily(
     return daily * (1 - pay.employee_rate)
 
 
+def insurer_basis(
+    pay: MonthPay,
+    hourly_divisor: Decimal,
+    weekly_hours: Decimal,
+    rates: InjuryRates,
+    rules: InjuryRules | None,
+    stated_ratei: Decimal | None,
+    event: WorkInjuryEvent | None,
+) -> tuple[Decimal, bool]:
+    """Find the insurer's daily comparator, including applicable ratei.
+
+    Returns:
+        The daily insurer basis and whether the top-up uses contribution-net pay.
+    """
+    basis = (
+        pay.monthly / Decimal(rules.insurer_daily_divisor)
+        if rules is not None and rules.insurer_daily_divisor is not None
+        else monthly_daily(pay, hourly_divisor, weekly_hours, rates)
+    )
+    daily = counted_daily(rules, basis, pay.extra_months, stated_ratei)
+    net_basis = rules is not None and rules.insurer_net_basis
+    return net_daily(daily, pay, net_basis=net_basis, event=event), net_basis
+
+
 def injury_pay(
     first: date,
     last: date,
@@ -122,14 +146,9 @@ def injury_pay(
             adjustment=adjustment if last < indemnified_from else _ZERO,
         )
     )
-    basis = (
-        pay.monthly / Decimal(rules.insurer_daily_divisor)
-        if rules is not None and rules.insurer_daily_divisor is not None
-        else monthly_daily(pay, hourly_divisor, weekly_hours, rates)
+    daily, net_basis = insurer_basis(
+        pay, hourly_divisor, weekly_hours, rates, rules, stated_ratei, event
     )
-    daily = counted_daily(rules, basis, pay.extra_months, stated_ratei)
-    net_basis = rules is not None and rules.insurer_net_basis
-    daily = net_daily(daily, pay, net_basis=net_basis, event=event)
     days = _days(indemnified_from, insured_last(injury_on, last, rules))
     insured = rules is None or rules.inail_indemnity
     shares = {

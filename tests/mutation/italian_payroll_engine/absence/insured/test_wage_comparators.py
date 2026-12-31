@@ -5,11 +5,10 @@ from __future__ import annotations
 from datetime import date, timedelta
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.insured.injury.integration.rules import (
     daily_reference_top_up,
 )
@@ -17,17 +16,29 @@ from italian_payroll_engine.absence.insured.injury.models import (
     InjuryIntegrationBand,
     InjuryRules,
 )
-from italian_payroll_engine.absence.insured.injury.services import net_daily
+from italian_payroll_engine.absence.insured.injury.services import (
+    insurer_basis,
+    net_daily,
+)
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.reference.rules import (
     insurer_basis_issues,
     on_february_wage,
 )
-from italian_payroll_engine.absence.insured.rules import MonthPay
-from italian_payroll_engine.absence.insured.services import InsuredTerms
 from italian_payroll_engine.absence.insured.term.models import FixedTermInjury
 from italian_payroll_engine.absence.insured.term.policies import with_certified_streak
+from italian_payroll_engine.provenance.source.rule.models import (
+    ProvenanceStatus,
+    RuleProvenance,
+)
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
+    from italian_payroll_engine.absence.insured.rules import MonthPay
+    from italian_payroll_engine.absence.insured.services import InsuredTerms
 
 _ON = date(2026, 3, 5)
+_SOURCE = RuleProvenance(status=ProvenanceStatus.MISSING)
 _BANDS = (
     InjuryIntegrationBand(day_from=3, rate=Decimal("0.80")),
     InjuryIntegrationBand(day_from=5, rate=Decimal(0)),
@@ -36,6 +47,7 @@ _PAY = cast(
     "MonthPay",
     SimpleNamespace(
         employee_rate=Decimal("0.10"),
+        extra_months=2,
         monthly=Decimal(2600),
         quota=SimpleNamespace(divisor=Decimal(26)),
     ),
@@ -92,7 +104,7 @@ def test_notice_for_missing_certified_net(
     rules = (
         None
         if clause is None
-        else InjuryRules.model_construct(insurer_net_basis=clause)
+        else InjuryRules(insurer_net_basis=clause, provenance=_SOURCE)
     )
     assert (
         bool(
@@ -104,9 +116,32 @@ def test_notice_for_missing_certified_net(
     )
 
 
+def test_insurer_divisor_and_ratei() -> None:
+    """EUR 2600 / 26 times 14/12, less 10%, is EUR 105 net."""
+    rates = load_insured_absence_rates().injury
+    clause = InjuryRules(
+        insurer_daily_divisor=26, insurer_net_basis=True, provenance=_SOURCE
+    )
+    assert insurer_basis(
+        _PAY, Decimal(160), Decimal(40), rates, clause, None, None
+    ) == (Decimal(105), True)
+    retained, net = insurer_basis(
+        _PAY, Decimal(260), Decimal(60), rates, None, None, None
+    )
+    assert not net
+    assert retained == Decimal(100) + Decimal(200) / 12
+
+
+def test_missing_monthly_quota_preserves_the_rule() -> None:
+    """An absent pay quota cannot be replaced by a reference comparator."""
+    rules = InjuryRules(conventional_wage=True, provenance=_SOURCE)
+    terms = cast("InsuredTerms", SimpleNamespace(pay=None))
+    assert on_february_wage(rules, terms, _event(), 2026) == (rules, ())
+
+
 def test_calendar_reference_comparator() -> None:
     """Compare each insured date separately, never carrying a surplus forward."""
-    rules = InjuryRules.model_construct(integration_bands=_BANDS)
+    rules = InjuryRules(integration_bands=_BANDS, provenance=_SOURCE)
     days = [_ON + timedelta(days=n) for n in range(2, 6)]
     pay, topped = daily_reference_top_up(
         rules,
@@ -136,8 +171,8 @@ def test_conventional_amount_is_not_replaced_by_current_wage(
             pay=_PAY, employer=SimpleNamespace(extra_legem_fund_member=member)
         ),
     )
-    rules = InjuryRules.model_construct(
-        conventional_wage=True, integration_bands=_BANDS
+    rules = InjuryRules(
+        conventional_wage=True, integration_bands=_BANDS, provenance=_SOURCE
     )
     held, issues = on_february_wage(
         rules,
@@ -173,7 +208,8 @@ def test_certified_streak(
     terms = cast(
         "InsuredTerms", SimpleNamespace(permanent=not fixed, apprentice=apprentice)
     )
-    rules = InjuryRules.model_construct(
+    rules = InjuryRules(
+        provenance=_SOURCE,
         integration_bands=_BANDS,
         fixed_term=FixedTermInjury(
             from_day=31, annual_max_days=45, continuous_work_days=minimum
