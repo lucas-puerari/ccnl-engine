@@ -121,7 +121,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_confirmed_apprentice_cap"
-      ]
+      ],
+      "remediation": "The rule carries no reading status: another model still has to read Apprendistato, norma generale."
     },
     {
       "id": "apprentice_higher_education_levels_training_2016",
@@ -1158,7 +1159,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_home_work_tariff_shares"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 70."
     },
     {
       "id": "home_work_piecework_tariff",
@@ -1189,7 +1191,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_home_work_tariff_shares"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 70."
     },
     {
       "id": "late_payment_interest_2_points",
@@ -2055,7 +2058,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_piecework_floor"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 69."
     },
     {
       "id": "piecework_settlement_and_conversion",
@@ -3969,7 +3973,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_injury_top_up_ceases_after_twelve_months"
-      ]
+      ],
+      "remediation": "Compare with Art. 75 at the next renewal."
     },
     {
       "id": "workplace_injury_advance_inail_2026",

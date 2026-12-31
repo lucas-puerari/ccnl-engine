@@ -31,7 +31,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_confirmed_apprentice_net_cap"
-      ]
+      ],
+      "remediation": "The rule carries no reading status: another model still has to read Art. 58."
     },
     {
       "id": "sickness_certified_disability",
@@ -47,7 +48,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
     },
     {
       "id": "sickness_duration_split",
@@ -63,7 +65,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_waiting_days_at_six_and_seven_days"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
     },
     {
       "id": "sickness_pay_limit",
@@ -79,7 +82,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
     },
     {
       "id": "sickness_retention",
@@ -95,7 +99,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_panificazione_artigianato_gaps_text.py::test_pay_stops_before_retention"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
     },
     {
       "id": "sickness_serious_illness_unpaid_leave",
@@ -141,7 +146,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_injury_top_up_text.py::test_panificazione_artigianato"
-      ]
+      ],
+      "remediation": "Compare with Art. 46 at the next renewal."
     }
   ]
 }

@@ -571,7 +571,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_assipan_gaps_text.py::test_ordinary_and_protected_sickness_limits"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 46."
     },
     {
       "id": "sickness_disability_oncology_60_extra",

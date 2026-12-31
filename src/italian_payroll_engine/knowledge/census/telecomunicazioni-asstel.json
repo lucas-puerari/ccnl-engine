@@ -496,7 +496,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_asstel_quota_text.py::test_hourly_deduction"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 40."
     },
     {
       "id": "base_salary_novice_customer_care",

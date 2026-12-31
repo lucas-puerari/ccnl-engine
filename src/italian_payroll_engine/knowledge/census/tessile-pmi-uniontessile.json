@@ -787,7 +787,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_home_work_shares"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Protocollo 1 par. 6(d)."
     },
     {
       "id": "flexible_hours_premium_17_20_percent",
@@ -1223,7 +1224,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_home_work_shares"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Protocollo 1 par. 6(a)."
     },
     {
       "id": "paid_leave_student_exam_days",
@@ -2170,7 +2172,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_home_work_shares"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Protocollo 1 par. 6(b)."
     },
     {
       "id": "sickness_impiegati_four_months",
@@ -2674,7 +2677,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_home_work_shares"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Protocollo 1 par. 6(c)."
     },
     {
       "id": "termination_tfr_intermedi_legacy",
@@ -2900,7 +2904,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_uniontessile_gaps_text.py::test_confirmed_injury_waiting_and_net_topup"
-      ]
+      ],
+      "remediation": "The rule is marked derived: another model still has to read Art. 63."
     },
     {
       "id": "workplace_injury_recognition_and_clinical_retention",

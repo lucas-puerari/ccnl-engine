@@ -7902,7 +7902,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_injury_insurer_share_is_advanced"
-      ]
+      ],
+      "remediation": "Compare with Art. 44 comma 4 at the next renewal."
     },
     {
       "id": "workplace_injury_fixed_term",
@@ -7918,7 +7919,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_fixed_term_injury_stops_at_expiry"
-      ]
+      ],
+      "remediation": "Compare with Art. 11 at the next renewal."
     },
     {
       "id": "workplace_injury_fixed_term_until_expiry",
@@ -7934,7 +7936,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_fixed_term_injury_stops_at_expiry"
-      ]
+      ],
+      "remediation": "Compare with Art. 11 comma 16 at the next renewal."
     },
     {
       "id": "workplace_injury_full_net_global_and_three_days",
@@ -7950,7 +7953,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_injury_insurer_share_is_advanced"
-      ]
+      ],
+      "remediation": "Compare with Art. 44 comma 3 at the next renewal."
     },
     {
       "id": "workplace_injury_full_net_salary",
@@ -7966,7 +7970,8 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_igiene_pay_text.py::test_injury_insurer_share_is_advanced"
-      ]
+      ],
+      "remediation": "Compare with Art. 44 at the next renewal."
     }
   ]
 }
