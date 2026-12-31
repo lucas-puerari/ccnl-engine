@@ -16,21 +16,62 @@ from italian_payroll_engine.events import (
     AbsenceEvent,
     OvertimeEvent,
     OvertimeKind,
+    SicknessEpisode,
     StudyPermitEvent,
     StudyPermitKind,
 )
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
 
+    from italian_payroll_engine import PeriodInput
     from italian_payroll_engine.events import WorkEvent
 
 __all__ = [
     "absence_cases",
     "child_sickness_cases",
+    "coop_sickness_cases",
     "exam_day_cases",
     "monthly_supplementary_cases",
 ]
+
+
+def coop_sickness_cases[C](
+    pair: Callable[[PeriodInput, PeriodInput, str], C],
+    request: Callable[[bool | None], PeriodInput],
+) -> Mapping[str, tuple[C, ...]]:
+    """Contrast stated and omitted facts for cooperative sickness.
+
+    Returns:
+        The regional fund and certified continuous-work cases.
+    """
+    base = request(False)
+    (episode,) = base.facts.events
+    assert isinstance(episode, SicknessEpisode)
+    default = replace(
+        base,
+        employment=replace(
+            base.employment,
+            contract_type=FixedTerm(planned_months=12),
+            employment_period=EmploymentPeriod(date(2026, 1, 1)),
+            roles=frozenset({"florovivaista"}),
+        ),
+    )
+    stated = replace(
+        default,
+        facts=replace(
+            default.facts, events=(replace(episode, continuous_work_days_before=30),)
+        ),
+    )
+    return {
+        "EmployerProfile.extra_legem_fund_member": (
+            pair(base, request(None), "extra_legem_fund_member"),
+        ),
+        "SicknessEpisode.continuous_work_days_before": (
+            pair(stated, default, "continuous_work_days_before"),
+        ),
+    }
 
 
 def _day_off(no_pay_due: bool | None) -> AbsenceEvent:
