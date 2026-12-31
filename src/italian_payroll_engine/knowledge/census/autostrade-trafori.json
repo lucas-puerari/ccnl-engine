@@ -890,11 +890,14 @@
         "section": "Art. 21 c. 15"
       },
       "discriminant": "fixed_term",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 21 c. 15, p. 19: add separate 7 + 7 paid-day tiers per contract month, rounding up only fractions over 15 days."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autostrade-trafori.json#work_rules.sickness_rules.changes.0.rules.cumulation.fixed_term_rounded_pay",
+      "calculation": "sickness",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_autostrade_signed_bands_text.py::test_fixed_term_pay_banks[15-day-remainder]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_autostrade_signed_bands_text.py::test_fixed_term_pay_banks[16-day-remainder]"
+      ],
+      "remediation": "Art. 21 c. 15, p. 19: 7 days full plus 7 reduced per rounded contract month. Only a remainder above 15 days rounds up. Retain the ordinary sickness count and job protection. Qualifying serious illnesses keep full pay within the same paid bank, a declared reading."
     },
     {
       "id": "sickness_hospital_daily_allowance",

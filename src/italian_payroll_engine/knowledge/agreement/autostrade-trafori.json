@@ -5686,7 +5686,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "source_hash": "d0341f71fa11f819c5f661138522f5a71f8fbd5e391fa0b9091923499dad1b92",
+    "source_hash": "c895ef85a46842af78d0f2bd7cb07687ba561423025d4ca958af43f6567d6973",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6333,6 +6333,31 @@
             "cumulation": {
               "window_years": 2,
               "reduced_integration_rate": "0.75",
+              "fixed_term_rounded_pay": {
+                "full_days_per_month": 7,
+                "reduced_days_per_month": 7,
+                "round_above_days": 15,
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+                      "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+                      "kind": "associazione",
+                      "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf"
+                    },
+                    "page": "19",
+                    "section": "Art. 21 c. 15",
+                    "quote": "a 7 giorni a retribuzione intera ed a 7 giorni a retribuzione al 75%. Le frazioni di mese superiori a 15 giorni si considerano come mese intero."
+                  },
+                  "extraction": {
+                    "method": "manual",
+                    "extraction_timestamp": "2026-12-31T10:34:25Z",
+                    "verification_status": "unverified"
+                  },
+                  "transformation": "u3/ocr2026/p19.txt: count complete contract months from the start to the agreed expiry inclusive, then round up only for a remainder exceeding fifteen days. Seven full days and seven days at the existing reduced rate per month on the ordinary sickness counter; retain existing job protection and use the full rate throughout the bank for qualifying serious illness, the worker-favourable reading of the overlap with c. 9. Use stated planned months if dated duration is not available; if neither is given retain the ordinary bands provisionally."
+                }
+              },
               "bands": [
                 {
                   "seniority_months_from": 0,
@@ -6370,7 +6395,7 @@
                 "verification_status": "unverified",
                 "effective_from": "2026-06-26"
               },
-              "transformation": "Read in u3/ocr2026/p17.txt through p20.txt. The ordinary gross target starts without a waiting deduction after probation and is reduced by the competent insurer. For reported qualifying conditions under DM 278/2000 the full rate covers the entire 365 or 426 day entitlement: compared with the ordinary reduced tier, EUR 25 more per EUR 100 gross day before offsets. With completed months the month-120 bucket takes the more favourable tier: EUR 25 more on ordinary days 184 to 213 per EUR 100 gross day. The current 547-day counter is rolling per paid day, not anchored to onset of each episode. Separate fixed-term accrual of 7 full and 7 reduced days per rounded month, programmed part-time days, and requested 122 or 182 unpaid days are not represented."
+              "transformation": "Read in u3/ocr2026/p17.txt through p20.txt. The ordinary gross target starts without a waiting deduction after probation and is reduced by the competent insurer. For reported qualifying conditions under DM 278/2000 the full rate covers the entire 365 or 426 day entitlement: compared with the ordinary reduced tier, EUR 25 more per EUR 100 gross day before offsets. With completed months the month-120 bucket takes the more favourable tier: EUR 25 more on ordinary days 184 to 213 per EUR 100 gross day. The current 547-day counter is rolling per paid day, not anchored to onset of each episode. Fixed-term pay is configured separately under Art. 21 c. 15. Programmed part-time days and requested 122 or 182 unpaid days are not represented."
             },
             "hospital_daily_allowance": {
               "amount": "2.58",

@@ -13,6 +13,7 @@ from italian_payroll_engine.decision.models import (
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.results import CumulationReport
     from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+    from italian_payroll_engine.sickness.integration.contract.rounded.models import RoundedTermPay
     from italian_payroll_engine.sickness.models import SicknessEpisode
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
@@ -53,6 +54,9 @@ def fixed_term_issues(
                 cause=IssueCause.RULE,
             ),
         )
+    rounded = cumulation.fixed_term_rounded_pay
+    if rounded is not None and terms.rules is not None:
+        return _contract_facts_issue(terms.rules.worker, rounded=rounded)
     paid = cumulation.fixed_term_paid_period
     if paid is not None and paid.scale_by_contract and terms.rules is not None:
         return _contract_facts_issue(terms.rules.worker)
@@ -82,13 +86,18 @@ def fixed_term_issues(
     )
 
 
-def _contract_facts_issue(worker: SicknessWorker) -> tuple[CalculationIssue, ...]:
+def _contract_facts_issue(
+    worker: SicknessWorker, *, rounded: RoundedTermPay | None = None
+) -> tuple[CalculationIssue, ...]:
     """Flag an unknown fixed-term pay scale or expiry.
 
     Returns:
         The missing-fact issue when either part of the treatment is unknown.
     """
-    if worker.contract_days() is not None and worker.protection_ends_on() is not None:
+    if rounded is not None:
+        if rounded.months(worker) is not None:
+            return ()
+    elif worker.contract_days() is not None and worker.protection_ends_on() is not None:
         return ()
     return (
         CalculationIssue(

@@ -97,11 +97,7 @@ class CumulativeTreatment:
     worker: SicknessWorker = field(default_factory=SicknessWorker)
 
     def band_on(self, day: date) -> SicknessSeniorityBand:
-        """Return the band of the seniority on ``day``, the first if unknown.
-
-        Returns:
-            The seniority band.
-        """
+        """Return the band of the seniority on ``day``, the first if unknown."""
         seniority = self.worker.seniority
         months = 0 if seniority is None else seniority.months_at(day)
         return term.band_of(self.cumulation, self.worker, months)
@@ -109,7 +105,13 @@ class CumulativeTreatment:
     @cached_property
     def band(self) -> SicknessSeniorityBand:
         """Seniority band on the first day of the episode."""
-        return term.calendar_band(self, self.band_on(self.episode.started_on))
+        band = term.calendar_band(self, self.band_on(self.episode.started_on))
+        rounded = self.cumulation.fixed_term_rounded_pay
+        if self.worker.fixed_term and rounded is not None:
+            months = rounded.months(self.worker)
+            if months is not None:
+                return rounded.band(band, months)
+        return band
 
     @cached_property
     def chain(self) -> tuple[int, date]:
