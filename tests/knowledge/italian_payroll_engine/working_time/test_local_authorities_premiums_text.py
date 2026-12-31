@@ -112,8 +112,16 @@ def test_rotating_night_shift() -> None:
         (HolidayWorkKind.NIGHT_HOLIDAY_SHIFT, date(2026, 4, 5), None, "51.79"),
         (HolidayWorkKind.REST_DAY, date(2026, 3, 15), None, "51.79"),
         (HolidayWorkKind.HOLIDAY, _EASTER_MONDAY, "midweek_holiday_shift", "103.57"),
+        (HolidayWorkKind.HOLIDAY, date(2026, 1, 6), "midweek_holiday_shift", "103.57"),
     ],
-    ids=["ordinary", "ordinary-night", "rotating-night", "rest-day", "midweek-shift"],
+    ids=[
+        "ordinary",
+        "ordinary-night",
+        "rotating-night",
+        "rest-day",
+        "midweek-shift",
+        "midweek-shift-predecessor",
+    ],
 )
 def test_holiday_and_rest_day_premiums(
     kind: HolidayWorkKind, day: date, service: str | None, amount: str

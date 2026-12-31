@@ -2029,11 +2029,12 @@
         "section": "Art. 25(5)(d)"
       },
       "discriminant": "midweek_shift",
-      "rule": "2022-2024 Art. 25(5)(d), (5-bis), (6), PDF p. 36: a holiday event marked with service midweek_holiday_shift pays the 100% premium for hours actually worked.",
+      "rule": "2022-2024 Art. 25(5)(d), (5-bis), (6), PDF p. 36, and 2019-2021 Art. 30(5)(d), PDF p. 42: service midweek_holiday_shift pays the 100% premium for hours actually worked.",
       "calculation": "holiday_work",
       "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[midweek-shift]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[midweek-shift]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_local_authorities_premiums_text.py::test_holiday_and_rest_day_premiums[midweek-shift-predecessor]"
       ],
       "remediation": "Declare the midweek holiday shift separately from an ordinary holiday and report any local election under Art. 7(4)(ac)."
     },

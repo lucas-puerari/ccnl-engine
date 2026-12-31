@@ -1362,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "73c06abc26a83b8031aff090df67155e3472088724862f39f1bb3e5427a0a146",
+    "source_hash": "57e4b1ff89a3bcf68a4c08914b0815c9dda29302c014d9cf9222f1821f0ff6df",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -1594,7 +1594,7 @@
           "rate": {
             "periods": [
               {
-                "valid_from": "2026-02-24",
+                "valid_from": "2022-11-17",
                 "valid_until": null,
                 "value": "1"
               }
@@ -1622,7 +1622,7 @@
               "verification_status": "unverified",
               "effective_from": "2026-02-24"
             },
-            "note": "State an actual public holiday shift via HolidayWorkEvent service midweek_holiday_shift. It earns one premium, not an ordinary holiday premium on top. If a midnight segment meets both c. 5(c) and c. 5(d), use 100% on the midweek holiday hours, EUR 51.78 more after rounding than 50% for eight Istruttore hours. Art. 7 c. 4(ac) may supply a local alternative."
+            "note": "The same rate applied from 17 November 2022 under 2019-2021 Art. 30 c. 5(d), PDF p. 42: 'turno festivo infrasettimanale: maggiorazione oraria del 100%'. Art. 25 c. 10 (PDF p. 37) replaces that article without changing the rate. State an actual public holiday shift via HolidayWorkEvent service midweek_holiday_shift. It earns one premium, not an ordinary holiday premium on top. If a midnight segment meets both c. 5(c) and c. 5(d), use 100% on the midweek holiday hours, EUR 51.78 more after rounding than 50% for eight Istruttore hours. Art. 7 c. 4(ac) may supply a local alternative."
           }
         },
         {
