@@ -2883,26 +2883,26 @@
         "section": "art. 44"
       },
       "discriminant": "ordinary_serious_and_hospital",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "Art. 44 (2026 agreement, PDF pp. 7-8): full pay within the shared sickness and injury period, including qualifying hospital exclusions; sickness cumulation does not currently enforce it on an injury.",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Check the quoted amounts, eligibility and effective dates against the bundle and collect an exact CCNL-specific pytest node for this clause."
+      "remediation": "Extend injury shared_comporto to chain cumulation, preserving Art. 46's 120-day reset, 1,200-day lookback and paid hospital exclusions. Carry hospital and therapy facts for injuries and apply the result to waiting and insurer-offset pay."
     },
     {
       "id": "workplace_injury_paid_comporto_and_commissions",
       "institute": "workplace_injury",
       "variant": "paid_comporto_and_commissions",
       "source": {
-        "document_id": "ania-2017-coordinato",
-        "section": "art. 44"
+        "document_id": "ania-2026-intesa",
+        "section": "art. 44 and note 2"
       },
       "discriminant": "paid_comporto_and_commissions",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.sickness_rules.cumulation",
+      "rule": "Art. 44 (2026 agreement, PDF pp. 7-8): full pay including the relevant commission average, offset by INAIL or other public indemnity, not an advance clause.",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Bundled comporto days are read, but the quoted commissions and offset basis are not; implement these subclauses and collect an exact CCNL-specific pytest node."
+      "remediation": "Extend the ordinary gross injury target with an absence commission base: previous-year prorated commissions /360 for qualifying production absences over two days; /280 and separate payment timing for contact-center sales, with work schedule and first-year adjustments."
     }
   ]
 }

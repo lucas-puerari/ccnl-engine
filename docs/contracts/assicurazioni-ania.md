@@ -202,7 +202,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
 ??? note "Malattia e infortunio: 14 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro (2 clausole) | art. 44 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | art. 44 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | art. 44 e nota 2 | calcolata, lettura da confermare |
     | Malattia | Art. 44 | calcolata, lettura da confermare |
     | Malattia | Art. 44 | non ancora calcolata |
     | Malattia | Art. 45 | non ancora calcolata |
