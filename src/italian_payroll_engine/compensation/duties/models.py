@@ -67,6 +67,8 @@ class HigherDutiesPay(BaseModel):
         replacement_wait_days: Unpaid calendar days at the start of a protected
             replacement, for the premium only.
         excluded_roles: Roles that a special section of the agreement covers instead.
+        exclude_seniority: Keep earned seniority outside the comparison.
+        monthly_premium_by_level: Fixed premiums whose difference adds to the pay gap.
         passage_terms: Exact thresholds by destination, with a default term.
         provenance: Source of the clause.
     """
@@ -80,5 +82,14 @@ class HigherDutiesPay(BaseModel):
     minimum_allowances: frozenset[str] = frozenset()
     replacement_wait_days: int = Field(default=0, ge=0)
     excluded_roles: frozenset[str] = frozenset()
+    exclude_seniority: bool = False
+    monthly_premium_by_level: dict[str, Decimal] = Field(default_factory=dict)
     passage_terms: dict[str, PassageTerm] = Field(default_factory=dict)
     provenance: RuleProvenance
+
+    def premium_difference(self, own: str, destination: str) -> Decimal:
+        """Return the positive fixed premium gap between two stated rates."""
+        rates = self.monthly_premium_by_level
+        if own not in rates or destination not in rates:
+            return Decimal(0)
+        return max(Decimal(0), rates[destination] - rates[own])

@@ -298,6 +298,7 @@ class CCNLWorkRules(BaseModel):
     deferred_supplementary_work: RuleProvenance | None = None
     shift_premiums_on_leave: RuleProvenance | None = None
     higher_duties: HigherDutiesPay | None = None
+    higher_duties_by_role: dict[str, HigherDutiesPay] = Field(default_factory=dict)
     replacement_retention: ReplacementRetention | None = None
     shift_averages: tuple[ShiftAverage, ...] = ()
 

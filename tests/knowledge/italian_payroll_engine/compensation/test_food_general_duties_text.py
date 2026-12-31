@@ -61,3 +61,21 @@ def test_general_food_passage_after_one_and_a_half_months() -> None:
     )
     (issue,) = [i for i in result.issues if i.code == "higher_duties_passage_reached"]
     assert "2026-02-15" in issue.message
+
+
+@pytest.mark.parametrize(
+    ("role", "start", "amount"),
+    [("sugar_industry", 1, "60.20"), ("oil_industry", 1, "18.17"),
+     ("oil_industry", 12, "0.00")],
+    ids=["sugar-from-day-one", "oil-from-day-21", "oil-wait"],
+)
+def test_section_replacement_pay(role: str, start: int, amount: str) -> None:
+    """The sugar fixed production gap is EUR 33.90 minus EUR 30.81."""
+    result = commercio_run(
+        ccnl_id="alimentari-federalimentare", level_code="6",
+        roles=frozenset({role}), category=WorkerCategory.OPERAIO,
+        employment_period=EmploymentPeriod(date(2026, 1, 1)),
+        higher_duties=(HigherDuties("5", date(2026, 3, start), None, True),),
+    )
+    assert sum(i.amount for i in result.pay_items if "HIGHER_DUTIES" in i.item_id) == Decimal(amount)
+    assert not any(i.code == "higher_duties_passage_reached" for i in result.issues)
