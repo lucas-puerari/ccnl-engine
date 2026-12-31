@@ -30,6 +30,7 @@ if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.calendar.holiday.models import NationalHolidays
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
     from italian_payroll_engine.termination.notice.band.models import NoticeBand
 
 __all__ = ["band_months", "period_months", "period_of"]
@@ -49,6 +50,8 @@ def period_of(
     week_days: int | None,
     holidays: NationalHolidays | None,
     absences: tuple[tuple[date, date], ...] = (),
+    *,
+    work_pattern: WorkPattern | None = None,
 ) -> NoticePeriod:
     """Return the notice of ``band`` on an act received on ``received_on``.
 
@@ -61,7 +64,10 @@ def period_of(
         ``absences`` that suspend it (:func:`.absences.suspended`).
     """
     if not band.working_days:
-        return suspended(notice_period(band, received_on, starts), absences)
+        return suspended(
+            notice_period(band, received_on, starts, work_pattern=work_pattern),
+            absences,
+        )
     first = first_day(starts, received_on)
     weekdays = 5 if week_days == 5 and not band.saturday_counts else 6
     target = Decimal(band.days)

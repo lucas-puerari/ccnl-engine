@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
-from typing import Self
+from typing import Annotated, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -154,6 +154,10 @@ class NoticeRules(BaseModel):
         intermittent: The notice of a dismissed intermittent worker.
         service_from_hire: Whether the bands count the service of this
             employment alone (:func:`.own_service`).
+        prior_operaio_shares: Fraction of former operaio service credited by
+            current role or category code. The first matching role in data
+            order takes precedence over the category. Requires
+            ``SeniorityFact.operaio_months`` (zero for none).
         hourly_elements: Whether the pay of the indemnity counts the elements
             paid by the hour (Edilizia ANCE art. 24 n. 5: "ogni altro compenso
             di carattere continuativo").
@@ -201,11 +205,21 @@ class NoticeRules(BaseModel):
     intermittent: IntermittentNotice | None = None
     service_from_hire: bool = False
     prior_operaio_share: Decimal | None = Field(default=None, gt=0, le=1)
+    prior_operaio_shares: dict[str, Annotated[Decimal, Field(gt=0, le=1)]] = Field(
+        default_factory=dict
+    )
     hourly_elements: bool = False
     ownership_change: OwnershipChange | None = None
     just_cause_resignation: JustCauseResignation | None = None
     ownership_doubling: OwnershipDoubling | None = None
     provenance: RuleProvenance
+
+    @model_validator(mode="after")
+    def _band_only_start(self) -> Self:
+        if self.starts is NoticeStart.NEXT_WORKING_WEEK:
+            msg = "set the next working week start on the scheduled-hour band"
+            raise ValueError(msg)
+        return self
 
     @model_validator(mode="after")
     def _ordered(self) -> Self:

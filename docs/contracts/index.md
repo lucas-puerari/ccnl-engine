@@ -41,7 +41,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | 210.296 | marzo&nbsp;2024 | 40 su 331 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
-| [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | 192.966 | agosto&nbsp;2026 | 14 su 166 | 📝&nbsp;Bozza |
+| [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | 192.966 | agosto&nbsp;2026 | 16 su 168 | 📝&nbsp;Bozza |
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | 157.917 | novembre&nbsp;2024 | 232 su 232 | 🤖&nbsp;AI |
@@ -67,7 +67,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | 72.740 | marzo&nbsp;2024 | 4 su 77 | 📝&nbsp;Bozza |
 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | 71.518 | maggio&nbsp;2025 | 13 su 152 | 📝&nbsp;Bozza |
 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | 69.707 | aprile&nbsp;2025 | 126 su 126 | 🤖&nbsp;AI |
-| [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | 65.528 | dicembre&nbsp;2023 | 18 su 164 | 📝&nbsp;Bozza |
+| [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | 65.528 | dicembre&nbsp;2023 | 22 su 166 | 📝&nbsp;Bozza |
 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | 65.227 | marzo&nbsp;2024 | 256 su 256 | 🤖&nbsp;AI |
 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | 63.999 | giugno&nbsp;2024 | 26 su 131 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | 60.735 | febbraio&nbsp;2025 | 12 su 246 | 📝&nbsp;Bozza |
@@ -82,7 +82,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | 50.006 | febbraio&nbsp;2026 | 94 su 94 | 🤖&nbsp;AI |
 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | 46.026 | giugno&nbsp;2025 | 15 su 104 | 📝&nbsp;Bozza |
 | [CCNL Panificazione e Settori Affini — Industria (Assipan/Fiesa)](panificazione-assipan.md) | 43.149 | febbraio&nbsp;2025 | 9 su 68 | 📝&nbsp;Bozza |
-| [CCNL per i lavoratori addetti all'industria delle calzature](calzaturiero-assocalzaturifici.md) | 42.620 | luglio&nbsp;2024 | 17 su 137 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori addetti all'industria delle calzature](calzaturiero-assocalzaturifici.md) | 42.620 | luglio&nbsp;2024 | 21 su 137 | 📝&nbsp;Bozza |
 | [CCNL Scuole Materne — FISM](scuole-materne-fism.md) | 39.233 | luglio&nbsp;2026 | 112 su 112 | 🤖&nbsp;AI |
 | [CCNL Dipendenti da Proprietari di Fabbricati (Confedilizia)](portieri-fabbricati-confedilizia.md) | 38.063 | ottobre&nbsp;2025 | 93 su 93 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori delle Banche di Credito Cooperativo, Casse Rurali ed Artigiane](bcc-credito-cooperativo.md) | 36.344 | luglio&nbsp;2024 | 20 su 127 | 📝&nbsp;Bozza |
@@ -119,13 +119,13 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | 9.963 | maggio&nbsp;2025 | 12 su 167 | 📝&nbsp;Bozza |
 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | 9.160 | luglio&nbsp;2024 | 15 su 137 | 📝&nbsp;Bozza |
 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | 8.548 | novembre&nbsp;2026 | 84 su 84 | 🤖&nbsp;AI |
-| [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | 8.222 | febbraio&nbsp;2026 | 9 su 142 | 📝&nbsp;Bozza |
-| [CCNL Area Dirigenza Istruzione e Ricerca 2022-2024 — ARAN](dirigenza-istruzione-ricerca-aran.md) | 8.126 | agosto&nbsp;2026 | 6 su 40 | 📝&nbsp;Bozza |
+| [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | 8.222 | febbraio&nbsp;2026 | 11 su 148 | 📝&nbsp;Bozza |
+| [CCNL Area Dirigenza Istruzione e Ricerca 2022-2024 — ARAN](dirigenza-istruzione-ricerca-aran.md) | 8.126 | agosto&nbsp;2026 | 8 su 42 | 📝&nbsp;Bozza |
 | [CCNL Industrie Cineaudiovisive (ANICA)](cinema-audiovisivi-industria.md) | 8.038 | luglio&nbsp;2025 | 19 su 74 | 📝&nbsp;Bozza |
 | [CCNL Gruppo ANAS](anas.md) | 6.753 | dicembre&nbsp;2025 | 4 su 108 | 📝&nbsp;Bozza |
 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | 6.427 | gennaio&nbsp;2025 | 10 su 71 | 📝&nbsp;Bozza |
 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | 6.364 | maggio&nbsp;2025 | 8 su 102 | 📝&nbsp;Bozza |
-| [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | 6.169 | ottobre&nbsp;2025 | 7 su 107 | 📝&nbsp;Bozza |
+| [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | 6.169 | ottobre&nbsp;2025 | 11 su 111 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti delle Farmacie Municipalizzate (ASSOFARM)](farmacie-municipalizzate-assofarm.md) | 5.401 | luglio&nbsp;2022 | 2 su 36 | 📝&nbsp;Bozza |
 | [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | 5.272 | gennaio&nbsp;2023 | 2 su 91 | 📝&nbsp;Bozza |
 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | 5.018 | settembre&nbsp;2024 | 8 su 90 | 📝&nbsp;Bozza |
@@ -134,13 +134,13 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | 3.950 | ottobre&nbsp;2024 | 85 su 85 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso](agenti-immobiliari-fiaip.md) | 3.795 | maggio&nbsp;2025 | 23 su 102 | 📝&nbsp;Bozza |
 | [CCNL Servizi Postali in Appalto (ASSOPOSTE)](servizi-postali-appalto-fise.md) | 3.759 | dicembre&nbsp;2023 | da leggere | 📝&nbsp;Bozza |
-| [CCNL Recapito Corrispondenza (FISE-ARE)](recapito-corrispondenza-fise.md) | 3.105 | novembre&nbsp;2023 | da leggere | 📝&nbsp;Bozza |
+| [CCNL Recapito Corrispondenza (FISE-ARE)](recapito-corrispondenza-fise.md) | 3.105 | novembre&nbsp;2023 | 1 su 1 | 📝&nbsp;Bozza |
 | [CCNL Noleggio Autobus con Conducente (ANAV)](noleggio-autobus-conducente-anav.md) | 2.987 | maggio&nbsp;2025 | 7 su 87 | 📝&nbsp;Bozza |
 | [CCNL Consorzi Agrari (ASSOCAP-FLAI-FAI-UILA)](consorzi-agrari-assocap.md) | circa 2.133 | dicembre&nbsp;2023 | 5 su 121 | 📝&nbsp;Bozza |
 | [CCNL Organizzazioni Allevatori, Consorzi ed Enti Zootecnici (AIA-FLAI-FAI-UILA)](organizzazioni-allevatori-aia.md) | circa 1.822 | dicembre&nbsp;2024 | 14 su 79 | 📝&nbsp;Bozza |
 | [CCNL Attivita Minerarie (ASSORISORSE)](attivita-minerarie-assorisorse.md) | 1.670 | luglio&nbsp;2025 | 10 su 162 | 📝&nbsp;Bozza |
 | [CCNL Fiori Freschi Recisi, Verde e Piante Ornamentali (ANCEF)](fiori-recisi-ancef.md) | 1.341 | marzo&nbsp;2023 | 5 su 76 | 📝&nbsp;Bozza |
-| [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)](sistemazioni-idraulico-forestali-impiegati.md) | circa 860 | dicembre&nbsp;2025 | da leggere | 📝&nbsp;Bozza |
+| [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)](sistemazioni-idraulico-forestali-impiegati.md) | circa 860 | dicembre&nbsp;2025 | 1 su 1 | 📝&nbsp;Bozza |
 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)](sistemazioni-idraulico-forestali-operai.md) | circa 860 | dicembre&nbsp;2025 | da leggere | 📝&nbsp;Bozza |
 | [CCNL Dipendenti Aziende Enti Pubblici Economici Federcasa](federcasa.md) | 661 | novembre&nbsp;2024 | 3 su 63 | 📝&nbsp;Bozza |
 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — GPG](vigilanza-privata-federdat-gpg.md) | 596 | luglio&nbsp;2026 | 15 su 120 | 📝&nbsp;Bozza |

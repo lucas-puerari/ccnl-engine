@@ -73,7 +73,13 @@ def resignation_period(
         return None
     starts = rules.start_of(band, event.received_on)
     period = period_of(
-        band, event.received_on, starts, terms.week_days, terms.holidays, terms.absences
+        band,
+        event.received_on,
+        starts,
+        terms.week_days,
+        terms.holidays,
+        terms.absences,
+        work_pattern=terms.work_pattern,
     )
     if held_to_term(rules, terms.fixed_term):
         return replace(period, ends_by=present(terms.fixed_term).term_ends_on)

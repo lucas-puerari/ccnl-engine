@@ -1899,7 +1899,7 @@
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Verify ANAC clerk categories/parameter mapping; implement matrix by category and service years. Verify signed text and collect pytest node."
+      "remediation": "Art. 70 of the 2013 compilation (PDF p. 26) is ANAC-specific. The auxiliary mobility annex (pp. 94-95) uses a separate ladder. Salary parameters do not identify ANAC affiliation, the old clerical categories or auxiliary assignment. Establish the missing general rule and the applicable populations before selecting bands."
     },
     {
       "id": "termination_notice_anac_operai_15_days",

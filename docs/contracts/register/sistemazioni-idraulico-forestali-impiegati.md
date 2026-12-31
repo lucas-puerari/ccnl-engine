@@ -10,7 +10,7 @@
 | **Lavoratori** | circa 860 |
 | **Versione delle regole** | `2026.1` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | da leggere |
+| **Clausole con risposta** | 1 su 1 |
 
 [← Scheda del contratto](../sistemazioni-idraulico-forestali-impiegati.md)
 
@@ -239,7 +239,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 ## Prove { #prove }
 
 - [Censimento](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/src/italian_payroll_engine/knowledge/census/sistemazioni-idraulico-forestali-impiegati.json): requisiti, regole, limiti e casi di prova.
-- Esame del testo: assente: testo esaminato, clausole ed esclusioni.
+- [Esame del testo](https://github.com/lucas-puerari/italian-payroll-engine/blob/main/scripts/completeness/surveys/sistemazioni-idraulico-forestali-impiegati.json): testo esaminato, clausole ed esclusioni.
 
 ### Confronti { #confronti }
 

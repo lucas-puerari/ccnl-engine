@@ -1362,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "533f5bdb7a995f25fc4900daf5802556dbb75f7fda73beaa63be3c7ded24e498",
+    "source_hash": "6eb60d4b05fc378356550c6a1ed600454987fff17467ffc092d40ef2686cc54e",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2203,6 +2203,40 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "1"
+          },
+          {
+            "month_from": 18,
+            "rate": "1",
+            "open_point": "Review the granted grave-case injury extension before finalising employer pay after month 18."
+          },
+          {
+            "month_from": 36,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23"
+            },
+            "page": "41",
+            "section": "Art. 29 cc. 1, 4",
+            "quote": "al dipendente spetta la retribuzione di cui all’art. 36, comma 11, lett. a) (Assenze per malattia) del presente CCNL, comprensiva del trattamento accessorio ivi previsto."
+          },
+          "transformation": "Art. 36 c. 11(a), PDF p. 51: 'intera retribuzione fissa mensile'. This applies from the first absence, including the three waiting days, with the statutory INAIL offset for the ordinary territorial employer thereafter. Art. 29 c. 1: '18 mesi prorogabili per ulteriori 18 in casi particolarmente gravi'. The engine can apply only the 36-month outside cap, assuming the extension in the worker's favour pending eligibility; it does not determine the 18-month decision. The 2025-2027 agreement leaves Art. 29 of this text in force."
+        }
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",

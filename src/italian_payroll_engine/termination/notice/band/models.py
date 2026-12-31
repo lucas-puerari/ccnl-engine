@@ -13,6 +13,9 @@ from italian_payroll_engine.employment.period.inputs import (
     DismissalGround,
     TerminationCause,
 )
+from italian_payroll_engine.termination.notice.service.steps.rules import (
+    AnnualNoticeSteps,
+)
 from italian_payroll_engine.termination.notice.types import NoticeStart
 
 __all__ = ["NoticeBand"]
@@ -57,6 +60,8 @@ class NoticeBand(BaseModel):
             Federcasse art. 84); empty for any.
         working_days: Whether :attr:`days` are working days of the worker
             (Acconciatura art. 38: "20 giorni lavorativi"), not calendar days.
+        scheduled_hours: The calendar days span whole contractual weeks;
+            price only the unworked hours of the worker's stated schedule.
         six_day_week: With :attr:`working_days`, the days are those of a
             six-day week of fixed hours (Alimentari PMI art. 58: "6 giorni
             (40 ore)"; on five days they are "riproporzionati in ragione del
@@ -92,6 +97,9 @@ class NoticeBand(BaseModel):
         minimum_days: With :attr:`days_per_year`, the shortest notice in
             days, a month counting 30 (art. G38: "un minimo di 2 mesi", 60).
         maximum_days: With :attr:`days_per_year`, the longest notice in days.
+        annual_steps: Capped annual increments added to the base calendar term.
+        notice_divisor: Divide the base term and increments by this number;
+            one keeps the full term, four gives a quarter.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -109,6 +117,7 @@ class NoticeBand(BaseModel):
     acts_from: date | None = None
     acts_until: date | None = None
     working_days: bool = False
+    scheduled_hours: bool = False
     six_day_week: bool = False
     saturday_counts: bool = False
     month_working_days: Decimal | None = Field(default=None, gt=Decimal(0))
@@ -121,6 +130,8 @@ class NoticeBand(BaseModel):
     days_per_year: int | None = Field(default=None, ge=1)
     minimum_days: int | None = Field(default=None, ge=1)
     maximum_days: int | None = Field(default=None, ge=1)
+    annual_steps: AnnualNoticeSteps | None = None
+    notice_divisor: int = Field(default=1, ge=1)
 
     @property
     def hours(self) -> tuple[int | None, int | None]:
@@ -147,5 +158,32 @@ class NoticeBand(BaseModel):
             raise ValueError(msg)
         if self.saturday_counts and (self.six_day_week or not self.working_days):
             msg = "saturday_counts is a count of working days, not converted"
+            raise ValueError(msg)
+        if (self.annual_steps is not None or self.notice_divisor != 1) and (
+            self.working_days
+            or self.days_per_year is not None
+            or self.indemnity_months is not None
+        ):
+            msg = (
+                "annual steps and divisors require a calendar term without an override"
+            )
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
+    def _scheduled_weeks(self) -> Self:
+        if self.starts is NoticeStart.NEXT_WORKING_WEEK and not self.scheduled_hours:
+            msg = "the next working week start requires scheduled-hour notice"
+            raise ValueError(msg)
+        if self.scheduled_hours and any((
+            self.days % 7,
+            self.months,
+            self.working_days,
+            self.days_per_year,
+            self.annual_steps,
+            self.notice_divisor != 1,
+            self.indemnity_months,
+        )):
+            msg = "scheduled hours require whole calendar weeks without overrides"
             raise ValueError(msg)
         return self

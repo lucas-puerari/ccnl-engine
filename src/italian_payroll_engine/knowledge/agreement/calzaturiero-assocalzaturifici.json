@@ -108,8 +108,8 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the 2024 article specifies two *working* weeks for operai/apprentices; calendar-day bands cannot encode this.",
-        "capability": "termination_notice"
+        "capability": "termination_notice",
+        "text": "Regular notice is encoded for manual workers, apprentices, intermedi and dismissal of clerks and quadri. No verified ordinary resignation table for clerks or quadri. Fixed-term and conciliation variants remain outside this reading."
       }
     ]
   },
@@ -2063,7 +2063,7 @@
     "effective_from": "2024-08-01",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/News/news/9409/calzaturieri-industria-e-minimi-retributivi",
-    "source_hash": "fcd7c456a2035e87303f43cbaa4eb908a251d58530c1ea378c55edb9cf4454cc",
+    "source_hash": "987c470f95c1853eca097fb3f2f0e70efdf46a53afa6c63a696d0161c93e4304",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3150,6 +3150,361 @@
             "review_id": "2026-12-23-ai-calzaturiero-injury-net-pay"
           }
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "2S",
+            "3",
+            "3S",
+            "4"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "days": 14,
+          "scheduled_hours": true
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 1,
+          "days": 0,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "5"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 1,
+          "days": 15
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "6"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "roles": [
+            "intermedio"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "2",
+            "2S",
+            "3",
+            "3S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "2",
+            "2S",
+            "3",
+            "3S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "2",
+            "2S",
+            "3",
+            "3S",
+            "4"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 2,
+          "days": 0
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 1,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 2,
+          "days": 0,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "5",
+            "6"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 2,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 3,
+          "days": 0,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "7"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 4,
+          "days": 0
+        },
+        {
+          "levels": [
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 3,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 4,
+          "days": 0,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "8"
+          ],
+          "causes": [
+            "dismissal"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "starts": "fifteenth_or_month_end",
+          "months": 5,
+          "days": 0
+        }
+      ],
+      "apprentice_bands": [
+        {
+          "levels": [
+            "1",
+            "2",
+            "2S",
+            "3",
+            "3S",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 14,
+          "scheduled_hours": true
+        }
+      ],
+      "suspended_by": [
+        "ferie"
+      ],
+      "apprentice_end_days": 15,
+      "prior_operaio_shares": {
+        "intermedio": "0.4",
+        "impiegato": "0.25",
+        "quadro": "0.25"
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-2024.pdf",
+            "title": "CCNL 17 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.falc.biz/wp-content/uploads/2025/03/CCNL-contratto-collettivo-nazionale-di-lavoro-calzaturiero-2024.pdf",
+            "sha256": "fd48de9dd4aa81fd5ca97c3dd94099d085ac61666831e6da37fe2fbab19558cf"
+          },
+          "page": "54, 75, 128, 134, 141-142",
+          "section": "Arts. 23, 26, 89, 99, 110",
+          "quote": "mediante preavviso di due settimane lavorative secondo l’orario contrattuale in atto. L’azienda può esonerare dal lavoro l’operaio o l’apprendista in qualunque giorno successivo al preavviso, corrispondendogli l’intera retribuzione di fatto per le ore lavorative mancanti al compimento del periodo di preavviso. […] l’anzianità maturata dal dipendente in qualità di operaio presso la stessa azienda viene riconosciuta al 40%. […] I termini di preavviso, nel caso di licenziamento da parte dell’azienda sono stabiliti come segue, per impiegato che abbia superato il periodo di prova: […] l’anzianità maturata dal dipendente in qualità di operaio presso la stessa azienda viene riconosciuta al 25%. I termini di disdetta decorrono dalla metà o dalla fine di ciascun mese."
+        },
+        "transformation": "Art. 89: two calendar weeks from the day after receipt, pricing only the scheduled hours not worked. Art. 99: both ordinary causes for intermedi, selected by role. Art. 110: only the expressly quantified dismissal ladder, including level 8 under Art. 26. Midmonth or month-end start without a paid waiting gap. Share former manual service only when months are stated. The individual conciliation exception and Art. 21 fixed-term clause are not encoded."
       }
     }
   },

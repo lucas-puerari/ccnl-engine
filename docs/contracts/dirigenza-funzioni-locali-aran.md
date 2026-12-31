@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 23 febbraio 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 142 |
+| **Clausole con risposta** | 11 su 148 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -111,11 +111,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 10 cc. 5-6 | non ancora calcolata |
     | Ferie | Dichiarazione congiunta n. 2 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 6 clausole, 2 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 22 c. 5 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 22 cc. 1-2 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 20 c. 10 lett. a) | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 20 c. 2 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 22 c. 1 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 22 c. 2 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 22 c. 5 | calcolata |
+    | Infortunio sul lavoro | Art. 22 c. 8 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 22 cc. 1-2 | calcolata |
+    | Infortunio sul lavoro | Art. 22 cc. 3-4 | non ancora calcolata |
     | Malattia | Art. 11 cc. 1-3 | non ancora calcolata |
     | Malattia | Art. 20 c. 10 | calcolata, lettura da confermare |
     | Malattia | Art. 20 c. 16 | non ancora calcolata |
