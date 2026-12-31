@@ -12,14 +12,25 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.events import AbsenceEvent, OvertimeEvent, OvertimeKind
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    OvertimeEvent,
+    OvertimeKind,
+    StudyPermitEvent,
+    StudyPermitKind,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
 
     from italian_payroll_engine.events import WorkEvent
 
-__all__ = ["absence_cases", "child_sickness_cases", "monthly_supplementary_cases"]
+__all__ = [
+    "absence_cases",
+    "child_sickness_cases",
+    "exam_day_cases",
+    "monthly_supplementary_cases",
+]
 
 
 def _day_off(no_pay_due: bool | None) -> AbsenceEvent:
@@ -62,6 +73,27 @@ def child_sickness_cases[C](
                 "child_paid_days_before",
             )
             for before in (0, 30)
+        ),
+    }
+
+
+def exam_day_cases[C](
+    pair: Callable[[WorkEvent, WorkEvent, str], C],
+) -> Mapping[str, tuple[C, ...]]:
+    """Contrast certified prior usage with an unstated exam day counter.
+
+    Returns:
+        The January exam day case for the paid study leave default.
+    """
+    stated = StudyPermitEvent(
+        date(2026, 1, 12),
+        StudyPermitKind.EXAM_SELECTION,
+        Decimal("7.2"),
+        days_taken_before=0,
+    )
+    return {
+        "StudyPermitEvent.days_taken_before": (
+            pair(stated, replace(stated, days_taken_before=None), "days_taken_before"),
         ),
     }
 

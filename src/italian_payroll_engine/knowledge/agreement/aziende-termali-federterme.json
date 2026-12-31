@@ -393,10 +393,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-19T19:00:00Z",
+              "extraction_timestamp": "2026-12-19T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-19T19:00:00Z",
+              "verified_at": "2026-12-19T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-19-ai-termali-fontur-fixed-term"
             }
@@ -1225,10 +1225,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -1290,10 +1290,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -1558,10 +1558,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -1623,10 +1623,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -1939,10 +1939,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -2004,10 +2004,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -2320,10 +2320,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -2385,10 +2385,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -2701,10 +2701,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -2766,10 +2766,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -3082,10 +3082,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -3147,10 +3147,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -3463,10 +3463,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -3528,10 +3528,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -3844,10 +3844,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -3909,10 +3909,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -4177,10 +4177,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-aziende-termali-federterme-double-read"
                   }
@@ -4242,10 +4242,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T22:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-10-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T22:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-aziende-termali-federterme-corrections"
                   },
@@ -4500,7 +4500,7 @@
     "version": "2024.1",
     "effective_from": "2024-10-01",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AziendeTermali_CCNL_2024_2027_08102024.pdf",
-    "source_hash": "1922317b218a42cd8e7fb1472c6c46fdef137318abdd50aba3e442eb7c04996a",
+    "source_hash": "6c3fb01b1f5bdc0c882bee0e616a87bb09f69dfa62060fd5d8492b8c8c7d6f30",
     "published_at": "2026-09-12",
     "source_type": "commercial_secondary"
   },

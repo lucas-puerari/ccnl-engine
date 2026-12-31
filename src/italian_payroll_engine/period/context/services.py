@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.employment.category.models import WorkerCategory
     from italian_payroll_engine.employment.inputs import Apprentice
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.fund.health.services import FundOutcome
     from italian_payroll_engine.pay_item.facade import CompetencePeriod
     from italian_payroll_engine.pay_item.policies import PolicyContext, PolicyResolver

@@ -7,7 +7,7 @@
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 74 su 74 |
-| **Ultimo controllo** | 27 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 

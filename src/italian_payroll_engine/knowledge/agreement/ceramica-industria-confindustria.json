@@ -130,10 +130,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -160,10 +160,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -190,10 +190,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -220,10 +220,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -278,10 +278,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -308,10 +308,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -338,10 +338,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -368,10 +368,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -429,10 +429,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-09-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -459,10 +459,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2025-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -489,10 +489,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2026-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -519,10 +519,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -574,10 +574,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -604,10 +604,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -634,10 +634,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -664,10 +664,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -722,10 +722,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -752,10 +752,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -782,10 +782,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -812,10 +812,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -873,10 +873,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-09-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -903,10 +903,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2025-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -933,10 +933,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2026-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -963,10 +963,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1018,10 +1018,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1048,10 +1048,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1078,10 +1078,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1108,10 +1108,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1169,10 +1169,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-09-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1199,10 +1199,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2025-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1229,10 +1229,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2026-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1259,10 +1259,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1314,10 +1314,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1344,10 +1344,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1374,10 +1374,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1404,10 +1404,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1462,10 +1462,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1492,10 +1492,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1522,10 +1522,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1552,10 +1552,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1613,10 +1613,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-09-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1643,10 +1643,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2025-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1673,10 +1673,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2026-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1703,10 +1703,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1758,10 +1758,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1788,10 +1788,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1818,10 +1818,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1848,10 +1848,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -1909,10 +1909,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-09-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1939,10 +1939,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2025-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1969,10 +1969,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2026-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -1999,10 +1999,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -2054,10 +2054,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2084,10 +2084,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2114,10 +2114,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2144,10 +2144,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2202,10 +2202,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2232,10 +2232,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2262,10 +2262,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2292,10 +2292,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2353,10 +2353,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2024-09-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -2383,10 +2383,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2025-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -2413,10 +2413,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2026-07-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -2443,10 +2443,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-07T20:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2027-06-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-07T20:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
                   }
@@ -2498,10 +2498,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2528,10 +2528,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2558,10 +2558,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2588,10 +2588,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2646,10 +2646,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2676,10 +2676,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2706,10 +2706,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -2736,10 +2736,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T20:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-06-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T20:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-ceramica-industria-confindustria-tables"
               }
@@ -4557,7 +4557,7 @@
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-16T08:45:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T19:00:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-ceramica-industria-notice",
           "effective_from": "2014-07-28"

@@ -642,10 +642,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2025-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         },
@@ -931,10 +931,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -961,10 +961,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -991,10 +991,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1021,10 +1021,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1051,10 +1051,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1109,10 +1109,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1139,10 +1139,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1169,10 +1169,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1199,10 +1199,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1229,10 +1229,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1287,10 +1287,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1317,10 +1317,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1347,10 +1347,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1377,10 +1377,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1407,10 +1407,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1465,10 +1465,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1495,10 +1495,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1525,10 +1525,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1555,10 +1555,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1585,10 +1585,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1643,10 +1643,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1673,10 +1673,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1703,10 +1703,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1733,10 +1733,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1763,10 +1763,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1821,10 +1821,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1851,10 +1851,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1881,10 +1881,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -1911,10 +1911,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1941,10 +1941,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -1999,10 +1999,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2029,10 +2029,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2059,10 +2059,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -2089,10 +2089,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2119,10 +2119,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2177,10 +2177,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2207,10 +2207,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2237,10 +2237,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -2267,10 +2267,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2297,10 +2297,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2355,10 +2355,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2385,10 +2385,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2415,10 +2415,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -2445,10 +2445,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2475,10 +2475,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2533,10 +2533,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2563,10 +2563,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2593,10 +2593,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -2623,10 +2623,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2653,10 +2653,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2711,10 +2711,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2741,10 +2741,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2771,10 +2771,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-cinema-audiovisivi-industria-double-read"
               }
@@ -2801,10 +2801,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2831,10 +2831,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2028-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-cinema-audiovisivi-industria-corrections"
               }
@@ -2869,7 +2869,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
-    "source_hash": "85abc2af71f85a17e54b6de810156190db6bd84aa9aa2bf182255514bad9614b",
+    "source_hash": "26f64943ee3550d6460a86db89c0cf392fe0b47ceff5cfc5afdb832a90165d6c",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },

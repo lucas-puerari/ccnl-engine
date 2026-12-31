@@ -11,7 +11,7 @@ from italian_payroll_engine.ledger.models import AccountKind
 
 if TYPE_CHECKING:
     from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
     from italian_payroll_engine.period.results import PeriodResult
 
 __all__ = ["InvariantCode", "ReconciliationViolation", "RunFacts"]

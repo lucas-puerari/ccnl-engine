@@ -542,7 +542,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/",
-    "source_hash": "f2f01f9f0a63f8f8eedef0ac2839e10141cfce918c4899eef98c7e0799157a75",
+    "source_hash": "f5de69679d73eb0ccd4a31a6aef82cc98c500292fedcffcb45cf96ebccd8fb3e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1479,10 +1479,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T18:00:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "effective_from": "2026-02-23",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T18:00:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-funzioni-locali-notice"
         },

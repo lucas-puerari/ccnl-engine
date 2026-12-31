@@ -624,7 +624,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2024-07-01",
           "verification_status": "unverified"
         }
@@ -3079,7 +3079,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
-    "source_hash": "21ce1fdaafacb1351c96ba0738cbdbdc0e3c51a79b785bc148d4f3b93e733842",
+    "source_hash": "76ed76e4388fd585fd2c4e7a4d1237572306acdaf6ae3388ef55a847dd61cde7",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4048,7 +4048,7 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-19T18:00:00Z",
+                "extraction_timestamp": "2026-12-19T00:00:00Z",
                 "effective_from": "2021-07-28",
                 "verification_status": "unverified",
                 "review_id": "2026-12-19-ai-carta-union-dues"

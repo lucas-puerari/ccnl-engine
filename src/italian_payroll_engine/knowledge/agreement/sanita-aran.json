@@ -214,6 +214,33 @@
         }
       }
     ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2022-2024-aran",
+            "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "published_on": "2025-10-27",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          },
+          "page": "88",
+          "section": "Art. 60 c. 6",
+          "quote": "è ridotto nella stessa proporzione della riduzione del trattamento economico"
+        },
+        "transformation": "Apply the reduced-pay rate to the accrual of its period, not to the full annual thirteenth. For a named criminal suspension paid as an indemnity, retain a reduced rateo instead of treating it as total loss of pay under c. 5. The ordinary half rate preserves EUR 90.59 in a suspended month on a EUR 2,174.27 thirteenth. State previously lost monthly ratei for periods or individual shares not reconstructed in the paying run.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T09:55:23+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2025-10-28"
+        }
+      }
+    },
     "accrual_rule": {
       "comparison": "days_365",
       "provenance": {
@@ -760,6 +787,75 @@
         ]
       },
       "fixed_allowances": [
+        {
+          "code": "REORGANIZATION_PERSONAL_PAY",
+          "description": "Nonabsorbable personal pay after certified assignment loss",
+          "role": "reorganization_without_assignment",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "61.54",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "51",
+                    "section": "Art. 31 c. 13",
+                    "quote": "pari al valore di un differenziale dell’area"
+                  },
+                  "transformation": "The first assignment framework already provided the same personal pay. Operators: EUR 800/13 from Table E, PDF p. 167.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T09:28:03+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "61.54"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "33",
+              "section": "Art. 22 c. 13",
+              "quote": "non riassorbibile di importo pari al valore di un differenziale"
+            },
+            "transformation": "Operators receive one nonabsorbable personal amount equal to the area differential, EUR 800 over 13 payments (2019-2021 Table E, PDF p. 167). Declare the role only after certified reorganization with no new assignment, fifteen continuous years of qualifying assignments and the required positive evaluations. The supplement is separate from acquired differentials.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:25:43+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            }
+          }
+        },
         {
           "code": "IND_SPECIFICITA_INFERMIERISTICA",
           "description": "Indennità di specificità infermieristica (Art. 104 CCNL 2.11.2022, Art. 65 CCNL 27.10.2025)",
@@ -1652,6 +1748,75 @@
         ]
       },
       "fixed_allowances": [
+        {
+          "code": "REORGANIZATION_PERSONAL_PAY",
+          "description": "Nonabsorbable personal pay after certified assignment loss",
+          "role": "reorganization_without_assignment",
+          "uncommon_role": true,
+          "months_per_year": 13,
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2023-01-01",
+                "valid_until": "2025-10-28",
+                "value": "76.92",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "ccnl-sanita-2019-2021",
+                      "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                      "kind": "amministrazione",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                      "published_on": "2022-11-02",
+                      "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+                    },
+                    "page": "51",
+                    "section": "Art. 31 c. 13",
+                    "quote": "pari al valore di un differenziale dell’area"
+                  },
+                  "transformation": "The original assignment framework had the same guarantee. Assistants: EUR 1,000/13 from Table E, PDF p. 167.",
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T09:28:03+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2023-01-01"
+                  }
+                }
+              },
+              {
+                "valid_from": "2025-10-28",
+                "valid_until": null,
+                "value": "76.92"
+              }
+            ]
+          },
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "33",
+              "section": "Art. 22 c. 13",
+              "quote": "non riassorbibile di importo pari al valore di un differenziale"
+            },
+            "transformation": "Assistants retain one separate personal amount of EUR 1,000 over 13 payments (2019-2021 Table E, PDF p. 167). Certify the role only for an eligible reorganization without a replacement assignment. All levels of earlier assignments count toward fifteen continuous years; use the last two available ratings if absence precluded a rating in one of the last two years.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:25:43+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            }
+          }
+        },
         {
           "code": "IND_SPECIFICITA_INFERMIERISTICA",
           "description": "Indennità di specificità infermieristica (Art. 104 CCNL 2.11.2022, Art. 65 CCNL 27.10.2025)",
@@ -5834,7 +5999,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "74e281723b68973f1a1eba46196d7dc2b5f95df5352f97b65026252e2f2ba9fd",
+    "source_hash": "a1919fb2cbc8081a4e84e184ceff067853a5ee7c754888337bcc6617813652f2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7259,6 +7424,51 @@
         }
       ],
       "hourly_base_yearly_payments": 13,
+      "overtime_assignment_absorption": {
+        "level": "PROFESSIONISTI",
+        "role": "incarico_medio",
+        "valid_from": "2025-10-28",
+        "fixed_annual": "4000",
+        "variable_code": "assignment_variable",
+        "payments": 13,
+        "annual_threshold": "5000",
+        "kinds": [
+          "weekday",
+          "night",
+          "holiday",
+          "holiday_compensatory_rest",
+          "rest_day",
+          "night_holiday",
+          "night_holiday_compensatory_rest",
+          "night_sunday",
+          "saturday",
+          "sunday"
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "34",
+            "section": "Art. 23 c. 6",
+            "quote": "L'indennità relativa agli incarichi di funzione di valore superiore a 5.000 euro annui assorbe il compenso per il lavoro straordinario"
+          },
+          "transformation": "For a medium assignment add the local monthly variable award (IndividualElement code assignment_variable, payable 13 times) to the EUR 4,000 fixed award on an annual basis. Absorb cash overtime only above EUR 5,000; the local award is not tabular or DEP and stays out of that hourly basis. Existing higher assignment exclusions are unchanged. Declare certified standby call-outs with the applicable explicit multiplier under Art. 22 c. 7 and Art. 31 c. 6 (PDF pp. 31 and 48).",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:32:06+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
+          }
+        }
+      },
       "overtime_bank_share": "1",
       "individual_elements": {
         "in_hourly_base": "included",
@@ -7360,6 +7570,40 @@
       },
       "base_excluded": [],
       "reasons": [
+        {
+          "reason": "paid_precautionary_suspension",
+          "shares": [
+            {
+              "valid_from": "2018-05-22",
+              "share": "1"
+            }
+          ],
+          "longest_days": 30,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+                "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+                "published_on": "2018-05-21",
+                "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+              },
+              "page": "80",
+              "section": "Art. 67 cc. 1-3",
+              "quote": "per un periodo di tempo non superiore a trenta giorni, con conservazione della retribuzione."
+            },
+            "transformation": "Retain pay and service during an authorized inquiry for at most 30 calendar days per case. On final sanction, certify which days already served are credited and reclassify only those plus any unserved sanctioned days as unpaid disciplinary suspension, once in their actual periods. If a credited period was already paid, reconcile that earlier payroll separately, never deduct the whole sanction again in the later period.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:24:16+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2018-05-22"
+            }
+          }
+        },
         {
           "reason": "strike",
           "hourly_base": true,
@@ -7782,6 +8026,34 @@
       "hospital_convalescence_preserves_accessory": true,
       "service_cause_full_pay": true,
       "medical_visit_hours_limit": "18",
+      "medical_visit_fixed_term_bank": {
+        "minimum_months": 6,
+        "round_half_up_only": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "75",
+            "section": "Art. 51 c. 1 f, h",
+            "quote": "riproporzionato in relazione alla durata temporale nell’anno del contratto a termine"
+          },
+          "transformation": "After six continuous months of agreed term including extensions (c. 1 e, PDF p. 74), prorate the annual visit bank by inclusive agreed days in the calendar year. Round fractions of at least half an hour up. Below half an hour, retain the fraction rather than dropping it: 18 × 212/365 leaves 0.455 extra hours (EUR 6.70 of paid time at EUR 2,298.21/156). On permanent hiring, include any same-year SSN term usage in used_hours under h.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:14:34+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
+          }
+        }
+      },
       "medical_visit_provenance": {
         "status": "derived",
         "location": {
@@ -7937,6 +8209,104 @@
           "review_id": "2026-11-01-ai-notice-2"
         }
       },
+      "exempt_endings": {
+        "fixed_term_expiry": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "72",
+            "section": "Art. 50 c. 10",
+            "quote": "automaticamente, senza diritto al preavviso"
+          },
+          "transformation": "Ordinary agreed expiry owes neither party notice. The same applies to the certified earlier return of the substituted worker (continued on PDF p. 73); state the actual last day and distinguish expiry from early dismissal or resignation.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:08:35+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
+          }
+        },
+        "mandatory_retirement": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+              "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+              "kind": "amministrazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+              "published_on": "2018-05-21",
+              "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+            },
+            "page": "86",
+            "section": "Art. 73 c. 2",
+            "quote": "non è dovuto il preavviso"
+          },
+          "transformation": "Zero notice at the certified compulsory age or service limit of a permanent employment. State its prescribed last day; the age-limit resolution takes effect on the first day of the following month. Mere pension eligibility does not qualify.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:08:35+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2018-05-22"
+          }
+        },
+        "recruitment_revoked": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "58",
+            "section": "Art. 39 c. 3",
+            "quote": "senza obbligo di preavviso, l’intervenuto annullamento o revoca della procedura"
+          },
+          "transformation": "Do not pay or withhold notice when the employer certifies that the recruitment procedure underlying the individual contract was annulled or revoked. Settle the salary and earned balances independently.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:08:35+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-03"
+          }
+        },
+        "new_appointment_probation_waiver": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "38",
+            "section": "Art. 25 cc. 11-12",
+            "quote": "di lavoro originario senza l’osservanza dei termini di preavviso."
+          },
+          "transformation": "Settle the origin employment without notice only for a certified probation waiver under c. 11 a-b or c. 12. The internal profile or area changes in c. 11 c-d do not trigger this ending; eligibility is certified by the employer.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:08:35+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
+          }
+        }
+      },
       "fixed_term_contract_notice": {
         "contract_days": 15,
         "maximum_days": 30,
@@ -7964,6 +8334,35 @@
             "effective_from": "2025-10-27"
           },
           "note": "Partial blocks count when the employer owes notice; only complete blocks count before halving for a resignation. For a 91-day contract this reduces the worker deduction from EUR 330.59 to EUR 247.94 in the text case. Natural expiry and withdrawal in probation are exceptions to the notice obligation."
+        }
+      }
+    },
+    "criminal_suspension": {
+      "table_share": "0.5",
+      "seniority_whole": false,
+      "use_working_day_quota": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+            "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+            "published_on": "2018-05-21",
+            "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+          },
+          "page": "81",
+          "section": "Art. 68 c. 7",
+          "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
+        },
+        "transformation": "Replace ordinary wages with half the contemporaneous tabular salary (revalued under Art. 62 c. 1 of 2022-24), plus certified RIA, not DEP. Declare any family allowance separately. Use the existing 26-day quota (Art. 59 c. 3, PDF p. 87) on declared payable days of a partial month. Apply the separate reduced-thirteenth rule in 2022-2024 Art. 60 c. 6 (PDF p. 88). Settle later judicial balances separately.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T09:20:51+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2018-05-22"
         }
       }
     },
@@ -8346,10 +8745,95 @@
       }
     },
     "study_permits": {
+      "exam_selection": {
+        "annual_days": 8,
+        "years": 1,
+        "part_time_proportional": false,
+        "four_day_week_divisor": 5,
+        "fixed_term_bank": {
+          "minimum_months": 6,
+          "round_half_up_only": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "75",
+              "section": "Art. 51 c. 1 f, h",
+              "quote": "riproporzionato in relazione alla durata temporale nell’anno del contratto a termine"
+            },
+            "transformation": "For a continuous agreed term of at least six months including extensions (c. 1 e, PDF p. 74), prorate by its calendar-year days and round fractional days of at least one half up. On a permanent appointment count same-year prior SSN fixed-term use in days_taken_before. Employers certify any vertical part-time entitlement separately.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:37:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            }
+          }
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "74",
+            "section": "Art. 50 c. 1 a",
+            "quote": "comunque connesso all’attività di servizio: giorni otto all’anno;"
+          },
+          "transformation": "One documented day per event for actual exams or selections, or eligible voluntary job-related training including online training. The eight-day bank is distinct from the hourly right to study. For the Art. 27 c. 4 experimental four-day schedule (2022-2024, PDF p. 40), take 4/5: 6.4 days, accepted as seven whole days without an express rounding rule. Against truncating to six this preserves up to EUR 132.59 for a nine-hour day at EUR 2,298.21/156; against exactly 6.4 the extra 0.6 day is worth EUR 79.55.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:37:42+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-03"
+          }
+        }
+      },
       "right_to_study": {
         "hours": "150",
         "years": 1,
         "part_time_proportional": false,
+        "fixed_term_bank": {
+          "minimum_months": 6,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2019-2021",
+                "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+                "published_on": "2022-11-02",
+                "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+              },
+              "page": "88",
+              "section": "Art. 62 c. 2",
+              "quote": "riproporzionata alla durata temporale, nell’anno solare di riferimento"
+            },
+            "transformation": "Prorate the 150-hour bank by the inclusive days of the agreed term that fall within each calendar year after certifying a continuous term of at least six months, including extensions. Do not round down fractional hours. The employer certifies course and institutional quota approval; statutory fallbacks are separate.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T09:14:34+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2022-11-03"
+            }
+          }
+        },
         "provenance": {
           "status": "verified",
           "location": {
@@ -8376,6 +8860,34 @@
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           },
           "transformation": "Paid hours of each calendar year. The hours of a horizontal part-timer are not reduced: the clause does not say so, and art. 75 c. 9 (PDF p. 112) puts in proportion the absences of the vertical part-timer alone."
+        }
+      }
+    },
+    "rating_premium_floor": {
+      "valid_from": "2018-05-22",
+      "share": "0.30",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+            "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+            "published_on": "2018-05-21",
+            "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+          },
+          "page": "93",
+          "section": "Art. 82 c. 2",
+          "quote": "inferiore al 30% del valore medio pro-capite dei premi"
+        },
+        "transformation": "For a certified top-rated worker selected within the locally agreed quota, add the greater of 30% of the mean positive rating award and the employer-certified local uplift. State the individual award before its uplift. A positive rating alone does not qualify and there is no imputed national mean. Keep the existing ordinary bonus treatment.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T09:46:57+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2018-05-22"
         }
       }
     },
@@ -8560,6 +9072,32 @@
     },
     "travel_allowance": {
       "tfr_base": "none",
+      "documented_refunds": {
+        "offsite_transport": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "133",
+            "section": "Art. 90 c. 2",
+            "quote": "compete il rimborso delle spese per i mezzi di trasporto"
+          },
+          "transformation": "Repay the approved transport receipts in full, separately from wages. Include taxi receipts only if previously authorized. The employer certifies temporary offsite eligibility under c. 1, any approved home departure and the exempt portion.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T08:59:40+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-03"
+          }
+        }
+      },
       "mission_expenses": {
         "special_daily": {
           "periods": [

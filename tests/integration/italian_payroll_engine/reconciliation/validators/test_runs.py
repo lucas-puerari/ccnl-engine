@@ -20,7 +20,7 @@ from italian_payroll_engine.errors import (
     DataIntegrityError,
     InvalidInputError,
 )
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import (
     AccrualWindow,
     ExtraMonthKind,

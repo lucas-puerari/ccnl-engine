@@ -189,10 +189,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2008-04-17",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T12:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-lapidei-completeness"
             },
@@ -598,10 +598,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -655,10 +655,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -732,10 +732,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-31",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -762,10 +762,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -792,10 +792,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -822,10 +822,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -852,10 +852,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -882,10 +882,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -912,10 +912,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -951,10 +951,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -1008,10 +1008,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -1085,10 +1085,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-31",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1115,10 +1115,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1145,10 +1145,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1175,10 +1175,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1205,10 +1205,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -1235,10 +1235,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -1265,10 +1265,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -1304,10 +1304,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -1361,10 +1361,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -1438,10 +1438,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-31",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1468,10 +1468,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1498,10 +1498,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1528,10 +1528,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1558,10 +1558,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -1588,10 +1588,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -1618,10 +1618,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -1657,10 +1657,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -1714,10 +1714,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -1791,10 +1791,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-31",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1821,10 +1821,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1851,10 +1851,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1881,10 +1881,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -1911,10 +1911,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -1941,10 +1941,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -1971,10 +1971,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -2010,10 +2010,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -2067,10 +2067,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -2144,10 +2144,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-31",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2174,10 +2174,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2204,10 +2204,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2234,10 +2234,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2264,10 +2264,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -2294,10 +2294,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -2324,10 +2324,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -2363,10 +2363,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -2420,10 +2420,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -2497,10 +2497,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-31",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2527,10 +2527,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2557,10 +2557,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2587,10 +2587,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2617,10 +2617,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -2647,10 +2647,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -2677,10 +2677,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -2716,10 +2716,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -2773,10 +2773,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -2850,10 +2850,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2022-12-31",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2880,10 +2880,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2023-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2910,10 +2910,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T05:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2024-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-08T05:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-ai-lapidei-industria-tables"
               }
@@ -2940,10 +2940,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-08T06:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "gpt-6-sol",
-                "verified_at": "2026-11-08T06:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-08-gpt-lapidei-industria-double-read"
               }
@@ -2970,10 +2970,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2025-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-lapidei-industria-corrections"
               }
@@ -3000,10 +3000,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-lapidei-industria-corrections"
               }
@@ -3030,10 +3030,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T22:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2027-07-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T22:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-lapidei-industria-corrections"
               }
@@ -3069,10 +3069,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -3126,10 +3126,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T05:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-12-31",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-08T05:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-ai-lapidei-industria-tables"
                   }
@@ -3209,10 +3209,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2013-05-03",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T12:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-lapidei-completeness"
         },
@@ -3264,10 +3264,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2013-05-03",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T12:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-lapidei-completeness"
         },
@@ -3281,7 +3281,7 @@
     "effective_from": "2022-12-31",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
-    "source_hash": "b406ff2b1820e4807094b5fae997b90609a6d00bc8bfff9f6491d191377719d9",
+    "source_hash": "a1af4e2fd0e7559062227a4985122f716ab792cfc190da0a47c091cfe9a0cb66",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3804,10 +3804,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2008-04-17",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T12:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-lapidei-completeness"
         },

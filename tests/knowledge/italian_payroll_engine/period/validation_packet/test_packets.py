@@ -125,6 +125,7 @@ _EXTRA = {
     "tessile-smi_ordinary_month_own_table",
     "vigilanza-privata-assiv_ordinary_month_own_table",
     "bancari-abi_ordinary_month_own_table",
+    "bancari-abi_ordinary_month_typed_pay",
     f"{_CATERING}_ordinary_month_own_table",
     f"{_CATERING}_ordinary_month_own_table_october",
     "pubblici-esercizi-fipe-angem_ordinary_month_own_table",
@@ -215,6 +216,13 @@ _PROVIDED = {
         "tfr",
     ),
     "tessile-smi_ordinary_month": (
+        "employee_contributions",
+        "employer_contributions",
+        "net",
+        "tax",
+        "tfr",
+    ),
+    "bancari-abi_ordinary_month_typed_pay": (
         "employee_contributions",
         "employer_contributions",
         "net",

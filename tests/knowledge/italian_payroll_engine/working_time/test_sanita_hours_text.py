@@ -106,6 +106,41 @@ def test_an_assignment_over_5000_absorbs_the_overtime(role: str, amount: str) ->
     assert paid(result, "_evt0") == Decimal(amount)
 
 
+@pytest.mark.parametrize(
+    ("variable", "recall", "overtime", "gross"),
+    [
+        (70, False, "16.58", "2615.56"),
+        (100, False, "0", "2628.98"),
+        (100, True, "18.75", "2647.73"),
+    ],
+    ids=["4910-a-year", "5300-a-year", "certified-standby-call"],
+)
+def test_medium_assignment_uses_the_local_variable_award_for_absorption(
+    variable: int, recall: bool, overtime: str, gross: str
+) -> None:
+    """Art. 23 c. 6 PDF p. 34 absorbs overtime above EUR 5,000 annually.
+
+    March: EUR 2,298.21 - 76.92 + 307.69 + local variable pay. EUR 4,000
+    plus 13 x EUR 70 leaves the weekday hour paid at EUR 16.58; EUR 4,000
+    plus 13 x EUR 100 absorbs it. A certified night call still pays
+    2,076.58 x 13/12 / 156 x 1.30 = EUR 18.75 (Art. 31 c. 6 p. 48).
+    """
+    event = OvertimeEvent(
+        _DAY,
+        Decimal(1),
+        kind=_KIND.NIGHT if recall else _KIND.WEEKDAY,
+        multiplier=Decimal("1.30") if recall else None,
+    )
+    result = run(
+        3,
+        event,
+        roles=frozenset({"infermiere", "incarico_medio"}),
+        elements=(IndividualElement("assignment_variable", Decimal(variable)),),
+    )
+    assert paid(result, "_evt0") == Decimal(overtime)
+    assert gross_before_public_tfr(result) == Decimal(gross)
+
+
 def test_the_banked_overtime() -> None:
     """Two hours: 2 x 14.4207 x 15% now, and two hours in the account."""
     result = run(3, OvertimeEvent(_DAY, Decimal(2), banked=True))

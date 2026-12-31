@@ -1,0 +1,155 @@
+"""Pay and working hours used to value leave settlements."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+from italian_payroll_engine.compensation.element.indemnity.rules import (
+    indemnity_allowances,
+    outside_tfr,
+)
+from italian_payroll_engine.employment.full_time.rules import (
+    hours_changes,
+    part_time_ratio,
+)
+from italian_payroll_engine.leave.balance.models import LeaveAccount
+from italian_payroll_engine.leave.bank.services import (
+    bank_premiums,
+)
+from italian_payroll_engine.leave.flexibility.services import (
+    flexibility_premiums,
+)
+from italian_payroll_engine.leave.hours.change.rules import ferie_share
+from italian_payroll_engine.leave.hours.services import (
+    hours_shares,
+)
+from italian_payroll_engine.leave.settlement.models import (
+    SettlementTerms,
+)
+from italian_payroll_engine.leave.types import LeaveBucket
+from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.variable_pay.reflection.services import (
+    ferie_day_extra,
+    run_pay_share,
+)
+from italian_payroll_engine.variable_pay.shift_premium.rules import (
+    shift_average_outside_tfr,
+)
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+    from italian_payroll_engine.leave.handlers import LeaveTerms
+    from italian_payroll_engine.period.context.services import RunContext
+
+
+def _monthly_pay(ctx: RunContext, chain: MonthlyPayChain) -> Decimal:
+    """Return the monthly pay of ``chain`` the leave is paid at.
+
+    Returns:
+        Its base, seniority and allowances, with the variable pay of the run.
+    """
+    fixed = chain.base + chain.seniority + indemnity_allowances(chain)
+    return money(fixed + run_pay_share(ctx))
+
+
+def _exit_hours_shares(
+    ctx: RunContext, terms: LeaveTerms, account: LeaveAccount, monthly: Decimal
+) -> dict[LeaveBucket, Decimal]:
+    """Keep the pay floor separately from the hours valuation of known lots.
+
+    Returns:
+        The non-default pay shares of the leave buckets.
+    """
+    chains = ctx.month_chains
+    ratio = part_time_ratio(ctx.request) or Decimal(1)
+    pays = [_monthly_pay(ctx, chain) for _, chain in chains.stretches]
+    mean = _monthly_pay(ctx, chains.month)
+    fallback = ferie_share(account, monthly, mean, pays)
+    unknown = fallback.get(LeaveBucket.FERIE, Decimal(1))
+    # Known lots already account for the hours change. Compare rates at
+    # closing hours so the pay floor cannot count that change a second time.
+    known = unknown
+    if hours_changes(ctx.request):
+        mean = _monthly_pay(ctx, chains.full_time.scaled_for_part_time(ratio))
+        known = ferie_share(account, monthly, mean, pays).get(
+            LeaveBucket.FERIE, Decimal(1)
+        )
+    return fallback | hours_shares(
+        account,
+        ctx.cp.year,
+        ratio,
+        terms.period_hours,
+        unknown_ferie_share=unknown,
+        known_ferie_share=known,
+        payment_year=ctx.contract.tctx.payment.year,
+    )
+
+
+def _proportional_chain(ctx: RunContext) -> MonthlyPayChain:
+    """Select the pay elements that may be adjusted for accrual hours.
+
+    Returns:
+        The closing full-time chain stripped of non-proportional allowances.
+    """
+    chains = ctx.month_chains
+    full = chains.full_stretches[-1] if chains.full_stretches else chains.full_time
+    return replace(
+        full,
+        allowances=tuple(
+            (a, v) for a, v in full.allowances if a.part_time_proportionable
+        ),
+    )
+
+
+def _settlement_terms(
+    ctx: RunContext, terms: LeaveTerms, account: LeaveAccount | None = None
+) -> SettlementTerms:
+    """Return the pay in force, and what the days of ``account`` are worth in it.
+
+    A month whose terms change pays at the last ones, but for the ferie of
+    :func:`~italian_payroll_engine.leave.hours.change.rules.ferie_share`.
+
+    Returns:
+        The terms of an indemnity or of a payment of leave.
+    """
+    ccnl, competence = ctx.contract.ccnl, ctx.contract.tctx.competence
+    period = ctx.request.employment_period
+    divisor = ccnl.parameters.hourly_divisor.period_at(competence)
+    chains = ctx.month_chains
+    monthly = _monthly_pay(ctx, chains.closing)
+    kept = LeaveAccount() if account is None else account
+    proportional = _proportional_chain(ctx)
+    return SettlementTerms(
+        leave=terms,
+        monthly_pay=monthly,
+        hourly_divisor=None if divisor is None else divisor.value,
+        hourly_pay_elements=ctx.request.hourly_pay_elements,
+        part_time_ratio=part_time_ratio(ctx.request),
+        hours_shares={}
+        if account is None
+        else _exit_hours_shares(ctx, terms, kept, monthly),
+        competence_period=ctx.cp,
+        payment_date=ctx.contract.tctx.payment,
+        tag=ctx.run_id,
+        resolver=ctx.resolver,
+        context=ctx.policy_context,
+        premiums=(
+            flexibility_premiums(ccnl, terms.rules, competence)
+            | bank_premiums(
+                kept, None if terms.rules is None else terms.rules.banked_overtime
+            )
+        ),
+        ferie_day_extra=ferie_day_extra(ctx),
+        recover_excess=None if period is None else period.recover_excess_ferie,
+        leave_cashout_eligible=None
+        if period is None
+        else period.leave_cashout_eligible,
+        outside_tfr=outside_tfr(chains.closing)
+        + shift_average_outside_tfr(ccnl, ctx.request),
+        full_time_hours_pay=proportional.base
+        + proportional.seniority
+        + indemnity_allowances(proportional),
+        full_time_hours_outside_tfr=outside_tfr(proportional),
+    )

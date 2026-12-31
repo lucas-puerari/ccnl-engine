@@ -764,10 +764,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2023-07-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T12:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-legno-completeness"
             },
@@ -1055,10 +1055,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2023-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -1248,10 +1248,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T12:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-legno-completeness"
             },
@@ -1275,10 +1275,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T12:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-legno-completeness"
             },
@@ -1302,10 +1302,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T12:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T12:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-legno-completeness"
             },
@@ -1451,10 +1451,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -1482,10 +1482,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -1521,10 +1521,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -1577,10 +1577,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -1744,10 +1744,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -1775,10 +1775,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -1814,10 +1814,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -1870,10 +1870,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -2037,10 +2037,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -2068,10 +2068,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -2107,10 +2107,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -2163,10 +2163,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -2324,10 +2324,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -2355,10 +2355,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -2394,10 +2394,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -2450,10 +2450,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -2611,10 +2611,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -2642,10 +2642,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -2681,10 +2681,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -2737,10 +2737,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -2903,10 +2903,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -2934,10 +2934,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -2973,10 +2973,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -3029,10 +3029,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -3195,10 +3195,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -3226,10 +3226,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -3265,10 +3265,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -3321,10 +3321,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -3481,10 +3481,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -3512,10 +3512,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -3551,10 +3551,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -3607,10 +3607,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -3773,10 +3773,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -3804,10 +3804,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -3843,10 +3843,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -3899,10 +3899,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -4065,10 +4065,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -4096,10 +4096,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -4135,10 +4135,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -4191,10 +4191,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -4357,10 +4357,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -4388,10 +4388,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -4427,10 +4427,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -4483,10 +4483,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -4649,10 +4649,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -4680,10 +4680,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -4719,10 +4719,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -4775,10 +4775,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -4941,10 +4941,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -4972,10 +4972,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -5011,10 +5011,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -5067,10 +5067,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -5235,10 +5235,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -5266,10 +5266,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -5305,10 +5305,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -5361,10 +5361,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -5529,10 +5529,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -5560,10 +5560,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -5599,10 +5599,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -5655,10 +5655,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -5823,10 +5823,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-07T15:00:00Z",
+                "extraction_timestamp": "2026-11-07T00:00:00Z",
                 "effective_from": "2026-09-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-07T15:00:00Z",
+                "verified_at": "2026-11-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-07-ai-legno-ipotesi-2026"
               }
@@ -5854,10 +5854,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-07T12:00:00Z",
+                "extraction_timestamp": "2026-12-07T00:00:00Z",
                 "effective_from": "2027-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-07T12:00:00Z",
+                "verified_at": "2026-12-07T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-07-ai-legno-completeness"
               },
@@ -5893,10 +5893,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -5949,10 +5949,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2023-07-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-legno-arredamento-federlegno-double-read"
                   }
@@ -6386,7 +6386,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/LEGNO-ARREDO/Verbale_di_accordo_Adeguamento_minimi_anno_2025.pdf",
-    "source_hash": "a5c79761375ec3e6ca31bf2b44f5889b82b35fd72789ce48633f3abfb87853b6",
+    "source_hash": "67767a132005b5f45d017eb1a0277057c6e97975cf16daa7459c8c1ad0d6e352",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7138,7 +7138,7 @@
           "extraction": {
             "method": "ai",
             "model": "gpt-6-sol",
-            "extraction_timestamp": "2026-11-08T03:00:00Z",
+            "extraction_timestamp": "2026-11-07T00:00:00Z",
             "effective_from": null,
             "verified_by": "gpt-6-sol",
             "verified_at": "2026-11-08T09:00:00Z",
@@ -7258,10 +7258,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T12:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "effective_from": "2010-05-12",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T12:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-legno-completeness"
         },
@@ -7626,9 +7626,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T16:05:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T16:05:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-legno-arredamento-notice"
         }

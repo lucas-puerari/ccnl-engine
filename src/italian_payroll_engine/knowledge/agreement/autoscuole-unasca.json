@@ -2138,10 +2138,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T11:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2022-02-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T11:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         },
@@ -5021,7 +5021,7 @@
     "effective_from": "2022-02-01",
     "effective_until": null,
     "source": "https://www.unasca.it/PDF/ccnl/Verbale_di_Accordo_Rettifica_tabelle14-03-2023.pdf",
-    "source_hash": "68907dcdabbb20f062a91336b6081580bba4461ba14632608c3b6b73c6131f15",
+    "source_hash": "14bc3f9a6d7c64fb160ea2627d5939ca64f93e6a56f5a348a4f0f2b337be0a62",
     "published_at": "2026-09-12",
     "source_type": "contracting_party"
   },
@@ -6633,7 +6633,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T15:55:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-6",
           "verified_at": "2026-12-23T02:21:19Z",
           "verification_status": "verified",

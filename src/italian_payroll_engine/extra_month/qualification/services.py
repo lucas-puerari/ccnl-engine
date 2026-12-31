@@ -23,10 +23,10 @@ from italian_payroll_engine.calendar.holiday.loaders import load_national_holida
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.category.models import parse_worker_category
 from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.injury.rules import late_injury_days
 from italian_payroll_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
-    ExtraMonthAccrual,
     MonthAccrualRule,
 )
 from italian_payroll_engine.extra_month.probation.rules import probation_exit_exclusion

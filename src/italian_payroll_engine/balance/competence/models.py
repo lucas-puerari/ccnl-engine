@@ -10,7 +10,7 @@ unchanged across the change of tax year
 December 2026 closed in 2026 cannot be paid again in 2027.
 
 The extra-month ratei maturati are counted from the employment dates
-(:class:`~italian_payroll_engine.extra_month.models.ExtraMonthAccrual`); the
+(:class:`~italian_payroll_engine.extra_month.accrual.models.ExtraMonthAccrual`); the
 ratei liquidati are the extra-month runs closed here.  The INPS base
 toward the IVS massimale follows competence too
 (:mod:`~italian_payroll_engine.contribution.base.models`), so it is counted here per

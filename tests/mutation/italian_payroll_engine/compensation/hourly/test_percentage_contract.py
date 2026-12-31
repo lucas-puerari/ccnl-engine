@@ -175,13 +175,16 @@ def test_upcoming_regular_months_count_only_due_percentages() -> None:
         "WithholdingSlot",
         SimpleNamespace(run=SimpleNamespace(run_kind=RunKind.THIRTEENTH)),
     )
-    for roles, expected in (
-        (frozenset(), "740.78"),
-        (frozenset({"armamento_ferroviario"}), "1214.62"),
+    one_euro = MonthlyPayChain(Decimal(1), Decimal(0), ())
+    for chain, roles, expected in (
+        (ctx.chain, frozenset(), "740.78"),
+        (ctx.chain, frozenset({"armamento_ferroviario"}), "1214.62"),
+        # 0.0495 and 0.185 round to 0.05 and 0.19 per slot.
+        (one_euro, frozenset(), "0.48"),
     ):
         assert upcoming_percentages(
             ctx.contract.ccnl,
-            ctx.chain,
+            chain,
             _DAY,
             (regular, other, regular),
             Permanent(),

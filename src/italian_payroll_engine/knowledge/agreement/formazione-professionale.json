@@ -1240,7 +1240,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
-    "source_hash": "460920969c6f567151b7377083937b3902fcf56fa362c7e82bc8ab14f75eac06",
+    "source_hash": "b2a16c5ba97a6f54fa503e656cb7152ffb580409076dd40b2401a3026eb7cee2",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -1996,9 +1996,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-gpt-formazione-professionale-dual-apprenticeship"
         }
@@ -2062,9 +2062,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-gpt-formazione-professionale-dual-apprenticeship"
         }

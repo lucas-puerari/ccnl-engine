@@ -34,6 +34,9 @@ from italian_payroll_engine.termination.notice.band.services import (
 )
 from italian_payroll_engine.termination.notice.debt.rules import worker_debt_effect
 from italian_payroll_engine.termination.notice.early_end.rules import owed_period
+from italian_payroll_engine.termination.notice.end.exemption.handlers import (
+    exempt_ending,
+)
 from italian_payroll_engine.termination.notice.end.validators import checked_end
 from italian_payroll_engine.termination.notice.fixed_term.handlers import (
     handle_fixed_term_end,
@@ -267,6 +270,9 @@ def _handle_notice_indemnity(
         The effect; a fixed-term resignation with a notice is no early end.
     """
     terms = present(ctx.notice)  # built by the run
+    exempt = exempt_ending(event, terms, ctx)
+    if exempt is not None:
+        return exempt
     if (
         terms.fixed_term is not None
         and not terms.permanent

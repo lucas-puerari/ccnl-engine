@@ -272,6 +272,7 @@ source_paths = [
     "src/italian_payroll_engine/working_time/category/services.py",
     "src/italian_payroll_engine/period/context/agreement/category/services.py",
     "src/italian_payroll_engine/sickness/pay/handlers.py",
+    "src/italian_payroll_engine/sickness/pay/segment/rules.py",
     "src/italian_payroll_engine/variable_pay/travel/handlers.py",
     "src/italian_payroll_engine/variable_pay/arrears/handlers.py",
     "src/italian_payroll_engine/termination/handlers.py",
@@ -313,8 +314,10 @@ source_paths = [
     # the indemnity of the residual at the end of the employment.
     "src/italian_payroll_engine/leave/accrual/rules.py",
     "src/italian_payroll_engine/leave/services.py",
+    "src/italian_payroll_engine/leave/usage/services.py",
     "src/italian_payroll_engine/leave/handlers.py",
     "src/italian_payroll_engine/leave/settlement/services.py",
+    "src/italian_payroll_engine/leave/settlement/valuation/services.py",
     # Sickness: the INPS base, the days of an episode, the count of the
     # illnesses over their window and the issues of that count.
     "src/italian_payroll_engine/sickness/base/rules.py",

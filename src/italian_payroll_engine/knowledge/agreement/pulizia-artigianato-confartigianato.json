@@ -1481,9 +1481,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T17:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T17:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
           "effective_from": "2022-11-01"
@@ -1581,10 +1581,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2025-12-17",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         },
@@ -2628,10 +2628,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-11-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pulizia-artigianato-confartigianato-double-read"
                   }
@@ -2694,10 +2694,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-11-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pulizia-artigianato-confartigianato-double-read"
                   }
@@ -2823,9 +2823,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -2867,9 +2867,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -3293,10 +3293,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-11-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pulizia-artigianato-confartigianato-double-read"
                   }
@@ -3422,9 +3422,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -3466,9 +3466,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -3892,10 +3892,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-11-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pulizia-artigianato-confartigianato-double-read"
                   }
@@ -4021,9 +4021,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -4065,9 +4065,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -4491,10 +4491,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-11-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pulizia-artigianato-confartigianato-double-read"
                   }
@@ -4620,9 +4620,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -4664,9 +4664,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -5090,10 +5090,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-11-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pulizia-artigianato-confartigianato-double-read"
                   }
@@ -5219,9 +5219,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -5263,9 +5263,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -5689,10 +5689,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-11-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pulizia-artigianato-confartigianato-double-read"
                   }
@@ -5818,9 +5818,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -5862,9 +5862,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -6288,10 +6288,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-08T06:00:00Z",
+                    "extraction_timestamp": "2026-11-07T00:00:00Z",
                     "effective_from": "2022-11-01",
                     "verified_by": "gpt-6-sol",
-                    "verified_at": "2026-11-08T06:00:00Z",
+                    "verified_at": "2026-11-07T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-08-gpt-pulizia-artigianato-confartigianato-double-read"
                   }
@@ -6417,9 +6417,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -6461,9 +6461,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -6540,7 +6540,7 @@
     "effective_until": "2029-12-31",
     "source": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/Pulizia_Artigianato_Accordo_Rinnovo_27.10.22.pdf",
     "published_at": "2026-09-12",
-    "source_hash": "2f5c323aa5e8e645b74b771f643a7f0e1061043f302bca86804ae502c57bca0e",
+    "source_hash": "6a198345b6c6da8dc2df167c72c4405f591868df826b3a5e4da908654b792a41",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -6581,9 +6581,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -6625,9 +6625,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -6669,9 +6669,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -6713,9 +6713,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T17:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T17:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
               "effective_from": "2022-11-01"
@@ -7677,9 +7677,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-07T17:00:00Z",
+          "extraction_timestamp": "2026-12-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-07T17:00:00Z",
+          "verified_at": "2026-12-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-07-ai-pulizia-artigianato-confartigianato-completeness",
           "effective_from": "2022-11-01"
@@ -7865,9 +7865,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-05T17:00:00Z",
+          "extraction_timestamp": "2026-11-05T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-05T17:00:00Z",
+          "verified_at": "2026-11-05T00:00:00Z",
           "verification_status": "verified",
           "effective_from": "2014-09-18",
           "review_id": "2026-11-05-ai-leave"
@@ -7898,9 +7898,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-05T17:00:00Z",
+              "extraction_timestamp": "2026-11-05T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-05T17:00:00Z",
+              "verified_at": "2026-11-05T00:00:00Z",
               "verification_status": "verified",
               "effective_from": "2014-09-18",
               "review_id": "2026-11-05-ai-leave"
@@ -7930,9 +7930,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-05T17:00:00Z",
+            "extraction_timestamp": "2026-11-05T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-05T17:00:00Z",
+            "verified_at": "2026-11-05T00:00:00Z",
             "verification_status": "verified",
             "effective_from": "2014-09-18",
             "review_id": "2026-11-05-ai-leave"
@@ -8005,9 +8005,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-05T17:00:00Z",
+              "extraction_timestamp": "2026-11-05T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-11-05T17:00:00Z",
+              "verified_at": "2026-11-05T00:00:00Z",
               "verification_status": "verified",
               "effective_from": "2014-09-18",
               "review_id": "2026-11-05-ai-leave"
@@ -8107,10 +8107,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-06T18:00:00Z",
+            "extraction_timestamp": "2026-11-06T00:00:00Z",
             "effective_from": "2022-11-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-06T18:00:00Z",
+            "verified_at": "2026-11-06T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-06-ai-permit-deadline"
           }
@@ -8479,9 +8479,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-16T17:50:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T17:50:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-pulizia-artigianato-notice"
         }

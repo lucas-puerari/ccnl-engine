@@ -121,6 +121,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-26 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-26 | gpt-6-sol (ai) | confirmed |
 | 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-13: claude-opus-5-5"
     **Ambito:** Every payable rule of the impiegati and quadri read in the ANCE minimi table of the CCNL of 21 February 2025, the CCNL of 19 April 2010 (FILLEA text), the Art. 92 apprenticeship text of 2019 and the ANCE provincial tables, for the production tier; new file split from edilizia-ance.
@@ -529,6 +530,11 @@ fessionalizzante è quello di un livello inferiore a quello della categoria per 
     **Ambito:** Who is paid the quota of the former holiday of 4 November, read on the page text after the reading of another model. The amount was not read again.
 
     - PDF page 66: the clause gives the quota "per il mese di novembre", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule.
+
+    - Art. 72 is a closed list ("esclusivamente") without overtime or premiums: neither counts.
 
 ## Minimi con descrizione
 

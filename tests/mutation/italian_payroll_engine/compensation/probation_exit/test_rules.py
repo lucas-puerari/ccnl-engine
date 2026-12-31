@@ -238,3 +238,54 @@ def test_level_maximum_in_days() -> None:
         assert (
             probation_unknown(clause, worker, ended, level="U") is not None
         ) == unknown
+
+
+@pytest.mark.parametrize(
+    ("category", "roles", "last", "limit", "code"),
+    [
+        (
+            None,
+            frozenset(),
+            date(2026, 3, 10),
+            date(2026, 3, 3),
+            "probation_duties_unknown",
+        ),
+        (
+            _OFFICE,
+            frozenset({"technical"}),
+            date(2026, 3, 10),
+            date(2026, 5, 1),
+            "probation_exit_unknown",
+        ),
+        (
+            WorkerCategory.OPERAIO,
+            frozenset({"technical"}),
+            date(2026, 3, 10),
+            date(2026, 3, 3),
+            None,
+        ),
+        (_OFFICE, None, date(2026, 5, 1), date(2026, 3, 3), None),
+    ],
+)
+def test_category_and_role_maxima(
+    category: WorkerCategory | None,
+    roles: frozenset[str] | None,
+    last: date,
+    limit: date,
+    code: str | None,
+) -> None:
+    """The manual limit wins; when duties are unstated the short limit warns."""
+    assert _CLAUSE is not None
+    clause = _CLAUSE.model_copy(
+        update={
+            "longest_months": 3,
+            "longest_days_by_level": {"U": 30},
+            "longest_days_by_category": {WorkerCategory.OPERAIO: 30},
+            "longest_months_roles_by_level": {"U": ("technical",)},
+        }
+    )
+    hired = date(2026, 2, 1)
+    assert first_day_after_maximum(clause, hired, "U", category, roles) == limit
+    period = EmploymentPeriod(hired, last, TerminationCause.DISMISSAL)
+    issue = probation_unknown(clause, period, last, category, roles, level="U")
+    assert (None if issue is None else issue.code) == code

@@ -19,6 +19,7 @@ pytestmark = pytest.mark.census("bancari-abi")
         ("3A1", "a", "other", "94.95"),
         ("QD3", "b", "busy", "0"),
         ("QD2", "g", "other", "36.38"),
+        ("1e2A", "h", "busy", "36.38"),
         ("1e2A", "h", "other", "27.23"),
     ],
 )

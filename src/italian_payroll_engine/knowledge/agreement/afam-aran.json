@@ -4529,10 +4529,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-14T23:50:00Z",
+            "extraction_timestamp": "2026-11-14T00:00:00Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-14T23:50:00Z",
+            "verified_at": "2026-11-14T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-11-14-ai-afam-espero"
           }
@@ -6243,7 +6243,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "af4e8c7465b03162fb38bedd5f624944a1e089b30ad8d2395ebc23b9f061f546",
+    "source_hash": "4452fa66845260aaa0a7524e5d1150b2b9eb52a6211d1deac739c16b7845b075",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

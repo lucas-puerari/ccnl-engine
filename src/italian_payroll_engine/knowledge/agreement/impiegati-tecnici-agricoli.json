@@ -1321,6 +1321,27 @@
           "Exactly ten years of service are in the band 'da 5 a 10 anni' of the sickness, where the file opens the next one at 120 months: one day of difference.",
           "The ferie left at the end, the fine of four hours, the day without pay at a 26th and the whole month of the probation are on the pages; that a fraction above fifteen days is a month of ferie is ours, declared."
         ]
+      },
+      {
+        "id": "2026-12-31-deepseek-tfr-base",
+        "date": "2026-12-31",
+        "reviewer": "deepseek-v4.1-flash-free",
+        "reviewer_kind": "ai",
+        "scope": "Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule. The quotes were compared with the text by a script.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
+            "sha256": "94fba8a7cda3856266ed91ab8eec45264803a5396179772d67fbc995b7f7f076"
+          }
+        ],
+        "findings": [
+          "The clause refers to the law on severance pay (\"si intendono qui integralmente richiamate\"): overtime and premiums count when regular."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -3160,7 +3181,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-quadri-e-impiegati-agricoli-2024-2027.pdf",
-    "source_hash": "1de0aed7995abe4ad1ae5cf824e8e228727c0addb43cbbc76844e34daaa9faeb",
+    "source_hash": "c13bf7f95d3ba0d04ce06b6ccb666ef29dfe99ab6fe984370987e348b654b139",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5375,9 +5396,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T00:10:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T00:10:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-08-gpt-impiegati-tecnici-agricoli-dual-apprenticeship"
         }

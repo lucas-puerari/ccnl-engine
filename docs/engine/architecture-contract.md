@@ -59,8 +59,8 @@ I sottodomini sono le cartelle sotto ogni concetto nell'[albero dei sorgenti](ht
 | `employment`, `employer` | Rapporto di lavoro e dati relativi; profilo del datore di lavoro |
 | `apprenticeship`, `seniority` | Percorsi e paga degli apprendisti; scatti e relativa progressione |
 | `working_time`, `absence` | Orario, straordinari, permessi; assenze |
-| `sickness` | Episodi, giorni di malattia, integrazione CCNL, indennità INPS, cumulo |
-| `extra_month` | Tredicesima e quattordicesima: diritto, calendario, ratei, saldo, liquidazione |
+| `sickness` | Episodi, giorni di malattia, integrazione CCNL, indennità INPS, cumulo. `pay/handlers.py` coordina il pagamento dell’episodio; `pay/segment/rules.py` calcola le quote del singolo segmento. |
+| `extra_month` | Tredicesima e quattordicesima: diritto, calendario, ratei, saldo, liquidazione. `models.py` contiene le regole per qualificare i mesi; `accrual/models.py` rappresenta i ratei maturati. |
 | `termination` | Eventi di cessazione e relativi handler |
 | `contribution` | Aliquote INPS, imponibili, massimale, minimo, NASpI, lavoro domestico, apprendisti, ENAM |
 | `fund`, `pension_fund` | Fondi contrattuali CCNL; previdenza complementare |
@@ -68,6 +68,7 @@ I sottodomini sono le cartelle sotto ogni concetto nell'[albero dei sorgenti](ht
 | `irpef`, `tax_credit`, `surtax` | IRPEF; crediti nel cedolino e recuperi; addizionali regionali e comunali |
 | `regime`, `variable_pay`, `family` | Imposte sostitutive; retribuzione variabile e benefit; detrazioni art. 12 TUIR |
 | `withholding`, `ledger`, `event` | Trattenute dell'esecuzione; registrazioni contabili e versamenti; eventi di lavoro |
+| `leave` | Maturazione e liquidazione di ferie e permessi; `usage/services.py` registra le fruizioni, `settlement/valuation/services.py` ne determina la base retributiva. |
 | `balance` | Saldi iniziali e finali: competenza, cassa fiscale, conti progressivi annuali, obblighi, saldi importati, codec di stato |
 | `decision`, `assurance`, `reconciliation`, `limitation` | Decisioni di calcolo e dell'esecuzione; pagabilità; invarianti del risultato; limiti del modello |
 | `capability` | Registro delle funzioni, requisiti, tracce, report |

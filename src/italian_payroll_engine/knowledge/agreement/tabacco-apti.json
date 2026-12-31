@@ -479,7 +479,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "2017-01-01",
               "verification_status": "unverified"
             }
@@ -590,7 +590,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T15:00:00Z",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
           "effective_from": "2025-01-01",
           "verification_status": "unverified"
         }
@@ -656,7 +656,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-29T16:30:00Z",
+                  "extraction_timestamp": "2026-11-29T00:00:00Z",
                   "effective_from": "2023-06-01",
                   "verification_status": "unverified"
                 },
@@ -684,7 +684,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-29T16:00:00Z",
+                  "extraction_timestamp": "2026-11-29T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verification_status": "unverified"
                 },
@@ -730,7 +730,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-29T16:30:00Z",
+                  "extraction_timestamp": "2026-11-29T00:00:00Z",
                   "effective_from": "2023-06-01",
                   "verification_status": "unverified"
                 },
@@ -758,7 +758,7 @@
                 "extraction": {
                   "method": "ai",
                   "model": "claude-opus-5-5",
-                  "extraction_timestamp": "2026-11-29T16:00:00Z",
+                  "extraction_timestamp": "2026-11-29T00:00:00Z",
                   "effective_from": "2025-07-01",
                   "verification_status": "unverified"
                 },
@@ -792,10 +792,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -1133,9 +1133,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T11:00:00Z",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T11:00:00Z",
+          "verified_at": "2026-11-14T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-14-ai-tabacco-apti-level-5-apprentices"
         }
@@ -1329,7 +1329,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -1563,7 +1563,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -1797,7 +1797,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -2031,7 +2031,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -2265,7 +2265,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -2499,7 +2499,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -2733,7 +2733,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -2967,7 +2967,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -3201,7 +3201,7 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-11-29T15:00:00Z",
+              "extraction_timestamp": "2026-11-29T00:00:00Z",
               "effective_from": "1991-11-01",
               "verification_status": "unverified"
             },
@@ -3258,7 +3258,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
-    "source_hash": "8c8e7fed83d6684b6e180446fbd002648c8eddaa797d4673475609ff3b688c1a"
+    "source_hash": "3b4d2fcad80697b99cd3f9f439d1decd06eb485aa793cffec948631e37a09172"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -3329,10 +3329,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-08T02:00:00Z",
+          "extraction_timestamp": "2026-11-07T00:00:00Z",
           "effective_from": "2025-07-02",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-08T02:00:00Z",
+          "verified_at": "2026-11-07T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-07-ai-tabacco-apti-sickness"
         }
@@ -3516,9 +3516,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-14T10:00:00Z",
+          "extraction_timestamp": "2026-11-14T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-14T10:00:00Z",
+          "verified_at": "2026-11-14T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-14-ai-tabacco-apti-apprentice-sickness"
         },
@@ -4008,7 +4008,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T15:00:00Z",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
           "effective_from": "2017-01-01",
           "verification_status": "verified",
           "verified_by": "claude-sonnet-5-6",
@@ -4036,7 +4036,7 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-29T15:30:00Z",
+          "extraction_timestamp": "2026-11-29T00:00:00Z",
           "effective_from": "2017-01-01",
           "verification_status": "unverified"
         },

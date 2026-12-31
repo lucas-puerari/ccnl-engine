@@ -3648,10 +3648,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-06T19:00:00Z",
+          "extraction_timestamp": "2026-11-06T00:00:00Z",
           "effective_from": "2017-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-06T19:00:00Z",
+          "verified_at": "2026-11-06T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-06-ai-occhiali-art24"
         }
@@ -3694,10 +3694,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-06T19:00:00Z",
+          "extraction_timestamp": "2026-11-06T00:00:00Z",
           "effective_from": "2017-07-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-06T19:00:00Z",
+          "verified_at": "2026-11-06T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-06-ai-occhiali-art24"
         }
@@ -3710,7 +3710,7 @@
     "effective_from": "2023-05-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
-    "source_hash": "e36f9f913b06cc440b3f43cd851a3fa48bb4cdd7c42a72c4ae3b2d4d8e1aa39a",
+    "source_hash": "dfd1a51219eb3217879d36149dc60cfb022cdf93daaab718849916d07a2c793d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4953,7 +4953,7 @@
           "model": "gpt-6-sol",
           "extraction_timestamp": "2026-12-16T09:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T19:45:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-occhiali-notice",
           "effective_from": "2017-07-01"

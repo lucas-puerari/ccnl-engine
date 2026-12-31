@@ -370,10 +370,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T20:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2022-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T20:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-14-ai-dirigenza-sanitaria-specificita"
                   }
@@ -401,10 +401,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-5",
-                    "extraction_timestamp": "2026-11-14T20:30:00Z",
+                    "extraction_timestamp": "2026-11-14T00:00:00Z",
                     "effective_from": "2025-01-01",
                     "verified_by": "claude-opus-5-5",
-                    "verified_at": "2026-11-14T20:30:00Z",
+                    "verified_at": "2026-11-14T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-11-14-ai-dirigenza-sanitaria-specificita"
                   }
@@ -3225,7 +3225,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "3c06b0ec42b364d72b10862096510f6bd1221466765e76a9982f377792ef8e34",
+    "source_hash": "f395a3b3cf4589196c35a7b752d017d93b36ab36aa83acdb43ee3ecdc0d47888",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

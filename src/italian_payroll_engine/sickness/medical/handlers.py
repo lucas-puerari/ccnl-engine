@@ -18,9 +18,15 @@ from italian_payroll_engine.sickness.medical.services import (
     hourly_visit_effect,
 )
 from italian_payroll_engine.sickness.models import SicknessEpisode
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
+    from datetime import date
+
     from italian_payroll_engine.event.handlers import _EventHandlerCtx
+    from italian_payroll_engine.leave.term.models import TermLeaveDates
+    from italian_payroll_engine.provenance.source.models import SourceLocation
+    from italian_payroll_engine.sickness.integration.models import SicknessRules
     from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
 
 
@@ -38,7 +44,7 @@ def _limit_issues(
         missing.append("used_hours")
     if asked is None:
         missing.append("daily_hours")
-    if missing:
+    if missing and limit:
         return [
             CalculationIssue(
                 code="medical_visit_hours_unstated",
@@ -53,10 +59,11 @@ def _limit_issues(
                 blocks=False,
             )
         ]
-    assert event.used_hours is not None
-    assert asked is not None
-    if event.used_hours + asked <= limit:
-        return []
+    if limit:
+        assert event.used_hours is not None
+        assert asked is not None
+        if event.used_hours + asked <= limit:
+            return []
     return [
         CalculationIssue(
             code="medical_visit_hours_exceeded",
@@ -70,6 +77,26 @@ def _limit_issues(
             cause=IssueCause.CONDITION,
         )
     ]
+
+
+def visit_bank(
+    clause: SicknessRules, share: Decimal, dates: TermLeaveDates | None, day: date
+) -> tuple[Decimal, str, SourceLocation]:
+    """Return the visit limit after part-time and agreed term adjustments.
+
+    Returns:
+        The limit, rule path and source applicable to the employment.
+    """
+    annual = present(clause.medical_visit_hours_limit) * share
+    term = clause.medical_visit_fixed_term_bank
+    if term is None or dates is None:
+        location = present(present(clause.medical_visit_provenance).location)
+        return annual, "work_rules.sickness_rules.medical_visit_hours_limit", location
+    return (
+        term.limit(annual, dates, day),
+        "work_rules.sickness_rules.medical_visit_fixed_term_bank",
+        present(term.provenance.location),
+    )
 
 
 def handle_medical_visit(
@@ -106,13 +133,12 @@ def handle_medical_visit(
                 )
             ]
         )
-    source = clause.medical_visit_provenance.location
-    assert source is not None
     assert rules is not None
-    limit = clause.medical_visit_hours_limit
     counts = counts_appointments(ctx.sickness)
-    if counts:
-        limit *= rules.worker.hours_share
+    share = rules.worker.hours_share if counts else Decimal(1)
+    limit, path, source = visit_bank(
+        clause, share, ctx.fixed_term_leave, event.event_date
+    )
     issues = _limit_issues(event, limit, source.section or "the clause")
     if any(issue.blocks for issue in issues):
         return EventEffect(issues=issues)
@@ -132,12 +158,13 @@ def handle_medical_visit(
             capability="sickness",
             status=CalculationStatus.FINAL,
             reason_code="medical_visit_daily" if daily else "medical_visit_hourly",
-            rule=f"{ctx.hourly.ruleset}:work_rules.sickness_rules.medical_visit_hours_limit",
+            rule=f"{ctx.hourly.ruleset}:{path}",
             rule_version=ctx.hourly.version,
             source=source,
             inputs={
                 "day": event.event_date.isoformat(),
                 "hours": event.hours or Decimal(0),
+                "hours_limit": limit,
             },
             amount=effect.deducted if counts and not daily else None,
         )

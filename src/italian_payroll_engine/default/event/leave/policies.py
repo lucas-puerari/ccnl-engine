@@ -120,6 +120,13 @@ LEAVE_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown choice between the pay and the rest: the days are not paid, "
         "with a missing_fact compensatory_rest blocker",
     ),
+    "StudyPermitEvent.days_taken_before": requires_fact(
+        "leave",
+        "event.days_taken_before",
+        FactEnforcement.REPORTED,
+        "used same-year days for a contractual exam or selection permit; "
+        "the hourly kinds do not use it",
+    ),
     "StudyPermitEvent.hours_taken_before": absence_is_fact(
         "no hour of the same permit taken before in the period of the allowance"
     ),

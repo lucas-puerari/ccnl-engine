@@ -1,0 +1,174 @@
+{
+  "_description": "Bancari ABI 3A1, March 2026: ordinary full-time month compared with PagheOpen on typed gross. The provider does not have the ABI wage table.",
+  "artifact": {
+    "id": "pagheopen-02.80.34/bancari-abi/typed-3A1-2026-03",
+    "kind": "provider_output",
+    "sha256": "b4d4bff3423458f2db60cb17102faceebb6ad59fea22b86fc3494c956569a276"
+  },
+  "provenance": {
+    "source": "Local PagheOpen 02.80.34 JSON export abi-typed-5-C3-2026-03.json, ordinary totalsBySheet. Independently selected INPS row 90, area 34 credit, table 6.1 impiegati. Federmeccanica C3 was a stand-in for typing pay, not ABI classification evidence.",
+    "obtained_on": "2026-12-31",
+    "independence": "Independent calculation only for employee and employer INPS, IRPEF, net and TFR conditional on typed gross. Raw March gross is 2763.84, including a typed 605.58 over the stand-in wage. Neither ABI base salary nor gross is confirmed. No provider employer cost total.",
+    "anonymisation": "Synthetic worker and employer: no personal data.",
+    "retention": "The maintainer retains the export outside the repository. The packet pins the unmodified March JSON by SHA-256."
+  },
+  "inputs": {
+    "scenario": "ordinary_month",
+    "ccnl_id": "bancari-abi",
+    "level_code": "3A1",
+    "year": 2026,
+    "month": 3,
+    "headcount": 20,
+    "contract_type": "permanent",
+    "category": "impiegato",
+    "hired_on": "2026-01-01",
+    "weekly_hours": 37,
+    "full_time_weekly_hours": 37,
+    "regione": "IT-25",
+    "comune_belfiore": "F205",
+    "prior_year_employment_income": "0.00",
+    "current_year_employment_only_on": "2026-01-01",
+    "tfr_treasury_fund": false,
+    "pension_fund": "none",
+    "seniority_months": 2,
+    "seniority_as_of": "2026-03-01",
+    "family_composition": "none",
+    "employment_sector": "private",
+    "contractual_funds": ["prosolidar"],
+    "tfr_fund": {
+      "year": 2025,
+      "amount": "0.00",
+      "revaluations": "0.00",
+      "advances": "0.00"
+    },
+    "opening": "zero_balances_at_january",
+    "inail_rate": "0",
+    "leave_carried": "none",
+    "second_level_premium": false
+  },
+  "outputs": [
+    {
+      "output": "base_salary",
+      "value": "2742.34",
+      "perimeter": "ABI monthly contractual base salary",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "The provider has no ABI table; the C3 stand-in does not confirm the ABI minimum."
+    },
+    {
+      "output": "gross",
+      "value": "2763.84",
+      "perimeter": "Total earnings before contributions or tax",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Gross agrees only because it was typed. This is not a provider-confirmed output."
+    },
+    {
+      "output": "employee_contributions",
+      "value": "255.86",
+      "perimeter": "Employee INPS including ordinary credit-sector solidarity where applied",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Both ordinary IVS amounts are 254.01 (2764 x 9.19%). Engine 255.86 minus PagheOpen 254.01 = 1.85, the ordinary credit solidarity charge (2764 x 0.067%, INPS Circular 90/2015 p. 11), absent in the provider."
+    },
+    {
+      "output": "employer_contributions",
+      "value": "743.33",
+      "perimeter": "Employer INPS including ordinary credit-sector solidarity where applied, excluding INAIL on both sides",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Both ordinary INPS amounts are 739.65 (2764 x 26.76%, engine lines 658.11 and 81.54). Engine 743.33 minus PagheOpen 739.65 = 3.68, the ordinary credit solidarity charge (2764 x 0.133%, INPS Circular 90/2015 p. 11), absent in the provider. No INAIL position appears in the export; zero was set on the engine side only to align this comparison."
+    },
+    {
+      "output": "tax",
+      "value": "380.76",
+      "perimeter": "IRPEF after deductions plus cash surtaxes, zero surtaxes on both sides",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "Engine 380.76 = 594.30 - 134.29 - 79.25. PagheOpen 383.04 = 594.91 - 133.61 - 78.26 at displayed cents; the last amount is exported (78.264801) and the ordinary deduction is inferred from the withheld total. Engine minus provider = -0.61 gross tax (1.85 extra deductible INPS x 33%) - 0.68 ordinary deduction - 0.99 further deduction = -2.28. The provider figures are consistent with annualising the March pay at 13 x 2763.84 x (1 - 9.19%) = 32627.96; the engine projects January and February at the lower wage and applies the ABI solidarity and thirteenth bases, yielding 32535.22."
+    },
+    {
+      "output": "net",
+      "value": "2127.22",
+      "perimeter": "Net cash pay before unrelated deductions or advances",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 2126.79 = 2763.84 - 254.01 - 383.04; engine 2127.22 = 2763.84 - 255.86 - 380.76. Engine minus provider = -1.85 INPS + 2.28 less tax = +0.43."
+    },
+    {
+      "output": "tfr",
+      "value": "189.32",
+      "perimeter": "TFR accrued for this ordinary run after the statutory pension offset",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "explained_difference",
+      "explanation": "PagheOpen 190.91 is consistent with 2763.84 / 13.5 - 13.82. Engine 189.32 = 2742.34 / 13.5 - 13.82 at displayed cents. Engine minus provider = -1.59, the 21.50 guarantee divided by 13.5; the guarantee is excluded from the ABI Art. 90 professional-area TFR earnings list but included in the INPS base for the offset."
+    },
+    {
+      "output": "employer_cost",
+      "value": "3696.49",
+      "perimeter": "Gross plus employer INPS and TFR, excluding INAIL on this comparison",
+      "tolerance": "0.01",
+      "rounding": "half_up_cents",
+      "result": "pending",
+      "explanation": "Engine total only: PagheOpen does not export cost and the gross component was typed."
+    }
+  ],
+  "review": {
+    "reviewer": "automated-validation",
+    "date": "2026-12-31",
+    "owner": "maintainer",
+    "review_by": "2027-06-30"
+  },
+  "versions": {
+    "engine": "0.1.0",
+    "bundle": "bundled",
+    "provider": "PagheOpen 02.80.34"
+  },
+  "provider_status": "reconciled",
+  "provider": {
+    "totals": {
+      "employee_contributions": "254.01",
+      "employer_contributions": "739.65",
+      "tax": "383.04",
+      "net": "2126.79",
+      "tfr": "190.91"
+    },
+    "pending": ["base_salary", "gross", "employer_cost"],
+    "progressivi": {
+      "opening": "zero_balances_at_january on the engine side",
+      "jan_feb": "Separate PagheOpen exports abi-typed-5-C3-2026-01.json and abi-typed-5-C3-2026-02.json, each on gross 2736.78 (578.52 over the stand-in wage), positions 1 and 2, not evidence of carried provider balances into March position 3.",
+      "march": "Compared ordinary run; no provider thirteenth run."
+    },
+    "excluded_items": [
+      "ABI base salary and gross were not independently determined by PagheOpen.",
+      "No provider employer cost or INAIL total.",
+      "The stand-in calendar and hours do not test ABI working time or proration."
+    ],
+    "perimeter": {
+      "employee_contributions": "Employee INPS",
+      "employer_contributions": "Employer INPS excluding INAIL",
+      "tax": "IRPEF after deductions plus cash surtaxes",
+      "net": "Net cash pay",
+      "tfr": "Ordinary TFR accrual after statutory pension offset"
+    },
+    "tolerances": {
+      "employee_contributions": "0.01",
+      "employer_contributions": "0.01",
+      "tax": "0.01",
+      "net": "0.01",
+      "tfr": "0.01"
+    },
+    "date": "2026-12-31",
+    "reason": "PagheOpen independently computed deductions, tax, net and TFR on typed pay; the signed-table worksheet remains separate.",
+    "closure_evidence": "Engine minus provider: 1.85 employee and 3.68 employer solidarity; -2.28 tax from the contribution and annual projection; +0.43 net; -1.59 TFR from the guarantee perimeter. All five are explained differences, not matches.",
+    "artifact_sha256": "b4d4bff3423458f2db60cb17102faceebb6ad59fea22b86fc3494c956569a276",
+    "provider_version": "PagheOpen 02.80.34"
+  }
+}

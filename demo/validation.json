@@ -830,6 +830,41 @@
       ],
       "uncovered": []
     },
+    "bancari-abi": {
+      "scenarios": [
+        {
+          "scenario": "ordinary_month",
+          "level": "3A1",
+          "period": "2026-03",
+          "provider": "PagheOpen 02.80.34",
+          "matched": [],
+          "explained": [
+            "employee_contributions",
+            "employer_contributions",
+            "tax",
+            "net",
+            "tfr"
+          ],
+          "not_compared": [
+            "base_salary",
+            "gross",
+            "employer_cost"
+          ]
+        }
+      ],
+      "covered": [
+        "employee_contributions",
+        "employer_contributions",
+        "tax",
+        "net",
+        "tfr"
+      ],
+      "uncovered": [
+        "base_salary",
+        "gross",
+        "employer_cost"
+      ]
+    },
     "chimica-farmaceutica-federchimica": {
       "scenarios": [
         {

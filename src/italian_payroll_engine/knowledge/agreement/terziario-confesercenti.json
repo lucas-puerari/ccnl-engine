@@ -799,10 +799,10 @@
                   "extraction": {
                     "method": "ai",
                     "model": "claude-opus-5-6",
-                    "extraction_timestamp": "2026-12-24T12:00:00Z",
+                    "extraction_timestamp": "2026-12-24T00:00:00Z",
                     "effective_from": "2011-03-01",
                     "verified_by": "claude-opus-5-6",
-                    "verified_at": "2026-12-24T12:00:00Z",
+                    "verified_at": "2026-12-24T00:00:00Z",
                     "verification_status": "verified",
                     "review_id": "2026-12-24-ai-terziario-confesercenti-whole-text"
                   }
@@ -4674,10 +4674,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -4706,10 +4706,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -4738,10 +4738,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -4770,10 +4770,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -4802,10 +4802,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -4834,10 +4834,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -4948,10 +4948,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-13T21:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2023-04-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-13T21:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
         }
@@ -4987,10 +4987,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -5019,10 +5019,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -5051,10 +5051,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -5083,10 +5083,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -5115,10 +5115,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -5147,10 +5147,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-11-13T21:00:00Z",
+                "extraction_timestamp": "2026-11-13T00:00:00Z",
                 "effective_from": "2023-04-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-11-13T21:00:00Z",
+                "verified_at": "2026-11-13T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
               },
@@ -5261,10 +5261,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-13T21:00:00Z",
+          "extraction_timestamp": "2026-11-13T00:00:00Z",
           "effective_from": "2023-04-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-13T21:00:00Z",
+          "verified_at": "2026-11-13T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-11-13-ai-terziario-confesercenti-sales-operators"
         }
@@ -5913,7 +5913,7 @@
     "effective_from": "2023-04-01",
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
-    "source_hash": "515481c19c7e6f662fc3d7a875731bf4774c877222056ec0c90488a9b7a96c36",
+    "source_hash": "03e74e6977d8872b63999d03f882ff98e11a0fc843f5032bb8daf4a90bc03bc6",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7980,10 +7980,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T12:00:00Z",
+            "extraction_timestamp": "2026-12-24T00:00:00Z",
             "effective_from": "2024-04-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T12:00:00Z",
+            "verified_at": "2026-12-24T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-terziario-confesercenti-whole-text"
           }
@@ -8046,10 +8046,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T07:00:00Z",
+          "extraction_timestamp": "2026-12-24T00:00:00Z",
           "effective_from": "2020-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T07:00:00Z",
+          "verified_at": "2026-12-24T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-terziario-confesercenti-sickness-year"
         },
@@ -8172,9 +8172,9 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T07:00:00Z",
+          "extraction_timestamp": "2026-12-24T00:00:00Z",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T07:00:00Z",
+          "verified_at": "2026-12-24T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-terziario-confesercenti-sickness-year"
         }
@@ -8574,10 +8574,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-6",
-          "extraction_timestamp": "2026-12-24T07:00:00Z",
+          "extraction_timestamp": "2026-12-24T00:00:00Z",
           "effective_from": "2026-01-01",
           "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-24T07:00:00Z",
+          "verified_at": "2026-12-24T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-24-ai-terziario-confesercenti-sickness-year"
         }
@@ -8729,9 +8729,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T07:00:00Z",
+            "extraction_timestamp": "2026-12-24T00:00:00Z",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T07:00:00Z",
+            "verified_at": "2026-12-24T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-terziario-confesercenti-sickness-year"
           },
@@ -9174,10 +9174,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T12:00:00Z",
+            "extraction_timestamp": "2026-12-24T00:00:00Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T12:00:00Z",
+            "verified_at": "2026-12-24T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-terziario-confesercenti-whole-text"
           }
@@ -9276,10 +9276,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T12:00:00Z",
+            "extraction_timestamp": "2026-12-24T00:00:00Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T12:00:00Z",
+            "verified_at": "2026-12-24T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-terziario-confesercenti-whole-text"
           }
@@ -9510,10 +9510,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-6",
-            "extraction_timestamp": "2026-12-24T12:00:00Z",
+            "extraction_timestamp": "2026-12-24T00:00:00Z",
             "effective_from": "2026-01-01",
             "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-24T12:00:00Z",
+            "verified_at": "2026-12-24T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-24-ai-terziario-confesercenti-whole-text"
           },
@@ -10476,10 +10476,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T12:00:00Z",
+              "extraction_timestamp": "2026-12-24T00:00:00Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T12:00:00Z",
+              "verified_at": "2026-12-24T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-terziario-confesercenti-whole-text"
             },
@@ -10610,10 +10610,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-6",
-              "extraction_timestamp": "2026-12-24T12:00:00Z",
+              "extraction_timestamp": "2026-12-24T00:00:00Z",
               "effective_from": "2026-01-01",
               "verified_by": "claude-opus-5-6",
-              "verified_at": "2026-12-24T12:00:00Z",
+              "verified_at": "2026-12-24T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-24-ai-terziario-confesercenti-whole-text"
             },

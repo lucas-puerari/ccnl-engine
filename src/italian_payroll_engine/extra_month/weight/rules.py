@@ -26,7 +26,7 @@ from italian_payroll_engine.extra_month.days.rules import absence_days
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+    from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 
 __all__ = ["Share", "WindowWeight", "window_weight"]
 

@@ -55,7 +55,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2023-05-30 |
-| **Ultimo controllo** | 2026-12-30 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-12-01 |
 
 ## Storia dei controlli
@@ -169,6 +169,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-30 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-30 | claude-sonnet-5-6 (ai) | flagged |
+| 2026-12-31 | deepseek-v4.1-flash-free (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The paga base tabellare conglobata of the GPG section (levels Q and 1-6), six tranches from 1/6/2023 to 1/12/2026, against the ipotesi di accordo of 16 February 2024 and the cost-of-labour tables of Ministry of Labour D.D. n. 50 of 8 August 2024.
@@ -753,6 +754,11 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - CHOICE: the anno solare of the comporto counted as the calendar year; the accrual of the ferie in the special and elected office leaves; the eight-hour day of the permits.
     - NOT_CHECKABLE: the 10% INPS contribution on the health funds, the 5% tax on the increases, the indemnity of L. 653/1940, 4 October.
     - The reading of 24 December of the quattordicesima listed the recheck of two rules and had read one: its link is gone, and both were read here.
+
+??? note "Controllo 2026-12-31: deepseek-v4.1-flash-free"
+    **Ambito:** Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule. The quotes were compared with the text by a script.
+
+    - Closed list ("si devono computare esclusivamente i seguenti elementi"), overtime named as left out: overtime and premiums do not count.
 
 ## Minimi con descrizione
 

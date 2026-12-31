@@ -76,9 +76,12 @@ def test_by_hourly_counts_mondays_to_fridays() -> None:
     assert payable_days(_BY_HOURLY, date(2026, 4, 16), date(2026, 4, 30)) == 11
 
 
-def test_daily_quota_divides_by_26() -> None:
-    """Fourteen payable days are fourteen twenty-sixths of a monthly pay."""
-    proration = MonthProration.of(_BY_26, (date(2026, 3, 15), date(2026, 3, 31)))
+@pytest.mark.parametrize("hours", [None, Decimal("7.6")])
+def test_daily_quota_divides_by_26(hours: Decimal | None) -> None:
+    """Fourteen payable days are fourteen twenty-sixths, even with hours stated."""
+    proration = MonthProration.of(
+        _BY_26, (date(2026, 3, 15), date(2026, 3, 31)), daily_hours=hours
+    )
 
     assert proration is not None
     assert (proration.units, proration.divisor) == (Decimal(14), Decimal(26))

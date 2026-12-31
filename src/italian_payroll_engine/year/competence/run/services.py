@@ -14,6 +14,7 @@ from italian_payroll_engine.employment.change.services import (
     month_segments,
 )
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.balance.models import window_days
 from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
 from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
@@ -23,7 +24,6 @@ from italian_payroll_engine.extra_month.leave_share.rules import (
 )
 from italian_payroll_engine.extra_month.models import (
     DEFAULT_MONTH_ACCRUAL_RULE,
-    ExtraMonthAccrual,
     MonthAccrualRule,
 )
 from italian_payroll_engine.extra_month.monthly.services import year_ratei

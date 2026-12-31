@@ -33,6 +33,7 @@ from italian_payroll_engine.contribution.occupational_fund.services import (
     occupational_terms,
 )
 from italian_payroll_engine.contribution.special_fund.services import uplift_excluded
+from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
 from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.employment.spell.models import (
     spell_days,
@@ -54,6 +55,7 @@ from italian_payroll_engine.fund.solidarity.coverage.rules import (
 from italian_payroll_engine.irpef.position.models import FiscalPosition
 from italian_payroll_engine.irpef.prior.rules import conguaglio_intake
 from italian_payroll_engine.leave.services import leave_terms
+from italian_payroll_engine.leave.term.models import TermLeaveDates
 from italian_payroll_engine.pay_item.services import _hours_value
 from italian_payroll_engine.pension_fund.decision.services import pension_terms
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
@@ -116,6 +118,7 @@ def variable_events(
         ),
     )
     events = (*capped_project_events(ctx), *meal_benefit(ctx))
+    employment, contract = request.employment_period, request.contract_type
     base_ctx = _EventHandlerCtx(
         evt_id="",
         cp=ctx.cp,
@@ -147,6 +150,11 @@ def variable_events(
         presence=presence_terms(ctx),
         ccnl_travel=travel_terms(ctx),
         leave=leave_terms(ctx),
+        fixed_term_leave=TermLeaveDates(
+            None if employment is None else employment.started_on, contract
+        )
+        if isinstance(contract, FixedTerm)
+        else None,
         notice=notice_terms(ctx),
         polling_duty=polling_duty_terms(ctx),
         cassa_edile_share=event_cassa_share(ctx),

@@ -956,9 +956,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T22:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T22:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-ance-impiegati-territorial-conditions"
           }
@@ -986,9 +986,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T22:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T22:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-ance-impiegati-territorial-conditions"
           }
@@ -1016,9 +1016,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T22:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T22:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-ance-impiegati-territorial-conditions"
           }
@@ -1406,9 +1406,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -1449,9 +1449,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -1497,9 +1497,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -1552,9 +1552,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -1606,9 +1606,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -1659,9 +1659,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2016,9 +2016,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2059,9 +2059,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2107,9 +2107,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2162,9 +2162,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2216,9 +2216,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2269,9 +2269,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2625,9 +2625,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2668,9 +2668,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2716,9 +2716,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2771,9 +2771,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2825,9 +2825,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -2878,9 +2878,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3281,9 +3281,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3324,9 +3324,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3372,9 +3372,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3427,9 +3427,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3481,9 +3481,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3534,9 +3534,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3891,9 +3891,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3934,9 +3934,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -3982,9 +3982,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4037,9 +4037,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4091,9 +4091,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4144,9 +4144,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4547,9 +4547,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4590,9 +4590,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4638,9 +4638,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4693,9 +4693,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4747,9 +4747,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -4800,9 +4800,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -5157,9 +5157,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -5200,9 +5200,9 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T21:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T21:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-special-allowances"
             }
@@ -5686,7 +5686,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "d0c868e219e06d6efa48f546472fa39220c4258e1128680a200570a63e42caa6",
+    "source_hash": "cc03e5943edfa7f08a14673181ac319fceb052318ad32d4eaf91aef79c29cae8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5976,11 +5976,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T23:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "effective_from": "2010-04-19",
               "verified_by": "gpt-6-sol",
-              "verified_at": "2026-12-13T12:00:00Z",
+              "verified_at": "2026-12-13T00:00:00Z",
               "review_id": "2026-12-13-gpt-edilizia-ance-impiegati-supplementary"
             }
           }
@@ -6020,11 +6020,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T23:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "effective_from": "2010-04-19",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T23:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-part-time"
             }
           }
@@ -6064,11 +6064,11 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-07T23:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "effective_from": "2010-04-19",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-07T23:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-part-time"
             }
           }
@@ -6742,10 +6742,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-07T23:00:00Z",
+            "extraction_timestamp": "2026-12-07T00:00:00Z",
             "effective_from": null,
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-07T23:00:00Z",
+            "verified_at": "2026-12-07T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-07-ai-edilizia-ance-impiegati-premi"
           }
@@ -6813,10 +6813,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-08T01:00:00Z",
+              "extraction_timestamp": "2026-12-07T00:00:00Z",
               "effective_from": null,
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-08T01:00:00Z",
+              "verified_at": "2026-12-07T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-07-ai-edilizia-ance-impiegati-travel"
             }
@@ -9487,6 +9487,27 @@
         ],
         "findings": [
           "PDF page 66: the clause gives the quota \"per il mese di novembre\", on top of the pay of that month. No annual wording. Our reading: whole for who is in service on 4 November, nothing for who is hired later or left before."
+        ],
+        "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-31-claude-opus-tfr-base",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.supplement_tfr"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/ORGANIZZAZIONE/CONTRATTI_E_TABELLE/EDILIZIA/CCNL_EDILIZIA_INDUSTRIA_2010_TESTO_COMPLETO.pdf",
+            "sha256": "ddd11bb850de2e7c642eb662b59e40e36c66e3a534162c505aa1c9a94ac5a00b"
+          }
+        ],
+        "findings": [
+          "Art. 72 is a closed list (\"esclusivamente\") without overtime or premiums: neither counts."
         ],
         "outcome": "confirmed"
       }

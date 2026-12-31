@@ -18,6 +18,7 @@ PUBLIC_FACTS: Mapping[str, str] = MappingProxyType({
     "inail_extra_months_pay": "WorkInjuryEvent.inail_extra_months_pay",
     "inail_ferie_pay": "WorkInjuryEvent.inail_ferie_pay",
     "disease_days_before": "WorkInjuryEvent.disease_days_before",
+    "days_taken_before": "StudyPermitEvent.days_taken_before",
     "contractual_wage_by_year": "WorkInjuryEvent.contractual_wage_by_year",
     "top_up_days_in_year": "WorkInjuryEvent.top_up_days_in_year",
     "daily_pay_before": "WeatherStopEvent.daily_pay_before",

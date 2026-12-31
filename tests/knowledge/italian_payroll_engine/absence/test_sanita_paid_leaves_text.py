@@ -368,6 +368,24 @@ def test_an_unknown_fact_blocks_the_run(event: WorkEvent, facts: set[str]) -> No
     assert result.assurance.payability.value == "not_payable"
 
 
+def test_hourly_violence_leave_uses_half_of_the_previous_workday() -> None:
+    """Art. 53 c. 5, PDF p. 77: a 6-hour February average gives three hours.
+
+    In March, EUR 2,298.21 / 156 x 3 = EUR 44.20. The administration replaces
+    the entire deduction; the 3.6 hours of half a standard March day do not apply.
+    """
+    leave = GenderViolenceLeaveEvent(
+        hours=(LeaveHours(_WEEK[0], Decimal(3)),), days_taken_before=Decimal("89.5")
+    )
+    result = run(leave)
+    (decision,) = (
+        d for d in result.decisions if d.capability == "gender_violence_leave"
+    )
+
+    assert decision.inputs["deduction"] == decision.amount == Decimal("44.20")
+    assert _lost(result) == 0
+
+
 def test_the_violence_leave_lasts_ninety_days() -> None:
     """CCNL 2.11.2022 art. 53 c. 1: the ninetieth is paid, half a day more not."""
     half = (LeaveHours(date(2026, 3, 9), Decimal("3.6")),)

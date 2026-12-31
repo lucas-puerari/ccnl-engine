@@ -13,13 +13,13 @@ from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from italian_payroll_engine.sickness.pay.handlers import _segment_pay
 from italian_payroll_engine.sickness.pay.insurer.rules import (
     CalendarAdvance,
     _calendar_days,
     rounding_of,
 )
 from italian_payroll_engine.sickness.pay.month.rules import segment_adjustments
+from italian_payroll_engine.sickness.pay.segment.rules import _segment_pay
 from italian_payroll_engine.sickness.term.rules import DailyQuota, SicknessTerms
 
 if TYPE_CHECKING:

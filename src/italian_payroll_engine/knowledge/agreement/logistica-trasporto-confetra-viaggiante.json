@@ -687,9 +687,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T00:10:00Z",
+            "extraction_timestamp": "2026-12-18T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T00:10:00Z",
+            "verified_at": "2026-12-18T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-18-ai-logistica-sanilog-apprentices"
           }
@@ -754,9 +754,9 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-19T00:10:00Z",
+            "extraction_timestamp": "2026-12-18T00:00:00Z",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-19T00:10:00Z",
+            "verified_at": "2026-12-18T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-18-ai-logistica-sanilog-apprentices"
           }
@@ -10883,7 +10883,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-    "source_hash": "fe431dbe00693964bdfe6300ded712b2fffc5e8ec3cf4a732ef4064f434ed1c9",
+    "source_hash": "bf5ded9f9dfa8cc99d5668724f27cec3bea548f177f479c66c7329eebcd09bf9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -11213,10 +11213,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-18T23:30:00Z",
+              "verified_at": "2026-12-18T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-18-ai-logistica-part-time"
             },
@@ -11258,10 +11258,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-18T23:30:00Z",
+              "verified_at": "2026-12-18T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-18-ai-logistica-part-time"
             }
@@ -11302,10 +11302,10 @@
             "extraction": {
               "method": "ai",
               "model": "claude-opus-5-5",
-              "extraction_timestamp": "2026-12-18T23:30:00Z",
+              "extraction_timestamp": "2026-12-18T00:00:00Z",
               "effective_from": "2025-01-01",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-18T23:30:00Z",
+              "verified_at": "2026-12-18T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-18-ai-logistica-part-time"
             }
@@ -11909,10 +11909,10 @@
           "extraction": {
             "method": "ai",
             "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-12-18T23:30:00Z",
+            "extraction_timestamp": "2026-12-18T00:00:00Z",
             "effective_from": "2025-01-01",
             "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-12-18T23:30:00Z",
+            "verified_at": "2026-12-18T00:00:00Z",
             "verification_status": "verified",
             "review_id": "2026-12-18-ai-logistica-part-time"
           }
@@ -13231,7 +13231,7 @@
             "method": "ai",
             "model": "claude-opus-5-5",
             "extraction_timestamp": "2026-11-09T23:30:20Z",
-            "verified_at": "2026-12-13T21:00:00Z",
+            "verified_at": "2026-12-13T00:00:00Z",
             "verification_status": "verified",
             "verified_by": "claude-opus-5-5",
             "review_id": "2026-12-13-gpt-logistica-trasporto-confetra-viaggiante-recheck"
@@ -13422,10 +13422,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-12-18T23:00:00Z",
+          "extraction_timestamp": "2026-12-18T00:00:00Z",
           "effective_from": "2025-01-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-18T23:00:00Z",
+          "verified_at": "2026-12-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-18-ai-logistica-travel-six-hours"
         },
@@ -13638,9 +13638,9 @@
         "extraction": {
           "method": "ai",
           "model": "gpt-6-sol",
-          "extraction_timestamp": "2026-12-16T10:00:00Z",
+          "extraction_timestamp": "2026-12-16T00:00:00Z",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-12-16T16:00:00Z",
+          "verified_at": "2026-12-16T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-logistica-viaggiante-notice",
           "effective_from": "2025-09-25"
@@ -13674,10 +13674,10 @@
               "extraction": {
                 "method": "ai",
                 "model": "claude-opus-5-5",
-                "extraction_timestamp": "2026-12-18T16:00:00Z",
+                "extraction_timestamp": "2026-12-18T00:00:00Z",
                 "effective_from": "2025-01-01",
                 "verified_by": "claude-opus-5-5",
-                "verified_at": "2026-12-18T16:00:00Z",
+                "verified_at": "2026-12-18T00:00:00Z",
                 "verification_status": "verified",
                 "review_id": "2026-12-18-ai"
               },
@@ -13915,9 +13915,9 @@
             "extraction": {
               "method": "ai",
               "model": "gpt-6-sol",
-              "extraction_timestamp": "2026-12-16T10:00:00Z",
+              "extraction_timestamp": "2026-12-16T00:00:00Z",
               "verified_by": "claude-opus-5-5",
-              "verified_at": "2026-12-16T16:00:00Z",
+              "verified_at": "2026-12-16T00:00:00Z",
               "verification_status": "verified",
               "review_id": "2026-12-16-ai-logistica-viaggiante-notice",
               "effective_from": "2025-09-25"

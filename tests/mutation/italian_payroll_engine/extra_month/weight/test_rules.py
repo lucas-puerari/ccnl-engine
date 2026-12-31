@@ -10,7 +10,7 @@ from typing import cast
 import pytest
 
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.extra_month.models import ExtraMonthAccrual
+from italian_payroll_engine.extra_month.accrual.models import ExtraMonthAccrual
 from italian_payroll_engine.extra_month.schedule.models import (
     ExtraMonthKind,
     ExtraMonthSchedule,

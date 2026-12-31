@@ -1463,10 +1463,10 @@
         "extraction": {
           "method": "ai",
           "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "extraction_timestamp": "2026-10-18T00:00:00Z",
           "effective_from": "2024-03-01",
           "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-10-18T13:00:00Z",
+          "verified_at": "2026-10-18T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-10-18-ai-accrual-rule"
         }
@@ -5506,7 +5506,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "2d24946c1316ba5632f8ac865e4e9a37617a07e68649dc79ccc1f338d97f98b3",
+    "source_hash": "9a52ad552438a4b72725ac928e933c3a9efbae930269b0e85df9ad62ebcb0625",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -53,7 +53,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-06-18 |
-| **Ultimo controllo** | 2026-12-27 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2024-07-01 |
 
 ## Storia dei controlli
@@ -97,6 +97,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-27 | claude-sonnet-5-6 (ai) | corrected |
 | 2026-12-27 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-27 | gpt-6-sol (ai) | corrected |
+| 2026-12-31 | deepseek-v4.1-flash-free (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The minimi nazionali di stipendio mensile conglobato of the seven categories against the signed CCNL of 18 June 2024.
@@ -315,6 +316,11 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     - Disagreement on the injury: the indemnity of the first three days holds the share of the extra months, 7.80 a day at level 6. Kept as declared: the extra months are paid whole at their date.
     - Exactly ten years of service are in the band 'da 5 a 10 anni' of the sickness, where the file opens the next one at 120 months: one day of difference.
     - The ferie left at the end, the fine of four hours, the day without pay at a 26th and the whole month of the probation are on the pages; that a fraction above fifteen days is a month of ferie is ours, declared.
+
+??? note "Controllo 2026-12-31: deepseek-v4.1-flash-free"
+    **Ambito:** Whether overtime and premiums enter the base of the severance pay, read on the text of the clause after another model had written the rule. The quotes were compared with the text by a script.
+
+    - The clause refers to the law on severance pay ("si intendono qui integralmente richiamate"): overtime and premiums count when regular.
 
 ## Minimi con descrizione
 

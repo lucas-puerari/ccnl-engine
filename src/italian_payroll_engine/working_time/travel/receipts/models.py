@@ -2,10 +2,32 @@
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict
+from datetime import date
+from decimal import Decimal
+
+from pydantic import BaseModel, ConfigDict, Field
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
+from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.working_time.travel.band.models import TravelAllowanceBand
+
+
+class MonthlyMissionReceipts(BaseModel):
+    """Domestic mission days paid as receipts rather than a diaria.
+
+    A month within ``receipt_days`` is paid on receipts. Past them the diaria
+    covers every day, but for the categories of ``always_for`` the first
+    ``receipt_days`` stay on receipts.
+    """
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    effective_from: date
+    receipt_days: int = Field(ge=1)
+    always_for: tuple[WorkerCategory, ...] = ()
+    short_range_km: Decimal = Field(gt=0)
+    provenance: RuleProvenance
 
 
 class MissionExpenses(BaseModel):

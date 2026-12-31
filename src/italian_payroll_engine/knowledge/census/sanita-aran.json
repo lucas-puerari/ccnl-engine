@@ -162,11 +162,13 @@
         "section": "Arts. 36 c. 1 and 53 c. 6"
       },
       "discriminant": "notice_schedule",
-      "rule": "ccnl/sanita-aran:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Allow approved whole-day legacy leave during notice, deducting it from the residual available for cashout."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_whole_days_of_old_leave_during_notice_reduce_cashout"
+      ],
+      "remediation": "PDF pp. 55 and 80: enter approved whole days of prior-year leave within notice; these consume the balance without extending notice."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -280,11 +282,15 @@
         "section": "Art. 68 c. 7"
       },
       "discriminant": "criminal_suspension",
-      "rule": "ccnl/sanita-aran:base_salary",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.criminal_suspension",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Keep half tabular salary plus stated RIA; the named suspension rule only supports a 30-day quota, not Sanità’s 26-day divisor."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_criminal_suspension_preserves_half_tabular_ria_and_family_allowance[full-month]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_criminal_suspension_preserves_half_tabular_ria_and_family_allowance[two-payable-days]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_criminal_suspension_text.py::test_suspension_reduces_march_rateo_without_cancelling_it"
+      ],
+      "remediation": "PDF p. 81: retain half the tabular plus actual RIA, not DEP; use 26 for certified payable days in a partial month and state any family award separately."
     },
     {
       "id": "base_salary_daily_divisor",
@@ -633,11 +639,13 @@
         "section": "Art. 67 cc. 1-3"
       },
       "discriminant": "paid_precautionary",
-      "rule": "ccnl/sanita-aran:disciplinary_suspension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.absence_rules.reasons",
       "calculation": "disciplinary_suspension",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain pay during the inquiry and reconcile only the final unpaid sanction, crediting time already served."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_paid_precautionary_days_are_credited_once_to_the_sanction"
+      ],
+      "remediation": "PDF p. 80: pay pending days up to 30. Reclassify only the sanctioned dates once; reconcile previously paid credited days in their original periods."
     },
     {
       "id": "disciplinary_suspension_ten_days_unpaid",
@@ -765,11 +773,14 @@
         "section": "Art. 51 c. 1 f, h"
       },
       "discriminant": "fixed_term_bank",
-      "rule": "ccnl/sanita-aran:medical_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules.medical_visit_fixed_term_bank",
       "calculation": "medical_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate and round the visit bank for eligible fixed terms, then carry usage into a permanent job in the same year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_medical_visits_text.py::test_fixed_term_visit_bank_rounds_up_and_carries_to_permanent",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_medical_visits_text.py::test_short_fixed_term_has_no_contractual_visit_bank"
+      ],
+      "remediation": "PDF pp. 74–75: require six agreed months; prorate and round visit hours. Include earlier SSN fixed-term usage when permanent hiring falls in the same year."
     },
     {
       "id": "military_recall_public_difference",
@@ -869,11 +880,15 @@
         "section": "Art. 23 c. 6"
       },
       "discriminant": "function_absorption_over_5000",
-      "rule": "ccnl/sanita-aran:overtime",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_assignment_absorption",
       "calculation": "overtime",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use the actual fixed-plus-variable function allowance for overtime absorption and keep standby call-out pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[4910-a-year]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[5300-a-year]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_hours_text.py::test_medium_assignment_uses_the_local_variable_award_for_absorption[certified-standby-call]"
+      ],
+      "remediation": "PDF p. 34: add assignment_variable to fixed pay annually; absorb cash overtime above EUR 5,000. State the rate for approved standby call-outs separately."
     },
     {
       "id": "overtime_night_holiday_30",
@@ -1019,11 +1034,15 @@
         "section": "Art. 50 c. 1 a"
       },
       "discriminant": "exam_days",
-      "rule": "ccnl/sanita-aran:paid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.study_permits.exam_selection",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Retain ordinary pay for up to eight approved exam, selection or optional training days per year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_exam_days_text.py::test_approved_exam_days_keep_monthly_pay_within_the_limit[annual]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_exam_days_text.py::test_approved_exam_days_keep_monthly_pay_within_the_limit[compressed-week]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_exam_days_text.py::test_approved_exam_days_keep_monthly_pay_within_the_limit[six-month-term]"
+      ],
+      "remediation": "PDF p. 74: enter one approved exam, selection or training day with prior use; eight available before schedule and term proration. Carry eligible SSN use."
     },
     {
       "id": "paid_leave_fixed_term_six_months",
@@ -1053,7 +1072,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Prorate daily absence entitlements on the experimental four-day schedule, except marriage leave."
+      "remediation": "PDF p. 40: the four-day annual and exam banks are priced; other contractual daily entitlements need separate checks. Do not prorate marriage leave."
     },
     {
       "id": "paid_leave_marriage",
@@ -1346,11 +1365,14 @@
         "section": "Art. 82 c. 2"
       },
       "discriminant": "top_rating_floor",
-      "rule": "ccnl/sanita-aran:performance_bonus",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.rating_premium_floor",
       "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check the local award against 30% of the mean positive rating award; no national mean is supplied."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_rating_text.py::test_top_rating_uplift_uses_the_positive_rating_mean[national-floor]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_rating_text.py::test_top_rating_uplift_uses_the_positive_rating_mean[higher-local-award]"
+      ],
+      "remediation": "PDF p. 93: certify top-rating selection and the positive cohort mean. Add at least 30% of that mean, honoring a higher local uplift."
     },
     {
       "id": "performance_bonus_veterinary_out_of_hours",
@@ -1947,11 +1969,14 @@
         "section": "Art. 22 c. 13"
       },
       "discriminant": "assignment_revocation_lower_areas",
-      "rule": "ccnl/sanita-aran:salary_preservation",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#levels[*].fixed_allowances",
       "calculation": "salary_preservation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "After qualified 15-year service and reorganization without a new assignment, pay one area DEP as a nonabsorbable personal amount."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_revoked_lower_area_assignment_adds_one_protected_differential[operator]",
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_revoked_lower_area_assignment_adds_one_protected_differential[assistant]"
+      ],
+      "remediation": "PDF p. 33: after certified reorganization without reassignment, 15 continuous assignment years and qualifying ratings, pay one nonabsorbable area DEP."
     },
     {
       "id": "salary_preservation_interarea_progression",
@@ -2007,11 +2032,13 @@
         "section": "Art. 25 c. 9"
       },
       "discriminant": "probation_reintegration",
-      "rule": "ccnl/sanita-aran:salary_preservation",
+      "rule": "src/italian_payroll_engine/compensation/individual/inputs.py#IndividualElement",
       "calculation": "salary_preservation",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "On failed probation or withdrawal from the new public appointment, restore the former area, profile, DEP and personal balance."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_surviving_text.py::test_pay_after_certified_return_from_probation_restores_previous_elements"
+      ],
+      "remediation": "PDF p. 37: for certified return, restore the recorded area and profile and declare the earned DEP and residual personal pay, with their prior terms."
     },
     {
       "id": "salary_preservation_same_area_profile_change",
@@ -2303,11 +2330,13 @@
         "section": "Art. 62 c. 2"
       },
       "discriminant": "fixed_term_prorated",
-      "rule": "ccnl/sanita-aran:study_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.study_permits.right_to_study.fixed_term_bank",
       "calculation": "study_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Prorate the 150-hour bank for terms of six continuous months or longer by the portion of the contract falling in the year."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_absences_text.py::test_fixed_term_study_bank_uses_agreed_days_in_the_year"
+      ],
+      "remediation": "PDF p. 88: from six continuous months including extensions, apportion 150 hours by calendar-year overlap; report institutionally approved hours only."
     },
     {
       "id": "study_leave_part_time_student",
@@ -2382,11 +2411,14 @@
         "section": "Art. 50 c. 10"
       },
       "discriminant": "fixed_term_expiry",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.exempt_endings.fixed_term_expiry",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Do not post notice at agreed expiry or the early return of the substituted worker."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[term]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[substitute-return]"
+      ],
+      "remediation": "PDF pp. 72–73: certify actual expiry, including an earlier return on a substitution contract; neither party owes a notice payment."
     },
     {
       "id": "termination_notice_incapacity_indemnity",
@@ -2416,11 +2448,13 @@
         "section": "Art. 25 cc. 11-12"
       },
       "discriminant": "probation_exemption",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.exempt_endings.new_appointment_probation_waiver",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude origin-job notice when the new appointment qualifies for the contractual waiver of probation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[waiver]"
+      ],
+      "remediation": "PDF pp. 37–38: certify the new appointment waiver under c. 11 a-b or c. 12; exempt the former employment only, not a mere internal grade change."
     },
     {
       "id": "termination_notice_research_probation",
@@ -2431,11 +2465,14 @@
         "section": "Art. 8 c. 6"
       },
       "discriminant": "research_probation",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/termination/notice/protection/rules.py#in_probation",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No notice is owed on exit at any point in the two-month research probation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_research_probation_ends_without_notice[employer]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_end_text.py::test_research_probation_ends_without_notice[worker]"
+      ],
+      "remediation": "PDF pp. 19–20: state the certified probation end; either party can withdraw within the two-month research probation with no notice or indemnity."
     },
     {
       "id": "termination_notice_retirement_age",
@@ -2446,11 +2483,13 @@
         "section": "Art. 73 c. 2"
       },
       "discriminant": "retirement_age",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.exempt_endings.mandatory_retirement",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "On automatic age-limit retirement, end the contract on the prescribed date with no notice indemnity."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[age-limit]"
+      ],
+      "remediation": "PDF p. 86: mark compulsory age or service limit and the prescribed last day; eligibility for an ordinary pension alone does not waive notice."
     },
     {
       "id": "termination_notice_revoked_recruitment",
@@ -2461,11 +2500,13 @@
         "section": "Art. 39 c. 3"
       },
       "discriminant": "revoked_recruitment",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.exempt_endings.recruitment_revoked",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Do not post notice when the underlying recruitment procedure is annulled or revoked."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[revocation]"
+      ],
+      "remediation": "PDF p. 58: use the certified annulment or revocation of the underlying recruitment, not ordinary dismissal, and settle accrued pay separately."
     },
     {
       "id": "termination_notice_service_bands",
@@ -2696,11 +2737,13 @@
         "section": "Art. 90 c. 2"
       },
       "discriminant": "offsite_transport",
-      "rule": "ccnl/sanita-aran:travel_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.travel_allowance.documented_refunds.offsite_transport",
       "calculation": "travel_reimbursement",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Reimburse authorized public transport or taxi receipts on temporary offsite service; mileage-only input does not cover these costs."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_travel_text.py::test_approved_offsite_transport_receipts"
+      ],
+      "remediation": "PDF p. 133: repay documented eligible fares and preauthorized taxis as separate actual expenses; declare the certified exempt amount."
     },
     {
       "id": "union_assembly_paid_hours",
@@ -2822,11 +2865,13 @@
         "section": "Art. 53 c. 5"
       },
       "discriminant": "hourly_half_workday",
-      "rule": "ccnl/sanita-aran:violence_leave",
+      "rule": "src/italian_payroll_engine/absence/insured/public/handlers.py#handle_public_violence",
       "calculation": "violence_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Use half the preceding month’s average workday when paid violence leave is approved on an hourly basis."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_sanita_paid_leaves_text.py::test_hourly_violence_leave_uses_half_of_the_previous_workday"
+      ],
+      "remediation": "PDF p. 77: enter half the average daily hours in the month before leave begins; the administration pays those hours and consumes half a day."
     },
     {
       "id": "violence_leave_ninety_days",
@@ -2889,11 +2934,13 @@
         "section": "Art. 90 c. 3"
       },
       "discriminant": "offsite_return_travel",
-      "rule": "ccnl/sanita-aran:working_time",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.time_supplements.overtime_bands",
       "calculation": "working_time",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Count the trip from the usual site and back as working time for approved temporary offsite service."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_sanita_travel_text.py::test_offsite_round_trip_time_counts_once"
+      ],
+      "remediation": "PDF p. 133: include both legs from the usual site in work hours; report only approved excess as overtime, never travel already covered by salary."
     },
     {
       "id": "working_time_weekly",
