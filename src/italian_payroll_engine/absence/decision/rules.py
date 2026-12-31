@@ -49,6 +49,8 @@ def _rule_cited(
     rules = stated_rules(terms)
     if rules is None:
         return RULE_PATH, None
+    if quota.declared_reading and rules.declared_day_provenance is not None:
+        return f"{RULE_PATH}.declared_day_provenance", rules.declared_day_provenance.location
     by_hour = not quota.declared_reading and quota.divisor == quota.base.divisor
     if by_hour and rules.hours is not None:
         return f"{RULE_PATH}.hours", rules.hours.provenance.location

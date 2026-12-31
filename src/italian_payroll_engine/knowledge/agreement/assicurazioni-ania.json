@@ -19514,7 +19514,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
-    "source_hash": "39c685dae70ca94d772939e515e648fafcfd25d18e39cd1634180518ed30ff77",
+    "source_hash": "4ec3206ff2391355160bfbbf405845bfa93d13631dfdb654c6190ace2113889a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20067,6 +20067,30 @@
           "verification_status": "unverified",
           "effective_from": "2023-01-01"
         }
+      },
+      "declared_reading": true,
+      "declared_day_provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "helvetia-2005-company-agreement",
+            "title": "Helvetia company agreement, 3 February 2005",
+            "kind": "associazione",
+            "url": "https://www.fisac-cgil.it/wp-content/uploads/2013/03/CIA-HELVETIA-ASSICURAZIONI-2005.pdf",
+            "sha256": "0860050fc1c12cafaa7552b5f36b1a0e4e776196c39e7c10bbe796e29e94a99e",
+            "published_on": "2005-02-03"
+          },
+          "section": "Chapter XV",
+          "quote": "il valore su base mensile di 1/30 o il valore su base\nannua di 1/360.",
+          "page": "34"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T11:56:33Z",
+          "verification_status": "unverified"
+        },
+        "transformation": "Use 1/30 of monthly pay for a whole working day of unpaid absence, a declared reading of the insurer practice rather than a national absence clause. It does not change the ordinary day quota or special settlements."
       }
     },
     "leave_rules": {
