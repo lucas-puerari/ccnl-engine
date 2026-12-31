@@ -1491,11 +1491,13 @@
         "section": "Articolo 192"
       },
       "discriminant": "good_cause_resignation",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement notice indemnity upon just-cause resignation; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_just_cause_resignation_pays_notice_to_the_worker"
+      ],
+      "remediation": "Pay the dismissal-band indemnity on an immediate just-cause resignation, including the employer misconduct described in art. 192 c. 2."
     },
     {
       "id": "termination_notice_level_and_tenure",
@@ -1541,11 +1543,13 @@
         "section": "Articolo 169"
       },
       "discriminant": "no_notice_after_comporto",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement no notice indemnity after sick-leave protection expiry; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_after_certified_comporto_expiry_no_notice_is_due"
+      ],
+      "remediation": "Suppress the notice indemnity only on a certified dismissal when the protected period has expired and the worker cannot resume; preserve TFR."
     },
     {
       "id": "termination_notice_substitute_and_deduction",
@@ -1573,11 +1577,13 @@
         "section": "Articolo 194"
       },
       "discriminant": "marriage_resignation",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement TFR but no notice indemnity on marriage resignation; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.notice",
+      "calculation": "termination_tfr",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_fiavet_notice_text.py::test_marriage_resignation_settles_tfr_after_worked_notice"
+      ],
+      "remediation": "Settle certified marriage resignation after probation and ordinary worked notice; pay TFR without a notice substitute. Verify documents outside payroll."
     },
     {
       "id": "termination_tfr_military_service_revaluation",
@@ -1605,9 +1611,9 @@
       "discriminant": "pre_1982",
       "rule": "",
       "calculation": "src/italian_payroll_engine: termination_tfr",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement historical pre-June 1982 amounts and monthly rounding; collect exact test."
+      "remediation": "Art. 198 c. 3 p. 76: “fino al 31 maggio 1982”. No service worked in 2026 qualifies; any historic value enters as an opening balance, not a 2026 accrual."
     },
     {
       "id": "termination_tfr_supplementary_conguaglio",

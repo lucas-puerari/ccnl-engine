@@ -60,6 +60,36 @@ def _domestic(**changes: object) -> NoticeTerms:
 
 
 @pytest.mark.parametrize(
+    ("cause", "configured", "roles", "excluded"),
+    [
+        (_D, True, frozenset({_ROLE}), True),
+        (_D, True, None, False),
+        (_D, True, frozenset({"different"}), False),
+        (_R, True, frozenset({_ROLE}), False),
+        (_D, False, frozenset({_ROLE}), False),
+        (_D, None, frozenset({_ROLE}), False),
+    ],
+)
+def test_only_a_configured_and_stated_dismissal_excludes_notice(
+    cause: TerminationCause,
+    configured: bool | None,
+    roles: frozenset[str] | None,
+    excluded: bool,
+) -> None:
+    """The role alone does not affect a worker outside the contractual exclusion."""
+    rules = (
+        None
+        if configured is None
+        else _rules().model_copy(
+            update={"dismissal_without_notice_role": _ROLE if configured else None}
+        )
+    )
+    terms = _terms(rules=rules, roles=roles)
+    expected = "notice_excluded_on_dismissal" if excluded else None
+    assert nil_reason(_ACT, terms, cause) == expected
+
+
+@pytest.mark.parametrize(
     ("until", "within"),
     [(None, False), (date(2026, 3, 9), False), (_DAY, True), (date(2026, 4, 1), True)],
 )

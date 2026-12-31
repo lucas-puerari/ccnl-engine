@@ -5429,7 +5429,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "cb85e198ebc383b59d4e5cdcc2daf25a180b1435962a0ce785ad8bd30923b860",
+    "source_hash": "ec97b60f0ab296ea671b53f5557cf2eccbd3c9dbfc46b68660ddf3ec029fd4dc",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -6989,7 +6989,7 @@
           "section": "Art. 59 c. 4, Arts. 189-190",
           "quote": "con un preavviso di trenta giorni decorrente dal medesimo termine. Durante il periodo di preavviso continua a trovare applicazione la disciplina del contratto di apprendistato."
         },
-        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 59 c. 4: a withdrawal at the end of apprenticeship takes 30 days from the end of training; the normal level notice is displaced for this case only.",
+        "transformation": "Art. 189 for dismissal and resignation alike, from the next 1st or 16th, by service up to 5 years (60 months), up to 10 (120) and beyond; level groups A and B (QA, QB), 1, 2 and 3, 4 and 5, 6S, 6 and 7. The indemnity is the normal pay of the period (art. 190 c. 1). The renewal of 26 July 2024 (CNEL 194646) does not rewrite art. 189; its art. 174 refers to 'art. 209' for the notice of a resignation in maternity, a cross-reference read as the same notice. Art. 190 c. 4: the notice of a dismissal does not start during sickness or ferie ('Nei casi di licenziamento il preavviso non può avere inizio né durante la malattia né durante le ferie'): it starts after them (start_deferred_on_dismissal), with no interruption once started. Art. 59 c. 4: a withdrawal at the end of apprenticeship takes 30 days from the end of training; the normal level notice is displaced for this case only. Art. 169 c. 4, p. 66 (\"esclusa l'indennità sostitutiva di preavviso\"): on certified expiry of protection, including any extension, with continued sickness preventing return, the employer states certified_comporto_expiry; no substitute notice is paid and TFR remains due.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -6999,7 +6999,8 @@
         }
       },
       "start_deferred_on_dismissal": true,
-      "apprentice_end_days": 30
+      "apprentice_end_days": 30,
+      "dismissal_without_notice_role": "certified_comporto_expiry"
     },
     "paid_training": {
       "apprentices_only": true,
