@@ -2496,11 +2496,13 @@
         "section": "Art. 9 - Apprendistato"
       },
       "discriminant": "apprentice",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted sickness/apprentice amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_apprentice_waiting_pay"
+      ],
+      "remediation": "Recheck the apprentice referral to ordinary Art. 48 after probation if the training agreement is renewed."
     },
     {
       "id": "sickness_child_under_4_2027",
@@ -2541,11 +2543,15 @@
         "section": "Art. 48 - Conservazione del posto"
       },
       "discriminant": "disabled_extended_2027",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted sickness/disabled_extended_2027 amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_2027_disability_extension[junior]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_2027_disability_extension[middle]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_2027_disability_extension[senior]"
+      ],
+      "remediation": "Confirm the 2027 start and each calendar-day addition at the 80% target for a worker with certified disability."
     },
     {
       "id": "sickness_during_cig_net_guarantee",
@@ -2556,11 +2562,13 @@
         "section": "Art. 23"
       },
       "discriminant": "during_cig_net_guarantee",
-      "rule": "ccnl/metalmeccanico-confimi-pmi:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "No matching clause-specific value and engine path in this agreement bundle; add the quoted sickness/during_cig_net_guarantee amount/eligibility and calculation to the bundle and engine, then collect a CCNL-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_cig_net_guarantee"
+      ],
+      "remediation": "Verify that the supplied comparable net pay is for the sick days in reduced hours, not for a separate zero-hours suspension."
     },
     {
       "id": "sickness_hospital_extra_61",
@@ -2574,8 +2582,12 @@
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.hospital_stay",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains work_rules.sickness_rules.cumulation.hospital_stay (engine reads this field); collect an exact pytest node for metalmeccanico-confimi-pmi and sickness_hospital_extra_61 comparing the quoted amounts, thresholds and eligibility. No collected clause-specific node establishes this full variant."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_qualifying_stay[10-139.43]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_qualifying_stay[11-154.92]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_hospital_full_rate_cap"
+      ],
+      "remediation": "The stay threshold and cap are tested; the more favourable reading of 'in aggiunta' would also preserve ordinary full-pay days after discharge."
     },
     {
       "id": "sickness_oncology_exam_hours",
@@ -2603,9 +2615,13 @@
       "discriminant": "paid_122_153_214_then_80",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.bands",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains work_rules.sickness_rules.cumulation.bands (engine reads this field); collect an exact pytest node for metalmeccanico-confimi-pmi and sickness_paid_122_153_214_then_80 comparing the quoted amounts, thresholds and eligibility. No collected clause-specific node establishes this full variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_full_then_eighty[junior]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_full_then_eighty[middle]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_full_then_eighty[senior]"
+      ],
+      "remediation": "Confirm the three net target transitions with statutory offsets and separately review the exact anniversary cutoffs."
     },
     {
       "id": "sickness_repeated_short_absence_66_50",
@@ -2618,9 +2634,12 @@
       "discriminant": "repeated_short_absence_66_50",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.short_absences",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains work_rules.sickness_rules.cumulation.short_absences (engine reads this field); collect an exact pytest node for metalmeccanico-confimi-pmi and sickness_repeated_short_absence_66_50 comparing the quoted amounts, thresholds and eligibility. No collected clause-specific node establishes this full variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_repeated_short_events[3-102.25]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_repeated_short_events[4-77.46]"
+      ],
+      "remediation": "Confirm the short-event ranks are calendar-year ranks and review the documentation for each exclusion from the penalty."
     },
     {
       "id": "sickness_reset_61_days",
@@ -2633,9 +2652,12 @@
       "discriminant": "reset_61_days",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/metalmeccanico-confimi-pmi.json#work_rules.sickness_rules.cumulation.reset_after_days",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle contains work_rules.sickness_rules.cumulation.reset_after_days (engine reads this field); collect an exact pytest node for metalmeccanico-confimi-pmi and sickness_reset_61_days comparing the quoted amounts, thresholds and eligibility. No collected clause-specific node establishes this full variant."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_restart_after_sixty_one_days[60-123.94]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_confimi_signed_bands_text.py::test_restart_after_sixty_one_days[61-154.92]"
+      ],
+      "remediation": "Recheck the pay-only restart after 61 calendar days back at work; the three-year protection account is separate."
     },
     {
       "id": "sickness_unpaid_leave_24_month",

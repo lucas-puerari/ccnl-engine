@@ -1513,7 +1513,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/metalmeccanico-confimi-pmi",
       "ruleset_version": "2025.1",
-      "source_hash": "5516737f46d8290aabb506f6611a46891d7bd24053881eb7134468eb0ce6e171",
+      "source_hash": "60af4a2143bb1afb69bea6a6e40ecab37abee0723ba00eb3382a41be9be86b53",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/metalmeccanico-confimi-pmi.json.gz"
@@ -4178,7 +4178,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "9bc8a1729b5f3b2b85c9c2d4eab93235f7bca4cb9903b50327edcc6e2a72173d",
+      "source_hash": "bc31d3135686368950926d81eb5cb2c6440e8fb8d4a28865993020ac125ed34c",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/metalmeccanico-confimi-pmi.json.gz",
