@@ -150,7 +150,13 @@ def clause_pay_end(clause: ProbationExitPay, last: date) -> date:
     return last.replace(day=calendar.monthrange(last.year, last.month)[1])
 
 
-def first_day_after_maximum(clause: ProbationExitPay, hired: date, level: str) -> date:
+def first_day_after_maximum(
+    clause: ProbationExitPay,
+    hired: date,
+    level: str,
+    category: WorkerCategory | None = None,
+    roles: frozenset[str] | None = None,
+) -> date:
     """Return the first day past the ordinary maximum, before extensions.
 
     On a 1 March hire the 30th day is 30 March; a 31 March dismissal
@@ -158,8 +164,15 @@ def first_day_after_maximum(clause: ProbationExitPay, hired: date, level: str) -
     A three-month maximum from that hire ends on 31 May.
 
     Returns:
-        The hire date advanced by the level days, or the general months.
+        The hire date advanced by the category days, the matching role's
+        general months, the level days or finally the general months.
     """
+    if category is not None and category in clause.longest_days_by_category:
+        return hired + timedelta(days=clause.longest_days_by_category[category])
+    if roles and not roles.isdisjoint(
+        clause.longest_months_roles_by_level.get(level, ())
+    ):
+        return months_after(hired, clause.longest_months)
     days = clause.longest_days_by_level.get(level)
     if days is not None:
         return hired + timedelta(days=days)
@@ -186,9 +199,25 @@ def probation_unknown(
         return None
     until = period.probation_until
     if until is None and last >= first_day_after_maximum(
-        clause, period.started_on, level
+        clause, period.started_on, level, category, roles
     ):
-        return None
+        if (
+            level not in clause.longest_months_roles_by_level
+            or category in clause.longest_days_by_category
+            or last >= months_after(period.started_on, clause.longest_months)
+        ):
+            return None
+        return CalculationIssue(
+            code="probation_duties_unknown",
+            capability="base_salary",
+            message=(
+                "the shorter probation limit is used because longer-limit duties "
+                "are not stated; certify the duties and actual probation end"
+            ),
+            status=CalculationStatus.PROVISIONAL,
+            fact="roles",
+            blocks=False,
+        )
     if until is not None and last > until:
         return None
     fact = _missing(clause, period, category, roles)

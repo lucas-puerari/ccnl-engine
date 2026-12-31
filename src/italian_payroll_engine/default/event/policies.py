@@ -171,6 +171,12 @@ EVENT_DEFAULTS: Mapping[str, FieldDefault] = {
         "without a caller rate have no separate tax, with a blocker",
     ),
     "BonusEvent.tfr_relevant": absence_is_fact("left to the CCNL, or out"),
+    "BonusEvent.positive_rating_mean": absence_is_fact(
+        "no certified selection for the contractual top-rating premium"
+    ),
+    "BonusEvent.local_rating_premium": absence_is_fact(
+        "no higher locally certified payment than the binding national floor"
+    ),
     "BonusEvent.support_contributions_due": absence_is_fact(
         "unneeded for ordinary bonuses; a bilateral fund award must state its "
         "contribution treatment"

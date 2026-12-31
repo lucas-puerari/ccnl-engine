@@ -38,6 +38,9 @@ from italian_payroll_engine.event.facade import (
 )
 from italian_payroll_engine.event.standard.handlers import _standard_event_gross
 from italian_payroll_engine.types import present
+from italian_payroll_engine.working_time.overtime.assignment.rules import (
+    assignment_absorption,
+)
 from italian_payroll_engine.working_time.overtime.exclusion.rules import (
     role_exclusion_notices,
 )
@@ -102,7 +105,10 @@ def _overtime(
     _check_overtime_bank_tier(event, bands)
     rate = resolve_overtime_rate(event, bands)
     check_banked(event, bands.bank_share, rate.hourly_amount)
-    paid, decisions = hourly_paid(event, rate, hourly)
+    overtime_hourly, absorbed = assignment_absorption(event, hourly)
+    paid, decisions = hourly_paid(event, rate, overtime_hourly)
+    if absorbed is not None:
+        return WorkResolution(replace(paid, multiplier=Decimal(0)), (absorbed,))
     if event.banked:
         share = present(bands.bank_share)
         paid_by = rate.derived_band

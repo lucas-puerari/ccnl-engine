@@ -15,6 +15,9 @@ from italian_payroll_engine.working_time.hourly.models import (
     HourlyVariants,
 )
 from italian_payroll_engine.working_time.overlap import rules as overlap
+from italian_payroll_engine.working_time.overtime.assignment.rules import (
+    AssignmentAbsorption,
+)
 from italian_payroll_engine.working_time.overtime.day.rules import DailyCount
 from italian_payroll_engine.working_time.overtime.elastic.models import ElasticAllowance
 from italian_payroll_engine.working_time.overtime.limit.models import AnnualLimits
@@ -198,6 +201,7 @@ class TimeSupplements(BaseModel):
     past a share of the agreed annual hours (:class:`SupplementaryExcess`);
     ``multiweek_excess`` the points added to the multi-week premiums past some hours,
     ``annual_limits`` those of the year; ``elastic_allowance`` what replaces them.
+    ``overtime_assignment_absorption`` uses a certified recurring assignment value.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -217,6 +221,7 @@ class TimeSupplements(BaseModel):
     overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     long_week_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
     role_overtime_bands: tuple[OvertimeBand, ...] = Field(default=())
+    overtime_assignment_absorption: AssignmentAbsorption | None = None
     overtime_bank_share: Decimal | None = Field(default=None, ge=0, le=1)
     overtime_bank_fixed_premium: Decimal | None = Field(default=None, ge=0)
     overtime_flex_hours: Decimal | None = Field(default=None, gt=0)

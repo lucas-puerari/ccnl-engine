@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from calendar import monthrange
 from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationIssue,
@@ -15,6 +17,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:
     from datetime import date
@@ -75,6 +78,42 @@ def suspension_share(
     return min(Decimal(count), Decimal(30)) / Decimal(30), count
 
 
+def named_suspension_quota(
+    event: AbsenceEvent, terms: HourlyTerms
+) -> tuple[Decimal, int]:
+    """Use the same portion for current salary and fixed allowance accruals.
+
+    Returns:
+        The fraction of a monthly quota removed and the calendar days covered.
+
+    Raises:
+        InvalidInputError: When the divisor or partial-month working days are missing.
+    """
+    work = present(present(terms.ccnl).work_rules)
+    rule = present(work.criminal_suspension)
+    method = (
+        None if work.absence_rules is None else work.absence_rules.daily_divisor_method
+    )
+    if not rule.use_working_day_quota and method is DailyDivisorMethod.BY_30:
+        return suspension_share(event, terms.employed)
+    divisor = DAILY_DIVISORS.get(method) if method is not None else None
+    if not rule.use_working_day_quota or divisor is None:
+        msg = "the agreement has no applicable daily quota for the suspension"
+        raise InvalidInputError(msg, field="AbsenceEvent.reason", feature="absence")
+    _, count = suspension_share(event, terms.employed)
+    if not count:
+        return Decimal(0), 0
+    day = present(terms.employed)[0]
+    if count == monthrange(day.year, day.month)[1]:
+        return Decimal(1), count
+    if event.working_days is None or count != len(event.days):
+        msg = "state the suspension's working days within each employed month"
+        raise InvalidInputError(
+            msg, field="AbsenceEvent.working_days", feature="absence"
+        )
+    return min(Decimal(1), event.working_days / divisor), count
+
+
 def _accrual_reading(terms: HourlyTerms) -> str:
     """Describe the thirteenth rateo at the agreement's stated share.
 
@@ -116,10 +155,7 @@ def price(
     if work is None or work.criminal_suspension is None:
         msg = "the agreement has no criminal-case suspension rule"
         raise InvalidInputError(msg, field="AbsenceEvent.reason", feature="absence")
-    rules = work.absence_rules
-    if rules is None or rules.daily_divisor_method is not DailyDivisorMethod.BY_30:
-        msg = "the agreement has no applicable daily quota for the suspension"
-        raise InvalidInputError(msg, field="AbsenceEvent.reason", feature="absence")
+    portion, count = named_suspension_quota(event, terms)
     if (
         event.hourly_rate is not None
         or event.no_pay_due is True
@@ -141,7 +177,6 @@ def price(
     ria = event.ria_monthly or Decimal(0)
     due = money(chain.base * rule.table_share) + seniority + ria
     difference = max(Decimal(0), monthly - due)
-    portion, count = suspension_share(event, terms.employed)
     amount = min(normal, money(difference * portion))
     settled = replace(event, hourly_rate=amount / event.hours, no_pay_due=False)
     decision = CalculationDecision(

@@ -9,6 +9,7 @@ from typing import Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.leave.term.models import TermLeaveBank
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
 from italian_payroll_engine.sickness.comporto.disability.models import (
@@ -221,6 +222,7 @@ class SicknessRules(BaseModel):
     medical_visit_hours_limit: Decimal | None = Field(default=None, gt=0)
     medical_visit_level_codes: tuple[str, ...] = ()
     medical_visit_provenance: RuleProvenance | None = None
+    medical_visit_fixed_term_bank: TermLeaveBank | None = None
     site_allowance_code: str | None = None
     site_allowance_paid_days: int | None = Field(default=None, ge=1)
     site_allowance_unpaid_until: int | None = Field(default=None, ge=1)

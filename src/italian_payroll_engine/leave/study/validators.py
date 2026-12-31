@@ -9,6 +9,7 @@ from italian_payroll_engine.leave.study.models import StudyPermitKind
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
+    from datetime import date
     from decimal import Decimal
 
 __all__ = ["study_permit_errors"]
@@ -33,6 +34,30 @@ def _span(event: StudyPermitEvent) -> tuple[StudyPermitKind, int]:
     return event.kind, begun // _YEARS
 
 
+def day_permit_errors(permits: Iterable[StudyPermitEvent]) -> list[str]:
+    """Check the ordered exam days against earlier declared usage.
+
+    Returns:
+        Errors for repeated dates or a counter that ignores earlier permits.
+    """
+    errors: list[str] = []
+    dates: set[date] = set()
+    taken: dict[int, int] = {}
+    for event in permits:
+        before = event.days_taken_before
+        if before is None:
+            continue
+        day = event.event_date
+        if day in dates or before < taken.get(day.year, 0):
+            errors.append(
+                f"StudyPermitEvent of {day}: a day permit must be unique "
+                "and account for days_taken_before in its calendar year"
+            )
+        dates.add(day)
+        taken[day.year] = max(taken.get(day.year, 0), before + 1)
+    return errors
+
+
 def study_permit_errors(events: Iterable[object]) -> tuple[str, ...]:
     """Return why the study permits do not count the ones before them.
 
@@ -46,9 +71,11 @@ def study_permit_errors(events: Iterable[object]) -> tuple[str, ...]:
         (e for e in events if isinstance(e, StudyPermitEvent)),
         key=lambda e: (e.event_date, e.hours_taken_before),
     )
-    errors: list[str] = []
+    errors = day_permit_errors(permits)
     taken: dict[tuple[StudyPermitKind, int], Decimal] = {}
     for event in permits:
+        if event.days_taken_before is not None:
+            continue
         span = _span(event)
         before = taken.get(span)
         if before is not None and event.hours_taken_before < before:

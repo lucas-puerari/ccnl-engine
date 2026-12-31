@@ -24,7 +24,7 @@ def test_the_employer_stated_move_days_pay_the_signed_diaria(
     """3A1 small centre: EUR 79.40 x 3; 15 x 79.40 x 1.6.
 
     30 x 79.40 x 2.2. Employer verifies moved children and days used.
-    For other family members the employer must state the total daily_amount.
+    Other eligible family members can be stated through dependants.
     """
     move = TravelAllowanceEvent(
         date(2026, 3, 9),
@@ -45,11 +45,34 @@ def test_the_employer_stated_move_days_pay_the_signed_diaria(
     ) == Decimal(expected)
 
 
+@pytest.mark.parametrize(
+    ("roles", "expected"),
+    [(frozenset(), "100.40"), (frozenset({"integration_2019"}), "127.04")],
+)
+@pytest.mark.parametrize("children", [0, 1])
+def test_unified_area_family_share_uses_the_workers_own_rate(
+    roles: frozenset[str], expected: str, children: int
+) -> None:
+    """A moving relative adds 60% of EUR 62.75 or the preserved EUR 79.40."""
+    move = TravelAllowanceEvent(
+        date(2026, 3, 9),
+        days=1,
+        relocation=True,
+        outside_municipality=True,
+        meals_lodging="none",
+        dependants=1 - children,
+        dependent_children=children,
+    )
+    result = commercio_run(move, ccnl_id="bancari-abi", level_code="1e2A", roles=roles)
+    assert [
+        item.amount for item in result.pay_items if item.kind == "travel_allowance_item"
+    ] == [Decimal(expected)]
+
+
 def test_a_moving_partner_is_paid_at_the_stated_family_diaria() -> None:
     """Art. 119(5): 79.40 x 1.6 x 15 = EUR 1,905.60.
 
-    TravelAllowanceEvent.daily_amount is stated by the employer for a partner;
-    dependent_children alone cannot represent the partner's 60% diaria.
+    A separately settled total can also be supplied as daily_amount.
     """
     move = TravelAllowanceEvent(
         date(2026, 3, 9),
@@ -93,12 +116,12 @@ def test_missing_quadri_transfer_notice_pays_the_daily_allowance(
 
 
 @pytest.mark.parametrize(
-    ("days", "children", "expected"),
-    [(10, 0, "1336.70"), (1, 1, "213.87")],
-    ids=["quadro-settlement", "quadro-with-one-moving-child"],
+    ("days", "children", "adults", "expected"),
+    [(10, 0, 0, "1336.70"), (1, 1, 0, "213.87"), (1, 0, 1, "213.87")],
+    ids=["quadro-settlement", "quadro-with-one-moving-child", "quadro-with-one-adult"],
 )
 def test_the_quadro_settlement_days_take_the_quadro_rate(
-    days: int, children: int, expected: str
+    days: int, children: int, adults: int, expected: str
 ) -> None:
     """Art. 97(4), pp. 233-234; annex 7 p. 306: QD EUR 133.665/day.
 
@@ -113,6 +136,7 @@ def test_the_quadro_settlement_days_take_the_quadro_rate(
         outside_municipality=True,
         meals_lodging="none",
         dependent_children=children,
+        dependants=adults,
     )
     result = commercio_run(move, ccnl_id="bancari-abi", level_code="QD1")
     assert sum(

@@ -76,6 +76,11 @@ class BonusEvent:
         support_contributions_due: For bilateral income support, attest
             whether the fund award is subject to ordinary INPS contributions.
             The award is subject to ordinary IRPEF, not included in TFR.
+        positive_rating_mean: For a worker selected for a contractual rating
+            premium, the employer-certified mean award among positive ratings.
+            ``amount`` is then the worker's individual award before any uplift.
+        local_rating_premium: The certified local uplift in EUR, if it exceeds
+            the mandatory minimum. ``None`` uses the contractual floor alone.
 
     The prior-year income and the written waiver the regimes check are
     declared once in
@@ -96,12 +101,15 @@ class BonusEvent:
     tfr_relevant: bool | None = None
     project_pay: bool = False
     support_contributions_due: bool | None = None
+    positive_rating_mean: Decimal | None = None
+    local_rating_premium: Decimal | None = None
 
     def __post_init__(self) -> None:  # noqa: D105
         check_amount(self.event_date, self.amount, "BonusEvent", "bonus")
         require_bool(self.project_pay, "BonusEvent.project_pay", feature="bonus")
         require_choice(self.kind, _BONUS_KINDS, "BonusEvent.kind", feature="bonus")
         self._check_support()
+        self._check_rating()
         require_date(
             self.agreement_signed_on,
             "BonusEvent.agreement_signed_on",
@@ -141,6 +149,27 @@ class BonusEvent:
         elif self.support_contributions_due is not None:
             msg = "state the contribution treatment only for bilateral income support"
             raise InvalidInputError(msg, field=path, feature="bonus")
+
+    def _check_rating(self) -> None:
+        for name in ("positive_rating_mean", "local_rating_premium"):
+            require_decimal(
+                getattr(self, name),
+                f"BonusEvent.{name}",
+                feature="bonus",
+                minimum=_ZERO,
+                optional=True,
+            )
+        if self.positive_rating_mean is None:
+            if self.local_rating_premium is None:
+                return
+            msg = "A local rating premium needs the mean award for positive ratings"
+        elif self.kind != "bonus" or self.project_pay:
+            msg = "A rating premium applies to an ordinary non-project bonus only"
+        else:
+            return
+        raise InvalidInputError(
+            msg, field="BonusEvent.positive_rating_mean", feature="bonus"
+        )
 
     @property
     def inps_relevant(self) -> bool:

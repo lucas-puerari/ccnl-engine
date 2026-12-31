@@ -190,7 +190,13 @@ def worker_of(ctx: RunContext) -> SicknessWorker:
     clause = None if rules is None else rules.probation_exit
     limit = None
     if clause is not None and clause.longest_days_by_level and facts.hired_on:
-        limit = first_day_after_maximum(clause, facts.hired_on, ctx.contract.level.code)
+        limit = first_day_after_maximum(
+            clause,
+            facts.hired_on,
+            ctx.contract.level.code,
+            ctx.request.category,
+            ctx.request.roles,
+        )
     return replace(
         facts,
         probation_limit_on=limit,

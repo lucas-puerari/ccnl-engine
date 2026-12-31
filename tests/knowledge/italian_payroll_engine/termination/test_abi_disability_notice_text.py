@@ -91,6 +91,31 @@ def test_unified_area_pension_column_uses_45_calendar_days(
     assert (band.months, band.days, band.indemnity_months) == (0, 45, Decimal("1.5"))
 
 
+@pytest.mark.parametrize(
+    ("hire", "expected"),
+    [
+        (date(2022, 3, 1), "6049.07"),  # 48 months
+        (date(2022, 2, 1), "6049.07"),  # 49 months
+        (date(2021, 4, 1), "6049.07"),  # 59 months
+        (date(2021, 3, 2), "6049.07"),  # one day before five years
+        (date(2021, 3, 1), "7561.34"),  # 60 months
+    ],
+)
+def test_incapacity_indemnity_steps_only_on_completed_years(
+    hire: date, expected: str
+) -> None:
+    """Third area: (2742.34 + 49.54) x 13/12 x 2 or 2.5 pays."""
+    result = terminate(
+        Leaver("bancari-abi", "3A1", hire, WorkerCategory.IMPIEGATO),
+        date(2026, 3, 1),
+        TerminationCause.DISMISSAL,
+        ground=DismissalGround.INCAPACITY,
+    )
+    assert [
+        item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
+    ] == [Decimal(expected)]
+
+
 def test_incapacity_without_company_pension_owes_two_months() -> None:
     """3A1 after two years: minimum two months, 2 x 2742.34 x 13/12 = EUR 5941.74."""
     result = terminate(

@@ -165,8 +165,7 @@ def family_daily(
     if not (event.dependants or event.dependent_children):
         return daily
     rules = None if terms is None else terms.resolved(event.event_date)
-    share = None if rules is None else rules.relocation_child_share
-    if share is None:
+    if rules is None or rules.relocation_child_share is None:
         msg = "the CCNL of the run states no diaria of a transfer for the family"
         raise MissingRuleError(
             msg,
@@ -174,8 +173,10 @@ def family_daily(
             feature=_FEATURE,
             remediation="Pass the family's diaria as daily_amount, no dependants.",
         )
-    child = money(daily * share)
-    return daily * (1 + event.dependants) + child * event.dependent_children
+    child = money(daily * rules.relocation_child_share)
+    share = rules.relocation_dependant_share
+    adult = daily if share is None else money(daily * share)
+    return daily + adult * event.dependants + child * event.dependent_children
 
 
 @dataclass(frozen=True)

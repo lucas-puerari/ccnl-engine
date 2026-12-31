@@ -140,6 +140,7 @@ from italian_payroll_engine.variable_pay.benefit.handlers import (
 )
 from italian_payroll_engine.variable_pay.crew.handlers import _handle_absent_teammate
 from italian_payroll_engine.variable_pay.piecework.handlers import _handle_piecework
+from italian_payroll_engine.variable_pay.rating.handlers import handle_rating_bonus
 from italian_payroll_engine.variable_pay.reinstatement.handlers import (
     _handle_reinstatement,
 )
@@ -177,7 +178,7 @@ _HANDLER_REGISTRY: dict[type, _EventHandlerFn] = {
     PresenceWorkEvent: _handle_presence_work,
     AbsenceEvent: by_payer(_handle_absence, handle_public_absence),
     SickLeaveEvent: _handle_standard,
-    BonusEvent: _handle_standard,
+    BonusEvent: handle_rating_bonus,
     WelfareEvent: _handle_welfare,
     FringeEvent: _handle_fringe,
     TravelAllowanceEvent: _handle_travel_allowance,

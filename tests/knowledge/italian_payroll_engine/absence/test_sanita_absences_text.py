@@ -35,6 +35,7 @@ from italian_payroll_engine.events import (
     StudyPermitKind,
     WorkInjuryEvent,
 )
+from italian_payroll_engine.inputs import FixedTerm
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     gross_before_public_tfr,
 )
@@ -132,3 +133,29 @@ def test_the_150_hours_of_study() -> None:
     assert gross_before_public_tfr(run(3, study(149))) == _PAY
     with pytest.raises(InvalidInputError, match="of the 150 the CCNL pays"):
         run(3, study(150))
+
+
+def test_fixed_term_study_bank_uses_agreed_days_in_the_year() -> None:
+    """Art. 62 c. 2, PDF p. 88: 150 x 212 / 365 = 87.1233 hours.
+
+    On the January through July term, five approved March hours after 82
+    preserve EUR 2,298.21. Another hour would exceed the prorated allowance.
+    """
+    term = FixedTerm(term_ends_on=date(2026, 7, 31))
+    leave = StudyPermitEvent(
+        _WEEK[0], StudyPermitKind.RIGHT_TO_STUDY, Decimal(5), Decimal(82)
+    )
+    result = run(3, leave, hired=date(2026, 1, 1), fixed_term=term)
+    (decision,) = (d for d in result.decisions if d.rule.endswith(".fixed_term_bank"))
+
+    assert gross_before_public_tfr(result) == _PAY
+    assert round(Decimal(decision.inputs["hours_granted"]), 4) == Decimal("87.1233")
+    with pytest.raises(InvalidInputError, match="hours of right_to_study"):
+        run(
+            3,
+            StudyPermitEvent(
+                _WEEK[0], StudyPermitKind.RIGHT_TO_STUDY, Decimal(6), Decimal(82)
+            ),
+            hired=date(2026, 1, 1),
+            fixed_term=term,
+        )
