@@ -1,6 +1,6 @@
-"""Local Authority overtime (2019-2021 Art. 32, PDF p. 43) and ordinary
-premiums (2022-2024 Arts. 25-26, PDF pp. 35-37).
+"""Local Authority overtime and ordinary premiums.
 
+2019-2021 Art. 32, PDF p. 43; 2022-2024 Arts. 25-26, PDF pp. 35-37.
 March 2026 Istruttore: 2,019.63/156 = 12.94635 per ordinary hour;
 2,019.63 x 13/12/156 = 14.02535 per overtime hour. No compartment
 allowance enters either base in this worker's example.
@@ -75,9 +75,11 @@ def test_overtime_uses_the_hour_with_its_thirteenth_share(
 def test_ordinary_week_supplies_the_injury_reference() -> None:
     """Art. 29(1), p. 39: 36/6 reference hours give the EUR 51.29 offset."""
     work = load_ccnl("funzioni-locali-aran").work_rules
-    assert work is not None and work.time_supplements is not None
+    assert work is not None
+    assert work.time_supplements is not None
     normal = work.time_supplements.normal_week
-    assert normal is not None and normal.hours_at("ISTRUTTORI", _MARCH) == Decimal(36)
+    assert normal is not None
+    assert normal.hours_at("ISTRUTTORI", _MARCH) == Decimal(36)
     result = commercio_run(
         WorkInjuryEvent(date(2026, 3, 2), date(2026, 3, 6)),
         ccnl_id="funzioni-locali-aran",
