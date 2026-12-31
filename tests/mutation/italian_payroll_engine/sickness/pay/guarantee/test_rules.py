@@ -270,8 +270,37 @@ def test_the_share_of_the_sick_pay(
     assert (found.integration, found.carenza) == (_D(expected), _D(240))
 
 
-@pytest.mark.parametrize("owed", [None, _CLAUSE], ids=["no-clause", "net-pay"])
-def test_a_ccnl_without_the_share_refuses_the_cassa(owed: OwedSickPay | None) -> None:
-    """The net pay of Confapi is another clause."""
-    with pytest.raises(MissingRuleError, match="no share of its sick pay"):
-        within_wage_guarantee(_pay(), _CIG, _terms(owed))
+@pytest.mark.parametrize(
+    "missing", ["no-rules", "no-clause", "net-pay", "quota", "chain"]
+)
+def test_a_ccnl_without_the_share_refuses_the_cassa(missing: str) -> None:
+    """The share needs both its own clause and the quota inputs."""
+    terms = _terms(_SHARE)
+    if missing == "no-clause":
+        terms = _terms(None)
+    elif missing == "net-pay":
+        terms = _terms()
+    else:
+        terms = replace(terms, **{"rules" if missing == "no-rules" else missing: None})
+    with pytest.raises(MissingRuleError) as raised:
+        within_wage_guarantee(_pay(), _CIG, terms)
+    assert (raised.value.as_of, raised.value.feature) == (date(2026, 9, 1), "sickness")
+
+
+@pytest.mark.parametrize("by_share", [True, False])
+def test_calendar_indemnity_is_used_for_each_guaranteed_day(by_share: bool) -> None:
+    """The insurer pays 2 x 140 x 50% = 140, not half the 200 quota."""
+    first = replace(_segment(4, 4, direct=False), ccnl_rate=_D(".75"))
+    last = _segment(5, 5, direct=False)
+    pay = EpisodePay(
+        segments=(first, last),
+        units=(_D(1), _D(1)),
+        inps=_D(140),
+        integration=_D(35),
+        inps_base=_D(140),
+    )
+    # Share: first day cuts only 75 - 70 = 5; second cuts 20. Net: 27 / .90.
+    episode, terms = (_CIG, _terms(_SHARE)) if by_share else (_ill("167"), _terms())
+    found = within_wage_guarantee(pay, episode, terms)
+    assert found is not None
+    assert (found.inps, found.integration) == (_D(140), _D(10 if by_share else 30))
