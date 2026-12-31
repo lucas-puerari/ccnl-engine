@@ -83,7 +83,7 @@
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[laterizi]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[laterizi-industria-f021]"
       ],
       "remediation": "Declare the full pieceworker hourly profit from the four weeks or two fortnights preceding annual maturity or termination. For ordinary piecework on ferie, declare qualifying hours without the average guarantee to apply minimum profit. Same-work conversions preserve the declared profit."
     },

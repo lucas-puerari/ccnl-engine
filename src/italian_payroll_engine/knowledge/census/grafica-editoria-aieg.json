@@ -832,7 +832,7 @@
       "calculation": "home_work",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[grafica]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[grafica-editoria-aieg]"
       ],
       "remediation": "Pays 18 percent of covered tariff earnings. Independent source review pending."
     },
@@ -849,7 +849,7 @@
       "calculation": "home_work",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[grafica]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[grafica-editoria-aieg]"
       ],
       "remediation": "The combined 6 percent is held in the home-work reserve; the source does not specify a split. Independent review of the reserve and resulting settlement pending."
     },

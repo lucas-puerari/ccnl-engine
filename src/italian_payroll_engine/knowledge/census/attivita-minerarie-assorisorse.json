@@ -1072,7 +1072,7 @@
       "calculation": "piecework",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[miniere]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[attivita-minerarie-assorisorse]"
       ],
       "remediation": "Keep the 80/85 percent settling rule. For transfer to time rate declare preserved profit only where conditions and required individual output are unchanged. Do not infer the September 1979 floor or approximately 90 percent advances."
     },

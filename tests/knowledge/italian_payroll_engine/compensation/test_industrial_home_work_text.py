@@ -38,7 +38,7 @@ _LEGNO = "legno-arredamento-federlegno"
             0,
             60,
             marks=pytest.mark.census(_GRAFICA),
-            id="grafica",
+            id=_GRAFICA,
         ),
         pytest.param(
             _CALZATURE,
@@ -49,7 +49,7 @@ _LEGNO = "legno-arredamento-federlegno"
             0,
             74,
             marks=pytest.mark.census(_CALZATURE),
-            id="calzature",
+            id=_CALZATURE,
         ),
         pytest.param(
             _ORAFI,
@@ -60,7 +60,7 @@ _LEGNO = "legno-arredamento-federlegno"
             0,
             74,
             marks=pytest.mark.census(_ORAFI),
-            id="orafi",
+            id=_ORAFI,
         ),
         pytest.param(
             _PELLI,
@@ -71,7 +71,7 @@ _LEGNO = "legno-arredamento-federlegno"
             0,
             74,
             marks=pytest.mark.census(_PELLI),
-            id="pelli",
+            id=_PELLI,
         ),
         pytest.param(
             _TESSILE,
@@ -82,7 +82,7 @@ _LEGNO = "legno-arredamento-federlegno"
             5,
             74,
             marks=pytest.mark.census(_TESSILE),
-            id="tessile",
+            id=_TESSILE,
         ),
         pytest.param(
             _LEGNO,
@@ -93,7 +93,7 @@ _LEGNO = "legno-arredamento-federlegno"
             0,
             74,
             marks=pytest.mark.census(_LEGNO),
-            id="legno",
+            id=_LEGNO,
         ),
     ],
 )
@@ -106,7 +106,7 @@ def test_tariff_shares(
     incapacity: int,
     reserve: int,
 ) -> None:
-    """The signed shares are 18/22/22.5%, 0/2/3%, 0/0.5%, and 6/7.4%."""
+    """The posted shares are 18/22/22.5%, 0/2%, 0/0.5%, and 6/7.4%."""
     result = commercio_run(
         ccnl_id=agreement,
         level_code=level,
@@ -140,9 +140,9 @@ def test_tariff_shares(
     assert amounts["tfr_"] == Decimal(reserve) - deduction
 
 
-@pytest.mark.census(_GRAFICA)
+@pytest.mark.census("grafica-editoria-aieg")
 def test_grafica_tariff_floor() -> None:
-    """Art. 47(e): EUR 1,663.88 / 173 × 8 × 107% = EUR 82.33."""
+    """Art. 47(e): EUR 1,663.88 / 173 x 8 x 107% = EUR 82.33."""
     result = commercio_run(
         ccnl_id=_GRAFICA,
         level_code="D1",

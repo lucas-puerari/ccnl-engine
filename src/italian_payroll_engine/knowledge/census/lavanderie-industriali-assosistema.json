@@ -105,7 +105,7 @@
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[lavanderie]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[lavanderie-industriali-assosistema]"
       ],
       "remediation": "Declare the applicable piecework average; this does not compute the distinct annual team-work factor."
     },
@@ -2058,7 +2058,7 @@
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[lavanderie]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[lavanderie-industriali-assosistema]"
       ],
       "remediation": "Declare the applicable December or prior four-week profit; this does not calculate the distinct team-work factor."
     },

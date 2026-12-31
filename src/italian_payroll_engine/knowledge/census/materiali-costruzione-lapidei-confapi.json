@@ -1650,7 +1650,7 @@
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[materiali]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[materiali-costruzione-lapidei-confapi]"
       ],
       "remediation": "Declare the hourly profit and eligible hours based on the last two fortnights or four weeks for Christmas pay. Separately allocate months worked at piece rate and time rate for mixed years. No national floor located."
     },

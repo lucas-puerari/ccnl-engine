@@ -90,7 +90,7 @@
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[confimi]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[metalmeccanico-confimi-pmi]"
       ],
       "remediation": "Declare the prior quarter average and qualified holiday hours."
     },
@@ -2254,7 +2254,7 @@
       "calculation": "piecework",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_tabular_floor[confimi]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_tabular_floor[metalmeccanico-confimi-pmi]"
       ],
       "remediation": "Numbered categories in Art. 33 only; no rate is inferred for the higher or unmapped categories."
     },
@@ -2286,7 +2286,7 @@
       "calculation": "piecework",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[confimi]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[metalmeccanico-confimi-pmi]"
       ],
       "remediation": "Declare the prior quarter profit and eligible temporary time-work hours."
     },
@@ -3269,7 +3269,7 @@
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[confimi]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[metalmeccanico-confimi-pmi]"
       ],
       "remediation": "Declare the preceding quarter rate and 173 hours for a full entitlement."
     },

@@ -105,7 +105,7 @@
       "calculation": "annual_leave",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[legno]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[legno-arredamento-federlegno]"
       ],
       "remediation": "Enter the prior quarter hourly profit and eligible hours. Independent source review pending."
     },

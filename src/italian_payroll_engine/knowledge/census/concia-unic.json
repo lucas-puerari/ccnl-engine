@@ -1869,7 +1869,7 @@
       "calculation": "thirteenth_month",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[concia]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_in_christmas_pay[concia-unic]"
       ],
       "remediation": "The 4% floor and settling remain unchanged. For the ordinary thirteenth enter the preceding month profit; use the preceding 12 months in the pellicceria variant. Caller declares the eligible hours. Same-work conversions preserve declared profit."
     },

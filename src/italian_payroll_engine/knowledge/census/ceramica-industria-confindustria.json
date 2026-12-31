@@ -943,7 +943,7 @@
       "calculation": "src/italian_payroll_engine: piecework",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_tabular_floor[ceramica]"
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_tabular_floor[ceramica-industria-confindustria]"
       ],
       "remediation": "The floor now includes IPO for qualifying workers; caller attests uncontrollable shortfall."
     },

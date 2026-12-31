@@ -537,7 +537,7 @@
       "calculation": "No clause-specific engine calculation is backed by bundle data",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[calzature]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[calzaturiero-assocalzaturifici]"
       ],
       "remediation": "Pays 22.50 percent and reserves 7.40 percent from the approved tariff. The 3 percent contribution-exempt refund, payment timing and absorption need separate handling."
     },

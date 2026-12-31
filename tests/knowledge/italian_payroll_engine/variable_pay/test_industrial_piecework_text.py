@@ -38,17 +38,17 @@ def _regular(agreement: str, level: str, event: PieceworkEvent) -> PeriodResult:
     ("agreement", "level", "amount"),
     [
         pytest.param(
-            _CONFIMI, "4", "1.07", marks=pytest.mark.census(_CONFIMI), id="confimi"
+            _CONFIMI, "4", "1.07", marks=pytest.mark.census(_CONFIMI), id=_CONFIMI
         ),
         pytest.param(
-            _CERAMICA, "D2", "3.67", marks=pytest.mark.census(_CERAMICA), id="ceramica"
+            _CERAMICA, "D2", "3.67", marks=pytest.mark.census(_CERAMICA), id=_CERAMICA
         ),
         pytest.param(
             _SANITARIA,
             "D2",
             "3.53",
             marks=pytest.mark.census(_SANITARIA),
-            id="sanitaria",
+            id=_SANITARIA,
         ),
     ],
 )
@@ -62,7 +62,7 @@ def test_tabular_floor(agreement: str, level: str, amount: str) -> None:
     assert paid(result, "_piecework_minimum") == Decimal(amount)
 
 
-@pytest.mark.census(_CONFIMI)
+@pytest.mark.census("metalmeccanico-confimi-pmi")
 def test_confimi_settling() -> None:
     """Art. 33(10): 8 hours at the prior quarter's EUR 2/hour, less EUR 3 paid."""
     event = PieceworkEvent(
@@ -74,18 +74,16 @@ def test_confimi_settling() -> None:
 @pytest.mark.parametrize(
     ("agreement", "level"),
     [
-        pytest.param(_CONFIMI, "4", marks=pytest.mark.census(_CONFIMI), id="confimi"),
+        pytest.param(_CONFIMI, "4", marks=pytest.mark.census(_CONFIMI), id=_CONFIMI),
         pytest.param(
-            _LAVANDERIE, "A2", marks=pytest.mark.census(_LAVANDERIE), id="lavanderie"
+            _LAVANDERIE, "A2", marks=pytest.mark.census(_LAVANDERIE), id=_LAVANDERIE
         ),
-        pytest.param(_LEGNO, "AE2", marks=pytest.mark.census(_LEGNO), id="legno"),
+        pytest.param(_LEGNO, "AE2", marks=pytest.mark.census(_LEGNO), id=_LEGNO),
         pytest.param(
-            _CALZATURE, "2", marks=pytest.mark.census(_CALZATURE), id="calzature"
+            _CALZATURE, "2", marks=pytest.mark.census(_CALZATURE), id=_CALZATURE
         ),
-        pytest.param(
-            _LATERIZI, "C", marks=pytest.mark.census(_LATERIZI), id="laterizi"
-        ),
-        pytest.param(_MINIERE, "5", marks=pytest.mark.census(_MINIERE), id="miniere"),
+        pytest.param(_LATERIZI, "C", marks=pytest.mark.census(_LATERIZI), id=_LATERIZI),
+        pytest.param(_MINIERE, "5", marks=pytest.mark.census(_MINIERE), id=_MINIERE),
     ],
 )
 def test_average_on_paid_hours(agreement: str, level: str) -> None:
@@ -99,13 +97,13 @@ def test_average_on_paid_hours(agreement: str, level: str) -> None:
 @pytest.mark.parametrize(
     ("agreement", "level"),
     [
-        pytest.param(_CONFIMI, "4", marks=pytest.mark.census(_CONFIMI), id="confimi"),
+        pytest.param(_CONFIMI, "4", marks=pytest.mark.census(_CONFIMI), id=_CONFIMI),
         pytest.param(
-            _LAVANDERIE, "A2", marks=pytest.mark.census(_LAVANDERIE), id="lavanderie"
+            _LAVANDERIE, "A2", marks=pytest.mark.census(_LAVANDERIE), id=_LAVANDERIE
         ),
-        pytest.param(_CONCIA, "D1", marks=pytest.mark.census(_CONCIA), id="concia"),
+        pytest.param(_CONCIA, "D1", marks=pytest.mark.census(_CONCIA), id=_CONCIA),
         pytest.param(
-            _MATERIALI, "5", marks=pytest.mark.census(_MATERIALI), id="materiali"
+            _MATERIALI, "5", marks=pytest.mark.census(_MATERIALI), id=_MATERIALI
         ),
     ],
 )
@@ -130,7 +128,7 @@ def test_average_in_christmas_pay(agreement: str, level: str) -> None:
     assert paid(result, "_piecework_average") == Decimal(346)
 
 
-@pytest.mark.census(_MINIERE)
+@pytest.mark.census("attivita-minerarie-assorisorse")
 def test_mining_settling() -> None:
     """Art. 8(12): EUR 2 per hour x 10 hours x 80% or 85%."""
     short = PieceworkEvent(
@@ -143,7 +141,7 @@ def test_mining_settling() -> None:
     assert paid(_regular(_MINIERE, "5", long), "_piecework_minimum") == Decimal(17)
 
 
-@pytest.mark.census(_LAVANDERIE)
+@pytest.mark.census("lavanderie-industriali-assosistema")
 def test_shift_break() -> None:
     """Art. 69: half an hour at EUR 2/hour is EUR 1 of profit."""
     event = PieceworkEvent(
@@ -152,7 +150,7 @@ def test_shift_break() -> None:
     assert paid(_regular(_LAVANDERIE, "A2", event), "_piecework_minimum") == Decimal(1)
 
 
-@pytest.mark.census(_CALZATURE)
+@pytest.mark.census("calzaturiero-assocalzaturifici")
 def test_footwear_special_settling() -> None:
     """Art. 82(d): after month one, 8 hours x 80% x EUR 2 = EUR 12.80."""
     event = PieceworkEvent(
