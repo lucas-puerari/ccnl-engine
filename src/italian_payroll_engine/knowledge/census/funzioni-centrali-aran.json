@@ -617,11 +617,13 @@
         "section": "Art. 64(7)"
       },
       "discriminant": "criminal_half_pay",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/criminal_suspension",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Pay 50% tabellare plus eligible RIA and family benefit for suspension. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_custodial_suspension_replaces_pay_with_half_tabellare_and_benefits"
+      ],
+      "remediation": "Pay half the table salary and add full acquired RIA and any stated family benefit."
     },
     {
       "id": "disciplinary_deduction_criminal_suspension",
@@ -632,11 +634,13 @@
         "section": "Art. 64(1)"
       },
       "discriminant": "criminal_suspension",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/criminal_suspension",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold full salary on criminal custodial suspension pending benefits under paragraph 7. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_custodial_suspension_replaces_pay_with_half_tabellare_and_benefits"
+      ],
+      "remediation": "For a stated custodial suspension replace ordinary wages with the indemnity; do not zero the indemnity or deduct pay twice."
     },
     {
       "id": "disciplinary_deduction_four_hours_fine",
@@ -647,11 +651,13 @@
         "section": "Art. 43(3)"
       },
       "discriminant": "four_hours_fine",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/fine_caps",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Deduct disciplinary fine up to 4 hours of pay. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_fine_is_capped_at_four_ordinary_hours"
+      ],
+      "remediation": "Limit a posted fine to four ordinary hourly quotas with no overtime rate or thirteenth share."
     },
     {
       "id": "disciplinary_deduction_precautionary",
@@ -692,11 +698,13 @@
         "section": "Art. 43(8)"
       },
       "discriminant": "suspension_six_months",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/absence/inputs.py",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay for 11 days to six months suspension. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_ordered_disciplinary_suspension_deducts_the_days[eleven-days]"
+      ],
+      "remediation": "Price the first day count of the longer sanction as eleven thirtieths; the administrator supplies the authorized end date."
     },
     {
       "id": "disciplinary_deduction_suspension_ten_days",
@@ -707,11 +715,13 @@
         "section": "Art. 43(4)"
       },
       "discriminant": "suspension_ten_days",
-      "rule": "ccnl/funzioni-centrali-aran:disciplinary_deduction (no bundle value/reader)",
+      "rule": "src/italian_payroll_engine/absence/inputs.py",
       "calculation": "disciplinary_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold pay for disciplinary suspension up to ten days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_ordered_disciplinary_suspension_deducts_the_days[ten-days]"
+      ],
+      "remediation": "Use the approved unpaid suspension dates and deduct ten thirtieths in the boundary case."
     },
     {
       "id": "entity_allowance_epne_2022",
@@ -2467,11 +2477,14 @@
         "section": "Art. 11"
       },
       "discriminant": "written union delegation and revocation",
-      "rule": "ccnl/funzioni-centrali-aran:union_contributions (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/union_dues",
       "calculation": "union_contributions",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Withhold member-set quota monthly from written delegation effective following month; add collected test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_union_dues_start_the_month_after_written_delegation[before-delegation-starts]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ministries_discipline_and_dues_text.py::test_union_dues_start_the_month_after_written_delegation[effective-month]"
+      ],
+      "remediation": "Withhold the union-set amount on ordinary payslips from the next month, without changing contractual gross."
     },
     {
       "id": "union_detachment_guarantee",
