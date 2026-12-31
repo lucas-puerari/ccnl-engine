@@ -7,7 +7,7 @@ yearly hours over 12 x 170 = 2,040 (72 hours: 0.035294).
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_EVEN, Decimal, localcontext
 from typing import TYPE_CHECKING
 
 import pytest
@@ -20,11 +20,16 @@ from italian_payroll_engine.compensation.hourly.models import (
     PercentageSettlement,
 )
 from italian_payroll_engine.compensation.intermittent.rules import (
+    _month_of,
+    _percentage,
+    _service_months,
     intermittent_clause,
     with_intermittent_pay,
     yearly_payments,
 )
 from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.leave.permit.models import PermitExtraHours, PermitHours
+from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 
 if TYPE_CHECKING:
@@ -239,3 +244,71 @@ def test_the_permits_in_days_without_a_daily_divisor_are_over_the_hours() -> Non
     )
 
     assert _rates(_paid(bare))["PERMESSI"] == Decimal("0.002083")
+    assert _month_of(LeaveBucket.FERIE, None, Decimal(160)) == 160
+
+
+def test_permit_rate_holds_the_employer_tier_and_dated_hours() -> None:
+    """68 annual hours above headcount 9, plus 8 from March 1: 76/2040."""
+    ccnl = _studi()
+    work = ccnl.work_rules
+    assert work is not None
+    leave = work.leave_rules
+    assert leave is not None
+    rule = leave.permits[0].model_copy(
+        update={
+            "ramp": None,
+            "annual_hours": (
+                PermitHours(hours=Decimal(40)),
+                PermitHours(hours=Decimal(68), headcount_above=9),
+            ),
+            "extra_hours": (
+                PermitExtraHours(
+                    hours=Decimal(8),
+                    valid_from=_MARCH,
+                    provenance=RuleProvenance(status="missing"),
+                ),
+            ),
+        }
+    )
+    ccnl = ccnl.model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={"leave_rules": leave.model_copy(update={"permits": (rule,)})}
+            )
+        }
+    )
+    assert _rates(_paid(ccnl))["PERMESSI"] == Decimal("0.037255")
+
+
+def test_service_months_count_the_exact_end_but_not_one_day_short() -> None:
+    """A 31st-based month qualifies in March but not in February."""
+    hire = date(2025, 1, 31)
+    assert _service_months(hire, _MARCH) == 14
+    assert _service_months(hire, date(2026, 2, 1)) == 12
+
+
+def test_rate_and_recovered_yearly_payments_round_half_up() -> None:
+    """Round .0037505 to .003751 and 12 x .00375 to .05, not .04."""
+    ccnl = _paid()
+    clause = intermittent_clause(ccnl, _ROLE)
+    assert clause is not None
+    hourly = ccnl.parameters.hourly_pay
+    assert hourly is not None
+    with localcontext(rounding=ROUND_HALF_EVEN):
+        percent = _percentage(
+            "RATEI_MENSILITA", "Test rate", Decimal(".0037505"), _MARCH, clause
+        )
+        assert percent.rate.value_at(_MARCH) == Decimal(".003751")
+        ratei = _percentage(
+            "RATEI_MENSILITA", "Test rate", Decimal(".00375"), _MARCH, clause
+        )
+        for shares, expected in (((ratei,), Decimal("12.05")), ((), Decimal(12))):
+            spec = hourly.model_copy(update={"percentages": shares})
+            configured = ccnl.model_copy(
+                update={
+                    "parameters": ccnl.parameters.model_copy(
+                        update={"hourly_pay": spec}
+                    )
+                }
+            )
+            assert yearly_payments(configured, _MARCH) == expected

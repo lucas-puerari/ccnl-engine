@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.compensation.models import Allowance
 from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
@@ -22,6 +23,7 @@ from italian_payroll_engine.compensation.sunday_holiday.posting.services import 
 )
 from italian_payroll_engine.compensation.sunday_holiday.rules import clause_of
 from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
+from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import MaternityLeaveEvent, WorkInjuryEvent
 from italian_payroll_engine.period.context.request.services import build_context
 from italian_payroll_engine.period.services import bundled_policies, bundled_repository
@@ -83,7 +85,14 @@ def test_only_the_named_days_of_the_month_are_paid(
 ) -> None:
     """The first and the last day of November, not one of October."""
     _codes(monkeypatch, "10-31", "11-01", "11-30")
-    assert _paid(_november())[0][:2] == (Decimal(2), Decimal("182.40"))
+    result = _november()
+    assert _paid(result)[0][:2] == (Decimal(2), Decimal("182.40"))
+    (decision,) = (
+        d for d in result.decisions if d.reason_code == "former_holiday_by_the_hour"
+    )
+    assert decision.inputs["days"] == "2026-11-01,2026-11-30"
+    leave = MaternityLeaveEvent(date(2026, 8, 1), date(2026, 11, 1))
+    assert _paid(_november(events=(leave,)))[0][:2] == (Decimal(1), Decimal("91.20"))
 
 
 def test_a_clause_without_former_days_pays_nothing(
@@ -170,7 +179,7 @@ def test_direct_valuation_and_prerequisites(
         _codes(monkeypatch)
     if missing == "days":
         _codes(monkeypatch, "10-31")
-    if missing in {"spec", "per_day", "percentages"}:
+    if missing in {None, "spec", "per_day", "percentages"}:
         ccnl = ctx.contract.ccnl
         spec = ccnl.parameters.hourly_pay
         assert spec is not None
@@ -184,6 +193,13 @@ def test_direct_valuation_and_prerequisites(
             )
         elif missing == "percentages":
             spec = spec.model_copy(update={"percentages": ()})
+        elif missing is None:
+            spec = spec.model_copy(
+                update={
+                    "holiday_hours": None,
+                    "holiday_hours_by_level": {"3": Decimal(8)},
+                }
+            )
         params = ccnl.parameters.model_copy(
             update={"hourly_pay": None if missing == "spec" else spec}
         )
@@ -214,3 +230,34 @@ def test_direct_valuation_and_prerequisites(
     )
     assert dict(decision.inputs) == {"days": "2026-11-04", "hours": Decimal(4)}
     assert decision.amount == Decimal("46.10")
+
+
+def test_a_missing_divisor_is_scoped_to_the_salary_table() -> None:
+    """The November 2 divisor does not price the hours from November 1."""
+    request = replace(
+        _req(11, slug="edilizia-ance", level="3"),
+        ordinary_hours_worked=ContributableHours(Decimal(80)),
+    )
+    ctx = build_context(request, bundled_repository(), bundled_policies())
+    ccnl = ctx.contract.ccnl
+    divisor = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 11, 2), valid_until=None, value=Decimal(173)
+            ),
+        )
+    )
+    params = ccnl.parameters.model_copy(update={"hourly_divisor": divisor})
+    ctx = replace(
+        ctx,
+        contract=replace(
+            ctx.contract, ccnl=ccnl.model_copy(update={"parameters": params})
+        ),
+    )
+    with pytest.raises(MissingRuleError) as caught:
+        services.former_holidays_by_the_hour(ctx)
+    assert (caught.value.ruleset, caught.value.feature, caught.value.as_of) == (
+        "edilizia-ance",
+        "base_salary",
+        date(2026, 11, 1),
+    )

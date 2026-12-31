@@ -7,12 +7,15 @@ January 2027, for the vacancy from 1 January 2024.
 from __future__ import annotations
 
 from datetime import date
+from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.una_tantum import validators
 from italian_payroll_engine.compensation.una_tantum.validators import (
     una_tantum_hire_issue,
     una_tantum_issues,
@@ -57,6 +60,7 @@ def _context(
                 category=None,
                 prior_year=PriorYearTaxFacts(),
                 una_tantum_reduced_months=None,
+                roles=None,
             ),
         ),
     )
@@ -138,3 +142,104 @@ def test_an_exit_that_changes_nothing_asks_for_no_cause() -> None:
     stated = _exit(date(2020, 1, 1), TerminationCause.DISMISSAL)
     assert not any(una_tantum_issues(stated))
     assert not any(una_tantum_issues(_exit(date(2025, 11, 1))))
+
+
+def test_exit_notice_is_not_due_for_an_excluded_subsector() -> None:
+    """The exit cause cannot change any balance for the excluded employer."""
+    ctx = _exit(date(2020, 1, 1))
+    raw = cast("SimpleNamespace", ctx)
+    ccnl = ctx.contract.ccnl
+    una = ccnl.parameters.una_tantum[0].model_copy(
+        update={"excluded_subsectors": ("excluded",)}
+    )
+    raw.request.employer.subsector = "excluded"
+    raw.contract.ccnl = ccnl.model_copy(
+        update={"parameters": ccnl.parameters.model_copy(update={"una_tantum": (una,)})}
+    )
+    assert validators._exit_issue(ctx) is None
+
+
+@pytest.mark.parametrize(
+    ("dated", "roles", "sector", "level", "expected"),
+    [
+        (True, frozenset(), "covered", "4", True),
+        (True, frozenset({"earlier_service"}), "covered", "4", False),
+        (False, None, "covered", "4", True),
+        (False, frozenset(), "covered", "4", False),
+        (True, None, "other", "4", False),
+        (True, None, "covered", "5", False),
+    ],
+)
+def test_role_notice_requires_a_payable_row_and_a_missing_role(
+    monkeypatch: pytest.MonkeyPatch,
+    dated: bool,
+    roles: frozenset[str] | None,
+    sector: str,
+    level: str,
+    expected: bool,
+) -> None:
+    """Only level 4 in the covered sector can claim the EUR 500 installment."""
+    ctx = _context(EmploymentPeriod(date(2020, 1, 1)), level=level)
+    raw = cast("SimpleNamespace", ctx)
+    ccnl = ctx.contract.ccnl
+    una = ccnl.parameters.una_tantum[0]
+    installment = una.installments[0].model_copy(
+        update={
+            "required_role": "earlier_service",
+            "paid_in": date(2027, 1, 1) if dated else None,
+            "amounts": {},
+            "subsector_amounts": {"covered": {"4": Decimal(500)}},
+        }
+    )
+    una = una.model_copy(
+        update={"subsectors": ("covered",), "installments": (installment,)}
+    )
+    raw.contract.ccnl = ccnl.model_copy(
+        update={"parameters": ccnl.parameters.model_copy(update={"una_tantum": (una,)})}
+    )
+    raw.request.roles, raw.request.employer.subsector = roles, sector
+    selection = Mock(wraps=validators.installment_level)
+    monkeypatch.setattr(validators, "installment_level", selection)
+    issue = validators._role_issue(ctx)
+    if expected:
+        selection.assert_called_once_with(ctx.request, ctx.contract.ccnl, una)
+        assert issue is not None
+        assert (issue.code, issue.capability, issue.fact) == (
+            "una_tantum_required_role_missing",
+            "una_tantum",
+            "roles",
+        )
+    else:
+        assert issue is None
+
+
+def test_due_payment_can_need_both_subsector_and_reduced_months() -> None:
+    """The €500 table is not usable before both missing facts are stated."""
+    ctx = _context(EmploymentPeriod(date(2020, 1, 1)))
+    raw = cast("SimpleNamespace", ctx)
+    ccnl = ctx.contract.ccnl
+    una = ccnl.parameters.una_tantum[0]
+    installment = una.installments[0].model_copy(
+        update={
+            "amounts": {},
+            "subsector_amounts": {"covered": {"4": Decimal(500)}},
+        }
+    )
+    una = una.model_copy(
+        update={
+            "whole_in_service": False,
+            "period_reductions": True,
+            "installments": (installment,),
+        }
+    )
+    raw.contract.ccnl = ccnl.model_copy(
+        update={"parameters": ccnl.parameters.model_copy(update={"una_tantum": (una,)})}
+    )
+    sector, reductions, *_ = una_tantum_issues(ctx)
+    assert sector is not None
+    assert reductions is not None
+    assert (sector.fact, reductions.fact) == ("subsector", "una_tantum_reduced_months")
+    assert (reductions.capability, reductions.status) == (
+        "una_tantum",
+        CalculationStatus.INCOMPLETE,
+    )

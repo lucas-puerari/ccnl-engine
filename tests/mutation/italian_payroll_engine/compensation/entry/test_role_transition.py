@@ -1,5 +1,7 @@
 """Mandatory job passages depend on role, cutoff, time in grade and facts."""
 
+from __future__ import annotations
+
 from datetime import date
 
 import pytest
@@ -83,8 +85,12 @@ def test_a_role_for_another_stated_level_does_not_change_its_rule() -> None:
 def test_missing_start_and_conflicting_jobs_cannot_be_priced() -> None:
     """No provisional minimum when the job or tenure cannot be selected."""
     worker = _worker(frozenset({"carrellista_logistica"}), None)
-    with pytest.raises(InvalidInputError, match="date the level began"):
+    with pytest.raises(InvalidInputError) as missing:
         with_role_transitions(_CCNL, worker, date(2027, 1, 1))
+    assert (missing.value.field, missing.value.feature) == (
+        "Employment.level_started_on",
+        "base_salary",
+    )
     h = _CCNL.level_by_code("H")
     extra = RoleTransition.model_validate({
         "role": "other_forklift",
@@ -104,7 +110,7 @@ def test_missing_start_and_conflicting_jobs_cannot_be_priced() -> None:
             )
         }
     )
-    with pytest.raises(InvalidInputError, match="multiple mandatory"):
+    with pytest.raises(InvalidInputError) as conflict:
         with_role_transitions(
             ccnl,
             _worker(
@@ -112,6 +118,29 @@ def test_missing_start_and_conflicting_jobs_cannot_be_priced() -> None:
             ),
             date(2027, 1, 1),
         )
+    assert (conflict.value.field, conflict.value.feature) == (
+        "Employment.roles",
+        "base_salary",
+    )
+
+
+@pytest.mark.parametrize(
+    ("check", "expected"), [(date(2027, 1, 31), "G"), (date(2027, 2, 1), None)]
+)
+def test_role_passage_includes_the_last_eligible_day(
+    check: date, expected: str | None
+) -> None:
+    """The controlled H-to-G window ends January 31, not January 30."""
+    end = date(2027, 1, 31)
+    level = _CCNL.level_by_code("H")
+    passage = level.role_transitions[0].model_copy(update={"until_day": end})
+    configured = level.model_copy(update={"role_transitions": (passage,)})
+    ccnl = _CCNL.model_copy(update={"levels": (configured,)})
+    worker = _worker(frozenset({passage.role}), date(2026, 1, 1))
+    assert (
+        with_role_transitions(ccnl, worker, check).level_by_code("H").transition_to
+        == expected
+    )
 
 
 def test_an_agreement_without_role_passages_is_unchanged() -> None:
