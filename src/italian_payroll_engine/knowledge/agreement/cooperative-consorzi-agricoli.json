@@ -2071,7 +2071,7 @@
     "effective_from": "2024-04-01",
     "effective_until": null,
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf",
-    "source_hash": "dc0a3b30a24b2688cc1fc342ff8b3087afb223d5bfc6f7b2c44e25b2558cf21b",
+    "source_hash": "30a16d8e038cb7c3844d6178822f2289d78da46f97525b6e24cdfc3b12161765",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3428,6 +3428,39 @@
             "verified_at": "2026-12-10T19:31:56Z",
             "review_id": "2026-12-10-ai-cooperative-consorzi-agricoli-impiegati-sickness"
           }
+        }
+      }
+    },
+    "insured_absence": {},
+    "injury_rules_by_role": {
+      "operaio_agricolo": {
+        "not_fixed_term": true,
+        "february_wage": true,
+        "integration_bands": [
+          {
+            "day_from": 4,
+            "rate": "0.80"
+          },
+          {
+            "day_from": 14,
+            "rate": "1"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-cooperative-agricole-2024-2027-flai",
+              "title": "CCNL Cooperative e Consorzi Agricoli 2024-2027",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-per-i-lavoratori-dipendenti-di-cooperative-e-consorzi-agricoli-2024-2027.pdf",
+              "sha256": "2a3ccfd23d9545f5614e7af245eb51f60e89c323b1797b81b336d2d2d79e153e"
+            },
+            "page": "117",
+            "section": "Art. 63, Infortuni sul lavoro",
+            "quote": "dell’80% della somma dei salari giornalieri tabellari, nazionale ed inte-"
+          },
+          "note": "Permanent agricultural manual workers: statutory waiting pay, 80% of the February wage thereafter and 100% from the fifteenth day of incapacity, counting the accident date as day one. A declared cassa member gets the supplement outside payroll."
         }
       }
     }

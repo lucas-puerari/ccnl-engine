@@ -19513,7 +19513,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
-    "source_hash": "d0657386b337f8b8763e590e17f5a5a1e121134d13cd990db39b1b7c5db305f5",
+    "source_hash": "de553353e191b9784d5be26ece08e4169f51c37951d091c7ae6ad390d8aa6e71",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -20396,6 +20396,28 @@
           "verified_at": "2026-12-11T21:16:23Z",
           "verification_status": "verified",
           "review_id": "2026-12-11-ai-ania-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ania-ipotesi-intesa-2026-05-13",
+              "title": "CCNL imprese assicuratrici ANIA, ipotesi di intesa 13 maggio 2026 (FISAC-CGIL, scansione)",
+              "kind": "associazione",
+              "url": "https://www.fisac-cgil.it/wp-content/uploads/CCNL-ANIA_compressed.pdf",
+              "sha256": "b93a0549d28901da9a9c4d5d50b5a76e659cdead9e8d89313fa240b194f202ae"
+            },
+            "page": "7-8",
+            "section": "Art. 44 and nota a verbale n. 2",
+            "quote": "Per l'intera durata dei periodi suindicati sarà corrisposto un importo pari all'intera retribuzione."
+          },
+          "note": "Full ordinary pay less INAIL, paid directly by INAIL. Shared absence limits and commission comparators remain open."
         }
       }
     }

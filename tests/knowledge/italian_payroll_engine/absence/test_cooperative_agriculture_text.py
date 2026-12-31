@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
@@ -10,11 +11,11 @@ import pytest
 from italian_payroll_engine import Employment, PeriodResult
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import MissingRuleError
-from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode
+from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkInjuryEvent
 from italian_payroll_engine.inputs import NoPensionFund, Permanent, WorkerCategory
 from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
 from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
-from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
 
 _AGREEMENT = "cooperative-consorzi-agricoli"
 _FIRST = date(2026, 3, 9)
@@ -97,3 +98,50 @@ def test_recognized_sickness_reaches_back_to_day_one(
         if item.item_id.endswith(("_crnz", "_intg"))
     )
     assert supplement == Decimal(expected)
+
+
+@pytest.mark.parametrize(
+    ("last", "member", "indemnity", "top_up"),
+    [
+        (13, False, "47.49", "32.51"),
+        (23, False, "522.36", "217.64"),
+        (13, True, "47.49", "0"),
+    ],
+    ids=["day-4", "day-15", "cassa"],
+)
+def test_art_63_permanent_agricultural_injury(
+    last: int, member: bool, indemnity: str, top_up: str
+) -> None:
+    """EUR 100 February wage: EUR 80 on day 4; EUR 100 from day 15.
+
+    Day 4: 80 less 47.49 = 32.51 (was zero). Through day 15: eight
+    payable 80 quotas and one 100 quota, less 522.36 INAIL = 217.64.
+    A declared fund member's top-up does not enter payroll.
+    """
+    result = regular_period(
+        month=3,
+        employment=Employment(
+            ccnl_id=_AGREEMENT,
+            level_code="4",
+            seniority=new_hire(2026),
+            category=WorkerCategory.OPERAIO,
+            roles=frozenset({"operaio_agricolo"}),
+            tfr_fund=no_tfr_fund(2026),
+            tfr_treasury_fund=False,
+            contract_type=Permanent(),
+            pension_fund=NoPensionFund(),
+        ),
+        employer=replace(EMPLOYER, extra_legem_fund_member=member),
+        events=(
+            WorkInjuryEvent(
+                _FIRST,
+                date(2026, 3, last),
+                contractual_wage_by_year={2026: Decimal(100)},
+            ),
+        ),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    assert decision.inputs["carenza"] == Decimal("119.06")  # 3 x 60% x 1,719.73/26.
+    assert decision.inputs["indemnity"] == Decimal(indemnity)
+    assert decision.inputs["indemnity_advanced"] == "no"
+    assert decision.inputs["integration"] == Decimal(top_up)

@@ -1603,11 +1603,13 @@
         "section": "Art. 32"
       },
       "discriminant": "full_pay",
-      "rule": "",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 32(11-16), PDF p. 114: use full gross global pay and advance public indemnity with the existing advance and excess options. Add a schedule-sensitive Art. 35 daily comparator and recognition and recovery-or-stabilization facts, including the probation cap; keep clinical job protection separate from payment."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_gas_full_pay_with_advance"
+      ],
+      "remediation": "Probation, stabilization and refusal remain open; the daily basis is treated separately."
     }
   ]
 }

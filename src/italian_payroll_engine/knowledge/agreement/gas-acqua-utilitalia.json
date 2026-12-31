@@ -2391,7 +2391,7 @@
     "effective_from": "2022-10-01",
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
-    "source_hash": "14f859f501613a67b2a79060bb5e9958c705b2a318168a98d2974a5fb5e956de",
+    "source_hash": "f5b271152b2647458330f23a9d53f39461834e41f23d1ad934f1bd26d4000ec8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3582,6 +3582,31 @@
       },
       "reference": "month",
       "payments": 12
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "advanced": true,
+        "whole_indemnity_kept": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-gas-acqua-2025-integrale",
+              "title": "CCNL Gas-Acqua 8 maggio 2025, testo integrale",
+              "kind": "associazione",
+              "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+              "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292",
+              "published_on": "2025-05-08"
+            },
+            "page": "114",
+            "section": "Art. 32(11-16)",
+            "quote": "zienda corrisponde al lavoratore la retribuzione globale."
+          },
+          "note": "Full ordinary pay during the recognized injury, with the INAIL amount advanced and any excess kept. Probation and recovery or stabilization exceptions remain open."
+        }
+      }
     }
   },
   "verification": {

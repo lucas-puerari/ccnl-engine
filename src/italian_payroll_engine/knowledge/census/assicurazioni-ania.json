@@ -2898,11 +2898,28 @@
         "section": "art. 44 and note 2"
       },
       "discriminant": "paid_comporto_and_commissions",
-      "rule": "Art. 44 (2026 agreement, PDF pp. 7-8): full pay including the relevant commission average, offset by INAIL or other public indemnity, not an advance clause.",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Extend the ordinary gross injury target with an absence commission base: previous-year prorated commissions /360 for qualifying production absences over two days; /280 and separate payment timing for contact-center sales, with work schedule and first-year adjustments."
+      "remediation": "Commission bases and combined Art. 46 count remain open. Add their distinct comparators and history rules."
+    },
+    {
+      "id": "workplace_injury_ordinary_full_pay",
+      "institute": "workplace_injury",
+      "variant": "ordinary_full_pay",
+      "source": {
+        "document_id": "ania-2026-intesa",
+        "section": "art. 44 and note 2"
+      },
+      "discriminant": "ordinary_full_pay",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/assicurazioni-ania.json#work_rules.insured_absence.injury",
+      "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_utility_injury_text.py::test_ania_full_pay_without_advance"
+      ],
+      "remediation": "Commission bases and combined Art. 46 count remain open."
     }
   ]
 }

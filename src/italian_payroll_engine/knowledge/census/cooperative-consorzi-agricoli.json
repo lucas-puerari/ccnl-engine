@@ -2031,11 +2031,15 @@
         "section": "Art. 63"
       },
       "discriminant": "agricultural_oti_extra_legem_80_percent",
-      "rule": "No Art. 63 agricultural_oti_extra_legem_80_percent value/conditional rule identified in src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json or CCNL-specific engine path.",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add recognition and explicit payer selection to the existing February wage bands for 80% after waiting and 100% from day 15; do not silently charge the employer when membership is unknown."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/cooperative-consorzi-agricoli.json#work_rules.injury_rules_by_role.operaio_agricolo",
+      "calculation": "src/italian_payroll_engine/absence/insured/injury_pay.py",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_permanent_agricultural_injury[day-4]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_permanent_agricultural_injury[day-15]",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_agriculture_text.py::test_art_63_permanent_agricultural_injury[cassa]"
+      ],
+      "remediation": "Art. 63: 80% after waiting and 100% from day 15; declared cassa members are paid externally. Fixed-term ministerial comparator remains open in its own row."
     },
     {
       "id": "workplace_injury_agricultural_oti_until_clinical_recovery",
