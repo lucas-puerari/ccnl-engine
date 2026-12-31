@@ -44,6 +44,7 @@ from italian_payroll_engine.event.total.handlers import _EventAccumulator
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
+from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
 _EVENT = AbsenceEvent(date(2026, 3, 13), Decimal(8), working_days=1)
 _CHAIN = MonthlyPayChain(Decimal(2400), Decimal(0), ())
@@ -181,11 +182,15 @@ def test_monthly_cash_base_excludes_non_cash_and_named_exclusions() -> None:
     terms = replace(_terms(), chain=chain)
     assert day_base(_EVENT, terms, _RULE).monthly == Decimal(2520)
     excluded = _RULE.model_copy(update={"base_excluded": ("seniority", "named")})
-    base = _declared_base(_EVENT, terms, excluded)
+    event = replace(
+        _EVENT, hours=Decimal(16), end_date=date(2026, 3, 14), working_days=2
+    )
+    base = _declared_base(event, terms, excluded)
     assert base.monthly == Decimal(2430)
     assert base.components == (("base_salary", Decimal(2400)), ("paid", Decimal(30)))
     assert base.divisor == Decimal(240)
     assert base.rate == Decimal("10.125")
+    assert base.method is HourlyBaseMethod.GROSS_INCL_ALLOWANCES
 
 
 def test_prices_and_cites_a_declared_daily_base() -> None:

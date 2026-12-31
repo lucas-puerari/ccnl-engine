@@ -5,6 +5,8 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 from fractions import Fraction
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 from pydantic import ValidationError
@@ -17,16 +19,23 @@ from italian_payroll_engine.absence.insured.models import InsuredAbsenceRules
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.insured.public.rules import (
     PublicPayer,
+    day_units,
     extraordinary_share,
     paid_back,
     parental_shares,
     part_shares,
+    public_payer,
 )
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.sickness.term.rules import DailyQuota
+from italian_payroll_engine.types import present
 from tests.mutation.italian_payroll_engine.absence.insured.public.builders import clause
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
 
 _DAYS = tuple(date(2026, 3, day) for day in range(2, 6))
 _ONE = Decimal(1)
@@ -76,6 +85,21 @@ def test_half_days_are_weighted_by_their_parts() -> None:
 
     assert found == {_DAYS[0]: Decimal("0.9"), _DAYS[1]: Decimal("0.4")}
     assert part_shares(pieces, rule, Decimal(31))[_DAYS[0]] == _LAW
+    reduced = rule.model_copy(update={"share": Decimal("0.6")})
+    assert part_shares(pieces, reduced, Decimal("29.75")) == {
+        _DAYS[0]: Decimal("0.7"),
+        _DAYS[1]: Decimal("0.4"),
+    }
+
+
+def test_a_clause_without_a_day_budget_keeps_the_statutory_rates() -> None:
+    """Without a first-days budget no parental days or hours get overridden."""
+    no_budget = clause(PublicLeave.MATERNITY)
+    day = _DAYS[0]
+    assert parental_shares({day: _LAW}, no_budget, 0) == {day: _LAW}
+    assert part_shares({day: ((Fraction(1, 2), _LAW),)}, no_budget, Decimal(0)) == {
+        day: _LAW
+    }
 
 
 @pytest.mark.parametrize(
@@ -130,6 +154,38 @@ def test_the_extraordinary_leave_within_the_ceiling(
     found = extraordinary_share(Decimal(last_pay), _month("1000"), payer, rates, year)
 
     assert (round(found[0], 7), found[1]) == (Decimal(share), known)
+
+
+def test_payable_units_are_not_the_value_of_the_days() -> None:
+    """One weekday costs EUR 100, but still counts as just one unit."""
+    sunday = date(2026, 3, 8)
+    assert day_units(_month("2600"), (_DAYS[0], sunday)) == {
+        _DAYS[0]: Decimal(1),
+        sunday: Decimal(0),
+    }
+
+
+@pytest.mark.parametrize("with_rules", [True, False])
+def test_public_payer_keeps_the_clauses_and_pension_rate(*, with_rules: bool) -> None:
+    """The known 23.8% rate is not lost and an absent daily rule stays unsettled."""
+    ccnl = load_ccnl("sanita-aran")
+    rules = present(present(ccnl.work_rules).insured_absence)
+    if not with_rules:
+        ccnl = ccnl.model_copy(update={"work_rules": None})
+    inps = SimpleNamespace(employer_rate=Decimal("0.238")) if with_rules else None
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            contract=SimpleNamespace(
+                ccnl=ccnl,
+                year_rules=SimpleNamespace(inps=inps),
+            )
+        ),
+    )
+    payer = present(public_payer(ctx))
+    assert payer.clauses == (rules.employer_paid if with_rules else ())
+    assert payer.pension_rate == Decimal("0.238" if with_rules else "0")
+    assert payer.day_unsettled is (not with_rules)
 
 
 def test_the_ceiling_of_2012_is_the_one_inps_published() -> None:

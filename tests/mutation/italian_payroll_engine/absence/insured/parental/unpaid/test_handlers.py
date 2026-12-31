@@ -5,9 +5,12 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import patch
 
 import pytest
 
+from italian_payroll_engine.absence.insured.handlers import _decision
+from italian_payroll_engine.absence.insured.parental.unpaid import handlers
 from italian_payroll_engine.absence.insured.parental.unpaid.handlers import (
     post_unpaid_leave,
 )
@@ -66,9 +69,13 @@ def test_parental_deduction_takes_the_matching_in_kind_share(
     )
     terms = replace(terms, pay=pay, rule="ccnl/fixture", rule_version="1")
     end = _FIRST if equivalent else _SECOND
-    result = post_unpaid_leave(
-        "parental_leave", terms, pay, (_FIRST, end), replace(ctx, insured=terms)
-    )
+    with patch.object(handlers, "_decision", wraps=_decision) as decided:
+        result = post_unpaid_leave(
+            "parental_leave", terms, pay, (_FIRST, end), replace(ctx, insured=terms)
+        )
+    insured = decided.call_args.args[3]
+    assert insured.days == (1 if equivalent else 2)
+    assert insured.units == Decimal(2)
     assert (result.inps_delta, result.irpef_delta, result.tfr_delta) == (
         Decimal(-cash),
         Decimal(-cash),
@@ -77,6 +84,7 @@ def test_parental_deduction_takes_the_matching_in_kind_share(
     assert result.cover is (DayCover.NOBODY if cash else DayCover.EMPLOYER)
     if cash:
         (item,) = result.items
+        assert item.item_id == f"{ctx.evt_id}_abs"
         assert (item.kind, item.amount, item.quantity) == (
             "absence_deduction",
             Decimal(cash),

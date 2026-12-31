@@ -6,12 +6,14 @@ from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 
 from italian_payroll_engine.absence.insured.injury.inputs import WorkInjuryEvent
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.part_time import services
 from italian_payroll_engine.absence.part_time.services import (
     _spans,
     with_equivalent_weeks,
@@ -23,6 +25,7 @@ from italian_payroll_engine.absence.part_time.week.rules import (
     limited_top_up,
 )
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.employment.fact.inputs import WorkPattern
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
 from italian_payroll_engine.sickness.day.unit.rules import ordinary_segment_pay
@@ -122,7 +125,7 @@ def test_protected_and_overlapping_spans() -> None:
     """Only disjoint reported days take part, and the accident is protected."""
     accident = WorkInjuryEvent(_MON, _WED)
     later = SicknessEpisode("later", _THU, _FRI)
-    assert _spans((None, accident, later), _MON, _WED) == ({_TUE, _WED}, {_MON})
+    assert _spans((later, None, accident), _MON, _WED) == ({_TUE, _WED}, {_MON})
     assert _spans((accident, later), _TUE, _FRI) == ({_TUE, _WED, _THU, _FRI}, set())
     assert _spans((accident, SicknessEpisode("overlap", _WED, _FRI)), _MON, _FRI) == (
         set(),
@@ -145,6 +148,53 @@ def test_inapplicable_runs_do_not_attach_ordinary_days() -> None:
     assert with_equivalent_weeks(_QUOTA, monthly, None) is _QUOTA
     assert with_equivalent_weeks(_QUOTA, monthly, _MONTH) is _QUOTA
     assert with_equivalent_weeks(_QUOTA, hourly, _MONTH) is _QUOTA
+
+
+@pytest.mark.parametrize("hourly", [True, False])
+def test_a_vertical_month_reads_holidays_through_the_last_sunday(
+    monkeypatch: pytest.MonkeyPatch, *, hourly: bool
+) -> None:
+    """The paid dates stop Wednesday, but the complete roster week ends Sunday."""
+    pattern = WorkPattern((Decimal(8),) * 3 + (Decimal(0),) * 4, frozenset({6}))
+    vacation = SicknessEpisode("week", _MON, _SUN)
+    request = SimpleNamespace(work_pattern=pattern, events=(vacation,))
+    holidays = Mock()
+    national = frozenset({_FRI})
+    holidays.load_national_holidays.return_value.between.return_value = national
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=request,
+            repo=holidays,
+            proration=SimpleNamespace(
+                hourly=object() if hourly else None, partial=True
+            ),
+        ),
+    )
+    assert with_equivalent_weeks(None, ctx, (_TUE, _WED)) is None
+    assert with_equivalent_weeks(_QUOTA, ctx, None) is _QUOTA
+    allocation = {_TUE: (_TUE,)}
+    allocate = Mock(return_value=allocation)
+    monkeypatch.setattr(services, "equivalent_days", allocate)
+    result = with_equivalent_weeks(_QUOTA, ctx, (_TUE, _WED))
+    if hourly:
+        assert result is _QUOTA
+        allocate.assert_not_called()
+    else:
+        assert result is not None
+        assert result.ordinary_days == allocation
+        holidays.load_national_holidays.return_value.between.assert_called_once_with(
+            _MON, _SUN
+        )
+        allocate.assert_called_once_with(
+            _QUOTA,
+            (_TUE, _WED),
+            _ROSTER,
+            set(dates(_MON, _SUN)),
+            national,
+            set(),
+            whole_month=False,
+        )
 
 
 def test_month_pay_uses_cumulative_deduction_not_new_waiting_units() -> None:

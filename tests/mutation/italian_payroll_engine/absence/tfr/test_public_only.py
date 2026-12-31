@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from unittest.mock import Mock
 
 import pytest
 
@@ -65,28 +66,40 @@ def test_only_whole_month_deduction_takes_the_entire_allowance() -> None:
     )
 
 
-@pytest.mark.parametrize("includes_cia", [True, False])
+@pytest.mark.parametrize("basis", ["with_cia", "without_cia", "empty"])
 def test_partial_quota_loses_only_allowances_in_its_base(
-    monkeypatch: pytest.MonkeyPatch, includes_cia: bool
+    monkeypatch: pytest.MonkeyPatch, basis: str
 ) -> None:
     """A 1/30 deduction removes 88.80 / 30 = 2.96 only if CIA was in it."""
-    monthly = _D("1603.39") if includes_cia else _D("1514.59")
-    parts = (("table", _D("1514.59")), *(("CIA", _D("88.80")),) * includes_cia)
+    includes_cia = basis == "with_cia"
+    monthly = _D({"with_cia": "1603.39", "without_cia": "1514.59", "empty": "0"}[basis])
+    table = (("ordinary", _D("1514.59")),) if monthly else ()
+    parts = (*table, *(("CIA", _D("88.80")),) * includes_cia)
     rate = monthly / 30
     base = HourlyBase(
         rate, monthly, _D(30), HourlyBaseMethod.GROSS_INCL_ALLOWANCES, parts
     )
     quota = AbsenceQuota(rate, rate, DailyDivisorMethod.BY_30, _D(30), _D(1), base)
-    monkeypatch.setattr(rules, "resolve_absence", lambda *_: quota)
+    resolve = Mock(return_value=quota)
+    monkeypatch.setattr(rules, "resolve_absence", resolve)
     event = AbsenceEvent(_FIRST, _D(1), working_days=1)
     priced = replace(event, hourly_rate=rate)
-    terms = replace(_TERMS, deduction=MonthDeduction(rate, False, monthly, 1))
+    ordinary = _CIA.model_copy(update={"code": "ordinary"})
+    pay_chain = replace(
+        _CHAIN, allowances=(*_CHAIN.allowances, (ordinary, _D("1514.59")))
+    )
+    terms = replace(
+        _TERMS, pay_chain=pay_chain, deduction=MonthDeduction(rate, False, monthly, 1)
+    )
     assert rules.tfr_only_deducted(event, priced, terms) == (
         _D("2.96") if includes_cia else 0
     )
+    resolve.assert_called_once_with(event, terms)
     assert rules.tfr_only_deducted(event, event, terms) == 0
-    monkeypatch.setattr(rules, "tfr_goes_on", lambda *_: True)
+    continues = Mock(return_value=True)
+    monkeypatch.setattr(rules, "tfr_goes_on", continues)
     assert rules.tfr_only_deducted(event, priced, terms) == 0
+    continues.assert_called_once_with(_SCHOOL, event)
 
 
 def test_eligible_codes_are_read_from_agreement_metadata() -> None:

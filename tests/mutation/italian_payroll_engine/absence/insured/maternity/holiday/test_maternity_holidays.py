@@ -8,7 +8,10 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
-from italian_payroll_engine.absence.insured.maternity.holiday.rules import holiday_quota
+from italian_payroll_engine.absence.insured.maternity.holiday.rules import (
+    holiday_quota,
+    holiday_top_up,
+)
 from italian_payroll_engine.absence.insured.models import MaternityHoliday
 from italian_payroll_engine.absence.insured.paternity.rules import paternity_pay
 from italian_payroll_engine.absence.insured.rules import (
@@ -182,6 +185,46 @@ def test_the_holidays_of_the_clause_leave_out_the_excluded_codes() -> None:
     assert closed.holidays(*june) == frozenset()
 
 
+def test_leap_day_is_covered_without_the_local_holiday() -> None:
+    """The unavailable February 29 in 2027 does not hide the one in 2028."""
+    target = _closed_list_holiday().model_copy(
+        update={
+            "added_days": ("02-29",),
+            "includes_patron_saint": False,
+            "categories": (),
+        }
+    )
+    assert target.covers(None) is True
+    holidays = target.holidays(date(2027, 2, 28), date(2028, 2, 29), "03-19")
+    assert date(2028, 2, 29) in holidays
+    assert date(2027, 3, 19) not in holidays
+
+
+@pytest.mark.parametrize(("covered", "hours_pay"), [(2, 50), (0, 60)])
+def test_top_up_adds_both_boundaries_and_stops_allocating_integration(
+    covered: int, hours_pay: int
+) -> None:
+    """EUR 100 less EUR 70 and, on March 2 only, EUR 10 ordinary integration."""
+    first, middle, last = (date(2026, 3, day) for day in (1, 2, 3))
+    pay = MonthPay(
+        MonthlyPayChain(Decimal(2600), Decimal(0), ()),
+        DailyQuota(DailyDivisorMethod.BY_26, Decimal(26)),
+        0,
+        Decimal(0),
+    )
+    assert holiday_top_up(
+        Decimal(1),
+        frozenset({first, middle, last}),
+        first,
+        last,
+        pay,
+        Decimal(70),
+        Decimal(20 if covered else 0),
+        covered,
+        middle,
+    ) == Decimal(hours_pay)
+
+
 def _october(ccnl_id: str) -> InsuredPay:
     rules = load_ccnl(ccnl_id).work_rules
     assert rules is not None
@@ -246,8 +289,10 @@ def test_the_quota_of_a_holiday_on_the_day_of_rest(
     """3000 / 26 on a day without a quota of its own; by 22 on Saturday none."""
     saturday = day.weekday() == 5
     method = DailyDivisorMethod.BY_22 if saturday else DailyDivisorMethod.BY_26
+    school = load_ccnl("istruzione-ricerca-aran")
+    allowance = next(a for level in school.levels for a in level.fixed_allowances)
     pay = MonthPay(
-        MonthlyPayChain(Decimal(3000), Decimal(0), ()),
+        MonthlyPayChain(Decimal(2600), Decimal(140), ((allowance, Decimal(260)),)),
         DailyQuota(method, Decimal(26), rest_day=rest),
         0,
         Decimal(0),

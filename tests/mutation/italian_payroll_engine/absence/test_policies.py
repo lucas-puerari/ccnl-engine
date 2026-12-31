@@ -6,11 +6,13 @@ from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
+from unittest.mock import patch
 
 import pytest
 
+from italian_payroll_engine.absence import policies
 from italian_payroll_engine.absence.decision.rules import absence_decision
-from italian_payroll_engine.absence.models import DailyDivisorMethod
+from italian_payroll_engine.absence.models import AbsenceRules, DailyDivisorMethod
 from italian_payroll_engine.absence.paid.models import AbsenceReason
 from italian_payroll_engine.absence.policies import resolve_absence
 from italian_payroll_engine.absence.tfr.rules import tfr_beside_deduction
@@ -18,6 +20,8 @@ from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.event.facade import AbsenceEvent
+from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
+from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 
@@ -98,8 +102,14 @@ def test_a_part_time_day_is_a_26th_of_the_pay_at_its_hours() -> None:
 def test_the_day_of_a_vertical_part_time_is_not_a_26th() -> None:
     """Fewer days than the 26 of the month: the caller states the rate."""
     terms = _terms(part_time=True, vertical=True, month_chain=_HALF)
-    with pytest.raises(MissingRuleError, match="the day of a vertical part time is"):
+    with pytest.raises(
+        MissingRuleError, match="the day of a vertical part time is"
+    ) as rejected:
         resolve_absence(_absence(1), terms)
+    assert (rejected.value.as_of, rejected.value.feature) == (_DAY, "absence")
+    remediation = rejected.value.remediation or ""
+    assert "AbsenceEvent.hourly_rate" in remediation
+    assert "no_pay_due=True" in remediation
 
 
 def test_a_full_timer_on_a_pattern_keeps_the_26th() -> None:
@@ -153,8 +163,9 @@ def test_a_ccnl_without_work_rules_has_no_verified_rule() -> None:
     """No absence rule: status none."""
     bare = _COMMERCIO.model_copy(update={"work_rules": None})
 
-    with pytest.raises(MissingRuleError, match="status none"):
+    with pytest.raises(MissingRuleError, match="status none") as rejected:
         resolve_absence(_absence(1), _terms(bare))
+    assert (rejected.value.as_of, rejected.value.feature) == (_DAY, "absence")
 
 
 _BOARD = next(
@@ -339,3 +350,49 @@ def test_a_strike_may_keep_the_pay_of_the_hour(reason: str | None, amount: str) 
     quota = resolve_absence(replace(_absence(1), reason=reason), terms)
 
     assert quota.amount == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("hours_change", "expected"),
+    [((), None), (((_DAY, Decimal(1)),), Decimal(840) / 26)],
+)
+def test_daily_cap_follows_the_hours_in_force(
+    hours_change: tuple[tuple[date, Decimal], ...], expected: Decimal | None
+) -> None:
+    """The dated full-time hours permit EUR 840 / 26 even with a vertical pattern."""
+    terms = _terms(
+        part_time=True, vertical=True, month_chain=_HALF, hours_changes=hours_change
+    )
+    rules = present(policies.stated_rules(terms))
+    assert policies.day_limit(_absence(), terms, rules) == expected
+
+
+def test_derived_hourly_fallback_passes_the_event_context() -> None:
+    """EUR 1680 / 168 gives EUR 10 an hour; 168 monthly hours give a 7.75-hour day."""
+    work = present(_COMMERCIO.work_rules)
+    absence = present(work.absence_rules)
+    provenance = present(absence.provenance).model_copy(
+        update={"status": ProvenanceStatus.DERIVED}
+    )
+    work = work.model_copy(
+        update={"absence_rules": absence.model_copy(update={"provenance": provenance})}
+    )
+    terms = _terms(_COMMERCIO.model_copy(update={"work_rules": work}))
+    event = _absence()
+    with (
+        patch.object(
+            HourlyTerms, "base", autospec=True, side_effect=HourlyTerms.base
+        ) as hourly,
+        patch.object(
+            policies, "verified_rules", wraps=policies.verified_rules
+        ) as verified,
+    ):
+        rules = policies.applied_rules(event, terms)
+        assert isinstance(rules, AbsenceRules)
+        assert present(rules.daily_hours).quantize(Decimal("0.01")) == Decimal("7.75")
+        assert policies.pay_divided(event, terms, rules).rate == Decimal(10)
+        verified.assert_called_once_with(terms, _DAY)
+        assert [call.args[1:4] for call in hourly.call_args_list] == [
+            (_DAY, "AbsenceEvent.hourly_rate", "absence"),
+            (_DAY, "AbsenceEvent.hourly_rate", "absence"),
+        ]

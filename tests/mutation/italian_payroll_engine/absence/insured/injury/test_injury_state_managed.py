@@ -116,5 +116,5 @@ def test_opted_in_injury_payer_uses_only_the_stated_position(
     for issue in issues:
         assert issue.fact == "inail_rate"
         assert issue.status is CalculationStatus.PROVISIONAL
-        assert not issue.blocks
-        assert "EmployerProfile.inail_rate" in issue.message
+        assert issue.blocks is False
+        assert issue.capability == "workplace_injury"

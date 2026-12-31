@@ -74,6 +74,14 @@ def test_the_pay_of_the_run_is_a_cap() -> None:
     assert replace(_LIMIT, left=0, cap=_D(2150)).amount() == _D(2150)
 
 
+def test_days_outside_employment_already_use_the_monthly_allowance() -> None:
+    """Four of the eleven quotas were already withheld, leaving EUR 700."""
+    month = replace(
+        _LIMIT, pay=_D(1800), cap=_D(1800), month=18, left=18, worked=18, out=4
+    )
+    assert month.amount() == _D(700)
+
+
 def test_the_limit_is_in_cents() -> None:
     """2,124.32 less one twenty-second, 96.56 = 2,027.76."""
     pay = _D("2124.32")
@@ -124,4 +132,7 @@ def test_the_hours_are_of_the_absences_without_days() -> None:
     )
     amounts = (_D(1), _D(10), _D(100), _D(1000))
     assert hours_deducted(events, amounts) == _D(1100)
-    assert hours_deducted((), ()) == _D(0)
+    zero = hours_deducted((), ())
+    assert (zero, type(zero)) == (_D(0), Decimal)
+    with pytest.raises(ValueError, match="shorter"):
+        hours_deducted(events, amounts[:-1])

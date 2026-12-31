@@ -65,6 +65,39 @@ def test_the_last_band_of_the_category(
     assert found.rate == Decimal(rate)
 
 
+@pytest.mark.parametrize(("months", "rate"), [(None, "0.2"), (0, "0.2"), (1, "0.4")])
+def test_worker_rules_keep_category_and_the_first_completed_month(
+    months: int | None, rate: str
+) -> None:
+    """Unknown seniority is month zero, not the first completed month."""
+    rules = _rules(
+        _band(0, "0.1", _WORKERS), _band(0, "0.2", _CLERKS), _band(1, "0.4", _CLERKS)
+    )
+    found = rules.for_worker(
+        apprentice=False, seniority_months=months, category=WorkerCategory.QUADRO
+    )
+    (band,) = found.integration_bands
+    assert band.rate == Decimal(rate)
+    assert not found.seniority_bands
+
+
+def test_fixed_term_can_use_integration_bands_that_end_at_zero() -> None:
+    """The last payable band ends before the fixed-term cap can extend it."""
+    rules = InjuryRules.model_validate(
+        _rules().model_dump()
+        | {
+            "integration_bands": [
+                {"day_from": 4, "rate": Decimal(1)},
+                {"day_from": 49, "rate": Decimal(0)},
+            ],
+            "fixed_term": {"from_day": 31, "annual_max_days": 45},
+        }
+    )
+    assert rules.fixed_term is not None
+    assert rules.fixed_term.annual_max_days == 45
+    assert rules.integration_bands[-1].day_from == 49
+
+
 def test_a_band_of_everybody_is_for_each_category() -> None:
     """Bands with no category hold for all, from the month they name."""
     bands = (_band(0, "0.1"), _band(12, "0.2"))

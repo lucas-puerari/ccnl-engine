@@ -80,11 +80,16 @@ def test_the_twelfths_of_the_extra_months_cover_more() -> None:
     """With the 13th and the 14th 87.5% becomes 102.08%: 98% is apart."""
     assert len(_netted(_rules("1", "0.98"), 120, 2)) == 2
     assert len(_netted(_rules("1", "0.98"), 120)) == 1
+    withheld = _rules("1", "0.98").model_copy(update={"extra_months_withheld": True})
+    assert _netted(withheld, 120, 2) == (withheld,)
 
 
 def test_the_whole_pay_is_never_netted_with_a_reduced_one() -> None:
     """INAIL is above the whole pay too, whose days keep their own top-up."""
-    parts = _netted(_rules("1", "0.5"), 120, 2)
+    rules = _rules("1", "0.5")
+    first, reduced = rules.integration_bands
+    bands = first, reduced.model_copy(update={"day_from": 110})
+    parts = _netted(rules.model_copy(update={"integration_bands": bands}), 120, 2)
 
     assert [[b.rate for b in p.integration_bands] for p in parts] == [
         [Decimal(1), Decimal(0)],
@@ -110,6 +115,10 @@ def test_the_inail_rate_is_the_one_of_the_last_day_of_the_run(
 def test_a_band_ends_on_the_day_before_the_next() -> None:
     """80% to the 90th day, when INAIL pays 60%: not covered, whatever the run."""
     assert len(_netted(_rules("0.8", "1"), 120)) == 1
+    rules = _rules("0.8", "1")
+    first, last = rules.integration_bands
+    bands = first, last.model_copy(update={"day_from": 92})
+    assert len(_netted(rules.model_copy(update={"integration_bands": bands}), 120)) == 2
 
 
 def test_a_run_of_the_waiting_days_takes_the_first_inail_rate() -> None:

@@ -17,6 +17,7 @@ from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.absence.insured.reference.rules import (
     WAGE_UNKNOWN,
     on_february_wage,
+    on_prior_net_pay,
     paid_by_fund,
 )
 from italian_payroll_engine.absence.insured.rules import MonthPay
@@ -140,6 +141,35 @@ def test_a_wage_not_known_is_that_of_the_month() -> None:
         "increments, or the provincial element in force on that day; the wage of the "
         "month is used meanwhile"
     )
+
+
+@pytest.mark.parametrize("stated", [False, True])
+def test_historical_net_pay_is_compared_to_all_current_pay(*, stated: bool) -> None:
+    """EUR 1200 net is EUR 1500 gross, or 75% of EUR 1800 + 200."""
+    rule = _rules().model_copy(update={"prior_net_pay": True, "integration_rate": D(1)})
+    pay = replace(_pay("1800"), agreed_share=D(200), employee_rate=D("0.2"))
+    event = replace(_EVENT, prior_average_net_monthly_pay=D(1200) if stated else None)
+    found, issues = on_prior_net_pay(rule, pay, event)
+    if stated:
+        assert found is not None
+        assert found.integration_rate == found.carenza_rate == D("0.75")
+        assert not issues
+    else:
+        assert found is rule
+        (issue,) = issues
+        assert (
+            issue.code,
+            issue.capability,
+            issue.status,
+            issue.cause,
+            issue.blocks,
+        ) == (
+            "injury_prior_net_pay_fallback",
+            "workplace_injury",
+            CalculationStatus.FINAL,
+            IssueCause.CONDITION,
+            False,
+        )
 
 
 def test_the_wage_is_not_asked_for_without_a_top_up() -> None:

@@ -25,6 +25,7 @@ from italian_payroll_engine import (
     PeriodResult,
 )
 from italian_payroll_engine.absence.insured.parental.inputs import ParentalLeaveTaken
+from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.absence.month.models import MonthDeduction
 from italian_payroll_engine.absence.tfr.rules import tfr_beside_deduction
 from italian_payroll_engine.catalog.loaders import load_ccnl
@@ -38,6 +39,7 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
+from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 _D = Decimal
@@ -134,6 +136,39 @@ def test_a_tenth_of_the_deduction_was_never_in_the_base() -> None:
     assert tfr_beside_deduction(_absence(), priced, _terms()) == _D("-20.00")
     assert tfr_beside_deduction(_absence(), priced, _terms(edr=False)) == 0
     assert tfr_beside_deduction(priced, priced, _terms()) == 0
+
+
+@pytest.mark.parametrize(("rate", "outside"), [("0", "0"), ("5", "-20.00")])
+def test_a_daily_quota_leaves_out_the_cash_not_in_tfr(rate: str, outside: str) -> None:
+    """An EUR 200 deduction includes EUR 20 EDR; a zero rate loses nothing."""
+    work = present(_CCNL.work_rules)
+    rules = present(work.absence_rules).model_copy(
+        update={"daily_divisor_method": DailyDivisorMethod.BY_26}
+    )
+    ccnl = _CCNL.model_copy(
+        update={"work_rules": work.model_copy(update={"absence_rules": rules})}
+    )
+    priced = replace(_absence(), hourly_rate=_D(rate))
+    assert tfr_beside_deduction(_absence(), priced, replace(_terms(), ccnl=ccnl)) == _D(
+        outside
+    )
+
+
+def test_an_hourly_quota_excluding_the_edr_leaves_decimal_zero() -> None:
+    """The chain holds the EDR, but the quota uses only the EUR 900 base."""
+    work = present(_CCNL.work_rules)
+    rules = present(work.absence_rules).model_copy(
+        update={
+            "daily_divisor_method": DailyDivisorMethod.BY_HOURLY,
+            "base_excluded": (_EDR.code,),
+        }
+    )
+    ccnl = _CCNL.model_copy(
+        update={"work_rules": work.model_copy(update={"absence_rules": rules})}
+    )
+    priced = replace(_absence(), hourly_rate=_D(5))
+    delta = tfr_beside_deduction(_absence(), priced, replace(_terms(), ccnl=ccnl))
+    assert (delta, type(delta)) == (_D(0), Decimal)
 
 
 def test_what_the_month_settles_keeps_the_same_share() -> None:

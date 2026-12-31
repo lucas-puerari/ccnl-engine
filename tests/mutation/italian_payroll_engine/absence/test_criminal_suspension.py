@@ -17,6 +17,7 @@ from italian_payroll_engine.absence.criminal.rules import (
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
@@ -85,8 +86,12 @@ def test_rule_requires_its_own_agreement_and_day_quota() -> None:
     contract = load_ccnl("istruzione-ricerca-aran")
     assert contract.work_rules is not None
     assert not named(event, HourlyTerms())
-    with pytest.raises(InvalidInputError):
+    with pytest.raises(InvalidInputError) as missing_rule:
         price(event, HourlyTerms())
+    assert (missing_rule.value.field, missing_rule.value.feature) == (
+        "AbsenceEvent.reason",
+        "absence",
+    )
     assert not named(
         event,
         HourlyTerms(
@@ -109,10 +114,11 @@ def test_rule_requires_its_own_agreement_and_day_quota() -> None:
             ),
         }
     )
-    with pytest.raises(InvalidInputError):
-        price(
+    with pytest.raises(InvalidInputError) as wrong_divisor:
+        named_suspension_quota(
             event, HourlyTerms(ccnl=contract.model_copy(update={"work_rules": broken}))
         )
+    assert wrong_divisor.value.field == "AbsenceEvent.reason"
     missing = contract.work_rules.model_copy(update={"absence_rules": None})
     with pytest.raises(InvalidInputError):
         price(
@@ -127,8 +133,12 @@ def test_bad_event_or_missing_salary_cannot_silently_change_pay() -> None:
     event = AbsenceEvent(
         date(2026, 3, 10), Decimal(8), reason="criminal_case_suspension"
     )
-    with pytest.raises(InvalidInputError):
+    with pytest.raises(InvalidInputError) as missing_salary:
         price(event, basis)
+    assert (missing_salary.value.field, missing_salary.value.feature) == (
+        "AbsenceEvent.reason",
+        "absence",
+    )
     chain = MonthlyPayChain(Decimal(1000), Decimal(100), ())
     basis = replace(
         basis,
@@ -141,12 +151,32 @@ def test_bad_event_or_missing_salary_cannot_silently_change_pay() -> None:
         replace(event, no_pay_due=True),
         replace(event, suspends_accrual=True),
     ):
-        with pytest.raises(InvalidInputError):
+        with pytest.raises(InvalidInputError) as contradiction:
             price(changed, basis)
-    priced, decisions, notices = price(event, basis)
+        assert (contradiction.value.field, contradiction.value.feature) == (
+            "AbsenceEvent.hourly_rate",
+            "absence",
+        )
+    priced, (decision,), notices = price(event, replace(basis, month_chain=None))
     assert priced.hourly_rate == Decimal("16.67") / Decimal(8)
-    assert decisions[0].amount == Decimal("-16.67")
-    assert any(i.code == "criminal_suspension_ria_unstated" for i in notices)
+    assert priced.no_pay_due is False
+    assert decision.amount == Decimal("-16.67")
+    assert decision.rule == f"{basis.ruleset}:work_rules.criminal_suspension"
+    assert decision.inputs == {"table_share": Decimal("0.5"), "days": Decimal(1)}
+    assert {notice.code for notice in notices} == {
+        "criminal_suspension_accrual_reading",
+        "criminal_suspension_ria_unstated",
+        "criminal_suspension_family",
+    }
+    assert contract.work_rules is not None
+    rule = contract.work_rules.criminal_suspension
+    assert rule is not None
+    for notice in notices:
+        assert notice.capability == "absence"
+        assert notice.source == rule.provenance.location
+        assert notice.status is CalculationStatus.PROVISIONAL
+        assert notice.cause is IssueCause.CONDITION
+        assert notice.blocks is False
 
 
 def test_month_bounds_and_optional_seniority_rule() -> None:
@@ -225,8 +255,12 @@ def test_partial_working_day_quota_needs_days_for_the_employed_month() -> None:
     )
     event = AbsenceEvent(date(2026, 3, 9), Decimal(12), end_date=date(2026, 3, 11))
     for given in (event, replace(event, working_days=2)):
-        with pytest.raises(InvalidInputError, match="within each employed month"):
+        with pytest.raises(InvalidInputError) as rejected:
             named_suspension_quota(given, terms)
+        assert (rejected.value.field, rejected.value.feature) == (
+            "AbsenceEvent.working_days",
+            "absence",
+        )
 
 
 def test_working_day_quota_needs_a_daily_divisor() -> None:
@@ -239,5 +273,48 @@ def test_working_day_quota_needs_a_daily_divisor() -> None:
     )
     work = contract.work_rules.model_copy(update={"absence_rules": absence})
     terms = HourlyTerms(ccnl=contract.model_copy(update={"work_rules": work}))
-    with pytest.raises(InvalidInputError, match="no applicable daily quota"):
+    with pytest.raises(InvalidInputError) as rejected:
         named_suspension_quota(AbsenceEvent(date(2026, 3, 9), Decimal(6)), terms)
+    assert (rejected.value.field, rejected.value.feature) == (
+        "AbsenceEvent.reason",
+        "absence",
+    )
+
+
+@pytest.mark.parametrize(
+    ("ria", "deduction", "reduced"), [("0", "300", True), ("600", "0", False)]
+)
+def test_price_limits_the_monthly_difference_to_run_pay(
+    ria: str, deduction: str, reduced: bool
+) -> None:
+    """Half of 1000 is retained; the run pays at most 200 + 40 + 60."""
+    contract = load_ccnl("istruzione-ricerca-aran")
+    allowance = next(a for level in contract.levels for a in level.fixed_allowances)
+    clause = contract.parameters.thirteenth_reduced_pay
+    assert clause is not None
+    parameters = contract.parameters.model_copy(
+        update={
+            "thirteenth_reduced_pay": clause.model_copy(update={"enabled": reduced})
+        }
+    )
+    event = AbsenceEvent(
+        date(2026, 3, 1),
+        Decimal(8),
+        end_date=date(2026, 3, 31),
+        ria_monthly=Decimal(ria),
+    )
+    terms = HourlyTerms(
+        ccnl=contract.model_copy(update={"parameters": parameters}),
+        month_chain=MonthlyPayChain(Decimal(1000), Decimal(0), ()),
+        pay_chain=MonthlyPayChain(
+            Decimal(200), Decimal(40), ((allowance, Decimal(60)),)
+        ),
+        employed=(date(2026, 3, 1), date(2026, 3, 31)),
+    )
+    settled, (decision,), notices = price(event, terms)
+    assert settled.hourly_rate == Decimal(deduction) / 8
+    assert decision.amount == -Decimal(deduction)
+    accrual, family = notices
+    assert accrual.code == "criminal_suspension_accrual_reading"
+    assert family.code == "criminal_suspension_family"
+    assert ("reduced in proportion" in accrual.message.casefold()) is reduced

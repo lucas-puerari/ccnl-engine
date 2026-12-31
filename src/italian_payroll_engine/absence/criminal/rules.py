@@ -24,6 +24,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.absence.inputs import AbsenceEvent
     from italian_payroll_engine.agreement.coverage.models import CCNLWorkRules
+    from italian_payroll_engine.extra_month.reduced_pay.models import ReducedPayRule
     from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 REASON = "criminal_case_suspension"
@@ -114,15 +115,12 @@ def named_suspension_quota(
     return min(Decimal(1), event.working_days / divisor), count
 
 
-def _accrual_reading(terms: HourlyTerms) -> str:
+def _accrual_reading(clause: ReducedPayRule | None) -> str:
     """Describe the thirteenth rateo at the agreement's stated share.
 
     Returns:
         The nonblocking reading of the suspended employment period.
     """
-    clause = (
-        None if terms.ccnl is None else terms.ccnl.parameters.thirteenth_reduced_pay
-    )
     opening = (
         "The thirteenth rateo is reduced in proportion to pay; "
         if clause is not None and clause.enabled
@@ -188,8 +186,9 @@ def price(
         inputs={"table_share": rule.table_share, "days": Decimal(count)},
         amount=-amount,
     )
+    clause = present(terms.ccnl).parameters.thirteenth_reduced_pay
     issues = [
-        _notice("criminal_suspension_accrual_reading", _accrual_reading(terms), work)
+        _notice("criminal_suspension_accrual_reading", _accrual_reading(clause), work)
     ]
     if event.ria_monthly is None:
         issues.append(

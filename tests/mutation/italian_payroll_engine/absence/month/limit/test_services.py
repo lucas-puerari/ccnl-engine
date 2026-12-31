@@ -6,6 +6,7 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
+from unittest.mock import Mock
 
 import pytest
 
@@ -14,6 +15,7 @@ from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.absence.month.limit import services
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.employment.fact.inputs import WorkPattern
+from italian_payroll_engine.types import present
 from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.supplement.models import HourlyBaseMethod
 from tests.mutation.italian_payroll_engine.absence.month import (
@@ -199,3 +201,103 @@ def test_day_limit_uses_the_longest_day_free_of_absences(
     )
     assert (found.quota, found.hours) == (Decimal(50), Decimal(30))
     assert (found.month, found.left, found.worked, found.one) == (4, 4, worked, one)
+
+
+def test_calendar_month_divisor_reads_the_priced_date() -> None:
+    """July's 23 workdays give EUR 100 at full time and EUR 50 at half time."""
+    terms = month_cases._terms(DailyDivisorMethod.BY_MONTH_HOURS, part_time=True)
+    chain = MonthlyPayChain(Decimal(2300), Decimal(0), ())
+    own = replace(
+        terms,
+        chain=chain,
+        month_chain=replace(chain, base=Decimal(1150)),
+        day_share=Decimal("0.5"),
+    )
+    dated = replace(own, hours_changes=((_FIRST, Decimal("0.5")),))
+    rules = _rules(dated)
+    assert services._day_of(dated, rules, _EVENT, _FIRST, Decimal(10)) == (
+        None,
+        Decimal(50),
+    )
+    assert services._worth(
+        _SECOND, _EVENT, dated, rules, lambda _event: own
+    ) == Decimal(50)
+
+
+@pytest.mark.parametrize(
+    ("schedule", "expected"), [(True, (23, "22.625", 0)), (False, (1, "0.625", 22))]
+)
+def test_single_day_employment_and_full_calendar_schedule(
+    *, schedule: bool, expected: tuple[int, str, int]
+) -> None:
+    """A 3-hour absence uses 3/8 of one day; a full calendar has 23 workdays."""
+    terms = month_cases._terms(DailyDivisorMethod.BY_HOURLY)
+    ccnl = present(terms.ccnl)
+    work = present(ccnl.work_rules)
+    rules = _rules(terms).model_copy(update={"part_month_less_hours": True})
+    own = replace(
+        terms,
+        ccnl=ccnl.model_copy(
+            update={"work_rules": work.model_copy(update={"absence_rules": rules})}
+        ),
+        employed=(_SECOND, _SECOND),
+        schedule_covered=schedule,
+    )
+    event = replace(_EVENT, event_date=_SECOND)
+    limit = services.month_limit(
+        (event,),
+        (Decimal(30),),
+        own,
+        rules,
+        (_SECOND,),
+        frozenset(),
+        widest=event,
+        rate=Decimal(10),
+        divided=Decimal(1680),
+        cap=Decimal(1680),
+        on_its_days=lambda _event: own,
+    )
+    month, left, out = expected
+    assert (limit.month, limit.left, limit.worked, limit.out) == (
+        month,
+        Decimal(left),
+        Decimal(left),
+        out,
+    )
+
+
+@pytest.mark.parametrize(("week_days", "month"), [(5, "0"), (6, "1.000001")])
+def test_month_limit_closes_an_empty_schedule_with_one_quota(
+    monkeypatch: pytest.MonkeyPatch, week_days: int, month: str
+) -> None:
+    """Saturday in a six-day week counts; 1.0000005 rounds up at six places."""
+    own = replace(
+        month_cases._terms(DailyDivisorMethod.BY_22),
+        full_time_week_days=week_days,
+        hours_changes=((_FIRST, Decimal(1)),),
+    )
+    saturday = date(2026, 7, 4)
+    event = replace(_EVENT, event_date=saturday)
+    monkeypatch.setattr(
+        services, "_day_of", Mock(return_value=(None, Decimal(2_000_000)))
+    )
+    monkeypatch.setattr(services, "_worth", Mock(return_value=Decimal(2_000_001)))
+    result = services.month_limit(
+        (event,),
+        (Decimal(30),),
+        own,
+        _rules(own),
+        (saturday,),
+        frozenset({saturday}),
+        widest=event,
+        rate=Decimal(10),
+        divided=Decimal(100),
+        cap=Decimal(100),
+        on_its_days=lambda _event: own,
+    )
+    assert (result.month, result.left, result.worked, result.one) == (
+        Decimal(month),
+        0,
+        0,
+        1,
+    )
