@@ -437,11 +437,11 @@
         "section": "Art. 73"
       },
       "discriminant": "home_worker_2",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:expense_reimbursement",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.home_work",
       "calculation": "expense_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "remediation": "Add a home-work contribution exemption for the refund, distinct from income tax treatment. On EUR 1,000 earned, the EUR 20 refund must not enter the INPS base."
     },
     {
       "id": "function_allowance_quadri",
@@ -1442,7 +1442,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "remediation": "Accept the portion of the four-week average loss agreed by the parties after comparing the prior quarter. If the agreed shortfall is EUR 0.30/hour for 40 hours, restore EUR 12, not automatically the entire decline."
     },
     {
       "id": "piecework_home_worker",
@@ -1483,11 +1483,13 @@
         "section": "Art. 73"
       },
       "discriminant": "home_worker_flat_substitute_2023",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.home_work",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pelli_text.py::test_home_work"
+      ],
+      "remediation": "Check absorption of existing identical benefits; ordinary tariff receives the contractual 22.50 percent."
     },
     {
       "id": "piecework_home_worker_minute_rate",
@@ -1502,7 +1504,7 @@
       "calculation": "piecework",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "remediation": "Pay the declared approved tariff now. To derive it, accept the entire comparable inside monthly wage and normalize daily accessory pay by 21.63 days per month before dividing by 173 and 60. EUR 10 per day adds EUR 12.50 for 600 measured minutes."
     },
     {
       "id": "piecework_minimum_guarantee",
@@ -1528,11 +1530,13 @@
         "section": "Art. 77"
       },
       "discriminant": "minimum_guarantee_3_14_2023",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pelli_text.py::test_piecework"
+      ],
+      "remediation": "Confirm the conditional individual floor and leave the same-tariff group-average presumption as a separate review."
     },
     {
       "id": "relocation_moving_expenses",
@@ -1834,11 +1838,13 @@
         "section": "Art. 97"
       },
       "discriminant": "impiegati_2023",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules_by_category.impiegato",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months impiegati schedule; reconcile signed 2023 and test. Engine consumer: src/italian_payroll_engine/sickness/services.py."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pelli_text.py::test_clerk_sickness"
+      ],
+      "remediation": "Add the employer-only hospital charge cap using the implied ordinary nonhospital insurer comparator."
     },
     {
       "id": "sickness_intermedi",
@@ -1864,11 +1870,13 @@
         "section": "Art. 88"
       },
       "discriminant": "intermedi_2023",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules_by_role.intermedio",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic sickness tiers do not independently encode the quoted first-four-months intermedi schedule; reconcile signed 2023 and test. Engine consumer: src/italian_payroll_engine/sickness/services.py."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pelli_text.py::test_intermediate_sickness"
+      ],
+      "remediation": "Resolve statutory coverage separately from the role and model offsets for awards under an employer provident arrangement."
     },
     {
       "id": "sickness_operai_2023",
@@ -1879,11 +1887,13 @@
         "section": "Art. 80"
       },
       "discriminant": "operai_2023",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.sickness_rules",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Generic sickness integration rates are not the quoted operai 50%/90% day bands; Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pelli_text.py::test_operai_waiting"
+      ],
+      "remediation": "Add a gross 50 percent post-six-month band triggered only after statutory indemnity ceases, not merely by episode day."
     },
     {
       "id": "sickness_operai_bands",
@@ -2451,11 +2461,13 @@
         "section": "Art. 73"
       },
       "discriminant": "home_worker_7_4",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:termination_tfr",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#parameters.home_work",
       "calculation": "termination_tfr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pelli_text.py::test_home_work"
+      ],
+      "remediation": "Check final settlement or pension routing separately from the gross 7.40 percent accrual."
     },
     {
       "id": "termination_tfr_impiegati_2023",
@@ -2789,11 +2801,13 @@
         "section": "Art. 56"
       },
       "discriminant": "net_100",
-      "rule": "ccnl/pelli-cuoio-industria-assopellettieri:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/pelli-cuoio-industria-assopellettieri.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the quoted clause values and rule to the Assopellettieri bundle, wire a consuming engine calculation for this variant, and add an exact CCNL-specific computed-output pytest test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_pelli_text.py::test_injury"
+      ],
+      "remediation": "Reconcile actual final INAIL certification and add a recognition and filing fact; do not extend full top-up to a rejected event."
     }
   ]
 }
