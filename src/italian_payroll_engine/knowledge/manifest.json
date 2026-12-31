@@ -133,7 +133,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/alimentari-pmi-unionalimentari",
       "ruleset_version": "2026.2",
-      "source_hash": "80bdf07f8eed175c9c6b75a989b16ad55e87044951bbb3a75f825b1ee33b03d4",
+      "source_hash": "a97acd323ea8612856ff7dd6b2f073f50dd9ef9d29c58ef91e4ebd05bea993f7",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/alimentari-pmi-unionalimentari.json.gz"
@@ -235,7 +235,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/autorimesse-ic35",
       "ruleset_version": "2026.2",
-      "source_hash": "8c6eff5470d96e3779c6f1d8ac4573f16555bee08e809648eccbdc835a5ff28f",
+      "source_hash": "1b93a8385beea8622abe620a0765f0b6398615d0251095cc2e814a0ac2f9b63e",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/autorimesse-ic35.json.gz"
@@ -405,7 +405,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-industria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "fc7abba8960e92f47f88d2a5ab50c4cf602278086fabe063e2e93f6249d6a448",
+      "source_hash": "4427adafbc515b0c116092d9f726631aed4f6254ff840866090de886c813e3e3",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/ceramica-industria-confindustria.json.gz"
@@ -422,7 +422,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-sanitaria-stoviglieria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "1d881a7c710e5b5c7a9b7652b8be297f12344ac61b139e6a6a1a90144630c3ac",
+      "source_hash": "6b4ebd37cb992e2d8a1d344d556f0eea4087f12e81d73897c6a45ab4226d1522",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/ceramica-sanitaria-stoviglieria-confindustria.json.gz"
@@ -711,7 +711,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/distribuzione-cooperativa-ancc",
       "ruleset_version": "2026.2",
-      "source_hash": "3005bc5bedd70458811626e10a1571267a016d2fefd6d817ce8903bc33fc9ef5",
+      "source_hash": "5ed928ce1c872bdb16d5f372c16022d0be92a36bf0466ef0c2162893d16e9042",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/distribuzione-cooperativa-ancc.json.gz"
@@ -935,7 +935,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-private-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "60189cd0f8fd46e1b95b47f7914507f35460cd3fe86be1d4d359cf5ff0919837",
+      "source_hash": "725bba43b475737e6d42831b3684d30e5bd4e6ece2735f2f215da62c8babcf52",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/farmacie-private-h121.json.gz"
@@ -952,7 +952,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-rurali-sussidiate-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "d728cdb0e31fc4a0444b9dba5593ad4d401307bad1522978e20bb5391a129d4b",
+      "source_hash": "74cd6f9b58b43c8ddb9c006249623cb1e70d9950018bfac06e005fb5e320d6a3",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/farmacie-rurali-sussidiate-h121.json.gz"
@@ -1003,7 +1003,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/formazione-professionale",
       "ruleset_version": "2026.1",
-      "source_hash": "576c041729540cf1a6d8bf3afcf599495cad267dc52ebd7a6219076f4186b5b4",
+      "source_hash": "bdc180ee6db57eabcd15d601c2a707f74d91edf36e50fe572272fa30de45d644",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/formazione-professionale.json.gz"
@@ -1955,7 +1955,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-agidae",
       "ruleset_version": "2026.2",
-      "source_hash": "fffbc46feda999dbdf7a2888ae037d43ee382f9ecc5fe72c22720b360520c362",
+      "source_hash": "111b03e9c80c3dfecd8ac00e507cc52ef8834c784d46437b372c0cad420dd44c",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/scuole-private-agidae.json.gz"
@@ -1972,7 +1972,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/scuole-private-laiche-aninsei",
       "ruleset_version": "2026.2",
-      "source_hash": "e7689755b23e62c2323988b6f6178213f7c311167c6d3c6eab2bf48363879135",
+      "source_hash": "383f55c08d76f6dfbd2d76aeea10a6c225531845cf2dd763140eaa896cc41168",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/scuole-private-laiche-aninsei.json.gz"
@@ -2057,7 +2057,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/tabacco-apti",
       "ruleset_version": "2026.2",
-      "source_hash": "975353efde4dbb996394660eaef09ed4f0746f39773de0508bcbe84a77c42c65",
+      "source_hash": "a2873aadd08d358cac53012cccfa03bb16b60981d9aa5601f772d02b556eecb0",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/tabacco-apti.json.gz"
@@ -4698,7 +4698,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "7d1c935eb568fc130c19fc8884810d7279d7c21fdd5cc2be846ce7cc2b3f821f",
+      "source_hash": "179c9002b896c52e7bc990793fcee784ab14b72941e354a63a031d886b266d7f",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/scuole-private-agidae.json.gz",

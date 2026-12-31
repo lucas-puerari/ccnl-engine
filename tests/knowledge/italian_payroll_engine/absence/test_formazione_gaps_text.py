@@ -7,7 +7,6 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
 from tests.knowledge.italian_payroll_engine.support import regular_period
 
@@ -32,7 +31,7 @@ def test_injury_waiting_and_direct_inail() -> None:
 
 
 def test_signed_hourly_and_daily_quota() -> None:
-    """Art. 28: 2057.63/156 = 13.19 hourly; the 79.14 daily quota stays gated."""
+    """Art. 28: 2057.63/156 = 13.19 hourly; 2057.63/26 = 79.14 daily."""
     day = date(2026, 3, 10)
     hourly = regular_period(
         ccnl_id=_AGREEMENT,
@@ -41,10 +40,10 @@ def test_signed_hourly_and_daily_quota() -> None:
         events=(AbsenceEvent(day, Decimal(1)),),
     )
     assert hourly.unpaid_absence_deduction == Decimal("13.19")
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        regular_period(
-            ccnl_id=_AGREEMENT,
-            level_code="V",
-            month=3,
-            events=(AbsenceEvent(day, Decimal("7.2"), working_days=1),),
-        )
+    whole = regular_period(
+        ccnl_id=_AGREEMENT,
+        level_code="V",
+        month=3,
+        events=(AbsenceEvent(day, Decimal("7.2"), working_days=1),),
+    )
+    assert whole.unpaid_absence_deduction == Decimal("79.14")

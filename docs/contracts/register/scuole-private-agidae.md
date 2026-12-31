@@ -42,7 +42,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 22 verified / 28 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 23 verified / 27 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -50,7 +50,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2026-05-19 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-12-01 |
 
 ## Storia dei controlli
@@ -70,6 +70,7 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-11 | claude-opus-5-5 (ai) | corrected |
 | 2026-12-16 | claude-opus-5-5 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-sonnet-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -142,6 +143,11 @@ Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo co
     - Overtime on a Sunday with the rest on another day was 35%, and 40% at night: c. 3 makes the Sunday festivo, 50% and 60%.
     - 35%, 40%, 50% and 60% match the text; the source was a circular.
     - The clause is on the staff that does not teach: a notice for the docenti.
+
+??? note "Controllo 2026-12-31: claude-sonnet-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid absence, read on the page text of the signed agreement with the rule of the file beside it.
+
+    - PDF page 24: Art. 38. No explicit absence clause found.
 
 ## Minimi con descrizione
 

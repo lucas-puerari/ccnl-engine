@@ -139,7 +139,7 @@
       "calculation": "base_salary",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_gated_daily_quota"
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_daily_quota"
       ],
       "remediation": "The agreement defines /26 but does not expressly authorize general full-day withholding; retain the derived gate until independent reading."
     },

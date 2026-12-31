@@ -8,9 +8,9 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | Gruppo | CCNL | Lavoratori | Regole deboli | Derivate | Verificate | Aggregatore | Riferimento |
 |---|---:|---:|---:|---:|---:|---:|---|
-| terziario | 45 | 7 956 610 | 0 | 751 | 2989 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
+| terziario | 45 | 7 956 610 | 0 | 744 | 2996 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 421 | 423 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1284 | 4848 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1280 | 4852 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
@@ -36,22 +36,22 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`dmo-federdistribuzione`](../contracts/dmo-federdistribuzione.md) | 195 873 | ai_verified | 0 | 11 | 110 | parte firmataria o fonte ufficiale | maintainer | 2027-04-01 |
 | [`sanita-privata-aiop-aris`](../contracts/sanita-privata-aiop-aris.md) (riferimento) | 146 397 | draft | 0 | 44 | 73 | parte firmataria o fonte ufficiale | maintainer | 2027-06-30 |
 | [`uneba-uneba`](../contracts/uneba-uneba.md) | 134 985 | ai_verified | 0 | 1 | 71 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
-| [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | draft | 0 | 39 | 18 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | draft | 0 | 39 | 18 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 72 740 | draft | 0 | 48 | 27 | aggregatore | nessuno | nessuno |
+| [`farmacie-private-h121`](../contracts/farmacie-private-h121.md) | 75 221 | draft | 0 | 38 | 19 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`farmacie-rurali-sussidiate-h121`](../contracts/farmacie-rurali-sussidiate-h121.md) | 75 221 | draft | 0 | 38 | 19 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`distribuzione-cooperativa-ancc`](../contracts/distribuzione-cooperativa-ancc.md) | 72 740 | draft | 0 | 47 | 28 | aggregatore | nessuno | nessuno |
 | [`terziario-confesercenti`](../contracts/terziario-confesercenti.md) | 65 227 | ai_verified | 0 | 7 | 129 | parte firmataria o fonte ufficiale | maintainer | 2027-03-31 |
-| [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 63 999 | draft | 0 | 67 | 45 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`scuole-private-laiche-aninsei`](../contracts/scuole-private-laiche-aninsei.md) | 63 999 | draft | 0 | 66 | 46 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`vigilanza-privata-assiv`](../contracts/vigilanza-privata-assiv.md) | 55 327 | ai_verified | 0 | 2 | 67 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`vigilanza-privata-assiv-sf`](../contracts/vigilanza-privata-assiv-sf.md) | 55 327 | draft | 0 | 0 | 66 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`turismo-confesercenti`](../contracts/turismo-confesercenti.md) | 52 092 | draft | 0 | 7 | 63 | aggregatore | nessuno | nessuno |
 | [`scuole-materne-fism`](../contracts/scuole-materne-fism.md) | 39 233 | ai_verified | 0 | 1 | 106 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`portieri-fabbricati-confedilizia`](../contracts/portieri-fabbricati-confedilizia.md) | 38 063 | ai_verified | 0 | 3 | 129 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`scuole-private-agidae`](../contracts/scuole-private-agidae.md) | 35 484 | draft | 0 | 28 | 22 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`autorimesse-ic35`](../contracts/autorimesse-ic35.md) | 33 077 | draft | 0 | 37 | 70 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`scuole-private-agidae`](../contracts/scuole-private-agidae.md) | 35 484 | draft | 0 | 27 | 23 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`autorimesse-ic35`](../contracts/autorimesse-ic35.md) | 33 077 | draft | 0 | 36 | 71 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`impianti-sportivi-sport`](../contracts/impianti-sportivi-sport.md) | 27 029 | draft | 0 | 5 | 52 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`industria-turistica-federturismo`](../contracts/industria-turistica-federturismo.md) | 26 127 | ai_verified | 0 | 5 | 71 | parte firmataria o fonte ufficiale | maintainer | 2027-04-30 |
 | [`ced-assoced`](../contracts/ced-assoced.md) | 19 712 | draft | 0 | 4 | 66 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`formazione-professionale`](../contracts/formazione-professionale.md) | 18 203 | draft | 0 | 33 | 7 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`formazione-professionale`](../contracts/formazione-professionale.md) | 18 203 | draft | 0 | 32 | 8 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`rsa-aiop`](../contracts/rsa-aiop.md) | 11 594 | draft | 0 | 4 | 95 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`istituzioni-servizi-socio-assistenziali-anaste`](../contracts/istituzioni-servizi-socio-assistenziali-anaste.md) | 10 962 | ai_verified | 0 | 3 | 85 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`ortofrutticoli-agrumari`](../contracts/ortofrutticoli-agrumari.md) | 9 160 | draft | 0 | 0 | 66 | aggregatore | nessuno | nessuno |
@@ -117,11 +117,11 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`calzaturiero-assocalzaturifici`](../contracts/calzaturiero-assocalzaturifici.md) | 42 620 | draft | 0 | 2 | 53 | aggregatore | nessuno | nessuno |
 | [`energia-petrolio-confindustria`](../contracts/energia-petrolio-confindustria.md) | 36 172 | draft | 0 | 34 | 157 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`metalmeccanico-confimi-pmi`](../contracts/metalmeccanico-confimi-pmi.md) | 34 141 | draft | 0 | 22 | 49 | aggregatore | nessuno | nessuno |
-| [`alimentari-pmi-unionalimentari`](../contracts/alimentari-pmi-unionalimentari.md) | 31 744 | draft | 0 | 43 | 273 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`alimentari-pmi-unionalimentari`](../contracts/alimentari-pmi-unionalimentari.md) | 31 744 | draft | 0 | 42 | 274 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`pelli-cuoio-industria-assopellettieri`](../contracts/pelli-cuoio-industria-assopellettieri.md) | 29 482 | draft | 0 | 3 | 50 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`vetro-meccanizzato-assovetro`](../contracts/vetro-meccanizzato-assovetro.md) | 28 035 | draft | 0 | 1 | 411 | aggregatore | nessuno | nessuno |
-| [`ceramica-industria-confindustria`](../contracts/ceramica-industria-confindustria.md) | 26 969 | draft | 0 | 9 | 64 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`ceramica-sanitaria-stoviglieria-confindustria`](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | 26 969 | draft | 0 | 15 | 73 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`ceramica-industria-confindustria`](../contracts/ceramica-industria-confindustria.md) | 26 969 | draft | 0 | 8 | 65 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`ceramica-sanitaria-stoviglieria-confindustria`](../contracts/ceramica-sanitaria-stoviglieria-confindustria.md) | 26 969 | draft | 0 | 14 | 74 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`marittimi-industria-armatoriale`](../contracts/marittimi-industria-armatoriale.md) | 26 670 | draft | 0 | 11 | 42 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`lapidei-industria`](../contracts/lapidei-industria.md) | 22 667 | draft | 0 | 25 | 65 | aggregatore | nessuno | nessuno |
 | [`informatica-pmi-unimatica`](../contracts/informatica-pmi-unimatica.md) | 21 147 | ai_verified | 0 | 1 | 87 | parte firmataria o fonte ufficiale | maintainer | 2027-05-01 |
@@ -138,7 +138,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`anas`](../contracts/anas.md) | 6 753 | draft | 0 | 18 | 41 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`funivie-anef`](../contracts/funivie-anef.md) | 6 364 | draft | 0 | 12 | 43 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`attivita-minerarie-assorisorse`](../contracts/attivita-minerarie-assorisorse.md) | 1 670 | draft | 0 | 2 | 93 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`tabacco-apti`](../contracts/tabacco-apti.md) | 243 | draft | 0 | 25 | 48 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`tabacco-apti`](../contracts/tabacco-apti.md) | 243 | draft | 0 | 24 | 49 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 
 ## lavoro-domestico
 

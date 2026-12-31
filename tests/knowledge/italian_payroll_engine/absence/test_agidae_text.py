@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     AbsenceEvent,
     InpsSicknessBase,
@@ -124,11 +123,11 @@ def test_hourly_quota_by_profile() -> None:
     assert result.unpaid_absence_deduction == Decimal("17.51")
 
 
-def test_gated_daily_quota() -> None:
-    """Art. 38 defines 1821.30/26 = 70.05 but does not enable posting."""
-    with pytest.raises(MissingRuleError, match="status derived"):
-        commercio_run(
-            AbsenceEvent(date(2026, 3, 10), Decimal(8), working_days=1),
-            ccnl_id=_AGREEMENT,
-            level_code="L4",
-        )
+def test_daily_quota() -> None:
+    """Art. 38 p. 24: 1821.30/26 = 70.05 for a day of absence."""
+    whole = commercio_run(
+        AbsenceEvent(date(2026, 3, 10), Decimal(8), working_days=1),
+        ccnl_id=_AGREEMENT,
+        level_code="L4",
+    )
+    assert whole.unpaid_absence_deduction == Decimal("70.05")
