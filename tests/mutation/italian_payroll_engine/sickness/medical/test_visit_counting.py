@@ -14,7 +14,7 @@ from italian_payroll_engine.event.allocation.rules import processing_order
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 from italian_payroll_engine.sickness.handlers import _span
-from italian_payroll_engine.sickness.medical import pay
+from italian_payroll_engine.sickness.medical import services
 from italian_payroll_engine.sickness.medical.inputs import MedicalVisitEvent
 from italian_payroll_engine.sickness.medical.rules import split_visit_days
 from italian_payroll_engine.sickness.medical.validators import (
@@ -112,8 +112,8 @@ def test_hourly_visit_effect_posts_only_the_unpaid_share(
         assert event.hours == Decimal(3)
         return EventEffect()
 
-    monkeypatch.setattr(pay, "_handle_absence", absence)
-    result = pay.hourly_visit_effect(
+    monkeypatch.setattr(services, "_handle_absence", absence)
+    result = services.hourly_visit_effect(
         _VISIT, _ctx((_DAY, _NEXT)), _rules(Decimal(rate), past)
     )
     assert withheld == ([] if deduction is None else [Decimal(deduction)])
@@ -125,18 +125,18 @@ def test_hourly_visit_effect_posts_only_the_unpaid_share(
 def test_hourly_visit_requires_employment(employed: tuple[date, date] | None) -> None:
     """Report a date outside employment rather than posting sick pay."""
     with pytest.raises(InvalidInputError, match="within the employed month"):
-        pay.hourly_visit_effect(_VISIT, _ctx(employed), _rules(Decimal(1), False))
+        services.hourly_visit_effect(_VISIT, _ctx(employed), _rules(Decimal(1), False))
 
 
 def test_opt_in_is_only_the_converted_sickness_model() -> None:
     """An absent rule or a leave bank alone does not count towards sickness."""
-    assert not pay.counts_appointments(SicknessTerms())
+    assert not services.counts_appointments(SicknessTerms())
     for hours in (None, Decimal(6)):
         roll = SimpleNamespace(medical_visit_hours_per_day=hours)
         rules = cast(
             "SickPayRules", SimpleNamespace(ccnl=SimpleNamespace(cumulation=roll))
         )
-        assert pay.counts_appointments(SicknessTerms(rules=rules)) is (
+        assert services.counts_appointments(SicknessTerms(rules=rules)) is (
             hours is not None
         )
 
