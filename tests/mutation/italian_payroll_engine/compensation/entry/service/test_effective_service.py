@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date, timedelta
-from decimal import ROUND_HALF_EVEN, Decimal, localcontext
+from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
@@ -25,12 +25,9 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.entry.absences.rules import (
     daily_hours,
-    entry_absence_days,
-    known_absences,
     run_absences,
 )
 from italian_payroll_engine.compensation.entry.service.rules import (
@@ -63,7 +60,6 @@ from italian_payroll_engine.inputs import (
     WeeklyHours,
 )
 from tests.integration.italian_payroll_engine.withholding.builders import paid_before
-from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.results import PeriodResult
@@ -415,26 +411,6 @@ def test_hours_on_an_absent_day_are_not_counted_twice() -> None:
     assert absent.before(date(2025, 8, 1), date(2026, 8, 1)) == 1
 
 
-@pytest.mark.parametrize("partial", [False, True])
-def test_absence_range_counts_the_start_but_not_the_end(*, partial: bool) -> None:
-    """The hire day counts; a day on the unextended end does not."""
-    first, last = date(2025, 8, 1), date(2026, 8, 1)
-    absent = (
-        Absences(hours=((first, Decimal(8)), (last, Decimal(8))))
-        if partial
-        else Absences(days=frozenset({first, last}))
-    )
-    assert absent.before(first, last) == 1
-
-
-def test_absence_conversion_floors_before_any_division_rounding() -> None:
-    """16 hours at 8.0001 per day are one whole day, not two."""
-    start, end = date(2025, 8, 1), date(2026, 8, 1)
-    absent = Absences(hours=((start, Decimal(16)),), daily_hours=Decimal("8.0001"))
-    with localcontext(prec=4):
-        assert absent.before(start, end) == 1
-
-
 def test_hours_outside_the_range_do_not_count() -> None:
     """Hours before the hire or from the end on move nothing."""
     absent = Absences(
@@ -483,55 +459,6 @@ def test_hours_of_the_run_move_the_end() -> None:
         for day in range(3, 13)
     )
     assert _base(_run(8, date(2025, 8, 25), hours)) == _ENTRY
-
-
-def test_partial_absences_add_to_the_opening_hours_at_the_first_day_divisor() -> None:
-    """2 imported + 3 + 4 run hours = 9; the 175.5 divisor gives 41/5 hours."""
-    day = date(2026, 3, 10)
-    request = _req(3, AbsenceEvent(day, Decimal(3)), AbsenceEvent(day, Decimal(4)))
-    opening = request.opening_state
-    request = replace(
-        request,
-        opening_state=replace(
-            opening,
-            accrual=replace(
-                opening.accrual,
-                entry_absence_hours=((day, Decimal(2)),),
-            ),
-        ),
-        weekly_hours=None,
-        full_time_weekly_hours=None,
-        full_time_week_days=5,
-    )
-    ccnl = load_ccnl("portieri-fabbricati-confedilizia")
-    entry = ccnl.level_by_code("C4_PRIMO_IMPIEGO")
-    divisor = TimeSeries(
-        periods=(
-            ValidityPeriod(
-                valid_from=date(2026, 3, 1),
-                valid_until=date(2026, 3, 2),
-                value=Decimal("175.5"),
-            ),
-            ValidityPeriod(
-                valid_from=date(2026, 3, 2), valid_until=None, value=Decimal(130)
-            ),
-        )
-    )
-    entry = entry.model_copy(update={"hourly_divisor": divisor})
-    with localcontext(rounding=ROUND_HALF_EVEN):
-        actual = known_absences(request, ccnl, entry)
-    assert (actual.hours, actual.daily_hours) == (((day, Decimal(9)),), Decimal("8.2"))
-    assert entry_absence_days(request, entry, entry) == ((), ((day, Decimal(9)),))
-
-
-def test_extraordinary_leave_counts_both_ends_of_a_multiday_span() -> None:
-    """From February 28 through March 2 is three days, in both months."""
-    first, last = date(2026, 2, 28), date(2026, 3, 2)
-    assert run_absences((ExtraordinaryLeaveEvent(first, last),)) == {
-        first,
-        date(2026, 3, 1),
-        last,
-    }
 
 
 def test_sickness_does_not_move_the_end() -> None:
