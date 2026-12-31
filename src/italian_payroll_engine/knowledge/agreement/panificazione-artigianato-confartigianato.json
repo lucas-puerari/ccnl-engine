@@ -378,7 +378,7 @@
       }
     },
     "apprentice_net_cap": {
-      "status": "verified",
+      "status": "derived",
       "location": {
         "source_document": {
           "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
@@ -397,9 +397,7 @@
         "model": "gpt-6.2-sol",
         "extraction_timestamp": "2026-12-31T00:00:00Z",
         "effective_from": "2024-06-06",
-        "verified_by": "claude-opus-5-6",
-        "verified_at": "2026-12-31T01:22:00Z",
-        "verification_status": "verified"
+        "verification_status": "unverified"
       }
     },
     "net_cap_after_training": true
@@ -2178,7 +2176,7 @@
     "effective_from": "1996-01-01",
     "effective_until": null,
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/2024-06-06-CCNL-AREA-ALIMENTAZIONE-ARTIGIANATO-PANIFICAZIONE-2023-2026.pdf",
-    "source_hash": "b7c4c8a41e2d7ea5f45b2cc71a068edf78a770fc45fd0d5b6af6023c37d88508",
+    "source_hash": "292b7342cb452995c5950425339d27cf6eadbb4bcff101d4b3c879db3138b6ec",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2915,7 +2913,7 @@
       "carenza_min_days": 6,
       "net_basis": true,
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "ccnl-alimentazione-panificazione-artigianato-2024-06-06",
@@ -2934,9 +2932,7 @@
           "model": "gpt-6.2-sol",
           "extraction_timestamp": "2026-12-31T00:00:00Z",
           "effective_from": "2024-06-06",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-31T01:22:00Z",
-          "verification_status": "verified"
+          "verification_status": "unverified"
         }
       },
       "comporto_windows": [

@@ -1649,7 +1649,7 @@
       "expenses_share": "0.02",
       "incapacity_share": "0.005",
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "cnel-101877-tessile-pmi",
@@ -1667,9 +1667,7 @@
           "method": "ai",
           "model": "gpt-6.2-sol",
           "extraction_timestamp": "2026-12-31T00:00:00Z",
-          "verified_by": "claude-opus-5-6",
-          "verified_at": "2026-12-31T01:22:00Z",
-          "verification_status": "verified"
+          "verification_status": "unverified"
         }
       }
     }
@@ -8327,7 +8325,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf",
     "source_type": "contracting_party",
-    "source_hash": "d34bc410eabc35c6b77e06e0a6d096fbeb6bc71353b8386d55c027e65f1933bc"
+    "source_hash": "94b71ac91a1364cec347fbe5c0804fa7c48651195c8e5a7d3260412030d1fc12"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -9298,7 +9296,7 @@
         "integration_rate": "1",
         "net_basis": true,
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-101877-tessile-pmi",
@@ -9316,9 +9314,7 @@
             "method": "ai",
             "model": "gpt-6.2-sol",
             "extraction_timestamp": "2026-12-31T00:00:00Z",
-            "verified_by": "claude-opus-5-6",
-            "verified_at": "2026-12-31T01:22:00Z",
-            "verification_status": "verified"
+            "verification_status": "unverified"
           }
         }
       }

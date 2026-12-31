@@ -10,9 +10,9 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 697 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 382 | 424 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1262 | 4862 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1263 | 4861 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
-| artigianato | 8 | 1 280 694 | 0 | 125 | 823 | 1 | `metalmeccanico-artigianato` |
+| artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |
 | agricoltura | 8 | 749 675 | 0 | 83 | 315 | 5 | `operai-agricoli-florovivaisti` |
 | credito | 3 | 384 920 | 0 | 29 | 551 | 0 | `bancari-abi` |
@@ -110,7 +110,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`elettrico-elettricita-futura`](../contracts/elettrico-elettricita-futura.md) | 60 735 | draft | 0 | 1 | 123 | aggregatore | nessuno | nessuno |
 | [`carta-cartone-assocarta`](../contracts/carta-cartone-assocarta.md) | 56 049 | draft | 0 | 59 | 26 | aggregatore | nessuno | nessuno |
 | [`gas-acqua-utilitalia`](../contracts/gas-acqua-utilitalia.md) | 55 914 | draft | 0 | 15 | 60 | parte firmataria o fonte ufficiale | nessuno | nessuno |
-| [`tessile-pmi-uniontessile`](../contracts/tessile-pmi-uniontessile.md) | 53 767 | draft | 0 | 0 | 63 | aggregatore | nessuno | nessuno |
+| [`tessile-pmi-uniontessile`](../contracts/tessile-pmi-uniontessile.md) | 53 767 | draft | 0 | 1 | 62 | aggregatore | nessuno | nessuno |
 | [`chimica-affini-pmi-unionchimica`](../contracts/chimica-affini-pmi-unionchimica.md) | 50 006 | ai_verified | 0 | 4 | 89 | aggregatore | maintainer | 2027-05-01 |
 | [`trasporto-aereo-assaeroporti`](../contracts/trasporto-aereo-assaeroporti.md) | 46 026 | draft | 0 | 39 | 67 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`panificazione-assipan`](../contracts/panificazione-assipan.md) | 43 149 | draft | 0 | 16 | 39 | parte firmataria o fonte ufficiale | nessuno | nessuno |
@@ -156,7 +156,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`edilizia-artigianato-cna`](../contracts/edilizia-artigianato-cna.md) | 178 173 | ai_verified | 0 | 17 | 117 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`tessile-moda-artigianato-confartigianato`](../contracts/tessile-moda-artigianato-confartigianato.md) | 143 396 | draft | 0 | 8 | 89 | aggregatore | nessuno | nessuno |
 | [`acconciatura-estetica-confartigianato`](../contracts/acconciatura-estetica-confartigianato.md) | 129 883 | ai_verified | 0 | 2 | 50 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
-| [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 116 360 | draft | 0 | 50 | 12 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
+| [`panificazione-artigianato-confartigianato`](../contracts/panificazione-artigianato-confartigianato.md) | 116 360 | draft | 0 | 51 | 11 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |
 | [`pulizia-artigianato-confartigianato`](../contracts/pulizia-artigianato-confartigianato.md) | 94 732 | ai_verified | 0 | 0 | 141 | parte firmataria o fonte ufficiale | maintainer | 2027-02-01 |
 | [`legno-lapidei-artigianato-confartigianato`](../contracts/legno-lapidei-artigianato-confartigianato.md) | 75 633 | ai_verified | 0 | 1 | 167 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`comunicazione-artigianato-confartigianato`](../contracts/comunicazione-artigianato-confartigianato.md) | 28 659 | ai_verified | 0 | 6 | 70 | parte firmataria o fonte ufficiale | maintainer | 2027-01-31 |

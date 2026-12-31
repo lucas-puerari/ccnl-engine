@@ -398,7 +398,6 @@ def _check_ccnls(built: report.Report) -> None:
     assert sorted(
         row.ccnl_id for row in built.rows if "survey missing" not in row.gaps
     ) == [
-
         "acconciatura-estetica-confartigianato",
         "afam-aran",
         "agenti-immobiliari-fiaip",

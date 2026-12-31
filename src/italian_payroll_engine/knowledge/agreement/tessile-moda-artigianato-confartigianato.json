@@ -1390,7 +1390,7 @@
       }
     },
     "apprentice_net_cap": {
-      "status": "verified",
+      "status": "derived",
       "location": {
         "source_document": {
           "document_id": "ccnl-area-moda-chimica-artigianato-2024-07-16",
@@ -1410,9 +1410,7 @@
         "model": "gpt-6.2-sol",
         "extraction_timestamp": "2026-12-31T00:00:00Z",
         "effective_from": "2024-07-16",
-        "verified_by": "claude-opus-5-6",
-        "verified_at": "2026-12-31T01:22:00Z",
-        "verification_status": "verified"
+        "verification_status": "unverified"
       }
     },
     "net_cap_after_training": true
@@ -9887,7 +9885,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/artigianato/240722_ARTIGIANATO_Verbale%20e%20Tabelle%20Ipotesi%20accordo%20ccnl%20Artigianato.pdf",
-    "source_hash": "b639e6aae4d2c6d046123cb8dc15ad1adb50b29e36f92baa431b40210818f86e",
+    "source_hash": "6b9401b5cb9631212b8e7ce3170a03ec5b08ed0116ac9981dff2ea249e7e11d0",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
