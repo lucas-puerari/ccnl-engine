@@ -134,11 +134,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 12 c. 3 | calcolata |
     | Congedo per malattia del figlio | Art. 12 c. 4 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 32 clausole, 2 calcolate"
+??? note "Indennità, trasferte e rimborsi: 32 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Compenso per supporto intramurario | Art. 29 c. 1 lett. j | non ancora calcolata |
-    | Diritti di segreteria | Art. 105 cc. 1, 3 | non ancora calcolata |
+    | Diritti di segreteria | Art. 105 cc. 1, 3 | calcolata, lettura da confermare |
     | Incentivo alla mobilità | Art. 52 | non ancora calcolata |
     | Indennità di bilinguismo (2 clausole) | Art. 95 | calcolata, lettura da confermare |
     | Indennità di polizia giudiziaria | Art. 94 c. 3 | non ancora calcolata |

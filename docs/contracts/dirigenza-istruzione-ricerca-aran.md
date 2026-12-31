@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 6 agosto 2026 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 8 su 43 |
+| **Clausole con risposta** | 8 su 44 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -93,6 +93,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Retribuzione di posizione | Art. 15 c. 6 | non ancora calcolata |
     | Retribuzione di posizione | Art. 15 cc. 5-6 | calcolata, lettura da confermare |
     | Retribuzione di posizione | Art. 7 cc. 5-6 | calcolata, lettura da confermare |
+
+??? note "Fondi, previdenza e welfare: 1 clausola, 1 calcolata"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Fondo pensione | Spese di adesione [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) | calcolata, lettura da confermare |
 
 ??? note "Trattenute, sindacato e sanzioni: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

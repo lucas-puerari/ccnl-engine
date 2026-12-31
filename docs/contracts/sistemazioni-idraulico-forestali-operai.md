@@ -74,10 +74,10 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Malattia e infortunio: 2 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 2 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 61, printed p. 92 (PDF p. 93) | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 61, printed p. 92 (PDF p. 93) | calcolata, lettura da confermare |
     | Malattia | Article 62, paragraph 1 (PDF p. 22) | calcolata, lettura da confermare |
 
 ## Limiti chiusi

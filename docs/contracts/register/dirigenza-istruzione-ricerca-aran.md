@@ -10,7 +10,7 @@
 | **Lavoratori** | 8.126 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 8 su 43 |
+| **Clausole con risposta** | 8 su 44 |
 
 [← Scheda del contratto](../dirigenza-istruzione-ricerca-aran.md)
 
@@ -125,6 +125,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | Tabelle retributive CCNL Area Dirigenza Istruzione e Ricerca 2022-2024. Seconda fascia: 47.015,73 → 50.005,73€/anno da 1/1/2024 (+230€/mese). Prima fascia: 60.102,87 → 63.807,87€/anno (+285€/mese). Firma definitiva 6 agosto 2026. | altro | 2026-08-06 | [↗](https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/) |
 | CCNL Area Dirigenza Istruzione e Ricerca 2019-2021, firmato 7 agosto 2024. Stabilisce il tabellare previgente di 47.015,73€/anno per 13 mensilità. Retribuzione di posizione fissa 13.345,11€/anno. Incremento +230€/mese decorre da 1/1/2024 per il CCNL 2022-2024. | altro | 2024-08-07 | [↗](https://m.flcgil.it/contratti/documenti/istruzione-e-ricerca/ccnl-personale-area-dirigenza-istruzione-e-ricerca-2019-2021-del-7-agosto-2024.flc) |
 | Conferma firma definitiva 6 agosto 2026. Signatari: ANP, FLC CGIL, CISL FSUR, Dirigenti Scuola, UIL Scuola RUA. ANCODIS non ha firmato. | altro | 2026-08-06 | [↗](https://www.flcgil.it/scuola/dirigenti/dirigenti-scolastici-siglato-in-via-definitiva-ccnl-area-istruzione-e-ricerca-2022-2024.flc) |
+| Fondo Scuola Espero, Scheda I costi, 17 December 2026 | altro | — | [↗](https://www.fondoespero.it/cms/resource/open/574/scheda-i-costi(1).pdf) |
 
 ??? note "Note di copertura"
     POSITION PAY, FIXED PART (CCNL 6 August 2026, Artt. 7, 11 and 15, pp. 12-17): 42.598,20 a year for the prima fascia and 14.515,11 for the dirigenti scolastici, AFAM and the other seconda fascia, over 13 months from 1 January 2024 (allowance POSIZIONE_FISSA); before 2024 less the increases of 215,00 and 90,00 a month. The variable part depends on the assignment and is the caller's.
