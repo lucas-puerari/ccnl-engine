@@ -14,8 +14,10 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.balance.competence.models import EmploymentAccrualState
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.events import MedicalVisitEvent
-from italian_payroll_engine.inputs import WorkerCategory
+from italian_payroll_engine.inputs import EmploymentPeriod, FixedTerm, WorkerCategory
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.knowledge.italian_payroll_engine.employment.builders import (
     commercio_run,
@@ -89,6 +91,58 @@ def test_certified_therapy_pays_full_even_at_the_ordinary_cutoff(day: date) -> N
     assert _amounts(result, "sickness_item") == [Decimal("78.91")]
     assert gross_before_public_tfr(result, paid=True) == Decimal("2051.69")
     assert not any(i.code == "sickness_beyond_comporto" for i in result.issues)
+
+
+def test_ordinary_comporto_looks_back_from_the_start_of_the_episode() -> None:
+    """Art. 36(1), p. 50: 1 + 537 prior days + 3 current = 541, not 540."""
+    oldest = date(2023, 3, 1)
+    middle = date(2024, 1, 1)
+    opening = PeriodState(
+        accrual=EmploymentAccrualState(
+            sickness_episodes=(
+                SicknessEpisode("oldest", oldest, oldest),
+                SicknessEpisode("middle", middle, middle + timedelta(days=536)),
+            ),
+            sickness_known_from=date(2023, 2, 1),
+        )
+    )
+    result = commercio_run(
+        SicknessEpisode("current", date(2026, 2, 28), date(2026, 3, 2)),
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        opening=opening,
+    )
+    assert _amounts(result, "absence_deduction") == [Decimal("78.91")]
+    assert not _amounts(result, "sickness_item")
+    assert gross_before_public_tfr(result, paid=True) == Decimal("1972.78")
+
+
+@pytest.mark.parametrize(
+    ("exit_day", "payment"),
+    [(None, "1562.44"), (2, "78.91")],
+    ids=["full-pay-floor", "term-expiry"],
+)
+def test_fixed_term_preserves_first_two_months_within_the_paid_period(
+    exit_day: int | None, payment: str
+) -> None:
+    """Art. 52(1)(b), p. 71: 100 paid days scale the tiers; the floor is 59.
+
+    March: (8 full + 7 x .9 + 11 x .5) x 2,051.69/26 = 1,562.44.
+    Exit on March 2: one priced workday at 2,051.69/26 = 78.91.
+    """
+    ended = None if exit_day is None else date(2026, 3, exit_day)
+    result = commercio_run(
+        SicknessEpisode(
+            "term", date(2026, 1, 11), date(2026, 3, 31), prior_worked_days=100
+        ),
+        ccnl_id="funzioni-locali-aran",
+        level_code="ISTRUTTORI",
+        category=WorkerCategory.IMPIEGATO,
+        contract_type=FixedTerm(term_ends_on=ended or date(2026, 6, 30)),
+        employment_period=EmploymentPeriod(date(2025, 9, 1), ended),
+    )
+    assert _amounts(result, "sickness_item") == [Decimal(payment)]
+    assert not any(i.code == "sickness_fixed_term_proportion" for i in result.issues)
 
 
 def test_hourly_visit_keeps_the_compartment_allowance() -> None:

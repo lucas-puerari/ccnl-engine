@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.hourly.rate.role import with_role_minimum
+from italian_payroll_engine.compensation.hourly.rate.role.rules import with_role_minimum
 from italian_payroll_engine.inputs import LodgingHeating, ServiceLodging, WorkerCategory
 
 if TYPE_CHECKING:

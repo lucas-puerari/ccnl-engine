@@ -59,7 +59,8 @@ def fixed_term_issues(
     rounded = cumulation.fixed_term_rounded_pay
     paid = cumulation.fixed_term_paid_period
     if terms.rules is not None and (
-        rounded is not None or (paid and paid.scale_by_contract)
+        rounded is not None
+        or (paid and (paid.scale_by_contract or paid.term_caps_protection))
     ):
         return _contract_facts_issue(terms.rules.worker, rounded=rounded)
     if (

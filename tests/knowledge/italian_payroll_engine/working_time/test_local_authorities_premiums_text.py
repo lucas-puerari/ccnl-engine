@@ -97,6 +97,33 @@ def test_part_time_beyond_the_full_week_gets_overtime() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("monthly", "annual", "before", "amount"),
+    [(80, None, 4, "65.46"), (80, None, 18, "68.31"), (None, 800, 198, "68.31")],
+    ids=["standard", "monthly-crossing", "annual-crossing"],
+)
+def test_supplementary_hours_use_the_global_hour_and_the_correct_threshold(
+    monthly: int | None, annual: int | None, before: int, amount: str
+) -> None:
+    """Art. 55(2,5-6), pp. 76-77: (2,019.63 x 13/12 + 32.06) / 156."""
+    event = OvertimeEvent(
+        _MARCH,
+        hours=Decimal(4),
+        kind=OvertimeKind.SUPPLEMENTARY,
+        supplementary_hours_before=Decimal(before),
+        agreed_monthly_hours=None if monthly is None else Decimal(monthly),
+        agreed_annual_hours=None if annual is None else Decimal(annual),
+    )
+    assert _pay(event, part_time=True) == Decimal(amount)
+
+
+def test_rotating_day_shift() -> None:
+    """Art. 25(1-2,5), pp. 35-36: eight rostered hours at 10% earn 10.36."""
+    assert _pay(
+        ShiftWorkEvent(_MARCH, hours=Decimal(8), kind=ShiftKind.DAY)
+    ) == Decimal("10.36")
+
+
 def test_rotating_night_shift() -> None:
     """Eight rostered night hours: 30% x 8 x 12.94635 = 31.07."""
     assert _pay(
