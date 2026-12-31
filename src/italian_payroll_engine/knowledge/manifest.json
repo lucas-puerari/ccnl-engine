@@ -2458,7 +2458,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "3433bd1fb7644e7825cda2202edbc83848d4fac7909d19d564d7db884a1c2f68",
+      "source_hash": "ae5dfce36d443cc0d4728655ee49fafd58e4a352bdb1741ab285b2adf50b7363",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/afam-aran.json.gz",

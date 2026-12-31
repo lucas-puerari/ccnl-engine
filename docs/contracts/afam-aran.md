@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 81 su 82 |
+| **Clausole con risposta** | 81 su 83 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -67,7 +67,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Art. 12 c. 1 | non cambia la busta paga |
     | Straordinario | Art. 37 | calcolata |
 
-??? note "Ferie, permessi e congedi: 18 clausole, 11 calcolate"
+??? note "Ferie, permessi e congedi: 19 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anno sabbatico retribuito | Art. 29 | non cambia la busta paga |
@@ -79,6 +79,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 163 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 164 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Ferie | Art. 9 | calcolata |
+    | Ferie | Art. 9 cc. 1, 13 (pp. 8-9) | non ancora calcolata |
     | Ferie | Art. 9(2)-(5) | non cambia la busta paga |
     | Ferie | Art. 9(5) | calcolata |
     | Ferie | Art. 9(6) | calcolata |

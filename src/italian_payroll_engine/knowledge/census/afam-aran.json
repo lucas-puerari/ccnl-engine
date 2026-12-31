@@ -54,6 +54,21 @@
       "remediation": "Art. 162 p. 192, \"I giorni di ferie, proporzionali all’orario di lavoro\": life models receive assistant leave and paid monthly wage."
     },
     {
+      "id": "annual_leave_cashout_at_termination",
+      "institute": "annual_leave",
+      "variant": "cashout_at_termination",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 9 cc. 1, 13 (pp. 8-9)"
+      },
+      "discriminant": "cashout_at_termination",
+      "rule": "si procede al pagamento sostitutivo delle stesse sulla base del trattamento economico di cui al comma 1.",
+      "calculation": "annual_leave",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For a qualifying exit, Art. 9 uses normal pay without overtime or items tied to actual service but does not state a divisor. Require employer-confirmed eligibility and a verified gross day amount before settling approved days. For one eligible day worth EUR 100 on the employer's settlement, the missing gross line is EUR 100; this example neither prescribes a divisor nor establishes eligibility. Do not copy Art. 69(6), which is specific to the technical and administrative allowance."
+    },
+    {
       "id": "annual_leave_five_day_teaching_26_28",
       "institute": "annual_leave",
       "variant": "five_day_teaching_26_28",
@@ -1141,7 +1156,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_teacher_probation_exit_keeps_salary_and_thirteenth_without_notice"
       ],
-      "remediation": "AFAM 2010 PDF p. 7: after half the teacher probation period, the existing rules verify final salary, the accrued thirteenth and zero notice pay. Art. 10(6) also mentions unused accrued leave; the AFAM settlement basis is not sourced, so this part is not verified. January 2024 Art. 167 repeals Art. 11, not Art. 10."
+      "remediation": "AFAM 2010 PDF p. 7: after half the teacher probation period, the existing rules verify final salary, the accrued thirteenth and zero notice pay. Art. 10(6) gives pay for unused accrued leave but no divisor. The ordinary settlement in 2005 Art. 9(13) p. 9 refers to normal pay in Art. 9(1) p. 8, not a daily divisor. Keep this open pending a sourced day valuation and confirmed eligibility; one approved day at an employer-confirmed EUR 100 would add EUR 100 gross. January 2024 Art. 167 repeals Art. 11, not Art. 10."
     },
     {
       "id": "termination_tfr_afam",

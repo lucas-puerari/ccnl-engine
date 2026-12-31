@@ -41,6 +41,17 @@
   "institutes": [
     {
       "id": "annual_leave",
+      "variant": "cashout_at_termination",
+      "clause": "Art. 9 c. 13",
+      "text": 3,
+      "page": 9,
+      "quote": "si procede al pagamento sostitutivo delle stesse sulla base del trattamento\neconomico di cui al comma 1.",
+      "requirement_ids": [
+        "annual_leave_cashout_at_termination"
+      ]
+    },
+    {
+      "id": "annual_leave",
       "variant": "five_day_teaching_26_28",
       "clause": "Art. 9(5)",
       "text": 3,
@@ -562,7 +573,7 @@
       "clause": "Art. 10 cc. 4, 6",
       "text": 5,
       "page": 7,
-      "quote": "senza obbligo di preavviso né di indennità sostitutiva del preavviso",
+      "quote": "retribuzione corrispondente alle giornate di ferie maturate e non godute.",
       "requirement_ids": [
         "termination_teacher_probation_exit"
       ]
