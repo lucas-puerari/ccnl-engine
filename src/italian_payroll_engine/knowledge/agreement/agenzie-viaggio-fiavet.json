@@ -739,23 +739,24 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
-            "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
-            "kind": "associazione",
+            "document_id": "agenzie-viaggio-fiavet-ccnl-testo",
+            "title": "Ipotesi di Accordo per il Rinnovo del Contratto Collettivo Nazionale di Lavoro per i Dipendenti da Aziende del Settore Turismo (Agenzie di Viaggio e Turismo - Confcommercio, Accordo di Rinnovo 26 luglio 2024)",
+            "kind": "altro",
             "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+            "published_on": "2024-07-26",
             "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
           },
           "page": "27",
-          "section": "Art. 157 c. 3",
-          "quote": "Dall'ammontare della tredicesima mensilità saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti"
+          "section": "Articolo 157 – Tredicesima mensilità",
+          "quote": "In caso di prestazione lavorativa ridotta e/o di rapporti di lavoro iniziati e/o conclusi nel corso dell'anno, ai fini della determinazione dei ratei di tredicesima, le frazioni di mese saranno cumulate. La somma così ottenuta comporterà la corresponsione di un rateo mensile per ogni trenta giorni di calendario, nonché per la eventuale frazione residua pari o superiore a quindici giorni. La frazione inferiore ai quindici giorni non verrà considerata."
         },
-        "transformation": "Do not count unpaid absence days toward accrued twelfths of the 13th or 14th (Art. 158 c. 5, p. 28). Cumulate the calendar days of the resulting partial months per Arts. 157 c. 2 and 158 c. 4. Protected absences follow cc. 4 and 6 respectively.",
+        "transformation": "A whole month accrues a rateo; the days of the months served in part are summed: a rateo for each 30 days and one for a remainder of 15 days or more. Art. 157 c. 3 (p. 27): 'saranno detratti i ratei relativi ai periodi di assenza dal lavoro non retribuiti', and art. 158 c. 5 for the fourteenth: the unpaid days do not count toward the twelfths (unpaid_periods_deducted); the leaves of c. 4 do.",
         "extraction": {
           "method": "ai",
-          "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T02:59:33Z",
-          "verification_status": "unverified",
-          "effective_from": "2024-07-26"
+          "model": "claude-opus-5-5",
+          "extraction_timestamp": "2026-10-18T13:00:00Z",
+          "effective_from": "2024-07-01",
+          "verification_status": "unverified"
         }
       },
       "unpaid_periods_deducted": true
@@ -1362,7 +1363,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "IND_FUNZIONE_QUADRI",
@@ -1399,7 +1401,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -1654,7 +1657,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         },
         {
           "code": "IND_FUNZIONE_QUADRI",
@@ -1691,7 +1695,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -1946,7 +1951,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -2382,7 +2388,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -2817,7 +2824,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -3252,7 +3260,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -3687,7 +3696,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -4122,7 +4132,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -4557,7 +4568,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -4993,7 +5005,8 @@
               "verification_status": "unverified",
               "effective_from": "2019-07-24"
             }
-          }
+          },
+          "apprenticeship_pct_relevant": false
         }
       ],
       "provenance": {
@@ -5284,7 +5297,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "bdb0369a261ceb294728035035fdce142109132575d991c86494779679297589",
+    "source_hash": "f9f63b680423fb5f0a520154b03f9f6a55f71c1434f067678eae2e8f686d8d80",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

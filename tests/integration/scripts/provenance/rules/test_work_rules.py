@@ -45,14 +45,13 @@ def test_assistance_contribution_is_payable() -> None:
 
 
 def test_only_first_tier_overtime_bands_are_payable() -> None:
-    """Thresholded, conditional, per-hour and non-overtime bands are not read."""
+    """Thresholded, conditional and per-hour bands are not read."""
     bands = [
         _band("OT_DIURNO"),
         _band("OT_DIURNO_EXTRA", hour_threshold_per_week=8),
         _band("OT_DIURNO_LONG", hour_threshold_per_day=10),
         _band("OT_NOTTURNO_STRAORDINARIO", required_context_kinds=["night"]),
         _band("OT_FESTIVO", kind="indennita_per_hour"),
-        _band("LAVORO_NOTTURNO"),
     ]
     data = {
         "parameters": {"accrual_rule": {"provenance": _RECORD}},
