@@ -14,16 +14,23 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
-from typing import TYPE_CHECKING
+from decimal import Decimal
+from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
 from italian_payroll_engine.calendar.holiday.loaders import load_national_holidays
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.errors import MissingRequiredFactError
+from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
+from italian_payroll_engine.sickness.cumulation.term import rules
 from italian_payroll_engine.sickness.cumulation.term.rules import capped
 from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.sickness.cumulation.rules import CumulativeTreatment
     from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
@@ -71,3 +78,60 @@ def test_the_counts_in_calendar_days_keep_the_months() -> None:
     worker = replace(_WORKER, hired_on=date(2026, 1, 1), contract_months=12)
 
     assert capped(_cumulation("informatica-pmi-unimatica"), worker, 400) == 90
+
+
+def test_a_term_band_needs_the_planned_length() -> None:
+    """The error reports its feature and how to supply the missing length."""
+    cumulation = _cumulation("chimica-farmaceutica-federchimica")
+    with pytest.raises(MissingRequiredFactError) as raised:
+        rules.band_of(cumulation, _WORKER, 12)
+    assert (raised.value.code, raised.value.feature, raised.value.remediation) == (
+        "missing_required_fact",
+        "sickness",
+        "State the planned length of the contract in months.",
+    )
+
+
+def test_a_calendar_band_without_a_window_uses_only_this_illness() -> None:
+    """A 1 February start gets February's 28 days, despite a January episode."""
+    start = date(2026, 2, 1)
+    prior = SicknessEpisode("prior", date(2026, 1, 21), date(2026, 1, 22))
+    treatment = cast(
+        "CumulativeTreatment",
+        SimpleNamespace(
+            episode=SicknessEpisode("sample", start, start),
+            earlier=(prior,),
+            cumulation=_OWN,
+        ),
+    )
+    band = _OWN.band_of(12).model_copy(
+        update={"window_months": None, "full_pay_months": 1}
+    )
+    assert rules.calendar_band(treatment, band).full_pay_days == 28
+
+
+@pytest.mark.parametrize("certified", [True, False])
+def test_therapy_days_are_paid_in_full_only_on_the_stated_day(certified: bool) -> None:
+    """A certified day receives the whole rate instead of half pay."""
+    day = date(2026, 3, 10)
+    cumulation = _cumulation("sanita-privata-aiop-aris")
+    episode = SicknessEpisode(
+        "sample", day, day, excluded_comporto_days=(day,) if certified else ()
+    )
+    treatment = cast(
+        "CumulativeTreatment", SimpleNamespace(cumulation=cumulation, episode=episode)
+    )
+    half = Decimal(".5")
+    actual = rules.therapy_day(treatment, day, CcnlDay(False, half, half))
+    expected = Decimal(1) if certified else half
+    assert (actual.rate, actual.carenza_rate, actual.beyond_comporto) == (
+        expected,
+        expected,
+        False,
+    )
+
+
+def test_therapy_cap_floors_a_fractional_day() -> None:
+    """At half of a 15-day limit the 10 therapy days are capped at seven."""
+    cumulation = _OWN.model_copy(update={"therapy_cap_share": Decimal(".5")})
+    assert rules.therapy_left_out(cumulation, 10, 15) == 7
