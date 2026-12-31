@@ -161,6 +161,8 @@ class InjuryRules(BaseModel):
         inail_indemnity: Whether INAIL pays the temporary indemnity; ``False``
             for the employees of the State it insures in the gestione per
             conto dello Stato, whom the employer pays in full instead.
+        inail_by_employer: Whether the agreement spans both insurance regimes
+            and the employer's INAIL position determines the indemnity.
         extra_months_until: The last day of the injury, the day of the
             injury being the first, that accrues the ratei of the extra
             months; ``None`` when it accrues them throughout (Commercio art.
@@ -184,6 +186,7 @@ class InjuryRules(BaseModel):
     extra_months_until: int | None = Field(default=None, ge=1)
     extra_month_bands: tuple[InjuryExtraMonthBand, ...] = ()
     inail_indemnity: bool = True
+    inail_by_employer: bool = False
     insurer_waiting_days: int | None = Field(default=None, ge=0)
     insurer_bands: tuple[InsurerBand, ...] = ()
     insurer_daily_divisor: int | None = Field(default=None, ge=1)
