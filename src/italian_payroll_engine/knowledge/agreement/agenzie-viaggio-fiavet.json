@@ -943,6 +943,84 @@
           "effective_from": "2024-07-26"
         }
       }
+    },
+    "equalisation_element": {
+      "code": "ELEMENTO_GARANZIA_2027",
+      "yearly_by_level": {
+        "QA": "186",
+        "QB": "186",
+        "1": "158",
+        "2": "158",
+        "3": "158",
+        "4": "140",
+        "5": "140",
+        "6S": "112",
+        "6": "112",
+        "7": "112"
+      },
+      "paid_in_month": 11,
+      "paid_in_year": 2027,
+      "in_service_month_before": true,
+      "part_time_proportional": true,
+      "worked_days": true,
+      "employer_option": true,
+      "welfare_yearly": "140",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+            "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+            "kind": "associazione",
+            "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+            "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+          },
+          "page": "10-11",
+          "section": "Art. 13 cc. 5-12",
+          "quote": "non venga definito un accordo sul premio di risultato entro il 31.10.2026, il datore di lavoro erogherà, con la retribuzione del mese di novembre 2027"
+        },
+        "transformation": "Qualified worker in service in October, with at least six months on the register. Count calendar service less unpaid absence-days in 2026 and prorate for part time. Count paid absences as service: e.g. 20 paid absence days preserve EUR 7.67. Deduct eligible above-contract payments after July 1, 2024, not the fixed pre-July 1993 collective amounts. No TFR. The local objective-related amount of c. 2 is not this fallback.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T03:12:22Z",
+          "verification_status": "unverified",
+          "effective_from": "2024-07-26"
+        }
+      }
+    },
+    "employer_options": {
+      "guarantee_element": {
+        "choices": [
+          "cash",
+          "welfare",
+          "not_due"
+        ],
+        "default": "cash",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "agenzie-viaggio-fiavet-rinnovo-2024-testo-estratto",
+              "title": "Accordo di rinnovo CCNL Agenzie di viaggio e turismo 26 luglio 2024 (testo estratto)",
+              "kind": "associazione",
+              "url": "https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/AgenzieViaggioTurismo_AccordoRinnovo_26.7.24.pdf",
+              "sha256": "4a110c78751772f16c62ea511166996a2316c61bf8096c9259e67eb343874d68"
+            },
+            "page": "11-12",
+            "section": "Art. 13 cc. 10, 12, 13 and 15",
+            "quote": "l'azienda destinerà la somma di euro 140 a strumenti di welfare"
+          },
+          "transformation": "Use cash if the employer has not declared a choice, to avoid withholding the default guarantee pending facts. Select welfare only when agreed, prorated for part time. Use not_due where no platform was presented or the signatories grant an exemption. The worker’s Fon.Te. redirect is a separately declared settlement.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:12:22Z",
+            "verification_status": "unverified",
+            "effective_from": "2024-07-26"
+          }
+        }
+      }
     }
   },
   "levels": [
@@ -5101,7 +5179,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "4cfccc9233aab4f76e2e98aed2eb0603555838b88a61c4f7cce3a8fdd4096b6b",
+    "source_hash": "1ebdc656e5fd99cf4b0067c7e630a9a731c61ff737dd445d41aa864c39db1833",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

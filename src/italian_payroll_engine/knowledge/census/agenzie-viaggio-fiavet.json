@@ -369,11 +369,13 @@
         "section": "Articolo 11"
       },
       "discriminant": "company negotiated results agreement",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/variable_pay",
       "calculation": "src/italian_payroll_engine: bonus_pdr",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement agreement-driven variable results award and verify with a collected test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_local_result_bonus_does_not_accrue_other_entitlements"
+      ],
+      "remediation": "Take the certified local award as a productivity bonus; do not accrue other entitlements on it."
     },
     {
       "id": "cash_handling_responsible_cashier",
@@ -427,15 +429,15 @@
       "institute": "equalisation_element",
       "variant": "no_integrative_agreement",
       "source": {
-        "document_id": "fiavet-2019-07-24",
-        "section": "Articolo 13"
+        "document_id": "fiavet-2024-07-26",
+        "section": "Articolo 13 commi 1-9"
       },
       "discriminant": "absence of company or regional supplementary agreement; applicable premium trigger",
       "rule": "",
       "calculation": "src/italian_payroll_engine: equalisation_element",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement premium bands, eligibility, pro-rating, absorption and exceptions; collect a test."
+      "remediation": "The EUR 222 level-4 local target is not the November fallback. Compute it only against agreed objectives and local due dates."
     },
     {
       "id": "equalisation_element_november_2027_fallback",
@@ -446,11 +448,17 @@
         "section": "Articolo 13 comma 10"
       },
       "discriminant": "november_2027_fallback",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.equalisation_element",
       "calculation": "src/italian_payroll_engine: equalisation_element",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 186/158/140/112 in November 2027 if agreement not reached by Oct 2026; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_november_2027_fallback_pays_the_printed_band[qa]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_november_2027_fallback_pays_the_printed_band[level-2]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_november_2027_fallback_pays_the_printed_band[level-4]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_november_2027_fallback_pays_the_printed_band[level-6s]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_fallback_is_adjusted_for_service_and_absorption"
+      ],
+      "remediation": "Pay the November 2027 fallback only for eligible workers; adjust for prior-year days, part time and eligible absorption."
     },
     {
       "id": "fourteenth_month_all",
@@ -1825,11 +1833,13 @@
         "section": "Articolo 13 comma 12"
       },
       "discriminant": "fallback_2027",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#parameters.equalisation_element.welfare_yearly",
       "calculation": "src/italian_payroll_engine: welfare_benefits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement EUR 140 agreed welfare alternative to 2027 fallback, part-time prorated; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_fiavet_guarantee_text.py::test_agreed_welfare_replaces_cash_and_is_prorated"
+      ],
+      "remediation": "Settle the guarantee in welfare only after a local agreement; prorate the EUR 140 base for part-time workers."
     },
     {
       "id": "worker_category_apprentice_duration_levels",
