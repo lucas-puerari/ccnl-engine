@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from calendar import monthrange
 from datetime import date, timedelta
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.decision.models import (
@@ -112,11 +112,12 @@ def unused_reduction(account: LeaveAccount) -> tuple[CalculationIssue, ...]:
     )
     if left <= 0:
         return ()
+    hours = (left / _TWELVE).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     return (
         CalculationIssue(
             code="working_time_reduction_not_paid",
             message=(
-                f"{(left / _TWELVE).quantize(Decimal('0.01'))} hours of working-time "
+                f"{hours} hours of working-time "
                 "reduction are not rested and not paid: the agreement pays at the "
                 "end of the employment only the additional work not recovered"
             ),

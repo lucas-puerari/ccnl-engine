@@ -273,6 +273,7 @@ def test_bucket_units() -> None:
         "days",
         "hours",
         "hours",
+        "hours",
     ]
 
 
