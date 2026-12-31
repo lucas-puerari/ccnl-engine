@@ -533,11 +533,13 @@
         "section": "Art. 77 f"
       },
       "discriminant": "substitutes 22 5 tfr 7 4 cost 3; una maggiorazione del 22,50% da computarsi sull’ammontare complessivo della retribuzione di fatto percepita dal lavorante stesso nel corso del periodo considerato",
-      "rule": "No executable bundle value for substitutes_22_5_tfr_7_4_cost_3 (una maggiorazione del 22,50% da computarsi sull’ammontare complessivo della retribuzione di fatto percepita dal lavorante stesso nel corso del periodo considerato)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#parameters.home_work.indirect_share",
       "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 77 f substitutes_22_5_tfr_7_4_cost_3 in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_industrial_home_work_text.py::test_tariff_shares[calzaturiero-assocalzaturifici]"
+      ],
+      "remediation": "Pays 22.50 percent and reserves 7.40 percent from the approved tariff. The 3 percent contribution-exempt refund, payment timing and absorption need separate handling."
     },
     {
       "id": "late_payment_interest_2_or_5",
@@ -974,11 +976,13 @@
         "section": "Art. 82 d"
       },
       "discriminant": "adjustment 80 percent; venga garantita agli operai una retribuzione non inferiore ore all’80% del guadagno medio di cottimo realizzato nel trimestre precedente",
-      "rule": "No executable bundle value for adjustment_80_percent (venga garantita agli operai una retribuzione non inferiore ore all’80% del guadagno medio di cottimo realizzato nel trimestre precedente)",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/calzaturiero-assocalzaturifici.json#work_rules.piecework.guarantees",
       "calculation": "No clause-specific engine calculation is backed by bundle data",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Encode Art. 82 d adjustment_80_percent in the agreement bundle and add an engine calculation/selection path and a focused calzaturiero-assocalzaturifici pytest case."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_footwear_special_settling"
+      ],
+      "remediation": "Caller supplies prior-quarter rate and eligible hours after the first month of special settling."
     },
     {
       "id": "piecework_minimum_by_level",

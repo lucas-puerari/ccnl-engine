@@ -140,7 +140,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 8 | non ancora calcolata |
     | Permessi retribuiti | Art. 9 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 8 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Appendice 1, malattia e infortunio | calcolata, lettura da confermare |
@@ -148,7 +148,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Infortunio sul lavoro | Art. 53, IV | calcolata, lettura da confermare |
     | Malattia | Appendice 1, malattia e infortunio (PDF p. 49) | calcolata, lettura da confermare |
     | Malattia (3 clausole) | Art. 51, I (PDF p. 31) | calcolata, lettura da confermare |
-    | Malattia | Art. 51, II | non ancora calcolata |
+    | Malattia | Art. 51, II | calcolata, lettura da confermare |
     | Malattia | Art. 52 (PDF p. 32) | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"

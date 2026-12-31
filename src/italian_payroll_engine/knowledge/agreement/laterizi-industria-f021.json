@@ -4700,7 +4700,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
-    "source_hash": "ab38f622a226b430cfedda31c8d98fb9473075b0f86f003f2ec98fb52f816597",
+    "source_hash": "cc408ead65d9bed5b15f21ed5a2b3c50458a88c87b4b7321330ce17aa9ab8b1d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7775,19 +7775,25 @@
             "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
             "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
           },
-          "page": "71",
-          "section": "Art. 69",
-          "quote": "un utile di cottimo non inferiore al\n15% dei minimi tabellari vigenti."
+          "page": "71, 76",
+          "section": "Art. 69 and operai ferie",
+          "quote": "un utile di cottimo non inferiore al\n15% dei minimi tabellari vigenti.\n\nPer i lavoratori a cottimo pieno la retribuzione sarà ragguagliata al guadagno medio giornaliero percepito"
         },
+        "transformation": "Supplement eligible hours to 15% of current base minimum divided by 174. The caller attests the missed tariff floor arose independently of worker ability and will; aggregate settled tariffs for the pay period. Neither renewal replaces Art. 69. Declare the full pieceworker hourly profit from the four weeks or two fortnights preceding annual maturity or termination. For ordinary piecework on ferie, declare qualifying hours without the average guarantee to apply minimum profit. Same-work conversions preserve the declared profit.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
-          "extraction_timestamp": "2026-12-31T03:09:00+01:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-04-01"
-        },
-        "transformation": "Supplement eligible hours to 15% of current base minimum divided by 174. The caller attests the missed tariff floor arose independently of worker ability and will; aggregate settled tariffs for the pay period. Neither renewal replaces Art. 69."
-      }
+          "extraction_timestamp": "2026-12-31T07:59:07.180979+00:00",
+          "verification_status": "unverified"
+        }
+      },
+      "guarantees": {
+        "average": {
+          "share": "1",
+          "with_minimum": false
+        }
+      },
+      "apprentices": false
     }
   }
 }

@@ -100,13 +100,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Periodo di prova | Art. 10 | non ancora calcolata |
     | Periodo di prova | Art. 7 | non ancora calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 6 clausole, 1 calcolata"
+??? note "Tredicesima, quattordicesima e premi: 6 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 27 | non ancora calcolata |
     | Premio di risultato | Art. 8 | non ancora calcolata |
-    | Tredicesima | Art. 28 | calcolata, lettura da confermare |
-    | Tredicesima (2 clausole) | Art. 28 | non ancora calcolata |
+    | Tredicesima (2 clausole) | Art. 28 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 28 | non ancora calcolata |
     | Tredicesima | Art. 8 | non ancora calcolata |
 
 ??? note "Orario, straordinari e turni: 20 clausole, 10 calcolate"

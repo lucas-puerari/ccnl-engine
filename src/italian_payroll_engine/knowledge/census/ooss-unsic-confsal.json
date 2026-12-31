@@ -967,11 +967,14 @@
         "section": "Art. 51, II"
       },
       "discriminant": "protected",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ooss-unsic-confsal.json#work_rules.sickness_rules.changes",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement Art. 51, II sickness/protected; collect a variant-specific test."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_certified_fifth_event[hospital]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_certified_fifth_event[serious]"
+      ],
+      "remediation": "Apply the full wage target during a certified event, including waiting days and days past the ordinary pay bands, without extending job protection or overriding the INPS conditions. Read Art. 51 II as covering the whole certified event and use the same net target convention as the ordinary integration. State hospital and day-hospital dates or a certified serious illness. For certified dialysis, recognized disability and pregnancy conditions not already represented by these facts, use short_absence_exempt. The count of non-work days between certificates remains open."
     },
     {
       "id": "sickness_waiting_first_four",
@@ -989,7 +992,7 @@
         "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_waiting_event_cap[4-72.39]",
         "tests/knowledge/italian_payroll_engine/sickness/test_signed_sickness_bands.py::test_unsic_waiting_event_cap[5-0.00]"
       ],
-      "remediation": "Fourth and fifth ordinary events covered; full-pay protected-event override remains open."
+      "remediation": "Fourth and fifth ordinary events covered; see the separate protected event extraction for the exception."
     },
     {
       "id": "sunday_holiday_protected_absence",

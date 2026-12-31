@@ -47,6 +47,7 @@ class PieceworkRules(BaseModel):
         base_deduction: Monthly amount by level taken off the minimo the shares are
             of (Chimica affini PMI art. 28: "detratta la contingenza di cui all'art.
             19 del CCNL 14.5.1994").
+        base_allowances: Codes of allowances included in the monthly base.
         guarantees: Shares of an average profit, by the kind of the hours
             (``PieceworkEvent.guarantee``).
         apprentices: Whether an apprentice may be paid by piecework.
@@ -70,6 +71,7 @@ class PieceworkRules(BaseModel):
         default_factory=dict
     )
     base_deduction: Mapping[str, Decimal] = Field(default_factory=dict)
+    base_allowances: frozenset[str] = frozenset()
     guarantees: Mapping[str, PieceworkGuarantee] = Field(default_factory=dict)
     apprentices: bool = True
     premium_role: str | None = None
@@ -78,8 +80,11 @@ class PieceworkRules(BaseModel):
 
     @model_validator(mode="after")
     def _one_minimum(self) -> Self:
-        if (self.minimum is None) != bool(self.minimum_by_level):
+        if self.minimum is not None and self.minimum_by_level:
             msg = "the piecework minimum is one for all the levels or by level"
+            raise ValueError(msg)
+        if self.minimum is None and not (self.minimum_by_level or self.guarantees):
+            msg = "piecework needs a minimum by level, a common minimum or a guarantee"
             raise ValueError(msg)
         return self
 

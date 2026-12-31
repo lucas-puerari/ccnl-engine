@@ -1938,11 +1938,13 @@
         "section": "Art. 36"
       },
       "discriminant": "protected_hospital_60",
-      "rule": "ccnl/telecomunicazioni-asstel:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 22 p. 97 requires full pay and pay-only exclusions for hospital, day hospital and certified life-saving therapy, up to 60 days and within a shared 90-day cap with long illness. Add separate capped pay counters with overlapping dates counted once, keeping the retention clock intact."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.pay_count",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_protected_sickness_pay_text.py::test_asstel_protected_pay"
+      ],
+      "remediation": "Count hospital and certified therapy dates toward the 60-day first allowance, illnesses over 15 consecutive days toward the separate 60-day allowance, and distinct dates toward the combined 90-day limit. Pay excluded dates at the full rate; do not change job protection. State ordinary and day-hospital stays as hospital_stays and certified therapy dates as excluded_comporto_days."
     },
     {
       "id": "sickness_rolling_three_years",

@@ -85,7 +85,7 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 55 clausole, 10 calcolate"
+??? note "Paga base: 55 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elementi retributivi fissi | Allegato 9 - Art. 10, norme transitorie | calcolata, lettura da confermare |
@@ -128,7 +128,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare (2 clausole) | Art. 9 - Apprendistato | non ancora calcolata |
     | Minimo tabellare | Minimi tabellari - livelli retributivi mensili | calcolata, lettura da confermare |
     | Retribuzione a cottimo | Art. 13 | non ancora calcolata |
-    | Retribuzione a cottimo (5 clausole) | Art. 33 | non ancora calcolata |
+    | Retribuzione a cottimo (3 clausole) | Art. 33 | calcolata, lettura da confermare |
+    | Retribuzione a cottimo (2 clausole) | Art. 33 | non ancora calcolata |
     | Retribuzione a cottimo | Art. 7 | non ancora calcolata |
 
 ??? note "Scatti e premi di anzianità: 12 clausole, 2 calcolate"
@@ -157,7 +158,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Categoria di inquadramento | Art. 86 | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Art. 9 - Apprendistato | non ancora calcolata |
 
-??? note "Tredicesima, quattordicesima e premi: 9 clausole, 0 calcolate"
+??? note "Tredicesima, quattordicesima e premi: 9 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Premio di risultato | Art. 4 B - Contratto di lavoro a tempo determinato | non ancora calcolata |
@@ -165,7 +166,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Premio di risultato | Art. 4 E - Lavoro in somministrazione | non ancora calcolata |
     | Premio di risultato (2 clausole) | Art. 43 | non ancora calcolata |
     | Premio di risultato | III - Linee guida per la contrattazione territoriale | non ancora calcolata |
-    | Tredicesima (2 clausole) | Art. 38 | non ancora calcolata |
+    | Tredicesima | Art. 38 | calcolata, lettura da confermare |
+    | Tredicesima | Art. 38 | non ancora calcolata |
     | Tredicesima | Art. 9 - Apprendistato | non ancora calcolata |
 
 ??? note "Orario, straordinari e turni: 27 clausole, 2 calcolate"
@@ -197,7 +199,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 29 - Festività | calcolata, lettura da confermare |
     | Lavoro domenicale | Art. 27 row d), PDF p. 135 | calcolata |
 
-??? note "Ferie, permessi e congedi: 38 clausole, 1 calcolata"
+??? note "Ferie, permessi e congedi: 38 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 58 | non ancora calcolata |
@@ -206,8 +208,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo per vittime di violenza | Art. 58-bis | non ancora calcolata |
     | Ferie | Art. 14 | non ancora calcolata |
     | Ferie | Art. 21 - Permessi annui retribuiti | non ancora calcolata |
-    | Ferie | Art. 30 | calcolata, lettura da confermare |
-    | Ferie (4 clausole) | Art. 30 | non ancora calcolata |
+    | Ferie (2 clausole) | Art. 30 | calcolata, lettura da confermare |
+    | Ferie (3 clausole) | Art. 30 | non ancora calcolata |
     | Ferie (2 clausole) | Art. 30 bis | non ancora calcolata |
     | Ferie | Art. 48 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Allegato 7, artt. 4-5 | non ancora calcolata |

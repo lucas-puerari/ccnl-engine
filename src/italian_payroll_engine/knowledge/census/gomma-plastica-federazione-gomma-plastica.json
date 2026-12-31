@@ -2532,11 +2532,13 @@
         "section": "Art. 65"
       },
       "discriminant": "voluntary_percent",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/gomma-plastica-federazione-gomma-plastica.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "not_applicable",
-      "scenarios": [],
-      "remediation": "Signed base Art. 65, PDF p. 94: \"La delega dovrà contenere l'indicazione precisa dell'ammontare in percentuale sul minimo contrattuale del contributo che l'azienda stessa è autorizzata a trattenere\" No default nationally fixed percentage; only a worker-signed, individually specified deduction applies."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_electric_union_dues_text.py::test_rubber_dues_paid_monthly"
+      ],
+      "remediation": "Withhold the exact delegated amount on monthly payments until revocation. The worker sets a percentage of the contractual minimum; the CCNL sets no percentage. The caller computes and supplies the authorized amount. Separate company arrangements are not inferred."
     },
     {
       "id": "unpaid_public_union_office_service_credit",

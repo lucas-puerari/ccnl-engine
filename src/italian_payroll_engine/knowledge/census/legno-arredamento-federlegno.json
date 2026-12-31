@@ -101,11 +101,13 @@
         "section": "Art. 32"
       },
       "discriminant": "piecework_average",
-      "rule": "ccnl/legno-arredamento-federlegno:annual_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.piecework.guarantees",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement annual_leave/piecework_average per Art. 32 and collect a variant-specific pytest node."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_industrial_piecework_text.py::test_average_on_paid_hours[legno-arredamento-federlegno]"
+      ],
+      "remediation": "Enter the prior quarter hourly profit and eligible hours. Independent source review pending."
     },
     {
       "id": "apprentice_confirmed_net_cap",

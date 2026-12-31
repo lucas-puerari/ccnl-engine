@@ -4027,6 +4027,29 @@
           "CHOICE, the readings stay declared: function allowance and merit element, substitute without bargaining facts, cash allowance out of the TFR, 3+2+3 months of protection leave, gross maternity target, no second TFR on the part-time premium, paid safety permit, 21.625 and 173 as divisors of the shift average, sick pay past the fixed-term retention, first day of the neutral leave."
         ],
         "outcome": "corrected"
+      },
+      {
+        "id": "2026-12-31-ai-opus-union-dues",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "independence": "separate_model",
+        "scope": "Art. 65 on union dues, read on the text of p. 62 of the consolidated print of 12 April 2021 beside the rule of the file. Nothing else.",
+        "checked": [
+          "census.union_dues_voluntary_percent",
+          "work_rules.union_dues"
+        ],
+        "sources": [
+          {
+            "url": "https://www.studiobergonzini.it/uploads/3004241047572021-04-12-ccnlpdf.pdf",
+            "sha256": "31758caf2480d3645bf46c30b70c28c921d0eb13e36d52ca49d9d858f960adb8"
+          }
+        ],
+        "findings": [
+          "CONFIRMED: the employer withholds every month the percentage of the contractual minimum the worker writes in the delegation; the agreement prints no percentage.",
+          "CHOICE: the caller states the amount, since only the delegation holds the percentage."
+        ],
+        "outcome": "confirmed"
       }
     ],
     "generated_cases": 1,
@@ -8487,7 +8510,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "762ba801c534343e23c7a8b849f9d63e3a9b6748c1eb4e0b34c702c1c7cd03fb",
+    "source_hash": "7f3296639279e1e824953fa6cea0e95ab8040b92650ec4cd7e3d2af07007437a",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12889,6 +12912,35 @@
           "verification_status": "verified",
           "review_id": "2026-12-28-ai-rubber-property-permits"
         }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "verified",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-gomma-plastica-2021-04-12",
+            "title": "Stesura 12 aprile 2021",
+            "url": "https://www.studiobergonzini.it/uploads/3004241047572021-04-12-ccnlpdf.pdf",
+            "kind": "altro",
+            "sha256": "31758caf2480d3645bf46c30b70c28c921d0eb13e36d52ca49d9d858f960adb8",
+            "published_on": "2021-04-12"
+          },
+          "page": "62",
+          "section": "Art. 65",
+          "quote": "La delega dovrà contenere l'indicazione precisa dell'ammontare in percentuale sul minimo contrattuale"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:52:55.373083+00:00",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T09:12:55+01:00",
+          "review_id": "2026-12-31-ai-opus-union-dues"
+        },
+        "transformation": "Withhold the exact delegated amount on monthly payments until revocation. The worker sets a percentage of the contractual minimum; the CCNL sets no percentage. The caller computes and supplies the authorized amount. Separate company arrangements are not inferred."
       }
     }
   }
