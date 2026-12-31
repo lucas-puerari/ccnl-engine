@@ -3511,11 +3511,7 @@
           "termination"
         ]
       },
-<<<<<<< HEAD
       "source": "italian_payroll_engine.apprenticeship.dual.settlement.rules.ratei_apprentice; italian_payroll_engine.period.context.request.chain.services.ratei_chain",
-=======
-      "source": "italian_payroll_engine.apprenticeship.dual.settlement.ratei_apprentice; italian_payroll_engine.period.context.request.chain.services.ratei_chain",
->>>>>>> origin/main
       "remediation": "Resolved: the ratei of the final settlement are weighed by Apprentice.ratei_hours."
     },
     {

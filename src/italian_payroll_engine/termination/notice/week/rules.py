@@ -4,17 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-<<<<<<< HEAD
-from italian_payroll_engine.decision.models import (
-    CalculationIssue,
-    CalculationStatus,
-    IssueCause,
-)
 from italian_payroll_engine.termination.notice.band.services import NOTICE
-=======
-from italian_payroll_engine.termination.notice.selection import NOTICE
 from italian_payroll_engine.working_time.week.assumed.policies import assumed_week_issue
->>>>>>> origin/main
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationIssue
