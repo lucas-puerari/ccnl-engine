@@ -935,7 +935,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/farmacie-private-h121",
       "ruleset_version": "2026.2",
-      "source_hash": "1581dd7ca970a5375835135d364ea6b51b9c66d503de4666c38df55eba0941bd",
+      "source_hash": "60189cd0f8fd46e1b95b47f7914507f35460cd3fe86be1d4d359cf5ff0919837",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/farmacie-private-h121.json.gz"
@@ -3498,7 +3498,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "2347f498886f6ba2a63a7d094e5c5dcdd2f33f80205eb6ea474d8c7534c1507e",
+      "source_hash": "7fdcfa3f1642051fb15b89858d3fbb87b3ad7fbd04cd67cf0f373ffb284af3d9",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/farmacie-private-h121.json.gz",
