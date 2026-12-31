@@ -1389,6 +1389,28 @@
       "requirement_ids": [
         "workplace_injury_inail_advance"
       ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "unpaid_day",
+      "clause": "Articolo 145",
+      "text": 0,
+      "page": 56,
+      "quote": "Tale indice è valido a tutti i fini contrattuali ivi compresi i casi di trattenuta per assenze non retribuite.",
+      "requirement_ids": [
+        "absence_deduction_unpaid_day"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "shared_retention",
+      "clause": "Articoli 169-170",
+      "text": 0,
+      "page": 66,
+      "quote": "Ove il lavoratore si ammali o si infortuni più volte nel corso dell'anno i relativi periodi di assenza sono cumulabili",
+      "requirement_ids": [
+        "workplace_injury_shared_retention"
+      ]
     }
   ],
   "exclusions": [

@@ -47,7 +47,7 @@ from italian_payroll_engine.inputs import NoPensionFund, PeriodState, Permanent
 from italian_payroll_engine.period.input.services import period_request
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.sickness.day.models import SickPayRules
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.integration.italian_payroll_engine.irpef.declaration.builders import (

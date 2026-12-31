@@ -29,7 +29,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [operai-agricoli-florovivaisti](../contracts/register/operai-agricoli-florovivaisti.md#prove) | ai_verified | 148/148 | 0 | 0 | 3 |
 | [pubblici-esercizi-fipe-angem](../contracts/register/pubblici-esercizi-fipe-angem.md#prove) | ai_verified | 153/153 | 0 | 0 | 3 |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md#prove) | ai_verified | 122/122 | 0 | 0 | 3 |
-| [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 11/125 | 114 requisiti, 114 esame | 0 | 3 |
+| [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 15/127 | 112 requisiti, 111 esame | 0 | 3 |
 | [turismo-federalberghi](../contracts/register/turismo-federalberghi.md#prove) | ai_verified | 169/169 | 0 | 0 | 3 |
 | [turismo-federalberghi-alberghi-minori](../contracts/register/turismo-federalberghi-alberghi-minori.md#prove) | ai_verified | 167/167 | 0 | 0 | 3 |
 | [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 116/132 | 16 requisiti, 18 esame | 0 | 4 |
@@ -69,14 +69,14 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [edilizia-cooperative-ancpl](../contracts/register/edilizia-cooperative-ancpl.md#prove) | ai_verified | 111/111 | 0 | 0 | 3 |
 | [impiegati-tecnici-agricoli](../contracts/register/impiegati-tecnici-agricoli.md#prove) | ai_verified | 74/74 | 0 | 0 | 3 |
 | [legno-lapidei-artigianato-confartigianato](../contracts/register/legno-lapidei-artigianato-confartigianato.md#prove) | ai_verified | 203/203 | 0 | 0 | 3 |
-| [farmacie-private-h121](../contracts/register/farmacie-private-h121.md#prove) | draft | 14/90 | 76 requisiti, 74 esame | 0 | 3 |
-| [farmacie-rurali-sussidiate-h121](../contracts/register/farmacie-rurali-sussidiate-h121.md#prove) | draft | 12/70 | 58 requisiti, 59 esame | 0 | 3 |
-| [distribuzione-cooperativa-ancc](../contracts/register/distribuzione-cooperativa-ancc.md#prove) | draft | 4/73 | 69 requisiti, 70 esame | 0 | 3 |
-| [trasporto-ferroviario-agens](../contracts/register/trasporto-ferroviario-agens.md#prove) | draft | 12/150 | 138 requisiti, 139 esame | 0 | 3 |
+| [farmacie-private-h121](../contracts/register/farmacie-private-h121.md#prove) | draft | 14/91 | 77 requisiti, 74 esame | 0 | 3 |
+| [farmacie-rurali-sussidiate-h121](../contracts/register/farmacie-rurali-sussidiate-h121.md#prove) | draft | 12/70 | 58 requisiti, 58 esame | 0 | 3 |
+| [distribuzione-cooperativa-ancc](../contracts/register/distribuzione-cooperativa-ancc.md#prove) | draft | 4/77 | 73 requisiti, 73 esame | 0 | 3 |
+| [trasporto-ferroviario-agens](../contracts/register/trasporto-ferroviario-agens.md#prove) | draft | 13/152 | 139 requisiti, 139 esame | 0 | 3 |
 | [edilizia-pmi-confapi-aniem](../contracts/register/edilizia-pmi-confapi-aniem.md#prove) | ai_verified | 126/126 | 0 | 0 | 3 |
 | [grafica-editoria-aieg](../contracts/register/grafica-editoria-aieg.md#prove) | draft | 22/166 | 144 requisiti, 144 esame, 1 funzioni | 0 | 3 |
 | [terziario-confesercenti](../contracts/register/terziario-confesercenti.md#prove) | ai_verified | 256/256 | 0 | 0 | 4 |
-| [scuole-private-laiche-aninsei](../contracts/register/scuole-private-laiche-aninsei.md#prove) | draft | 24/128 | 104 requisiti, 103 esame | 0 | 3 |
+| [scuole-private-laiche-aninsei](../contracts/register/scuole-private-laiche-aninsei.md#prove) | draft | 26/131 | 105 requisiti, 103 esame | 0 | 3 |
 | [elettrico-elettricita-futura](../contracts/register/elettrico-elettricita-futura.md#prove) | draft | 12/246 | 234 requisiti, 235 esame | 0 | 3 |
 | [cooperative-consorzi-agricoli](../contracts/register/cooperative-consorzi-agricoli.md#prove) | draft | 19/141 | 122 requisiti, 124 esame | 0 | 3 |
 | [assicurazioni-ania](../contracts/register/assicurazioni-ania.md#prove) | draft | 11/192 | 181 requisiti, 181 esame | 0 | 3 |

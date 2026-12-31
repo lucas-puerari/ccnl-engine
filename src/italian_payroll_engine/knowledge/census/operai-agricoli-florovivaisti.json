@@ -1712,8 +1712,8 @@
       "calculation": "src/italian_payroll_engine: sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/day/test_annual_daily_share.py::test_a_fixed_term_worker_takes_45_days_a_year",
-        "tests/mutation/italian_payroll_engine/sickness/day/test_annual_daily_share.py::test_a_fixed_term_worker_takes_it_from_day_31[day-36]"
+        "tests/mutation/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_a_fixed_term_worker_takes_45_days_a_year",
+        "tests/mutation/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_a_fixed_term_worker_takes_it_from_day_31[day-36]"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },
@@ -1731,7 +1731,7 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_agricultural_absences_text.py::test_the_sickness_of_a_florovivaista",
-        "tests/mutation/italian_payroll_engine/sickness/day/test_annual_daily_share.py::test_five_days_pay_waiting_days_retroactively"
+        "tests/mutation/italian_payroll_engine/sickness/day/annual/test_annual_daily_share.py::test_five_days_pay_waiting_days_retroactively"
       ],
       "remediation": "Recheck Art. 62 (renewal of 28 May 2026, p. 38) when the text changes."
     },

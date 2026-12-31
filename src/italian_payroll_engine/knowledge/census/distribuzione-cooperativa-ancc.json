@@ -3,6 +3,21 @@
   "ccnl_id": "distribuzione-cooperativa-ancc",
   "requirements": [
     {
+      "id": "absence_deduction_unjustified_absence",
+      "institute": "absence_deduction",
+      "variant": "unjustified_absence",
+      "source": {
+        "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
+        "section": "Artt. 187 and 207"
+      },
+      "discriminant": "unjustified_absence",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Derived rule cannot auto-post a full day at 1/26 of actual monthly pay. March 2026 level 4: EUR 67.85."
+    },
+    {
       "id": "base_salary_2019_table",
       "institute": "base_salary",
       "variant": "year_2019_table",
@@ -1104,6 +1119,54 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Model the signed working_hours/small_coops_40 clause (amounts, eligibility, date and calculation path) and add an exact ANCC pytest test."
+    },
+    {
+      "id": "workplace_injury_cash_loan",
+      "institute": "workplace_injury",
+      "variant": "cash_loan",
+      "source": {
+        "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
+        "section": "Art. 166"
+      },
+      "discriminant": "cash_loan",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "For incapacity exceeding seven consecutive days, at the end of contractual treatment advance the INAIL amount as a two-month interest-free loan (unless more favourable company terms); worker remits INAIL receipt next day; settle loan vs actual INAIL through employee balances, not wage top-up. Eight consecutive absence days expose about EUR 237 of timing at March 2026 level 4 (five INAIL days), not wages."
+    },
+    {
+      "id": "workplace_injury_clinical_recovery",
+      "institute": "workplace_injury",
+      "variant": "clinical_recovery",
+      "source": {
+        "document_id": "cnel-183889",
+        "section": "Art. 162"
+      },
+      "discriminant": "clinical_recovery",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Separate retention through documented clinical recovery for nonchronic cases from calendar-year 180-day remuneration; subsequent leave is unpaid, with seniority credit on continuation or death."
+    },
+    {
+      "id": "workplace_injury_first_180",
+      "institute": "workplace_injury",
+      "variant": "first_180",
+      "source": {
+        "document_id": "ccnl-distribuzione-cooperativa-2011-uiltucs",
+        "section": "Artt. 164 and 166"
+      },
+      "discriminant": "first_180",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/distribuzione-cooperativa-ancc.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_distribution_service_gaps_text.py::test_first_and_last_waiting_days_and_first_inail_day",
+        "tests/knowledge/italian_payroll_engine/absence/test_cooperative_distribution_service_gaps_text.py::test_days_180_and_181"
+      ],
+      "remediation": "Support calendar-year cumulative recovery limit and reduced or refused INAIL. Offset only recognized awards under the Art. 164 cross-reference. The data prices a single recognized uninterrupted event. A refused fourth day would incorrectly receive up to EUR 20.45 on the March 2026 scenario."
     }
   ]
 }

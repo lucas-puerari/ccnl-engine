@@ -15,22 +15,22 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
-from italian_payroll_engine.sickness.day.annual import JobState
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
+from italian_payroll_engine.sickness.day.annual.rules import JobState
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, classify_days
-from italian_payroll_engine.sickness.history import unbroken_since
+from italian_payroll_engine.sickness.history.models import unbroken_since
 from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,
     SickPayCoverage,
 )
-from italian_payroll_engine.sickness.integration.hourly import (
+from italian_payroll_engine.sickness.integration.hourly.rules import (
     HourlyEmployerIntegration,
     HourlySicknessBand,
 )
 from italian_payroll_engine.sickness.integration.models import SicknessRules
-from italian_payroll_engine.sickness.integration.tier import SicknessTier
+from italian_payroll_engine.sickness.integration.tier.models import SicknessTier
 from italian_payroll_engine.sickness.models import SicknessEpisode, SicknessHistory
 
 _ZERO, _ONE = Decimal(0), Decimal(1)

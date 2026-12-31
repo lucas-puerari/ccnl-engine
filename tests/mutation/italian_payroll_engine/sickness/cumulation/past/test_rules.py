@@ -16,7 +16,7 @@ from italian_payroll_engine.sickness.cumulation.past.rules import (
     days_past_comporto,
     still_accrued,
 )
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from italian_payroll_engine.types import present
 

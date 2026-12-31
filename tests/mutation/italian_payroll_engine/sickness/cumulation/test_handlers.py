@@ -24,7 +24,7 @@ from italian_payroll_engine.sickness.cumulation.handlers import (
     cumulation_issues,
     year_issues,
 )
-from italian_payroll_engine.sickness.cumulation.hospital_issues import (
+from italian_payroll_engine.sickness.cumulation.hospital_issues.rules import (
     CONVALESCENCE_UNKNOWN,
 )
 from italian_payroll_engine.sickness.cumulation.results import CumulationReport

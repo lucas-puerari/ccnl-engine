@@ -11,11 +11,11 @@
         "section": "Art. 33"
       },
       "discriminant": "unjustified_absence",
-      "rule": "no payable bundle rule",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.absence_rules",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement absence_deduction/unjustified_absence with facts, calculation and collected scenario; text: Art. 33."
+      "remediation": "A derived rule cannot auto-post the full day at 1/26 of actual monthly pay (EUR 57.77 at level 4 in March 2026). Do not equate any disciplinary fine with the wage deduction."
     },
     {
       "id": "annual_leave_all_levels",
@@ -1072,11 +1072,13 @@
         "section": "Art. 44"
       },
       "discriminant": "inail_100",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/farmacie-rurali-sussidiate-h121.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle work_rules.sickness_rules contains partial/ matching values; collect a specific test of this variant and verify the payable formula against Art. 44."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_rural_pharmacy_service_gaps_text.py::test_injury_waiting_and_advance[13-173.31-40.52-27.01]"
+      ],
+      "remediation": "Model separate 180-day injury retention, up to 120 more unpaid days on certified request, and accept actual insurer daily earnings and indemnity to test the greater-INAIL exception and reconcile the advance. At a EUR 67.53 target and EUR 80 actual indemnity, retain the full EUR 80 (EUR 12.47 above target)."
     }
   ]
 }

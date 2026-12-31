@@ -13,10 +13,10 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
-from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import classify_days
-from italian_payroll_engine.sickness.history import SicknessHistory
+from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.models import (
     InpsSickPayRates,
     SickPayBand,

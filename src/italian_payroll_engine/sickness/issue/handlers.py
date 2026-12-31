@@ -21,10 +21,10 @@ from italian_payroll_engine.sickness.cumulation.year.contract_length.rules impor
     contract_length_issues,
 )
 from italian_payroll_engine.sickness.day.rules import SickDayKind
-from italian_payroll_engine.sickness.history import relapse_chain
-from italian_payroll_engine.sickness.issue import daily_share as share
-from italian_payroll_engine.sickness.issue.condition import condition_issues
+from italian_payroll_engine.sickness.history.models import relapse_chain
+from italian_payroll_engine.sickness.issue.condition.rules import condition_issues
 from italian_payroll_engine.sickness.issue.continuous.rules import continuous_issues
+from italian_payroll_engine.sickness.issue.daily_share import rules as share
 from italian_payroll_engine.sickness.issue.restart.rules import restart_issues
 from italian_payroll_engine.sickness.issue.rules import fixed_term_fact, payer_issues
 from italian_payroll_engine.sickness.notice.rules import notice_issues

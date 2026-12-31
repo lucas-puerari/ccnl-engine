@@ -24,7 +24,7 @@ from italian_payroll_engine.employment.full_time.rules import is_vertical
 
 if TYPE_CHECKING:
     from italian_payroll_engine.employment.fact.inputs import WorkPattern
-    from italian_payroll_engine.sickness.cumulation.worker import SicknessWorker
+    from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
     from italian_payroll_engine.sickness.cumulation.year.rules import YearTreatment
 
 __all__ = ["agreed_days", "vertical_beyond", "year_start"]

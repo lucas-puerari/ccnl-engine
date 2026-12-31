@@ -2826,7 +2826,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "a08935c8d59ddb9c9a33994164d165345643f1989be2d84479f3b7b4ec772e03",
+    "source_hash": "594c38769b1a6ae64a0f3ecd32b2295fd72896c41a6da29471bb0425342f4b34",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2861,9 +2861,9 @@
                 "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
                 "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
               },
+              "section": "Art. 116 c. 1",
               "page": "48",
-              "section": "Articolo 116 comma 1",
-              "quote": "Il lavoro straordinario è compensato con la retribuzione ragguagliata ad ore maggiorata del 30 per cento."
+              "quote": "retribuzione ragguagliata ad ore maggiorata del 30 per cento"
             },
             "extraction": {
               "method": "manual",
@@ -2900,9 +2900,9 @@
                 "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
                 "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
               },
+              "section": "Art. 116 c. 3",
               "page": "48",
-              "section": "Articolo 116 comma 3",
-              "quote": "Le ore straordinarie di lavoro prestate la notte - intendendosi per tali quelle effettuate dalle ore ventidue alle ore sei del mattino, sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento."
+              "quote": "sempre che non si tratti di turni regolari di servizio - verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 50 per cento"
             },
             "extraction": {
               "method": "manual",
@@ -2939,9 +2939,9 @@
                 "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
                 "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
               },
+              "section": "Art. 116 c. 2",
               "page": "48",
-              "section": "Articolo 116 comma 2",
-              "quote": "Salvo quanto disposto dall’articolo successivo le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento."
+              "quote": "le ore straordinarie di lavoro prestato nei giorni festivi verranno retribuite con la retribuzione ragguagliata ad ore maggiorata del 40 per cento"
             },
             "extraction": {
               "method": "manual",
@@ -3132,19 +3132,23 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "agenzie-viaggio-fiavet",
-            "title": "CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/contratto/ccnl/turismo-confcommercio---agenzie-di-viaggi-minori"
+            "document_id": "ccnl-fiavet-2019",
+            "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+            "kind": "associazione",
+            "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+            "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
           },
-          "section": "Divisore giornaliero 26 (settore terziario/confcommercio)"
+          "section": "Artt. 145-146",
+          "page": "56",
+          "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per ventisei."
         },
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-08T00:00:00",
           "verification_status": "unverified",
           "effective_from": "2019-01-01"
-        }
+        },
+        "note": "Art. 145 applies the divisor to unpaid absences. Art. 146 divides monthly pay by 172 for a 40-hour week or by 192 for a 45-hour week. The derived day rule is cited but will not auto-post."
       }
     },
     "leave_rules": {
@@ -3602,6 +3606,29 @@
           "verified_at": "2026-12-19T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-19-ai-fiavet-apprentice-training"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "0.60",
+        "advanced": true,
+        "advanced_permanent_only": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-fiavet-2019",
+              "title": "CCNL per i dipendenti delle imprese di viaggi e turismo, 24 luglio 2019 (firmato)",
+              "kind": "associazione",
+              "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+              "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+            },
+            "section": "Artt. 166 and 168",
+            "page": "65",
+            "quote": "l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)."
+          },
+          "note": "Art. 168: “al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l’indennità per inabilità temporanea assoluta”. The 60% is solely employer waiting pay. Advance the full INAIL indemnity for permanent workers, conditional on INAIL authorization; no contractual top-up from the fourth day after injury. Refused advance recovery is not modelled."
         }
       }
     }

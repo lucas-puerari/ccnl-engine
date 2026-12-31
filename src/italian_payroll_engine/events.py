@@ -74,7 +74,7 @@ from italian_payroll_engine.sickness.base.inputs import (
     InpsSicknessBase,
     SpettacoloSicknessBase,
 )
-from italian_payroll_engine.sickness.diagnosis import SeriousIllnessKind
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
 
 __all__ = [
     "AbsenceEvent",

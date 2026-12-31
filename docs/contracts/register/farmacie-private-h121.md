@@ -10,7 +10,7 @@
 | **Lavoratori** | 75.221 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 14 su 90 |
+| **Clausole con risposta** | 14 su 91 |
 
 [← Scheda del contratto](../farmacie-private-h121.md)
 

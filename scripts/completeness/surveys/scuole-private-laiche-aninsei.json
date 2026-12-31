@@ -1060,7 +1060,7 @@
       "clause": "Parte II, Art. 44",
       "text": 0,
       "page": 72,
-      "quote": "Alla lavoratrice ed al lavoratore sarà riconosciuto per infortunio sul\nlavoro, a partire dal 1° giorno di assenza e fino al 180° giorno, un\ntrattamento assistenziale ad integrazione di quanto corrisposto\ndall'istituto assicuratore fino al raggiungimento del 100% della nor-\nmale retribuzione.",
+      "quote": "a partire dal 1° giorno di assenza e fino al 180° giorno",
       "requirement_ids": [
         "workplace_injury_first_180"
       ]
@@ -1404,6 +1404,39 @@
       "quote": "Per la durata dell'intero corso spetta al RLS la normale retribu-\n     zione e il rimborso delle spese di trasporto pubblico/collettivo\n     sostenute per la frequenza.",
       "requirement_ids": [
         "travel_reimbursement_rls_course"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "clinical_recovery",
+      "clause": "Parte II, Art. 44",
+      "text": 0,
+      "page": 71,
+      "quote": "l'anzianità a tutti gli effetti contrattuali fino alla guarigione clinica",
+      "requirement_ids": [
+        "workplace_injury_clinical_recovery"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "unpaid_extension",
+      "clause": "Parte II, Art. 43",
+      "text": 0,
+      "page": 71,
+      "quote": "senza retribuzione, non superiore a mesi 6.",
+      "requirement_ids": [
+        "sickness_unpaid_extension"
+      ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "daily_quota",
+      "clause": "Parte II, Art. 27",
+      "text": 0,
+      "page": 54,
+      "quote": "zione mensile per 26.",
+      "requirement_ids": [
+        "absence_deduction_daily_quota"
       ]
     }
   ],

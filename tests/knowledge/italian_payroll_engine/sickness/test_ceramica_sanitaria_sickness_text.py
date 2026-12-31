@@ -40,7 +40,7 @@ from italian_payroll_engine.sickness.cumulation.rules import (
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
-    from italian_payroll_engine.sickness.integration.cumulation import (
+    from italian_payroll_engine.sickness.integration.cumulation.models import (
         SicknessCumulation,
     )
     from italian_payroll_engine.sickness.integration.models import SicknessRules

@@ -5021,9 +5021,9 @@
       "calculation": "sickness",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/sickness/integration/test_ance_hourly.py::test_hourly_employer_sickness_episode[3-waiting0-integration0]",
-        "tests/mutation/italian_payroll_engine/sickness/integration/test_ance_hourly.py::test_hourly_employer_sickness_episode[10-waiting1-integration1]",
-        "tests/mutation/italian_payroll_engine/sickness/integration/test_ance_hourly.py::test_hourly_employer_sickness_episode[30-waiting2-integration2]",
+        "tests/mutation/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[3-waiting0-integration0]",
+        "tests/mutation/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[10-waiting1-integration1]",
+        "tests/mutation/italian_payroll_engine/sickness/integration/hourly/test_ance_hourly.py::test_hourly_employer_sickness_episode[30-waiting2-integration2]",
         "tests/knowledge/italian_payroll_engine/absence/test_ance_operai_sick_pay_text.py::test_the_illness[level_3]",
         "tests/knowledge/italian_payroll_engine/absence/test_ance_operai_sick_pay_text.py::test_the_illness[row_b]",
         "tests/knowledge/italian_payroll_engine/absence/test_ance_operai_sick_pay_text.py::test_the_illness[level_3_absent]",

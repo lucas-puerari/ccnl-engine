@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 26 luglio 2024 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 125 |
+| **Clausole con risposta** | 15 su 127 |
 | **Ultimo controllo** | 25 dicembre 2026 |
 
 ## Minimo per livello
@@ -123,9 +123,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Articolo 106 comma 4 | non ancora calcolata |
     | Straordinario | Articolo 110 comma 4 | non ancora calcolata |
     | Straordinario | Articolo 110 comma 8 | non ancora calcolata |
-    | Straordinario | Articolo 116 comma 1 | calcolata, lettura da confermare |
-    | Straordinario | Articolo 116 comma 2 | calcolata, lettura da confermare |
-    | Straordinario | Articolo 116 comma 3 | calcolata, lettura da confermare |
+    | Straordinario | Articolo 116 comma 1 | calcolata |
+    | Straordinario | Articolo 116 comma 2 | calcolata |
+    | Straordinario | Articolo 116 comma 3 | calcolata |
     | Straordinario | Articolo 117 comma 1 | non ancora calcolata |
     | Straordinario | Articolo 78 comma 5 | non ancora calcolata |
 
@@ -163,10 +163,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Articolo 49 comma 3 | non ancora calcolata |
     | Permessi retribuiti | Articolo 8 rinnovo 2024 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 8 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Articolo 166 | non ancora calcolata |
+    | Infortunio sul lavoro | Articoli 169-170 | non ancora calcolata |
+    | Infortunio sul lavoro | Articolo 166 | calcolata |
     | Infortunio sul lavoro | Articolo 168 | non ancora calcolata |
     | Malattia (2 clausole) | Articolo 165 | calcolata |
     | Malattia | Articolo 169 | calcolata |
@@ -222,9 +223,10 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Articolo 161 commi 2-4 | calcolata |
     | Sostegno al reddito bilaterale | Allegato fondo sostegno reddito, punti 12-15 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 2 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 3 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Trattenuta per assenza | Articolo 145 | non ancora calcolata |
     | Trattenute sindacali | Articoli 38-41 | non ancora calcolata |
     | Trattenute sindacali | Articolo 53 | non ancora calcolata |
 
