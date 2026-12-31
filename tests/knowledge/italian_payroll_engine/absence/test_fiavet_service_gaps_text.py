@@ -17,17 +17,25 @@ from italian_payroll_engine import (
     PeriodFacts,
     PeriodInput,
 )
-from italian_payroll_engine.events import AbsenceEvent, OvertimeEvent, WorkInjuryEvent
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    OvertimeEvent,
+    TerminationTFREvent,
+    WorkInjuryEvent,
+)
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
     NoPensionFund,
     Permanent,
+    PersonalWithholding,
+    PersonalWithholdingKind,
     SeniorityFact,
     SenioritySource,
     WeeklyHours,
 )
 from italian_payroll_engine.working_time.types import OvertimeKind
 from tests.knowledge.italian_payroll_engine.support import regular_period
+from tests.knowledge.italian_payroll_engine.turismo_cases import run
 
 if TYPE_CHECKING:
     from italian_payroll_engine.decision.models import CalculationDecision
@@ -37,6 +45,8 @@ pytestmark = pytest.mark.census("agenzie-viaggio-fiavet")
 
 def _decisions(
     event: AbsenceEvent | OvertimeEvent | WorkInjuryEvent,
+    *,
+    authorised: bool = True,
 ) -> tuple[CalculationDecision, ...]:
     hired = date(2025, 1, 1)
     hours = WeeklyHours(Decimal(40))
@@ -54,7 +64,10 @@ def _decisions(
                 weekly_hours=hours,
                 full_time_weekly_hours=hours,
             ),
-            employer=EmployerProfile(headcount=Headcount(10)),
+            employer=EmployerProfile(
+                headcount=Headcount(10),
+                options={"inail_advance": "authorised"} if authorised else {},
+            ),
             facts=PeriodFacts(events=(event,)),
         )
     )
@@ -106,6 +119,53 @@ def test_employer_waiting_pay_and_insurer_advance(
     if end_day == 13:
         assert decision.inputs["indemnity_advanced"] == "yes"
         assert "indemnity_paid_by_insurer" not in decision.inputs
+
+
+def test_without_inail_authorisation_the_insurer_pays_the_indemnity() -> None:
+    """The EUR 44.51 indemnity due by INAIL is not employer cash without approval."""
+    injury = WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 13))
+    (decision,) = [
+        d
+        for d in _decisions(injury, authorised=False)
+        if d.capability == "workplace_injury"
+    ]
+    assert decision.inputs["indemnity"] == Decimal("44.51")
+    assert decision.inputs["indemnity_advanced"] == "no"
+    assert decision.amount == Decimal("113.59")
+
+
+def test_refused_inail_advance_is_recovered_in_instalments_and_at_exit() -> None:
+    """EUR 44.51 refused: withhold EUR 20 now and the EUR 24.51 balance on exit."""
+    debt = PersonalWithholding(
+        "inail_refusal",
+        PersonalWithholdingKind.EMPLOYER_ADVANCE,
+        date(2026, 4, 1),
+        date(2026, 4, 1),
+        Decimal("44.51"),
+        Decimal(20),
+        whole_at_end=True,
+    )
+    employment = {"personal_withholdings": (debt,)}
+    april = run("regular", 4, ccnl="agenzie-viaggio-fiavet", employment=employment)
+    last = date(2026, 5, 31)
+    may = run(
+        "regular",
+        5,
+        ccnl="agenzie-viaggio-fiavet",
+        ended=last,
+        employment=employment,
+        opening=april.closing_state,
+        events=(
+            TerminationTFREvent(last, Decimal(0), separate_tax_rate=Decimal("0.23")),
+        ),
+    )
+    taken = [
+        d.amount
+        for r in (april, may)
+        for d in r.decisions
+        if d.inputs.get("withholding_id") == "inail_refusal"
+    ]
+    assert taken == [Decimal(20), Decimal("24.51")]
 
 
 def test_hourly_deduction() -> None:

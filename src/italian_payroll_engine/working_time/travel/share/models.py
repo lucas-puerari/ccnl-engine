@@ -119,6 +119,8 @@ class TravelDailyShare(BaseModel):
             (Occhiali art. 96: not due "nel caso che l'assenza dalla sede per
             missione non superi le 24 ore").  ``None`` pays every day whole.
         partial_rate: Share of such a day.
+        abroad_rate_overrides: Use the foreign share instead of the partial
+            or habitual share abroad, retaining the minimum duration.
         last_fraction_from: Hours away from which, inclusive, the last
             fraction of a mission longer than 24 hours is a day of trasferta
             (Chimica art. 25: "la frazione ultima di tempo superiore o pari a
@@ -178,6 +180,7 @@ class TravelDailyShare(BaseModel):
     )
     hiring_letter_exempts: bool = False
     abroad_rate: Decimal | None = Field(default=None, gt=Decimal(0), le=Decimal(5))
+    abroad_rate_overrides: bool = False
     partial_from_hours: Decimal | None = Field(
         default=None, ge=Decimal(0), le=Decimal(24)
     )

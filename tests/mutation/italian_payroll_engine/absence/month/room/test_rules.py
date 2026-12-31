@@ -97,6 +97,18 @@ def test_the_absences_swap_places_and_the_others_keep_theirs() -> None:
     assert order == [5, 4, 2, 1, 0, 3]
 
 
+def test_shared_injury_retention_keeps_the_events_in_date_order() -> None:
+    """The injury uses the pool before a later sickness only with the option."""
+    events = (_sick(6, 8), _BONUS, _INJURY, _sick(5, 5))
+    assert [i for i, _ in processing_order(events)] == [3, 1, 0, 2]
+    assert [i for i, _ in processing_order(events, shared_injury_pool=True)] == [
+        2,
+        1,
+        3,
+        0,
+    ]
+
+
 def test_the_method_is_the_one_of_the_unpaid_absences() -> None:
     """Lavoro domestico divides an absence by 26; without a month, nothing."""
     ccnl = load_ccnl("lavoro-domestico-convivente")

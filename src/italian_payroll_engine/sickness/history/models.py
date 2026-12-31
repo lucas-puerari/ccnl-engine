@@ -11,7 +11,10 @@ from italian_payroll_engine.errors import InvalidInputError
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.models import SicknessEpisode
 
-__all__ = ["SicknessHistory", "relapse_chain", "unbroken_since"]
+__all__ = ["INJURY_RECORD_PREFIX", "SicknessHistory", "relapse_chain", "unbroken_since"]
+
+#: Prefix of an injury recorded only for the contractual retention pool.
+INJURY_RECORD_PREFIX = "work-injury:"
 
 _FEATURE = "sickness"
 _OWNER = "SicknessEpisode"

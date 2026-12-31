@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING, cast
@@ -10,6 +11,10 @@ from unittest.mock import Mock, patch
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.decision.models import (
+    CalculationDecision,
+    CalculationStatus,
+)
 from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
 from italian_payroll_engine.events import TravelAllowanceEvent
 from italian_payroll_engine.variable_pay.travel.handlers import (
@@ -26,6 +31,13 @@ if TYPE_CHECKING:
     from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 _DAY = date(2026, 3, 10)
+_BLANK = CalculationDecision(
+    capability="travel_allowance",
+    status=CalculationStatus.FINAL,
+    reason_code="blank",
+    rule="blank",
+    rule_version="2026",
+)
 
 
 def _clause() -> CcnlTravelAllowance:
@@ -139,15 +151,23 @@ def test_meal_refund_keeps_cash_but_taxes_local_receipts(*, outside: bool) -> No
         mission_hours=Decimal(9),
         eligible_meal_expenses=Decimal(30),
     )
-    with patch(
-        "italian_payroll_engine.variable_pay.travel.handlers._documented_refund"
-    ) as refund:
+    path = "italian_payroll_engine.variable_pay.travel.handlers"
+    with (
+        patch(f"{path}._refund") as refund,
+        patch(f"{path}._tax", return_value=(Mock(), 2026)),
+        patch(f"{path}.TravelAllowanceAssessment.decision", return_value=_BLANK),
+    ):
         assert _meal_refund(event, ctx) is refund.return_value
+    taxable = Decimal(0) if outside else Decimal("44.52")
+    decision = replace(
+        _BLANK,
+        reason_code="documented_meal_refund",
+        inputs={
+            "meal_reimbursement": Decimal("44.52"),
+            "outside_municipality": "true" if outside else "false",
+        },
+        amount=taxable,
+    )
     refund.assert_called_once_with(
-        event,
-        ctx,
-        Decimal("44.52"),
-        Decimal(0) if outside else Decimal("44.52"),
-        input_name="meal_reimbursement",
-        reason="documented_meal_refund",
+        event, ctx, Decimal("44.52"), Decimal("44.52") - taxable, decision
     )

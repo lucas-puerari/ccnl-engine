@@ -10,7 +10,7 @@
 | **Lavoratori** | 562.729 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 83 su 119 |
+| **Clausole con risposta** | 119 su 119 |
 
 [← Scheda del contratto](../agenzie-viaggio-fiavet.md)
 
@@ -298,6 +298,12 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     Percentage-based apprenticeship from Art. 64 CCNL 2019 (OCR pages 32-33): first year 80%, second year 85%, third year 90%.
     
     CNEL code H052 confirmed from kitech.it CodiceCateg=81 (Confcommercio tourism sector, travel agencies included).
+    
+    Art. 149 c. 1, signed 24 July 2019 p. 58: "gli eventuali trattamenti salariali aggiuntivi regionali o provinciali" continue as territorial SecondLevelElement inputs. The national text does not state provincial rates.
+    
+    EBNT approval is required. Standard 60% of monthly base plus contingency for up to three months unless the committee approves an exception; at least 20% of the INPS unemployment benefit when integrating that benefit. Submit the approved total under BonusEvent.kind bilateral_income_support with the applicable contribution treatment; settlement or offset against future firm contributions is a separate accounting operation. Do not accrue TFR or wage ratei on this third-party funding.
+    
+    Targets EUR 296 QA/QB, 251 levels 1-3, 222 levels 4-5, 178 levels 6S-7. The employer attests achieved objectives, local due date, qualified worker on payroll the previous month for at least six months, effective days in reference year, part-time share, later absorbable additions and any hardship exception in the local text. Post the approved cash via BonusEvent with no TFR; apply productivity tax only where independently eligible. Reserve any different welfare form for the signed local agreement.
     
 
 ## Prove { #prove }

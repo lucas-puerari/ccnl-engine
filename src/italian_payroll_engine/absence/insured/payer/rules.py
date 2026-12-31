@@ -7,6 +7,10 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.injury.integration.rules import tops_up
+from italian_payroll_engine.employer.option.models import (
+    INAIL_ADVANCE,
+    INAIL_ADVANCE_AUTHORISED,
+)
 from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
@@ -36,11 +40,17 @@ def employer_advances(
 
     Returns:
         What the CCNL says for the contract of the worker, ``False`` without
-        a clause and for an injury before the clause.
+        a clause, for an injury before the clause or without a required
+        employer authorisation.
     """
     if rules is None or not rules.advanced:
         return False
     if rules.advanced_from is not None and injury_on < rules.advanced_from:
+        return False
+    if rules.requires_advance_authorisation and (
+        terms.employer is None
+        or terms.employer.options.get(INAIL_ADVANCE) != INAIL_ADVANCE_AUTHORISED
+    ):
         return False
     return terms.permanent or not rules.advanced_permanent_only
 

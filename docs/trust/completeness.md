@@ -6,7 +6,7 @@ Quanto del contratto è coperto dal modello? Leggi i requisiti chiusi sul totale
 
 Apri il registro del CCNL per censimento ed esame del testo. Lo [stato della verifica](what-is-verified.md#completeness-and-readiness) non sostituisce i [confronti indipendenti](validation-matrix.md).
 
-**Completi: 40/137 CCNL**; completi salvo residui dichiarati: 2.
+**Completi: 41/137 CCNL**; completi salvo residui dichiarati: 2.
 
 ## Periodo dichiarato { #declared-window }
 
@@ -29,7 +29,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [operai-agricoli-florovivaisti](../contracts/register/operai-agricoli-florovivaisti.md#prove) | ai_verified | 148/148 | 0 | 0 | 3 |
 | [pubblici-esercizi-fipe-angem](../contracts/register/pubblici-esercizi-fipe-angem.md#prove) | ai_verified | 153/153 | 0 | 0 | 3 |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md#prove) | ai_verified | 122/122 | 0 | 0 | 3 |
-| [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 83/119 | 36 requisiti, 35 esame | 0 | 3 |
+| [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 119/119 | 0 | 0 | 3 |
 | [turismo-federalberghi](../contracts/register/turismo-federalberghi.md#prove) | ai_verified | 169/169 | 0 | 0 | 3 |
 | [turismo-federalberghi-alberghi-minori](../contracts/register/turismo-federalberghi-alberghi-minori.md#prove) | ai_verified | 167/167 | 0 | 0 | 3 |
 | [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 143/173 | 30 requisiti, 31 esame | 0 | 4 |
