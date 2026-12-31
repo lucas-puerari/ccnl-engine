@@ -6330,7 +6330,7 @@
         "section": "Art. 70"
       },
       "discriminant": "global_pay_in_lieu",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#work_rules.notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/igiene-ambientale-utilitalia.json#levels[*].fixed_allowances[*].indemnity_relevant",
       "calculation": "termination_notice",
       "state": "implemented",
       "scenarios": [
@@ -6339,7 +6339,7 @@
         "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-90]",
         "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_notice_indemnity_for_each_dismissal_band[upper-180]"
       ],
-      "remediation": "Use the global base for unworked dismissal notice, including the integrativa and EDR in their own monthly shares."
+      "remediation": "Keep EDR in the global notice base but exclude the €50 integrativa under the Art. 27 clarification on page 92."
     },
     {
       "id": "termination_notice_level_6_to_q",
@@ -6518,7 +6518,7 @@
         "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ordinary_regime]",
         "tests/mutation/italian_payroll_engine/termination/notice/test_environmental_services.py::test_retirement_keeps_eight_days_in_either_regime[ccnl_2016_regime]"
       ],
-      "remediation": "Verify the old-age retirement override pays €676.71 in January at C1 regardless of the employer regime."
+      "remediation": "Verify the old-age retirement override pays €663.38 in January at C1 regardless of the employer regime."
     },
     {
       "id": "termination_notice_upper_levels_90_180_days",

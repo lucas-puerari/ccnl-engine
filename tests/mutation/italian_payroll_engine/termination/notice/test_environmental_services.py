@@ -133,11 +133,12 @@ def test_notice_indemnity_for_each_dismissal_band(
 ) -> None:
     """Arts. 69-70, 2022 pp. 177-178 and consolidated pp. 175-176.
 
-    Per 30 days: January base plus seniority, €10.33 EDR, €50.00 allowance,
-    and one twelfth of each extra month (EDR in the thirteenth only).
+    Per 30 days: January base plus seniority, €10.33 EDR and one twelfth
+    of each extra month (EDR in the thirteenth only). Art. 27, consolidated
+    p. 92, excludes the €50 integrativa from the indemnity basis.
     """
     individual = Decimal(base) + Decimal(steps)
-    global_month = individual + Decimal("60.33")
+    global_month = individual + Decimal("10.33")
     ratei = (2 * individual + Decimal("10.33")) / 12
     expected = ((global_month + ratei) * days / 30).quantize(
         Decimal("0.01"), rounding=ROUND_HALF_UP
@@ -146,16 +147,22 @@ def test_notice_indemnity_for_each_dismissal_band(
     assert [
         item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
     ] == [expected]
+    assert [
+        item.amount
+        for item in result.pay_items
+        if item.kind == "fixed_allowance_earning"
+        and item.allowance_code == "INDEMN_INT"
+    ] == [Decimal("50.00")]
 
 
 @pytest.mark.census("igiene-ambientale-utilitalia")
 @pytest.mark.parametrize("regime", ["ordinary_regime", "ccnl_2016_regime"])
 def test_retirement_keeps_eight_days_in_either_regime(regime: str) -> None:
-    """January C1: €2537.6625 × 8/30 = €676.71 (art. 69 c. 5)."""
+    """January C1: €2487.6625 x 8/30 = €663.38 (art. 69 c. 5)."""
     result = _run(regime, DismissalGround.RETIREMENT)
     assert [
         item.amount for item in result.pay_items if item.kind == "notice_indemnity_item"
-    ] == [Decimal("676.71")]
+    ] == [Decimal("663.38")]
 
 
 def test_an_unstated_regime_is_a_missing_fact() -> None:
