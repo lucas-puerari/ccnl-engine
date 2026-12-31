@@ -180,9 +180,9 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
 !!! warning "sanita-aran/renewal_2025_2027_not_modelled · base_salary · effetto sugli importi: unknown · awaiting_publication"
     2025-2027 RENEWAL NOT YET MODELLED. An ipotesi di CCNL 2025-2027 was signed by ARAN on 29 July 2026 with retroactive effect from 1 January 2025. Increases (monthly, 13 mensilità) from Jan 2024 base: support +41.40 (Jan 2025)/+82.80 (Jan 2026)/+106.70 (Jan 2027); operatori +43.70/+87.40/+112.60; assistenti +46.60/+93.20/+120.00; funzionari +50.50/+101.10/+130.20; elevata qualificazione +70.20/+140.50/+181.00. Not yet modelled — ipotesi pending comitato di settore, Governo, and Corte dei conti certification. STATUS CHECKED 2026-11-16: still an ipotesi; signed text of 29 July 2026 read in the lentepubblica.it copy (https://lentepubblica.it/wp-content/uploads/2026/07/2026.07.29-Ipotesi-CCNL-Comparto-2025-2027-Testo-firmato.pdf, sha256 a01df62c0521845307d76b324296c8cd97fd723daf8a7f2ffc589d498ec9af25, p. 1: 'Al termine della riunione le parti sottoscrivono l’allegata Ipotesi'). The definitive CCNL follows the controls of art. 47 D.Lgs. 165/2001.

@@ -222,9 +222,9 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
 !!! warning "multiservizi-cooperative-confapi/ipca_after_2028 · base_salary · effetto sugli importi: yes · awaiting_publication"
     AFTER 2028 (CNEL 234754 arts. 72, 73, 73-bis, 73-ter, pp. 12-14): the contract ends on 31 December 2028 and goes on year by year unless denounced. In June 2029 the parties set, on the ISTAT forecast of the IPCA net of imported energy, 'il valore dell'incremento del minimo contrattuale decorrente dal 1° luglio 2029', on tabellare plus contingenza, and settle the period 2025-2028 by the clause of 2021, on which the agreement of 6 August 2025 prints the scatti of March 2029 as 'Valore provvisorio'. Every printed tranche to March 2029 is modelled; no index of those years exists yet.

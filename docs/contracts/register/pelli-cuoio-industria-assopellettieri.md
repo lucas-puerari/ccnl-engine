@@ -240,16 +240,9 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
-
-!!! note "pelli-cuoio-industria-assopellettieri/ombrelli_minimi · base_salary · effetto sugli importi: yes · resolved"
-    OMBRELLI (Art. 101, PDF p. 137): the ombrelli and ombrelloni sector has its own minimi, base_salary_by_subsector 'ombrelli' (EmployerProfile.subsector); the table has no level 4S, which keeps the pelletteria minimo.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: ombrelli table as a sub-sector (review of 2026-12-04).
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
 !!! warning "pelli-cuoio-industria-assopellettieri/renewal_2026_2029 · base_salary · effetto sugli importi: yes · awaiting_publication"
     RENEWAL 2026-2029: Assopellettieri, Filctem, Femca and Uiltec signed an ipotesi on 9 November 2026, 1 April 2026 to 31 March 2029, which raises the minimi in three steps, the first in December 2026 (joint press release of the three unions, 10 November 2026, https://uiltec.it/wp-content/uploads/2026/11/com-st-ccnl-pelli-10_11_2026.pdf, sha256 7d18beb3629277dec5fcab02ef99d51174de403231ac42793522535808c83338). The signed text was not published when this ruleset was checked (23 December 2026): the CNEL archive for D111 stops at the CCNL of 26 May 2023, and the pages of the parties hold no copy. The minimi here are those of December 2025, so a pay from December 2026 is too low. Other clauses (leave, permits, time bank, welfare, funds) change too and are not modelled.
@@ -257,6 +250,17 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
     **Quando:** si applica `base_salary`; dal 2026-12-01.
 
     **Come si risolve:** Read the signed ipotesi of 9 November 2026 when the parties or the CNEL publish it: minimi of pelletteria and ombrelli from December 2026, then every other clause it changes, with page and hash.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
+
+!!! note "pelli-cuoio-industria-assopellettieri/ombrelli_minimi · base_salary · effetto sugli importi: yes · resolved"
+    OMBRELLI (Art. 101, PDF p. 137): the ombrelli and ombrelloni sector has its own minimi, base_salary_by_subsector 'ombrelli' (EmployerProfile.subsector); the table has no level 4S, which keeps the pelletteria minimo.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: ombrelli table as a sub-sector (review of 2026-12-04).
 
 ### Di tutto il motore
 

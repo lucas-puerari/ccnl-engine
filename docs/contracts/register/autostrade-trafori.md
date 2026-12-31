@@ -189,23 +189,27 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
-
-!!! note "autostrade-trafori/apprenticeship_full_pay_passthrough · base_salary · effetto sugli importi: yes · resolved"
-    APPRENTICESHIP (Art. 10 cc. 7-8, pp. 20-21 of the stesura signed 5 July 2024): 36 months for every profile, paid 80% the first 12 months, 85% the next 12, 95% after; the renewal of 26 June 2026 does not amend art. 10.
-
-    **Quando:** si applica `base_salary`.
-
-    **Come si risolve:** Resolved: percentages of art. 10, read on 2026-11-06.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
 !!! warning "autostrade-trafori/sections_two_to_five_paid_as_section_one · base_salary · effetto sugli importi: yes · open"
     SECTIONS 2 TO 5: only the una tantum of July 2026 follows the sezione speciale of the employer. The minimi, the seniority increments, the overtime, holiday and night percentages, the ferie, the extra months and the ASTRI fund of this file are those of sezione 1. At level C sezione 2 the minimo and the contingenza are 1,448.92 (renewal of 26 June 2026, p. 23), while the engine pays 2,593.63 of gross in July 2026 before the una tantum. Tables: renewal pp. 23-24 and 47-48; clauses: stesura of 5 July 2024 pp. 178-197.
 
-    **Quando:** si applica `base_salary`.
+    **Quando:** ogni cedolino nel campo di applicazione; sezione: sezione_2, sezione_3, sezione_4, sezione_5.
 
     **Come si risolve:** Model the minimi and the clauses of sections 2 to 5, by EmployerProfile.subsector.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
+
+!!! note "autostrade-trafori/apprenticeship_full_pay_passthrough · base_salary · effetto sugli importi: yes · resolved"
+    APPRENTICESHIP (Art. 10 cc. 7-8, pp. 20-21 of the stesura signed 5 July 2024): 36 months for every profile, paid 80% the first 12 months, 85% the next 12, 95% after; the renewal of 26 June 2026 does not amend art. 10.
+
+    **Ambito registrato:** si applica `base_salary`.
+
+    **Nota di chiusura:** Resolved: percentages of art. 10, read on 2026-11-06.
 
 ### Di tutto il motore
 

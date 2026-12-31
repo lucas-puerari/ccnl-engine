@@ -158,16 +158,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "scuole-private-agidae/salario_di_anzianita · seniority · effetto sugli importi: yes · resolved"
     SENIORITY (Arts. 29, 32, 33, 43, 90): the salario di anzianità is what the worker accrued on 31/12/2005, neither revalued nor absorbed (Art. 32); no scatti accrue after it, so maximum_count is 0 and amount_by_level 0.00 at every level (cadence_months 1 only because the schema needs one). The CCNL states no amount: the balance is the worker's own. Supply it as IndividualElement(code='frozen_seniority', monthly=<preserved monthly balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True); a worker hired after 31/12/2005 has none. Art. 29 lists it in the monthly pay, Art. 33 pays the thirteenth on the December pay, Art. 90 counts the non-occasional pay in the TFR. On a change of level Art. 43 sets it in proportion to what was accrued at the old and the new level: the caller restates the balance. The POC (Progressione Orizzontale di Carriera) is a merit-conditioned element, not seniority.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved (2026-11-28): Art. 32 sets no CCNL amount, only the balance the worker accrued on 31/12/2005; that balance, and its restatement on a change of level (Art. 43), is a worker fact stated by Employment.individual_elements (IndividualElement, not absorbable, in the extra months and the TFR).
+    **Nota di chiusura:** Resolved (2026-11-28): Art. 32 sets no CCNL amount, only the balance the worker accrued on 31/12/2005; that balance, and its restatement on a change of level (Art. 43), is a worker fact stated by Employment.individual_elements (IndividualElement, not absorbable, in the extra months and the TFR).
 
 ### Di tutto il motore
 

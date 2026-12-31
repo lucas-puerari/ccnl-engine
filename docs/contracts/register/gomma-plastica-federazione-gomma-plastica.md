@@ -945,23 +945,29 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "gomma-plastica-federazione-gomma-plastica/q_allowance_2023_unverified · base_salary · effetto sugli importi: unknown · resolved"
     QUADRO FUNCTION ALLOWANCE: signed base Art. 28 c. 5, PDF p. 59: "Ai lavoratori con qualifica di quadro è riconosciuto con decorrenza 1° settembre 2008 un nuovo elemento retributivo denominato Indennità di funzione, pari a euro 50,00 lordi". The 2023 and 2025 renewals do not amend it.
 
-    **Quando:** si applica `base_salary`; livello: Q; prima del 2025-04-01.
+    **Ambito registrato:** si applica `base_salary`; livello: Q; prima del 2025-04-01.
 
-    **Come si risolve:** Resolved: 50 EUR from 1 September 2008 (2021 stesura, p. 40); read on 2026-11-06.
+    **Nota di chiusura:** Resolved: 50 EUR from 1 September 2008 (2021 stesura, p. 40); read on 2026-11-06.
 
 !!! note "gomma-plastica-federazione-gomma-plastica/sickness_pay_bands · sickness · effetto sugli importi: yes · resolved"
     SICKNESS PAY BANDS (art. 39 cc. 8-10, stesura 2020 CNEL 138012 pp. 65-67): operai topped up to the net pay for 3/4/5 months then half after INPS stops; impiegati and quadri full pay for 3/4/5 months, two thirds for 3/5/7 months, then half; comporto 6/9/12 months over 36 months; restart after 4 months without sickness. Modelled with SicknessCumulation (review of 2026-12-04).
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved: art. 39 bands by seniority and category (review of 2026-12-04).
+    **Nota di chiusura:** Resolved: art. 39 bands by seniority and category (review of 2026-12-04).
 
 ### Di tutto il motore
 

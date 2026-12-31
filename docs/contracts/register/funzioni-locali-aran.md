@@ -172,16 +172,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "funzioni-locali-aran/renewal_2025_2027_missing · base_salary · effetto sugli importi: unknown · resolved"
     RENEWAL 2025-2027 (CCNL signed 28 October 2026, art. 35 and Tabelle A-B, art. 36-bis and Tabella C, pp. 47-48, 55-56): the tabellare from 1 January 2025, 2026 and 2027 and the indennità di comparto from 1 July 2027 are modelled. Arrears for the months already paid are a caller event (ArrearsEvent).
 
-    **Quando:** si applica `base_salary`; dal 2025-01-01.
+    **Ambito registrato:** si applica `base_salary`; dal 2025-01-01.
 
-    **Come si risolve:** Resolved: the definitive CCNL 2025-2027, read on 2026-11-07.
+    **Nota di chiusura:** Resolved: the definitive CCNL 2025-2027, read on 2026-11-07.
 
 ### Di tutto il motore
 

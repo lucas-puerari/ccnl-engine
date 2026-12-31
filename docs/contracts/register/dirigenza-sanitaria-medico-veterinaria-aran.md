@@ -206,30 +206,36 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "dirigenza-sanitaria-medico-veterinaria-aran/approximate_hourly_divisor · workplace_injury · effetto sugli importi: unknown · resolved"
     Hourly divisor 156 (Art. 59 c. 4 of the CCNL Area Sanità of 23 January 2024, PDF p. 96, confirmed by the CCNL of 27 February 2026): 'La retribuzione oraria si ottiene dividendo le corrispondenti retribuzioni mensili di cui al comma 2 per 156'. The divisor 40 of art. 27 c. 3 counts the further hours of the retribuzione di risultato, not the hourly pay.
 
-    **Quando:** si applica `workplace_injury`.
+    **Ambito registrato:** si applica `workplace_injury`.
 
-    **Come si risolve:** Resolved: art. 59 c. 4 read on 2026-11-15, divisor 156.
+    **Nota di chiusura:** Resolved: art. 59 c. 4 read on 2026-11-15, divisor 156.
 
 !!! note "dirigenza-sanitaria-medico-veterinaria-aran/specificita_pre_2025_estimated · base_salary · effetto sugli importi: unknown · resolved"
     Specificità medico-veterinaria: 8,476.34 a year with the tredicesima from 2019 (CCNL 19.12.2019 art. 90 bis c. 1, PDF p. 109) = 652.03 a month; 9,162.22 = 704.79 from 2022 (CCNL 23.1.2024 art. 65 c. 1); 9,466.00 = 728.15 from 2025 (CCNL 27.2.2026 art. 15 c. 1). The 704.88 estimated before 2022 is replaced.
 
-    **Quando:** si applica `base_salary`; prima del 2022-01-01.
+    **Ambito registrato:** si applica `base_salary`; prima del 2022-01-01.
 
-    **Come si risolve:** Resolved: art. 90 bis of the CCNL 19.12.2019 read (review of 2026-12-04).
+    **Nota di chiusura:** Resolved: art. 90 bis of the CCNL 19.12.2019 read (review of 2026-12-04).
 
 !!! note "dirigenza-sanitaria-medico-veterinaria-aran/tabellare_pre_2024_estimated · base_salary · effetto sugli importi: unknown · resolved"
     TABELLARE 2022-2023: 3,616.60 a month (CCNL 23.1.2024 art. 61 c. 3) plus the anticipazione of L. 234/2021 c. 609 that the CCNL 27.2.2026 art. 11 c. 1 confirms: 10.44 from April 2022 and 17.41 from July 2022 to December 2023 (RGS IVC 2022 table), allowance ANTICIPAZIONE_2022_2023, absorbed by the 230 euro of 2024.
 
-    **Quando:** si applica `base_salary`; prima del 2024-01-01.
+    **Ambito registrato:** si applica `base_salary`; prima del 2024-01-01.
 
-    **Come si risolve:** Resolved: RGS IVC 2022 table (review of 2026-12-04).
+    **Nota di chiusura:** Resolved: RGS IVC 2022 table (review of 2026-12-04).
 
 ### Senza effetto sugli importi
 

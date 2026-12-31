@@ -998,44 +998,9 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
-
-!!! note "commercio-confcommercio/profile_specific_apprenticeship · base_salary · effetto sugli importi: yes · resolved"
-    Apprenticeship (Art. 53 TU 2019, unchanged in 2024): sottoinquadramento, two levels below the destination for the first half and one level below for the second half; eligible destinations II-VI (Art. 62); durations II-V 36 months, VI 24 months (Art. 64). Track 'livelli_2_5' (18+18 months), track 'livello_6' (VII for the first 12 months; then VI: art. 54 of the 2026 text sets the VII 'per la prima metà della durata' only; read until 23 December 2026 as VII throughout by the general one-level-below rule). The Art. 68 Tabella B profiles (PDF pp. 82-83) are tracks 'tabella_b_48_mesi' (levels 2 and 3, 24+24 months) and 'tabella_b_42_mesi' (level 4, 21+21 months); an apprentice of levels 2, 3 and 4 states Apprentice.track ('livelli_2_5' for the 36 months). The farmacista di parafarmacia hired from 1 November 2024 (accordo 31/10/2024) states the track 'farmacista_parafarmacia': second level for the whole 36 months. A suspension over 30 days moves the end of every track (art. 50, Apprentice.suspension_days). The operatori di vendita follow annex 3 on the apprenticeship: tracks 'operatori_vendita_1' and 'operatori_vendita_2'.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: track 'farmacista_parafarmacia' (second level for the 36 months, accordo 31 October 2024, edizione Confcommercio 2026 p. 368) (review of 2026-11-16).
-
-!!! note "commercio-confcommercio/local_patron_holiday · sickness · effetto sugli importi: yes · resolved"
-    Art. 191 covers the patron saint holiday of art. 154 during sickness and injury when EmployerProfile.patron_saint_day is stated. Without that workplace-specific date, the local holiday cannot be determined from the national calendar.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: the art. 191 holiday top-ups count the art. 154 local patron saint day the employer states (EmployerProfile.patron_saint_day), read on 2026-11-10.
-
-!!! note "commercio-confcommercio/sales_operators_commissions · base_salary · effetto sugli importi: yes · resolved"
-    Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base. Every institute on the retribuzione di fatto holds their average of twelve months, stated as CommissionFacts.twelve_month_average (protocol art. 15 and nota a verbale, PDF pp. 503 and 491): the extra months, the ferie, the permits, the sickness, the injury, the holidays on a Sunday, the notice and the premiums on the hour. The minimum of art. 221 (105% of the paga base, for an operatore of its fixed monthly) is paid as work_rules.commission_guarantee: a month with commissions states CommissionFacts.fixed_part (the table for an operatore paid the table). The contingenza does not count towards the minimum.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: commissions as BonusEvent kind 'commission'; work_rules.commission_pay with the averages of CommissionFacts (review of 2026-12-23); the art. 221 minimum as work_rules.commission_guarantee with CommissionFacts.fixed_part.
-
-!!! note "commercio-confcommercio/notice_daily_quota · termination_notice · effetto sugli importi: yes · resolved"
-    NOTICE INDEMNITY BY THE DAY: a notice in calendar days is paid at the monthly pay over 30 for each day, the default of the engine (decision of 2026-11-15). Art. 209 of the Testo Unico 30 July 2019 refers the monthly pay to all the days of the calendar month, but art. 210 sets the daily quota at 1/26 'in tutti i casi': which of them measures a day of notice is not settled, so the indemnity of a notice not worked in full may be understated.
-
-    **Quando:** si applica `termination_notice`.
-
-    **Come si risolve:** Resolved by the maintainer decision of 2026-11-15: a day of notice is a calendar day of the month, paid at the monthly pay over 30, as art. 209 refers the monthly pay to all the days of the calendar month; the 1/26 daily quota of art. 210 measures the working days of the absences and deductions, not the calendar days of a notice.
-
-!!! note "commercio-confcommercio/commission_fixed_part · base_salary · effetto sugli importi: yes · resolved"
-    Art. 221 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as CommissionFacts.fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: CommissionFacts.fixed_part and work_rules.commission_guarantee (review of 2026-11-28).
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
 !!! warning "commercio-confcommercio/vacancy_allowance_2027 · base_salary · effetto sugli importi: yes · awaiting_publication"
     INDENNITÀ DI VACANZA CONTRATTUALE (art. 4, PDF pp. 26-27): the CCNL expires on 31 March 2027. Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza', or from the platform when later, the worker is owed for fourteen months 'un elemento provvisorio della retribuzione', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The file holds neither a forecast for 2027 nor a renewal: the runs from 1 October 2027 do not have this element.
@@ -1043,6 +1008,45 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
     **Quando:** si applica `base_salary`; dal 2027-10-01.
 
     **Come si risolve:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 4 from 1 October 2027 at 30% of the 2027 forecast.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
+
+!!! note "commercio-confcommercio/profile_specific_apprenticeship · base_salary · effetto sugli importi: yes · resolved"
+    Apprenticeship (Art. 53 TU 2019, unchanged in 2024): sottoinquadramento, two levels below the destination for the first half and one level below for the second half; eligible destinations II-VI (Art. 62); durations II-V 36 months, VI 24 months (Art. 64). Track 'livelli_2_5' (18+18 months), track 'livello_6' (VII for the first 12 months; then VI: art. 54 of the 2026 text sets the VII 'per la prima metà della durata' only; read until 23 December 2026 as VII throughout by the general one-level-below rule). The Art. 68 Tabella B profiles (PDF pp. 82-83) are tracks 'tabella_b_48_mesi' (levels 2 and 3, 24+24 months) and 'tabella_b_42_mesi' (level 4, 21+21 months); an apprentice of levels 2, 3 and 4 states Apprentice.track ('livelli_2_5' for the 36 months). The farmacista di parafarmacia hired from 1 November 2024 (accordo 31/10/2024) states the track 'farmacista_parafarmacia': second level for the whole 36 months. A suspension over 30 days moves the end of every track (art. 50, Apprentice.suspension_days). The operatori di vendita follow annex 3 on the apprenticeship: tracks 'operatori_vendita_1' and 'operatori_vendita_2'.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: track 'farmacista_parafarmacia' (second level for the 36 months, accordo 31 October 2024, edizione Confcommercio 2026 p. 368) (review of 2026-11-16).
+
+!!! note "commercio-confcommercio/local_patron_holiday · sickness · effetto sugli importi: yes · resolved"
+    Art. 191 covers the patron saint holiday of art. 154 during sickness and injury when EmployerProfile.patron_saint_day is stated. Without that workplace-specific date, the local holiday cannot be determined from the national calendar.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: the art. 191 holiday top-ups count the art. 154 local patron saint day the employer states (EmployerProfile.patron_saint_day), read on 2026-11-10.
+
+!!! note "commercio-confcommercio/sales_operators_commissions · base_salary · effetto sugli importi: yes · resolved"
+    Operatori di vendita paid also by commission (protocollo aggiuntivo, artt. 15-16): the commissions of the month are BonusEvent of kind 'commission', pay of the period in the TFR base. Every institute on the retribuzione di fatto holds their average of twelve months, stated as CommissionFacts.twelve_month_average (protocol art. 15 and nota a verbale, PDF pp. 503 and 491): the extra months, the ferie, the permits, the sickness, the injury, the holidays on a Sunday, the notice and the premiums on the hour. The minimum of art. 221 (105% of the paga base, for an operatore of its fixed monthly) is paid as work_rules.commission_guarantee: a month with commissions states CommissionFacts.fixed_part (the table for an operatore paid the table). The contingenza does not count towards the minimum.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli; livello: OV1, OV2.
+
+    **Nota di chiusura:** Resolved: commissions as BonusEvent kind 'commission'; work_rules.commission_pay with the averages of CommissionFacts (review of 2026-12-23); the art. 221 minimum as work_rules.commission_guarantee with CommissionFacts.fixed_part.
+
+!!! note "commercio-confcommercio/notice_daily_quota · termination_notice · effetto sugli importi: yes · resolved"
+    NOTICE INDEMNITY BY THE DAY: a notice in calendar days is paid at the monthly pay over 30 for each day, the default of the engine (decision of 2026-11-15). Art. 209 of the Testo Unico 30 July 2019 refers the monthly pay to all the days of the calendar month, but art. 210 sets the daily quota at 1/26 'in tutti i casi': which of them measures a day of notice is not settled, so the indemnity of a notice not worked in full may be understated.
+
+    **Ambito registrato:** si applica `termination_notice`.
+
+    **Nota di chiusura:** Resolved by the maintainer decision of 2026-11-15: a day of notice is a calendar day of the month, paid at the monthly pay over 30, as art. 209 refers the monthly pay to all the days of the calendar month; the 1/26 daily quota of art. 210 measures the working days of the absences and deductions, not the calendar days of a notice.
+
+!!! note "commercio-confcommercio/commission_fixed_part · base_salary · effetto sugli importi: yes · resolved"
+    Art. 221 c. 1: the fixed part of the staff paid by commission is set by the employer case by case and communicated in writing. The caller states it as CommissionFacts.fixed_part (full time); it replaces the paga base of the level, and a regular run pays the shortfall to 105% of the paga base between it and the commissions of the month (work_rules.commission_guarantee). The year-end conguaglio is not modelled.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: CommissionFacts.fixed_part and work_rules.commission_guarantee (review of 2026-11-28).
 
 ### Di tutto il motore
 

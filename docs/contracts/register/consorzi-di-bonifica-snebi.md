@@ -182,23 +182,29 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "consorzi-di-bonifica-snebi/higher_tier_scatto_amounts · seniority · effetto sugli importi: unknown · resolved"
     Seniority: 10 increments, 6 biennial, 1 after twelve years and 3 quadriennial. Art. 72 (PDF p. 80, https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf, sha256 8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a): 'L'importo di ciascun aumento periodico è determinato in cifra fissa, di ammontare pari, per ciascuna fascia funzionale e per ciascun livello, a quello indicato al precedente 4° comma', so every tier pays the same unit amount.
 
-    **Quando:** si applica `seniority`.
+    **Ambito registrato:** si applica `seniority`.
 
-    **Come si risolve:** Resolved: art. 72 read on 2026-11-15, one unit amount for every increment.
+    **Nota di chiusura:** Resolved: art. 72 read on 2026-11-15, one unit amount for every increment.
 
 !!! note "consorzi-di-bonifica-snebi/quadri_function_allowance · base_salary · effetto sugli importi: unknown · resolved"
     AQ-category levels (AQ162, AQ164, AQ185, AQ187) are quadri. An indennita di funzione may apply per standard quadri CCNL practice, but the amount could not be confirmed from available public sources; not modeled.
 
-    **Quando:** si applica `base_salary`; livello: AQ162, AQ164, AQ185, AQ187.
+    **Ambito registrato:** si applica `base_salary`; livello: AQ162, AQ164, AQ185, AQ187.
 
-    **Come si risolve:** Resolved: the AQ levels carry IND_FUNZIONE_QUADRI, 140.00 for 14 months (Art. 78, p. 83 of the FLAI-CGIL text).
+    **Nota di chiusura:** Resolved: the AQ levels carry IND_FUNZIONE_QUADRI, 140.00 for 14 months (Art. 78, p. 83 of the FLAI-CGIL text).
 
 ### Di tutto il motore
 

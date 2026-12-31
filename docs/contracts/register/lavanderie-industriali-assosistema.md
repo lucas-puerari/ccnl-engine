@@ -179,16 +179,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "lavanderie-industriali-assosistema/tranches_2027_2028_rounding · base_salary · effetto sugli importi: unknown · resolved"
     TRANCHES OF OCTOBER 2027 AND 2028: the increases of the table published by the signatory Filctem-CGIL with the renewal of 19 May 2026 (PDF p. 1, https://www.filctemcgil.it/images/download/CONTRATTI/lavanderie_industriali/260519_LAVANDERIE_ACCORDO%20DI_%20RINNOVO_2026_2028_TABELLE.pdf, sha256 473dd3315bc26d500f6e41193fe7559a0dd66bd5ed3c79282f6b7d260cc0d024) match to the cent those of circular 113/26 the data follows (B1: 50.00 in October 2027, 60.00 in October 2028).
 
-    **Quando:** si applica `base_salary`; dal 2027-10-01.
+    **Ambito registrato:** si applica `base_salary`; dal 2027-10-01.
 
-    **Come si risolve:** Resolved: union table of the renewal read on 2026-11-15, no cent differs.
+    **Nota di chiusura:** Resolved: union table of the renewal read on 2026-11-15, no cent differs.
 
 ### Di tutto il motore
 

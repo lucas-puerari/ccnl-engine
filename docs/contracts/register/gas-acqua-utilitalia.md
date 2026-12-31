@@ -200,16 +200,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "gas-acqua-utilitalia/industria_rates_proxy · inps_employer · effetto sugli importi: unknown · resolved"
     INPS: employer rates of contribution/2026/industria.json. INPS classifies an employer by its activity, the production and distribution of gas and water in the industria sector (L. 88/1989 art. 49 c. 1 lett. a), whatever the CCNL or a municipal origin; the CIGO covers the firms producing and distributing energy, water and gas (D.Lgs. 148/2015 art. 10 c. 1 lett. a), and the CIGS those above 15 employees (art. 20). Outside this file: the industrial firms of public bodies with wholly public capital (art. 10 lett. l), whose position the caller checks.
 
-    **Quando:** si applica `inps_employer`.
+    **Ambito registrato:** si applica `inps_employer`.
 
-    **Come si risolve:** Resolved on 2026-11-28: L. 88/1989 art. 49 (normattiva, sha256 085dc633f326ca01dd65909aef9dbfab34cbb63b14174ee747e2e083993746ea) and D.Lgs. 148/2015 art. 10 (sha256 d3e317cebf7dc4fa8a683b3b1182ca0dc9616d546e518e1991744be89a668f1b): the industria rates apply.
+    **Nota di chiusura:** Resolved on 2026-11-28: L. 88/1989 art. 49 (normattiva, sha256 085dc633f326ca01dd65909aef9dbfab34cbb63b14174ee747e2e083993746ea) and D.Lgs. 148/2015 art. 10 (sha256 d3e317cebf7dc4fa8a683b3b1182ca0dc9616d546e518e1991744be89a668f1b): the industria rates apply.
 
 ### Di tutto il motore
 

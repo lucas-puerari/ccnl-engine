@@ -181,16 +181,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "calzaturiero-assocalzaturifici/seniority_secondary_source · seniority · effetto sugli importi: unknown · resolved"
     SENIORITY (Art. 46, p. 97 of the text of 17 July 2024): five increments, 'i primi quattro con cadenza biennale ed il quinto dopo un quadriennio', of 6.89 (1st) to 12.24 (8th) EUR a month.
 
-    **Quando:** si applica `seniority`.
+    **Ambito registrato:** si applica `seniority`.
 
-    **Come si risolve:** Resolved: cadence and amounts read in art. 46 of the 2024 text on 2026-11-06.
+    **Nota di chiusura:** Resolved: cadence and amounts read in art. 46 of the 2024 text on 2026-11-06.
 
 ### Di tutto il motore
 
