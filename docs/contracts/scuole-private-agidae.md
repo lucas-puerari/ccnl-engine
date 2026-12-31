@@ -8,7 +8,7 @@
 | **Codice CNEL** | T241 |
 | **Ultimo rinnovo** | 19 maggio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 12 su 98 |
+| **Clausole con risposta** | 14 su 98 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -141,9 +141,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 63.5 | calcolata, lettura da confermare |
-    | Malattia | Art. 62 A | calcolata, lettura da confermare |
+    | Malattia | Art. 62 A | calcolata |
     | Malattia | Art. 62 B | calcolata, lettura da confermare |
-    | Malattia | Art. 62 B.5 | calcolata, lettura da confermare |
+    | Malattia | Art. 62 B.5 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 6 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |

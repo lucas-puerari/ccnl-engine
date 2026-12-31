@@ -270,6 +270,7 @@ def sickness_terms(ctx: RunContext) -> SicknessTerms:
         if ccnl.work_rules is None
         else ccnl.work_rules.notice_sickness,
         notice_due=notice_due(ctx.request.employment_period),
+        roles=ctx.request.held_roles or frozenset(),
     )
 
 

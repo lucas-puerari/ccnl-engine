@@ -1924,7 +1924,7 @@
     "effective_from": "2024-02-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2023/11/20/ccnl-recapito-corrispondenza-fise-nuove-tabelle-dal-rinnovo-di-novembre-2023/",
-    "source_hash": "6ce6158d2256b92177efbc0d088520c4185d8393232ae59b68dc70084bc62c6d",
+    "source_hash": "eef39dbf73309af350a9b76866a062a070ea67381492ec57f6f1076db67cb7db",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2494,7 +2494,94 @@
           "window_months": 36,
           "comporto_days": 365
         }
+      ],
+      "changes": [
+        {
+          "valid_from": "2023-11-14",
+          "rules": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "after_probation": true,
+            "cumulation": {
+              "window_years": 3,
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "full_pay_days": 180,
+                  "comporto_days": 365,
+                  "window_months": 36
+                }
+              ],
+              "reduced_integration_rate": "0.50"
+            },
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "recapito-fise-2011-signed",
+                  "title": "CCNL Recapito Privato FISE, 8 febbraio 2011",
+                  "kind": "associazione",
+                  "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+                  "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+                },
+                "page": "45-46",
+                "section": "Art. 46, Malattia c. 2 and Norme comuni c. 1",
+                "quote": "dal 181° giorno e fino alla conservazione del posto, compete agli stessi il 50% della retribuzione"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T09:08:55Z",
+                "verification_status": "unverified",
+                "effective_from": "2023-11-14"
+              },
+              "transformation": "Signed 2011 Art. 46, unchanged by the 2015 and 2023 renewal texts inspected. Operai after probation: gross from first payable day, 100% less statutory indemnity through day 180, 50% thereafter. Use common 12-month protection counted as 365 days in 36 months. The separate apprentice carenza rules remain in force. Requested severe pay and protection up to 24 months and requested four unpaid months remain open, as does the separate Art. 25 exclusion."
+            }
+          }
+        }
       ]
+    },
+    "sickness_rules_by_category": {
+      "impiegato": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "after_probation": true,
+        "cumulation": {
+          "window_years": 3,
+          "reduced_integration_rate": "0.50",
+          "bands": [
+            {
+              "seniority_months_from": 0,
+              "full_pay_days": 183,
+              "comporto_days": 365,
+              "full_pay_months": 6,
+              "comporto_months": 12,
+              "window_months": 36
+            }
+          ]
+        },
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "recapito-fise-2011-signed",
+              "title": "CCNL Recapito Privato FISE, 8 febbraio 2011",
+              "kind": "associazione",
+              "url": "https://www.slc-cgil.it/images/CONTRATTI/Servizi_Postali/CCNL_recapito_Privati_FISE_2010-2012.pdf",
+              "sha256": "273af4660875d90a4abad4caa12a713641154d4a4a924db9bbc515126a031f91"
+            },
+            "page": "45-46",
+            "section": "Art. 46, Malattia c. 1 and Norme comuni c. 1",
+            "quote": "Agli impiegati compete l'intera retribuzione globale mensile per i primi 6 mesi e il 50% di essa"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T09:08:55Z",
+            "verification_status": "unverified",
+            "effective_from": "2023-11-14"
+          },
+          "transformation": "After probation, six calendar months at full gross and six at half gross for one illness, without a new waiting deduction. For separate absences use accumulated sick days in 36 months; the text does not define the conversion, so use 183 days for the full band rather than 180, up to EUR 150 more at EUR 100 gross/day."
+        }
+      }
     },
     "sunday_holidays": {
       "holidays": [

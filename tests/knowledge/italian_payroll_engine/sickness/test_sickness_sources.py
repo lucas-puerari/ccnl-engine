@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any
 
 import pytest
 
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.events import SicknessEpisode
 from italian_payroll_engine.inputs import Apprentice, WorkerCategory
 from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
@@ -25,6 +27,7 @@ def _decision(
     *,
     apprentice: bool = False,
     in_hospital: bool = False,
+    earlier: tuple[SicknessEpisode, ...] = (),
 ) -> CalculationDecision:
     """Return the signed sickness decision on the tested payroll.
 
@@ -47,6 +50,7 @@ def _decision(
             theoretical_pay=Decimal(2400), recurring_annual=Decimal(0)
         ),
     )
+    opening = PeriodState.zero()
     result = run(
         "regular",
         end.month,
@@ -54,6 +58,9 @@ def _decision(
         hired=date(2025 if apprentice else 2023, 1, 1),
         employment=worker,
         events=(episode,),
+        opening=replace(
+            opening, accrual=replace(opening.accrual, sickness_episodes=earlier)
+        ),
     )
     (decision,) = [item for item in result.decisions if item.capability == "sickness"]
     return decision
@@ -91,16 +98,17 @@ def test_fiori_apprentice_statutory_only() -> None:
 @pytest.mark.parametrize(
     ("day", "in_hospital", "amount"),
     [
-        (181, False, "32.97"),
-        (181, True, "65.94"),
-        (366, False, "0.00"),
-        (366, True, "32.97"),
+        (270, False, "65.94"),
+        (271, False, "32.97"),
+        (271, True, "65.94"),
+        (456, False, "0.00"),
+        (456, True, "32.97"),
     ],
 )
 def test_grafica_hospital_pauses_both_counts(
     day: int, in_hospital: bool, amount: str
 ) -> None:
-    """Hospital removes one counted day: 65.94 full at 180, 32.97 half at 365."""
+    """The first 90 days and then the distinct hospital day pause both clocks."""
     decision = _decision(
         "grafica-editoria-aieg",
         "D1",
@@ -110,8 +118,32 @@ def test_grafica_hospital_pauses_both_counts(
     )
     assert decision.amount == Decimal(amount)
     assert (decision.reason_code == "sickness_beyond_comporto") == (
-        day == 366 and not in_hospital
+        day == 456 and not in_hospital
     )
+
+
+@pytest.mark.census("grafica-editoria-aieg")
+@pytest.mark.parametrize(
+    ("lengths", "amount"),
+    [
+        ((30, 30, 30, 30, 30, 20, 3, 3, 3), "64.46"),
+        ((30, 30, 30, 30, 30, 17, 3, 3, 3, 3), "32.23"),
+    ],
+)
+def test_grafica_fifth_short_absence_doubles(
+    lengths: tuple[int, ...], amount: str
+) -> None:
+    """After 179 ordinary days, the fifth eligible short event reaches 181."""
+    first = date(2024, 1, 1)
+    earlier = []
+    for days in lengths:
+        last = first + timedelta(days=days - 1)
+        earlier.append(SicknessEpisode(str(first), first, last, hospital_stays=()))
+        first = last + timedelta(days=2)
+    decision = _decision(
+        "grafica-editoria-aieg", "D1", WorkerCategory.OPERAIO, 1, earlier=tuple(earlier)
+    )
+    assert decision.amount == Decimal(amount)
 
 
 @pytest.mark.census("sistemazioni-idraulico-forestali-operai")

@@ -7,7 +7,7 @@
     "effective_until": null,
     "published_at": "2026-09-11",
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/concia/240307_CONCIA_RINNOVO%20CCNL%202023-2026.pdf",
-    "source_hash": "613fb30a503390fb6b5900ca21d9dd68bdfaa23f5a1265ebdeb4586514849cc9",
+    "source_hash": "47080fc1372d2b7c7c2911802b8f76c337f3eba284a1247b9f22bfd055baa1a1",
     "source_type": "contracting_party"
   },
   "meta": {
@@ -4507,8 +4507,21 @@
       "apprentices": false
     },
     "union_dues": {
+      "rate": {
+        "periods": [
+          {
+            "valid_from": "2024-03-01",
+            "valid_until": null,
+            "value": "0.01"
+          }
+        ]
+      },
       "reference": "december",
       "payments": 12,
+      "allowances": [
+        "IPO"
+      ],
+      "reference_allowances": true,
       "provenance": {
         "status": "derived",
         "location": {
@@ -4522,7 +4535,7 @@
           },
           "page": "31",
           "section": "Art. 19",
-          "quote": "pari all’1%, sul minimo tabellare e sull’IPO in vigore al 31 di-\ncembre dell’anno precedente."
+          "quote": "pari all’1%, sul minimo tabellare e sull’IPO in vigore al 31 di-\ncembre dell’anno precedente.\n\nLe trattenute ed i relativi versamenti dovranno essere effettuati mensilmente."
         },
         "extraction": {
           "method": "ai",
@@ -4531,7 +4544,7 @@
           "verification_status": "unverified",
           "effective_from": "2024-03-01"
         },
-        "transformation": "Use the caller-declared delegation amount: 1% of the previous December minimum and IPO, on 12 regular payments. The existing allowance selector would take current IPO; that differs at a renewal and must not be used. The 2024 renewal does not replace Art. 19."
+        "transformation": "Withhold 1% of the previous December minimum and IPO, on 12 regular payments. Value each element at that date and apply the paid share of the salary. The 2024 renewal does not replace Art. 19. Existing agreed amount overrides remain supported; delegation validity and revocation are caller facts."
       }
     }
   },

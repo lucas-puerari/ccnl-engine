@@ -152,3 +152,4 @@ class SicknessTerms:
     thermal_cure: ThermalCure | None = None
     notice_sickness: NoticeSickness | None = None
     notice_due: bool = False
+    roles: frozenset[str] = frozenset()

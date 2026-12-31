@@ -95,6 +95,30 @@ def _run(
     )
 
 
+def test_denial_and_reduced_indemnity() -> None:
+    """Art. 145 p. 96: denial leaves three waiting quotas, EUR 199.88.
+
+    For hospital day 4 the normal INPS amount is EUR 33.31, reduced to
+    EUR 13.33 without dependants; discharge day is paid in full by INPS.
+    Employer top-up for both: 2 x (EUR 66.6254 x .75 - 33.3127/.9024333).
+    """
+    episode = _sick(date(2026, 3, 2), 4, exempt=True)
+    denied = _run(replace(episode, inps_recognized=False))
+    stay = _run(
+        replace(
+            _sick(date(2026, 3, 2), 5, exempt=True),
+            hospital_stays=((date(2026, 3, 5), date(2026, 3, 6)),),
+            has_dependants=False,
+        )
+    )
+    assert _waiting(denied) == Decimal("199.88")
+    (decision,) = [d for d in denied.decisions if d.capability == "sickness"]
+    assert decision.inputs["employer_integration"] == _ZERO
+    (decision,) = [d for d in stay.decisions if d.capability == "sickness"]
+    assert decision.inputs["inps_indemnity"] == Decimal("46.64")
+    assert decision.inputs["employer_integration"] == Decimal("26.11")
+
+
 def _waiting(result: PeriodResult) -> Decimal:
     return sum(
         (i.amount for i in result.pay_items if i.item_id.endswith("_crnz")), _ZERO

@@ -1204,9 +1204,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_one_ten_and_eleven[12-403.61-195.59]",
-        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_180_and_181"
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_180_and_181",
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_only_the_remaining_day_of_annual_protection[relapse]"
       ],
-      "remediation": "Recheck the bands and separate INPS share on amendment."
+      "remediation": "Recheck the full gross band and annual cap with a certified continuation whose first spell already reached day 11."
     },
     {
       "id": "sickness_days_1_10",
@@ -1222,9 +1223,10 @@
       "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_one_ten_and_eleven[2-39.06-0.00]",
-        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_one_ten_and_eleven[11-351.53-171.14]"
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_one_ten_and_eleven[11-351.53-171.14]",
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_only_the_remaining_day_of_annual_protection[new]"
       ],
-      "remediation": "Recheck the bands and separate INPS share on amendment."
+      "remediation": "Verify that a separate illness re-enters the 75% band from the first day but still uses the shared calendar-year protection balance."
     },
     {
       "id": "sickness_unpaid_extension",

@@ -8,7 +8,6 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, PieceworkEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import EmploymentPeriod, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -82,7 +81,7 @@ def test_clerical_injury() -> None:
 
 
 def test_hourly_absence() -> None:
-    """Art. 29 b, CNEL 192160 p. 96: EUR 2,304.62 / 173 x 4 = 53.29."""
+    """Art. 29 b, CNEL 192160 p. 96: EUR 2,304.62 / 173 x 4 = 53.29, x 8 = 106.57."""
     result = commercio_run(
         AbsenceEvent(_FIRST, Decimal(4)),
         ccnl_id=_AGREEMENT,
@@ -92,15 +91,16 @@ def test_hourly_absence() -> None:
         employment_period=_EMPLOYMENT,
     )
     assert result.unpaid_absence_deduction == Decimal("53.29")
-    with pytest.raises(MissingRuleError, match="status derived"):
-        commercio_run(
-            AbsenceEvent(_FIRST, Decimal(8), end_date=_FIRST, working_days=1),
-            ccnl_id=_AGREEMENT,
-            level_code="D3",
-            month=7,
-            category=WorkerCategory.OPERAIO,
-            employment_period=_EMPLOYMENT,
-        )
+    day = commercio_run(
+        AbsenceEvent(_FIRST, Decimal(8), end_date=_FIRST, working_days=1),
+        ccnl_id=_AGREEMENT,
+        level_code="D3",
+        month=7,
+        category=WorkerCategory.OPERAIO,
+        employment_period=_EMPLOYMENT,
+        roles=frozenset(),
+    )
+    assert day.unpaid_absence_deduction == Decimal("106.57")
 
 
 def test_settling() -> None:

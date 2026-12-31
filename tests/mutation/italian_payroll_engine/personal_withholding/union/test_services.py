@@ -14,6 +14,7 @@ from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.pay_item.models import (
     BaseSalaryEarning,
     FixedAllowanceEarning,
+    SeniorityEarning,
 )
 from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
 from italian_payroll_engine.personal_withholding.union.models import (
@@ -68,7 +69,10 @@ def _ctx(
     amount: Decimal | None = None,
     kind: RunKind = RunKind.REGULAR,
     table: TimeSeries = _TABLE,
+    fixed_allowances: tuple[SimpleNamespace, ...] = (),
     work_rules: bool = True,
+    sector: str | None = None,
+    roles: frozenset[str] | None = None,
 ) -> RunContext:
     rules = SimpleNamespace(union_dues=dues) if work_rules else None
     return cast(
@@ -79,11 +83,15 @@ def _ctx(
                     work_rules=rules, meta=SimpleNamespace(ccnl_id="test")
                 ),
                 tctx=SimpleNamespace(competence=_JULY),
-                level=SimpleNamespace(base_salary=table),
+                level=SimpleNamespace(
+                    base_salary=table, fixed_allowances=fixed_allowances, code="test"
+                ),
             ),
             request=SimpleNamespace(
                 union_dues_from=start,
                 union_dues_amount=amount,
+                employer=SimpleNamespace(subsector=sector),
+                held_roles=roles,
                 payment_date=date(2026, 7, 27),
             ),
             run_kind=kind,
@@ -165,6 +173,23 @@ def test_the_june_reference_starts_in_july(day: date, read_on: date) -> None:
 def test_the_december_reference_is_the_end_of_the_year_before(day: date) -> None:
     """The table of 31 December 2025 counts for the whole of 2026."""
     assert UnionDuesReference.DECEMBER.on(day) == date(2025, 12, 31)
+
+
+@pytest.mark.parametrize("paid", ["1600.00", "800.00"])
+def test_reference_date_applies_to_the_allowances_too(paid: str) -> None:
+    """The paid share applies to the prior tabular salary and named allowance."""
+    dues = _dues(UnionDuesReference.JANUARY, allowances=("CONTINGENZA",)).model_copy(
+        update={"reference_allowances": True}
+    )
+    monthly = _series(("2026-01-01", "100.00"), ("2026-06-01", "500.00"))
+    allowances = (
+        SimpleNamespace(code="CONTINGENZA", monthly=monthly),
+        SimpleNamespace(code="OTHER", monthly=monthly),
+    )
+    ctx = _ctx(dues, fixed_allowances=allowances)
+    assert union_dues_due(ctx, (_base(paid), _CONTINGENZA)) == Decimal(paid) / 100
+    missing = _ctx(dues, table=_series(("2027-01-01", "1500.00")))
+    assert union_dues_due(missing, (_base(paid), _CONTINGENZA)) == 0
 
 
 def test_the_june_reference_values_the_base_on_1_june() -> None:
@@ -320,3 +345,67 @@ def test_an_unstated_amount_blocks_the_net() -> None:
         "a union delegation is in force and the CCNL leaves the amount to the "
         "delegation: nothing is withheld; state Employment.union_dues_amount"
     )
+
+
+@pytest.mark.parametrize(
+    ("stated", "expected"), [(None, "8.20"), ("3", "8.20"), ("11", "11.00")]
+)
+def test_a_floor_includes_seniority_and_uses_the_dated_level_base(
+    stated: str | None, expected: str
+) -> None:
+    """Half of 1500 plus 70 in seniority is 820, so the floor is 8.20."""
+    dues = _dues(UnionDuesReference.JANUARY).model_copy(
+        update={"floor": True, "seniority": True, "level_bases": {"test": _TABLE}}
+    )
+    step = SeniorityEarning(
+        item_id="s",
+        competence_period=_CP,
+        payment_date=_JULY,
+        quantity=Decimal(1),
+        amount=Decimal(70),
+    )
+    ctx = _ctx(dues, amount=None if stated is None else Decimal(stated))
+    assert union_dues_due(ctx, (_base("800"), step)) == Decimal(expected)
+
+
+def test_a_month_without_pay_never_bears_dues() -> None:
+    """The no-pay rule also defeats a previously stated amount."""
+    dues = _dues().model_copy(update={"requires_pay": True})
+    ctx = _ctx(dues, amount=Decimal(8))
+    assert union_dues_due(ctx, (_base("1600"),)) == 0
+    assert union_dues_due(ctx, (_base("1600"),), paid_gross=Decimal(10)) == 8
+
+
+@pytest.mark.parametrize(("gross", "due"), [("540", "5.40"), ("-20", "0")])
+def test_actual_earnings_base(gross: str, due: str) -> None:
+    """Use cash earnings after absence deductions, not the table salary."""
+    dues = _dues().model_copy(update={"paid_gross": True})
+    assert union_dues_due(
+        _ctx(dues), (_base("1600"),), paid_gross=Decimal(gross)
+    ) == Decimal(due)
+
+
+@pytest.mark.parametrize(
+    ("sector", "roles", "due"),
+    [
+        ("special", None, "8.00"),
+        (None, None, "21.00"),
+        ("other", frozenset({"sales"}), "16.00"),
+    ],
+)
+def test_only_declared_subsector_changes_base_and_roles_remove_allowance(
+    sector: str | None, roles: frozenset[str] | None, due: str
+) -> None:
+    """Select 0.8% of 1000, or 1% of 1600 with contingency unless excluded."""
+    dues = _dues(allowances=("CONTINGENZA",)).model_copy(
+        update={
+            "inps_rates": {"special": _series(("2020-01-01", "0.008"))},
+            "role_excluded_allowance": "CONTINGENZA",
+            "excluded_roles": frozenset({"sales"}),
+        }
+    )
+    assert union_dues_due(
+        _ctx(dues, sector=sector, roles=roles),
+        (_base("1600"), _CONTINGENZA),
+        inps_base=Decimal(1000),
+    ) == Decimal(due)

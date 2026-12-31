@@ -38,7 +38,6 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine import Employment
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
@@ -130,20 +129,20 @@ def test_the_cooperative_sociali_price_each_hour_lost() -> None:
         (_FEDERMECCANICA, "C3", "12.48", "99.80"),
     ],
 )
-def test_the_metalmeccanici_have_the_hour_and_no_day(
+def test_the_metalmeccanici_deduct_the_hours_of_the_day(
     ccnl_id: str, level: str, one: str, eight: str
 ) -> None:
     """2,206.20 / 173 = 12.75 and 2,158.26 / 173 = 12.48; x 8 = 102.02 and 99.80.
 
-    The hour is the CCNL's own, so no notice; the day needs the caller's rate.
+    The hour is the CCNL's own, so no notice; a day deducts its eight hours.
     """
     result = _run(ccnl_id, level, _off(1))
 
     assert result.unpaid_absence_deduction == Decimal(one)
     assert not [i for i in result.issues if i.capability == "absence" and not i.fact]
     assert _run(ccnl_id, level, _off(8)).unpaid_absence_deduction == Decimal(eight)
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        _run(ccnl_id, level, _off(8, days=1))
+    day = _run(ccnl_id, level, _off(8, days=1))
+    assert day.unpaid_absence_deduction == Decimal(eight)
 
 
 def test_two_absences_on_one_date_cost_its_day() -> None:

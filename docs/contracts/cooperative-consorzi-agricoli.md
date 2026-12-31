@@ -8,8 +8,8 @@
 | **Codice CNEL** | A016 |
 | **Ultimo rinnovo** | 19 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 21 su 141 |
-| **Ultimo controllo** | 23 dicembre 2026 |
+| **Clausole con risposta** | 26 su 141 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
@@ -151,19 +151,18 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 7 | non ancora calcolata |
     | Permessi retribuiti (2 clausole) | Art. 8 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 21 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 21 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro (4 clausole) | Art. 50 | non ancora calcolata |
     | Infortunio sul lavoro (4 clausole) | Art. 62 | non ancora calcolata |
     | Infortunio sul lavoro | Art. 63 | calcolata |
     | Infortunio sul lavoro | Art. 63 | non ancora calcolata |
-    | Malattia | Art. 12 | non ancora calcolata |
-    | Malattia | Art. 50 | calcolata |
-    | Malattia | Art. 50 | calcolata, lettura da confermare |
-    | Malattia | Art. 62 | calcolata |
-    | Malattia (5 clausole) | Art. 62 | non ancora calcolata |
-    | Malattia (2 clausole) | Art. 63 | non ancora calcolata |
+    | Malattia | Art. 12 | calcolata |
+    | Malattia (2 clausole) | Art. 50 | calcolata |
+    | Malattia (2 clausole) | Art. 62 | calcolata |
+    | Malattia (4 clausole) | Art. 62 | non ancora calcolata |
+    | Malattia (2 clausole) | Art. 63 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

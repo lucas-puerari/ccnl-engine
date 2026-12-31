@@ -20,11 +20,14 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.sickness.cumulation.doubling.rules import (
     doubled_window_days,
 )
+from italian_payroll_engine.sickness.cumulation.events.rules import continuous_events
 from italian_payroll_engine.sickness.cumulation.pay_count.rules import (
     doubled_short_days,
     excluded_pay_days,
 )
 from italian_payroll_engine.sickness.cumulation.term.rules import disabled_limit
+from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
+from italian_payroll_engine.sickness.window.rules import months_after
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
@@ -108,6 +111,47 @@ def full_pay_days(treatment: CumulativeTreatment) -> int:
         return base
     full = rule.full_pay_of(_months(treatment, treatment.episode.started_on))
     return base if full is None else max(base, full)
+
+
+def continuous_extension(treatment: CumulativeTreatment, day: date, limit: int) -> int:
+    """Find extra paid protection for continuous illness and certification.
+
+    Returns:
+        The additional paid protection days for this episode and date.
+    """
+    rule = treatment.cumulation
+    if treatment.worker.fixed_term:
+        return 0
+    extra = 0
+    if rule.continuous_extension_days and _long_event(treatment, day, limit):
+        extra = rule.continuous_extension_days
+    if (
+        rule.certified_extension_days
+        and treatment.episode.serious_illness_kind
+        is SeriousIllnessKind.CERTIFIED_RELATED_LIFE_SAVING_THERAPY
+    ):
+        extra += rule.certified_extension_days
+    return extra
+
+
+def _long_event(treatment: CumulativeTreatment, day: date, limit: int) -> bool:
+    """Count the event, including at most one brief return to work.
+
+    Returns:
+        Whether the current event reaches the ordinary limit.
+    """
+    groups = continuous_events((*treatment.earlier, treatment.episode))
+    current = groups[-1]
+    start = current[0].started_on
+    count = (day - start).days + 1
+    if len(groups) > 1:
+        before = groups[-2]
+        resumed = before[-1].ended_on + timedelta(days=1)
+        if start <= months_after(
+            resumed, treatment.cumulation.continuous_extension_gap_months
+        ):
+            count += (resumed - before[0].started_on).days
+    return count >= limit
 
 
 def _extension(treatment: CumulativeTreatment, day: date) -> bool:

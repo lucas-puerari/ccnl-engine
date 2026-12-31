@@ -50,7 +50,7 @@ Semplificazioni documentate: 14. Funzioni mancanti: 0. Vedi le [note di questo c
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2026-06-04 |
-| **Ultimo controllo** | 2026-12-26 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-06-01 |
 
 ## Storia dei controlli
@@ -112,6 +112,7 @@ Semplificazioni documentate: 14. Funzioni mancanti: 0. Vedi le [note di questo c
 | 2026-12-25 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-25 | gpt-6-sol (ai) | confirmed |
 | 2026-12-26 | gpt-6-sol (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-13: claude-opus-5-5"
     **Ambito:** Every payable rule read in the signed texts: the CCNL of 3 July 2017, the verbali on the minimi of 11 June 2024, 19 June 2025 and 17 June 2026, the accordo of 24 July 2025 and the renewal of 4 June 2026, for the production tier.
@@ -464,6 +465,11 @@ Semplificazioni documentate: 14. Funzioni mancanti: 0. Vedi le [note di questo c
     - Every note was read: a reading of ours counts as read when the second model had the clause and said whether its words allow it.
     - Note 0, the EDR: the protocol of 1992 gives 20,000 lire a month for 13 months and art. 50 names the EDR beside the minimi; that every level has it at 10.33 euro is on no page of this contract: a conversion and a reading of ours.
     - Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes.holiday_during_injury and coverage.notes.holiday_outside_calendar are note 26; coverage.notes.flexibility_and_hours_bank is note 24; coverage.notes[LEAVE AT TERMINATION] is note 22; levels[9].fixed_allowances, by the code of the category, is levels[8].fixed_allowances.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Art. 38: for the contract institutes the hour is the month divided by 173. The text states no separate rule for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

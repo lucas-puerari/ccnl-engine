@@ -27,12 +27,8 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
 
 
-# Clauses confirmed by a second model: the bundled rule prices the day by itself.
-_READ_TWICE = frozenset({
-    "alimentari-pmi-unionalimentari",
-    "ceramica-industria-confindustria",
-    "ceramica-sanitaria-stoviglieria-confindustria",
-})
+# The one clause of this file without a second reading: the bundled rule is refused.
+_READ_ONCE = "laterizi-industria-f021"
 _DAY = date(2026, 3, 9)
 _FRIDAY = date(2026, 3, 13)
 _CHAIN = MonthlyPayChain(base=Decimal(2000), seniority=Decimal(0), allowances=())
@@ -49,6 +45,7 @@ _CASES = (
     ("ceramica-sanitaria-stoviglieria-confindustria", None, None, 40, _HOURS),
     ("orafi-argentieri-industria-federorafi", _OPERATOR, None, 40, _HOURS),
     ("vetro-meccanizzato-assovetro", _OPERATOR, None, 40, _HOURS),  # Art. 29 b
+    ("vetro-meccanizzato-assovetro", _CLERK, None, 40, _HOURS),  # Art. 28
     # Art. 48: an approved unrecovered permit deducts one 25th per day.
     ("vetro-meccanizzato-assovetro", _CLERK, "unpaid_permit", 40, ("80.00", "400.00")),
     (
@@ -60,6 +57,8 @@ _CASES = (
     ),
     # Art. 72 b: same month-hours calculation, with an explicit 174/175 factor.
     ("cemento-calce-gesso-industria", _OPERATOR, None, 40, ("90.39", "451.95")),
+    ("orafi-argentieri-industria-federorafi", _CLERK, None, 40, _HOURS),
+    ("occhiali-occhialeria-industria", _CLERK, None, 40, _HOURS),  # Art. 44
     ("occhiali-occhialeria-industria", _OPERATOR, None, 40, _MONTH),  # Art. 75 b
     ("laterizi-industria-f021", _OPERATOR, None, 40, _MONTH),  # Art. 78 b
     # Art. 35(5): 2,000 / 167 x 38 / 5 per day.
@@ -80,7 +79,7 @@ def _simulate_review(ccnl: CCNL, rules: AbsenceRules) -> CCNL:
     assert work is not None
     assert rules.unpaid_day
     for clause in rules.unpaid_day:
-        read_twice = ccnl.meta.ccnl_id in _READ_TWICE
+        read_twice = ccnl.meta.ccnl_id != _READ_ONCE
         expected = ProvenanceStatus.VERIFIED if read_twice else ProvenanceStatus.DERIVED
         assert clause.provenance.status is expected
         extraction = clause.provenance.extraction
@@ -145,13 +144,13 @@ def test_day_and_week(
         contract_month_hours=Decimal(176),
         listed_annual_pay=Decimal(26000),
     )
-    if slug not in _READ_TWICE:
+    if slug == _READ_ONCE:
         with pytest.raises(MissingRuleError, match="absence rule is not verified"):
             resolve_absence(event, terms)
     used = _simulate_review(ccnl, rules)
     quota = resolve_absence(event, replace(terms, ccnl=used))
     assert quota.amount == Decimal(expected[days == 5])
-    if slug in _READ_TWICE:
+    if slug != _READ_ONCE:
         assert resolve_absence(event, terms).amount == quota.amount
     assert used.work_rules is not None
     assert used.work_rules.absence_rules is not None
@@ -255,18 +254,12 @@ def test_laterizi_posts_only_the_unpaid_quota(days: int, expected: str) -> None:
     assert result.unpaid_absence_deduction == Decimal(expected)
 
 
-@pytest.mark.parametrize(
-    "slug",
-    [
-        "cemento-calce-gesso-industria",
-        "occhiali-occhialeria-industria",
-        "orafi-argentieri-industria-federorafi",
-        "vetro-meccanizzato-assovetro",
-    ],
-)
-def test_generic_non_operator_day_stays_blocked(slug: str) -> None:
-    """An operator clause (or a permit) does not price a clerk's generic day."""
-    ccnl = with_sickness_variant(load_ccnl(slug), _CLERK, Permanent())
+@pytest.mark.census("cemento-calce-gesso-industria")
+def test_generic_non_operator_day_stays_blocked() -> None:
+    """The clause of the operai of Cemento does not price a clerk's day."""
+    ccnl = with_sickness_variant(
+        load_ccnl("cemento-calce-gesso-industria"), _CLERK, Permanent()
+    )
     with pytest.raises(MissingRuleError, match="absence rule is not verified"):
         resolve_absence(
             AbsenceEvent(_DAY, Decimal(8), working_days=1),

@@ -1600,8 +1600,8 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_grafica_hospital_pauses_both_counts[181-True-65.94]",
-        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_grafica_hospital_pauses_both_counts[366-True-32.97]"
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_grafica_hospital_pauses_both_counts[271-True-65.94]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sickness_sources.py::test_grafica_hospital_pauses_both_counts[456-True-32.97]"
       ],
       "remediation": "Hospital pause tested for operai; independent text review, clerical payroll and fixed-term variants remain open."
     },

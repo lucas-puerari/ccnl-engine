@@ -732,6 +732,15 @@
     },
     {
       "id": "sickness",
+      "variant": "denied_indemnity",
+      "clause": "Art. 145",
+      "text": 1,
+      "page": 96,
+      "quote": "il datore di lavoro non è tenuto ad integrare la parte di indennità non corrisposta dall’Istituto.",
+      "requirement_ids": ["sickness_denied_indemnity"]
+    },
+    {
+      "id": "sickness",
       "variant": "holiday",
       "clause": "Art. 149",
       "text": 1,

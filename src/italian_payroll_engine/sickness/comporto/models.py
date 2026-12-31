@@ -1,5 +1,7 @@
 """Comporto rules of a CCNL: the sick days the job is kept for."""
 
+from __future__ import annotations
+
 import itertools
 from collections.abc import Sequence
 from datetime import date, timedelta
@@ -8,6 +10,7 @@ from typing import Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.integration.contract.models import (
     ContractShareComporto,
 )
@@ -46,6 +49,9 @@ class HospitalComportoRule(BaseModel):
             of the window (Chimica art. 31 B, renewal of 2025: "Nel caso di
             unico evento morboso continuativo [...] fino a un massimo di 40
             giorni complessivi").
+        once_from_onset: Use the first eligible event in the rolling window,
+            with ``max_days`` measured from onset rather than pooled.
+        therapy_from_onset_days: Longer onset span for stated therapy dates.
         pay_as_other_days: Whether the clause pays a day of a stay as any
             other day of the count, so that a stay changes the pay past the
             comporto alone (Unionchimica art. 45 B: the whole pay, 2/3 and a
@@ -59,7 +65,10 @@ class HospitalComportoRule(BaseModel):
     more_than_days: int = Field(ge=0)
     max_days: int = Field(ge=1)
     per_event: bool = False
+    once_from_onset: bool = False
+    therapy_from_onset_days: int | None = Field(default=None, ge=1)
     pay_as_other_days: bool = False
+    provenance: RuleProvenance | None = None
 
 
 class ComportoExclusions(BaseModel):

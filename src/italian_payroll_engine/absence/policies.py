@@ -59,7 +59,11 @@ from italian_payroll_engine.absence.unit.rules import DAILY_DIVISORS, absent_uni
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.provenance.source.rule.models import ProvenanceStatus
 from italian_payroll_engine.types import present
-from italian_payroll_engine.working_time.hourly.components.rules import in_kind
+from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
+from italian_payroll_engine.working_time.hourly.components.rules import (
+    SENIORITY,
+    in_kind,
+)
 from italian_payroll_engine.working_time.hourly.validators import (
     Unstated,
     reject_underived,
@@ -71,10 +75,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.absence.inputs import AbsenceEvent
     from italian_payroll_engine.absence.models import AbsenceRules, UnpaidDay
-    from italian_payroll_engine.working_time.hourly.policies import (
-        HourlyBase,
-        HourlyTerms,
-    )
+    from italian_payroll_engine.working_time.hourly.policies import HourlyTerms
 
 __all__ = [
     "FEATURE",
@@ -84,6 +85,7 @@ __all__ = [
     "applied_rules",
     "day_base",
     "day_limit",
+    "declared_day_rules",
     "pay_divided",
     "resolve_absence",
     "stated_rules",
@@ -118,6 +120,7 @@ class AbsenceQuota:
         held_to: Daily quotas an absence of hours is held to, when its hours
             would deduct more.
         day_clause: Independent whole-day rule and the pay it divides, when used.
+        declared_reading: Whether the whole-day quota is a declared reading.
     """
 
     amount: Decimal
@@ -128,6 +131,7 @@ class AbsenceQuota:
     base: HourlyBase
     held_to: Decimal | None = None
     day_clause: tuple[UnpaidDay, Decimal] | None = None
+    declared_reading: bool = False
 
 
 def stated_rules(terms: HourlyTerms) -> AbsenceRules | None:
@@ -161,11 +165,32 @@ def verified_rules(terms: HourlyTerms, day: date) -> AbsenceRules | str:
     return rules
 
 
+def declared_day_rules(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceRules | None:
+    """Select the opted-in derived rule for a whole day.
+
+    Returns:
+        The rule, or ``None`` for an hours-only event or a rule that is not
+        a declared thirtieth, including when a verified clause supersedes it.
+    """
+    rules = stated_rules(terms)
+    if event.working_days is None or rules is None or not rules.declared_reading:
+        return None
+    if (
+        rules.daily_divisor_method is not DailyDivisorMethod.BY_30
+        or rules.provenance is None
+        or rules.provenance.status is not ProvenanceStatus.DERIVED
+        or unpaid_day(event, rules, terms.roles) is not None
+    ):
+        return None
+    return rules
+
+
 def applied_rules(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceRules | str:
     """Return the absence rule ``event`` is deducted by, or why there is none.
 
     Returns:
-        The verified rule.  For an absence of hours under a rule that is not,
+        The verified rule or the declared reading for a whole day.
+        For an absence of hours under a rule that is not verified,
         the same rule by the hour: its hours need the hourly quota alone, and
         its day stays out.  The reason when the rule cannot be applied.
     """
@@ -178,6 +203,9 @@ def applied_rules(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceRules | str
                 "daily_hours": event.hours / present(event.working_days),
             }
         )
+    declared = declared_day_rules(event, terms)
+    if declared is not None:
+        return declared
     verified = verified_rules(terms, event.event_date)
     if rules is None or event.working_days is not None or not isinstance(verified, str):
         return verified
@@ -219,6 +247,39 @@ def pay_divided(
     return base.without(in_kind(terms.chain))
 
 
+def _declared_base(
+    event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
+) -> HourlyBase:
+    """Use monthly cash pay, without needing a contractual hourly base.
+
+    Returns:
+        The monthly pay and the effective hourly equivalent for this event.
+    """
+    chain = present(terms.chain)
+    excluded = rules.base_excluded or ()
+    parts = [("base_salary", chain.base)]
+    if SENIORITY not in excluded:
+        parts.append((SENIORITY, chain.seniority))
+    parts.extend(
+        (a.code, value)
+        for a, value in chain.allowances
+        if a.absence_relevant and not a.in_kind and a.code not in excluded
+    )
+    monthly = sum((value for _, value in parts), Decimal(0))
+    hours = (
+        DAILY_DIVISORS[DailyDivisorMethod.BY_30]
+        * event.hours
+        / present(event.working_days)
+    )
+    return HourlyBase(
+        monthly / hours,
+        monthly,
+        hours,
+        HourlyBaseMethod.GROSS_INCL_ALLOWANCES,
+        tuple(parts),
+    )
+
+
 def day_base(
     event: AbsenceEvent, terms: HourlyTerms, rules: AbsenceRules
 ) -> HourlyBase:
@@ -231,6 +292,8 @@ def day_base(
     """
     if terms.part_time or terms.hours_changes:
         terms = replace(terms, chain=terms.month_chain)
+    if declared_day_rules(event, terms) is rules:
+        return _declared_base(event, terms, rules)
     return pay_divided(event, terms, rules)
 
 
@@ -262,7 +325,15 @@ def resolve_absence(event: AbsenceEvent, terms: HourlyTerms) -> AbsenceQuota:
     amount = money(count * base.monthly / days)
     # The event deducts hours x rate: this rate deducts the days' amount.
     rate = count * base.monthly / (days * event.hours)
-    return AbsenceQuota(amount, rate, rules.daily_divisor_method, days, count, base)
+    return AbsenceQuota(
+        amount,
+        rate,
+        rules.daily_divisor_method,
+        days,
+        count,
+        base,
+        declared_reading=declared_day_rules(event, terms) is rules,
+    )
 
 
 def _unpaid_day_quota(

@@ -4875,7 +4875,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
-    "source_hash": "a7cc8c5186fb421fe072e3b70fbc512ed8b19e196b69f372c75c9137eb6c5ed3",
+    "source_hash": "4ca086b3d7801aed7f556cefc686768193ee548f920254d6f576d41a29c5f6bb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6374,6 +6374,38 @@
               "review_id": "2026-12-07-ai-metalmeccanico-confapi-completeness"
             },
             "note": "The caller gives the reason to the days within the CCNL limit: three days a year for each child of at most 4 years, that is until the day before the fifth birthday, each child apart (maintainer decision of 2026-12-07, general criterion 1: the reading that covers more days)."
+          }
+        }
+      ],
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-unionmeccanica-confapi-2017",
+                "title": "CCNL 3 luglio 2017 piccola e media industria metalmeccanica, orafa e installazione impianti (Unionmeccanica-Confapi, Fim-Cisl, Fiom-Cgil, Uilm-Uil), testo a stampa",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+                "published_on": "2017-07-03",
+                "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+              },
+              "section": "Art. 38",
+              "page": "112",
+              "quote": "La retribuzione oraria dei lavoratori, ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari conglobati della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito nonché gli altri compensi già eventualmente fissati a mese"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "General hourly consolidated minimum, seniority, merit and other monthly compensation."
           }
         }
       ]
@@ -11638,6 +11670,27 @@
           "Note 0, the EDR: the protocol of 1992 gives 20,000 lire a month for 13 months and art. 50 names the EDR beside the minimi; that every level has it at 10.33 euro is on no page of this contract: a conversion and a reading of ours.",
           "Names of notes and values that earlier entries use and the file no longer has, with what they stand for today, all listed here: coverage.notes.holiday_during_injury and coverage.notes.holiday_outside_calendar are note 26; coverage.notes.flexibility_and_hours_bank is note 24; coverage.notes[LEAVE AT TERMINATION] is note 22; levels[9].fixed_allowances, by the code of the category, is levels[8].fixed_allowances."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-Unionmeccanica.pdf",
+            "sha256": "c3e694dc561879c0b5ef510d0e931a16e3562f073a88e8a06a210fbf00451fad"
+          }
+        ],
+        "findings": [
+          "Art. 38: for the contract institutes the hour is the month divided by 173. The text states no separate rule for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ],
     "owner": "maintainer",

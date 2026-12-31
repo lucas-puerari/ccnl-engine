@@ -1048,11 +1048,11 @@
       "discriminant": "hospital_extension",
       "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sickness_rules.cumulation.hospital_comporto",
       "calculation": "sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_hospital_extension"
       ],
-      "remediation": "Verify the hospital declaration and reserve the half-pay extension for certified days; do not extend it for therapy-only exclusions."
+      "remediation": "Recheck the half-pay extension on Art. 37 p. 55: only hospital days extend this tier, up to 60 days."
     },
     {
       "id": "sickness_seniority_three_bands_and_net",
@@ -1065,11 +1065,16 @@
       "discriminant": "seniority_three_bands_and_net",
       "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sickness_rules",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_sickness_reduced"
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_sickness_reduced",
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_calendar_month_band_cutoffs[junior-half]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_calendar_month_band_cutoffs[middle-intermediate]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_calendar_month_band_cutoffs[middle-half]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_calendar_month_band_cutoffs[senior-full]",
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_calendar_month_band_cutoffs[senior-half]"
       ],
-      "remediation": "Add exact calendar cutoff at the end of the intermediate three months and restart after two months of actual service, not a calendar gap. Verify integration on CIG and during notice independently."
+      "remediation": "Check the signed net tiers and single-illness calendar cutoffs; the separate two-month return, CIG and notice clauses still need their own treatment."
     },
     {
       "id": "sickness_serious_illness_comporto",
@@ -1082,11 +1087,11 @@
       "discriminant": "serious_illness_comporto",
       "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.sickness_rules.cumulation",
       "calculation": "",
-      "state": "unverified",
+      "state": "implemented",
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/absence/test_ceramica_text.py::test_therapy_keeps_job_without_extending_pay"
       ],
-      "remediation": "Confirm declared therapy is tied to one of the four qualifying diagnoses; add a separate requested unpaid extension if the 7 plus 4 month option applies."
+      "remediation": "Confirm callers declare only certified life-saving therapy for the four listed diagnoses; requested 7 plus 4 month unpaid leave is separate."
     },
     {
       "id": "sunday_holiday_local_patron_saint",
@@ -1371,11 +1376,14 @@
         "section": "pp. 44"
       },
       "discriminant": "one_percent_minimum_ipo",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-industria-confindustria.json#work_rules.union_dues",
       "calculation": "src/italian_payroll_engine: union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Read named table allowances at the same prior December date as the table minimum. Current allowance handling reads July IPO of EUR 62.86 instead of December EUR 60.13, which overwithholds EUR 0.03 for D2. Until then use the exact delegated amount."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_ceramica_union_dues_text.py::test_dues_use_prior_december_on_regular_pay[regular-19.35]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_ceramica_union_dues_text.py::test_dues_use_prior_december_on_regular_pay[thirteenth-0]"
+      ],
+      "remediation": "Independent review of the prior December minimum and IPO base is pending."
     },
     {
       "id": "worker_category_apprentice_duration_levels",

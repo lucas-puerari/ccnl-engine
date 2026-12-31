@@ -11,7 +11,6 @@ import pytest
 
 from italian_payroll_engine import Employment
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import Permanent
 from tests.knowledge.italian_payroll_engine.support import EMPLOYER, regular_period
@@ -81,10 +80,10 @@ def test_sugar_gross_injury(category: WorkerCategory) -> None:
     assert injury.inputs["integration"] == Decimal("27.33")
 
 
-def test_hourly_absence_and_day_gate() -> None:
+def test_hourly_absence_and_day() -> None:
     """Actual missing hours: EUR 2378.26 / 173 x 8 = 109.98, not EUR 91.47."""
     category = WorkerCategory.OPERAIO
     hourly = _run(AbsenceEvent(_DAY, Decimal(8)), category=category)
     assert hourly.unpaid_absence_deduction == Decimal("109.98")
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        _run(AbsenceEvent(_DAY, Decimal(8), working_days=1), category=category)
+    day = _run(AbsenceEvent(_DAY, Decimal(8), working_days=1), category=category)
+    assert day.unpaid_absence_deduction == Decimal("109.98")

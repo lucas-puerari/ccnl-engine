@@ -845,6 +845,24 @@
       "remediation": "2008 art. 56(1) p. 44: \"regoleranno tale istituto in contrattazione integrativa\"; amount is left to a company agreement."
     },
     {
+      "id": "ordinary_unpaid_day_declared_quota",
+      "institute": "absence",
+      "variant": "whole_unpaid_day",
+      "source": {
+        "document_id": "ccnl-funzioni-centrali-2022-2024",
+        "section": "Comparto Funzioni Centrali, Art. 29(4) (per analogia)"
+      },
+      "discriminant": "AbsenceEvent.working_days without a caller rate",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/universita-aran.json#work_rules.absence_rules",
+      "calculation": "absence",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[friday-universita-aran]",
+        "tests/knowledge/italian_payroll_engine/absence/test_declared_day_text.py::test_stated_days_deduct_thirtieths[through_monday-universita-aran]"
+      ],
+      "remediation": "No ordinary unpaid-day quota is stated. The engine deducts 1/30 of monthly cash pay per stated day with a non-blocking notice. A caller rate wins. Independently review the analogy and confirm the scope of the reading."
+    },
+    {
       "id": "organizational_position_funzionari",
       "institute": "organizational_position",
       "variant": "funzionari",
@@ -2403,7 +2421,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_universita_ateneo_leave_text.py::test_approved_unpaid_leave_deducts_ordinary_pay[other_employment]"
       ],
-      "remediation": "2024 art. 103(2) p. 120 \"aspettativa senza assegni\": approved other-employment leave deducts unpaid days at the caller-stated daily quota."
+      "remediation": "2024 art. 103(2) p. 120 \"aspettativa senza assegni\": approved other-employment leave deducts unpaid days at the caller-stated daily quota when supplied, otherwise at the declared 1/30 with a non-blocking notice."
     },
     {
       "id": "unpaid_leave_spouse_abroad",
@@ -2420,7 +2438,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/compensation/test_universita_ateneo_leave_text.py::test_approved_unpaid_leave_deducts_ordinary_pay[spouse_abroad]"
       ],
-      "remediation": "2008 art. 33(1) p. 27 \"aspettativa senza assegni\": approved spouse-abroad leave deducts unpaid days at the caller-stated daily quota."
+      "remediation": "2008 art. 33(1) p. 27 \"aspettativa senza assegni\": approved spouse-abroad leave deducts unpaid days at the caller-stated daily quota when supplied, otherwise at the declared 1/30 with a non-blocking notice."
     },
     {
       "id": "welfare_university",

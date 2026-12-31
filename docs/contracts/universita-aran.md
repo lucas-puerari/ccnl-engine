@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 146 su 148 |
+| **Clausole con risposta** | 146 su 149 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -107,12 +107,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Art. 27 c. 3 | calcolata |
     | Straordinario | Tabella B4, PDF p. 24 | calcolata |
 
-??? note "Ferie, permessi e congedi: 29 clausole, 20 calcolate"
+??? note "Ferie, permessi e congedi: 30 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
     | Aspettativa non retribuita | Art. 33 | calcolata |
     | Aspettativa non retribuita | Art. 94 c. 10 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Assenze dal lavoro | Comparto Funzioni Centrali, Art. 29(4) (per analogia) | calcolata, lettura da confermare |
     | Congedo per disintossicazione | Art. 40 c. 1 b | non cambia la busta paga |
     | Ferie | Art. 109 c. 9 | calcolata |
     | Ferie | Art. 21 c. 10 | calcolata |

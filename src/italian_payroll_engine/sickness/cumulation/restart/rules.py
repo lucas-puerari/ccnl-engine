@@ -98,12 +98,23 @@ def _nth_day(treatment: CumulativeTreatment, day: date) -> date | None:
     nth = treatment.cumulation.hospital_restart_day
     if nth is None:
         return None
-    starts = [
-        first + timedelta(days=nth - 1)
-        for first, last in treatment.episode.hospital_stays or ()
-        if first + timedelta(days=nth - 1) <= min(last, day)
-    ]
-    return max(starts, default=None)
+    return max(
+        (d for d in hospital_restart_dates(treatment.episode, nth) if d <= day),
+        default=None,
+    )
+
+
+def hospital_restart_dates(episode: SicknessEpisode, nth: int) -> set[date]:
+    """Find the qualifying days of the stated stays in the episode.
+
+    Returns:
+        The ``nth`` dates of stays that reach that length.
+    """
+    return {
+        start + timedelta(days=nth - 1)
+        for start, end in episode.hospital_stays or ()
+        if (end - start).days + 1 >= nth
+    }
 
 
 def _exhausted(treatment: CumulativeTreatment, day: date) -> date | None:

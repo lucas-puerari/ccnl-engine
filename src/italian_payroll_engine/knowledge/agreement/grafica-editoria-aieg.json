@@ -5506,7 +5506,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "67f60b0cfe7a957d10796519cf6e8d98017cbefdbcd4a3bfd3f3642ed90af34e",
+    "source_hash": "2d24946c1316ba5632f8ac865e4e9a37617a07e68649dc79ccc1f338d97f98b3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6159,6 +6159,9 @@
         "hospital_excluded_from_counts": true,
         "excluded_from_counts": {
           "therapy_days": true,
+          "serious_after_days": 30,
+          "any_illness": true,
+          "serious_max_days": 90,
           "provenance": {
             "status": "derived",
             "location": {
@@ -6171,14 +6174,39 @@
               },
               "page": "90, 101",
               "section": "Part II Article 10 A; Part III Article 11",
-              "quote": "le assenze dovute a ricovero ospedaliero, compreso il day hospital;"
+              "quote": "le assenze dovute a ricovero ospedaliero, compreso il day hospital;\n\ni periodi di assenza continuativa superiori ad un mese, entro il limite\n       complessivo di 90 giorni."
             },
             "extraction": {
               "method": "manual",
               "extraction_timestamp": "2026-12-31T00:00:00Z",
               "verification_status": "unverified"
             },
-            "transformation": "Exclude certified hospital and day-hospital dates and certified life-saving treatment days from both clocks. Pay the rate of the paused count; do not restart it. Long-absence allowance and doubled short events remain separate gaps."
+            "transformation": "Exclude certified hospital and day-hospital dates and certified life-saving treatment days from both clocks. Pay the rate of the paused count; do not restart it. Exclude up to 90 more days in the rolling window from continuous absences longer than one month (read as 30 days), without counting the same excluded date twice."
+          }
+        },
+        "short_doubled": {
+          "max_days": 3,
+          "exempt_events": 4,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-grafici-editoriali-2021",
+                "title": "CCNL Grafici Editoriali, signed 19 January 2021",
+                "kind": "associazione",
+                "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+                "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+              },
+              "page": "90, 102",
+              "section": "Part II Article 10 A; Part III Article 11",
+              "quote": "I periodi di assenza non superiori a 3 giorni vengono computati in misura\ndoppia ai fini del raggiungimento dei limiti del periodo di comporto e del trat-\ntamento economico.\nSono fatti salvi i primi 4 eventi nell’ambito del periodo di comporto.\nAi fini di cui sopra non vengono considerate le assenze dovute a ricovero ospe-\ndaliero, compreso il day hospital e a trattamenti terapeutici ricorrenti connessi\na gravi documentate malattie."
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "transformation": "Count absences of at most three days twice on both clocks from the fifth eligible short event in the rolling window. Stays, day hospital and certified recurring treatment for documented serious illness do not qualify."
           }
         }
       },
@@ -6208,7 +6236,7 @@
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-comporto"
         },
-        "note": "The original reading did not model the hospital or life-saving exclusions. See the separate extraction under cumulation.excluded_from_counts. The continuous absences over a month (up to 90 days), doubling of short events and apprentice charter remain open."
+        "note": "The original reading did not model the hospital or life-saving exclusions. See the separate extraction under cumulation.excluded_from_counts. See the separate short_doubled extraction for short events. The apprentice charter remains open."
       }
     },
     "sunday_holidays": {

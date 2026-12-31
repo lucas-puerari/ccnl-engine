@@ -438,6 +438,27 @@
         "findings": [
           "Art. 47 brings the pay of a work injury to the whole net pay and has the firm advance the INAIL indemnity: neither was in the file, and a work injury was paid the measures of the law alone."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-2016-Metalmeccanici-PMI-Confimi.pdf",
+            "sha256": "842c80dd4c5eed9ed9600ffcafe90f57c8113e9e6ef8fc93f021e8f09e44c0a4"
+          }
+        ],
+        "findings": [
+          "Art. 34: for the contract institutes the hour is the month divided by 173. The text states no separate rule for a missed day: charging its hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2752,7 +2773,7 @@
     "effective_from": "2025-10-28",
     "effective_until": null,
     "source": "https://www.fim-cisl.it/2025/10/29/metalmeccanica-piccola-industria-firmato-il-rinnovo-del-ccnl-confimi/",
-    "source_hash": "5516737f46d8290aabb506f6611a46891d7bd24053881eb7134468eb0ce6e171",
+    "source_hash": "be0ed97d1b9d94524d72c506fa8eb2a1349246f27b65275b67e6061e7328ad73",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },
@@ -3668,7 +3689,39 @@
           "verification_status": "unverified",
           "effective_from": "2025-10-28"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "fim-ccnl-metalmeccanici-pmi-confimi-2016",
+                "title": "CCNL Metalmeccanici PMI Confimi Impresa Meccanica, testo 2016 (FIM-CISL)",
+                "kind": "associazione",
+                "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-2016-Metalmeccanici-PMI-Confimi.pdf",
+                "published_on": "2016-01-01",
+                "sha256": "842c80dd4c5eed9ed9600ffcafe90f57c8113e9e6ef8fc93f021e8f09e44c0a4"
+              },
+              "section": "Art. 34",
+              "page": "113",
+              "quote": "La retribuzione oraria dei lavoratori, ai fini dei vari istituti contrattuali, si determina dividendo per 173 i minimi tabellari conglobati della classificazione unica, gli aumenti periodici di anzianità, gli aumenti di merito nonché gli altri compensi già eventualmente fissati a mese"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "General hourly consolidated minimum, seniority, merit and other monthly compensation."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -3770,7 +3823,115 @@
           "long_illness_days": 91,
           "single_return_days": 61
         }
-      }
+      },
+      "changes": [
+        {
+          "valid_from": "2025-10-28",
+          "rules": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "net_basis": true,
+            "after_probation": true,
+            "owed": {
+              "wage_guarantee": true
+            },
+            "cumulation": {
+              "window_years": 3,
+              "reset_after_days": 61,
+              "reduced_integration_rate": "0.80",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "full_pay_days": 122,
+                  "comporto_days": 183
+                },
+                {
+                  "seniority_months_from": 36,
+                  "full_pay_days": 153,
+                  "comporto_days": 274
+                },
+                {
+                  "seniority_months_from": 72,
+                  "full_pay_days": 214,
+                  "comporto_days": 365
+                }
+              ],
+              "short_absences": {
+                "max_days": 5,
+                "from_event": 4,
+                "first_days": 3,
+                "rates": [
+                  "0.66",
+                  "0.50"
+                ]
+              },
+              "hospital_stay": {
+                "more_than_days": 10,
+                "max_full_days": 61
+              },
+              "prolonged": {
+                "bands": [
+                  {
+                    "seniority_months_from": 0,
+                    "comporto_days": 274
+                  },
+                  {
+                    "seniority_months_from": 36,
+                    "comporto_days": 411
+                  },
+                  {
+                    "seniority_months_from": 72,
+                    "comporto_days": 548
+                  }
+                ],
+                "long_illness_days": 91,
+                "single_return_days": 61
+              },
+              "disability": {
+                "valid_from": "2027-01-01",
+                "bands": [
+                  {
+                    "seniority_months_from": 0,
+                    "extra_days": 30
+                  },
+                  {
+                    "seniority_months_from": 36,
+                    "extra_days": 45
+                  },
+                  {
+                    "seniority_months_from": 72,
+                    "extra_days": 60
+                  }
+                ],
+                "rate": "0.80"
+              }
+            },
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "ccnl-confimi-meccanica-2021",
+                  "title": "CCNL Metalmeccanica Confimi, testo 2021",
+                  "kind": "associazione",
+                  "url": "https://www.confimimeccanica.it/files/circolari_doc_sindacali/CCNL%202021%201.pdf",
+                  "sha256": "53af5610412d7b423c2083a6f09f866a471e73fb6272b7dd00e3f3d14ec2fc1d"
+                },
+                "page": "174-175",
+                "section": "Art. 48, printed pp. 172-173",
+                "quote": "fino al raggiungimento del normale trattamento economico complessivo netto"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T09:04:04Z",
+                "verification_status": "unverified",
+                "effective_from": "2025-10-28"
+              },
+              "transformation": "Read in clause--overtime_shift_column/sources/renewal-2021.txt, printed pp. 72, 127 and 170-174. Art. 9 refers non-probationary apprentices to Art. 48. Art. 23 uses the comparable net CIG or solidarity pay during reduced hours. Art. 48 reaches the corresponding net pay, including full waiting days unless the short-event reductions apply, with insurer offset. For the ambiguous month-36 and month-72 buckets retain the more favourable next tier (EUR 20 more per EUR 100 gross day until the later full-pay limit). Hospital days are paid full up to 61 when the stay exceeds ten continuous days; postponing the ordinary full-rate limit remains open. Count protection in a rolling three-year window; onset anchoring and requested unpaid leave are not priced.",
+              "note": "Signed renewal hypothesis of 6 August 2026, survey/pages/535d20c7d4793628a536f87664e3f5805e6b7c0ad31ae23bfe3242a87d4c8ab6/18.txt, PDF p. 18, Art. 48: 'ulteriori 30 giorni di conservazione del posto' and '80% della retribuzione globale'. From 2027 a certified disability adds 30, 45 or 60 protected days at the 80% target. The two higher bands start at 36 and 72 completed months in the worker's favour, allowing 15 additional days, or EUR 1,200 before offsets on 15 payable days at EUR 100 gross/day."
+            }
+          }
+        }
+      ]
     },
     "sunday_holidays": {
       "holidays": [

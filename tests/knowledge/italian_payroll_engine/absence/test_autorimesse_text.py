@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkInjuryEvent
 from italian_payroll_engine.inputs import WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -68,6 +70,33 @@ def test_second_six_months() -> None:
 def test_qualifying_stay_pauses_pay_count() -> None:
     """One certified exclusion keeps July 1 at full pay, 2352.15/26 = 90.47."""
     assert _july_sickness(date(2026, 6, 30)).amount == Decimal("90.47")
+
+
+def test_rolling_retention_across_separate_spells() -> None:
+    """Art. 60: 362 earlier days in 36 months leave three payable days.
+
+    July 1-3 pay three half-quotas of EUR 2352.15/26. On July 4 the
+    employer pays zero, while INPS pays half of one quota (EUR 45.24).
+    """
+    earlier = (
+        SicknessEpisode("one", date(2024, 1, 1), date(2024, 6, 28)),
+        SicknessEpisode("two", date(2025, 1, 1), date(2025, 7, 1)),
+    )
+    zero = PeriodState.zero()
+    result = commercio_run(
+        SicknessEpisode("new", date(2026, 7, 1), date(2026, 7, 4), hospital_stays=()),
+        ccnl_id=_AGREEMENT,
+        level_code="B2",
+        month=7,
+        category=WorkerCategory.IMPIEGATO,
+        opening=replace(zero, accrual=replace(zero.accrual, sickness_episodes=earlier)),
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["window_days"] == Decimal(366)
+    assert decision.inputs["carenza_pay"] == Decimal("135.70")
+    assert decision.inputs["employer_integration"] == Decimal("0.00")
+    assert decision.inputs["inps_indemnity"] == Decimal("45.24")
+    assert ":beyond_comporto:index=4:" in str(decision.inputs["segments"])
 
 
 def test_daily_and_hourly_absence() -> None:

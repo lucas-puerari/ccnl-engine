@@ -15,7 +15,7 @@
       "calculation": "src/italian_payroll_engine/absence/day/rules.py",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_hourly_quota_and_day_gate",
+        "tests/knowledge/italian_payroll_engine/absence/test_orafi_gaps_text.py::test_hourly_quota_and_day",
         "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-orafi-argentieri-industria-federorafi-operaio]",
         "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-orafi-argentieri-industria-federorafi-operaio]"
       ],

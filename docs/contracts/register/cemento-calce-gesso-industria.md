@@ -50,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-05-08 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-10-01 |
 
 ## Storia dei controlli
@@ -71,6 +71,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-19 | claude-opus-5-5 (ai) | confirmed |
 | 2026-12-22 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | gpt-6-sol (ai) | flagged |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -145,6 +146,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - Not confirmed by the text, nor denied: the clause does not say whether the ratei of the extra months enter. The run counts them by art. 2121 c.c., which the model was not given.
     - Confirmed: one sentence of art. 76 measures the debt of either party, and the TFR list of art. 50 is closed ('esclusivamente') and leaves the indemnity out.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - Art. 72, operai only: 1/175 of the monthly items times 174 over the contract hours of the month, for each hour not worked.
 
 ## Minimi con descrizione
 

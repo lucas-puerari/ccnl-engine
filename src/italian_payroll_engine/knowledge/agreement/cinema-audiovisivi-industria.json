@@ -435,6 +435,28 @@
           "The file had no injury rule: the run paid the waiting days at the 60% of the law and no top-up.",
           "Art. 34 pays the whole gross pay less the INAIL indemnity to the recovery and names no advance."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules.unpaid_day[0]",
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+            "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+          }
+        ],
+        "findings": [
+          "Common part art. 25: the hour is the month divided by 173. The operai article withholds one hundred and seventy-third for each hour not worked; for the others charging the hours is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2847,7 +2869,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153",
-    "source_hash": "f03283c848119368464c850bdaeabae3560db7113086fcd0f23b11f942422449",
+    "source_hash": "85abc2af71f85a17e54b6de810156190db6bd84aa9aa2bf182255514bad9614b",
     "published_at": "2026-09-18",
     "source_type": "commercial_secondary"
   },
@@ -4719,7 +4741,39 @@
           "verification_status": "unverified",
           "effective_from": "2025-07-23"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 173,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "anica-ccnl-cineaudiovisivo-2025",
+                "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                "kind": "associazione",
+                "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                "published_on": "2025-07-23",
+                "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+              },
+              "section": "Common part, Arts. 24 and 25 (PDF page)",
+              "page": "22",
+              "quote": "La retribuzione oraria si ottiene dividendo per 173 la retribuzione mensile di cui all'art. 24 del presente CCNL."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T09:49:54+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "General hourly quota on monthly salary, seniority, superminimum and continuing compensation."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "26",
@@ -5450,6 +5504,62 @@
             "review_id": "2026-12-23-ai-cinema-audiovisivi-industria-injury-top-up"
           }
         }
+      }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_26",
+        "daily_hours": null,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cinema-audiovisivi-industria-g111-lavoro-economia",
+              "title": "CCNL Industrie Cineaudiovisive (G111) — tabella retributiva",
+              "kind": "tabella_retributiva",
+              "url": "https://www.lavoro-economia.it/contratti-collettivi/ccnl.aspx?c=153"
+            },
+            "section": "Divisore giornaliero 26 (industria)"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-09-18T12:00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-07-23"
+          }
+        },
+        "unpaid_day": [
+          {
+            "method": "hours",
+            "divisor": 173,
+            "provenance": {
+              "status": "verified",
+              "location": {
+                "source_document": {
+                  "document_id": "anica-ccnl-cineaudiovisivo-2025",
+                  "title": "CCNL Industria cineaudiovisiva, 23 luglio 2025, testo definitivo (ANICA, SLC-CGIL, Fistel-CISL, UILCOM-UIL)",
+                  "kind": "associazione",
+                  "url": "https://www.anica.it/multimedia/files/allegati/CCNL%20Cineaudiovisivo%2023%20luglio%202025%20Testo%20definitivo.pdf",
+                  "published_on": "2025-07-23",
+                  "sha256": "2fa6b9899a19c4730026569800eb971ce2f372df5756b3396d48d0c81e13fdf6"
+                },
+                "section": "Unified text, Art. 1(b) (PDF page)",
+                "page": "48",
+                "quote": "verrà detratta per ogni ora non lavorata una quota oraria pari ad 1/173° della retribuzione mensile di cui all'art. 24 della Parte Comune per ogni ora non lavorata."
+              },
+              "extraction": {
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T08:15:35+00:00",
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T09:49:54+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day"
+              },
+              "transformation": "Express hourly deduction on the same Art. 24 base."
+            }
+          }
+        ]
       }
     }
   }

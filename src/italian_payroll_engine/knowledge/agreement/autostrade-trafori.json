@@ -5686,7 +5686,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "source_hash": "20725efa02cae7dcc1514944a332b3674cafac23102c63d192928b58149262b2",
+    "source_hash": "4cc7a20cc773cd25bd1a013ac2883b075923a0b1e93e69eafdd0e6982395d668",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6322,6 +6322,116 @@
             "window_days": 547
           }
         ]
+      },
+      "changes": [
+        {
+          "valid_from": "2026-06-26",
+          "rules": {
+            "carenza_integration_rate": "1",
+            "full_pay_integration_rate": "1",
+            "after_probation": true,
+            "cumulation": {
+              "window_years": 2,
+              "reduced_integration_rate": "0.75",
+              "bands": [
+                {
+                  "seniority_months_from": 0,
+                  "full_pay_days": 183,
+                  "comporto_days": 365,
+                  "window_days": 547,
+                  "serious_full_pay_days": 365
+                },
+                {
+                  "seniority_months_from": 120,
+                  "full_pay_days": 213,
+                  "comporto_days": 426,
+                  "window_days": 547,
+                  "serious_full_pay_days": 426
+                }
+              ]
+            },
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "autostrade-trafori-rinnovo-2026-06-26",
+                  "title": "Accordo di rinnovo del CCNL della filiera autostradale, 26 giugno 2026",
+                  "kind": "associazione",
+                  "url": "https://www.filtcgil.it/images/CCNL_Filiera_AT_Accordo_rinnovo_26062026.pdf",
+                  "published_on": "2026-06-26"
+                },
+                "page": "17-20",
+                "section": "Art. 21, cc. 5, 7-9, 15, 17-19",
+                "quote": "corresponsione dell'intera retribuzione per 183 giorni e del 75% di essa per altri 182 giorni;"
+              },
+              "extraction": {
+                "method": "manual",
+                "extraction_timestamp": "2026-12-31T08:59:51Z",
+                "verification_status": "unverified",
+                "effective_from": "2026-06-26"
+              },
+              "transformation": "Read in u3/ocr2026/p17.txt through p20.txt. The ordinary gross target starts without a waiting deduction after probation and is reduced by the competent insurer. For reported qualifying conditions under DM 278/2000 the full rate covers the entire 365 or 426 day entitlement: compared with the ordinary reduced tier, EUR 25 more per EUR 100 gross day before offsets. With completed months the month-120 bucket takes the more favourable tier: EUR 25 more on ordinary days 184 to 213 per EUR 100 gross day. The current 547-day counter is rolling per paid day, not anchored to onset of each episode. Separate fixed-term accrual of 7 full and 7 reduced days per rounded month, programmed part-time days, and requested 122 or 182 unpaid days are not represented."
+            },
+            "hospital_daily_allowance": {
+              "amount": "2.58",
+              "role": "canteen_replacement",
+              "stay_day": 6,
+              "ordinary_day": 31,
+              "continuation_share": "0.80",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "autostrade-2023-07-18",
+                    "title": "CCNL di filiera Autostrade 18 luglio 2023",
+                    "kind": "associazione",
+                    "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+                    "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5",
+                    "published_on": "2023-07-18"
+                  },
+                  "page": "173",
+                  "section": "Art. 82(23, 30–32)",
+                  "quote": "dal sesto giorno di ricovero"
+                },
+                "extraction": {
+                  "method": "manual",
+                  "extraction_timestamp": "2026-12-31T00:00:00Z",
+                  "verification_status": "unverified"
+                },
+                "transformation": "Post the EUR 2.58 meal replacement separately for eligible daily-paid allowance recipients, declared by the canteen_replacement role, for absence workdays from hospital day six at full rate, then at 80% after discharge or for an ordinary illness from day 31. Other Art. 82 allowances require their distinct site or duty rates; hourly part-time eligibility, schedules beyond the declared week and travel overlaps require separate facts and are not presumed."
+              }
+            }
+          }
+        }
+      ],
+      "hospital_daily_allowance": {
+        "amount": "2.58",
+        "role": "canteen_replacement",
+        "stay_day": 6,
+        "ordinary_day": 31,
+        "continuation_share": "0.80",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "autostrade-2023-07-18",
+              "title": "CCNL di filiera Autostrade 18 luglio 2023",
+              "kind": "associazione",
+              "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL_di_filiera_Autostrade_18_luglio_2023.pdf",
+              "sha256": "c7079d2847874b75895cab5d83e0431d885425bcca37f2e1e3061523a12cdeb5",
+              "published_on": "2023-07-18"
+            },
+            "page": "173",
+            "section": "Art. 82(23, 30–32)",
+            "quote": "dal sesto giorno di ricovero"
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "transformation": "Post the EUR 2.58 meal replacement separately for eligible daily-paid allowance recipients, declared by the canteen_replacement role, for absence workdays from hospital day six at full rate, then at 80% after discharge or for an ordinary illness from day 31. Other Art. 82 allowances require their distinct site or duty rates; hourly part-time eligibility, schedules beyond the declared week and travel overlaps require separate facts and are not presumed."
+        }
       }
     },
     "sunday_holidays": {

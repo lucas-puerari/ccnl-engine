@@ -49,7 +49,7 @@ def _rule_cited(
     rules = stated_rules(terms)
     if rules is None:
         return RULE_PATH, None
-    by_hour = quota.divisor == quota.base.divisor
+    by_hour = not quota.declared_reading and quota.divisor == quota.base.divisor
     if by_hour and rules.hours is not None:
         return f"{RULE_PATH}.hours", rules.hours.provenance.location
     if quota.method is not rules.daily_divisor_method:
@@ -85,6 +85,14 @@ def absence_decision(
             "unpaid_day_pay": pay,
             "unpaid_day_multiplier": clause.multiplier,
         }
+    if quota.declared_reading:
+        day_inputs = {
+            "declared_daily_base": quota.base.monthly,
+            **{f"daily_base[{code}]": value for code, value in quota.base.components},
+        }
+    else:
+        day_inputs.update(quota.base.inputs())
+        day_inputs["hourly_base_rule"] = terms.rule_of(base_path)
     return CalculationDecision(
         capability=_FEATURE,
         status=CalculationStatus.FINAL,
@@ -96,9 +104,7 @@ def absence_decision(
             "quota_divisor": quota.divisor,
             "units": quota.units,
             **({} if quota.held_to is None else {"held_to_days": quota.held_to}),
-            **quota.base.inputs(),
             **day_inputs,
-            "hourly_base_rule": terms.rule_of(base_path),
         },
         source=source,
         amount=gross,

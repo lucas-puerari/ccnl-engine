@@ -1863,11 +1863,13 @@
         "section": "Art. 36"
       },
       "discriminant": "continuous_extra_120",
-      "rule": "ccnl/telecomunicazioni-asstel:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 10 p. 96 adds 120 days of paid retention for an uninterrupted illness or one return of at most two calendar months. Add this specific continuity predicate to prolonged comporto; the existing predicate also qualifies unrelated long illnesses and takes a fixed day count."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.extension_provenance",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension[None-485]"
+      ],
+      "remediation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
     },
     {
       "id": "sickness_full_180_half_185",
@@ -1893,11 +1895,13 @@
         "section": "Art. 36"
       },
       "discriminant": "lifesaving_extra_120_half",
-      "rule": "ccnl/telecomunicazioni-asstel:sickness",
-      "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 36 c. 10 p. 96 adds 120 days at half pay after the applicable retention limit for documented life-saving treatment. Add a qualifying extension after either ordinary or continuous-event comporto, without replacing the base limits."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.sickness_rules.cumulation.extension_provenance",
+      "calculation": "sickness_rules",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_followup_hospital_text.py::test_telecom_extension[certified_related_life_saving_therapy-605]"
+      ],
+      "remediation": "Extend the 365-day protection and pay limits by up to 120 days at the reduced rate for a continuous event including at most one return to work of up to two calendar months. A certified related life-saving therapy (serious_illness_kind) adds another 120 at 50% after the applicable protection limit. Company improvements are not presumed. Keep the 60/90 pay exclusions independent."
     },
     {
       "id": "sickness_long_episode_60_cap_90",
@@ -2487,11 +2491,13 @@
         "section": "Art. 13 comma 2"
       },
       "discriminant": "delegated",
-      "rule": "ccnl/telecomunicazioni-asstel:union_dues",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/telecomunicazioni-asstel.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Art. 13 c. 2 p. 22 requires 1% of the minimum plus former contingency over 13 payments. Add a dedicated effective-dated dues base by level, prorated like the paid base salary. The bundled TEM also contains EDR and ERS; applying 1% to TEM overwithholds."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_followup_union_dues_text.py::test_telecom_dues"
+      ],
+      "remediation": "Use the four printed minima (table b, p. 154), each less its EUR 10.33 EDR. Exclude both the bundled and separate sector elements and the function allowance. Withhold on 13 payments and skip a run without pay, without recovery."
     },
     {
       "id": "unpaid_absence_unjustified",
