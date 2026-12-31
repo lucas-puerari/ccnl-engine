@@ -1,5 +1,7 @@
 """General causes of the end of an employment and NASpI exception cases."""
 
+from __future__ import annotations
+
 from enum import StrEnum
 
 
@@ -12,12 +14,23 @@ class TerminationCause(StrEnum):
         DEATH: The worker dies.
         MUTUAL_AGREEMENT: The parties agree to end it (risoluzione
             consensuale).
+        FIXED_TERM_EXPIRY: Agreed expiry or certified return of the employee
+            replaced under a substitution contract, not an early dismissal.
+        MANDATORY_RETIREMENT: Certified automatic age or service limit,
+            not an ordinary dismissal or resignation on reaching pension eligibility.
+        RECRUITMENT_REVOKED: The recruitment procedure was revoked or annulled.
+        NEW_APPOINTMENT_PROBATION_WAIVER: The former job ends on a certified
+            qualifying probation waiver at the new public appointment.
     """
 
     DISMISSAL = "dismissal"
     RESIGNATION = "resignation"
     DEATH = "death"
     MUTUAL_AGREEMENT = "mutual_agreement"
+    FIXED_TERM_EXPIRY = "fixed_term_expiry"
+    MANDATORY_RETIREMENT = "mandatory_retirement"
+    RECRUITMENT_REVOKED = "recruitment_revoked"
+    NEW_APPOINTMENT_PROBATION_WAIVER = "new_appointment_probation_waiver"
 
 
 _JUST_CAUSE = frozenset({TerminationCause.DISMISSAL, TerminationCause.RESIGNATION})

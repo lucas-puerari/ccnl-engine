@@ -5834,7 +5834,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "d4cb452fe6c471edec24150fa2ada7e104bd1471212e31005b1d4d9d6016f3b0",
+    "source_hash": "358db789a551d76b4f17680e26784758b12ce77b25a7e4574b8e0f82c3e75b2f",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7935,6 +7935,104 @@
           "verified_at": "2026-11-01T18:19:31Z",
           "verification_status": "verified",
           "review_id": "2026-11-01-ai-notice-2"
+        }
+      },
+      "exempt_endings": {
+        "fixed_term_expiry": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "72",
+            "section": "Art. 50 c. 10",
+            "quote": "automaticamente, senza diritto al preavviso"
+          },
+          "transformation": "Ordinary agreed expiry owes neither party notice. The same applies to the certified earlier return of the substituted worker (continued on PDF p. 73); state the actual last day and distinguish expiry from early dismissal or resignation.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:08:35+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
+          }
+        },
+        "mandatory_retirement": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+              "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+              "kind": "amministrazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+              "published_on": "2018-05-21",
+              "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+            },
+            "page": "86",
+            "section": "Art. 73 c. 2",
+            "quote": "non è dovuto il preavviso"
+          },
+          "transformation": "Zero notice at the certified compulsory age or service limit of a permanent employment. State its prescribed last day; the age-limit resolution takes effect on the first day of the following month. Mere pension eligibility does not qualify.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:08:35+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2018-05-22"
+          }
+        },
+        "recruitment_revoked": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2019-2021",
+              "title": "CCNL Comparto Sanità 2019-2021, 2 novembre 2022",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2022/11/2022_11_02_COMP-SANITA_2019-2021.pdf",
+              "published_on": "2022-11-02",
+              "sha256": "c9f57cf60c3ae2cacbfea57dd856ba13d4e9d197a4bc1c58f9b3d37aa5785722"
+            },
+            "page": "58",
+            "section": "Art. 39 c. 3",
+            "quote": "senza obbligo di preavviso, l’intervenuto annullamento o revoca della procedura"
+          },
+          "transformation": "Do not pay or withhold notice when the employer certifies that the recruitment procedure underlying the individual contract was annulled or revoked. Settle the salary and earned balances independently.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:08:35+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-11-03"
+          }
+        },
+        "new_appointment_probation_waiver": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "ccnl-sanita-2022-2024-aran",
+              "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+              "published_on": "2025-10-27",
+              "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+            },
+            "page": "38",
+            "section": "Art. 25 cc. 11-12",
+            "quote": "di lavoro originario senza l’osservanza dei termini di preavviso."
+          },
+          "transformation": "Settle the origin employment without notice only for a certified probation waiver under c. 11 a-b or c. 12. The internal profile or area changes in c. 11 c-d do not trigger this ending; eligibility is certified by the employer.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T09:08:35+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-10-28"
+          }
         }
       },
       "fixed_term_contract_notice": {

@@ -19,7 +19,11 @@ _FEATURE = "termination_notice"
 
 
 def checked_end(
-    event: NoticeIndemnityEvent, terms: NoticeTerms, ctx: _EventHandlerCtx
+    event: NoticeIndemnityEvent,
+    terms: NoticeTerms,
+    ctx: _EventHandlerCtx,
+    *,
+    contractual_exemption: bool = False,
 ) -> date:
     """Return the last day of the employment, the event checked against it.
 
@@ -38,7 +42,8 @@ def checked_end(
             msg, field="Employment.employment_period", feature=_FEATURE
         )
     if (
-        not terms.permanent
+        not contractual_exemption
+        and not terms.permanent
         and not terms.regime_unknown
         and not (
             terms.fixed_term is not None

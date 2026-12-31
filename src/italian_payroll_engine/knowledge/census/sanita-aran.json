@@ -2384,11 +2384,14 @@
         "section": "Art. 50 c. 10"
       },
       "discriminant": "fixed_term_expiry",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.exempt_endings.fixed_term_expiry",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Do not post notice at agreed expiry or the early return of the substituted worker."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[term]",
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[substitute-return]"
+      ],
+      "remediation": "PDF pp. 72–73: certify actual expiry, including an earlier return on a substitution contract; neither party owes a notice payment."
     },
     {
       "id": "termination_notice_incapacity_indemnity",
@@ -2418,11 +2421,13 @@
         "section": "Art. 25 cc. 11-12"
       },
       "discriminant": "probation_exemption",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.exempt_endings.new_appointment_probation_waiver",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Exclude origin-job notice when the new appointment qualifies for the contractual waiver of probation."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[waiver]"
+      ],
+      "remediation": "PDF pp. 37–38: certify the new appointment waiver under c. 11 a-b or c. 12; exempt the former employment only, not a mere internal grade change."
     },
     {
       "id": "termination_notice_research_probation",
@@ -2451,11 +2456,13 @@
         "section": "Art. 73 c. 2"
       },
       "discriminant": "retirement_age",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.exempt_endings.mandatory_retirement",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "On automatic age-limit retirement, end the contract on the prescribed date with no notice indemnity."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[age-limit]"
+      ],
+      "remediation": "PDF p. 86: mark compulsory age or service limit and the prescribed last day; eligibility for an ordinary pension alone does not waive notice."
     },
     {
       "id": "termination_notice_revoked_recruitment",
@@ -2466,11 +2473,13 @@
         "section": "Art. 39 c. 3"
       },
       "discriminant": "revoked_recruitment",
-      "rule": "ccnl/sanita-aran:termination_notice",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.notice.exempt_endings.recruitment_revoked",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Do not post notice when the underlying recruitment procedure is annulled or revoked."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_sanita_exempt_endings_text.py::test_the_certified_ending_owes_neither_party_notice[revocation]"
+      ],
+      "remediation": "PDF p. 58: use the certified annulment or revocation of the underlying recruitment, not ordinary dismissal, and settle accrued pay separately."
     },
     {
       "id": "termination_notice_service_bands",

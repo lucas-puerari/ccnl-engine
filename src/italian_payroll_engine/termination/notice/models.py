@@ -178,6 +178,7 @@ class NoticeRules(BaseModel):
             di carattere continuativo").
         ownership_change: What a worker who resigns after a change of owner has.
         ownership_doubling: The notice of the employer after such a change.
+        exempt_endings: Sourced exemptions for certified contractual endings.
         provenance: Source of the clause.
     """
 
@@ -229,6 +230,7 @@ class NoticeRules(BaseModel):
     ownership_change: OwnershipChange | None = None
     just_cause_resignation: JustCauseResignation | None = None
     ownership_doubling: OwnershipDoubling | None = None
+    exempt_endings: dict[TerminationCause, RuleProvenance] = Field(default_factory=dict)
     provenance: RuleProvenance
     levels_by_role: tuple[NoticeLevelByRole, ...] = ()
 
