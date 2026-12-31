@@ -501,7 +501,7 @@
           "valid_until": null,
           "value": "173",
           "provenance": {
-            "status": "verified",
+            "status": "derived",
             "location": {
               "source_document": {
                 "document_id": "ccnl-tlc-2026-coordinato-fistel",
@@ -518,9 +518,7 @@
               "method": "ai",
               "model": "gpt-6.2-sol",
               "extraction_timestamp": "2026-12-31T00:54:27Z",
-              "verification_status": "verified",
-              "verified_by": "gpt-6.2-sol",
-              "verified_at": "2026-12-31T00:54:27Z"
+              "verification_status": "unverified"
             }
           }
         }
@@ -2323,7 +2321,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "9db5ec3781d5360be24de179cc3f1cb4a27e86bcf18054e4b171d866b431c7eb",
+    "source_hash": "8325625283abbf938addea8249ba68d033ac1191cd6fb17400aa114993d3ecb8",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

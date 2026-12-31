@@ -16,13 +16,15 @@ class InailCoverage(StrEnum):
         NOT_APPLICABLE: The employer owes no INAIL premium on the worker's
             pay: the worker is outside the compulsory insurance (artt. 1
             and 4 DPR 1124/1965, e.g. a dirigente not exposed to the risks
-            it covers), or the premium is settled outside the payroll (a
-            State administration under the gestione per conto dello
-            Stato).  The run accrues no premium and the employer cost is
-            complete without it.
+            it covers), or the premium is settled outside the payroll.
+            This does not identify the insurance regime.
+        STATE_MANAGED: The State administration is insured under the
+            gestione per conto dello Stato. There is no payroll premium
+            and no INAIL daily indemnity for temporary inability.
     """
 
     NOT_APPLICABLE = "not_applicable"
+    STATE_MANAGED = "state_managed"
 
 
 #: Reason of the decision of a run whose employer owes no INAIL premium.

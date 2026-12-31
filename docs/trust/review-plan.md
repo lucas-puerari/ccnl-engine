@@ -10,7 +10,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 |---|---:|---:|---:|---:|---:|---:|---|
 | terziario | 45 | 7 956 610 | 0 | 697 | 2981 | 3 | `commercio-confcommercio`, `sanita-privata-aiop-aris` |
 | pubblica-amministrazione | 14 | 7 809 255 | 0 | 382 | 424 | 0 | `funzioni-centrali-aran` |
-| industria | 47 | 5 358 485 | 0 | 1263 | 4861 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
+| industria | 47 | 5 358 485 | 0 | 1264 | 4861 | 12 | `logistica-trasporto-confetra`, `metalmeccanico-federmeccanica` |
 | lavoro-domestico | 3 | 2 413 392 | 0 | 23 | 119 | 0 | `lavoro-domestico-non-convivente` |
 | artigianato | 8 | 1 280 694 | 0 | 126 | 822 | 1 | `metalmeccanico-artigianato` |
 | edilizia | 4 | 892 391 | 0 | 53 | 379 | 0 | `edilizia-ance` |

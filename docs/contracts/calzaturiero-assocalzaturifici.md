@@ -8,7 +8,7 @@
 | **Codice CNEL** | D121 |
 | **Ultimo rinnovo** | 17 luglio 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 17 su 137 |
+| **Clausole con risposta** | 21 su 137 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -229,15 +229,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta sindacale volontaria | Protocollo n. 12 | non ancora calcolata |
     | Trattenute sindacali | Art. 17 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 10 clausole, 0 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità in caso di morte | Art. 75 | non ancora calcolata |
-    | Preavviso | Art. 110 | non ancora calcolata |
+    | Preavviso | Art. 110 | calcolata |
     | Preavviso | Art. 21 § 4 | non ancora calcolata |
-    | Preavviso | Art. 23 Recesso | non ancora calcolata |
-    | Preavviso | Art. 89 | non ancora calcolata |
-    | Preavviso | Art. 99 | non ancora calcolata |
+    | Preavviso | Art. 23 Recesso | calcolata |
+    | Preavviso | Art. 89 | calcolata |
+    | Preavviso | Art. 99 | calcolata |
     | Trattamento di fine rapporto | Allegato n. 1 legge 297/1982 art. 1 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 74 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 74; Allegato n. 1 legge 297/1982 art. 1 | non ancora calcolata |

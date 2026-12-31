@@ -92,8 +92,8 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: the signed article starts notice on the first or **fifteenth** of the month, not the data model's first or sixteenth; using the latter would invent a different start.",
-        "capability": "termination_notice"
+        "capability": "termination_notice",
+        "text": "Regular notice excludes graphic clerical groups D/E and editorial level 8 because their tables are incomplete. Transfers, insolvency and unilateral early release by the dismissed worker are not encoded."
       }
     ]
   },
@@ -5456,7 +5456,7 @@
     "effective_from": "2024-03-01",
     "effective_until": null,
     "source": "https://www.fistelveneto.cisl.it/cms/files/file/411150-grafici20242026.pdf",
-    "source_hash": "ddda1b740077a61fd0a4018e01f6609a216e7fcdcf77f891cef40edeb20faf8a",
+    "source_hash": "7148700c177e7590741b9fbd115cbc3d7a1933564c80a92c6187ee174dbb7a7e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -6198,6 +6198,327 @@
             "review_id": "2026-11-15-ai-grafica-editoria-aieg-time-supplements"
           }
         }
+      }
+    },
+    "notice": {
+      "bands": [
+        {
+          "levels": [
+            "E",
+            "D2",
+            "D1",
+            "C2",
+            "C1",
+            "B3",
+            "B2",
+            "B1",
+            "B1S",
+            "A",
+            "AS"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "scheduled_hours": true,
+          "starts": "next_working_week",
+          "causes": [
+            "dismissal"
+          ],
+          "grounds": [
+            "closure"
+          ],
+          "days": 28
+        },
+        {
+          "levels": [
+            "E",
+            "D2",
+            "D1",
+            "C2",
+            "C1",
+            "B3",
+            "B2",
+            "B1",
+            "B1S",
+            "A",
+            "AS"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "scheduled_hours": true,
+          "starts": "next_working_week",
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "days": 14
+        },
+        {
+          "levels": [
+            "E",
+            "D2",
+            "D1",
+            "C2",
+            "C1",
+            "B3",
+            "B2",
+            "B1",
+            "B1S",
+            "A",
+            "AS"
+          ],
+          "categories": [
+            "operaio"
+          ],
+          "scheduled_hours": true,
+          "starts": "next_working_week",
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "days": 21
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "ED1",
+            "ED2"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "ED1",
+            "ED2"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "A",
+            "AS",
+            "ED1",
+            "ED2"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "days": 15
+        },
+        {
+          "levels": [
+            "Q",
+            "EDQ"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "Q",
+            "EDQ"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 3,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "Q",
+            "EDQ"
+          ],
+          "categories": [
+            "quadro"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 4,
+          "days": 15
+        },
+        {
+          "levels": [
+            "B1",
+            "B1S",
+            "B2",
+            "B3",
+            "ED3",
+            "ED4",
+            "ED5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "B1",
+            "B1S",
+            "B2",
+            "B3",
+            "ED3",
+            "ED4",
+            "ED5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "B1",
+            "B1S",
+            "B2",
+            "B3",
+            "ED3",
+            "ED4",
+            "ED5"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 15
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "ED6",
+            "ED7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 0,
+          "up_to_months": 60
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "ED6",
+            "ED7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 1,
+          "days": 15,
+          "up_to_months": 120
+        },
+        {
+          "levels": [
+            "C1",
+            "C2",
+            "ED6",
+            "ED7"
+          ],
+          "categories": [
+            "impiegato"
+          ],
+          "causes": [
+            "dismissal",
+            "resignation"
+          ],
+          "months": 2,
+          "days": 0
+        }
+      ],
+      "starts": "first_or_fifteenth",
+      "tfr_base": true,
+      "early_end_indemnity": false,
+      "early_end_categories": [
+        "impiegato",
+        "quadro"
+      ],
+      "apprentice_end_days": 15,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "grafica-editoria-ccnl-2021",
+            "title": "CCNL 19 gennaio 2021",
+            "kind": "associazione",
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2023/03/Ccnl-grafici-editoriali.pdf",
+            "sha256": "7e88da7983914d7be1b07f7d8f8c43a104f32f787e745255f5e624f544f7788c"
+          },
+          "page": "45, 79, 92, 104, 106",
+          "section": "Part I arts. 26, 51; Part II art. 11; Part III art. 13; Part IV art. 2",
+          "quote": "un preavviso di due settimane per gli operai con anzianità fino a 10 anni e di tre settimane per gli operai con anzianità superiore ai 10 anni. Il preavviso di regola deve essere dato per iscritto l’ultimo giorno della settimana lavorativa ed avere decorrenza dal primo giorno della successiva. L’azienda può anche esonerare l’operaio dalla prestazione del lavoro corrispondendo la retribuzione delle ore lavorative mancanti al compimento del preavviso. […] I termini di disdetta decorrono dal 1° o dal 15° di ciascun mese. […] Al quadro si applica la normativa contrattuale prevista per gli impiegati di Gruppo A (Livello 1-2 per il personale editoriale). […] con preavviso di 15 giorni decorrente dal medesimo termine."
+        },
+        "transformation": "Manual workers: next contractual working week, no paid waiting days; value scheduled hours only. The four-week band is selected only for an ordinary cessation stated as closure; transfers and insolvency cases are not encoded. Clerical A/B/C and editorial 1-7 use the first or fifteenth; quadri use group A. Graphic D/E and editorial 8 remain unpriced because the ladders are incomplete. Art. 11 and 13 expressly include notice indemnity in the TFR base."
       }
     }
   }
