@@ -108,7 +108,7 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
         return ctx.inps_pay
     if fund.rate_base == "listed_pay":
         return _listed_pay(ctx, fund)
-    base = chain.base + _counted(ctx, fund, chain)
+    base = _fund_minimum(ctx, fund, chain.base) + _counted(ctx, fund, chain)
     if ratei and fund.extra_months:
         base += base * _settled_ratei(ctx)
     floor, basis = fund.minimum_hours, ctx.proration.hourly
@@ -117,6 +117,19 @@ def fund_rate_base(ctx: RunContext, fund: ContractualFund, *, ratei: bool) -> De
     if basis.hours + (basis.holiday_hours or Decimal(0)) >= floor:
         return base
     return _hourly_base(ctx, fund) * floor
+
+
+def _fund_minimum(ctx: RunContext, fund: ContractualFund, paid: Decimal) -> Decimal:
+    """Return the minimum for a fund, separate from the current allowances.
+
+    Returns:
+        The paid minimum or its scaled historical equivalent.
+    """
+    frozen = fund.frozen_minimum
+    if frozen is None:
+        return paid
+    level, day = ctx.contract.level, ctx.contract.tctx.competence
+    return frozen.paid_amount(day, level.code, level.base_salary.value_at(day), paid)
 
 
 def _counted(ctx: RunContext, fund: ContractualFund, chain: MonthlyPayChain) -> Decimal:
@@ -179,7 +192,7 @@ def _hourly_base(ctx: RunContext, fund: ContractualFund) -> Decimal:
     """
     day = ctx.contract.tctx.competence
     full, codes = ctx.full_time_chain, fund.rate_allowances
-    monthly = full.base + _counted(ctx, fund, full)
+    monthly = _fund_minimum(ctx, fund, full.base) + _counted(ctx, fund, full)
     divisor = ctx.contract.ccnl.parameters.hourly_divisor.value_at(day)
     return monthly / divisor + hourly_elements(full, day, lambda a: a.code in codes)
 
