@@ -405,7 +405,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/ceramica-industria-confindustria",
       "ruleset_version": "2026.2",
-      "source_hash": "f641db65776d4f0c66135e9c6b61f37dee9f64e411615012d1717e9312c4046e",
+      "source_hash": "c5364b05b9e7c5613226230f2fa68848c945383080a01e0e47add8e6e2fb5533",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/ceramica-industria-confindustria.json.gz"

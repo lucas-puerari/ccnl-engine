@@ -3043,7 +3043,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "f641db65776d4f0c66135e9c6b61f37dee9f64e411615012d1717e9312c4046e",
+    "source_hash": "c5364b05b9e7c5613226230f2fa68848c945383080a01e0e47add8e6e2fb5533",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3965,7 +3965,7 @@
         "hours": "8",
         "hourly_divisor": "173",
         "provenance": {
-          "status": "verified",
+          "status": "derived",
           "location": {
             "source_document": {
               "document_id": "cnel-accordi-482",
@@ -3976,18 +3976,15 @@
             },
             "page": "53",
             "section": "Riposi e ex festività",
-            "quote": "Inoltre, a partire dall'anno 2003, in occasione del pagamento della retribuzione del mese di agosto a fronte della ex festività del 4 novembre a in sostituzione del trattamento per detta festività previsto dal precitato Accordo interconfederale verrà erogato un trattamento aggiuntivo pari a 8/173 (otto centosettantatreesimi) della retribuzione di fatto."
+            "quote": "Inoltre, a partire dall'anno 2003, in occasione del pagamento della retribuzione del mese di agosto a fronte della ex festività del 4 novembre a in sostituzione del trattamento per detta festività previsto dal precitato Accordo interconfederale verrà erogato un trattamento aggiuntivo pari a 8/173 (otto centosettantatreesimi) della retribuzione di fatto.\n\nQuanto sopra compete In ragione annua."
           },
-          "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. 8/173 of the retribuzione di fatto with the August pay, in place of the treatment of 4 November.",
+          "transformation": "Scanned PDF: quote from the OCR of the page at 300 dpi. 8/173 of the retribuzione di fatto with the August pay, in place of the treatment of 4 November. Art. 35 describes an annual amount but does not state a fraction, a rounding convention, a qualifying date, or a separate payment on termination. The August amount remains provisional for a known partial year; do not borrow the July gratifica rules of Art. 44.",
           "extraction": {
             "method": "ai",
-            "model": "claude-opus-5-5",
-            "extraction_timestamp": "2026-11-28T00:00:00Z",
-            "effective_from": "2014-01-01",
-            "verified_by": "claude-opus-5-5",
-            "verified_at": "2026-11-28T00:00:00Z",
-            "verification_status": "verified",
-            "review_id": "2026-11-28-ai-ceramica-industria-confindustria-sunday-holidays"
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T08:30:43.892085+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2014-01-01"
           }
         }
       },
