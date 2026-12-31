@@ -125,14 +125,14 @@ def test_july_pays_twelve_percent_of_minimo_and_ipo(
             "C1",
             "104.35",
             marks=pytest.mark.census(_INDUSTRIA),
-            id="industria",
+            id=_INDUSTRIA,
         ),
         pytest.param(
             _SANITARIA,
             "A",
             "134.28",
             marks=pytest.mark.census(_SANITARIA),
-            id="sanitaria",
+            id=_SANITARIA,
         ),
     ],
 )
@@ -151,9 +151,11 @@ def test_august_quota_does_not_import_twelfths(
 ) -> None:
     """The August base includes IPO and, at Sanitaria A, EUR 172 EAR."""
     work = load_ccnl(ccnl).work_rules
-    assert work is not None and work.sunday_holidays is not None
+    assert work is not None
+    assert work.sunday_holidays is not None
     clause = work.sunday_holidays.ex_november_fourth
-    assert clause is not None and clause.part_year_reading is not None
+    assert clause is not None
+    assert clause.part_year_reading is not None
     assert clause.provenance.status == "verified"
     assert clause.part_year_reading.status == "derived"
     result = _result(8, level, ccnl, period)

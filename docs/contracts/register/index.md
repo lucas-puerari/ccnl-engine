@@ -121,8 +121,8 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 84 | G016 | [CCNL Area Comunicazione — Artigianato](comunicazione-artigianato-confartigianato.md) | comunicazione grafica editoria stampa artigianato | 28.659 | 2024 | ✅ | — | 70 / 6 / 0 / 0 | 86 su 86 | 🤖 |
 | 85 | B132 | [CCNL Vetro (Industrie) — Settori Meccanizzati (Prime Lavorazioni)](vetro-meccanizzato-assovetro.md) | vetro industria — settori meccanizzati | 28.035 | 2026 | ✅ | termination_notice | 411 / 1 / 0 / 0 | 3 su 100 | 📝 |
 | 86 | H077 | [CCNL Impianti e Attività Sportive Profit e No-profit](impianti-sportivi-sport.md) | impianti sportivi, palestre e attività sportive | 27.029 | 2024 | ✅ | — | 53 / 4 / 0 / 0 | 12 su 127 | 📝 |
-| 87 | B122 | [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | ceramica | 26.969 | 2024 | ✅ | — | 65 / 8 / 0 / 0 | 9 su 105 | 📝 |
-| 88 | B122 | [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | ceramica | 26.969 | 2024 | ✅ | — | 74 / 14 / 0 / 0 | 20 su 225 | 📝 |
+| 87 | B122 | [CCNL Ceramica Industria (Confindustria-Assopiastrelle)](ceramica-industria-confindustria.md) | ceramica | 26.969 | 2024 | ✅ | — | 65 / 8 / 0 / 0 | 9 su 106 | 📝 |
+| 88 | B122 | [CCNL Ceramica Industria (Confindustria) - Ceramica sanitaria e stoviglieria](ceramica-sanitaria-stoviglieria-confindustria.md) | ceramica | 26.969 | 2024 | ✅ | — | 74 / 14 / 0 / 0 | 20 su 226 | 📝 |
 | 89 | I391 | [CCNL Marittimi — Industria Armatoriale (CONFITARMA)](marittimi-industria-armatoriale.md) | navigazione marittima — personale di terra | 26.670 | 2024 | ✅ | — | 42 / 11 / 0 / 0 | 3 su 81 | 📝 |
 | 90 | H05B | [CCNL Industria Turistica (Federturismo Confindustria)](industria-turistica-federturismo.md) | turismo: alberghi, campeggi e villaggi, imprese di viaggi, parchi, porti, stabilimenti balneari, intrattenimento, pubblici esercizi | 26.127 | 2024 | ✅ | — | 71 / 5 / 0 / 0 | 186 su 186 | 🤖 |
 | 91 | F041 | [CCNL Lapidei — Industria (Confindustria Marmomacchine/ANEPLA)](lapidei-industria.md) | industria lapidea e delle cave | 22.667 | 2025 | ✅ | termination_notice | 65 / 25 / 0 / 0 | 22 su 150 | 📝 |
@@ -142,7 +142,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 105 | F020 | [CCNL Materiali da Costruzione PMI — Lapidei (CONFAPI ANIEM)](materiali-costruzione-lapidei-confapi.md) | Industria materiali da costruzione — Lapidei piccola industria | 12.342 | 2026 | ✅ | — | 101 / 9 / 0 / 0 | 17 su 133 | 📝 |
 | 106 | T091 | [CCNL RSA e Strutture Residenziali Socio-Assistenziali (AIOP)](rsa-aiop.md) | residenze sanitarie assistenziali — personale non medico | 11.594 | 2012 | ✅ | — | 96 / 3 / 0 / 0 | 26 su 132 | 📝 |
 | 107 | T131 | [CCNL Istituzioni e Servizi Socio-Assistenziali (ANASTE)](istituzioni-servizi-socio-assistenziali-anaste.md) | servizi socio-assistenziali | 10.962 | 2026 | ✅ | — | 85 / 3 / 0 / 0 | 99 su 99 | 🤖 |
-| 108 | F032 | [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | industria del cemento calce e gesso | 9.963 | 2025 | ✅ | — | 68 / 31 / 0 / 0 | 12 su 169 | 📝 |
+| 108 | F032 | [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | industria del cemento calce e gesso | 9.963 | 2025 | ✅ | — | 68 / 31 / 0 / 0 | 12 su 170 | 📝 |
 | 109 | H341 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | ortofrutticoli ed agrumari import-export | 9.160 | 2024 | ✅ | — | 66 / 0 / 0 / 0 | 15 su 137 | 📝 |
 | 110 | IC91 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | autoscuole e consulenza automobilistica | 8.548 | 2026 | ✅ | — | 70 / 9 / 0 / 0 | 84 su 84 | 🤖 |
 | 111 | S125 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | Pubblica Amministrazione | 8.222 | 2026 | ✅ | termination_notice | 2 / 11 / 0 / 0 | 11 su 148 | 📝 |
@@ -160,7 +160,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 123 | K461 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | turismo termale | 3.950 | 2024 | ✅ | — | 106 / 0 / 0 / 0 | 85 su 85 | 🤖 |
 | 124 | H0B1 | [CCNL per i dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso](agenti-immobiliari-fiaip.md) | agenzie immobiliari | 3.795 | 2025 | ✅ | — | 45 / 2 / 0 / 0 | 23 su 102 | 📝 |
 | 125 | K721 | [CCNL Servizi Postali in Appalto (ASSOPOSTE)](servizi-postali-appalto-fise.md) | Servizi postali in appalto e recapito | 3.759 | 2023 | ✅ | — | 38 / 25 / 0 / 0 | da leggere | 📝 |
-| 126 | K711 | [CCNL Recapito Corrispondenza (FISE-ARE)](recapito-corrispondenza-fise.md) | Recapito corrispondenza e spedizioni | 3.105 | 2023 | ✅ | termination_notice | 44 / 12 / 0 / 0 | 4 su 6 | 📝 |
+| 126 | K711 | [CCNL Recapito Corrispondenza (FISE-ARE)](recapito-corrispondenza-fise.md) | Recapito corrispondenza e spedizioni | 3.105 | 2023 | ✅ | termination_notice | 44 / 12 / 0 / 0 | 4 su 7 | 📝 |
 | 127 | IC36 | [CCNL Noleggio Autobus con Conducente (ANAV)](noleggio-autobus-conducente-anav.md) | Trasporti - Noleggio autobus con conducente | 2.987 | 2025 | ✅ | — | 50 / 34 / 0 / 0 | 7 su 87 | 📝 |
 | 128 | A141 | [CCNL Consorzi Agrari (ASSOCAP-FLAI-FAI-UILA)](consorzi-agrari-assocap.md) | Agricoltura | circa 2.133 | 2023 | ✅ | — | 48 / 18 / 0 / 0 | 5 su 121 | 📝 |
 | 129 | A221 | [CCNL Organizzazioni Allevatori, Consorzi ed Enti Zootecnici (AIA-FLAI-FAI-UILA)](organizzazioni-allevatori-aia.md) | Agricoltura | circa 1.822 | 2024 | ✅ | — | 53 / 7 / 0 / 0 | 14 su 79 | 📝 |
@@ -168,7 +168,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 131 | H201 | [CCNL Fiori Freschi Recisi, Verde e Piante Ornamentali (ANCEF)](fiori-recisi-ancef.md) | Fiori recisi, verde e piante ornamentali (import-export) | 1.341 | 2023 | ✅ | — | 42 / 6 / 0 / 0 | 5 su 76 | 📝 |
 | 132 | A181 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)](sistemazioni-idraulico-forestali-impiegati.md) | sistemazioni idraulico-forestali e idraulico-agrarie — impiegati | circa 860 | 2025 | ✅ | termination_notice | 34 / 1 / 0 / 0 | 1 su 1 | 📝 |
 | 133 | A181 | [CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Operai OTI)](sistemazioni-idraulico-forestali-operai.md) | sistemazioni idraulico-forestali e idraulico-agrarie — operai a tempo indeterminato | circa 860 | 2025 | ✅ | — | 31 / 1 / 0 / 0 | da leggere | 📝 |
-| 134 | T611 | [CCNL Dipendenti Aziende Enti Pubblici Economici Federcasa](federcasa.md) | Case popolari | 661 | 2024 | ✅ | — | 7 / 35 / 0 / 0 | 3 su 63 | 📝 |
+| 134 | T611 | [CCNL Dipendenti Aziende Enti Pubblici Economici Federcasa](federcasa.md) | Case popolari | 661 | 2024 | ✅ | — | 7 / 35 / 0 / 0 | 3 su 64 | 📝 |
 | 135 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — GPG](vigilanza-privata-federdat-gpg.md) | vigilanza privata — guardie particolari giurate (GPG) | 596 | 2026 | ✅ | — | 35 / 2 / 0 / 0 | 15 su 120 | 📝 |
 | 136 | HV51 | [CCNL Vigilanza Privata e Servizi Fiduciari FEDERDAT — SF](vigilanza-privata-federdat-sf.md) | vigilanza privata — servizi fiduciari (SF) | 596 | 2026 | ✅ | — | 31 / 0 / 0 / 0 | 10 su 87 | 📝 |
 | 137 | E042 | [CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto](tabacco-apti.md) | lavorazione foglia di tabacco | 243 | 2025 | ✅ | — | 49 / 24 / 0 / 0 | 11 su 83 | 📝 |

@@ -8,7 +8,7 @@
 | **Codice CNEL** | T611 |
 | **Ultimo rinnovo** | 6 novembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 3 su 63 |
+| **Clausole con risposta** | 3 su 64 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -82,13 +82,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Scatti di anzianità | Art. 73 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Scatti di anzianità | Art. 73 cc. 1-4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
 
-??? note "Inquadramento e apprendistato: 4 clausole, 0 calcolate"
+??? note "Inquadramento e apprendistato: 5 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | Art. 16 c. 12 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Categoria di inquadramento | Art. 55 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Categoria di inquadramento | Art. 70, livello C2 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Categoria di inquadramento | Art. 70, livello D1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Retribuzione degli apprendisti | Apprenticeship Allegato undertaking, PDF p. 32 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |

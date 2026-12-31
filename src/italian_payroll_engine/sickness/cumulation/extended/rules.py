@@ -69,7 +69,11 @@ def _excluded(treatment: CumulativeTreatment, day: date) -> frozenset[date]:
 
 
 def _pay_count_start(treatment: CumulativeTreatment, day: date) -> date:
-    """Start at the chain's restart or the rolling window, whichever is later."""
+    """Choose the start for the economic exclusions.
+
+    Returns:
+        The start of the rolling window or, if later, of the chain.
+    """
     first = treatment.window_first(day)
     if treatment.cumulation.reset_after_days is None:
         return first

@@ -8,7 +8,7 @@
 | **Codice CNEL** | K711 |
 | **Ultimo rinnovo** | 14 novembre 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 4 su 6 |
+| **Clausole con risposta** | 4 su 7 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -65,6 +65,11 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+
+??? note "Inquadramento e apprendistato: 1 clausola, 0 calcolate"
+    | Argomento | Articolo | Nel calcolo |
+    |---|---|---|
+    | Retribuzione degli apprendisti | Art. 10 | non ancora calcolata |
 
 ??? note "Malattia e infortunio: 5 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
