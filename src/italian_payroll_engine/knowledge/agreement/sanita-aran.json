@@ -5972,7 +5972,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "6539b59b27bd644164349359665e06c4476dbc960362a1ff8a0c11595df05510",
+    "source_hash": "75a9b17eb588c1fde70d3acd71a72655ac81321b9fa5e875213397bdfc31e443",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8833,6 +8833,34 @@
             "review_id": "2026-12-24-ai-sanita-aran-clauses"
           },
           "transformation": "Paid hours of each calendar year. The hours of a horizontal part-timer are not reduced: the clause does not say so, and art. 75 c. 9 (PDF p. 112) puts in proportion the absences of the vertical part-timer alone."
+        }
+      }
+    },
+    "rating_premium_floor": {
+      "valid_from": "2018-05-22",
+      "share": "0.30",
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2016-2018-cnel-88269",
+            "title": "CCNL Comparto Sanità 2016-2018, 21 maggio 2018",
+            "kind": "amministrazione",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/88269",
+            "published_on": "2018-05-21",
+            "sha256": "c02f31b48c849c0f0808a24f5da8643f46881cc677207a2fd9f0f5f1ebed1eb8"
+          },
+          "page": "93",
+          "section": "Art. 82 c. 2",
+          "quote": "inferiore al 30% del valore medio pro-capite dei premi"
+        },
+        "transformation": "For a certified top-rated worker selected within the locally agreed quota, add the greater of 30% of the mean positive rating award and the employer-certified local uplift. State the individual award before its uplift. A positive rating alone does not qualify and there is no imputed national mean. Keep the existing ordinary bonus treatment.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T09:46:57+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2018-05-22"
         }
       }
     },

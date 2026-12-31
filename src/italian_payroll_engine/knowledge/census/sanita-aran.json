@@ -1364,11 +1364,14 @@
         "section": "Art. 82 c. 2"
       },
       "discriminant": "top_rating_floor",
-      "rule": "ccnl/sanita-aran:performance_bonus",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.rating_premium_floor",
       "calculation": "performance_bonus",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Check the local award against 30% of the mean positive rating award; no national mean is supplied."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_rating_text.py::test_top_rating_uplift_uses_the_positive_rating_mean[national-floor]",
+        "tests/knowledge/italian_payroll_engine/compensation/test_sanita_rating_text.py::test_top_rating_uplift_uses_the_positive_rating_mean[higher-local-award]"
+      ],
+      "remediation": "PDF p. 93: certify top-rating selection and the positive cohort mean. Add at least 30% of that mean, honoring a higher local uplift."
     },
     {
       "id": "performance_bonus_veterinary_out_of_hours",
