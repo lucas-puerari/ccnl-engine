@@ -4509,7 +4509,7 @@
       },
       {
         "kind": "source",
-        "text": "Gazzetta Ufficiale 5 June 1998, Art. 9 cc. 2-4 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): \"40.000.000 annui lordi.\". The 1998 amount is a ceiling for an employer award to a researcher or technologist directing a nationally important structure, not an automatic award. Use the actual employer-stated individual amount. Whether the old ceiling survives later bargaining is not established; no current cap is applied. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00."
+        "text": "Gazzetta Ufficiale 5 June 1998, Art. 9 cc. 2-4 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): \"40.000.000 annui lordi.\". The 1998 amount is a ceiling for an employer award to a researcher or technologist directing a nationally important structure, not an automatic award. Use the actual employer-stated individual amount. ARAN January 2017 collection, printed p. 109, CCNL 21 February 2002 Art. 9 confirms these awards “nei limiti e con le modalità previste nei CCNL del 5 marzo 1998”; footnote 146 ter repeats the historical ceiling. The current national texts read do not settle whether the ceiling still applies, so no current cap is applied. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00."
       },
       {
         "kind": "source",
@@ -4523,7 +4523,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "ac1f2cfb342f64a4b936e9e204ca251ff6e38cbf90d2092a2bc29d4adcac42b1",
+    "source_hash": "95b54ed3c3a1f30f782a8e19c397a320e71cad3e001f8927a49f4d68be24d122",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

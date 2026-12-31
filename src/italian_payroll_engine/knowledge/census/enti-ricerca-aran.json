@@ -1379,8 +1379,10 @@
       "rule": "engine: Employment.individual_elements for approved local award",
       "calculation": "role_allowance",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 1998 amount is a ceiling for an employer award to a researcher or technologist directing a nationally important structure, not an automatic award. Use the actual employer-stated individual amount. Whether the old ceiling survives later bargaining is not established; no current cap is applied."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_researcher_approved_historical_awards"
+      ],
+      "remediation": "The 1998 amount is a ceiling for an employer award to a researcher or technologist directing a nationally important structure, not an automatic award. Use the actual employer-stated individual amount. Whether the old ceiling survives later bargaining is not established; no current cap is applied. ARAN January 2017 collection, printed p. 109, reprints the 2002 confirmation and distinguishes the 1998 awards from the 2006 responsibility allowance."
     },
     {
       "id": "researcher_ivp_historical_2009",
@@ -1411,8 +1413,10 @@
       "rule": "engine: Employment.individual_elements for approved local award",
       "calculation": "responsibility_allowance",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "The referred treatment is only for functions requiring professional registration. Use the award the employer states as an individual element. No national amount is stated here."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_ricerca_remaining_clauses_text.py::test_researcher_approved_historical_awards"
+      ],
+      "remediation": "The referred treatment is only for functions requiring professional registration. Use the award the employer states as an individual element. No national amount is stated here. ARAN January 2017 collection, printed p. 109, reprints the 2002 confirmation and distinguishes the 1998 awards from the 2006 responsibility allowance."
     },
     {
       "id": "researcher_progression_1998",

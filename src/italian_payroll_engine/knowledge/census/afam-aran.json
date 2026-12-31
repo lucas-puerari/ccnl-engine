@@ -1778,6 +1778,21 @@
         "tests/knowledge/italian_payroll_engine/compensation/test_afam_seven_clauses_text.py::test_injury"
       ],
       "remediation": "Art. 15(1), p. 15: “fino ... a completa guarigione clinica ... intera retribuzione”; injury retains fixed salary through recovery."
+    },
+    {
+      "id": "workplace_harassment_code",
+      "institute": "workplace_harassment",
+      "variant": "conduct_code",
+      "source": {
+        "document_id": "ccnl-afam-2002-2005",
+        "section": "Art. 18, p. 17"
+      },
+      "discriminant": "institution adopts a conduct code",
+      "rule": "Institution conduct policy, not remuneration",
+      "calculation": "workplace_harassment",
+      "state": "not_applicable",
+      "scenarios": [],
+      "remediation": "Art. 18: “Ciascuna istituzione dà applicazione, con proprio atto, al codice di condotta”. The article requires the institution to adopt and communicate a code; it does not prescribe a payslip amount. The cited annex is not available in local text."
     }
   ]
 }

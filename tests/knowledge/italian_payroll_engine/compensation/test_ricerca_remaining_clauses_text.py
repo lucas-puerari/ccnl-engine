@@ -45,8 +45,8 @@ def _run(
     )
 
 
-def _elements(*elements: IndividualElement) -> dict[str, Decimal]:
-    result = _run(individual_elements=elements)
+def _elements(*elements: IndividualElement, level: str = "IV") -> dict[str, Decimal]:
+    result = _run(level, individual_elements=elements)
     return {
         element.code: sum(
             (
@@ -77,6 +77,15 @@ def test_special_researcher_duty_paid_as_locally_awarded_element() -> None:
     assert _elements(IndividualElement("researcher_special", Decimal(130))) == {
         "researcher_special": Decimal(130)
     }
+
+
+def test_researcher_approved_historical_awards() -> None:
+    """The employer's distinct approved direction and registration amounts pay."""
+    assert _elements(
+        IndividualElement("research_direction", Decimal(400)),
+        IndividualElement("professional_registration", Decimal(125)),
+        level="III",
+    ) == {"research_direction": Decimal(400), "professional_registration": Decimal(125)}
 
 
 def test_historical_researcher_ivp_survives_in_2026() -> None:
