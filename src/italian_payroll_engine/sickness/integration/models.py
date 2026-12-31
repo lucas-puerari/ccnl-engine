@@ -12,7 +12,9 @@ from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.leave.term.models import TermLeaveBank
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
 from italian_payroll_engine.sickness.base.normal.types import CountedIndemnity
-from italian_payroll_engine.sickness.comporto.diagnosis.models import DiagnosisProtection
+from italian_payroll_engine.sickness.comporto.diagnosis.models import (
+    DiagnosisProtection,
+)
 from italian_payroll_engine.sickness.comporto.disability.models import (
     DisabilityExtension,
 )

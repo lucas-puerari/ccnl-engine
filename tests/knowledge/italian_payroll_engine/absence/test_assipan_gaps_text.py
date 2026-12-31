@@ -37,7 +37,16 @@ def _sickness(
             "category": WorkerCategory.OPERAIO,
             "roles": frozenset({"certified_disability"} if disabled else ()),
         },
-        events=(SicknessEpisode("s", first, last, serious_illness_kind=SeriousIllnessKind.ONCOLOGICAL if oncology else None),),
+        events=(
+            SicknessEpisode(
+                "s",
+                first,
+                last,
+                serious_illness_kind=SeriousIllnessKind.ONCOLOGICAL
+                if oncology
+                else None,
+            ),
+        ),
     )
     (decision,) = [item for item in result.decisions if item.capability == "sickness"]
     return decision

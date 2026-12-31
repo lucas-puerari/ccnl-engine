@@ -74,11 +74,19 @@ def _worker(
 
 def test_proportional_calendar_comporto() -> None:
     """Option off or horizontal leaves the calendar ceiling unchanged."""
-    enabled = _CUMULATION.model_copy(update={"vertical_comporto_proportion": _CUMULATION.vertical.provenance if _CUMULATION.vertical else None})
+    enabled = _CUMULATION.model_copy(
+        update={
+            "vertical_comporto_proportion": _CUMULATION.vertical.provenance
+            if _CUMULATION.vertical
+            else None
+        }
+    )
     assert proportional_limit(_CUMULATION, _worker(), 365) == 365
     assert proportional_limit(enabled, _worker(5), 365) == 365
     assert proportional_limit(enabled, _worker(3), 365) == 219
-    assert proportional_limit(enabled, _worker(5, months=frozenset({1, 2, 3})), 365) == 54
+    assert (
+        proportional_limit(enabled, _worker(5, months=frozenset({1, 2, 3})), 365) == 54
+    )
 
 
 @pytest.mark.parametrize(

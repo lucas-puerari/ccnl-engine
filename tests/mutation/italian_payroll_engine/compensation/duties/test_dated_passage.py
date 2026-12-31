@@ -105,7 +105,8 @@ def test_a_clause_with_no_term_never_reaches_a_passage(clause: HigherDutiesPay) 
 def test_scoped_premium_difference(clause: HigherDutiesPay) -> None:
     """Select a single section and compare only explicitly listed rates."""
     sugar = clause_of(_CCNL, frozenset({"sugar_industry"}))
-    assert sugar is not None and sugar is not clause
+    assert sugar is not None
+    assert sugar is not clause
     assert sugar.premium_difference("6", "5") == Decimal("3.09")
     assert sugar.premium_difference("5", "6") == 0
     assert sugar.premium_difference("missing", "5") == 0

@@ -103,7 +103,11 @@ def duties_on(request: PeriodCalculationRequest, day: date) -> HigherDuties | No
 
 
 def _section_role(ccnl: CCNL, roles: frozenset[str] | None) -> str | None:
-    """Resolve one declared special-section role, if any."""
+    """Match the declared special-section roles.
+
+    Returns:
+        The unique matching role, if any.
+    """
     work = ccnl.work_rules
     matching = set(roles or ()) & work.higher_duties_by_role.keys() if work else set()
     if len(matching) > 1:
@@ -111,8 +115,14 @@ def _section_role(ccnl: CCNL, roles: frozenset[str] | None) -> str | None:
     return next(iter(matching), None)
 
 
-def clause_of(ccnl: CCNL, roles: frozenset[str] | None = None) -> HigherDutiesPay | None:
-    """Return the special-section clause, or the ordinary one when present."""
+def clause_of(
+    ccnl: CCNL, roles: frozenset[str] | None = None
+) -> HigherDutiesPay | None:
+    """Select the higher-duties rule.
+
+    Returns:
+        The special-section clause, otherwise the ordinary one when present.
+    """
     work = ccnl.work_rules
     if work is None:
         return None
@@ -310,7 +320,11 @@ def with_duties(
     minimum = _eligible_minimum(duties, request, ccnl, clause, day)
     if minimum is None:
         return chain
-    ratio = hourly_ratio(request.weekly_hours, request.full_time_weekly_hours) if part_time else Decimal(1)
+    ratio = (
+        hourly_ratio(request.weekly_hours, request.full_time_weekly_hours)
+        if part_time
+        else Decimal(1)
+    )
     if part_time:
         minimum = money(minimum * ratio)
     if clause.difference_between_minimums:

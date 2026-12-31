@@ -100,7 +100,7 @@ class SicknessEpisode:
             (spettacolo: art. 66 D.L. 73/2021); ``None`` when not stated.
             Read only by an INPS regime with a requirement.
         continuous_work_days_before: Certified continuous days actually worked
-            with this employer immediately before the episode, if relevant to a supplement.
+            with this employer immediately before the episode, for a supplement.
         prior_worked_days: Days of work activity of a fixed-term worker in
             the 12 months before the episode, with every employer (D.L.
             463/1983 art. 5 c. 1); ``None`` when not stated.  Read only for

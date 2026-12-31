@@ -138,6 +138,22 @@ def calendar_band(
     return band.by_calendar(illness[-1].started_on)
 
 
+def rounded_pay_band(
+    treatment: CumulativeTreatment, band: SicknessSeniorityBand
+) -> SicknessSeniorityBand:
+    """Apply rounded monthly pay banks to an eligible fixed term.
+
+    Returns:
+        The adjusted band, or the original band without a known eligible term.
+    """
+    rule, worker = treatment.cumulation.fixed_term_rounded_pay, treatment.worker
+    if worker.fixed_term and rule is not None:
+        months = rule.months(worker)
+        if months is not None:
+            return rule.band(band, months)
+    return band
+
+
 def disabled_limit(
     cumulation: SicknessCumulation, disabled: bool | None, limit: int
 ) -> int:

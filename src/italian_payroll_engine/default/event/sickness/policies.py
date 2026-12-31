@@ -101,7 +101,7 @@ SICKNESS_DEFAULTS: Mapping[str, FieldDefault] = {
         "sickness",
         "event.continuous_work_days_before",
         FactEnforcement.REPORTED,
-        "no work-streak supplement without the certified days worked before the episode; "
+        "the work-streak supplement requires certified days before the episode; "
         "sickness_continuous_work_unknown reports the missing fact",
     ),
     "SicknessEpisode.prior_worked_days": requires_fact(

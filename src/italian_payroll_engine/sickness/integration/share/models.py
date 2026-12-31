@@ -31,5 +31,9 @@ class FixedTermDailyShare(BaseModel):
     provenance: RuleProvenance | None = None
 
     def has_work_streak(self, worked: int | None) -> bool:
-        """Whether certified days satisfy the separate continuous-work threshold."""
+        """Check the continuous-work threshold.
+
+        Returns:
+            True when certified days suffice, including an unrestricted clause.
+        """
         return (worked or 0) >= self.continuous_work_days

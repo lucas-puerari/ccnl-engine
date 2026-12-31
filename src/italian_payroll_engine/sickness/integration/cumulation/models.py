@@ -40,7 +40,9 @@ from italian_payroll_engine.sickness.integration.contract.models import (
 from italian_payroll_engine.sickness.integration.contract.paid.models import (
     PaidPeriodProportion,
 )
-from italian_payroll_engine.sickness.integration.contract.rounded.models import RoundedTermPay
+from italian_payroll_engine.sickness.integration.contract.rounded.models import (
+    RoundedTermPay,
+)
 from italian_payroll_engine.sickness.integration.proportion.models import (
     ContractProportion,
 )

@@ -69,7 +69,11 @@ class DisabilityExtension(BaseModel):
     episode_kinds: frozenset[SeriousIllnessKind] = frozenset()
 
     def covers_episode(self, kind: SeriousIllnessKind | None) -> bool:
-        """Whether the diagnosis alone qualifies for the shared extension."""
+        """Check eligibility independent of disability status.
+
+        Returns:
+            True when the documented diagnosis qualifies for the extension.
+        """
         return kind in self.episode_kinds
 
     @model_validator(mode="after")

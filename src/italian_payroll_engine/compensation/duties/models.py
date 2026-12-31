@@ -88,7 +88,11 @@ class HigherDutiesPay(BaseModel):
     provenance: RuleProvenance
 
     def premium_difference(self, own: str, destination: str) -> Decimal:
-        """Return the positive fixed premium gap between two stated rates."""
+        """Compare the fixed premiums of the two levels.
+
+        Returns:
+            The positive gap, or zero when either rate is missing.
+        """
         rates = self.monthly_premium_by_level
         if own not in rates or destination not in rates:
             return Decimal(0)

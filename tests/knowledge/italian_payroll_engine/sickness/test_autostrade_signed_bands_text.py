@@ -95,7 +95,9 @@ def test_fixed_term_pay_banks(end_day: int, full: int, expected: str) -> None:
     """
     result = commercio_run(
         SicknessEpisode("s", date(2026, 11, 2), date(2026, 11, 16)),
-        ccnl_id="autostrade-trafori", level_code="D", month=11,
+        ccnl_id="autostrade-trafori",
+        level_code="D",
+        month=11,
         category=WorkerCategory.IMPIEGATO,
         employment_period=EmploymentPeriod(date(2026, 11, 1)),
         contract_type=FixedTerm(term_ends_on=date(2026, 12, end_day)),
@@ -103,4 +105,7 @@ def test_fixed_term_pay_banks(end_day: int, full: int, expected: str) -> None:
     (decision,) = [d for d in result.decisions if d.capability == "sickness"]
     assert decision.inputs["band_full_pay_days"] == Decimal(full)
     assert decision.inputs["band_comporto_days"] == Decimal(365)
-    assert decision.inputs["employer_integration"] + decision.inputs["carenza_pay"] == Decimal(expected)
+    integration = decision.inputs["employer_integration"]
+    waiting = decision.inputs["carenza_pay"]
+    assert isinstance(integration, Decimal) and isinstance(waiting, Decimal)
+    assert integration + waiting == Decimal(expected)

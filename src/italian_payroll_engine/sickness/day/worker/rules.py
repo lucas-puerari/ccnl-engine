@@ -18,7 +18,11 @@ _ZERO = Decimal(0)
 
 
 def training_waiting_rate(rules: SickPayRules, ordinary: Decimal) -> Decimal:
-    """Apply a first-year waiting rate independently of planned programme length."""
+    """Check the elapsed training year separately from programme length.
+
+    Returns:
+        The capped waiting rate when the first-year option applies.
+    """
     rate = rules.ccnl.first_training_year_waiting_rate
     elapsed = rules.worker.training_months_elapsed
     if rate is not None and elapsed is not None and elapsed < 12:

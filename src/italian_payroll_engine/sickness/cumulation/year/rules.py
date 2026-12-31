@@ -393,7 +393,9 @@ class YearTreatment:
             carenza_rate=self._carenza_rate(index) if serious is None else serious,
             employer_unpaid=certified is not None and not certified,
         )
-        last = protect_diagnosis(self, day, last_period(self.rules, self._months, index, treatment))
+        last = protect_diagnosis(
+            self, day, last_period(self.rules, self._months, index, treatment)
+        )
         if self.rules.excluded_treatment_days and day in (
             self.episode.excluded_comporto_days or ()
         ):

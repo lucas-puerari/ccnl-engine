@@ -226,9 +226,13 @@ def disability_unpaid(treatment: CumulativeTreatment, span: tuple[date, date]) -
         CCNL pays those days nothing (Unionchimica-Confapi art. 45).
     """
     rule = treatment.cumulation.disability
-    if rule is None or rule.rate or not (
-        treatment.worker.disabled is True
-        or rule.covers_episode(treatment.episode.serious_illness_kind)
+    if (
+        rule is None
+        or rule.rate
+        or not (
+            treatment.worker.disabled is True
+            or rule.covers_episode(treatment.episode.serious_illness_kind)
+        )
     ):
         return False
     days = range((span[1] - span[0]).days + 1)
@@ -247,7 +251,9 @@ def disability_unknown(treatment: CumulativeTreatment, day: date) -> bool:
         return False
     if _extension(treatment, day):
         rule = treatment.cumulation.disability
-        return rule is not None and not rule.covers_episode(treatment.episode.serious_illness_kind)
+        return rule is not None and not rule.covers_episode(
+            treatment.episode.serious_illness_kind
+        )
     limit = treatment.comporto_limit()
     grown = disabled_limit(treatment.cumulation, True, limit)
     return limit < treatment.comporto_count(day) <= grown

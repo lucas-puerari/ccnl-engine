@@ -177,7 +177,11 @@ def _classify(
     not_yet, stay = day_conditions(rules, ccnl, day, hospital=hospital)
     if index <= rules.inps.carenza_days:
         unpaid = not_yet or ccnl.beyond_comporto
-        carenza = _ZERO if unpaid else max(training_waiting_rate(rules, ccnl.carenza_rate), stay)
+        carenza = (
+            _ZERO
+            if unpaid
+            else max(training_waiting_rate(rules, ccnl.carenza_rate), stay)
+        )
         return _Day(SickDayKind.CARENZA, _ZERO, carenza, daily_share=daily_share)
     band = rules.inps.band_rate(index) if rules.inps_cover else _ZERO
     paid = band > _ZERO and within

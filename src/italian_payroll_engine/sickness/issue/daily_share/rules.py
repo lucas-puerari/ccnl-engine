@@ -41,15 +41,7 @@ def daily_share_issues(
         if fixed is None:
             return ()
         if not fixed.has_work_streak(episode.continuous_work_days_before):
-            if episode.continuous_work_days_before is not None or episode.inps_recognized is False:
-                return ()
-            return (CalculationIssue(
-                "sickness_continuous_work_unknown",
-                "State certified continuous work days with this employer before the episode.",
-                CalculationStatus.PROVISIONAL,
-                fact="continuous_work_days_before",
-                capability="sickness",
-            ),)
+            return _missing_work_streak(episode)
     if episode.inps_recognized is None:
         return (
             CalculationIssue(
@@ -80,6 +72,28 @@ def daily_share_issues(
             ),
         )
     return _continuity(pay, terms)
+
+
+def _missing_work_streak(episode: SicknessEpisode) -> tuple[CalculationIssue, ...]:
+    """Flag an unknown work streak on a potentially recognized episode.
+
+    Returns:
+        The missing-fact issue, or nothing if the streak or refusal is known.
+    """
+    if (
+        episode.continuous_work_days_before is not None
+        or episode.inps_recognized is False
+    ):
+        return ()
+    return (
+        CalculationIssue(
+            "sickness_continuous_work_unknown",
+            "State certified continuous work days with this employer before sickness.",
+            CalculationStatus.PROVISIONAL,
+            fact="continuous_work_days_before",
+            capability="sickness",
+        ),
+    )
 
 
 def _continuity(pay: EpisodePay, terms: SicknessTerms) -> tuple[CalculationIssue, ...]:

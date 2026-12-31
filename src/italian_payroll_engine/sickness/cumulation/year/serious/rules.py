@@ -17,21 +17,30 @@ if TYPE_CHECKING:
     from italian_payroll_engine.sickness.models import SicknessEpisode
 
 
-def protect_diagnosis(treatment: YearTreatment, day: date, ordinary: CcnlDay) -> CcnlDay:
-    """Keep the job in the diagnosis-specific window without restoring pay."""
+def protect_diagnosis(
+    treatment: YearTreatment, day: date, ordinary: CcnlDay
+) -> CcnlDay:
+    """Apply diagnosis-specific job protection.
+
+    Returns:
+        The day with added protection but no employer pay, or the ordinary day.
+    """
     rule, worker = treatment.rules.diagnosis_protection, treatment.worker
+    temporary = worker.fixed_term or worker.apprentice
     if (
         not ordinary.beyond_comporto
         or rule is None
         or treatment.episode.serious_illness_kind != rule.diagnosis
-        or (rule.permanent_only and (worker.fixed_term or worker.apprentice))
+        or (rule.permanent_only and temporary)
     ):
         return ordinary
     start = treatment.chain[-1].started_on
     limit = (day_after_months(start, rule.protected_months) - start).days
     if treatment.days_from(window_start(day, 0, rule.lookback_months), day) > limit:
         return ordinary
-    return replace(ordinary, beyond_comporto=False, carenza_rate=Decimal(0), employer_unpaid=True)
+    return replace(
+        ordinary, beyond_comporto=False, carenza_rate=Decimal(0), employer_unpaid=True
+    )
 
 
 def certified_limit(episode: SicknessEpisode, rules: SicknessRules) -> int | None:

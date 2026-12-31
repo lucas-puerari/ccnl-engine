@@ -13,7 +13,9 @@ from italian_payroll_engine.decision.models import (
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.results import CumulationReport
     from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
-    from italian_payroll_engine.sickness.integration.contract.rounded.models import RoundedTermPay
+    from italian_payroll_engine.sickness.integration.contract.rounded.models import (
+        RoundedTermPay,
+    )
     from italian_payroll_engine.sickness.models import SicknessEpisode
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
@@ -55,11 +57,11 @@ def fixed_term_issues(
             ),
         )
     rounded = cumulation.fixed_term_rounded_pay
-    if rounded is not None and terms.rules is not None:
-        return _contract_facts_issue(terms.rules.worker, rounded=rounded)
     paid = cumulation.fixed_term_paid_period
-    if paid is not None and paid.scale_by_contract and terms.rules is not None:
-        return _contract_facts_issue(terms.rules.worker)
+    if terms.rules is not None and (
+        rounded is not None or (paid and paid.scale_by_contract)
+    ):
+        return _contract_facts_issue(terms.rules.worker, rounded=rounded)
     if (
         cumulation.fixed_term_proportion is None
         or terms.rules is None

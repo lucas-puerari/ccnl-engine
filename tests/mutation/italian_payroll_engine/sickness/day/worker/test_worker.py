@@ -31,11 +31,22 @@ _ONE = Decimal(1)
 _SHARE = Decimal("0.28")
 
 
-@pytest.mark.parametrize(("rate", "elapsed", "expected"), [(None, 11, _ONE), (_HALF, None, _ONE), (_HALF, 11, _HALF), (_HALF, 12, _ONE)])
-def test_first_training_year_waiting_rate(rate: Decimal | None, elapsed: int | None, expected: Decimal) -> None:
+@pytest.mark.parametrize(
+    ("rate", "elapsed", "expected"),
+    [(None, 11, _ONE), (_HALF, None, _ONE), (_HALF, 11, _HALF), (_HALF, 12, _ONE)],
+)
+def test_first_training_year_waiting_rate(
+    rate: Decimal | None, elapsed: int | None, expected: Decimal
+) -> None:
     """The option uses training progress and preserves the ordinary fallback."""
-    ccnl = SicknessRules(carenza_integration_rate=_ONE, full_pay_integration_rate=_ONE, first_training_year_waiting_rate=rate)
-    worker = SicknessWorker(apprentice=True, programme_months=36, training_months_elapsed=elapsed)
+    ccnl = SicknessRules(
+        carenza_integration_rate=_ONE,
+        full_pay_integration_rate=_ONE,
+        first_training_year_waiting_rate=rate,
+    )
+    worker = SicknessWorker(
+        apprentice=True, programme_months=36, training_months_elapsed=elapsed
+    )
     rules = SickPayRules(load_sick_pay_rates(), True, ccnl, worker)
     assert training_waiting_rate(rules, _ONE) == expected
 

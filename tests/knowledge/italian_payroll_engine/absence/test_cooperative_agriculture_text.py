@@ -261,8 +261,16 @@ def test_ordinary_retention_separate_spells(*, agricultural: bool) -> None:
 def test_oncology_keeps_the_job_not_the_pay(nursery: bool) -> None:
     """The extended window protects days beyond the 180 ordinary days."""
     result = commercio_run(
-        SicknessEpisode("s", date(2026, 1, 1), date(2026, 7, 2), serious_illness_kind=SeriousIllnessKind.ONCOLOGICAL),
-        ccnl_id=_AGREEMENT, level_code="4", month=7, category=WorkerCategory.OPERAIO,
+        SicknessEpisode(
+            "s",
+            date(2026, 1, 1),
+            date(2026, 7, 2),
+            serious_illness_kind=SeriousIllnessKind.ONCOLOGICAL,
+        ),
+        ccnl_id=_AGREEMENT,
+        level_code="4",
+        month=7,
+        category=WorkerCategory.OPERAIO,
         roles=frozenset({"florovivaista"} if nursery else ()),
         employer=replace(EMPLOYER, extra_legem_fund_member=False),
     )
@@ -271,18 +279,48 @@ def test_oncology_keeps_the_job_not_the_pay(nursery: bool) -> None:
     assert decision.inputs["employer_integration"] == 0
 
 
-@pytest.mark.parametrize(("streak", "prior", "amount"), [(None, 0, 0), (29, 0, 0), (30, 0, 80), (30, 43, 40)])
-def test_fixed_term_nursery_streak_and_annual_cap(streak: int | None, prior: int, amount: int) -> None:
+@pytest.mark.parametrize(
+    ("streak", "prior", "amount"), [(None, 0, 0), (29, 0, 0), (30, 0, 80), (30, 43, 40)]
+)
+def test_fixed_term_nursery_streak_and_annual_cap(
+    streak: int | None, prior: int, amount: int
+) -> None:
     """EUR 80 x 25% per day, with certified work and room in the 45-day bank."""
-    episode = SicknessEpisode("s", _FIRST, date(2026, 3, 12), continuous_work_days_before=streak, inps_recognized=True, contractual_daily_wage_by_year={2026: Decimal(80)})
+    episode = SicknessEpisode(
+        "s",
+        _FIRST,
+        date(2026, 3, 12),
+        continuous_work_days_before=streak,
+        inps_recognized=True,
+        contractual_daily_wage_by_year={2026: Decimal(80)},
+    )
     zero = PeriodState.zero()
-    history = () if not prior else (replace(episode, episode_id="p", started_on=date(2026, 1, 1), ended_on=date(2026, 2, 12)),)
+    history = (
+        ()
+        if not prior
+        else (
+            replace(
+                episode,
+                episode_id="p",
+                started_on=date(2026, 1, 1),
+                ended_on=date(2026, 2, 12),
+            ),
+        )
+    )
     result = commercio_run(
-        episode, ccnl_id=_AGREEMENT, level_code="4", category=WorkerCategory.OPERAIO,
-        roles=frozenset({"florovivaista"}), contract_type=FixedTerm(planned_months=12),
+        episode,
+        ccnl_id=_AGREEMENT,
+        level_code="4",
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"florovivaista"}),
+        contract_type=FixedTerm(planned_months=12),
         employment_period=EmploymentPeriod(date(2025, 10, 1)),
         employer=replace(EMPLOYER, extra_legem_fund_member=False),
         opening=replace(zero, accrual=replace(zero.accrual, sickness_episodes=history)),
     )
-    assert sum(i.amount for i in result.pay_items if i.item_id.endswith(("_crnz", "_intg"))) == Decimal(amount)
-    assert any(i.code == "sickness_continuous_work_unknown" for i in result.issues) == (streak is None)
+    assert sum(
+        i.amount for i in result.pay_items if i.item_id.endswith(("_crnz", "_intg"))
+    ) == Decimal(amount)
+    assert any(i.code == "sickness_continuous_work_unknown" for i in result.issues) == (
+        streak is None
+    )

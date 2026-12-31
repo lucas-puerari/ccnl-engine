@@ -47,7 +47,10 @@ def test_extra_months_stop_only_in_shared_unpaid_bank() -> None:
     assert not late_sickness_days([illness], (), ccnl, _NEW)
     expected = {_DAY + timedelta(days=n) for n in range(180, 240)}
     assert late_sickness_days([oncology], (), ccnl, _NEW) == expected
-    assert late_sickness_days([oncology], (), ccnl, replace(_NEW, disabled=True)) == expected
+    assert (
+        late_sickness_days([oncology], (), ccnl, replace(_NEW, disabled=True))
+        == expected
+    )
 
 
 @pytest.mark.parametrize(
