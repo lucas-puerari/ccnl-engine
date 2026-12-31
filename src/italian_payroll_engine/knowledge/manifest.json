@@ -1088,7 +1088,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/gas-acqua-utilitalia",
       "ruleset_version": "2026.2",
-      "source_hash": "84170125d8b9022179e11bfbb896ed03d5da063bd2a654e17a75545f6925722d",
+      "source_hash": "14f859f501613a67b2a79060bb5e9958c705b2a318168a98d2974a5fb5e956de",
       "source_type": "contracting_party",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/gas-acqua-utilitalia.json.gz"
@@ -3678,7 +3678,7 @@
       "valid_to": null,
       "ruleset_id": null,
       "ruleset_version": null,
-      "source_hash": "b1484818c825ced2ddea503dd83c5329387ae2d33ee463ed02fe70e2585bcaac",
+      "source_hash": "e21cf2ea14f427d4d15c479d112e4d2b08ff456e880787ea92371e45b067d669",
       "source_type": null,
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "census/gas-acqua-utilitalia.json.gz",

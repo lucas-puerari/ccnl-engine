@@ -152,7 +152,7 @@
       "calculation": "src/italian_payroll_engine: base_salary",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Match all text variants and collect a variant-specific pytest node; src/italian_payroll_engine/knowledge/agreement/gas-acqua-utilitalia.json#parameters.hourly_divisor"
+      "remediation": "The hourly divisor 167 is tested. Add a schedule-sensitive hourly daily quota (Art. 35(5), PDF p. 118) using agreed weekly hours and workdays, including the 1 January 2026 hours change (Art. 23(2)); leave unpaid-day posting derived."
     },
     {
       "id": "base_salary_increase_calendar",
@@ -1607,7 +1607,7 @@
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Verify full pay during workplace injury until clinical recovery; collect a specific pytest node."
+      "remediation": "Art. 32(11-16), PDF p. 114: use full gross global pay and advance public indemnity with the existing advance and excess options. Add a schedule-sensitive Art. 35 daily comparator and recognition and recovery-or-stabilization facts, including the probation cap; keep clinical job protection separate from payment."
     }
   ]
 }

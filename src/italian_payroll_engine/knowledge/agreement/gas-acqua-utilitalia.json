@@ -2391,7 +2391,7 @@
     "effective_from": "2022-10-01",
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
-    "source_hash": "84170125d8b9022179e11bfbb896ed03d5da063bd2a654e17a75545f6925722d",
+    "source_hash": "14f859f501613a67b2a79060bb5e9958c705b2a318168a98d2974a5fb5e956de",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3110,19 +3110,18 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-gas-acqua-2024",
-            "title": "CCNL Gas e Acqua (Utilitalia / FederGasAcqua) 2022-2025",
-            "kind": "tabella_retributiva",
-            "url": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf"
+            "document_id": "ccnl-gas-acqua-2025-integrale",
+            "title": "CCNL Gas-Acqua 8 maggio 2025, testo integrale",
+            "kind": "associazione",
+            "url": "https://www.smatorino.it/wp-content/uploads/2026/08/CCNL-GAS-ACQUA-2025.pdf",
+            "sha256": "a9bfe082f2d84f22b016c2423c6c041179ca9494b8f5d8dd57449d04b01c3292",
+            "published_on": "2025-05-08"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "118",
+          "section": "Art. 35(5), with Art. 23(2), PDF pp. 92-93",
+          "quote": "la retribuzione giornaliera si\n   ottiene moltiplicando la retribuzione oraria per il numero delle ore settimanali di\n   lavoro diviso per il numero dei giorni lavorativi della settimana."
         },
-        "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2022-01-01"
-        }
+        "transformation": "Hourly pay is monthly pay divided by 167. The contractual daily quota multiplies that by weekly hours divided by working days in the week. Art. 23(2) normally allows five or six days and reduces the average full-time week from 38.5 to 38 hours on 1 January 2026. A static by_hourly daily_hours would misprice one schedule or period. Keep the existing fallback unchanged and the unpaid-day rule derived pending a schedule-sensitive quota and second reading."
       }
     },
     "leave_rules": {
