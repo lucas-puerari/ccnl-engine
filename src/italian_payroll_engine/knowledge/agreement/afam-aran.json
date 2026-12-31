@@ -6327,6 +6327,10 @@
       {
         "kind": "info",
         "text": "ALLOWANCES: RPD of the docenti (Tabella D3) and RPR of the ricercatori (D4) by band of anzianità di servizio (0-14, 15-27, 28 years and more), the CIA of operatori, assistenti and funzionari (D6), 12 instalments; the retribuzione di posizione parte fissa of the Elevate Qualificazioni (D5), annual over 12 (assumed). The banded allowances need the seniority of the worker."
+      },
+      {
+        "kind": "source",
+        "text": "Workplace conduct, not a payroll rule. CCNL AFAM 2002-2005, Art. 18, PDF and printed p. 17: “Ciascuna istituzione dà applicazione, con proprio atto, al codice di condotta”. The institution adopts and communicates its conduct code. No payslip amount is set. The example annex was not found in local text. Evidence derived and unverified."
       }
     ]
   },
@@ -6336,7 +6340,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "d90ff39bb5a0e19c4b1dda3b0b274e7beea75b5de688b484df358a6a1aa17f56",
+    "source_hash": "8b51e17d7468e7e94f1b7d1685a975da0ad3c9b3817c6327a46f01c45770aaf9",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },
