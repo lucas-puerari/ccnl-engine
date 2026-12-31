@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 169.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -25,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **I2** | 1.433,46 € | 1.468,46 € | 1.488,46 € | +20,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Sistemazioni+Idraulico-Forestali+e+Idraulico-Agraria+%28Impiegati%29&level=I2&shown=1433.46+from+2026-01-01%3B+1468.46+from+2027-01-01%3B+1488.46+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
 | **I1** | 1.325,73 € | 1.358,14 € | 1.376,66 € | +18,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Sistemazioni+Idraulico-Forestali+e+Idraulico-Agraria+%28Impiegati%29&level=I1&shown=1325.73+from+2026-01-01%3B+1358.14+from+2027-01-01%3B+1376.66+from+2028-01-01&details=contract+page%2C+rules+2026.1) |
 
-**Fonte dei minimi:** [Accordo di rinnovo del CCNL per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 2025 (FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_idraulico-forestale-Accordo-di_rinnovo_2025.pdf), p. 31.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 12.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -43,61 +41,81 @@ Uno scatto ogni 24 mesi, al massimo 12.
 | **I6** | 33,05 € | 1° gennaio 2026 |
 | **I6Q** | 33,05 € | 1° gennaio 2026 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello I2: apprendistato I2 20mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 20 | un livello sotto |
-    | 20 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello I3: apprendistato I3 22mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 16 | un livello sotto |
-    | 16 | fine | come il livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello I4: apprendistato I4 32mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli I5, I6: apprendistato I5I6 36mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Scadenza del contratto
 
-??? note "Per il livello I6Q: apprendistato I6Q 36mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 3 livelli sotto |
-    | 12 | 24 | 2 livelli sotto |
-    | 24 | fine | come il livello finale |
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Fine del rapporto e TFR: 1 clausola, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Arts. 27, 34-36 | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `ind_funzione_transition_date`: chiuso con una fonte
-- `structural_rules_from_2021_text`: chiuso con una fonte
+    ??? note "Per il livello I2: apprendistato I2 20mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
 
-[Note di chiusura nel registro tecnico](register/sistemazioni-idraulico-forestali-impiegati.md#voci-chiuse).
+    ??? note "Per il livello I3: apprendistato I3 22mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 16 | un livello sotto |
+        | 16 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per il livello I4: apprendistato I4 32mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
 
-- [Registro tecnico](register/sistemazioni-idraulico-forestali-impiegati.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli I5, I6: apprendistato I5I6 36mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello I6Q: apprendistato I6Q 36mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 3 livelli sotto |
+        | 12 | 24 | 2 livelli sotto |
+        | 24 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 169.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Accordo di rinnovo del CCNL per gli addetti ai lavori di sistemazione idraulico-forestale e idraulico-agraria, 2025 (FLAI-CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL_idraulico-forestale-Accordo-di_rinnovo_2025.pdf), p. 31.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `ind_funzione_transition_date`: chiuso con una fonte
+    - `structural_rules_from_2021_text`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/sistemazioni-idraulico-forestali-impiegati.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/sistemazioni-idraulico-forestali-impiegati.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 169.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -26,13 +26,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **9** | 1.555,04 € | 1.575,27 € | +20,23 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comunicazione%2C+Informatica+e+Servizi+Innovativi+PMI+%E2%80%94+Settore+Informatico&level=9&shown=1555.04+from+2026-01-01%3B+1575.27+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **10** | 1.426,58 € | 1.444,33 € | +17,75 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Comunicazione%2C+Informatica+e+Servizi+Innovativi+PMI+%E2%80%94+Settore+Informatico&level=10&shown=1426.58+from+2026-01-01%3B+1444.33+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350), p. 12.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -48,40 +46,28 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **9** | 11,88 € | 1° settembre 2023 |
 | **10** | 11,62 € | 1° settembre 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 1, 2, 3, 4, 5, 6, 7: professionalizzante 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
 
-??? note "Per i livelli 1, 2, 3, 4, 5, 6, 7: professionalizzante 30"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 20 | un livello sotto |
-    | 20 | fine | come il livello finale |
+22,5 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 1, 2, 3, 4, 5, 6, 7: professionalizzante 24"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 8 | 2 livelli sotto |
-    | 8 | 16 | un livello sotto |
-    | 16 | fine | come il livello finale |
+- Con la settimana di 6 giorni: 27 giorni.
 
-??? note "Per i livelli 8, 9: automatico it"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | un livello sotto |
-    | 18 | fine | come il livello finale |
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 10 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -215,7 +201,42 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 74, p. 116 | calcolata |
     | Trattamento di fine rapporto | Art. 74 | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/informatica-pmi-unimatica.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 1, 2, 3, 4, 5, 6, 7: professionalizzante 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per i livelli 1, 2, 3, 4, 5, 6, 7: professionalizzante 30"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
+
+    ??? note "Per i livelli 1, 2, 3, 4, 5, 6, 7: professionalizzante 24"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 8 | 2 livelli sotto |
+        | 8 | 16 | un livello sotto |
+        | 16 | fine | come il livello finale |
+
+    ??? note "Per i livelli 8, 9: automatico it"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | un livello sotto |
+        | 18 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 169.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL UNIGEC/UNIMATICA Confapi, ipotesi di rinnovo 8 aprile 2025 e verbale correttivo 14 aprile 2025 (CNEL 216350)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216350), p. 12.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/informatica-pmi-unimatica.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

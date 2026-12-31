@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 174.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° ottobre 2026 | Dal 1° marzo 2027 | Dal 1° ottobre 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -26,15 +26,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **7** | 1.917,53 € | 1.995,62 € | 2.021,65 € | +26,03 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=7&shown=1917.53+from+2026-10-01%3B+1995.62+from+2027-03-01%3B+2021.65+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 | **8** | 1.701,38 € | 1.767,55 € | 1.789,61 € | +22,06 € | 10,33 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Materiali+da+Costruzione+PMI+%E2%80%94+Lapidei+%28CONFAPI+ANIEM%29&level=8&shown=1701.38+from+2026-10-01%3B+1767.55+from+2027-03-01%3B+1789.61+from+2027-10-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata](https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf), p. 20.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -47,27 +45,24 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **2** | 11,83 € | 1° aprile 2019 |
 | **1** | 12,76 € | 1° aprile 2019 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 1, 2, 3, 4, 5: professional standard"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per il livello 6: professional level six"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 2 livelli sotto |
-    | 6 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
+I giorni di ferie non sono nei dati di questa pagina.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -217,7 +212,29 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 8(b) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto (4 clausole) | Art. 70 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/materiali-costruzione-lapidei-confapi.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 1, 2, 3, 4, 5: professional standard"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 6: professional level six"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 2 livelli sotto |
+        | 6 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 174.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo per il rinnovo del CCNL Materiali da costruzione PMI (lapidei, laterizi, cemento), 25 novembre 2026 (CONFAPI ANIEM, FENEALUIL, FILCA, FILLEA), scansione firmata](https://www.filleacgil.net/images/DAL-2024/MATERIALI_dipartimento/MATERIALI/ALL.1_DEF_ACCORDO_rinnovo_ccnl_Materiali_25nov2026.pdf), p. 20.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/materiali-costruzione-lapidei-confapi.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 168.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° novembre 2026 | Dal 1° febbraio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -25,15 +25,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **VI** | 1.048,33 € | 1.080,77 € | +32,44 € | 519,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=VI&shown=1048.33+from+2026-11-01%3B+1080.77+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 | **VII** | 897,53 € | 925,31 € | +27,78 € | 517,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=Distribuzione+Moderna+Organizzata+%E2%80%94+Federdistribuzione&level=VII&shown=897.53+from+2026-11-01%3B+925.31+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)](https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf), p. 98.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 10.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -48,37 +46,28 @@ Uno scatto ogni 36 mesi, al massimo 10.
 | **OV1** | 15,50 € | 1° aprile 2023 |
 | **OV2** | 14,46 € | 1° aprile 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli II, III, IV, V: standard II V"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | fine | un livello sotto |
+## Ferie
 
-??? note "Per il livello VI: standard VI"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | fine | come il livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli II, III: tabella b 48 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | 2 livelli sotto |
-    | 24 | fine | un livello sotto |
+I giorni sono contati su una settimana di 6 giorni lavorativi.
 
-??? note "Per il livello IV: tabella b 42 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 21 | 2 livelli sotto |
-    | 21 | fine | un livello sotto |
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 16 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -272,14 +261,45 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 233 | calcolata |
     | Trattamento di fine rapporto | Art. 235 (p. 126) | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `commission_guarantee`: chiuso con una fonte
-- `health_and_bilateral_funds`: chiuso con una fonte
+    ??? note "Per i livelli II, III, IV, V: standard II V"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | fine | un livello sotto |
 
-[Note di chiusura nel registro tecnico](register/dmo-federdistribuzione.md#voci-chiuse).
+    ??? note "Per il livello VI: standard VI"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | fine | come il livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli II, III: tabella b 48 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | 2 livelli sotto |
+        | 24 | fine | un livello sotto |
 
-- [Registro tecnico](register/dmo-federdistribuzione.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello IV: tabella b 42 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 21 | 2 livelli sotto |
+        | 21 | fine | un livello sotto |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 168.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Distribuzione Moderna Organizzata, Testo Unico 29 settembre 2025 (Federdistribuzione)](https://www.federdistribuzione.it/wp-content/uploads/2026/04/Testo-Unico-CCNL-DMO.pdf), p. 98.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `commission_guarantee`: chiuso con una fonte
+    - `health_and_bilateral_funds`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/dmo-federdistribuzione.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/dmo-federdistribuzione.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

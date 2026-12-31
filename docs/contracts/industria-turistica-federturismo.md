@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 172.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° maggio 2026 | Dal 1° aprile 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -115,13 +115,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
     | **D1** | 1.536,85 € | 1.581,96 € | +45,11 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=D1&shown=1536.85+from+2026-05-01%3B+1581.96+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
     | **D2** | 1.420,30 € | 1.461,99 € | +41,69 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industria+Turistica+%28Federturismo+Confindustria%29%2C+stabilimenti+balneari+terza+quarta+categoria&level=D2&shown=1420.30+from+2026-05-01%3B+1461.99+from+2027-04-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Federturismo Confindustria, circolare 'Tabelle retributive CCNL Industria Turistica' del 16 gennaio 2025 (rinnovo del 21 dicembre 2024)](https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html), p. 1.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 6.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -135,34 +133,26 @@ Uno scatto ogni 36 mesi, al massimo 6.
 | **A2** | 39,25 € | 1° gennaio 2025 |
 | **A1** | 40,80 € | 1° gennaio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli B2, C1, C2, C3: professionalizzante 2 sotto"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
+## Ferie
 
-??? note "Per i livelli B2, C1, C2, C3, D1: professionalizzante 1 sotto"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli B2, C1, C2, C3, D1: professionalizzante 0 sotto"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli B2, C1, C2, C3, D1: cicli stagionali"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-    | 0 | fine | come il livello finale |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 19 clausole, 16 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -374,14 +364,42 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 150 | calcolata |
     | Trattamento di fine rapporto | Articolo 215 | non cambia la busta paga |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `seniority_cadence_unconfirmed`: chiuso con una fonte
-- `seasonal_business_notice`: chiuso con una fonte
+    ??? note "Per i livelli B2, C1, C2, C3: professionalizzante 2 sotto"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
 
-[Note di chiusura nel registro tecnico](register/industria-turistica-federturismo.md#voci-chiuse).
+    ??? note "Per i livelli B2, C1, C2, C3, D1: professionalizzante 1 sotto"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
 
-## Per saperne di più
+    ??? note "Per i livelli B2, C1, C2, C3, D1: professionalizzante 0 sotto"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
 
-- [Registro tecnico](register/industria-turistica-federturismo.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli B2, C1, C2, C3, D1: cicli stagionali"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+        | 0 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 172.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Federturismo Confindustria, circolare 'Tabelle retributive CCNL Industria Turistica' del 16 gennaio 2025 (rinnovo del 21 dicembre 2024)](https://www.federturismo.it/it/documenti/documenti/12210-circolare-tabelle-retributive-ccnl-news-16-gennaio-2025/file.html), p. 1.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `seniority_cadence_unconfirmed`: chiuso con una fonte
+    - `seasonal_business_notice`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/industria-turistica-federturismo.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/industria-turistica-federturismo.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

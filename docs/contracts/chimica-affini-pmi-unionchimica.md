@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | B018 |
 | **Ultimo rinnovo** | 23 febbraio 2026 |
-| **Scadenza** | 31 dicembre 2028 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 94 su 94 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 175.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° aprile 2027 | Dal 1° dicembre 2027 | Dal 1° giugno 2028 | Dal 1° dicembre 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -24,13 +23,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **B** | 1.830,43 € | 1.878,58 € | 1.898,80 € | 1.956,58 € | 1.971,99 € | +15,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Chimica+e+Affini+PMI+%E2%80%94+Unionchimica+Confapi&level=B&shown=1830.43+from+2026-01-01%3B+1878.58+from+2027-04-01%3B+1898.80+from+2027-12-01%3B+1956.58+from+2028-06-01%3B+1971.99+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 | **A** | 1.690,69 € | 1.732,50 € | 1.750,06 € | 1.800,23 € | 1.813,61 € | +13,38 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Chimica+e+Affini+PMI+%E2%80%94+Unionchimica+Confapi&level=A&shown=1690.69+from+2026-01-01%3B+1732.50+from+2027-04-01%3B+1750.06+from+2027-12-01%3B+1800.23+from+2028-06-01%3B+1813.61+from+2028-12-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [chimica-affini-pmi-unionchimica: accordo-2026-02-23.pdf](https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf), p. 18.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -43,29 +40,37 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **G** | 20,66 € | 1° gennaio 2026 |
 | **H** | 23,24 € | 1° gennaio 2026 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli C, D, E, F, G, H: professionalizzante C H"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | fine | un livello sotto |
+## Ferie
 
-??? note "Per il livello B: professionalizzante B"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
 
-??? note "Per il livello A: professionalizzante A"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | come il livello finale |
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 20 |
+| Dopo 11 anni | 25 |
+
+Alcuni gruppi hanno regole diverse:
+
+- Categoria operaio: all'inizio 20 giorni, dopo 11 anni 23 giorni, dopo 19 anni 25 giorni.
+- Settore concia: all'inizio 20 giorni, dopo 10 anni 24 giorni, dopo 18 anni 25 giorni.
+- Settore concia, categoria operaio: all'inizio 20 giorni, dopo 10 anni 23 giorni, dopo 18 anni 24 giorni.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2028.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 10 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -185,7 +190,31 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 63 | calcolata |
     | Trattamento di fine rapporto | Art. 63 | non cambia la busta paga |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/chimica-affini-pmi-unionchimica.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli C, D, E, F, G, H: professionalizzante C H"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | fine | un livello sotto |
+
+    ??? note "Per il livello B: professionalizzante B"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+    ??? note "Per il livello A: professionalizzante A"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 175.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [chimica-affini-pmi-unionchimica: accordo-2026-02-23.pdf](https://a0e3h6.emailsp.com/assets/1/All.%202%20Ipotesi%20di%20accordo%2023.02.2026.pdf), p. 18.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/chimica-affini-pmi-unionchimica.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

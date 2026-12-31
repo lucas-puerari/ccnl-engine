@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 172.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° settembre 2026 | Dal 1° giugno 2027 | Dal 1° dicembre 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -25,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **6** | 1.491,57 € | 1.516,52 € | 1.549,78 € | +33,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=6&shown=1491.57+from+2026-09-01%3B+1516.52+from+2027-06-01%3B+1549.78+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 | **7** | 1.390,20 € | 1.412,59 € | 1.442,45 € | +29,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+da+aziende+dei+settori+Pubblici+Esercizi%2C+Ristorazione+Collettiva+e+Commerciale+e+Turismo+-+Ristorazione+collettiva+%28aziende+dell%27art.+1+c.+1+par.+II%29&level=7&shown=1390.20+from+2026-09-01%3B+1412.59+from+2027-06-01%3B+1442.45+from+2027-12-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)](https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf), p. 2.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 48 mesi, al massimo 6.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -46,54 +44,26 @@ Uno scatto ogni 48 mesi, al massimo 6.
 | **6** | 30,99 € | 1° giugno 2024 |
 | **7** | 30,47 € | 1° giugno 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 2, 3, 4, 5, 6s: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per il livello 6: professionalizzante 24 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | fine | 100% del livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 2, 3: professionalizzante 48 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | 48 | 95% del livello finale |
-    | 48 | fine | 100% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per il livello 4: professionalizzante 42 mesi"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | 42 | 95% del livello finale |
-    | 42 | fine | 100% del livello finale |
+## Scadenza del contratto
 
-??? note "Per i livelli 2, 3, 4, 5, 6s, 6: professionalizzante stagionale"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 95% del livello finale |
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 18 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -266,13 +236,61 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 217 [↗](https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf) | calcolata |
     | Trattamento di fine rapporto | Articolo 217 comma 3 [↗](https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf) | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `health_and_bilateral_funds`: chiuso con una fonte
+    ??? note "Per i livelli 2, 3, 4, 5, 6s: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md#voci-chiuse).
+    ??? note "Per il livello 6: professionalizzante 24 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | fine | 100% del livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli 2, 3: professionalizzante 48 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | 48 | 95% del livello finale |
+        | 48 | fine | 100% del livello finale |
 
-- [Registro tecnico](register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 4: professionalizzante 42 mesi"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | 42 | 95% del livello finale |
+        | 42 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 2, 3, 4, 5, 6s, 6: professionalizzante stagionale"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 95% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 172.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Accordo integrativo all'ipotesi d'accordo di rinnovo del CCNL Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo del 5 giugno 2024 (26 giugno 2024)](https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ACCORDO-INTEGRATIVO_Tabelle-Retributive_CCNL_P_E_Risto_Collettiva_Commerciale_Turismo.pdf), p. 2.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `health_and_bilateral_funds`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

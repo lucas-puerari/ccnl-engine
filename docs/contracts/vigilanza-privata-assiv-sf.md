@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° aprile 2026 | Dal 1° dicembre 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -23,13 +23,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **D** | 1.281,43 € | 1.300,00 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=D&shown=1281.43+from+2026-04-01%3B+1300.00+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 | **E** | 1.188,57 € | 1.207,14 € | +18,57 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituti+e+Imprese+di+Vigilanza+Privata+e+Servizi+Fiduciari+%E2%80%94+ASSIV%2FANIVP%2FUNIV+%28Servizi+fiduciari%29&level=E&shown=1188.57+from+2026-04-01%3B+1207.14+from+2026-12-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [CCNL Vigilanza privata, servizi fiduciari: tabelle retributive firmate 16 febbraio 2024](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf), p. 2.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 6.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -39,18 +37,28 @@ Uno scatto ogni 36 mesi, al massimo 6.
 | **D** | 15,00 € | 1° giugno 2023 |
 | **E** | 0,00 € | 1° giugno 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli E, D, C, B, A: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 100% del livello finale |
+## Ferie
+
+26 giorni di ferie all'anno, a tempo pieno.
+
+- Con la settimana di 5 giorni: 22 giorni.
+
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 15 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -192,7 +200,20 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | arts. 141-142 | non ancora calcolata |
     | Trattamento di fine rapporto | arts. 68-70 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/vigilanza-privata-assiv-sf.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli E, D, C, B, A: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Vigilanza privata, servizi fiduciari: tabelle retributive firmate 16 febbraio 2024](https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf), p. 2.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/vigilanza-privata-assiv-sf.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

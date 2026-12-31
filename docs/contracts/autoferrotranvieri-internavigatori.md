@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 195.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° marzo 2025 | Dal 1° agosto 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -51,13 +51,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **110** | 1.367,15 € | 1.430,01 € | +62,86 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=110&shown=1367.15+from+2025-03-01%3B+1430.01+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 | **100** | 1.288,97 € | 1.346,11 € | +57,14 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Autoferrotranvieri+e+Internavigatori+%28Mobilita%2FTPL%29&level=100&shown=1288.97+from+2025-03-01%3B+1346.11+from+2026-08-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [tabella-autoferro-pdf](https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf).
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 6.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -95,18 +93,32 @@ Uno scatto ogni 24 mesi, al massimo 6.
 | **230** | 35,25 € | 11 dicembre 2024 |
 | **250** | 38,31 € | 11 dicembre 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 100, 110, 116, 121, 123, 129, 130, 135, 138, 139, 140, 143, 145, 151, 153, 154, 155, 158, 160, 165, 170, 175, 178, 180, 183, 188, 190, 193, 202, 205, 210, 230, 250: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 100% del livello finale |
+## Ferie
+
+Giorni di ferie all'anno, a tempo pieno, secondo l'anzianità.
+
+| Anzianità | Giorni all'anno |
+|---|---:|
+| All'inizio | 24 |
+| Dopo 10 anni | 25 |
+| Dopo 20 anni | 26 |
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 47 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -310,7 +322,20 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Priamo punto 12 | non ancora calcolata |
     | Trattamento di fine rapporto | Priamo verbale 18 dicembre 2000 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/autoferrotranvieri-internavigatori.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 100, 110, 116, 121, 123, 129, 130, 135, 138, 139, 140, 143, 145, 151, 153, 154, 155, 158, 160, 165, 170, 175, 178, 180, 183, 188, 190, 193, 202, 205, 210, 230, 250: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 195.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [tabella-autoferro-pdf](https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/autoferrotranvieri-internavigatori.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

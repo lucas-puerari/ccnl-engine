@@ -12,7 +12,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Any, Final
 from urllib.parse import urlencode
 
-from scripts.documentation.contract_page.italian import cell, day, euro
+from scripts.documentation.contract_page.italian import cell, collapsed, day, euro
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -168,11 +168,26 @@ def _minimum_table(contract: _Contract, tables: dict[str, Periods]) -> list[str]
         *rows,
         "",
         *(
-            ["La paga base del mese è il minimo più contingenza ed EDR.", ""]
+            [
+                (
+                    "La paga base del mese è il minimo più contingenza ed EDR."
+                    " Sono due quote fisse in più: la contingenza e l'elemento"
+                    " distinto della retribuzione (EDR)."
+                ),
+                "",
+            ]
             if fixed
             else []
         ),
     ]
+
+
+def _base_tables(levels: list[dict[str, Any]]) -> dict[str, Periods]:
+    return {
+        level["code"]: level["base_salary"]["periods"]
+        for level in levels
+        if (level.get("base_salary") or {}).get("periods")
+    }
 
 
 def _source_line(tables: dict[str, Periods]) -> list[str]:
@@ -196,24 +211,6 @@ def _source_line(tables: dict[str, Periods]) -> list[str]:
     return [f"**Fonte dei minimi:** {'; '.join(found.values())}.", ""] if found else []
 
 
-def _terms(parameters: dict[str, Any]) -> list[str]:
-    """Return the monthly payments of a year and the hourly divisor.
-
-    Returns:
-        One line of plain text, then a blank one.
-    """
-    months = parameters["additional_months"]["periods"][-1]["value"]
-    divisor = parameters["hourly_divisor"]["periods"][-1]["value"]
-    return [
-        (
-            f"Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono"
-            f" {str(months).replace('.', ',')} all'anno. Per la paga oraria si"
-            f" divide per {str(divisor).replace('.', ',')}."
-        ),
-        "",
-    ]
-
-
 def minimum_lines(data: dict[str, Any]) -> list[str]:
     """Return the minimum of each level, by the date it starts from.
 
@@ -228,13 +225,16 @@ def minimum_lines(data: dict[str, Any]) -> list[str]:
         checked=reviews[-1].get("date") or "9999-12-31",
         levels=levels,
     )
-    tables = {
-        level["code"]: level["base_salary"]["periods"]
-        for level in levels
-        if (level.get("base_salary") or {}).get("periods")
-    }
-    lines = ["## Minimo per livello", "", *_terms(data["parameters"])]
-    lines.extend(_minimum_table(contract, tables))
+    lines = [
+        "## Minimo per livello",
+        "",
+        (
+            "Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e"
+            " contributi)."
+        ),
+        "",
+    ]
+    lines.extend(_minimum_table(contract, _base_tables(levels)))
     for sector in sorted({
         sector
         for level in levels
@@ -249,16 +249,35 @@ def minimum_lines(data: dict[str, Any]) -> list[str]:
         table = _minimum_table(replace(contract, name=f"{contract.name}, {words}"), own)
         lines.append(f'??? note "Minimi del settore: {words}"')
         lines.extend(f"    {line}".rstrip() for line in table)
-    if any(level.get("base_salary_by_cohort") for level in levels):
-        lines.extend([
+    return lines
+
+
+def minimum_notes(data: dict[str, Any]) -> list[str]:
+    """Return what completes the minimums, in closed blocks.
+
+    Returns:
+        Markdown lines: the hourly pay, then the source of the amounts.
+    """
+    divisor = data["parameters"]["hourly_divisor"]["periods"][-1]["value"]
+    lines = collapsed(
+        "Paga oraria",
+        [
             (
-                "Per chi è stato assunto prima di una certa data alcuni livelli"
-                " hanno un minimo diverso: è nel file dei dati, collegato dal"
-                " registro tecnico."
-            ),
-            "",
-        ])
-    return [*lines, *_source_line(tables)]
+                "Per avere la paga di un'ora si divide la paga del mese per"
+                f" {str(divisor).replace('.', ',')}."
+            )
+        ],
+    )
+    notes = _source_line(_base_tables(_ordered(data["levels"])))
+    if any(level.get("base_salary_by_cohort") for level in data["levels"]):
+        notes.append(
+            "Per chi è stato assunto prima di una certa data alcuni livelli"
+            " hanno un minimo diverso: è nel file dei dati, collegato dal"
+            " registro tecnico."
+        )
+    if notes:
+        lines.extend(collapsed("Da dove vengono i minimi", notes))
+    return lines
 
 
 def seniority_lines(parameters: dict[str, Any]) -> list[str]:
@@ -280,6 +299,10 @@ def seniority_lines(parameters: dict[str, Any]) -> list[str]:
     lines = ["## Scatti di anzianità", ""]
     if rule:
         lines.extend([f"{', '.join(rule).capitalize()}.", ""])
+    lines.extend([
+        "Lo scatto è un aumento che arriva con gli anni nella stessa azienda.",
+        "",
+    ])
     lines.extend(["| Livello | Scatto al mese | Dal |", "|---|---:|---|"])
     for code, value in amounts.items():
         periods = value.get("periods", []) if isinstance(value, dict) else []
@@ -313,7 +336,7 @@ def _apprentice_pay(period: dict[str, Any]) -> str:
 def _phase(period: dict[str, Any]) -> str:
     end = period.get("months_until")
     return (
-        f"    | {period.get('months_from', '-')}"
+        f"| {period.get('months_from', '-')}"
         f" | {'fine' if end is None else end} | {_apprentice_pay(period)} |"
     )
 
@@ -327,8 +350,6 @@ def apprentice_lines(tracks: list[dict[str, Any]]) -> list[str]:
     if not tracks:
         return []
     lines = [
-        "## Apprendistato",
-        "",
         (
             "La paga dell'apprendista cresce a fasi: una percentuale della paga"
             " del livello finale, oppure la paga di uno o più livelli sotto."
@@ -339,15 +360,15 @@ def apprentice_lines(tracks: list[dict[str, Any]]) -> list[str]:
         name = str(track.get("name") or track.get("type", "")).replace("_", " ")
         levels = track.get("destination_levels", [])
         final = "Per il livello" if len(levels) == 1 else "Per i livelli"
-        lines.append(f'??? note "{final} {", ".join(levels) or "-"}: {name}"')
         periods = track.get("periods", [])
-        if periods:
-            lines.extend([
-                "    | Dal mese | Al mese | Paga |",
-                "    |---:|---:|---|",
+        phases = (
+            [
+                "| Dal mese | Al mese | Paga |",
+                "|---:|---:|---|",
                 *(_phase(period) for period in periods),
-            ])
-        else:
-            lines.append("    Le fasi non sono nei dati.")
-        lines.append("")
-    return lines
+            ]
+            if periods
+            else ["Le fasi non sono nei dati."]
+        )
+        lines.extend(collapsed(f"{final} {', '.join(levels) or '-'}: {name}", phases))
+    return collapsed("Apprendistato: la paga di chi impara il lavoro", lines)

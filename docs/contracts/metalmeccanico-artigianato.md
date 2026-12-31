@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | C030 |
 | **Ultimo rinnovo** | 19 novembre 2024 |
-| **Scadenza** | 31 dicembre 2026 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 203 su 203 |
 | **Ultimo controllo** | 26 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° marzo 2026 | Dal 1° novembre 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -58,13 +57,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
     | **5** | 1.709,27 € | 1.750,51 € | +41,24 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+restauro&level=5&shown=1709.27+from+2026-03-01%3B+1750.51+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
     | **6** | 1.632,04 € | 1.671,42 € | +39,38 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Metalmeccanica+e+Installazione+di+Impianti+%E2%80%94+Artigianato%2C+restauro&level=6&shown=1632.04+from+2026-03-01%3B+1671.42+from+2026-11-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Accordo di rinnovo del CCNL Area Meccanica artigianato 19 novembre 2024 e verbale integrativo 25 novembre 2024 (scansione firmata)](https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf), p. 28-29.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -77,74 +74,35 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **5** | 20,24 € | 1° gennaio 2022 |
 | **6** | 18,40 € | 1° gennaio 2022 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli 5, 4, 3, 2bis, 2, 1, 1S: operai"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 78% del livello finale |
-    | 24 | 30 | 80% del livello finale |
-    | 30 | 36 | 85% del livello finale |
-    | 36 | 42 | 88% del livello finale |
-    | 42 | 48 | 92% del livello finale |
-    | 48 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli 5, 4, 3, 2, 1, 1S: impiegati"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 80% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+20 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 5: impiegati centralinisti"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 80% del livello finale |
-    | 24 | fine | 100% del livello finale |
+- Con la settimana di 6 giorni: 24 giorni.
 
-??? note "Per il livello 2: restauro livello 2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | 48 | 95% del livello finale |
-    | 48 | fine | 100% del livello finale |
+Alcuni gruppi hanno regole diverse:
 
-??? note "Per i livelli 5, 4, 3: restauro livelli 3 5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 78% del livello finale |
-    | 24 | 30 | 80% del livello finale |
-    | 30 | 36 | 85% del livello finale |
-    | 36 | 42 | 88% del livello finale |
-    | 42 | 48 | 92% del livello finale |
-    | 48 | fine | 100% del livello finale |
+- Categoria impiegato: all'inizio 20 giorni, dopo 18 anni 25 giorni.
+    - Con la settimana di 6 giorni: all'inizio 24 giorni, dopo 18 anni 29 giorni.
+- Categoria quadro: all'inizio 20 giorni, dopo 18 anni 25 giorni.
+    - Con la settimana di 6 giorni: all'inizio 24 giorni, dopo 18 anni 29 giorni.
 
-??? note "Per i livelli 5, 4: restauro amministrazione"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 18 | 75% del livello finale |
-    | 18 | 24 | 80% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+In casi particolari i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2026.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 12 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -365,7 +323,76 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 68 (EBNA 2026, p. 203) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | non cambia la busta paga |
     | Trattamento di fine rapporto | Arts. 63 e 68 (EBNA 2026, pp. 194 e 203) [↗](https://www.ebna.it/wp-content/uploads/2026/05/EBNA-CCNL-2026.pdf) | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/metalmeccanico-artigianato.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 5, 4, 3, 2bis, 2, 1, 1S: operai"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 78% del livello finale |
+        | 24 | 30 | 80% del livello finale |
+        | 30 | 36 | 85% del livello finale |
+        | 36 | 42 | 88% del livello finale |
+        | 42 | 48 | 92% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 5, 4, 3, 2, 1, 1S: impiegati"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 80% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 5: impiegati centralinisti"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 80% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2: restauro livello 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | 48 | 95% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 5, 4, 3: restauro livelli 3 5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 78% del livello finale |
+        | 24 | 30 | 80% del livello finale |
+        | 30 | 36 | 85% del livello finale |
+        | 36 | 42 | 88% del livello finale |
+        | 42 | 48 | 92% del livello finale |
+        | 48 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 5, 4: restauro amministrazione"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 18 | 75% del livello finale |
+        | 18 | 24 | 80% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Accordo di rinnovo del CCNL Area Meccanica artigianato 19 novembre 2024 e verbale integrativo 25 novembre 2024 (scansione firmata)](https://confartigianatomarcatrevigiana.it/wp-content/uploads/2024/11/CCNL-MEC-ART.19.11.2425.11.24-BW.pdf), p. 28-29.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/metalmeccanico-artigianato.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

@@ -4,14 +4,13 @@
 |---|---|
 | **Codice CNEL** | F012 |
 | **Ultimo rinnovo** | 21 febbraio 2025 |
-| **Scadenza** | 30 giugno 2028 |
 | **Verifica** | [🤖 AI](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 302 su 302 |
 | **Ultimo controllo** | 27 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 12 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° marzo 2026 | Dal 1° marzo 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -22,43 +21,32 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 12 all'anno.
 | **2** | 1.307,31 € | 1.365,81 € | +58,50 € | 526,76 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=2&shown=1307.31+from+2026-03-01%3B+1365.81+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.117,36 € | 1.167,36 € | +50,00 € | 523,20 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Edilizia+%E2%80%94+Industria+%28ANCE%29%2C+operai&level=1&shown=1117.36+from+2026-03-01%3B+1167.36+from+2027-03-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
-**Fonte dei minimi:** [ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)](https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf), p. 1.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 12 all'anno: la tredicesima degli operai edili passa dalla Cassa edile.
+
+## Ferie
+
+20 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 30 giugno 2028.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
-## Apprendistato
-
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
-
-??? note "Per i livelli 2, 3, 4: standard"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 72% del livello finale |
-    | 6 | 12 | 72% del livello finale |
-    | 12 | 18 | 78% del livello finale |
-    | 18 | 24 | 78% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
-
-??? note "Per i livelli 2, 3, 4: lavorazioni artistiche"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 72% del livello finale |
-    | 6 | 12 | 72% del livello finale |
-    | 12 | 18 | 78% del livello finale |
-    | 18 | 24 | 78% del livello finale |
-    | 24 | 30 | 85% del livello finale |
-    | 30 | 36 | 90% del livello finale |
-    | 36 | 42 | 90% del livello finale |
-    | 42 | 48 | 90% del livello finale |
-    | 48 | fine | 100% del livello finale |
-
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 48 clausole, 21 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -383,13 +371,44 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Imponibile convenzionale Cassa Edile | National agreement 19 luglio 2012: conventional Cassa contribution base minimi, contingenza, EDR, ITS e lowest CCNL national level schedule | non cambia la busta paga |
     | Riduzione contributi aziendali (2 clausole) | 2025 Allegato 9 | non cambia la busta paga |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `contribution_reduction`: chiuso con una fonte
+    ??? note "Per i livelli 2, 3, 4: standard"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 72% del livello finale |
+        | 6 | 12 | 72% del livello finale |
+        | 12 | 18 | 78% del livello finale |
+        | 18 | 24 | 78% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/edilizia-ance.md#voci-chiuse).
+    ??? note "Per i livelli 2, 3, 4: lavorazioni artistiche"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 72% del livello finale |
+        | 6 | 12 | 72% del livello finale |
+        | 12 | 18 | 78% del livello finale |
+        | 18 | 24 | 78% del livello finale |
+        | 24 | 30 | 85% del livello finale |
+        | 30 | 36 | 90% del livello finale |
+        | 36 | 42 | 90% del livello finale |
+        | 42 | 48 | 90% del livello finale |
+        | 48 | fine | 100% del livello finale |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
 
-- [Registro tecnico](register/edilizia-ance.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [ANCE, CCNL 21 febbraio 2025 - Nuovi minimi di paga base e di stipendio (01/02/2025, 01/03/2026, 01/03/2027)](https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf), p. 1.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `contribution_reduction`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/edilizia-ance.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/edilizia-ance.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

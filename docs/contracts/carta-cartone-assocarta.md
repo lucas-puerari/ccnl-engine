@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° aprile 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Dal 1° settembre 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -31,13 +31,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **D2** | 1.575,58 € | 1.608,23 € | 1.640,88 € | 1.684,41 € | +43,53 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=D2&shown=1575.58+from+2026-04-01%3B+1608.23+from+2027-01-01%3B+1640.88+from+2028-01-01%3B+1684.41+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
 | **E** | 1.469,67 € | 1.499,08 € | 1.528,49 € | 1.567,71 € | +39,22 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Carta+e+Cartone+%E2%80%94+Aziende+Industriali+%28Assocarta%29&level=E&shown=1469.67+from+2026-04-01%3B+1499.08+from+2027-01-01%3B+1528.49+from+2028-01-01%3B+1567.71+from+2028-09-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Ipotesi di accordo 10 febbraio 2026 per il rinnovo del CCNL carta e cartotecnica del 28 luglio 2021, signed scan (CNEL G022, deposito 246200)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200), p. 8.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -55,33 +53,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **D2** | 11,88 € | 1° luglio 2024 |
 | **E** | 11,62 € | 1° luglio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli C3, C2, C1, C1S, B2, B2S, B1, A: triennale"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 70% del livello finale |
-    | 6 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 85% del livello finale |
-    | 24 | 30 | 90% del livello finale |
-    | 30 | fine | 95% del livello finale |
+## Ferie
 
-??? note "Per i livelli D2, D1: biennale categoria D"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 4 | 70% del livello finale |
-    | 4 | 8 | 75% del livello finale |
-    | 8 | 12 | 80% del livello finale |
-    | 12 | 16 | 85% del livello finale |
-    | 16 | 20 | 90% del livello finale |
-    | 20 | fine | 95% del livello finale |
+20 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 18 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -275,13 +266,40 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (3 clausole) | Page 51 | non ancora calcolata |
     | Trattamento di fine rapporto | Page 52 | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `emc_absorption_unconfirmed`: chiuso con una fonte
+    ??? note "Per i livelli C3, C2, C1, C1S, B2, B2S, B1, A: triennale"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 70% del livello finale |
+        | 6 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 85% del livello finale |
+        | 24 | 30 | 90% del livello finale |
+        | 30 | fine | 95% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/carta-cartone-assocarta.md#voci-chiuse).
+    ??? note "Per i livelli D2, D1: biennale categoria D"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 4 | 70% del livello finale |
+        | 4 | 8 | 75% del livello finale |
+        | 8 | 12 | 80% del livello finale |
+        | 12 | 16 | 85% del livello finale |
+        | 16 | 20 | 90% del livello finale |
+        | 20 | fine | 95% del livello finale |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
 
-- [Registro tecnico](register/carta-cartone-assocarta.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Ipotesi di accordo 10 febbraio 2026 per il rinnovo del CCNL carta e cartotecnica del 28 luglio 2021, signed scan (CNEL G022, deposito 246200)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246200), p. 8.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `emc_absorption_unconfirmed`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/carta-cartone-assocarta.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/carta-cartone-assocarta.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

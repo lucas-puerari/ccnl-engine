@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 156.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -39,13 +39,30 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **AGENTE SCELTO** | 1.857,16 € | 1.876,24 € | +19,08 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=AGENTE_SCELTO&shown=1857.16+from+2026-01-01%3B+1876.24+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 | **AGENTE** | 1.801,53 € | 1.820,04 € | +18,51 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=DPR+24+marzo+2025%2C+n.+53+%E2%80%94+Forze+di+Polizia+ad+ordinamento+civile+%28Triennio+2022-2024%29&level=AGENTE&shown=1801.53+from+2026-01-01%3B+1820.04+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [D.P.R. 13 ottobre 2026 n. 226, GU n. 283 del 4 dicembre 2026, supplemento ordinario 44/L (recepimento accordi sindacali triennio 2025-2027)](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf), p. 29.
+## Scatti di anzianità
+
+Gli importi degli scatti non sono nei dati di questa pagina.
+
+## Mensilità
+
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
+
+## Ferie
+
+30 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
 
 [Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 10 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -158,15 +175,19 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Multa disciplinare | Art. 4 [↗](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.presidente.repubblica:1981-10-25;737~art4) | calcolata, lettura da confermare |
 
-## Limiti chiusi
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 156.
 
-- `assegno_funzionale_conditions_and_special_ranks`: chiuso con una nostra scelta
-- `ctps_rates_proxy`: chiuso con una fonte
-- `renewal_2025_2027_pending_dpr`: chiuso con una fonte
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [D.P.R. 13 ottobre 2026 n. 226, GU n. 283 del 4 dicembre 2026, supplemento ordinario 44/L (recepimento accordi sindacali triennio 2025-2027)](https://www.gazzettaufficiale.it/eli/gu/2026/12/04/283/so/44/sg/pdf), p. 29.
 
-[Note di chiusura nel registro tecnico](register/forze-polizia-ordinamento-civile.md#voci-chiuse).
+??? note "Casi limite del calcolo già chiusi"
+    - `assegno_funzionale_conditions_and_special_ranks`: chiuso con una nostra scelta
+    - `ctps_rates_proxy`: chiuso con una fonte
+    - `renewal_2025_2027_pending_dpr`: chiuso con una fonte
 
-## Per saperne di più
+    [Note di chiusura nel registro tecnico](register/forze-polizia-ordinamento-civile.md#voci-chiuse).
 
-- [Registro tecnico](register/forze-polizia-ordinamento-civile.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/forze-polizia-ordinamento-civile.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

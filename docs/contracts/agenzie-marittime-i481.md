@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 168.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° settembre 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -25,13 +25,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 1.807,20 € | 1.841,02 € | +33,82 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+Marittime+Raccomandatarie%2C+Agenzie+Aeree+e+Mediatori+Marittimi&level=2&shown=1807.20+from+2026-01-01%3B+1841.02+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 1.571,68 € | 1.601,09 € | +29,41 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Agenzie+Marittime+Raccomandatarie%2C+Agenzie+Aeree+e+Mediatori+Marittimi&level=1&shown=1571.68+from+2026-01-01%3B+1601.09+from+2026-09-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [ccnl-agenziemarittime21-23-pdf](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf).
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 8.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -43,31 +41,26 @@ Uno scatto ogni 24 mesi, al massimo 8.
 | **6** | 32,50 € | 1° settembre 2024 |
 | **7** | 33,00 € | 1° settembre 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 3: professionalizzante - dest livello 3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | un livello sotto |
+## Ferie
 
-??? note "Per i livelli 4, 5: professionalizzante - dest livelli 4-5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 15 | 2 livelli sotto |
-    | 15 | fine | un livello sotto |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 6: professionalizzante - dest livello 6"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | fine | un livello sotto |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 8 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -185,13 +178,38 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 43 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 7 [↗](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf) | non ancora calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `level_1_seniority_zero`: chiuso con una fonte
+    ??? note "Per il livello 3: professionalizzante - dest livello 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
 
-[Note di chiusura nel registro tecnico](register/agenzie-marittime-i481.md#voci-chiuse).
+    ??? note "Per i livelli 4, 5: professionalizzante - dest livelli 4-5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 15 | 2 livelli sotto |
+        | 15 | fine | un livello sotto |
 
-## Per saperne di più
+    ??? note "Per il livello 6: professionalizzante - dest livello 6"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | fine | un livello sotto |
 
-- [Registro tecnico](register/agenzie-marittime-i481.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 168.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [ccnl-agenziemarittime21-23-pdf](https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf).
+
+??? note "Casi limite del calcolo già chiusi"
+    - `level_1_seniority_zero`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/agenzie-marittime-i481.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/agenzie-marittime-i481.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

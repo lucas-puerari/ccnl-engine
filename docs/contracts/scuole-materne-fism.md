@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 160.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° settembre 2026 | Dal 1° settembre 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -23,13 +23,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **II** | 1.540,94 € | 1.577,20 € | +36,26 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=II&shown=1540.94+from+2026-09-01%3B+1577.20+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.482,85 € | 1.517,75 € | +34,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Scuole+Materne+%E2%80%94+FISM&level=I&shown=1482.85+from+2026-09-01%3B+1517.75+from+2027-09-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [scuole-materne-fism: economic.pdf](https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf), p. 3.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 1 mesi.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -42,26 +40,26 @@ Uno scatto ogni 1 mesi.
 | **VII** | 0,00 € | 1° gennaio 2024 |
 | **VIII** | 0,00 € | 1° gennaio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli I, II, III: livelli 1 3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 90% del livello finale |
-    | 6 | 12 | 95% del livello finale |
-    | 12 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli IV, V, VI, VII, VIII: livelli 4 8"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 90% del livello finale |
-    | 12 | fine | 100% del livello finale |
+30 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -191,7 +189,28 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso (6 clausole) | Art. 88 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
     | Trattamento di fine rapporto (4 clausole) | Art. 93 [↗](https://fism.net/wp-content/uploads/2026/06/28-05-25-ccnl-24-27-definitivo-con-firme.pdf) | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/scuole-materne-fism.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli I, II, III: livelli 1 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 90% del livello finale |
+        | 6 | 12 | 95% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli IV, V, VI, VII, VIII: livelli 4 8"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 90% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 160.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [scuole-materne-fism: economic.pdf](https://fism.net/wp-content/uploads/2026/07/CCNL-FISM-ACCORDO-ECONOMICO-2026-2027.pdf), p. 3.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/scuole-materne-fism.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

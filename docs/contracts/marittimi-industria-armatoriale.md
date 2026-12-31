@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2025 | Dal 1° luglio 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -26,13 +26,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **II** | 1.552,53 € | 1.591,25 € | +38,72 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Marittimi+%E2%80%94+Industria+Armatoriale+%28CONFITARMA%29&level=II&shown=1552.53+from+2025-07-01%3B+1591.25+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 | **I** | 1.473,72 € | 1.509,42 € | +35,70 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Marittimi+%E2%80%94+Industria+Armatoriale+%28CONFITARMA%29&level=I&shown=1473.72+from+2025-07-01%3B+1509.42+from+2026-07-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [marittimi-industria-armatoriale: tabelle retributive (15_-_SEZIONE_PERSONALE_DI_TERRA.pdf)](https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf), p. 32.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -45,20 +43,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **VII** | 36,07 € | 1° luglio 2024 |
 | **VIIQ** | 36,07 € | 1° luglio 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli III, IV, V, VI: professionalizzante"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 70% del livello finale |
-    | 12 | 36 | 80% del livello finale |
-    | 36 | fine | 100% del livello finale |
+## Ferie
+
+26 giorni di ferie all'anno, a tempo pieno.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -190,7 +194,22 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 33, comma 2 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 33, commi 3-5 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/marittimi-industria-armatoriale.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli III, IV, V, VI: professionalizzante"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 70% del livello finale |
+        | 12 | 36 | 80% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [marittimi-industria-armatoriale: tabelle retributive (15_-_SEZIONE_PERSONALE_DI_TERRA.pdf)](https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf), p. 32.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/marittimi-industria-armatoriale.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

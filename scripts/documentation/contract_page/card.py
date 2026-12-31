@@ -1,8 +1,10 @@
 """The card of a contract: what a worker looks for, in Italian.
 
-Minimum by level first, then seniority raises, apprentices and the clauses
-by topic.  What serves who maintains the data is in the technical register
-of the contract (:mod:`scripts.documentation.contract_page.register`).
+Open on the page: minimum by level, seniority raises, monthly payments, ferie,
+expiry and the links to the demo.  Apprentices, the clauses by topic and the
+rest are closed blocks that the reader opens by their title.  What serves who
+maintains the data is in the technical register of the contract
+(:mod:`scripts.documentation.contract_page.register`).
 """
 
 from __future__ import annotations
@@ -10,11 +12,17 @@ from __future__ import annotations
 from typing import Any
 
 from scripts.documentation.contract_page.clauses import clause_lines
-from scripts.documentation.contract_page.italian import READINESS, day
+from scripts.documentation.contract_page.italian import READINESS, collapsed, day
 from scripts.documentation.contract_page.pay import (
     apprentice_lines,
     minimum_lines,
+    minimum_notes,
     seniority_lines,
+)
+from scripts.documentation.contract_page.terms import (
+    expiry_lines,
+    leave_lines,
+    monthly_lines,
 )
 from scripts.documentation.coverage.loaders import clauses_modelled
 from scripts.documentation.limitation.generate import CLOSURE_LABELS
@@ -43,12 +51,10 @@ def _facts(data: dict[str, Any], ccnl_id: str) -> list[str]:
     verification = data.get("verification") or {}
     readiness = verification.get("readiness", "draft")
     reviews = verification.get("reviews") or []
-    expiry = (meta.get("validity") or {}).get("valid_until")
     rows = [
         ("Lavoratori", workers_text(meta.get("workers_estimate"))),
         ("Codice CNEL", str(meta.get("cnel_code") or "-")),
         ("Ultimo rinnovo", day(meta.get("agreement_date"))),
-        *([("Scadenza", day(expiry))] if expiry else []),
         (
             "Verifica",
             f"[{READINESS[readiness]}](../start/how-far-to-trust-it.md)",
@@ -75,12 +81,29 @@ def _closed_limits(data: dict[str, Any], ccnl_id: str) -> list[str]:
     ]
     if not rows:
         return []
-    return [
-        "## Limiti chiusi",
+    return collapsed(
+        "Casi limite del calcolo già chiusi",
+        [
+            *rows,
+            "",
+            (
+                "[Note di chiusura nel registro tecnico]"
+                f"(register/{ccnl_id}.md#voci-chiuse)."
+            ),
+        ],
+    )
+
+
+def _seniority(parameters: dict[str, Any]) -> list[str]:
+    """Return the seniority raises, or say that the page has none.
+
+    Returns:
+        Markdown lines, from the section heading to a blank line.
+    """
+    return seniority_lines(parameters) or [
+        "## Scatti di anzianità",
         "",
-        *rows,
-        "",
-        f"[Note di chiusura nel registro tecnico](register/{ccnl_id}.md#voci-chiuse).",
+        "Gli importi degli scatti non sono nei dati di questa pagina.",
         "",
     ]
 
@@ -101,25 +124,36 @@ def card_page(data: dict[str, Any], ccnl_id: str) -> str:
         source["document_id"]: str(source.get("url") or "")
         for source in meta.get("sources") or ()
     }
+    reviews = (data.get("verification") or {}).get("reviews") or [{}]
+    checked = reviews[-1].get("date") or "9999-12-31"
     lines = [
         f"# {meta['name']}",
         "",
         *_notice(readiness),
         *_facts(data, ccnl_id),
         *minimum_lines(data),
+        *_seniority(data["parameters"]),
+        *monthly_lines(data["parameters"]),
+        *leave_lines(data["work_rules"], checked),
+        *expiry_lines(meta),
         (
             "[Controlla la tua busta paga](../../demo/payslip.html) ·"
             " [Simula un anno](../../demo/simulator.html)"
         ),
         "",
-        *seniority_lines(data["parameters"]),
-        *apprentice_lines(data.get("apprenticeship") or []),
         *clause_lines(ccnl_id, documents),
+        *apprentice_lines(data.get("apprenticeship") or []),
+        *minimum_notes(data),
         *_closed_limits(data, ccnl_id),
-        "## Per saperne di più",
-        "",
-        f"- [Registro tecnico](register/{ccnl_id}.md): fonti, controlli e limiti.",
-        "- [Tutti i contratti](index.md)",
-        "",
+        *collapsed(
+            "Fonti, controlli e altri contratti",
+            [
+                (
+                    f"- [Registro tecnico](register/{ccnl_id}.md): fonti, controlli"
+                    " e limiti."
+                ),
+                "- [Tutti i contratti](index.md)",
+            ],
+        ),
     ]
     return "\n".join(lines)

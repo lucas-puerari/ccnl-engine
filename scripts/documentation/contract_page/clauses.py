@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Final
 
 from italian_payroll_engine.agreement.census.loaders import load_census
 from italian_payroll_engine.agreement.census.models import CensusOrigin, RuleState
-from scripts.documentation.contract_page.italian import article
+from scripts.documentation.contract_page.italian import article, collapsed
 from scripts.documentation.contract_page.labels import institute_labels, require_labels
 
 if TYPE_CHECKING:
@@ -122,22 +122,32 @@ def clause_lines(ccnl_id: str, documents: dict[str, str]) -> list[str]:
     if census is None or not census.requirements:
         return [
             *lines,
-            "Il testo non è ancora stato letto clausola per clausola.",
-            "",
+            *collapsed(
+                "Clausole del testo: non ancora lette",
+                ["Il testo non è ancora stato letto clausola per clausola."],
+                "info",
+            ),
         ]
     rows = census.requirements
     require_labels({row.institute for row in rows})
     by_topic: dict[str, list[Requirement]] = {topic: [] for topic in TOPICS}
     for row in rows:
         by_topic[institute_labels()[row.institute]["topic"]].append(row)
-    lines.extend([
-        (
-            "Le clausole che toccano la paga, raggruppate per argomento, con"
-            " l'articolo da cui vengono. Una clausola calcolata entra nel conto"
-            " quando serve: la malattia, per esempio, conta se la indichi."
-        ),
-        "",
-    ])
+    lines.extend(
+        collapsed(
+            "Come leggere le clausole",
+            [
+                (
+                    "Una clausola è una regola del contratto. Qui ci sono quelle"
+                    " che toccano la paga, raggruppate per argomento, con"
+                    " l'articolo da cui vengono. Una clausola calcolata entra nel"
+                    " conto quando serve: la malattia, per esempio, conta se la"
+                    " indichi."
+                )
+            ],
+            "info",
+        )
+    )
     for topic, clauses in by_topic.items():
         if clauses:
             lines.extend(_topic_block(topic, clauses, documents))

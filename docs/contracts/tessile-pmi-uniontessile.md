@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | D018 |
 | **Ultimo rinnovo** | 18 febbraio 2025 |
-| **Scadenza** | 31 marzo 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 24 su 191 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -90,13 +89,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
     | **2** | 1.756,17 € | 1.790,62 € | +34,45 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=2&shown=1756.17+from+2026-01-01%3B+1790.62+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
     | **1** | 1.558,00 € | 1.558,00 € | - | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Tessile-Abbigliamento-Moda+PMI+%28Uniontessile-Confapi%29%2C+penne&level=1&shown=1558.00+from+2026-01-01%3B+1558.00+from+2027-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Rinnovo CCNL tessile abbigliamento PMI Uniontessile Confapi 2024-2027, 18 febbraio 2025 (scansione firmata, copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf), p. 21; [CCNL Tessile abbigliamento moda PMI (Uniontessile Confapi), rinnovo 2024-2027 firmato](https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf), p. 25.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 4.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -111,103 +108,24 @@ Uno scatto ogni 24 mesi, al massimo 4.
 | **2bis** | 7,75 € | 1° aprile 2024 |
 | **3bis** | 8,26 € | 1° aprile 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per il livello 2: professional textile level two"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per il livello 2bis: professional textile level two bis"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
+I giorni di ferie non sono nei dati di questa pagina.
 
-??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: professional textile progression"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | 24 | 100% del livello finale |
-    | 24 | fine | 100% del livello finale |
+## Scadenza del contratto
 
-??? note "Per il livello 2: professional pelli cuoio level two"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
+Il contratto indica come scadenza il 31 marzo 2027.
 
-??? note "Per i livelli 3, 4, 4s, 5, 6: professional pelli cuoio progression"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | 24 | 100% del livello finale |
-    | 24 | fine | 100% del livello finale |
-
-??? note "Per il livello 2: professional occhiali level two"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
-
-??? note "Per i livelli 3, 4, 4s, 5, 6: professional occhiali progression"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | 24 | 100% del livello finale |
-    | 24 | fine | 100% del livello finale |
-
-??? note "Per il livello 2: professional penne level two"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
-
-??? note "Per i livelli 3, 4, 4s, 5, 6, 7: professional penne progression"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | 24 | 100% del livello finale |
-    | 24 | fine | 100% del livello finale |
-
-??? note "Per il livello 2: professional giocattoli level two"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
-
-??? note "Per i livelli 3, 4, 4s, 5, 6, 7: professional giocattoli progression"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | 24 | 100% del livello finale |
-    | 24 | fine | 100% del livello finale |
-
-??? note "Per il livello 2: professional calzature level two"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
-
-??? note "Per il livello 2bis: professional calzature level two bis"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | fine | 100% del livello finale |
-
-??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: professional calzature progression"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 100% del livello finale |
-    | 12 | 24 | 100% del livello finale |
-    | 24 | fine | 100% del livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 48 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -425,7 +343,105 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 9 intermedi | non ancora calcolata |
     | Trattamento di fine rapporto | Protocollo 1 par. 6(c) | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/tessile-pmi-uniontessile.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 2: professional textile level two"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2bis: professional textile level two bis"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: professional textile progression"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | 24 | 100% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2: professional pelli cuoio level two"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3, 4, 4s, 5, 6: professional pelli cuoio progression"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | 24 | 100% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2: professional occhiali level two"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3, 4, 4s, 5, 6: professional occhiali progression"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | 24 | 100% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2: professional penne level two"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3, 4, 4s, 5, 6, 7: professional penne progression"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | 24 | 100% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2: professional giocattoli level two"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3, 4, 4s, 5, 6, 7: professional giocattoli progression"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | 24 | 100% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2: professional calzature level two"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per il livello 2bis: professional calzature level two bis"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: professional calzature progression"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 100% del livello finale |
+        | 12 | 24 | 100% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Rinnovo CCNL tessile abbigliamento PMI Uniontessile Confapi 2024-2027, 18 febbraio 2025 (scansione firmata, copia FILCTEM-CGIL)](https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf), p. 21; [CCNL Tessile abbigliamento moda PMI (Uniontessile Confapi), rinnovo 2024-2027 firmato](https://www.filctemcgil.it/images/download/CONTRATTI/uniontessile_confapi/250331_UNIONTESSILE%20RINNOVO%20CCNL%202024-2027.pdf), p. 25.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/tessile-pmi-uniontessile.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

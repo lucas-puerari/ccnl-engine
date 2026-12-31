@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 164.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2025 | Dal 1° marzo 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -26,13 +26,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **6S** | 1.373,32 € | 1.395,94 € | +22,62 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=6S&shown=1373.32+from+2025-07-01%3B+1395.94+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.337,17 € | 1.359,20 € | +22,03 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Istituzioni+Socio-Assistenziali+%E2%80%94+UNEBA&level=6&shown=1337.17+from+2025-07-01%3B+1359.20+from+2026-03-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [uneba-uneba: contratto-uneba-2025-testo-firmato.pdf](https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf), p. 11.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 10.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -48,41 +46,26 @@ Uno scatto ogni 36 mesi, al massimo 10.
 | **6S** | 26,34 € | 1° ottobre 2024 |
 | **6** | 25,82 € | 1° ottobre 2024 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 4S, 4: oss"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 9 | 85% del livello finale |
-    | 9 | 18 | 90% del livello finale |
-    | 18 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli 3, 3S, 2: standard 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 85% del livello finale |
-    | 18 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 4, 4S: standard 24"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 85% del livello finale |
-    | 12 | 24 | 90% del livello finale |
-    | 24 | fine | 100% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli 6, 5, 5S: standard 18"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 9 | 85% del livello finale |
-    | 9 | 18 | 90% del livello finale |
-    | 18 | fine | 100% del livello finale |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 15 clausole, 12 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -262,7 +245,43 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso (3 clausole) | Art. 73 | calcolata |
     | Trattamento di fine rapporto (4 clausole) | Art. 76 | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/uneba-uneba.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 4S, 4: oss"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 9 | 85% del livello finale |
+        | 9 | 18 | 90% del livello finale |
+        | 18 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 3, 3S, 2: standard 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 85% del livello finale |
+        | 18 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 4, 4S: standard 24"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 85% del livello finale |
+        | 12 | 24 | 90% del livello finale |
+        | 24 | fine | 100% del livello finale |
+
+    ??? note "Per i livelli 6, 5, 5S: standard 18"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 9 | 85% del livello finale |
+        | 9 | 18 | 90% del livello finale |
+        | 18 | fine | 100% del livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 164.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [uneba-uneba: contratto-uneba-2025-testo-firmato.pdf](https://www.uneba.org/wp-content/uploads/2025/01/contratto-uneba-2025-testo-firmato.pdf), p. 11.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/uneba-uneba.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

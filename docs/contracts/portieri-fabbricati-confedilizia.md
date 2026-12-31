@@ -10,7 +10,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -38,13 +38,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 | **A2** | 1.240,42 € | 1.265,23 € | 1.290,53 € | +25,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+da+Proprietari+di+Fabbricati+%28Confedilizia%29&level=A2&shown=1240.42+from+2026-01-01%3B+1265.23+from+2027-01-01%3B+1290.53+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **A1** | 1.240,42 € | 1.265,23 € | 1.290,53 € | +25,30 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Dipendenti+da+Proprietari+di+Fabbricati+%28Confedilizia%29&level=A1&shown=1240.42+from+2026-01-01%3B+1265.23+from+2027-01-01%3B+1290.53+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [portieri-fabbricati-confedilizia: accordo-2025.pdf](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf), p. 11; [Signed 2025 renewal](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf), p. 11.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 12.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -71,29 +69,39 @@ Uno scatto ogni 36 mesi, al massimo 12.
 | **C1** | 23,33 € | 1° gennaio 2004 |
 | **C2** | 20,00 € | 1° gennaio 2004 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 13 all'anno: 12 mesi più la tredicesima.
 
-??? note "Per i livelli B1, C3: professionalizzante 36"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 80% del livello finale |
-    | 12 | 24 | 85% del livello finale |
-    | 24 | 36 | 90% del livello finale |
-    | 36 | fine | 100% del livello finale |
+## Ferie
 
-??? note "Per i livelli B2, B4, C4, D1, D3: professionalizzante 24"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 8 | 80% del livello finale |
-    | 8 | 16 | 85% del livello finale |
-    | 16 | 24 | 90% del livello finale |
-    | 24 | fine | 100% del livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
+
+Alcuni gruppi hanno regole diverse:
+
+- Livello B1: 26 giorni.
+    - Con la settimana di 5 giorni: 30 giorni.
+- Livello B2: 26 giorni.
+    - Con la settimana di 5 giorni: 30 giorni.
+- Livello B3: 26 giorni.
+    - Con la settimana di 5 giorni: 30 giorni.
+- Livello B4: 26 giorni.
+    - Con la settimana di 5 giorni: 30 giorni.
+- Livello B5: 26 giorni.
+    - Con la settimana di 5 giorni: 30 giorni.
+
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 39 clausole, 39 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -219,13 +227,36 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 134, comma 3 | calcolata |
     | Trattamento di fine rapporto | Art. 134, comma 6 | calcolata |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `b5_short_schedule_premium`: chiuso con una fonte
+    ??? note "Per i livelli B1, C3: professionalizzante 36"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 80% del livello finale |
+        | 12 | 24 | 85% del livello finale |
+        | 24 | 36 | 90% del livello finale |
+        | 36 | fine | 100% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/portieri-fabbricati-confedilizia.md#voci-chiuse).
+    ??? note "Per i livelli B2, B4, C4, D1, D3: professionalizzante 24"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 8 | 80% del livello finale |
+        | 8 | 16 | 85% del livello finale |
+        | 16 | 24 | 90% del livello finale |
+        | 24 | fine | 100% del livello finale |
 
-## Per saperne di più
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
 
-- [Registro tecnico](register/portieri-fabbricati-confedilizia.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [portieri-fabbricati-confedilizia: accordo-2025.pdf](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf), p. 11; [Signed 2025 renewal](https://ce-mu.it/rapportolavoro/contratti/cms_magazine/uploads/CCNLDipProprietariFabbricati_IpotesiRinnovo_301025.pdf), p. 11.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `b5_short_schedule_premium`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/portieri-fabbricati-confedilizia.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/portieri-fabbricati-confedilizia.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

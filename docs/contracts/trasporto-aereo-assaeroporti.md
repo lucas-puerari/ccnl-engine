@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | I810 |
 | **Ultimo rinnovo** | 4 giugno 2025 |
-| **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 15 su 104 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -30,15 +29,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **8** | 978,98 € | 1.014,78 € | +35,80 € | 546,19 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=8&shown=978.98+from+2026-07-01%3B+1014.78+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 | **9** | 776,97 € | 805,38 € | +28,41 € | 537,06 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Trasporto+Aereo+%E2%80%94+Gestori+Aeroportuali&level=9&shown=776.97+from+2026-07-01%3B+805.38+from+2027-07-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf), p. 38.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 8.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -54,37 +51,26 @@ Uno scatto ogni 24 mesi, al massimo 8.
 | **8** | 22,67 € | 1° gennaio 2025 |
 | **9** | 0,00 € | 1° gennaio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 18m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 80% del livello finale |
-    | 6 | 12 | 85% del livello finale |
-    | 12 | fine | 90% del livello finale |
+## Ferie
 
-??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 24m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | 80% del livello finale |
-    | 6 | 12 | 85% del livello finale |
-    | 12 | 18 | 90% del livello finale |
-    | 18 | fine | 95% del livello finale |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 36m"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 75% del livello finale |
-    | 12 | 18 | 80% del livello finale |
-    | 18 | 24 | 85% del livello finale |
-    | 24 | 30 | 90% del livello finale |
-    | 30 | fine | 95% del livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+Il contratto indica come scadenza il 31 dicembre 2027.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 42 clausole, 17 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -220,13 +206,44 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | G38 cc. 2,5-6 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | G19 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
 
-## Limiti chiusi
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- `level_9_seniority_zero`: chiuso con una fonte
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 18m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 80% del livello finale |
+        | 6 | 12 | 85% del livello finale |
+        | 12 | fine | 90% del livello finale |
 
-[Note di chiusura nel registro tecnico](register/trasporto-aereo-assaeroporti.md#voci-chiuse).
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 24m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | 80% del livello finale |
+        | 6 | 12 | 85% del livello finale |
+        | 12 | 18 | 90% del livello finale |
+        | 18 | fine | 95% del livello finale |
 
-## Per saperne di più
+    ??? note "Per i livelli 9, 8, 7, 6, 5, 4, 3, 2B, 2A, 1: professionalizzante 36m"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 75% del livello finale |
+        | 12 | 18 | 80% del livello finale |
+        | 18 | 24 | 85% del livello finale |
+        | 24 | 30 | 90% del livello finale |
+        | 30 | fine | 95% del livello finale |
 
-- [Registro tecnico](register/trasporto-aereo-assaeroporti.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [CCNL Trasporto aereo, Parte specifica Gestori aeroportuali, 4 giugno 2025](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf), p. 38.
+
+??? note "Casi limite del calcolo già chiusi"
+    - `level_9_seniority_zero`: chiuso con una fonte
+
+    [Note di chiusura nel registro tecnico](register/trasporto-aereo-assaeroporti.md#voci-chiuse).
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/trasporto-aereo-assaeroporti.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

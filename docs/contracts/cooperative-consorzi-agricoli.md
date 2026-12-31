@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 169.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° maggio 2026 | Dal 1° febbraio 2027 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -26,13 +26,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **7** | 1.495,88 € | 1.518,40 € | +22,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=7&shown=1495.88+from+2026-05-01%3B+1518.40+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 | **np** | 1.261,82 € | 1.280,82 € | +19,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Cooperative+e+Consorzi+Agricoli&level=np&shown=1261.82+from+2026-05-01%3B+1280.82+from+2027-02-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [Verbale di accordo di rinnovo del CCNL per i dipendenti di cooperative e consorzi agricoli, 19 luglio 2024, firmato, con All. n. 1 (FLAI CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf), p. 19.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 12.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -40,44 +38,26 @@ Uno scatto ogni 24 mesi, al massimo 12.
 | **2** | 29,44 € | 1° gennaio 1987 |
 | **1** | 33,05 € | 1° gennaio 1987 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 1, 2, 3, 4, 5: professionalizzante (livelli 1-5)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello 6: professionalizzante (livello 6)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | 2 livelli sotto |
-    | 12 | fine | come il livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 6: professionalizzante impiegati (livello 6)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli 3, 4, 5: cicli stagionali operai (livelli 3-5)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-    | 0 | fine | come il livello finale |
+## Scadenza del contratto
 
-??? note "Per i livelli 1, 2, 3, 4: cicli stagionali impiegati (livelli 1-4)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
-    | 0 | fine | come il livello finale |
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 16 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -219,7 +199,46 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 66 | calcolata |
     | Trattamento di fine rapporto | Art. 66 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/cooperative-consorzi-agricoli.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 1, 2, 3, 4, 5: professionalizzante (livelli 1-5)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello 6: professionalizzante (livello 6)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | come il livello finale |
+
+    ??? note "Per il livello 6: professionalizzante impiegati (livello 6)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | fine | come il livello finale |
+
+    ??? note "Per i livelli 3, 4, 5: cicli stagionali operai (livelli 3-5)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+        | 0 | fine | come il livello finale |
+
+    ??? note "Per i livelli 1, 2, 3, 4: cicli stagionali impiegati (livelli 1-4)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+        | 0 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 169.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Verbale di accordo di rinnovo del CCNL per i dipendenti di cooperative e consorzi agricoli, 19 luglio 2024, firmato, con All. n. 1 (FLAI CGIL)](https://www.flai.it/wp-content/uploads/2018/11/CCNL-Cooperative-e-consorzi-agricoli-2024-2027.pdf), p. 19.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/cooperative-consorzi-agricoli.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

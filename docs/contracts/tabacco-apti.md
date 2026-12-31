@@ -7,14 +7,13 @@
 |---|---|
 | **Codice CNEL** | E042 |
 | **Ultimo rinnovo** | 2 luglio 2025 |
-| **Scadenza** | 31 dicembre 2028 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 11 su 83 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2026 | Dal 1° gennaio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---:|---|
@@ -28,15 +27,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.155,65 € | 1.203,78 € | 1.242,28 € | +38,50 € | 516,85 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=5&shown=1155.65+from+2026-01-01%3B+1203.78+from+2027-01-01%3B+1242.28+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.033,88 € | 1.079,45 € | 1.115,90 € | +36,45 € | 515,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+per+i+dipendenti+dalle+aziende+di+lavorazione+della+foglia+di+tabacco+secco+allo+stato+sciolto&level=6&shown=1033.88+from+2026-01-01%3B+1079.45+from+2027-01-01%3B+1115.90+from+2028-01-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [Accordo di rinnovo del CCNL per i dipendenti delle imprese di prima trasformazione del tabacco sciolto 2025-2028, 2 luglio 2025 (scansione firmata, copia UILA)](https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf), p. 13.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -50,61 +47,24 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **5** | 11,00 € | 1° gennaio 2025 |
 | **6** | 10,00 € | 1° gennaio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 4B: apprendistato professionalizzante (livello 4B)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 22 | un livello sotto |
-    | 22 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello 4A: apprendistato professionalizzante (livello 4A)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 3 livelli sotto |
-    | 10 | 22 | 2 livelli sotto |
-    | 22 | fine | come il livello finale |
+I giorni di ferie non sono nei dati di questa pagina.
 
-??? note "Per il livello 3B: apprendistato professionalizzante (livello 3B)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 3 livelli sotto |
-    | 10 | 22 | un livello sotto |
-    | 22 | fine | come il livello finale |
+## Scadenza del contratto
 
-??? note "Per il livello 3A: apprendistato professionalizzante (livello 3A)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 4 livelli sotto |
-    | 10 | 22 | 2 livelli sotto |
-    | 22 | fine | come il livello finale |
+Il contratto indica come scadenza il 31 dicembre 2028.
 
-??? note "Per il livello 2: apprendistato professionalizzante (livello 2)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 3 livelli sotto |
-    | 10 | 22 | un livello sotto |
-    | 22 | fine | come il livello finale |
-
-??? note "Per il livello 1: apprendistato professionalizzante (livello 1)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 10 | 2 livelli sotto |
-    | 10 | 20 | un livello sotto |
-    | 20 | fine | come il livello finale |
-
-??? note "Per il livello 5: apprendistato professionalizzante (livello 5)"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 6 | un livello sotto |
-    | 6 | fine | come il livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 8 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -219,7 +179,63 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 41 [↗](https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Articolo 50 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/tabacco-apti.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 4B: apprendistato professionalizzante (livello 4B)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 22 | un livello sotto |
+        | 22 | fine | come il livello finale |
+
+    ??? note "Per il livello 4A: apprendistato professionalizzante (livello 4A)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 3 livelli sotto |
+        | 10 | 22 | 2 livelli sotto |
+        | 22 | fine | come il livello finale |
+
+    ??? note "Per il livello 3B: apprendistato professionalizzante (livello 3B)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 3 livelli sotto |
+        | 10 | 22 | un livello sotto |
+        | 22 | fine | come il livello finale |
+
+    ??? note "Per il livello 3A: apprendistato professionalizzante (livello 3A)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 4 livelli sotto |
+        | 10 | 22 | 2 livelli sotto |
+        | 22 | fine | come il livello finale |
+
+    ??? note "Per il livello 2: apprendistato professionalizzante (livello 2)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 3 livelli sotto |
+        | 10 | 22 | un livello sotto |
+        | 22 | fine | come il livello finale |
+
+    ??? note "Per il livello 1: apprendistato professionalizzante (livello 1)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 10 | 2 livelli sotto |
+        | 10 | 20 | un livello sotto |
+        | 20 | fine | come il livello finale |
+
+    ??? note "Per il livello 5: apprendistato professionalizzante (livello 5)"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 6 | un livello sotto |
+        | 6 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [Accordo di rinnovo del CCNL per i dipendenti delle imprese di prima trasformazione del tabacco sciolto 2025-2028, 2 luglio 2025 (scansione firmata, copia UILA)](https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf), p. 13.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/tabacco-apti.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

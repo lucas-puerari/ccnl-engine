@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2026 | Dal 1° luglio 2027 | Dal 1° gennaio 2028 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -29,13 +29,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 1.462,13 € | 1.528,66 € | 1.595,18 € | +66,52 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=2&shown=1462.13+from+2026-07-01%3B+1528.66+from+2027-07-01%3B+1595.18+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
 | **1** | 1.309,54 € | 1.365,44 € | 1.421,34 € | +55,90 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Industrie+Cineaudiovisive+%28ANICA%29&level=1&shown=1309.54+from+2026-07-01%3B+1365.44+from+2027-07-01%3B+1421.34+from+2028-01-01&details=contract+page%2C+rules+2025.1) |
 
-**Fonte dei minimi:** [cinema-audiovisivi-industria: uilccnl2025.pdf](https://www.uilfpc.it/wp-content/uploads/2025/07/CCNL-Cineaudiovisivo-23-lugllio-2025-con-firme.pdf), p. 55.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 5.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -51,34 +49,26 @@ Uno scatto ogni 24 mesi, al massimo 5.
 | **7** | 19,37 € | 1° gennaio 2025 |
 | **7S** | 20,17 € | 1° gennaio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 2: professional level two"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+## Ferie
 
-??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional first period"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional second period"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | un livello sotto |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
 
-??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional by halves"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | fine | 2 livelli sotto |
-    | 0 | fine | un livello sotto |
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 6 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -195,7 +185,36 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso (6 clausole) | Testo unificato, art. 2 | calcolata |
     | Trattamento di fine rapporto | Art. 54 | calcolata, lettura da confermare |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/cinema-audiovisivi-industria.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 2: professional level two"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional first period"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
+
+    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional second period"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | un livello sotto |
+
+    ??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional by halves"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | fine | 2 livelli sotto |
+        | 0 | fine | un livello sotto |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [cinema-audiovisivi-industria: uilccnl2025.pdf](https://www.uilfpc.it/wp-content/uploads/2025/07/CCNL-Cineaudiovisivo-23-lugllio-2025-con-firme.pdf), p. 55.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/cinema-audiovisivi-industria.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

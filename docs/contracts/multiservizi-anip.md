@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 173.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2024 | Dal 1° luglio 2025 | Ultimo aumento | Contingenza ed EDR | Errore? |
 |---|---:|---:|---:|---:|---|
@@ -28,75 +28,41 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **2** | 769,21 € | 779,21 € | +10,00 € | 524,29 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+di+Pulizia+e+Servizi+Integrati%2FMultiservizi+%28ANIP-Confindustria%29&level=2&shown=769.21+from+2024-07-01%3B+779.21+from+2025-07-01&details=contract+page%2C+rules+2026.2) |
 | **1** | 705,70 € | 714,87 € | +9,17 € | 523,04 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Servizi+di+Pulizia+e+Servizi+Integrati%2FMultiservizi+%28ANIP-Confindustria%29&level=1&shown=705.70+from+2024-07-01%3B+714.87+from+2025-07-01&details=contract+page%2C+rules+2026.2) |
 
-La paga base del mese è il minimo più contingenza ed EDR.
-
-**Fonte dei minimi:** [ANIP-signed renewal of 8 June 2021, fifth tranche (CNEL K511, deposit 139292)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292), p. 34.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
+La paga base del mese è il minimo più contingenza ed EDR. Sono due quote fisse in più: la contingenza e l'elemento distinto della retribuzione (EDR).
 
 ## Scatti di anzianità
 
 Uno scatto ogni 24 mesi, al massimo 8.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
 | **7** | 107,28 € | 1° luglio 2025 |
 | **Q** | 115,77 € | 1° luglio 2025 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per il livello 2: destinazione 2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | un livello sotto |
-    | 24 | fine | come il livello finale |
+## Ferie
 
-??? note "Per il livello 2par115: destinazione 2par115"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 24 | 2 livelli sotto |
-    | 24 | fine | come il livello finale |
+22 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 3: destinazione 3"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 15 | 3 livelli sotto |
-    | 15 | 30 | 2 livelli sotto |
-    | 30 | fine | come il livello finale |
+- Con la settimana di 6 giorni: 26 giorni.
 
-??? note "Per il livello 4: destinazione 4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 15 | 4 livelli sotto |
-    | 15 | 30 | 2 livelli sotto |
-    | 30 | fine | come il livello finale |
+In casi particolari i giorni possono essere diversi.
 
-??? note "Per il livello 5: destinazione 5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 3 livelli sotto |
-    | 18 | 36 | un livello sotto |
-    | 36 | fine | come il livello finale |
+## Scadenza del contratto
 
-??? note "Per il livello 6: destinazione 6"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | 36 | un livello sotto |
-    | 36 | fine | come il livello finale |
+La data di scadenza non è nei dati di questa pagina.
 
-??? note "Per il livello 7: destinazione 7"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | 36 | un livello sotto |
-    | 36 | fine | come il livello finale |
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 10 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -217,7 +183,62 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso (2 clausole) | Articolo 8 | calcolata |
     | Trattamento di fine rapporto | Articolo 55 | calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/multiservizi-anip.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per il livello 2: destinazione 2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | un livello sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello 2par115: destinazione 2par115"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 24 | 2 livelli sotto |
+        | 24 | fine | come il livello finale |
+
+    ??? note "Per il livello 3: destinazione 3"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 15 | 3 livelli sotto |
+        | 15 | 30 | 2 livelli sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello 4: destinazione 4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 15 | 4 livelli sotto |
+        | 15 | 30 | 2 livelli sotto |
+        | 30 | fine | come il livello finale |
+
+    ??? note "Per il livello 5: destinazione 5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 3 livelli sotto |
+        | 18 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello 6: destinazione 6"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+    ??? note "Per il livello 7: destinazione 7"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | 36 | un livello sotto |
+        | 36 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 173.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [ANIP-signed renewal of 8 June 2021, fifth tranche (CNEL K511, deposit 139292)](https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/139292), p. 34.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/multiservizi-anip.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)

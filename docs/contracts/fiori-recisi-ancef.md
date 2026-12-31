@@ -13,7 +13,7 @@
 
 ## Minimo per livello
 
-Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno. Per la paga oraria si divide per 170.
+Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° gennaio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
@@ -26,13 +26,11 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 14 all'anno.
 | **5** | 1.551,97 € | 1.576,97 € | +25,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Fiori+Freschi+Recisi%2C+Verde+e+Piante+Ornamentali+%28ANCEF%29&level=5&shown=1551.97+from+2025-01-01%3B+1576.97+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **6** | 1.455,92 € | 1.478,65 € | +22,73 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Fiori+Freschi+Recisi%2C+Verde+e+Piante+Ornamentali+%28ANCEF%29&level=6&shown=1455.92+from+2025-01-01%3B+1478.65+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 
-**Fonte dei minimi:** [fiori-recisi-ancef: tabelle retributive (ancef-2023-2026.pdf)](https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf), p. 28.
-
-[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
-
 ## Scatti di anzianità
 
 Uno scatto ogni 36 mesi, al massimo 10.
+
+Lo scatto è un aumento che arriva con gli anni nella stessa azienda.
 
 | Livello | Scatto al mese | Dal |
 |---|---:|---|
@@ -45,31 +43,26 @@ Uno scatto ogni 36 mesi, al massimo 10.
 | **5** | 23,10 € | 1° gennaio 2023 |
 | **6** | 22,40 € | 1° gennaio 2023 |
 
-## Apprendistato
+## Mensilità
 
-La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+Le mensilità sono le paghe mensili di un anno. Qui sono 14 all'anno: 12 mesi più la tredicesima e la quattordicesima.
 
-??? note "Per i livelli 1, 2: professionalizzante - dest livelli 1-2"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 18 | 2 livelli sotto |
-    | 18 | fine | un livello sotto |
+## Ferie
 
-??? note "Per i livelli 3, 4: professionalizzante - dest livelli 3-4"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 15 | 2 livelli sotto |
-    | 15 | fine | un livello sotto |
+26 giorni di ferie all'anno, a tempo pieno.
 
-??? note "Per il livello 5: professionalizzante - dest livello 5"
-    | Dal mese | Al mese | Paga |
-    |---:|---:|---|
-    | 0 | 12 | un livello sotto |
-    | 12 | fine | come il livello finale |
+In casi particolari, per esempio con un'altra settimana di lavoro, i giorni possono essere diversi.
+
+## Scadenza del contratto
+
+La data di scadenza non è nei dati di questa pagina.
+
+[Controlla la tua busta paga](../../demo/payslip.html) · [Simula un anno](../../demo/simulator.html)
 
 ## Cosa prevede il contratto
 
-Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
+??? info "Come leggere le clausole"
+    Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
 ??? note "Paga base: 9 clausole, 6 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -186,7 +179,33 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 11 | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Articolo 53 | non ancora calcolata |
 
-## Per saperne di più
+??? note "Apprendistato: la paga di chi impara il lavoro"
+    La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-- [Registro tecnico](register/fiori-recisi-ancef.md): fonti, controlli e limiti.
-- [Tutti i contratti](index.md)
+    ??? note "Per i livelli 1, 2: professionalizzante - dest livelli 1-2"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 18 | 2 livelli sotto |
+        | 18 | fine | un livello sotto |
+
+    ??? note "Per i livelli 3, 4: professionalizzante - dest livelli 3-4"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 15 | 2 livelli sotto |
+        | 15 | fine | un livello sotto |
+
+    ??? note "Per il livello 5: professionalizzante - dest livello 5"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | un livello sotto |
+        | 12 | fine | come il livello finale |
+
+??? note "Paga oraria"
+    Per avere la paga di un'ora si divide la paga del mese per 170.
+
+??? note "Da dove vengono i minimi"
+    **Fonte dei minimi:** [fiori-recisi-ancef: tabelle retributive (ancef-2023-2026.pdf)](https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf), p. 28.
+
+??? note "Fonti, controlli e altri contratti"
+    - [Registro tecnico](register/fiori-recisi-ancef.md): fonti, controlli e limiti.
+    - [Tutti i contratti](index.md)
