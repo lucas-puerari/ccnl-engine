@@ -19,17 +19,33 @@ euro mensili ... a carico del lavoratore dipendente, dietro espressa volontà
 dello stesso".
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import Employment, PayrollEngine, PayrollRun, PeriodInput
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
+from italian_payroll_engine.employment.apprentice.inputs import (
+    Apprentice,
+    ApprenticeshipProgramme,
+    DualHours,
+)
 from italian_payroll_engine.employment.category.models import WorkerCategory
+from italian_payroll_engine.employment.inputs import Permanent
 from italian_payroll_engine.fund.health.models import ContractualFund
-from italian_payroll_engine.inputs import EmploymentPeriod
+from italian_payroll_engine.inputs import (
+    ContributionHistory,
+    EmploymentPeriod,
+    NoPensionFund,
+    SeniorityFact,
+    SenioritySource,
+    WeeklyHours,
+)
 from italian_payroll_engine.pension_fund.inputs import PensionFundEnrolment
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.period.results import PeriodResult
@@ -38,9 +54,11 @@ from italian_payroll_engine.period.services import (
     bundled_repository,
     calculate_period,
 )
+from italian_payroll_engine.results import AccountKind
 from italian_payroll_engine.run.types import PeriodId
 
 _CCNL = "alimentari-federalimentare"
+_ALL_FUNDS = frozenset({"fasa", "cassa_maternita", "rischio_vita", "bilateralita"})
 
 
 def _fund(code: str) -> ContractualFund:
@@ -116,3 +134,128 @@ def test_the_fasa_contributions(on: date, employer: Decimal, employee: Decimal) 
     assert fund.opt_in_from == date(2029, 6, 1)
     assert not fund.permanent_only
     assert (fund.minimum_fixed_term_months, fund.fixed_term_months_in_year) == (9, True)
+
+
+def _january(
+    *,
+    contract: Apprentice | Permanent = Permanent(),
+    hours: int = 40,
+    funds: frozenset[str] = frozenset(),
+    pension: PensionFundEnrolment | NoPensionFund = NoPensionFund(),
+    first_insured: date = date(2026, 1, 1),
+    level: str = "3",
+) -> PeriodResult:
+    hired = date(2026, 1, 1)
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 1),
+            payment_date=date(2026, 1, 27),
+            employment=Employment(
+                ccnl_id=_CCNL,
+                level_code=level,
+                contract_type=contract,
+                contribution_history=ContributionHistory(first_insured),
+                employment_period=EmploymentPeriod(hired),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=pension,
+                tfr_treasury_fund=False,
+                weekly_hours=WeeklyHours(Decimal(hours)),
+                full_time_weekly_hours=WeeklyHours(Decimal(40)),
+                category=WorkerCategory.OPERAIO,
+            ),
+            employer=EmployerProfile(
+                headcount=Headcount(50), subsector="carni", contractual_funds=funds
+            ),
+        )
+    )
+
+
+@pytest.mark.census(_CCNL)
+def test_the_employer_funds_post_their_monthly_shares() -> None:
+    """Arts. 74 quater and quinquies, pp. 157-158: 3.50 + 1 and 2 + 0.50."""
+    result = _january(funds=_ALL_FUNDS)
+    paid = {
+        item.item_id.removesuffix("_2026-01-regular_er"): item.amount
+        for item in result.pay_items
+        if item.item_id.endswith("_2026-01-regular_er")
+    }
+    assert paid == {
+        "fasa": Decimal(16),
+        "cassa_maternita": Decimal("4.50"),
+        "rischio_vita": Decimal("2.50"),
+        "bilateralita": Decimal("2.50"),
+    }
+
+
+@pytest.mark.census(_CCNL)
+def test_nonadherent_employer_pays_one_edr_outside_tfr() -> None:
+    """Art. 74 bis: €20 outside TFR pay, but IVS rises by €20 × 0.005."""
+    result = _january()
+    covered = _january(funds=_ALL_FUNDS)
+    amounts = {item.item_id: item.amount for item in result.pay_items}
+    assert amounts["fasa_element_2026-01-regular"] == Decimal(20)
+    assert not any(
+        line.account is AccountKind.BILATERAL_FUND_EMPLOYER
+        for line in result.ledger_entries
+    )
+    assert amounts["tfr_2026-01-regular"] == Decimal("150.77")
+    assert next(
+        item.amount
+        for item in covered.pay_items
+        if item.item_id == "tfr_2026-01-regular"
+    ) == Decimal("150.87")
+
+
+@pytest.mark.census(_CCNL)
+@pytest.mark.parametrize(
+    ("contract", "hours", "expected"),
+    [
+        (Permanent(), 20, "10.00"),
+        (
+            Apprentice(
+                0,
+                programme=ApprenticeshipProgramme.FIRST_LEVEL,
+                track="qualifica",
+                school_year=2,
+                hours=DualHours(Decimal(0), Decimal(0), Decimal(80)),
+            ),
+            20,
+            "5.50",
+        ),
+    ],
+    ids=["half-time", "half-time-apprentice"],
+)
+def test_the_edr_follows_the_hours_and_apprentice_rate(
+    contract: Apprentice | Permanent, hours: int, expected: str
+) -> None:
+    """Art. 74 bis, p. 156: €20 × 20/40, then × 55% for a qualifica year 2."""
+    result = _january(contract=contract, hours=hours, level="3A")
+    assert next(
+        item.amount
+        for item in result.pay_items
+        if item.item_id == "fasa_element_2026-01-regular"
+    ) == Decimal(expected)
+
+
+@pytest.mark.census(_CCNL)
+@pytest.mark.parametrize(
+    ("share", "fund_tfr"),
+    [("0.2894", "43.66"), ("1", "150.87")],
+    ids=["ordinary-share", "elects-whole-tfr"],
+)
+def test_pre_1993_member_can_transfer_part_or_all_tfr(
+    share: str, fund_tfr: str
+) -> None:
+    """Art. 74 and Annex 34: 28.94% of 150.87, or the whole 150.87 by choice."""
+    result = _january(
+        funds=_ALL_FUNDS,
+        first_insured=date(1993, 4, 28),
+        pension=PensionFundEnrolment(
+            "ALIFOND", Decimal("0.01"), tfr_to_fund=True, tfr_share=Decimal(share)
+        ),
+    )
+    assert [
+        line.amount
+        for line in result.ledger_entries
+        if line.account is AccountKind.PENSION_FUND_TFR
+    ] == [Decimal(fund_tfr)]
