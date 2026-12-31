@@ -117,7 +117,9 @@ Apri una issue GitHub con nome CCNL, codice CNEL, valore errato e corretto e lin
 
 ## Versioni e supporto { #versioning-and-support }
 
-Il pacchetto è **alpha**: una versione minore (0.6 a 0.7) può rompere l'API pubblica; una patch (0.6.0 a 0.6.1) no. Le [note di rilascio](https://github.com/lucas-puerari/italian-payroll-engine/releases) elencano le pull request per titolo convenzionale. Non ci sono guida alla migrazione né periodo di deprecazione: fissa la versione esatta e leggi le note prima di aggiornarla.
+Il pacchetto è **alpha**: una versione minore (0.6 a 0.7) può rompere l'API pubblica; una patch (0.6.0 a 0.6.1) no. Le [note di rilascio](https://github.com/lucas-puerari/italian-payroll-engine/releases) elencano le pull request per titolo convenzionale. Non ci sono guida alla migrazione dell'API né periodo di deprecazione: fissa la versione esatta e leggi le note prima di aggiornarla.
+
+Gli [stati salvati](../engine/payroll-state.md#salvare-e-ricaricare-lo-stato) restano leggibili a partire dallo schema 30 (`v0.1.0`), anche quando cambia l'API.
 
 `italian_payroll_engine.bundle_version` combina serie di rilascio (`2026.3`) e digest del manifest. Ogni `PeriodResult` e `CompetenceYearResult` lo conserva in `bundle_version`; ogni decisione indica `rule` e `rule_version`. Per riprodurre un importo reinstalla la stessa versione e ripeti la richiesta salvata. Per confrontare rilasci e capire il digest se cambiano codice e dati, vedi [aggiornamenti](../engine/integration.md#upgrades).
 
