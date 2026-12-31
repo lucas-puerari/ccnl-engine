@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
+from unittest.mock import Mock
 
 import pytest
 
@@ -19,6 +20,7 @@ from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rate
 from italian_payroll_engine.sickness.indemnity.services import (
     fixed_term_rule,
     inps_cover,
+    inps_rule,
 )
 
 if TYPE_CHECKING:
@@ -104,7 +106,9 @@ def test_who_inps_covers(
     assert inps_cover(ctx, load_sick_pay_rates(), category) is covered
 
 
-def test_a_category_not_stated_leaves_the_cover_open() -> None:
+def test_a_category_not_stated_leaves_the_cover_open(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """The table tells the workers of the craft firms apart by category."""
     ctx = cast(
         "RunContext",
@@ -113,4 +117,39 @@ def test_a_category_not_stated_leaves_the_cover_open() -> None:
             request=SimpleNamespace(contract_type=Permanent()),
         ),
     )
-    assert inps_cover(ctx, load_sick_pay_rates(), None) is None
+    rates = load_sick_pay_rates()
+    covers = Mock(wraps=rates.covers)
+    monkeypatch.setattr(type(rates), "covers", covers)
+    assert inps_cover(ctx, rates, None) is None
+    covers.assert_called_once_with(
+        str(ctx.contract.ccnl.meta.tax_sector), None, "permanent", _ARTIGIANATO
+    )
+
+
+@pytest.mark.parametrize(
+    ("regime", "key"), [(None, "bands"), ("spettacolo", "regimes[spettacolo]")]
+)
+def test_inps_rule_names_the_selected_table(regime: str | None, key: str) -> None:
+    """The general bands and a named regime cite different rule paths."""
+    rates = load_sick_pay_rates()
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(repo=SimpleNamespace(load_sick_pay_rates=lambda: rates)),
+    )
+    assert inps_rule(ctx, regime) == (
+        f"inps/sick-pay-rates:{key}",
+        rates.for_regime(regime).bands_provenance,
+    )
+
+
+def test_a_missing_optional_term_table_has_no_provenance() -> None:
+    """The fixed-term rule identifier remains present even without a loaded clause."""
+    rates = load_sick_pay_rates().model_copy(update={"fixed_term": None})
+    ctx = cast(
+        "RunContext",
+        SimpleNamespace(
+            request=SimpleNamespace(contract_type=FixedTerm()),
+            repo=SimpleNamespace(load_sick_pay_rates=lambda: rates),
+        ),
+    )
+    assert fixed_term_rule(ctx) == ((_FIXED, None),)
