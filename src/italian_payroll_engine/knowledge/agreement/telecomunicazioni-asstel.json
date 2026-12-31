@@ -491,6 +491,27 @@
         "findings": [
           "Art. 37 c. 3 pays a work injury the whole pay for 180 days and half for 185, less what INAIL pays: the file held the waiting days alone, never topped up the INAIL indemnity, and gave the waiting days to the fixed-term workers and in the probation too, whom the clause leaves out."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
+            "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
+          }
+        ],
+        "findings": [
+          "art. 40 c. 3: monthly pay divided by 26 for the day."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2322,7 +2343,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.asstel.it/lavoro-e-relazioni-industriali/ccnl-tlc/",
-    "source_hash": "7a9579817a28318835d2941c6666f6ae3b45ee2c91b7dd0c30b0799e788a9f9f",
+    "source_hash": "ddb232ae7579a01a42f6dbba3d75640975e282aed4de3e682ecf1f0864e09dec",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3532,7 +3553,7 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-tlc-2026-coordinato-fistel",
@@ -3541,12 +3562,21 @@
             "url": "https://www.fistelcisl.it/wp-content/uploads/2026/10/CCNL-TLC-TESTO-coordinato-stesura-finale-291026-3.pdf",
             "sha256": "526cb1337fc738cb3997c8812223f50c0ab7343170876e48c233c448135b431f"
           },
-          "section": "Art. 40, commi 2-3",
           "page": "103",
+          "section": "Art. 40(2, 3)",
           "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione di cui sopra per 26."
         },
-        "transformation": "Monthly pay divided by 26 for the daily quota. Paragraph 2 divides monthly elements by 173 and adds separately defined hourly elements. The article defines pay units, not an explicit unpaid-day deduction.",
-        "note": "Text: pay-tables-check/sources/2026-coordinato.txt. Leave the unpaid-day posting pending independent review."
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "The daily quota uses 26. Paragraph 2 distinguishes the monthly items divided by 173 from the separately defined hourly items.",
+        "note": "Local text: pay-tables-check/sources/2026-coordinato.txt."
       }
     },
     "leave_rules": {

@@ -496,6 +496,27 @@
           "The hour held the indennità di funzione of the quadri, which art. 39 c. 3 does not list.",
           "30% and 50% match."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
+          }
+        ],
+        "findings": [
+          "art. 39: monthly pay divided by 26 for the day and by 169 for the hour."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1770,7 +1791,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/?c=9",
     "published_at": "2026-09-11",
-    "source_hash": "271e1780d1f57d0bd7f5c6daba509e85e9d9b58b751a6d77a8729f5fe78bc03d",
+    "source_hash": "0cf31348cf2cdf9281ab33f18c6c5c6cd2f1f1bb0ab0bb8b2bbec24e3e85c288",
     "source_type": "commercial_secondary"
   },
   "work_rules": {
@@ -2266,22 +2287,30 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "sistemazioni-idraulico-forestali-impiegati",
-            "title": "CCNL Sistemazioni Idraulico-Forestali e Idraulico-Agraria (Impiegati)",
-            "kind": "tabella_retributiva",
-            "url": "https://www.lavoro-economia.it/?c=9"
+            "document_id": "sistemazioni-idraulico-forestali-impiegati-quota-ccnl-2021-extracted",
+            "title": "sistemazioni-idraulico-forestali-impiegati: ccnl-2021-extracted.txt",
+            "kind": "altro",
+            "url": "https://www.flai.it/wp-content/uploads/2023/05/CCNL-Idraulico-Forestale-2023.pdf",
+            "sha256": "fb09d06825c27a3abb8081bec9e1645f17e51920559a6406323225d26b549461"
           },
-          "section": "Art. 39 -- Retribuzione (paga giornaliera = mensile / 26; oraria = mensile / 169)"
+          "page": "71",
+          "section": "Art. 39",
+          "quote": "Agli effetti del computo dei vari istituti economici contrattuali, la quota di retribuzione giornaliera si ottiene dividendo quella mensile per 26 e quella oraria per 169."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-11T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2021-01-01"
-        }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "General contractual daily quota, monthly pay divided by 26.",
+        "note": "Local text: supplements/ccnl-2021-extracted.txt. Text SHA-256: aeef841dde40456500c1022eb9e954634aaff4fd52f1c93808a0d1d0272150ad."
       }
     },
     "leave_rules": {

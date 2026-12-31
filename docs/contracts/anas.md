@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 18 dicembre 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
 | **Clausole con risposta** | 4 su 108 |
-| **Ultimo controllo** | 24 dicembre 2026 |
+| **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
 

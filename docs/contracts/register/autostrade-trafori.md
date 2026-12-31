@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2023-01-01 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-01-01 |
 
 ## Storia dei controlli
@@ -72,6 +72,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-06: claude-opus-5-5"
     **Ambito:** Art. 10 apprenticeship of the stesura of 5 July 2024 (pp. 20-21, OCR). Art. 32 c. 1 elements of the retribuzione (p. 54, OCR).
@@ -168,6 +169,11 @@ gata con le seguenti modalità:
 
     - Overtime of a worker on shifts was over 167 and not 170, and that of a part-time worker held 1/12 of the 13th and of the premio annuo, which c. 5 leaves out: a notice said so, the amount was wrong.
     - The note to art. 35 puts cc. 1, 2, 3 and 5 aside for the companies of ACAP.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 35: divisor 167 for the hour, 26 a day for shift staff; the FISE-ACAP addendum divides the month by 22. The hourly rule for the staff not on shifts multiplies the hours due that day.
 
 ## Minimi con descrizione
 

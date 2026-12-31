@@ -58,7 +58,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-07-16 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-10-01 |
 
 ## Storia dei controlli
@@ -86,6 +86,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** base_salary of levels 1-6 and 6S, all four tranches (2024-07-01, 2025-01-01, 2025-10-01, 2026-10-01), against the Settore tessile abbigliamento table of the Verbale integrativo of 22 July 2024 published by Filctem CGIL (signatory).
@@ -211,6 +212,11 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** Art. 29 (PDF p. 28) and art. 119 (p. 133) read on the page images.
 
     - The 20.66 asked for the role 'quadro_occhialeria' beside the category: a quadro of level 6 stated by the category alone was not paid it. The role is replaced by the category.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 37: monthly pay divided by 173 for the hour, by 156 on the 36-hour week of the shift teams. The text states no separate rule for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

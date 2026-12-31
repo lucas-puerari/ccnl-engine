@@ -31,15 +31,27 @@ def unpaid_day(
     if rules is None or event.working_days is None:
         return None
     for clause in rules.unpaid_day:
-        if clause.excluded_roles and (
-            roles is None or roles.intersection(clause.excluded_roles)
-        ):
+        if not _matches_roles(clause, roles):
             continue
         if clause.reason is None or clause.reason == event.reason:
             if clause.provenance.status is ProvenanceStatus.VERIFIED:
                 return clause
             break
     return None
+
+
+def _matches_roles(clause: UnpaidDay, roles: frozenset[str] | None) -> bool:
+    """Check the worker's stated cohort against the clause's limits.
+
+    Returns:
+        Whether the required role is present and no excluded role applies.
+    """
+    required = clause.required_role
+    if roles is None:
+        return required is None and not clause.excluded_roles
+    return (required is None or required in roles) and not roles.intersection(
+        clause.excluded_roles
+    )
 
 
 def day_method(clause: UnpaidDay, week_days: int | None) -> DailyDivisorMethod:

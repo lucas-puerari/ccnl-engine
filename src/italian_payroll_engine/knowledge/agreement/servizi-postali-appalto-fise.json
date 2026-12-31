@@ -389,6 +389,27 @@
           "30% and 50% at night match.",
           "The percentage of the impiegati was on the retribuzione base: on the retribuzione globale, with the scatti (art. 17 c. 10)."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
+          }
+        ],
+        "findings": [
+          "art. 24 c. 3: each unpaid day of absence lowers the global pay by one twenty-sixth."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2373,7 +2394,7 @@
     "effective_from": "2023-12-21",
     "effective_until": null,
     "source": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
-    "source_hash": "7ed5661e753b31ec1159a5f048ef3ca8860e2d50b01c74252eee900cb4e37658",
+    "source_hash": "8df9f6bf0e4871a5269b32f6a61371d1ce4ad34d5c36888ea02f5a51018cf2cd",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3107,23 +3128,32 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-servizi-postali-appalto-fise-2024",
-            "title": "CCNL Servizi Postali in Appalto FISE 2024",
-            "kind": "tabella_retributiva",
-            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf"
+            "document_id": "servizi-postali-appalto-fise-quota-signed",
+            "title": "servizi-postali-appalto-fise: signed.txt",
+            "kind": "altro",
+            "url": "https://slp-cisl.it/wp-content/uploads/2025/09/CCNL-SERVIZI-POSTALI-versione-stampa-250624.pdf",
+            "sha256": "85cf6d7066abe5ba2740d39b989b159065a20bd7013f07afae8b77ccbf48cde4"
           },
-          "section": "Art. orario di lavoro"
+          "page": "41",
+          "section": "Art. 24(3)",
+          "quote": "Per ogni giornata di assenza per la quale non compete alcun trattamento econo- mico la retribuzione globale è ridotta di 1/26."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-06-23"
-        }
-      }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "Explicit reduction of global monthly pay by 1/26 for each day without any economic treatment. Art. 33, p. 50, separately defines the hourly and daily quotas.",
+        "note": "Local text: notice/signed.txt. Text SHA-256: 7c5ec6985f71fd4a8badceed2512254da18fa849c3694ce8dc01ba9bf6d74747."
+      },
+      "base_excluded": []
     },
     "leave_rules": {
       "default_annual_days": "22",

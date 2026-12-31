@@ -472,6 +472,27 @@
           "MATCH: the clause names the twelve months, 1 July to 30 June.",
           "MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+            "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+          }
+        ],
+        "findings": [
+          "art. 20: the daily pay is the monthly pay divided by 22, the hourly pay by 168."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1689,7 +1710,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
-    "source_hash": "5b09e0559b177781cf5e4ff7ab67e165c00af276b4f74c3928bc8ccbb0ab3082",
+    "source_hash": "ce03e57c4141b8f18d996d7e5af11eb3f5cd78d9b0345797ed6584efeda08f31",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2173,7 +2194,40 @@
           "verification_status": "unverified",
           "effective_from": "2021-01-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 22,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "agenzie-marittime-i481-quota-ccnl",
+                "title": "agenzie-marittime-i481: ccnl.txt",
+                "kind": "altro",
+                "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
+                "sha256": "6cef4caef940ce4fc26ce76bde9669d95d7e7a3cf74cf8bc36ed555c2a878d91"
+              },
+              "page": "25",
+              "section": "Art. 20",
+              "quote": "La retribuzione giornaliera si ottiene dividendo la retribuzione mensile per 22. La paga oraria si ottiene dividendo la retribuzione mensile per 168."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Use the general global daily quota, monthly pay divided by 22.",
+            "note": "Local text: supplements/ccnl.txt. Text SHA-256: 5ac071f26f84d5b72ef92f33029c77a38b7360740e4916ee3c7790c97c957663."
+          },
+          "base_excluded": []
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",

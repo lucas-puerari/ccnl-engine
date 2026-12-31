@@ -11638,7 +11638,7 @@
     "effective_from": "2024-12-11",
     "effective_until": null,
     "source": "https://www.uiltrasporti.it/wp-content/uploads/2025/03/TABELLA-AUTOFERRO.pdf",
-    "source_hash": "e73251065266ddf5757176790c36382e5814d101bee359a84c78a6f6979c7102",
+    "source_hash": "bfa4e49ae1b18387cea3ec765c818a9fbe6879ccb7002c593afd4c54f3162ead",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12481,7 +12481,44 @@
           "verification_status": "unverified",
           "effective_from": "1976-07-23"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "fixed_days",
+          "divisor": 30,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "autoferrotranvieri-internavigatori-quota-testo_coordinato_23_ottobre_2018",
+                "title": "autoferrotranvieri-internavigatori: Testo_Coordinato_23_ottobre_2018.txt",
+                "kind": "altro",
+                "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+                "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+              },
+              "page": "98",
+              "section": "Art. 76(1) (Art. 15, CCNL 23 July 1976)",
+              "quote": "L'importo giornaliero della retribuzione normale di cui al precedente articolo 67, comma 1, si determina dividendo per 30 il relativo importo mensile."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Divide normal monthly remuneration under Art. 67(1) by 30. The fixed items listed in R.D. 148/1931, Annex A, Art. 21, printed p. 209, are withheld for the duration of unjustified absence, independently of any penalty. CCNL 1976 Art. 62, in Art. 96 of the consolidation, also withholds the pay corresponding to that duration. The December 2024 renewal expressly excludes the new EDR and company integrative payment from normal pay; see parental-hourly/h/rinnovo-2024-p-2.txt, p. 2.",
+            "note": "Local text: p2-autoferro-supplementi/Testo_Coordinato_23_ottobre_2018.txt. Text SHA-256: a0c397b84032a7db9a525a09c8c1113a2456812a5ec78464d322ec0d644c00df."
+          },
+          "base_excluded": [
+            "EDR_2024",
+            "TRATT_INTEGRATIVO",
+            "TRATT_INTEGRATIVO_50"
+          ]
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "24",
@@ -13460,6 +13497,27 @@
         "findings": [
           "The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.fitcisl.org/wp-content/uploads/2021/10/Testo_Coordinato_23_ottobre_2018.pdf",
+            "sha256": "c1f4f396524d41f872d08b03cf63dcaf3e0bedca1747890a7b9309dcffc31cff"
+          }
+        ],
+        "findings": [
+          "art. 76: a day is one thirtieth of the normal monthly pay; R.D. 148/1931 annex A art. 21 withholds the pay for the length of an unjustified absence. Charging one thirtieth for each missed working day, and nothing for the rest days around it, is our reading."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

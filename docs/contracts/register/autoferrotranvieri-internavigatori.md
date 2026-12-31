@@ -54,7 +54,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 1. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-12-11 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-08-01 |
 
 ## Storia dei controlli
@@ -77,6 +77,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 1. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-11-07: claude-opus-5-5"
     **Ambito:** The EDR 2024 of the renewal of 2024 and the AGENS circular Inf. 002/25 (text layer).
@@ -176,6 +177,11 @@ il trattamento economico, la retribuzione tabellare, l’ex indennità di contin
     **Ambito:** The top-up of the compulsory maternity leave: Art. 8 - Trattamento di maternità, typed text.
 
     - The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 76: a day is one thirtieth of the normal monthly pay; R.D. 148/1931 annex A art. 21 withholds the pay for the length of an unjustified absence. Charging one thirtieth for each missed working day, and nothing for the rest days around it, is our reading.
 
 ## Minimi con descrizione
 
