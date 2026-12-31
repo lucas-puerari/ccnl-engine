@@ -12,6 +12,7 @@ from italian_payroll_engine.decision.models import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.sickness.cumulation.results import CumulationReport
+    from italian_payroll_engine.sickness.cumulation.worker.models import SicknessWorker
     from italian_payroll_engine.sickness.models import SicknessEpisode
     from italian_payroll_engine.sickness.term.rules import SicknessTerms
 
@@ -52,6 +53,9 @@ def fixed_term_issues(
                 cause=IssueCause.RULE,
             ),
         )
+    paid = cumulation.fixed_term_paid_period
+    if paid is not None and paid.scale_by_contract and terms.rules is not None:
+        return _contract_facts_issue(terms.rules.worker)
     if (
         cumulation.fixed_term_proportion is None
         or terms.rules is None
@@ -71,6 +75,26 @@ def fixed_term_issues(
             "fixed-term contract the full-pay and comporto days in proportion to "
             "its length; state it (FixedTerm.planned_months), the days of a "
             "permanent contract are paid meanwhile",
+            CalculationStatus.PROVISIONAL,
+            fact="planned_months",
+            capability="sickness",
+        ),
+    )
+
+
+def _contract_facts_issue(worker: SicknessWorker) -> tuple[CalculationIssue, ...]:
+    """Flag an unknown fixed-term pay scale or expiry.
+
+    Returns:
+        The missing-fact issue when either part of the treatment is unknown.
+    """
+    if worker.contract_days() is not None and worker.protection_ends_on() is not None:
+        return ()
+    return (
+        CalculationIssue(
+            CONTRACT_MONTHS_UNKNOWN,
+            "State the fixed-term start and expiry or its start and planned months "
+            "to bound sick pay and job protection.",
             CalculationStatus.PROVISIONAL,
             fact="planned_months",
             capability="sickness",

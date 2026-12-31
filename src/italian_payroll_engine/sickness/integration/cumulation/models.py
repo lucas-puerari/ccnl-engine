@@ -236,8 +236,10 @@ class SicknessCumulation(BaseModel):
         prior_worked_days: int | None,
         started_on: date,
         certified_until: date,
+        *,
+        contract_days: int | None = None,
     ) -> Self:
-        """Scale the pay tiers to days paid under a fixed-term appointment.
+        """Scale the pay tiers and cap paid days under a fixed-term appointment.
 
         Returns:
             The ordinary bands if no paid-period clause applies; otherwise
@@ -250,7 +252,11 @@ class SicknessCumulation(BaseModel):
             update={
                 "bands": (
                     rule.band(
-                        self.bands[0], prior_worked_days, started_on, certified_until
+                        self.bands[0],
+                        prior_worked_days,
+                        started_on,
+                        certified_until,
+                        contract_days=contract_days,
                     ),
                 )
             }

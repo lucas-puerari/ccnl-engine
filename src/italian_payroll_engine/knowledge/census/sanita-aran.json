@@ -1691,11 +1691,15 @@
         "section": "Art. 51 c. 1 lett. b-c"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/sanita-aran:sickness",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-aran.json#work_rules.sickness_rules.cumulation.fixed_term_paid_period",
       "calculation": "sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Needs the nine, three and six months in proportion to the contract: the run pays the whole scale, with the notice sickness_fixed_term_proportion."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[scaled-bands]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[two-months]",
+        "tests/knowledge/italian_payroll_engine/sickness/test_sanita_fixed_term_text.py::test_fixed_term_sick_pay[term-end]"
+      ],
+      "remediation": "Scale all three tiers by contract length, pay short eligible periods in full and stop no later than contract expiry."
     },
     {
       "id": "sickness_lifesaving_therapy",

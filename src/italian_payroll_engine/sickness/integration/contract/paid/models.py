@@ -22,6 +22,8 @@ class PaidPeriodProportion(BaseModel):
 
     ``reference_days`` is the total treatment days of the ordinary band;
     ``minimum_days`` and ``maximum_days`` bound the paid reference period.
+    ``scale_by_contract`` uses the agreed term to scale the tiers, and
+    tests the full-pay threshold against payable rather than certified days.
     """
 
     model_config = ConfigDict(extra="forbid", frozen=True)
@@ -31,6 +33,7 @@ class PaidPeriodProportion(BaseModel):
     maximum_days: int = Field(ge=1)
     full_under_months: int = Field(ge=1)
     provenance: RuleProvenance
+    scale_by_contract: bool = False
 
     def paid_days(self, prior_worked_days: int | None) -> int:
         """Return the statutory paid days, the certain minimum if unknown.
@@ -46,6 +49,8 @@ class PaidPeriodProportion(BaseModel):
         prior_worked_days: int | None,
         started_on: date,
         certified_until: date,
+        *,
+        contract_days: int | None = None,
     ) -> SicknessSeniorityBand:
         """Return full and reduced tiers proportioned to the paid period.
 
@@ -55,29 +60,30 @@ class PaidPeriodProportion(BaseModel):
             than ``full_under_months`` receives full pay within that period.
         """
         paid = self.paid_days(prior_worked_days)
-        short = certified_until < day_after_months(started_on, self.full_under_months)
-        full = (
-            paid if short else ceil(ordinary.full_pay_days * paid / self.reference_days)
-        )
-        steps = (
-            ()
-            if short
-            else tuple(
-                step.model_copy(
-                    update={
-                        "day_from": ceil(
-                            (step.day_from - 1) * paid / self.reference_days
-                        )
-                        + 1,
-                        "day_until": (
-                            None
-                            if step.day_until is None
-                            else ceil((step.day_until - 1) * paid / self.reference_days)
-                            + 1
-                        ),
-                    }
-                )
-                for step in ordinary.steps
+        cutoff = day_after_months(started_on, self.full_under_months)
+        if self.scale_by_contract:
+            scale = min(contract_days or self.reference_days, self.reference_days)
+            paid = min(paid, scale)
+            short = paid <= (cutoff - started_on).days
+        else:
+            scale, short = paid, certified_until < cutoff
+        if short:
+            return ordinary.model_copy(update={"full_pay_days": paid, "steps": ()})
+
+        full = min(paid, ceil(ordinary.full_pay_days * scale / self.reference_days))
+        steps = []
+        for step in ordinary.steps:
+            first = 1 + ceil((step.day_from - 1) * scale / self.reference_days)
+            stop = (
+                None
+                if step.day_until is None
+                else 1 + ceil((step.day_until - 1) * scale / self.reference_days)
             )
+            if self.scale_by_contract:
+                if first > paid:
+                    continue
+                stop = min(stop or paid + 1, paid + 1)
+            steps.append(step.model_copy(update={"day_from": first, "day_until": stop}))
+        return ordinary.model_copy(
+            update={"full_pay_days": full, "steps": tuple(steps)}
         )
-        return ordinary.model_copy(update={"full_pay_days": full, "steps": steps})

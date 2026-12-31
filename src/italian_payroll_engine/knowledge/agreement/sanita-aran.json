@@ -5782,7 +5782,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "a64a8a969444f84753e2699735081f726ae482b2c29278d9bdd00f55f611e6a8",
+    "source_hash": "149b0a79c351bba310ac2b4fd5715f5a9cb21c71ecd8c8951af6152d402faea8",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -7667,6 +7667,37 @@
               "review_id": "2026-12-26-ai-sanita-life-saving-therapies"
             },
             "transformation": "The stated days (SicknessEpisode.excluded_comporto_days: the therapies, their stays, day hospital, visits and convalescence, and the side effects of c. 3) are out of the comporto and of the count of the months of pay, and each is paid in full whatever that count has reached. READING: c. 1 leaves them out 'ai fini della maturazione del periodo di comporto' and gives them the whole pay; the scale of art. 40 c. 11 runs within the same absences, so they do not use up its nine months either, more favourable to the worker."
+          }
+        },
+        "fixed_term_paid_period": {
+          "reference_days": 540,
+          "minimum_days": 30,
+          "maximum_days": 180,
+          "full_under_months": 2,
+          "scale_by_contract": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-sanita-2022-2024-aran",
+                "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+                "kind": "amministrazione",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+                "published_on": "2025-10-27",
+                "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+              },
+              "page": "74",
+              "section": "Art. 51 c. 1 b-c",
+              "quote": "in misura proporzionalmente rapportata alla durata del contratto"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:28:27Z",
+              "verification_status": "unverified",
+              "effective_from": "2025-10-28"
+            },
+            "transformation": "Scale the 270/90/180 day Art. 40 bands by agreed length over the ordinary 540 days, rounded up at tier boundaries. The payable days under the referenced statute are a separate ceiling. Pay the eligible period entirely at 100% if it is no longer than two calendar months, even if the certificate is longer. End protection and employer pay at the term or earlier cessation, without raising the ordinary comporto. A six-month term with 90 payable days gives 90 days at 100%, rather than 45 at 100%, 15 at 90%, and 30 at 50% if the paid period scaled the tiers: 16.5 equivalent daily quotas more, or EUR 1,096.72 before calendar exclusions at the SUPPORTO quota of EUR 1,728.16/26."
           }
         }
       },

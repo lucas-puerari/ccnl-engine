@@ -370,6 +370,10 @@ class CumulativeTreatment:
             Whether the day is past the comporto of the window or of the
             illness, and its rates.
         """
+        if (end := self._fixed_term_protection_end) is not None and day > end:
+            return CcnlDay(
+                beyond_comporto=True, rate=Decimal(0), carenza_rate=Decimal(0)
+            )
         single = self._single_limit()
         rate = self.paid_rate(day)
         extra = self.band.extra_rate(self.comporto_count(day))
@@ -387,6 +391,14 @@ class CumulativeTreatment:
             and rate < self.rules.full_pay_integration_rate,
         )
         return term.therapy_day(self, day, ext.disability_day(self, day, treated))
+
+    @cached_property
+    def _fixed_term_protection_end(self) -> date | None:
+        """The contract end when it limits job protection."""
+        rule = self.cumulation.fixed_term_paid_period
+        if not self.worker.fixed_term or rule is None or not rule.scale_by_contract:
+            return None
+        return self.worker.protection_ends_on()
 
     def paid_rate(self, day: date) -> Decimal:
         """Return the integration rate of ``day`` by the treatment chain.
