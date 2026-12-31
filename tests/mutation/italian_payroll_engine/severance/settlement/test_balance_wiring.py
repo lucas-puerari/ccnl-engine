@@ -215,19 +215,28 @@ def test_imported_balances_without_quotas_block_only_their_year() -> None:
     assert (due.status, due.reason_code) == (CalculationStatus.FINAL, "tfr_due")
 
 
-def test_a_year_without_settlement_rules_has_no_rate() -> None:
-    """The bundle has no settlement rules for 2027 (D.Lgs. 117/2026)."""
-    period = EmploymentPeriod(date(2027, 1, 1), date(2027, 1, 31))
+def test_a_2027_year_of_service_uses_the_new_fixed_term_reduction() -> None:
+    """Art. 21 c. 1 and 3: tax on the known fund while revaluation is pending.
+
+    The 172.14 run quota plus the 2,000 opening fund gives taxable 2,172.14.
+    The reference is 26,065.68 and tax at 23% is 499.59. Less 61.97 for
+    12 months and 51.89 under the implementing decree
+    (50 + 20 * 0.0943), that leaves 385.73.
+    """
+    period = EmploymentPeriod(date(2026, 2, 1), date(2027, 1, 31))
     result = _run(
         year=2027,
         employment_period=period,
-        tfr_fund=None,
+        contract_type=FixedTerm(),
+        tfr_fund=TfrFundBalance(2026, Decimal(2000), Decimal(0), Decimal(0)),
         events=(TerminationTFREvent(date(2027, 1, 31)),),
         run=PayrollRun(run_kind=RunKind.TERMINATION, month=1, year=2027),
     )
     due, separate = _settlement(result)
-    assert due.reason_code == "tfr_due"
-    assert (separate.reason_code, separate.inputs["months_of_service"]) == (
-        "rule_not_in_bundle",
-        "not_computed",
-    )
+    assert due.reason_code == "revaluation_pending"
+    assert separate.reason_code == "average_rate"
+    assert separate.inputs["reference_income"] == Decimal("26065.68")
+    assert separate.inputs["fixed_term_deduction"] == Decimal("61.97")
+    assert separate.amount == Decimal("385.73")
+    assert separate.source is not None
+    assert separate.source.section == "art. 21 c. 1"

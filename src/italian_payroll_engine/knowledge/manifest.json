@@ -6056,6 +6056,24 @@
       "schema_note": "validated by TfrSettlementRules; the resource format does not declare an explicit schema version"
     },
     {
+      "dataset_id": "severance/settlement/2027",
+      "path": "severance/settlement/2027.json",
+      "dataset": "severance/settlement",
+      "year": 2027,
+      "scope": null,
+      "model": "TfrSettlementRules",
+      "schema_version": null,
+      "valid_from": "2027-01-01",
+      "valid_to": "2027-12-31",
+      "ruleset_id": "tax/2027/tfr-settlement",
+      "ruleset_version": "2027.1",
+      "source_hash": "db70bbeda2b9f847e3366eef5ab8a45ebfcad58bc3ca8084558fc3cd627e8e76",
+      "source_type": "official_primary",
+      "owner": "italian-payroll-engine maintainers",
+      "wheel_resource": "severance/settlement/2027.json.gz",
+      "schema_note": "validated by TfrSettlementRules; the resource format does not declare an explicit schema version"
+    },
+    {
       "dataset_id": "sickness/indemnity/rates",
       "path": "sickness/indemnity/rates.json",
       "dataset": "sickness/indemnity",
