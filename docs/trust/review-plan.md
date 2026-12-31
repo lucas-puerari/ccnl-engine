@@ -102,7 +102,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | [`tessile-smi`](../contracts/tessile-smi.md) | 157 917 | ai_verified | 0 | 1 | 297 | parte firmataria o fonte ufficiale | maintainer | 2027-02-28 |
 | [`telecomunicazioni-asstel`](../contracts/telecomunicazioni-asstel.md) | 132 714 | draft | 0 | 40 | 29 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`igiene-ambientale-utilitalia`](../contracts/igiene-ambientale-utilitalia.md) | 123 298 | draft | 0 | 41 | 140 | aggregatore | nessuno | nessuno |
-| [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | draft | 0 | 98 | 36 | aggregatore | nessuno | nessuno |
+| [`legno-arredamento-federlegno`](../contracts/legno-arredamento-federlegno.md) | 112 376 | draft | 0 | 99 | 36 | aggregatore | nessuno | nessuno |
 | [`autoferrotranvieri-internavigatori`](../contracts/autoferrotranvieri-internavigatori.md) | 111 699 | draft | 0 | 138 | 115 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`poste-italiane-k700`](../contracts/poste-italiane-k700.md) | 109 180 | draft | 0 | 50 | 21 | parte firmataria o fonte ufficiale | nessuno | nessuno |
 | [`trasporto-ferroviario-agens`](../contracts/trasporto-ferroviario-agens.md) | 71 518 | draft | 0 | 28 | 59 | aggregatore | nessuno | nessuno |

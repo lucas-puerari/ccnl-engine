@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 11 su 524 |
+| **Clausole con risposta** | 16 su 525 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -345,13 +345,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 69 comma 7 | non ancora calcolata |
     | Permessi sindacali retribuiti | Allegato 9 g | non ancora calcolata |
 
-??? note "Malattia e infortunio: 29 clausole, 22 calcolate"
+??? note "Malattia e infortunio: 30 clausole, 25 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Art. 11 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 11 comma 16 | non ancora calcolata |
-    | Infortunio sul lavoro | Art. 44 | calcolata, lettura da confermare |
-    | Infortunio sul lavoro | Art. 44 comma 3 | calcolata, lettura da confermare |
+    | Infortunio sul lavoro | Art. 11 | calcolata |
+    | Infortunio sul lavoro | Art. 11 comma 16 | calcolata |
+    | Infortunio sul lavoro | Art. 44 | calcolata |
+    | Infortunio sul lavoro | Art. 44 comma 3 | calcolata |
+    | Infortunio sul lavoro | Art. 44 comma 4 | calcolata |
     | Malattia | Appendice B Art. 43 | calcolata, lettura da confermare |
     | Malattia | Appendice B Art. 43 | non ancora calcolata |
     | Malattia | Appendice B Art. 43 G | calcolata, lettura da confermare |

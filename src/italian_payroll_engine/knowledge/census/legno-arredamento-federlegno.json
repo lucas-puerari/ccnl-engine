@@ -108,6 +108,22 @@
       "remediation": "Implement annual_leave/piecework_average per Art. 32 and collect a variant-specific pytest node."
     },
     {
+      "id": "apprentice_confirmed_net_cap",
+      "institute": "apprenticeship",
+      "variant": "confirmed_net_cap",
+      "source": {
+        "document_id": "legno-industria-2016",
+        "section": "Apprendistato, norma generale"
+      },
+      "discriminant": "confirmed_net_cap",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.net_cap_after_training",
+      "calculation": "apprenticeship",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_confirmed_apprentice_cap"
+      ]
+    },
+    {
       "id": "apprentice_higher_education_levels_training_2016",
       "institute": "apprentice_higher_education_levels_training",
       "variant": "v_2016",
@@ -1137,11 +1153,12 @@
         "section": "Art. 70"
       },
       "discriminant": "leave_holidays_thirteenth_22pct",
-      "rule": "ccnl/legno-arredamento-federlegno:home_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.home_work.indirect_share",
       "calculation": "home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home_work/leave_holidays_thirteenth_22pct per Art. 70 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_home_work_tariff_shares"
+      ]
     },
     {
       "id": "home_work_piecework_tariff",
@@ -1156,7 +1173,7 @@
       "calculation": "home_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement home_work/piecework_tariff per Art. 70 and collect a variant-specific pytest node."
+      "remediation": "HomeWorkFacts accepts earnings from a full tariff. To build the tariff, add standard operation time and the inside worker's hourly base, piecework premium, contingency and accessory amounts; Art. 70 pp. 108-109 uses eight hours to convert daily allowances."
     },
     {
       "id": "home_work_tfr_7_4pct",
@@ -1167,11 +1184,12 @@
         "section": "Art. 70"
       },
       "discriminant": "tfr_7_4pct",
-      "rule": "ccnl/legno-arredamento-federlegno:home_work",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#parameters.home_work.tfr_share",
       "calculation": "home_work",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement home_work/tfr_7_4pct per Art. 70 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_home_work_tariff_shares"
+      ]
     },
     {
       "id": "late_payment_interest_2_points",
@@ -2032,11 +2050,12 @@
         "section": "Art. 69"
       },
       "discriminant": "operai_6_5pct",
-      "rule": "ccnl/legno-arredamento-federlegno:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.piecework.minimum",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement piecework/operai_6_5pct per Art. 69 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_piecework_floor"
+      ]
     },
     {
       "id": "piecework_settlement_and_conversion",
@@ -3497,7 +3516,7 @@
       "calculation": "2020_union_dues_1pct_all",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Confirm scan and implement Monthly deduction on signed delegation at 1% of all pay elements.; collect specific test."
+      "remediation": "Signed 2020 Art. 5 p. 11 requires 1% of all pay elements on delegation. Add a union dues base sourced from eligible posted earnings, not the contractual monthly gross amount, so variable pay is included."
     },
     {
       "id": "union_dues_delegated_monthly_2016",
@@ -3527,7 +3546,7 @@
       "calculation": "union_dues",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement union_dues/november_2026_35_eur_opt_out per Quota di servizio sindacale and collect a variant-specific pytest node."
+      "remediation": "Signed 2026 p. 54 requires a one-off EUR 35 withholding from qualifying nonmembers, subject to workplace presence in the notice interval and no timely written refusal. Add a one-off fee rule and those eligibility facts, separate from delegated dues."
     },
     {
       "id": "union_dues_voluntary_deduction",
@@ -3947,9 +3966,10 @@
       "discriminant": "100pct_12months_2026",
       "rule": "src/italian_payroll_engine/knowledge/agreement/legno-arredamento-federlegno.json#work_rules.insured_absence.injury",
       "calculation": "src/italian_payroll_engine",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for workplace_injury_100pct_12months_2026; recheck source values."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_federlegno_pay_text.py::test_injury_top_up_ceases_after_twelve_months"
+      ]
     },
     {
       "id": "workplace_injury_advance_inail_2026",
@@ -3964,7 +3984,7 @@
       "calculation": "src/italian_payroll_engine",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "Collect a variant-specific pytest node for workplace_injury_advance_inail_2026; recheck source values."
+      "remediation": "Retain advance of accepted claims beyond the employer's 12-month pay limit. Art. 75 B p. 42 also conditions advances on contribution exemption and an insurer reimbursement guarantee within 60 days after claim closure; add a fact for eligibility and a separate reconciliation path."
     },
     {
       "id": "workplace_injury_apprentice_as_categories",
@@ -3994,7 +4014,7 @@
       "calculation": "workplace_injury",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Implement workplace_injury/forestry_fixed_term_100pct per Parte VIII, Art. 4 and collect a variant-specific pytest node."
+      "remediation": "Art. 75 p. 42 excludes fixed-term forestry workers from its pay and retention clauses. Add a fixed-term forestry override keyed to the actual subsector, with the distinct Part VIII treatment and limits."
     },
     {
       "id": "workplace_injury_impiegati_2026",
