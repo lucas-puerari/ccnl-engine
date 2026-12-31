@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 9 dicembre 2025 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 16 su 525 |
+| **Clausole con risposta** | 49 su 525 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -121,15 +121,18 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Appendice B Art. 16 comma 8 | non ancora calcolata |
     | Minimo tabellare (2 clausole) | Appendice B Art. 32 | non ancora calcolata |
     | Minimo tabellare | Art. 11 | calcolata, lettura da confermare |
-    | Minimo tabellare (2 clausole) | Art. 14 | calcolata, lettura da confermare |
-    | Minimo tabellare (4 clausole) | Art. 15 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 14 | calcolata |
+    | Minimo tabellare | Art. 14 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 15 | calcolata |
+    | Minimo tabellare (3 clausole) | Art. 15 | calcolata, lettura da confermare |
     | Minimo tabellare (2 clausole) | Art. 15 | non ancora calcolata |
     | Minimo tabellare | Art. 15 comma 4 | non ancora calcolata |
-    | Minimo tabellare (5 clausole) | Art. 27 | calcolata, lettura da confermare |
+    | Minimo tabellare (3 clausole) | Art. 27 | calcolata |
+    | Minimo tabellare (2 clausole) | Art. 27 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 27 chiarimento | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 27 commi 2-4 | calcolata, lettura da confermare |
     | Minimo tabellare | Art. 27 tabella | non ancora calcolata |
-    | Minimo tabellare | Art. 28 | calcolata, lettura da confermare |
+    | Minimo tabellare | Art. 28 | calcolata |
     | Minimo tabellare | Art. 44 bis | non ancora calcolata |
     | Minimo tabellare | Art. 5 cc. 9-11 | non ancora calcolata |
     | Minimo tabellare | Art. 6 cc. 11-13 | non ancora calcolata |
@@ -171,8 +174,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Apprendistato | Art. 14 comma 10 | non ancora calcolata |
     | Apprendistato | Art. 14 comma 30 | non ancora calcolata |
-    | Apprendistato | Art. 14 comma 5 | calcolata, lettura da confermare |
-    | Apprendistato (3 clausole) | Art. 14 tabella | calcolata, lettura da confermare |
+    | Apprendistato | Art. 14 comma 5 | calcolata |
+    | Apprendistato (3 clausole) | Art. 14 tabella | calcolata |
     | Categoria di inquadramento (4 clausole) | Allegato 15 | non ancora calcolata |
     | Categoria di inquadramento (2 clausole) | Appendice B Art. 15 | non ancora calcolata |
     | Categoria di inquadramento | Appendice B Art. 16 comma 11 | non ancora calcolata |
@@ -235,8 +238,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro a turni | Appendice B Art. 32 G | calcolata, lettura da confermare |
     | Lavoro a turni (2 clausole) | Art. 32 | calcolata |
     | Lavoro flessibile (2 clausole) | Art. 18 | non ancora calcolata |
-    | Lavoro notturno (3 clausole) | Art. 19 | calcolata, lettura da confermare |
-    | Lavoro notturno | Art. 19 comma 12 | calcolata, lettura da confermare |
+    | Lavoro notturno (2 clausole) | Art. 19 | calcolata |
+    | Lavoro notturno | Art. 19 | calcolata, lettura da confermare |
+    | Lavoro notturno | Art. 19 comma 12 | calcolata |
     | Lavoro notturno | Art. 19 comma 13 | non ancora calcolata |
     | Maggiorazioni retributive | Art. 19 comma 14 | non ancora calcolata |
     | Orario di lavoro | Allegato 9 b | non ancora calcolata |
@@ -260,7 +264,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario (2 clausole) | Art. 19 | calcolata |
     | Straordinario | Art. 19 | calcolata, lettura da confermare |
     | Straordinario | Art. 19 comma 1 | non ancora calcolata |
-    | Straordinario (6 clausole) | Art. 19 comma 3 | calcolata, lettura da confermare |
+    | Straordinario (6 clausole) | Art. 19 comma 3 | calcolata |
     | Straordinario | Art. 25 | non ancora calcolata |
 
 ??? note "Domeniche e festività: 17 clausole, 11 calcolate"
@@ -456,8 +460,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Assistenza legale | Art. 15 disciplina quadri comma 5 | non ancora calcolata |
     | Assistenza legale | Art. 66 comma 7 | non ancora calcolata |
-    | Assistenza sanitaria integrativa | Art. 65 B comma 2 | calcolata, lettura da confermare |
-    | Assistenza sanitaria integrativa | Art. 65 B comma 6 | calcolata, lettura da confermare |
+    | Assistenza sanitaria integrativa | Art. 65 B comma 2 | calcolata |
+    | Assistenza sanitaria integrativa | Art. 65 B comma 6 | calcolata |
     | Buoni pasto | Appendice B Art. 32 F | non ancora calcolata |
     | Cassa integrazione salariale | Allegato 12 art. 6 | non ancora calcolata |
     | Contributi al fondo di solidarietà | Allegato 12 art. 9 | calcolata, lettura da confermare |
@@ -466,8 +470,8 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributi al fondo pensione | Art. 65 A | non ancora calcolata |
     | Contributi al fondo pensione (2 clausole) | Art. 65 A bis | calcolata, lettura da confermare |
     | Contributi al fondo pensione | Rinnovo 9 dicembre 2025 b | calcolata, lettura da confermare |
-    | Contributi al fondo sanitario | Art. 65 B | calcolata, lettura da confermare |
-    | Contributi al fondo sanitario | Rinnovo 9 dicembre 2025 b | calcolata, lettura da confermare |
+    | Contributi al fondo sanitario | Art. 65 B | calcolata |
+    | Contributi al fondo sanitario | Rinnovo 9 dicembre 2025 b | calcolata |
     | Contributi welfare integrativo | Appendice 3 punto 1 c | calcolata, lettura da confermare |
     | Contributi welfare integrativo | Rinnovo 9 dicembre 2025 b | calcolata, lettura da confermare |
     | Contributo al fondo di solidarietà | Allegato 12 Art. 9 | calcolata, lettura da confermare |
@@ -499,7 +503,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenute sindacali | Art. 58 | non ancora calcolata |
     | Trattenute sindacali | Art. 58 punto 2 | non ancora calcolata |
 
-??? note "Fine del rapporto e TFR: 46 clausole, 12 calcolate"
+??? note "Fine del rapporto e TFR: 46 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo TFR | Allegato 10 punti 2-4 | non ancora calcolata |
@@ -516,13 +520,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 43 E | non ancora calcolata |
     | Preavviso | Art. 5 c. 4 | non ancora calcolata |
     | Preavviso | Art. 6 c. 2 | non ancora calcolata |
-    | Preavviso (4 clausole) | Art. 69 | calcolata, lettura da confermare |
-    | Preavviso | Art. 69 | non ancora calcolata |
-    | Preavviso (2 clausole) | Art. 69 comma 3 | calcolata, lettura da confermare |
-    | Preavviso | Art. 69 comma 4 | calcolata, lettura da confermare |
-    | Preavviso | Art. 69 comma 5 | calcolata, lettura da confermare |
+    | Preavviso (4 clausole) | Art. 69 | calcolata |
+    | Preavviso | Art. 69 | calcolata, lettura da confermare |
+    | Preavviso (2 clausole) | Art. 69 comma 3 | calcolata |
+    | Preavviso | Art. 69 comma 4 | calcolata |
+    | Preavviso | Art. 69 comma 5 | calcolata |
     | Preavviso | Art. 69 comma 9 | calcolata, lettura da confermare |
-    | Preavviso (2 clausole) | Art. 70 | calcolata, lettura da confermare |
+    | Preavviso (2 clausole) | Art. 70 | calcolata |
     | Preavviso | Art. 9 c. 3 | non ancora calcolata |
     | Trattamento di fine rapporto | Allegato 10 punti 1-3 | non ancora calcolata |
     | Trattamento di fine rapporto | Allegato 10 punti 4-6 | non ancora calcolata |
