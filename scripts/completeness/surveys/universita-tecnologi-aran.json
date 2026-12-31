@@ -34,6 +34,50 @@
   ],
   "institutes": [
     {
+      "id": "unpaid_leave",
+      "variant": "new_public_probation",
+      "clause": "Art. 94 c. 10",
+      "text": 1,
+      "page": 113,
+      "quote": "conservazione del posto, senza retribuzione, presso l’amministrazione di",
+      "requirement_ids": [
+        "unpaid_leave_new_public_probation"
+      ]
+    },
+    {
+      "id": "annual_leave",
+      "variant": "recall_expenses",
+      "clause": "Art. 95 c. 11",
+      "text": 1,
+      "page": 114,
+      "quote": "il dipendente ha diritto al rimborso delle\n   spese documentate per il viaggio di rientro in sede",
+      "requirement_ids": [
+        "annual_leave_recall_expenses"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "agile_equal_pay",
+      "clause": "Art. 11 c. 4",
+      "text": 1,
+      "page": 23,
+      "quote": "diritto ad un trattamento\n   economico non inferiore a quello complessivamente applicato",
+      "requirement_ids": [
+        "base_salary_agile_equal_pay"
+      ]
+    },
+    {
+      "id": "base_salary",
+      "variant": "remote_equal_pay",
+      "clause": "Art. 16 c. 3",
+      "text": 1,
+      "page": 27,
+      "quote": "con particolare riferimento a riposi, pause, permessi orari e trattamento\n   economico",
+      "requirement_ids": [
+        "base_salary_remote_equal_pay"
+      ]
+    },
+    {
       "id": "absence_rules",
       "variant": "full_day_five_or_six_days",
       "clause": "Art. 3 c. 5",
@@ -1498,6 +1542,6 @@
     }
   ],
   "exclusions": [],
-  "perimeter_verified": false,
-  "perimeter_reason": "Read the February 2026 sequence, PDF pp. 1-9, including articles 1-7, Annex A and Table A. The contents on p. 3 are not extracted. The university legal-treatment referral is not fully audited, and the 2006-2009 university extract has no usable text on PDF p. 54."
+  "perimeter_verified": true,
+  "perimeter_reason": "Mapped the university legal-treatment referral against October 2008 Arts. 1-94, PDF pp. 6-66; April 2018 common Arts. 1-21, pp. 10-35, and university Arts. 42-67, pp. 60-92; and January 2024 common Arts. 1-29, pp. 10-45, and university Arts. 81-122, pp. 98-145. Prior coverage supplies December 2025 common and university Arts. 1-10 and 17-23, the February 2026 sequence Arts. 1-7, Annex A and Table A, pp. 1-9, and the July 2026 renewal. October 2008 p. 54 is footer-only. January 2024 Annex G p. 223 concerns university area differentials, not the separate sequence salary steps. Open census rows remain open."
 }

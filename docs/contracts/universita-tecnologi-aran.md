@@ -8,7 +8,7 @@
 | **Codice CNEL** | S305 |
 | **Ultimo rinnovo** | 1° luglio 2026 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 133 su 133 |
+| **Clausole con risposta** | 136 su 137 |
 | **Ultimo controllo** | 24 dicembre 2026 |
 
 ## Minimo per livello
@@ -27,11 +27,13 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 39 clausole, 38 calcolate"
+??? note "Paga base: 41 clausole, 40 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Assegno ad personam | Art. 7 c. 1 | calcolata |
     | Assegno ad personam | Art. 7 c. 2 | calcolata |
+    | Minimo tabellare | Art. 11 c. 4 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
+    | Minimo tabellare | Art. 16 c. 3 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Minimo tabellare | Art. 8 c. 3 | calcolata |
     | Minimo tabellare (6 clausole) | Tabella A | calcolata |
     | Minimo tabellare (12 clausole) | Tabella B1 - Tecnologi a tempo indeterminato | calcolata |
@@ -75,16 +77,18 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Riposo compensativo (2 clausole) | Art. 3 c. 2 b | non cambia la busta paga |
     | Straordinario | Art. 3 c. 2 d | non cambia la busta paga |
 
-??? note "Ferie, permessi e congedi: 31 clausole, 20 calcolate"
+??? note "Ferie, permessi e congedi: 33 clausole, 22 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Aspettativa non retribuita | Art. 103 c. 2 | calcolata |
     | Aspettativa non retribuita | Art. 33 | calcolata |
     | Aspettativa non retribuita | Art. 38 c. 3 | non cambia la busta paga |
+    | Aspettativa non retribuita | Art. 94 c. 10 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata |
     | Congedo per disintossicazione | Art. 40 c. 1 b | non cambia la busta paga |
     | Ferie | Art. 109 c. 9 | calcolata |
     | Ferie | Art. 94 c. 9 | non cambia la busta paga |
     | Ferie | Art. 95 c. 1 | calcolata |
+    | Ferie | Art. 95 c. 11 [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) | calcolata, lettura da confermare |
     | Ferie | Art. 95 c. 14 | calcolata |
     | Ferie | Art. 95 c. 15 e dichiarazione n. 7 | calcolata |
     | Ferie | Art. 95 c. 7 | calcolata |
