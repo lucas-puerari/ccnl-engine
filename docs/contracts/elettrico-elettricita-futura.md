@@ -258,12 +258,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Contributo sanitario | Arts.47-48 | non ancora calcolata |
     | Contributo sanitario | Lettera sanità 2017 | non ancora calcolata |
 
-??? note "Trattenute, sindacato e sanzioni: 4 clausole, 0 calcolate"
+??? note "Trattenute, sindacato e sanzioni: 4 clausole, 1 calcolata"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Trattenuta disciplinare | Allegato disciplinare Enel | non ancora calcolata |
     | Trattenuta disciplinare (2 clausole) | Art. 25 | non ancora calcolata |
-    | Trattenute sindacali | Art.8 | non ancora calcolata |
+    | Trattenute sindacali | Art.8 | calcolata, lettura da confermare |
 
 ??? note "Fine del rapporto e TFR: 20 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |

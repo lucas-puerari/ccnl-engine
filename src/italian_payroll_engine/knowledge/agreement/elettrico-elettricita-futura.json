@@ -4396,7 +4396,7 @@
     "effective_from": "2025-04-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/216334",
-    "source_hash": "77c2c9b12c07b83f17df7fa2d9e1fe120c2f331b70696e241699da91ed3c5f40",
+    "source_hash": "e15deb17e8faa7a4e8e80441afeeccc8ede45ed5e021de1d3a5a176618e5952d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5484,6 +5484,32 @@
           "effective_from": "2025-01-01"
         },
         "note": "The caller states the role old_age_pension_eligible, or an empty set of roles, for the notice to be computed. Art. 26 does not say whether the indemnity is in the TFR base. Not modelled: the recipient's early end without indemnity (c. 7); sickness does not interrupt a resignation notice (c. 9), as the default."
+      }
+    },
+    "union_dues": {
+      "payments": 14,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "filctem-ccnl-elettrico-2022",
+            "title": "CCNL 18 luglio 2022",
+            "url": "https://gme.mercatoelettrico.org/portals/0/Documents/en-us/20230116_CCNL_Elettrico.pdf",
+            "kind": "associazione",
+            "sha256": "d124da13a54fab3a4ae33be0dfb9b167cf0eabfcf474d36d55b018f1131b2297",
+            "published_on": "2022-07-18"
+          },
+          "page": "19",
+          "section": "Art. 8 b)",
+          "quote": "La misura della trattenuta - da operarsi su 14 mensilità nell'anno solare - deve essere unica per"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:48:24.097079+00:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "Withhold the amount stated by the caller on 14 payments. The union sets the fixed amount or the percentage on Article 38 monthly pay plus the former production bonus personal allowance; for the percentage option the caller supplies the computed amount. No national rate is stated."
       }
     }
   }

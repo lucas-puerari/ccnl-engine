@@ -102,6 +102,18 @@ def test_the_rate_follows_the_event(
     assert _rates(_treatment(_ill("S10", _NOW), *earlier), 1, 2, 3, 4) == rates
 
 
+def test_certified_events_override_existing_pay_bands() -> None:
+    """The full rate replaces both ordinary targets only for certified events."""
+    rules = _rules(None).model_copy(update={"full_pay_certified_events": True})
+    stay = _ill("hospital", _NOW, hospital_stays=((_NOW, _NOW),))
+    plain = _ill("ordinary", _NOW)
+    protected = YearTreatment(rules, stay, (), SicknessWorker(), lambda _: Decimal(0))
+    ordinary = YearTreatment(rules, plain, (), SicknessWorker(), lambda _: Decimal(0))
+    assert event_rate(protected, 1, _NOW) == _ONE
+    assert event_rate(protected, 5, _NOW + timedelta(days=4)) == _ONE
+    assert event_rate(ordinary, 1, _NOW) is None
+
+
 def test_the_day_of_the_run_has_the_rate_in_and_after_the_waiting_days() -> None:
     """The same rate reaches both figures of the day."""
     day = _treatment(_ill("S10", _NOW), _F).day(2, date(2026, 10, 6))

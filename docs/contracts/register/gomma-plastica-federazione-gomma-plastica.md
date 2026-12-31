@@ -10,7 +10,7 @@
 | **Lavoratori** | 161.320 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 🤖 AI |
-| **Clausole con risposta** | 155 su 155 |
+| **Clausole con risposta** | 154 su 155 |
 
 [← Scheda del contratto](../gomma-plastica-federazione-gomma-plastica.md)
 

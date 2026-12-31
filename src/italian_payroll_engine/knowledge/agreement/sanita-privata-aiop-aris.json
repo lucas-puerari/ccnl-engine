@@ -6423,7 +6423,35 @@
             "full_pay_days": 365,
             "comporto_days": 540
           }
-        ]
+        ],
+        "excluded_from_counts": {
+          "therapy_days": true,
+          "therapy_in_full": true,
+          "therapy_comporto_only": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-case-di-cura-private-2020-10-08",
+                "title": "CCNL 8 ottobre 2020",
+                "url": "https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf",
+                "kind": "associazione",
+                "sha256": "183c5c0a01c9a113fd08efffed8132b4e598e4db574f6aed402afb7be880a442",
+                "published_on": "2020-10-08"
+              },
+              "page": "59",
+              "section": "Art. 41",
+              "quote": "In tali giornate il dipendente ha diritto all'intero trattamento economico"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T07:52:55.366103+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Certified hospital or day-hospital, life-saving treatment and side-effect absence dates are supplied as excluded_comporto_days. Pay those dates in full within or beyond job-protection limits. Exclude them from job protection, not the ordinary 365-day pay count. The prolonged hospital relapse and unpaid leave extension remain separate."
+          }
+        }
       },
       "provenance": {
         "status": "verified",
@@ -6450,7 +6478,7 @@
           "verified_at": "2026-10-15T09:23:49Z",
           "review_id": "2026-10-15-ai-leave-sickness"
         },
-        "transformation": "From the first day the employer advances the INPS indemnity and tops it up to 100% of the retribuzione globale up to the 365th day of absence in the four years before the start of each sickness; the job is kept for 540 days in a rolling four years ('oltre il limite di 540 giorni complessivi nell'arco di un quadriennio mobile'). The treatment 'non deve essere comunque superiore a quello che il lavoratore avrebbe percepito al netto se avesse lavorato': net_basis. Not modelled: the extension to 600 and 690 days for a relapse during a long hospital stay, and the life-saving therapies left out of the comporto."
+        "transformation": "From the first day the employer advances the INPS indemnity and tops it up to 100% of the retribuzione globale up to the 365th day of absence in the four years before the start of each sickness; the job is kept for 540 days in a rolling four years ('oltre il limite di 540 giorni complessivi nell'arco di un quadriennio mobile'). The treatment 'non deve essere comunque superiore a quello che il lavoratore avrebbe percepito al netto se avesse lavorato': net_basis. Not modelled: the extension to 600 and 690 days for a relapse during a long hospital stay, and the life-saving therapies left out of the comporto. From the first day the employer advances the INPS indemnity and tops it up to 100% of the retribuzione globale up to the 365th day of absence in the four years before the start of each sickness; the job is kept for 540 days in a rolling four years ('oltre il limite di 540 giorni complessivi nell'arco di un quadriennio mobile'). The treatment 'non deve essere comunque superiore a quello che il lavoratore avrebbe percepito al netto se avesse lavorato': net_basis. Not modelled: the extension to 600 and 690 days for a relapse during a long hospital stay."
       }
     },
     "parental_hourly": {

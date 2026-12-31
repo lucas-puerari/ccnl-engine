@@ -8487,7 +8487,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "762ba801c534343e23c7a8b849f9d63e3a9b6748c1eb4e0b34c702c1c7cd03fb",
+    "source_hash": "6066d8d746de740ca256f2d5bc6a34af9d489ef83d9e676e16170339488d9434",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -12889,6 +12889,32 @@
           "verification_status": "verified",
           "review_id": "2026-12-28-ai-rubber-property-permits"
         }
+      }
+    },
+    "union_dues": {
+      "payments": 12,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-gomma-plastica-2021-04-12",
+            "title": "Stesura 12 aprile 2021",
+            "url": "https://www.studiobergonzini.it/uploads/3004241047572021-04-12-ccnlpdf.pdf",
+            "kind": "altro",
+            "sha256": "31758caf2480d3645bf46c30b70c28c921d0eb13e36d52ca49d9d858f960adb8",
+            "published_on": "2021-04-12"
+          },
+          "page": "62",
+          "section": "Art. 65",
+          "quote": "La delega dovrà contenere l'indicazione precisa dell'ammontare in percentuale sul minimo contrattuale"
+        },
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T07:52:55.373083+00:00",
+          "verification_status": "unverified"
+        },
+        "transformation": "Withhold the exact delegated amount on monthly payments until revocation. The worker sets a percentage of the contractual minimum; the CCNL sets no percentage. The caller computes and supplies the authorized amount. Separate company arrangements are not inferred."
       }
     }
   }

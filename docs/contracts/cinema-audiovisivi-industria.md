@@ -8,7 +8,7 @@
 | **Codice CNEL** | G111 |
 | **Ultimo rinnovo** | 23 luglio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 19 su 75 |
+| **Clausole con risposta** | 19 su 76 |
 | **Ultimo controllo** | 23 dicembre 2026 |
 
 ## Minimo per livello
@@ -132,11 +132,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi sindacali retribuiti | Art. 64 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 68 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 6 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 34 | calcolata |
     | Malattia (3 clausole) | Art. 35 | calcolata, lettura da confermare |
+    | Malattia | Art. 35, Nota a verbale | calcolata, lettura da confermare |
     | Malattia | Art. 35, nota a verbale | non ancora calcolata |
 
 ??? note "Maternità, paternità e famiglia: 1 clausola, 0 calcolate"
