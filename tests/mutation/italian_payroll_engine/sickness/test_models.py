@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from copy import copy
+from dataclasses import replace
 from datetime import UTC, date, datetime
 from decimal import Decimal
 
@@ -232,6 +233,39 @@ class TestEpisode:
         assert before is not None
         assert before.ended_on == date(2026, 2, 4)
         assert _A.before(date(2026, 2, 2)) is None
+
+    @pytest.mark.parametrize("keep_check", [True, False])
+    def test_cut_keeps_only_hospital_and_check_facts_known_by_that_day(
+        self, keep_check: bool
+    ) -> None:
+        """The cut includes the first day of a stay and a check on that day."""
+        checked = date(2026, 2, 3)
+        episode = replace(
+            _A,
+            hospital_stays=((_MIDDLE, _LAST),),
+            excluded_comporto_days=(_MIDDLE, _LAST),
+            checked_until=checked,
+            missed_check_on=_MIDDLE if keep_check else _LAST,
+        )
+        cut = episode.through(_MIDDLE)
+        assert (cut.ended_on, cut.certified_until) == (_MIDDLE, _LAST)
+        assert (cut.hospital_stays, cut.excluded_comporto_days) == (
+            ((_MIDDLE, _MIDDLE),),
+            (_MIDDLE,),
+        )
+        assert (cut.checked_until, cut.missed_check_on) == (
+            (checked, _MIDDLE) if keep_check else (None, None)
+        )
+
+    def test_long_stay_counts_the_admission_day(self) -> None:
+        """Three earlier inpatient days plus the new admission give four."""
+        admission = date(2026, 2, 9)
+        episode = replace(
+            _A, hospital_stays=((_FIRST, date(2026, 2, 4)), (admission, _LAST))
+        )
+        assert episode.long_stay_days(2, admission) == 4
+        assert episode.long_stay_days(2, _LAST) == 6
+        assert episode.long_stay_days(2, _MIDDLE) == 0
 
 
 class TestHistory:
