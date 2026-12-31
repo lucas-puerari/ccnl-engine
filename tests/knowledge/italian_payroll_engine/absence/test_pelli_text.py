@@ -24,7 +24,7 @@ from tests.knowledge.italian_payroll_engine.support import regular_period
 _AGREEMENT = "pelli-cuoio-industria-assopellettieri"
 _EMPLOYMENT = EmploymentPeriod(date(2026, 1, 1), None)
 _FIRST = date(2026, 2, 2)
-pytestmark = pytest.mark.census(_AGREEMENT)
+pytestmark = pytest.mark.census("pelli-cuoio-industria-assopellettieri")
 
 
 def test_injury() -> None:
