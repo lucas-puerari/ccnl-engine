@@ -8,7 +8,7 @@
 | **Codice CNEL** | E023 |
 | **Ultimo rinnovo** | 26 febbraio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 10 su 72 |
+| **Clausole con risposta** | 16 su 72 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -123,19 +123,16 @@ Il contratto indica come scadenza il 31 dicembre 2026.
     | Permessi sindacali retribuiti | Art. 21 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 7 bis | non ancora calcolata |
 
-??? note "Malattia e infortunio: 12 clausole, 6 calcolate"
+??? note "Malattia e infortunio: 12 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 44-45 | calcolata, lettura da confermare |
     | Infortunio sul lavoro | Art. 46 | non ancora calcolata |
-    | Malattia | Art. 45 | calcolata, lettura da confermare |
-    | Malattia (2 clausole) | Art. 45 | non ancora calcolata |
-    | Malattia | Art. 45 ter | non ancora calcolata |
-    | Malattia | Art. 46 | calcolata |
+    | Malattia (3 clausole) | Art. 45 | calcolata |
+    | Malattia | Art. 45 ter | calcolata |
+    | Malattia (2 clausole) | Art. 46 | calcolata |
     | Malattia | Art. 46 | calcolata, lettura da confermare |
-    | Malattia | Art. 46 | non ancora calcolata |
-    | Malattia (2 clausole) | Art. 47 | calcolata |
-    | Malattia | Art. 47 | non ancora calcolata |
+    | Malattia (3 clausole) | Art. 47 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

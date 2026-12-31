@@ -17,7 +17,7 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 | agricoltura | 8 | 749 675 | 0 | 80 | 318 | 5 | `operai-agricoli-florovivaisti` |
 | credito | 3 | 384 920 | 0 | 39 | 541 | 0 | `bancari-abi` |
 | spettacolo | 4 | 40 347 | 0 | 9 | 249 | 1 | nessuno |
-| enti-pubblici-economici | 1 | 4 000 | 0 | 9 | 61 | 0 | nessuno |
+| enti-pubblici-economici | 1 | 4 000 | 0 | 9 | 65 | 0 | nessuno |
 
 ## terziario
 
@@ -204,4 +204,4 @@ I gruppi sono ordinati per lavoratori coperti, poi per regole deboli (`assumed` 
 
 | CCNL | Lavoratori | Stato della verifica | Regole deboli | Derivate | Verificate | Fonte | Responsabile | Prossimo controllo |
 |---|---:|---|---:|---:|---:|---|---|---|
-| [`consorzi-di-bonifica-snebi`](../contracts/consorzi-di-bonifica-snebi.md) | 4 000 | draft | 0 | 9 | 61 | parte firmataria o fonte ufficiale | nessuno | nessuno |
+| [`consorzi-di-bonifica-snebi`](../contracts/consorzi-di-bonifica-snebi.md) | 4 000 | draft | 0 | 9 | 65 | parte firmataria o fonte ufficiale | nessuno | nessuno |

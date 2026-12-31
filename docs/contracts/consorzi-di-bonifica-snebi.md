@@ -8,7 +8,7 @@
 | **Codice CNEL** | A131 |
 | **Ultimo rinnovo** | 21 maggio 2025 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 217 |
+| **Clausole con risposta** | 12 su 217 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -17,6 +17,8 @@ Gli importi sono mensili, a tempo pieno e lordi (prima di tasse e contributi).
 
 | Livello | Dal 1° luglio 2025 | Dal 1° gennaio 2026 | Ultimo aumento | Errore? |
 |---|---:|---:|---:|---|
+| **B132 clerk** | 1.981,79 € | 2.025,10 € | +43,31 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B132_clerk&shown=1981.79+from+2025-07-01%3B+2025.10+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
+| **B128 clerk** | 1.921,73 € | 1.963,73 € | +42,00 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=B128_clerk&shown=1921.73+from+2025-07-01%3B+1963.73+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **AQ187** | 2.807,53 € | 2.868,89 € | +61,36 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=AQ187&shown=2807.53+from+2025-07-01%3B+2868.89+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **AQ185** | 2.777,50 € | 2.838,21 € | +60,71 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=AQ185&shown=2777.50+from+2025-07-01%3B+2838.21+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
 | **A184** | 2.762,49 € | 2.822,87 € | +60,38 € | [Segnala](https://github.com/lucas-puerari/italian-payroll-engine/issues/new?template=wrong-amount.yml&ccnl=CCNL+Consorzi+di+Bonifica+%28SNEBI-FLAI-FAI-FILBI%29&level=A184&shown=2762.49+from+2025-07-01%3B+2822.87+from+2026-01-01&details=contract+page%2C+rules+2026.2) |
@@ -68,7 +70,7 @@ La data di scadenza non è nei dati di questa pagina.
 ??? info "Come leggere le clausole"
     Una clausola è una regola del contratto. Qui ci sono quelle che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 23 clausole, 6 calcolate"
+??? note "Paga base: 23 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Arretrati retributivi | Art. 64 | non ancora calcolata |
@@ -85,7 +87,7 @@ La data di scadenza non è nei dati di questa pagina.
     | Minimo tabellare | Art. 142 | non ancora calcolata |
     | Minimo tabellare | Art. 157 | non ancora calcolata |
     | Minimo tabellare | Art. 162 | non ancora calcolata |
-    | Minimo tabellare | Art. 40 | non ancora calcolata |
+    | Minimo tabellare | Art. 40 | calcolata |
     | Minimo tabellare | Art. 49 | non ancora calcolata |
     | Minimo tabellare | Art. 59 | non ancora calcolata |
     | Minimo tabellare | Art. 65 | calcolata, lettura da confermare |
@@ -181,12 +183,13 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi retribuiti per studio | Art. 22 | non ancora calcolata |
     | Permessi retribuiti per studio | Art. 23 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 11 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 11 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 143 | non ancora calcolata |
-    | Infortunio sul lavoro (2 clausole) | Art. 99 | non ancora calcolata |
-    | Malattia | Allegato L art. 8 | non ancora calcolata |
+    | Infortunio sul lavoro | Art. 99 | calcolata |
+    | Infortunio sul lavoro | Art. 99 | non ancora calcolata |
+    | Malattia | Allegato L art. 8 | calcolata |
     | Malattia | Art. 102 | non ancora calcolata |
     | Malattia | Art. 143 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 98 | calcolata, lettura da confermare |
@@ -297,6 +300,42 @@ La data di scadenza non è nei dati di questa pagina.
         | Dal mese | Al mese | Paga |
         |---:|---:|---|
         | 0 | fine | 2 livelli sotto |
+
+    ??? note "Per il livello A134: area a concept"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
+
+    ??? note "Per il livello A135: area a technical"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
+
+    ??? note "Per il livello B128_clerk: area b executive b128"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
+
+    ??? note "Per il livello B132_clerk: area b executive b132"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
+
+    ??? note "Per il livello C118: area c specialist c118"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
+
+    ??? note "Per il livello C127: area c specialist c127"
+        | Dal mese | Al mese | Paga |
+        |---:|---:|---|
+        | 0 | 12 | 2 livelli sotto |
+        | 12 | fine | un livello sotto |
 
 ??? note "Paga oraria"
     Per avere la paga di un'ora si divide la paga del mese per 164,67.

@@ -8,7 +8,7 @@
 | **Codice CNEL** | A051 |
 | **Ultimo rinnovo** | 18 giugno 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 6 su 59 |
+| **Clausole con risposta** | 7 su 59 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -104,11 +104,11 @@ La data di scadenza non è nei dati di questa pagina.
     | Permessi per lutto | Art. 15 | non ancora calcolata |
     | Permessi sindacali retribuiti | Art. 5 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
+    | Infortunio sul lavoro | Art. 27 | calcolata |
     | Infortunio sul lavoro | Art. 27 | calcolata, lettura da confermare |
-    | Infortunio sul lavoro | Art. 27 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 27 | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 5 clausole, 1 calcolata"
