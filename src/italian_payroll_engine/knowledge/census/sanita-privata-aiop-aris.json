@@ -11,11 +11,13 @@
         "section": "Art. 41"
       },
       "discriminant": "lateness",
-      "rule": "ccnl/sanita-privata-aiop-aris:absence_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules",
       "calculation": "absence_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement absence_deduction/lateness from Art. 41 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_ordinary_lateness_loses_only_the_hours_missed"
+      ],
+      "remediation": "Deduct only ordinary late hours; do not enter exceptional delays beyond the worker’s control as unpaid hours."
     },
     {
       "id": "absence_deduction_unpaid_absence",
@@ -26,11 +28,15 @@
         "section": "Art. 58"
       },
       "discriminant": "unpaid_absence",
-      "rule": "ccnl/sanita-privata-aiop-aris:absence_deduction",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules",
       "calculation": "absence_deduction",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement absence_deduction/unpaid_absence from Art. 58 and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_daily_or_hourly_quota[full-day]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_daily_or_hourly_quota[two-hours]",
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_unpaid_absence_uses_the_38_hour_divisor"
+      ],
+      "remediation": "Price a whole unpaid day by 26 and shorter absences by the distinct 36- and 38-hour quotas."
     },
     {
       "id": "annual_leave_donated_days",
@@ -2512,9 +2518,13 @@
       "discriminant": "rehab_center_meals_lodging",
       "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.travel_allowance.quotas",
       "calculation": "travel_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Meal 16.42 and overnight 32.84 match text p133, but no collected variant-specific test; breakfast 2.19 and mileage absent."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_rehab_mission_meal_and_overnight_quotas[two-meals]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_rehab_mission_meal_and_overnight_quotas[overnight]",
+        "tests/knowledge/italian_payroll_engine/variable_pay/test_private_hospital_travel_text.py::test_rehab_mission_meal_and_overnight_quotas[both]"
+      ],
+      "remediation": "Pay €16.42 per meal and €32.84 per night on a declared eligible rehabilitation-centre mission."
     },
     {
       "id": "union_dues_one_percent_twelve_months",
@@ -2542,11 +2552,13 @@
         "section": "Art. 34(7)"
       },
       "discriminant": "unrecovered_hours_deduction",
-      "rule": "ccnl/sanita-privata-aiop-aris:unpaid_leave",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/sanita-privata-aiop-aris.json#work_rules.absence_rules",
       "calculation": "unpaid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement unpaid_leave/unrecovered_hours_deduction from Art. 34(7) and collect a variant-specific pytest node."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_private_hospital_deductions_text.py::test_only_unrecovered_permission_hours_are_deducted"
+      ],
+      "remediation": "Record only the hours left after the recovery window as unpaid; recovered permission creates no deduction."
     },
     {
       "id": "ward_allowance_infectious_health_5_16",
