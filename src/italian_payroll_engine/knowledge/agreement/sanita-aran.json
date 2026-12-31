@@ -214,6 +214,33 @@
         }
       }
     ],
+    "thirteenth_reduced_pay": {
+      "enabled": true,
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "ccnl-sanita-2022-2024-aran",
+            "title": "CCNL Comparto Sanità 2022-2024, 27 ottobre 2025",
+            "kind": "amministrazione",
+            "url": "https://www.aranagenzia.it/wp-content/uploads/2025/10/2025_10_27_COMP-SANITA_2022-2024.pdf",
+            "published_on": "2025-10-27",
+            "sha256": "44703973da37ba07c1c1455795c18e710a596de00a28d59bbc462662f678235d"
+          },
+          "page": "88",
+          "section": "Art. 60 c. 6",
+          "quote": "è ridotto nella stessa proporzione della riduzione del trattamento economico"
+        },
+        "transformation": "Apply the reduced-pay rate to the accrual of its period, not to the full annual thirteenth. For a named criminal suspension paid as an indemnity, retain a reduced rateo instead of treating it as total loss of pay under c. 5. The ordinary half rate preserves EUR 90.59 in a suspended month on a EUR 2,174.27 thirteenth. State previously lost monthly ratei for periods or individual shares not reconstructed in the paying run.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T09:55:23+00:00",
+          "verification_status": "unverified",
+          "effective_from": "2025-10-28"
+        }
+      }
+    },
     "accrual_rule": {
       "comparison": "days_365",
       "provenance": {
@@ -5972,7 +5999,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.quotidianosanita.it/allegati/allegato1736872056.pdf",
-    "source_hash": "75a9b17eb588c1fde70d3acd71a72655ac81321b9fa5e875213397bdfc31e443",
+    "source_hash": "a1919fb2cbc8081a4e84e184ceff067853a5ee7c754888337bcc6617813652f2",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -8329,7 +8356,7 @@
           "section": "Art. 68 c. 7",
           "quote": "pari al 50% dello stipendio tabellare, nonché gli assegni del nucleo familiare e la retribuzione individuale di anzianità, ove spettanti."
         },
-        "transformation": "Replace ordinary wages with half the contemporaneous tabular salary (revalued under Art. 62 c. 1 of 2022-24), plus certified RIA, not DEP. Declare any family allowance separately. Use the existing 26-day quota (Art. 59 c. 3, PDF p. 87) on declared payable days of a partial month. Keep ordinary thirteenth accrual where the clause is silent, EUR 181.19 for a full March at the test nurse's rate before any personal RIA. Settle later judicial balances separately.",
+        "transformation": "Replace ordinary wages with half the contemporaneous tabular salary (revalued under Art. 62 c. 1 of 2022-24), plus certified RIA, not DEP. Declare any family allowance separately. Use the existing 26-day quota (Art. 59 c. 3, PDF p. 87) on declared payable days of a partial month. Apply the separate reduced-thirteenth rule in 2022-2024 Art. 60 c. 6 (PDF p. 88). Settle later judicial balances separately.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
