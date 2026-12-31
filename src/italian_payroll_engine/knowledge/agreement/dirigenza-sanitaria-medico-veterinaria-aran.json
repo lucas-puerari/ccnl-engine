@@ -1720,12 +1720,58 @@
               {
                 "valid_from": "2019-12-19",
                 "valid_until": "2021-01-01",
-                "gap_kind": "missing"
+                "value": "1421.02",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(4)",
+                    "quote": "18.473,29"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
               },
               {
                 "valid_from": "2021-01-01",
                 "valid_until": null,
-                "value": "1804.70"
+                "value": "1804.70",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
               }
             ]
           },
@@ -1761,7 +1807,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
-          }
+          },
+          "part_time_proportionable": false
         },
         {
           "code": "ESCLUSIVITA_FINO_5_ANNI",
@@ -1771,12 +1818,58 @@
               {
                 "valid_from": "2019-12-19",
                 "valid_until": "2021-01-01",
-                "gap_kind": "missing"
+                "value": "193.78",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(4)",
+                    "quote": "2.519,19"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
               },
               {
                 "valid_from": "2021-01-01",
                 "valid_until": null,
-                "value": "246.11"
+                "value": "246.11",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
               }
             ]
           },
@@ -1815,7 +1908,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
-          }
+          },
+          "part_time_proportionable": false
         },
         {
           "code": "ESCLUSIVITA_5_15_ANNI",
@@ -1825,12 +1919,58 @@
               {
                 "valid_from": "2019-12-19",
                 "valid_until": "2021-01-01",
-                "gap_kind": "missing"
+                "value": "782.15",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(4)",
+                    "quote": "10.167,99"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
               },
               {
                 "valid_from": "2021-01-01",
                 "valid_until": null,
-                "value": "993.33"
+                "value": "993.33",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
               }
             ]
           },
@@ -1869,7 +2009,8 @@
               "model": "gpt-6-sol"
             },
             "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
-          }
+          },
+          "part_time_proportionable": false
         },
         {
           "code": "ESCLUSIVITA_OLTRE_15_ANNI",
@@ -1879,12 +2020,58 @@
               {
                 "valid_from": "2019-12-19",
                 "valid_until": "2021-01-01",
-                "gap_kind": "missing"
+                "value": "1065.97",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(4)",
+                    "quote": "13.857,58"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
               },
               {
                 "valid_from": "2021-01-01",
                 "valid_until": null,
-                "value": "1353.78"
+                "value": "1353.78",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
               }
             ]
           },
@@ -1921,8 +2108,10 @@
               "verified_at": "2026-12-04T00:00:00Z",
               "model": "gpt-6-sol"
             },
-            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto."
-          }
+            "transformation": "Indennità di esclusività of the medici and veterinari, annual including the tredicesima, over 13: direzione di struttura complessa (role direttore_sc) 23.461,08; the others by the years as dirigente, also fixed-term and at other aziende (c. 2, SeniorityFact.career_months when stated): up to 5 3.199,37, from 5 to 15 12.913,35, over 15 17.599,13. Not due with a non-exclusive rapporto.",
+            "note": "With month-level experience the overlap at the 15-year transition pays the higher rate from the 180-month band. The monthly increase is EUR 360.45."
+          },
+          "part_time_proportionable": false
         },
         {
           "code": "GARANZIA_POSIZIONE_PROFESSIONALE_15_20_ANNI",
@@ -2494,7 +2683,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "062294a27b4e27834871ee4e1e70446f2334c55e0d1f903dbd0e4dd67e8b25a3",
+    "source_hash": "552e7f702a58c91b18704dd38d019d89f9d22f94ceedcec03b193276b123d737",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

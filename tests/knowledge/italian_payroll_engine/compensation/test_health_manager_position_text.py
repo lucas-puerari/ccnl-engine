@@ -1,0 +1,230 @@
+"""The signed appointment, the fixed position and the Art. 17 floor."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
+import pytest
+
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodInput,
+)
+from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.compensation.individual.inputs import IndividualElement
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    WeeklyHours,
+)
+
+_MEDICAL = "dirigenza-sanitaria-medico-veterinaria-aran"
+_HEALTH = "dirigenza-sanitaria-area-sanita-aran"
+
+
+def _march(
+    agreement: str,
+    roles: set[str],
+    hired: int,
+    hours: int = 38,
+    position_variable: int = 0,
+) -> dict[str, Decimal]:
+    """Return the nonzero March 2026 payroll lines, keyed by their stem."""
+    start = date(hired, 1, 1)
+    individual = (
+        (IndividualElement("posizione_variabile", Decimal(position_variable)),)
+        if position_variable
+        else ()
+    )
+    result = PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=date(2026, 3, 27),
+            employment=Employment(
+                ccnl_id=agreement,
+                level_code="DIRIGENTE",
+                contract_type=Permanent(),
+                employment_period=EmploymentPeriod(start, None),
+                seniority=SeniorityFact.since(start, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                roles=frozenset(roles),
+                full_time_weekly_hours=WeeklyHours(Decimal(38)),
+                weekly_hours=WeeklyHours(Decimal(hours)),
+                individual_elements=individual,
+            ),
+            employer=EmployerProfile(headcount=Headcount(500)),
+        )
+    )
+    return {
+        item.item_id.removesuffix("_2026-03-regular"): item.amount
+        for item in result.pay_items
+        if item.amount
+    }
+
+
+@pytest.mark.parametrize(
+    ("agreement", "role", "code", "monthly"),
+    [
+        (_MEDICAL, "incarico_sc_chirurgica", "SC_CHIRURGICA", "1654.31"),
+        (_MEDICAL, "incarico_sc_medica", "SC_MEDICA", "1562.46"),
+        (_MEDICAL, "incarico_sc_territorio", "SC_TERRITORIO", "1470.54"),
+        (_HEALTH, "incarico_sc_medica", "SC_MEDICA", "1562.46"),
+        *[
+            (agreement, role, code, monthly)
+            for agreement in (_MEDICAL, _HEALTH)
+            for role, code, monthly in (
+                ("incarico_ss_dipartimentale", "SS_DIPARTIMENTALE", "1148.85"),
+                ("incarico_ss", "SS", "1011.00"),
+                (
+                    "incarico_altissima_dipartimentale",
+                    "ALTISSIMA_DIPARTIMENTALE",
+                    "1148.85",
+                ),
+                ("incarico_altissima", "ALTISSIMA", "1011.00"),
+                ("incarico_alta_specializzazione", "ALTA_SPECIALIZZAZIONE", "618.00"),
+                ("incarico_professionale", "PROFESSIONALE", "522.92"),
+                ("incarico_professionale_iniziale", "PROFESSIONALE_INIZIALE", "193.15"),
+            )
+        ],
+    ],
+)
+def test_fixed_position(
+    agreement: str,
+    role: str,
+    code: str,
+    monthly: str,
+) -> None:
+    """Art. 14(3), p. 20: divide each annual line by thirteen for March.
+
+    Complex: 21,506 / 13 = 1,654.31; 20,312 / 13 = 1,562.46;
+    19,117 / 13 = 1,470.54. Smaller structures: 14,935 / 13 = 1,148.85
+    and 13,143 / 13 = 1,011. Professional: 8,034 / 13 = 618;
+    6,798 / 13 = 522.92; 2,511 / 13 = 193.15.
+    """
+    pay = _march(agreement, {role}, 2024)
+    positions = {
+        key: value
+        for key, value in pay.items()
+        if key.startswith("allowance_POSIZIONE_")
+    }
+    assert positions == {f"allowance_POSIZIONE_FISSA_{code}": Decimal(monthly)}
+
+
+@pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
+def test_nonexclusive_position_keeps_only_reduced_fixed_pay(agreement: str) -> None:
+    """Art. 14(9): 6,798 × 65% / 13 = 339.90; exclusivity is zero."""
+    pay = _march(agreement, {"incarico_professionale", "rapporto_non_esclusivo"}, 2012)
+    assert pay["allowance_POSIZIONE_FISSA_PROFESSIONALE_NON_ESCLUSIVO"] == Decimal(
+        "339.90"
+    )
+    assert not any(
+        key.startswith(("allowance_ESCLUSIVITA", "allowance_GARANZIA")) for key in pay
+    )
+    assert "allowance_POSIZIONE_FISSA_PROFESSIONALE" not in pay
+
+
+@pytest.mark.census("dirigenza-sanitaria-area-sanita-aran")
+def test_no_position_or_guarantee_without_appointment() -> None:
+    """Art. 23(12): the employment alone is not a signed appointment."""
+    pay = _march(_HEALTH, set(), 2005)
+    assert pay["base_salary"] == Decimal("3846.60")
+    assert not any(
+        key.startswith(("allowance_POSIZIONE", "allowance_GARANZIA")) for key in pay
+    )
+
+
+@pytest.mark.parametrize("agreement", [_MEDICAL, _HEALTH])
+@pytest.mark.parametrize(
+    ("hired", "floor", "top_up"),
+    [
+        (2020, "522.92", "329.77"),
+        (2009, "584.62", "391.47"),
+        (2005, "700.00", "506.85"),
+    ],
+)
+def test_guaranteed_position(
+    agreement: str, hired: int, floor: str, top_up: str
+) -> None:
+    """Art. 17(2): 6,798, 7,600 or 9,100 / 13, less 193.15 fixed.
+
+    Art. 17(4): an existing 100 variable counts before the residual is paid.
+    """
+    roles = {"incarico_professionale_iniziale"}
+    pay = _march(agreement, roles, hired, position_variable=100)
+    residual = sum(
+        value for key, value in pay.items() if key.startswith("allowance_GARANZIA_")
+    )
+    assert pay["allowance_posizione_variabile"] == Decimal(100)
+    assert residual == Decimal(top_up) - 100
+    assert pay[
+        "allowance_POSIZIONE_FISSA_PROFESSIONALE_INIZIALE"
+    ] + residual + 100 == Decimal(floor)
+
+
+@pytest.mark.parametrize(
+    ("agreement", "hired", "code", "monthly"),
+    [
+        (_MEDICAL, 2024, "FINO_5_ANNI", "246.11"),
+        (_MEDICAL, 2019, "5_15_ANNI", "993.33"),
+        (_MEDICAL, 2008, "OLTRE_15_ANNI", "1353.78"),
+        (_MEDICAL, 2000, "STRUTTURA_COMPLESSA", "1804.70"),
+        (_HEALTH, 2024, "FINO_5_ANNI", "166.86"),
+        (_HEALTH, 2019, "5_15_ANNI", "565.09"),
+        (_HEALTH, 2008, "OLTRE_15_ANNI", "1315.07"),
+        (_HEALTH, 2000, "STRUTTURA_COMPLESSA", "1804.70"),
+    ],
+)
+def test_exclusivity_is_paid_in_full_at_reduced_hours(
+    agreement: str,
+    hired: int,
+    code: str,
+    monthly: str,
+) -> None:
+    """Art. 64: 23,461.08 / 13 = 1,804.70 for a complex director.
+
+    Other medical appointments: 3,199.37, 12,913.35 and 17,599.13 / 13.
+    Other health appointments: 2,169.22, 7,346.16 and 17,095.93 / 13.
+    Art. 87(10): at 19 / 38 hours, the tabellare is 1,923.30 but the
+    exclusivity allowance retains its amount.
+    """
+    roles = {"direttore_sc"} if code == "STRUTTURA_COMPLESSA" else set()
+    pay = _march(agreement, roles, hired, hours=19)
+    assert pay["base_salary"] == Decimal("1923.30")
+    exclusivity = {
+        key: value
+        for key, value in pay.items()
+        if key.startswith("allowance_ESCLUSIVITA_")
+    }
+    assert exclusivity == {f"allowance_ESCLUSIVITA_{code}": Decimal(monthly)}
+
+
+@pytest.mark.parametrize(
+    ("agreement", "code", "monthly"),
+    [
+        (_MEDICAL, "FINO_5_ANNI", "193.78"),
+        (_MEDICAL, "5_15_ANNI", "782.15"),
+        (_MEDICAL, "OLTRE_15_ANNI", "1065.97"),
+        (_HEALTH, "FINO_5_ANNI", "131.39"),
+        (_HEALTH, "5_15_ANNI", "444.95"),
+        (_HEALTH, "OLTRE_15_ANNI", "1035.49"),
+    ],
+)
+def test_2020_exclusivity_rates(agreement: str, code: str, monthly: str) -> None:
+    """Art. 89 on p. 108: price March 2020, before the Art. 64 increase.
+
+    Medical: 2,519.19, 10,167.99 and 13,857.58 divided by 13.
+    Other health: 1,708.05, 5,784.38 and 13,461.36 divided by 13.
+    """
+    level = load_ccnl(agreement).level_by_code("DIRIGENTE")
+    rate = next(
+        a.monthly for a in level.fixed_allowances if a.code == f"ESCLUSIVITA_{code}"
+    )
+    assert rate.value_at(date(2020, 3, 1)) == Decimal(monthly)

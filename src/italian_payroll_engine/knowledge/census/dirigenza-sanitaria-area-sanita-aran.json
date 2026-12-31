@@ -285,11 +285,13 @@
         "section": "Art. 64(3), table"
       },
       "discriminant": "complex_structure",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[25]",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2000-STRUTTURA_COMPLESSA-1804.70]"
+      ],
+      "remediation": "Pay the other health rate of EUR 1804.70 for the complex-structure appointment irrespective of career band."
     },
     {
       "id": "exclusivity_allowance_five_to_fifteen_years",
@@ -300,11 +302,13 @@
         "section": "Art. 64(3), table"
       },
       "discriminant": "five_to_fifteen_years",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[27]",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2019-5_15_ANNI-565.09]"
+      ],
+      "remediation": "Pay the other health rate of EUR 565.09 for the middle career band."
     },
     {
       "id": "exclusivity_allowance_negative_evaluation",
@@ -330,11 +334,13 @@
         "section": "Art. 20(1)(e)"
       },
       "discriminant": "nonexclusive_zero",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[27].excluded_roles",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_nonexclusive_position_keeps_only_reduced_fixed_pay[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Remove the exclusivity instalment once the non-exclusive relationship applies, rather than reducing it by the position percentage."
     },
     {
       "id": "exclusivity_allowance_over_fifteen_years",
@@ -345,11 +351,13 @@
         "section": "Art. 64(3), table"
       },
       "discriminant": "over_fifteen_years",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[28]",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2008-OLTRE_15_ANNI-1315.07]"
+      ],
+      "remediation": "Pay the other health rate of EUR 1315.07 for the most experienced band."
     },
     {
       "id": "exclusivity_allowance_part_time_full",
@@ -360,11 +368,13 @@
         "section": "Art. 87(10)"
       },
       "discriminant": "part_time_full",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[26].part_time_proportionable",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2024-FINO_5_ANNI-166.86]"
+      ],
+      "remediation": "Keep the full EUR 166.86 exclusivity rate at 19/38 hours even though ordinary pay is reduced by half."
     },
     {
       "id": "exclusivity_allowance_under_five_years",
@@ -375,11 +385,13 @@
         "section": "Art. 64(3), table"
       },
       "discriminant": "under_five_years",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[26]",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2024-FINO_5_ANNI-166.86]"
+      ],
+      "remediation": "Pay the other health rate of EUR 166.86 for the first service band."
     },
     {
       "id": "guard_allowance_emergency_room",
@@ -727,11 +739,13 @@
         "section": "Art. 17(2)"
       },
       "discriminant": "fifteen_to_nineteen",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[23]",
       "calculation": "position_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2009-584.62-391.47-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Compare the assigned position with the EUR 7,600 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_guarantee_five_to_fourteen",
@@ -742,11 +756,13 @@
         "section": "Art. 17(2)"
       },
       "discriminant": "five_to_fourteen",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[22]",
       "calculation": "position_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2020-522.92-329.77-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Compare the assigned position with the EUR 6,798 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_guarantee_twenty_plus",
@@ -757,11 +773,13 @@
         "section": "Art. 17(2)"
       },
       "discriminant": "twenty_plus",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[24]",
       "calculation": "position_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2005-700.00-506.85-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Compare the assigned position with the EUR 9,100 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_pay_department_director",
@@ -787,11 +805,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_complex_health",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[3]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_sc_medica-SC_MEDICA-1562.46]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1562.46 for the non-medical health complex structure without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_high_specialisation",
@@ -802,11 +822,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_high_specialisation",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[13]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_alta_specializzazione-ALTA_SPECIALIZZAZIONE-618.00]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 618.00 for the high-specialisation role without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_initial",
@@ -817,11 +839,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_initial",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[17]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_professionale_iniziale-PROFESSIONALE_INIZIALE-193.15]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 193.15 for the initial professional appointment without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_professional",
@@ -832,11 +856,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_professional",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[15]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_professionale-PROFESSIONALE-522.92]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 522.92 for the consultancy, study, research or comparable professional role without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_simple_department",
@@ -847,11 +873,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_simple_department",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[5]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_ss_dipartimentale-SS_DIPARTIMENTALE-1148.85]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1148.85 for the district or departmental simple structure without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_simple_internal",
@@ -862,11 +890,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_simple_internal",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[7]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_ss-SS-1011.00]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1011.00 for the internal simple structure without assuming any variable amount."
     },
     {
       "id": "position_pay_maximum_role",
@@ -907,11 +937,13 @@
         "section": "Art. 14(9)"
       },
       "discriminant": "nonexclusive",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[16]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_nonexclusive_position_keeps_only_reduced_fixed_pay[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay EUR 339.90 for a non-exclusive professional appointment, the 65% fixed position with no guarantee top-up."
     },
     {
       "id": "position_pay_signed_appointment",
@@ -922,11 +954,13 @@
         "section": "Art. 23(12)"
       },
       "discriminant": "signed_appointment",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_no_position_or_guarantee_without_appointment"
+      ],
+      "remediation": "Do not submit an appointment role until the appointment is signed; neither fixed position nor the guarantee is due without it."
     },
     {
       "id": "precautionary_suspension_criminal_half_base",

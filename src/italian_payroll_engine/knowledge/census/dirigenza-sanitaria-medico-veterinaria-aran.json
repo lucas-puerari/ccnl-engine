@@ -378,11 +378,13 @@
         "section": "Art. 89.4"
       },
       "discriminant": "2019_medical_5_15",
-      "rule": "No executable bundle field for Art. 89.4 (exclusivity_2019_medical_5_15); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[26].monthly.periods[0]",
       "calculation": "src/italian_payroll_engine: exclusivity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 89.4 (exclusivity_2019_medical_5_15) with '10.167,99', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_2020_exclusivity_rates[dirigenza-sanitaria-medico-veterinaria-aran-5_15_ANNI-782.15]"
+      ],
+      "remediation": "Resolve the historical medical exclusivity instalment at EUR 782.15 in March 2020, before the 2021 award."
     },
     {
       "id": "exclusivity_2019_medical_gt15",
@@ -393,11 +395,13 @@
         "section": "Art. 89.4"
       },
       "discriminant": "2019_medical_gt15",
-      "rule": "No executable bundle field for Art. 89.4 (exclusivity_2019_medical_gt15); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[27].monthly.periods[0]",
       "calculation": "src/italian_payroll_engine: exclusivity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 89.4 (exclusivity_2019_medical_gt15) with '13.857,58', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_2020_exclusivity_rates[dirigenza-sanitaria-medico-veterinaria-aran-OLTRE_15_ANNI-1065.97]"
+      ],
+      "remediation": "Resolve the historical medical exclusivity instalment at EUR 1065.97 in March 2020, before the 2021 award."
     },
     {
       "id": "exclusivity_2019_medical_le5",
@@ -408,11 +412,13 @@
         "section": "Art. 89.4"
       },
       "discriminant": "2019_medical_le5",
-      "rule": "No executable bundle field for Art. 89.4 (exclusivity_2019_medical_le5); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[25].monthly.periods[0]",
       "calculation": "src/italian_payroll_engine: exclusivity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 89.4 (exclusivity_2019_medical_le5) with '2.519,19', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_2020_exclusivity_rates[dirigenza-sanitaria-medico-veterinaria-aran-FINO_5_ANNI-193.78]"
+      ],
+      "remediation": "Resolve the historical medical exclusivity instalment at EUR 193.78 in March 2020, before the 2021 award."
     },
     {
       "id": "exclusivity_allowance_complex_structure",
@@ -423,11 +429,13 @@
         "section": "Art. 64 c. 3"
       },
       "discriminant": "complex_structure",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[24].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[24]",
       "calculation": "src/italian_payroll_engine: exclusivity_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The collected CCNL test tests/mutation/italian_payroll_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired3-roles3-expected3] asserts rounded monthly values, but 13 × the stored monthly amount differs by cents from the cited exact annual amount. Reconcile annual-vs-monthly rounding with the contract and add a test of the precise annual entitlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-medico-veterinaria-aran-2000-STRUTTURA_COMPLESSA-1804.70]"
+      ],
+      "remediation": "Pay the medical/veterinary rate of EUR 1804.70 for the complex-structure appointment irrespective of career band."
     },
     {
       "id": "exclusivity_allowance_medical_veterinary_five_to_fifteen",
@@ -438,11 +446,13 @@
         "section": "Art. 64 c. 3"
       },
       "discriminant": "medical_veterinary_five_to_fifteen",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[26].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[26]",
       "calculation": "src/italian_payroll_engine: exclusivity_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The collected CCNL test tests/mutation/italian_payroll_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired1-roles1-expected1] asserts rounded monthly values, but 13 × the stored monthly amount differs by cents from the cited exact annual amount. Reconcile annual-vs-monthly rounding with the contract and add a test of the precise annual entitlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-medico-veterinaria-aran-2019-5_15_ANNI-993.33]"
+      ],
+      "remediation": "Pay the medical/veterinary rate of EUR 993.33 for the middle career band."
     },
     {
       "id": "exclusivity_allowance_medical_veterinary_over_fifteen",
@@ -453,11 +463,13 @@
         "section": "Art. 64 c. 3"
       },
       "discriminant": "medical_veterinary_over_fifteen",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[27].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[27]",
       "calculation": "src/italian_payroll_engine: exclusivity_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-medico-veterinaria-aran-2008-OLTRE_15_ANNI-1353.78]"
+      ],
+      "remediation": "Pay the medical/veterinary rate of EUR 1353.78 for the most experienced band."
     },
     {
       "id": "exclusivity_allowance_medical_veterinary_under_five",
@@ -468,11 +480,13 @@
         "section": "Art. 64 c. 3"
       },
       "discriminant": "medical_veterinary_under_five",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[25].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[25]",
       "calculation": "src/italian_payroll_engine: exclusivity_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The collected CCNL test tests/mutation/italian_payroll_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired0-roles0-expected0] asserts rounded monthly values, but 13 × the stored monthly amount differs by cents from the cited exact annual amount. Reconcile annual-vs-monthly rounding with the contract and add a test of the precise annual entitlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-medico-veterinaria-aran-2024-FINO_5_ANNI-246.11]"
+      ],
+      "remediation": "Pay the medical/veterinary rate of EUR 246.11 for the first service band."
     },
     {
       "id": "exclusivity_allowance_nonmedical_five_to_fifteen",
@@ -483,11 +497,11 @@
         "section": "Art. 64 c. 3"
       },
       "discriminant": "nonmedical_five_to_fifteen",
-      "rule": "No executable bundle field for Art. 64 c. 3 (exclusivity_allowance_nonmedical_five_to_fifteen); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 64(3), PDF p. 100: «7.346,16» is in the non-medical health column.",
       "calculation": "src/italian_payroll_engine: exclusivity_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 64 c. 3 (exclusivity_allowance_nonmedical_five_to_fifteen) with '7.346,16', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Apply the non-medical EUR 7.346,16 annual exclusivity entry in the other health bundle, not to medical or veterinary workers."
     },
     {
       "id": "exclusivity_allowance_nonmedical_over_fifteen",
@@ -498,11 +512,11 @@
         "section": "Art. 64 c. 3"
       },
       "discriminant": "nonmedical_over_fifteen",
-      "rule": "No executable bundle field for Art. 64 c. 3 (exclusivity_allowance_nonmedical_over_fifteen); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 64(3), PDF p. 100: «17.095,93» is in the non-medical health column.",
       "calculation": "src/italian_payroll_engine: exclusivity_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 64 c. 3 (exclusivity_allowance_nonmedical_over_fifteen) with '17.095,93', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Apply the non-medical EUR 17.095,93 annual exclusivity entry in the other health bundle, not to medical or veterinary workers."
     },
     {
       "id": "exclusivity_allowance_nonmedical_under_five",
@@ -513,11 +527,11 @@
         "section": "Art. 64 c. 3"
       },
       "discriminant": "nonmedical_under_five",
-      "rule": "No executable bundle field for Art. 64 c. 3 (exclusivity_allowance_nonmedical_under_five); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 64(3), PDF p. 100: «2.169,22» is in the non-medical health column.",
       "calculation": "src/italian_payroll_engine: exclusivity_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 64 c. 3 (exclusivity_allowance_nonmedical_under_five) with '2.169,22', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Apply the non-medical EUR 2.169,22 annual exclusivity entry in the other health bundle, not to medical or veterinary workers."
     },
     {
       "id": "exclusivity_allowance_part_time_full",
@@ -528,11 +542,13 @@
         "section": "Art. 87 c. 10"
       },
       "discriminant": "part_time_full",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[24:28]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[25].part_time_proportionable",
       "calculation": "src/italian_payroll_engine: exclusivity_allowance",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Generic part-time pro-rata applies to allowances, but the clause retains full exclusivity indemnity; reconcile exception. Add an exact CCNL/clause pytest case after correction."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-medico-veterinaria-aran-2024-FINO_5_ANNI-246.11]"
+      ],
+      "remediation": "Keep the full EUR 246.11 exclusivity rate at 19/38 hours even though ordinary pay is reduced by half."
     },
     {
       "id": "intramural_proceeds_diagnostics_cap",
@@ -1091,11 +1107,13 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "fixed_complex_chirurgical",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[4].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[4]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-medico-veterinaria-aran-incarico_sc_chirurgica-SC_CHIRURGICA-1654.31]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1654.31 for the surgical complex structure without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_complex_medical",
@@ -1106,11 +1124,13 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "fixed_complex_medical",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[6].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[6]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The collected CCNL test tests/mutation/italian_payroll_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired3-roles3-expected3] asserts rounded monthly values, but 13 × the stored monthly amount differs by cents from the cited exact annual amount. Reconcile annual-vs-monthly rounding with the contract and add a test of the precise annual entitlement."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-medico-veterinaria-aran-incarico_sc_medica-SC_MEDICA-1562.46]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1562.46 for the medical complex structure without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_complex_veterinary",
@@ -1121,11 +1141,13 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "fixed_complex_veterinary",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[8].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[8]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-medico-veterinaria-aran-incarico_sc_territorio-SC_TERRITORIO-1470.54]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1470.54 for the veterinary or territorial complex structure without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_high_specialization",
@@ -1136,11 +1158,13 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "fixed_high_specialization",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[18].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[18]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-medico-veterinaria-aran-incarico_alta_specializzazione-ALTA_SPECIALIZZAZIONE-618.00]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 618.00 for the high-specialisation role without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_initial",
@@ -1151,11 +1175,13 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "fixed_initial",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[22].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[22]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-medico-veterinaria-aran-incarico_professionale_iniziale-PROFESSIONALE_INIZIALE-193.15]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 193.15 for the initial professional appointment without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_simple_district",
@@ -1166,11 +1192,13 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "fixed_simple_district",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[10].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[10]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-medico-veterinaria-aran-incarico_ss_dipartimentale-SS_DIPARTIMENTALE-1148.85]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1148.85 for the district or departmental simple structure without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_simple_internal",
@@ -1181,11 +1209,13 @@
         "section": "Art. 14 c. 3"
       },
       "discriminant": "fixed_simple_internal",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[12].monthly.periods",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[12]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-medico-veterinaria-aran-incarico_ss-SS-1011.00]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1011.00 for the internal simple structure without assuming any variable amount."
     },
     {
       "id": "position_pay_guarantee_fifteen_to_twenty",
@@ -1196,11 +1226,13 @@
         "section": "Art. 17 cc. 1-4"
       },
       "discriminant": "guarantee_fifteen_to_twenty",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[28,32].monthly.periods[2]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[32]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2009-584.62-391.47-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Compare the assigned position with the EUR 7,600 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_pay_guarantee_five_to_fifteen",
@@ -1211,11 +1243,13 @@
         "section": "Art. 17 cc. 1-4"
       },
       "discriminant": "guarantee_five_to_fifteen",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[31].monthly.periods[2]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[31]",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle value and engine reader exist;  Add an exact collected pytest case for this CCNL, clause, amount, dates and conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2020-522.92-329.77-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Compare the assigned position with the EUR 6,798 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_pay_guarantee_twenty_plus",
@@ -1226,13 +1260,13 @@
         "section": "Art. 17 cc. 1-4"
       },
       "discriminant": "guarantee_twenty_plus",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[29,30,33].monthly.periods[2]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[33]",
       "calculation": "src/italian_payroll_engine: position_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/allowance/test_position_guarantee.py::test_the_parte_variabile_absorbs_the_top_up[elements0-expected0]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2005-700.00-506.85-dirigenza-sanitaria-medico-veterinaria-aran]"
       ],
-      "remediation": "Exact CCNL/clause pytest node collected; run this node and audit value against the signed text."
+      "remediation": "Compare the assigned position with the EUR 9,100 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_pay_nonexclusive",
@@ -1243,13 +1277,13 @@
         "section": "Art. 14 c. 9"
       },
       "discriminant": "nonexclusive",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[5,7,9,11,13,15,17,19,21,23].monthly",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json#levels[0].fixed_allowances[21]",
       "calculation": "src/italian_payroll_engine: position_pay",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/compensation/allowance/test_roles.py::test_the_incarico_and_the_years_set_the_amounts[hired2-roles2-expected2]"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_nonexclusive_position_keeps_only_reduced_fixed_pay[dirigenza-sanitaria-medico-veterinaria-aran]"
       ],
-      "remediation": "Exact CCNL/clause pytest node collected; run this node and audit value against the signed text."
+      "remediation": "Pay EUR 339.90 for a non-exclusive professional appointment, the 65% fixed position with no guarantee top-up."
     },
     {
       "id": "position_pay_variable",
@@ -1260,11 +1294,13 @@
         "section": "Art. 14 cc. 1-2"
       },
       "discriminant": "variable",
-      "rule": "No executable bundle field for Art. 14 cc. 1-2 (position_pay_variable); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "repo/src/italian_payroll_engine/compensation/individual/rules.py",
       "calculation": "src/italian_payroll_engine: position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model Art. 14 cc. 1-2 (position_pay_variable) with 'di una parte variabile, che insieme rappresentano il valore', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2020-522.92-329.77-dirigenza-sanitaria-medico-veterinaria-aran]"
+      ],
+      "remediation": "Pay the separately stated EUR 100 variable component and credit it against the national position guarantee."
     },
     {
       "id": "radiological_risk_2019_monthly",
@@ -1510,11 +1546,11 @@
         "section": "Art. 15 c. 3"
       },
       "discriminant": "other_health",
-      "rule": "No executable bundle field for Art. 15 c. 3 (specificity_allowance_other_health); checked src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-medico-veterinaria-aran.json and repo/src/italian_payroll_engine",
+      "rule": "Art. 15(3), PDF p. 23 and Art. 66(1), PDF p. 100: «diversi dai profili di dirigente medico e veterinario».",
       "calculation": "src/italian_payroll_engine: specificity_allowance",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model Art. 15 c. 3 (specificity_allowance_other_health) with 'è rideterminato in euro 1.614,46.', its eligibility/date conditions and engine reader; add an exact CCNL/clause pytest case."
+      "remediation": "Route the EUR 1,614.46 annual health specificity to the non-medical bundle; it is not medical or veterinary specificity."
     },
     {
       "id": "substitution_pay_director",

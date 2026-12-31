@@ -593,6 +593,1582 @@
             },
             "transformation": "The same amounts for every dirigente of the table. L. 207/2024 art. 1 c. 128 (Normattiva): 'nella misura percentuale, rispetto agli stipendi tabellari, dello 0,6 per cento dal 1° aprile 2025 al 30 giugno 2025 e dell'1 per cento a decorrere dal 1° luglio 2025', with no end date. CCNL 27.2.2026, text on the duration, c. 6 (PDF p. 7): 'nelle more della definizione del CCNL relativo al triennio 2025-2027, continua ad essere corrisposta nelle misure e con le modalità previste dall'art. 1, comma 128 della legge 30 dicembre 2024, n. 207'. Thirteen payments, as the tabellare it is a share of. The definitive renewal absorbs it."
           }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SC_MEDICA",
+          "description": "Retribuzione di posizione parte fissa, direzione di struttura complessa, area medica",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1562.46"
+              }
+            ]
+          },
+          "role": "incarico_sc_medica",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "20",
+              "section": "Art. 14(3)",
+              "quote": "20.312,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SC_MEDICA_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, direzione di struttura complessa, area medica, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1015.60"
+              }
+            ]
+          },
+          "role": "incarico_sc_medica",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "22",
+              "section": "Art. 14(9)",
+              "quote": "65% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SS_DIPARTIMENTALE",
+          "description": "Retribuzione di posizione parte fissa, struttura semplice a valenza dipartimentale o distrettuale",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1148.85"
+              }
+            ]
+          },
+          "role": "incarico_ss_dipartimentale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "20",
+              "section": "Art. 14(3)",
+              "quote": "14.935,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SS_DIPARTIMENTALE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, struttura semplice a valenza dipartimentale o distrettuale, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "746.75"
+              }
+            ]
+          },
+          "role": "incarico_ss_dipartimentale",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "22",
+              "section": "Art. 14(9)",
+              "quote": "65% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SS",
+          "description": "Retribuzione di posizione parte fissa, struttura semplice, articolazione interna di struttura complessa",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1011.00"
+              }
+            ]
+          },
+          "role": "incarico_ss",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "20",
+              "section": "Art. 14(3)",
+              "quote": "13.143,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_SS_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, struttura semplice, articolazione interna di struttura complessa, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2024-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "657.15"
+              }
+            ]
+          },
+          "role": "incarico_ss",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "22",
+              "section": "Art. 14(9)",
+              "quote": "65% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTISSIMA_DIPARTIMENTALE",
+          "description": "Retribuzione di posizione parte fissa, altissima professionalità a valenza dipartimentale",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "990.38"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1148.85"
+              }
+            ]
+          },
+          "role": "incarico_altissima_dipartimentale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "20",
+              "section": "Art. 14(3)",
+              "quote": "14.935,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTISSIMA_DIPARTIMENTALE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, altissima professionalità a valenza dipartimentale, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "544.71"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "746.75"
+              }
+            ]
+          },
+          "role": "incarico_altissima_dipartimentale",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "22",
+              "section": "Art. 14(9)",
+              "quote": "65% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTISSIMA",
+          "description": "Retribuzione di posizione parte fissa, altissima professionalità, articolazione interna",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "871.54"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "1011.00"
+              }
+            ]
+          },
+          "role": "incarico_altissima",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "20",
+              "section": "Art. 14(3)",
+              "quote": "13.143,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTISSIMA_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, altissima professionalità, articolazione interna, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "479.35"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "657.15"
+              }
+            ]
+          },
+          "role": "incarico_altissima",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "22",
+              "section": "Art. 14(9)",
+              "quote": "65% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTA_SPECIALIZZAZIONE",
+          "description": "Retribuzione di posizione parte fissa, alta specializzazione",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "515.00"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "618.00"
+              }
+            ]
+          },
+          "role": "incarico_alta_specializzazione",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "20",
+              "section": "Art. 14(3)",
+              "quote": "8.034,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_ALTA_SPECIALIZZAZIONE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, alta specializzazione, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "283.25"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "401.70"
+              }
+            ]
+          },
+          "role": "incarico_alta_specializzazione",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "22",
+              "section": "Art. 14(9)",
+              "quote": "65% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_PROFESSIONALE",
+          "description": "Retribuzione di posizione parte fissa, professionale, consulenza, studio, ricerca, ispettivo, verifica e controllo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "435.77"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "522.92"
+              }
+            ]
+          },
+          "role": "incarico_professionale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "20",
+              "section": "Art. 14(3)",
+              "quote": "6.798,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_PROFESSIONALE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, professionale, consulenza, studio, ricerca, ispettivo, verifica e controllo, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "239.67"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "339.90"
+              }
+            ]
+          },
+          "role": "incarico_professionale",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "22",
+              "section": "Art. 14(9)",
+              "quote": "65% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_PROFESSIONALE_INIZIALE",
+          "description": "Retribuzione di posizione parte fissa, professionale iniziale",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "124.62"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "193.15"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "20",
+              "section": "Art. 14(3)",
+              "quote": "2.511,00"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Annual fixed amount divided by thirteen, rounded to cents. Earlier professional assignments use Art. 69(3), signed 23 January 2024, PDF p. 103."
+          }
+        },
+        {
+          "code": "POSIZIONE_FISSA_PROFESSIONALE_INIZIALE_NON_ESCLUSIVO",
+          "description": "Retribuzione di posizione parte fissa ridotta, professionale iniziale, rapporto non esclusivo",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "68.54"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "125.55"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "also_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "22",
+              "section": "Art. 14(9)",
+              "quote": "65% della sola retribuzione di posizione – parte fissa."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "65% of the Art. 14(3) annual fixed rate on PDF p. 20 divided by thirteen. Before 2024, where known, the 55% of Art. 69(9), signed 23 January 2024, PDF p. 105, applies to the p. 103 table."
+          }
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_15_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale, consulenza, studio, ricerca, anzianità da dirigente 15 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "71.92"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "61.70"
+              }
+            ]
+          },
+          "role": "incarico_professionale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 180,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17(4)",
+              "quote": "la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Art. 17(2), payroll floor net of the appointment fixed rate; posizione_variabile absorbs this difference. Prior rates: Art. 71(2), signed 23 January 2024, PDF p. 107."
+          },
+          "service_months_until": 240,
+          "accessory_pay": true
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_OLTRE_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale, consulenza, studio, ricerca, anzianità da dirigente oltre 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "171.92"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "177.08"
+              }
+            ]
+          },
+          "role": "incarico_professionale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 240,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17(4)",
+              "quote": "la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Art. 17(2), payroll floor net of the appointment fixed rate; posizione_variabile absorbs this difference. Prior rates: Art. 71(2), signed 23 January 2024, PDF p. 107."
+          },
+          "accessory_pay": true
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_ALTA_SPECIALIZZAZIONE_OLTRE_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico alta specializzazione, anzianità da dirigente oltre 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "92.69"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "82.00"
+              }
+            ]
+          },
+          "role": "incarico_alta_specializzazione",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 240,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17(4)",
+              "quote": "la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Art. 17(2), payroll floor net of the appointment fixed rate; posizione_variabile absorbs this difference. Prior rates: Art. 71(2), signed 23 January 2024, PDF p. 107."
+          },
+          "accessory_pay": true
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_5_15_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale iniziale, anzianità da dirigente 5 15 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "311.15"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "329.77"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 60,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17(4)",
+              "quote": "la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Art. 17(2), payroll floor net of the appointment fixed rate; posizione_variabile absorbs this difference. Prior rates: Art. 71(2), signed 23 January 2024, PDF p. 107."
+          },
+          "service_months_until": 180,
+          "accessory_pay": true
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_15_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale iniziale, anzianità da dirigente 15 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "383.07"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "391.47"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 180,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17(4)",
+              "quote": "la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Art. 17(2), payroll floor net of the appointment fixed rate; posizione_variabile absorbs this difference. Prior rates: Art. 71(2), signed 23 January 2024, PDF p. 107."
+          },
+          "service_months_until": 240,
+          "accessory_pay": true
+        },
+        {
+          "code": "GARANZIA_POSIZIONE_PROFESSIONALE_INIZIALE_OLTRE_20_ANNI",
+          "description": "Clausola di garanzia della retribuzione di posizione, incarico professionale iniziale, anzianità da dirigente oltre 20 anni",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2022-01-01",
+                "gap_kind": "missing"
+              },
+              {
+                "valid_from": "2022-01-01",
+                "valid_until": "2024-01-01",
+                "value": "483.07"
+              },
+              {
+                "valid_from": "2024-01-01",
+                "valid_until": null,
+                "value": "506.85"
+              }
+            ]
+          },
+          "role": "incarico_professionale_iniziale",
+          "excluded_roles": [
+            "rapporto_non_esclusivo",
+            "valutazione_non_positiva"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "career_service": true,
+          "service_months_threshold": 240,
+          "absorbed_by_individual_excess": true,
+          "absorbing_codes": [
+            "posizione_variabile"
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-ccnl-area-sanita-2022-2024",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2022-2024, sottoscritto 27 febbraio 2026",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
+                "sha256": "78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a"
+              },
+              "page": "24",
+              "section": "Art. 17(4)",
+              "quote": "la retribuzione di posizione d’incarico verrà maggiorata fino al raggiungimento dei valori di cui al comma 2."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2024-01-01"
+            },
+            "transformation": "Art. 17(2), payroll floor net of the appointment fixed rate; posizione_variabile absorbs this difference. Prior rates: Art. 71(2), signed 23 January 2024, PDF p. 107."
+          },
+          "accessory_pay": true
+        },
+        {
+          "code": "ESCLUSIVITA_STRUTTURA_COMPLESSA",
+          "description": "Indennità di esclusività, direzione di struttura complessa (art. 64)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "value": "1421.02",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(3)",
+                    "quote": "18.473,29"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "1804.70",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
+              }
+            ]
+          },
+          "role": "direttore_sc",
+          "excluded_roles": [
+            "rapporto_non_esclusivo"
+          ],
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "100",
+              "section": "Art. 64(3), table",
+              "quote": "23.461,08"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2021-01-01"
+            },
+            "transformation": "Use the non-medical health column; divide the annual amount by thirteen."
+          },
+          "part_time_proportionable": false
+        },
+        {
+          "code": "ESCLUSIVITA_FINO_5_ANNI",
+          "description": "Indennità di esclusività, altri incarichi (fino_5_anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "value": "131.39",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(3)",
+                    "quote": "1.708,05"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "166.86",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo"
+          ],
+          "career_service": true,
+          "service_months_threshold": 0,
+          "service_months_until": 60,
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "100",
+              "section": "Art. 64(3), table",
+              "quote": "2.169,22"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2021-01-01"
+            },
+            "transformation": "Use the non-medical health column; divide the annual amount by thirteen."
+          },
+          "part_time_proportionable": false
+        },
+        {
+          "code": "ESCLUSIVITA_5_15_ANNI",
+          "description": "Indennità di esclusività, altri incarichi (5_15_anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "value": "444.95",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(3)",
+                    "quote": "5.784,38"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "565.09",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo"
+          ],
+          "career_service": true,
+          "service_months_threshold": 60,
+          "service_months_until": 180,
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "100",
+              "section": "Art. 64(3), table",
+              "quote": "7.346,16"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2021-01-01"
+            },
+            "transformation": "Use the non-medical health column; divide the annual amount by thirteen."
+          },
+          "part_time_proportionable": false
+        },
+        {
+          "code": "ESCLUSIVITA_OLTRE_15_ANNI",
+          "description": "Indennità di esclusività, altri incarichi (oltre_15_anni)",
+          "monthly": {
+            "periods": [
+              {
+                "valid_from": "2019-12-19",
+                "valid_until": "2021-01-01",
+                "value": "1035.49",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2016-2018",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2016-2018, sottoscritto 19 dicembre 2019",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/10/DEFINITIVO-CCNL-AREA-SANITA-firmato.pdf",
+                      "sha256": "32240e405e685cfad3d8eb91f8d12c7db504f81529357fa0882a567d82deace9"
+                    },
+                    "page": "108",
+                    "section": "Art. 89(3)",
+                    "quote": "13.461,36"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2019-12-19"
+                  },
+                  "transformation": "Divide the annual exclusivity allowance by thirteen; superseded by Art. 64(3) from January 2021."
+                }
+              },
+              {
+                "valid_from": "2021-01-01",
+                "valid_until": null,
+                "value": "1315.07",
+                "provenance": {
+                  "status": "derived",
+                  "location": {
+                    "source_document": {
+                      "document_id": "aran-area-sanita-2019-2021",
+                      "kind": "amministrazione",
+                      "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                      "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                      "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+                    },
+                    "page": "127",
+                    "section": "Art. 87(10)",
+                    "quote": "rimane riconosciuta in misura intera"
+                  },
+                  "extraction": {
+                    "method": "ai",
+                    "model": "gpt-6.2-sol",
+                    "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+                    "verification_status": "unverified",
+                    "effective_from": "2021-01-01"
+                  },
+                  "transformation": "The exclusivity amount is not prorated for reduced hours. Art. 64(3), PDF pp. 99–100, gives the amount from January 2021."
+                }
+              }
+            ]
+          },
+          "excluded_roles": [
+            "direttore_sc",
+            "rapporto_non_esclusivo"
+          ],
+          "career_service": true,
+          "service_months_threshold": 180,
+          "months_per_year": 13,
+          "tfr_relevant": false,
+          "contribution_relevant": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "aran-area-sanita-2019-2021",
+                "kind": "amministrazione",
+                "title": "CCNL Area Sanità 2019-2021, 23 gennaio 2024",
+                "url": "https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_23_AREA-SANITA_2019-2021.pdf",
+                "sha256": "de9efc25f0ca29ea4fedf8ff7d9e3fa893a672c62f628dbb96d7cfa18bcd6375"
+              },
+              "page": "100",
+              "section": "Art. 64(3), table",
+              "quote": "17.095,93"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T04:28:42+00:00",
+              "verification_status": "unverified",
+              "effective_from": "2021-01-01"
+            },
+            "transformation": "Use the non-medical health column; divide the annual amount by thirteen.",
+            "note": "With month-level experience the overlap at the 15-year transition pays the higher rate from the 180-month band. The monthly increase is EUR 749.98."
+          },
+          "part_time_proportionable": false
         }
       ],
       "provenance": {
@@ -637,7 +2213,7 @@
       {
         "kind": "info",
         "capability": "base_salary",
-        "text": "RETRIBUZIONE DI POSIZIONE (CCNL Area Sanità 2022-2024 of 27 February 2026, art. 14, PDF p. 19-22, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf, sha256 78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a): 'Ad ogni dirigente è riconosciuta una retribuzione di posizione correlata a ciascuna delle tipologie d’incarico di cui all’art. 22 (Tipologie d’incarico) del CCNL 23.1.2024. Essa è fissa e ricorrente ed è corrisposta, con oneri a carico del fondo di cui all’art. 18, comma 1 (Fondi aziendali) per tredici mensilità.' It is a parte fissa by type of incarico (c. 3, from 1.1.2024, a year for 13 months: direzione di struttura complessa of the dirigenza sanitaria and of the professioni sanitarie 20.312,00; struttura semplice dipartimentale 14.935,00; struttura semplice 13.143,00; altissima professionalità 14.935,00 or 13.143,00; alta specializzazione 8.034,00; consulenza, studio, ricerca 6.798,00; incarico professionale iniziale 2.511,00) plus a parte variabile the Azienda grades within the maxima of c. 4 (c. 6-8); a dirigente with a non-exclusive relationship gets 65% of the parte fissa only (c. 9); art. 17 guarantees a minimum complessiva by seniority (6.798,00, 7.600,00, 9.100,00). The amount in godimento is therefore a fact of the employer: the caller states it as a non-absorbable individual element (Employment.individual_elements, monthly = complessiva annua / 13, extra_months true, tfr_relevant true), which the engine pays like the stipendio tabellare: in the gross, the INPS and IRPEF bases, the tredicesima, the TFR base, the 80% end-of-service base and the Perseo Sirio base. TFS and TFR (INPDAP nota operativa n. 32 of 5 November 2008, Allegato n. 3 to the INPS messaggio n. 1281 of 29 March 2019, PDF p. 3, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf, sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172): 'Si rammenta che sono utili ai fini IPS i seguenti elementi retributivi: [...] - retribuzione di posizione nelle componenti minima unificata e variabile in godimento (per 13 mensilità)' and 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'."
+        "text": "RETRIBUZIONE DI POSIZIONE (CCNL Area Sanità 2022-2024 of 27 February 2026, art. 14, PDF p. 19-22, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf, sha256 78f817dd3665df879f652b9778aeb634037664143ae195c2278d608efce4513a): 'Ad ogni dirigente è riconosciuta una retribuzione di posizione correlata a ciascuna delle tipologie d’incarico di cui all’art. 22 (Tipologie d’incarico) del CCNL 23.1.2024. Essa è fissa e ricorrente ed è corrisposta, con oneri a carico del fondo di cui all’art. 18, comma 1 (Fondi aziendali) per tredici mensilità.' It is a parte fissa by type of incarico (c. 3, from 1.1.2024, a year for 13 months: direzione di struttura complessa of the dirigenza sanitaria and of the professioni sanitarie 20.312,00; struttura semplice dipartimentale 14.935,00; struttura semplice 13.143,00; altissima professionalità 14.935,00 or 13.143,00; alta specializzazione 8.034,00; consulenza, studio, ricerca 6.798,00; incarico professionale iniziale 2.511,00) plus a parte variabile the Azienda grades within the maxima of c. 4 (c. 6-8); a dirigente with a non-exclusive relationship gets 65% of the parte fissa only (c. 9); art. 17 guarantees a minimum complessiva by seniority (6.798,00, 7.600,00, 9.100,00). Pass the signed appointment as an incarico role for the national fixed rate; do not also submit that fixed portion as an individual element. Submit only the employer-set variable portion as posizione_variabile, with extra_months selected as applicable. The guarantee, when due, absorbs this portion before paying the residual. TFS and TFR (INPDAP nota operativa n. 32 of 5 November 2008, Allegato n. 3 to the INPS messaggio n. 1281 of 29 March 2019, PDF p. 3, https://servizi2.inps.it/MessaggiZIP/Messaggio%20numero%201281%20del%2029-03-2019_Allegato%20n%203.pdf, sha256 0f11d9163bf57f2f618d4623a5df29ab99c4bb88be103cd15080ebcc7784c172): 'Si rammenta che sono utili ai fini IPS i seguenti elementi retributivi: [...] - retribuzione di posizione nelle componenti minima unificata e variabile in godimento (per 13 mensilità)' and 'Ai fini TFR sono utili le stesse voci valutabili ai fini IPS'."
       },
       {
         "kind": "info",
@@ -698,7 +2274,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/2026.02.27-CCNL-Area-sanita-2022-2024-3.pdf",
-    "source_hash": "78f907c36ff57bd69630a30f37ed226245bb947a9d3392c68181cfa879cfcfa1",
+    "source_hash": "119f0fd911ef2c8a48715bf3d20a931a8789edb4ed21d775b35d4e6ff7693ccd",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
