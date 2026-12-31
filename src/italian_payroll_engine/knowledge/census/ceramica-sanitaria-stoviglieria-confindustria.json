@@ -3404,11 +3404,13 @@
         "section": "Art. 38"
       },
       "discriminant": "advance",
-      "rule": "ccnl/ceramica-sanitaria-stoviglieria-confindustria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.injury_rules_by_role.inail_advance_confirmed",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Require an event or insurer declaration that all three Art. 38 conditions hold: individual delegation, contribution exemption and guaranteed reimbursement within 60 days of claim closure. Then redirect EUR 60 of INAIL per EUR 60 paid directly during the contractual window; employer cost is unchanged."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_ceramica_sanitaria_text.py::test_inail_advance_if_declared"
+      ],
+      "remediation": "Confirm the role is declared only when the worker delegates payment, the advance is contribution-exempt and repayment is guaranteed within 60 days after claim closure. At EUR 60 direct INAIL the advance shifts EUR 60 cash timing but adds zero employer cost. Accept and reconcile the final award and handle recovery of an unpaid advance separately."
     },
     {
       "id": "workplace_injury_compensation",

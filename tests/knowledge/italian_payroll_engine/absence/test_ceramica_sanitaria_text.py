@@ -46,6 +46,26 @@ def test_injury() -> None:
     assert decision.inputs["integration"] == Decimal("17.29")
 
 
+def test_inail_advance_if_declared() -> None:
+    """Art. 38 p. 62: add EUR 40.14 INAIL to payroll once eligible.
+
+    Employer costs remain EUR 184.92 waiting plus EUR 17.29 top-up.
+    """
+    result = commercio_run(
+        WorkInjuryEvent(_JULY, date(2026, 7, 10)),
+        ccnl_id=_AGREEMENT,
+        level_code="F",
+        month=7,
+        category=WorkerCategory.OPERAIO,
+        roles=frozenset({"inail_advance_confirmed"}),
+        employment_period=_EMPLOYMENT,
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    assert decision.inputs["indemnity_advanced"] == "yes"
+    assert decision.inputs["integration"] == Decimal("17.29")
+    assert decision.amount == Decimal("242.35")
+
+
 def test_hourly_absence() -> None:
     """Chapter VII Art. 66 p. 124: EUR 1,602.65 / 173 x 4 = 37.06."""
     result = commercio_run(
