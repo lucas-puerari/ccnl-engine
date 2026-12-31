@@ -23,6 +23,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
+from italian_payroll_engine.absence.weekly.rules import quota_week_issues
 from italian_payroll_engine.compensation.hourly.absence.handlers import post_absence
 from italian_payroll_engine.compensation.hourly.absence.rules import span_days
 from italian_payroll_engine.errors import InvalidInputError
@@ -274,7 +275,7 @@ def _handle_sickness_episode(
         issues = (*issues, asked)
     effect = EventEffect(
         decisions=[episode_decision(event, span, pay, terms, issues)],
-        issues=list(issues),
+        issues=[*issues, *quota_week_issues(terms.quota, "sickness")],
         sickness_episode=None if event.thermal_cure else event.through(span[1]),
         limitations=episode_limitations(event, pay, terms),
     )

@@ -1159,9 +1159,42 @@
       "clause": "Art. 32",
       "text": 0,
       "page": 114,
-      "quote": "l’a-\n    zienda corrisponde al lavoratore la retribuzione globale.",
+      "quote": "zienda corrisponde al lavoratore la retribuzione globale.",
       "requirement_ids": [
         "workplace_injury_full_pay"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "contractual_week_quota",
+      "clause": "Art. 35(5), Art. 23(2)",
+      "text": 0,
+      "page": 118,
+      "quote": "lavoro diviso per il numero dei giorni lavorativi della settimana.",
+      "requirement_ids": [
+        "workplace_injury_contractual_week_quota"
+      ]
+    },
+    {
+      "id": "workplace_injury",
+      "variant": "clinical_retention",
+      "clause": "Art. 32(11)",
+      "text": 0,
+      "page": 114,
+      "quote": "sino alla guarigione clinica",
+      "requirement_ids": [
+        "workplace_injury_clinical_retention"
+      ]
+    },
+    {
+      "id": "sickness",
+      "variant": "chain_hospital_exclusion",
+      "clause": "Art. 32(2-3)",
+      "text": 0,
+      "page": 113,
+      "quote": "non vengono computati nei 12 mesi continuativi.",
+      "requirement_ids": [
+        "sickness_chain_hospital_exclusion"
       ]
     }
   ],

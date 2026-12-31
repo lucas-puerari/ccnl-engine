@@ -43,6 +43,7 @@ class DailyQuota:
             waiting day takes nothing off
             (:func:`~italian_payroll_engine.sickness.term.pattern.rules.with_days_off`).
         ordinary_days: Divisor dates assigned to reported dates for ordinary pay.
+        week_assumed: Whether a schedule-sensitive quota assumed a six-day week.
     """
 
     method: DailyDivisorMethod
@@ -51,6 +52,7 @@ class DailyQuota:
     rest_day: int = SUNDAY
     days_off: frozenset[int] = frozenset()
     ordinary_days: Mapping[date, tuple[date, ...]] = field(default_factory=dict)
+    week_assumed: bool = False
 
 
 @dataclass(frozen=True)

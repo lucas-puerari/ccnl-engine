@@ -12,16 +12,22 @@ retribuzione globale".  Months at 365/12: 365, 548 and 730 days.
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
+from italian_payroll_engine import Employment
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.inputs import NoPensionFund, PeriodState, Permanent
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.history.models import SicknessHistory
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.models import SicknessEpisode
+from tests.knowledge.italian_payroll_engine.seniority.builders import new_hire
+from tests.knowledge.italian_payroll_engine.severance.builders import no_tfr_fund
+from tests.knowledge.italian_payroll_engine.support import regular_period
 
 pytestmark = pytest.mark.census("gas-acqua-utilitalia")
 
@@ -83,3 +89,50 @@ def test_18_months_over_several_illnesses_in_36(number: int, *, beyond: bool) ->
     later = SicknessEpisode("b", _on(401), _on(800))
 
     assert _day(number, later, (earlier,))[1] is beyond
+
+
+@pytest.mark.parametrize(
+    ("hospital", "expected"),
+    [(True, "94.59"), (False, "0")],
+    ids=["certified", "ordinary"],
+)
+def test_hospital_day_extends_paid_relapse(hospital: bool, expected: str) -> None:
+    """One excluded day makes the 366th chain date payable at EUR 94.59.
+
+    July L5: EUR 2,494.19 / 167 x 38 / 6 = EUR 94.59. Both cases were
+    unpaid before, even though neither reached the aggregate limit.
+    """
+    day = date(2026, 7, 6)
+    start = day - timedelta(days=370)
+    earlier = SicknessEpisode(
+        "prior",
+        start,
+        start + timedelta(days=364),
+        hospital_stays=((start, start),) if hospital else (),
+    )
+    episode = SicknessEpisode("relapse", day, day, relapse_of="prior")
+    opening = PeriodState.zero()
+    result = regular_period(
+        employment=Employment(
+            ccnl_id="gas-acqua-utilitalia",
+            level_code="5",
+            seniority=new_hire(2025),
+            roles=frozenset(),
+            tfr_fund=no_tfr_fund(2026),
+            tfr_treasury_fund=False,
+            contract_type=Permanent(),
+            pension_fund=NoPensionFund(),
+        ),
+        month=7,
+        events=(episode,),
+        opening_state=replace(
+            opening,
+            accrual=replace(opening.accrual, sickness_episodes=(earlier,)),
+        ),
+    )
+    pay = sum(
+        item.amount
+        for item in result.pay_items
+        if item.item_id.endswith(("_crnz", "_intg"))
+    )
+    assert pay == Decimal(expected)

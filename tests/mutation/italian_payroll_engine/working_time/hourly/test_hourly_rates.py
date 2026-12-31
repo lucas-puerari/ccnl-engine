@@ -13,7 +13,11 @@ from italian_payroll_engine.compensation.allowance.models import Allowance
 from italian_payroll_engine.compensation.element.indemnity.rules import hourly_month
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import MissingRuleError
+<<<<<<< HEAD
 from italian_payroll_engine.variable_pay.travel.models import TravelTerms
+=======
+from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+>>>>>>> origin/main
 from italian_payroll_engine.working_time.hourly.base.results import HourlyBase
 from italian_payroll_engine.working_time.hourly.components.rules import (
     with_hourly_rates,
