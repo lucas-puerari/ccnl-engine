@@ -172,21 +172,21 @@
       "status": "derived",
       "location": {
         "source_document": {
-          "document_id": "old-tuir-art13-2006",
-          "title": "D.P.R. 917/1986, art. 13 in force on 31 December 2006",
-          "kind": "dpr",
-          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2006-12-31",
-          "sha256": "819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff"
+          "document_id": "legge-296-2006-art1",
+          "title": "L. 27 dicembre 2006, n. 296, art. 1, version in force on 1 June 2026",
+          "kind": "legge",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2006-12-27;296~art1!vig=2026-06-01",
+          "sha256": "777f6cbcd89bdd65e5c42743f5d83ea224db271c92f109c5cf484f3e0789fd6d"
         },
-        "section": "art. 13 c. 1 lett. a)-c), unpaginated",
-        "quote": "a) fino a 26.000 euro, 23 per cento; b) oltre 26.000 euro e fino a 33.500 euro, 33 per cento; c) oltre 33.500 euro, 39 per cento"
+        "section": "art. 1 c. 9",
+        "quote": "si applicano, se più favorevoli, le aliquote e gli scaglioni di reddito vigenti al 31 dicembre 2006."
       },
-      "transformation": "Compare gross progressive IRPEF on the same reference income before deductions. Use the 31 December 2006 scale only if its tax is lower. Above EUR 100,000, use 43% (39% plus 4% solidarity contribution), our prudent reading for the employer.",
-      "note": "Scale source: .private/research/topics/tuir-2027/old-art13-2006.html, unpaginated, art. 13 c. 1. Safeguard basis: L. 296/2006 art. 1 c. 9; primary text not found locally. The primary text for the solidarity contribution and contemporary returns were not found locally.",
+      "transformation": "Compare the gross progressive IRPEF on the same reference income before deductions and use the 31 December 2006 scale only if its tax is lower. Brackets of D.P.R. 917/1986 art. 13 c. 1 as in force on that day: 23% to 26,000, 33% to 33,500, 39% above. Above EUR 100,000 use 43%, a declared prudent reading: the 4% solidarity contribution of L. 311/2004 art. 1 c. 350 was still in force on that day and is repealed by art. 1 c. 8 of this law.",
+      "note": "Bracket source: https://www.normattiva.it/uri-res/N2Ls?urn:nir:presidente.repubblica:decreto:1986-12-22;917~art13!vig=2006-12-31, sha256 819fcae6ed7174a61a1321f0ce8cbaac0221dce65665e4137d0c25a3674f62ff. From 2027 the same rule is art. 21 c. 11 D.Lgs. 117/2026.",
       "extraction": {
         "method": "ai",
-        "model": "gpt-6.2-sol",
-        "extraction_timestamp": "2026-12-31T08:22:30.320818+00:00",
+        "model": "claude-opus-5-6",
+        "extraction_timestamp": "2026-12-31T08:47:00Z",
         "effective_from": "2026-01-01",
         "effective_until": "2026-12-31",
         "verification_status": "unverified"
@@ -201,6 +201,6 @@
     "published_at": "2026-10-19",
     "source": "D.P.R. 917/1986 (TUIR) artt. 17 c. 1 lett. a and 19 c. 1; c.c. art. 2120 c. 1; L. 244/2007 art. 2 c. 514 and D.M. 20 March 2008",
     "source_type": "official_primary",
-    "source_hash": "eae663fc88600cbe4e9ce63165973526e5e5038fc0fe1859384c2fc6de65f7b9"
+    "source_hash": "2e1d18542ad93caedd2ec122b94314d9ccae036618ed210404b79c4cd0a2f6e0"
   }
 }

@@ -6049,7 +6049,7 @@
       "valid_to": "2026-12-31",
       "ruleset_id": "tax/2026/tfr-settlement",
       "ruleset_version": "2026.2",
-      "source_hash": "eae663fc88600cbe4e9ce63165973526e5e5038fc0fe1859384c2fc6de65f7b9",
+      "source_hash": "2e1d18542ad93caedd2ec122b94314d9ccae036618ed210404b79c4cd0a2f6e0",
       "source_type": "official_primary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "severance/settlement/2026.json.gz",
