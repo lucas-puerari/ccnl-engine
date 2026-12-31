@@ -440,6 +440,8 @@ def _eligible_minimum(
     if not clause_in_scope(clause, request):
         _reject("a special section of the agreement covers this worker")
     minimum = _higher_minimum(duties, request, ccnl, clause.minimum_allowances)
+    if clause.exclude_replacements and duties.replaces_absent is True:
+        return None
     return None if day < _paid_from(clause, duties) else minimum
 
 

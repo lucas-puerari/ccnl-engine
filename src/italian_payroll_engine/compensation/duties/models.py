@@ -66,6 +66,8 @@ class HigherDutiesPay(BaseModel):
         minimum_allowances: Fixed allowance codes included in the higher minimum.
         replacement_wait_days: Unpaid calendar days at the start of a protected
             replacement, for the premium only.
+        exclude_replacements: Whether substituting for an absent worker is
+            outside this premium entirely.
         excluded_roles: Roles that a special section of the agreement covers instead.
         exclude_seniority: Keep earned seniority outside the comparison.
         monthly_premium_by_level: Fixed premiums whose difference adds to the pay gap.
@@ -81,6 +83,7 @@ class HigherDutiesPay(BaseModel):
     split_passage: SplitPassage | None = None
     minimum_allowances: frozenset[str] = frozenset()
     replacement_wait_days: int = Field(default=0, ge=0)
+    exclude_replacements: bool = False
     excluded_roles: frozenset[str] = frozenset()
     exclude_seniority: bool = False
     monthly_premium_by_level: dict[str, Decimal] = Field(default_factory=dict)

@@ -22,15 +22,17 @@
       "institute": "acting_higher_grade_pay_difference",
       "variant": "reggenza_promotion",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "R.D. 148/1931 allegato A art. 18"
+        "document_id": "autoferrotranvieri-internavigatori-text-4",
+        "section": "Annex A, Art. 18, PDF p. 176"
       },
       "discriminant": "reggenza_promotion",
-      "rule": "ccnl/autoferrotranvieri-internavigatori:acting_higher_grade_pay_difference",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#work_rules.higher_duties",
       "calculation": "acting_higher_grade_pay_difference",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The decree's reggenza and the 1976 ANAC appendix are distinct. NOT FOUND: the operative classification agreement mapping current staff to ANAC or statutory reggenza and identifying the normal-pay components for a temporary assignment. No automatic promotion or blanket exclusion of replacement pay."
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/duties/test_rules.py::test_reggenza_excludes_substitution[reggenza]"
+      ],
+      "remediation": "Apply the positive pay gap to the assignment days. The caller maps the grade to the current level and does not infer a promotion from the payroll run. Substitution of an absent worker is outside this allowance; any separate right to higher pay is outside this clause."
     },
     {
       "id": "ad_personam_frozen_old_cohort",
@@ -1906,15 +1908,15 @@
       "institute": "termination_notice",
       "variant": "anac_operai_15_days",
       "source": {
-        "document_id": "amt-2013-compiled",
-        "section": "Art. 70"
+        "document_id": "autoferrotranvieri-internavigatori-text-5",
+        "section": "Art. 70, PDF p. 77"
       },
       "discriminant": "anac_operai_15_days",
       "rule": "ccnl/autoferrotranvieri-internavigatori:termination_notice",
       "calculation": "termination_notice",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Verify current applicability ANAC non-impiegati and implement fifteen calendar days. Verify signed text and collect pytest node."
+      "remediation": "A limited dismissal table for non-probationary manual workers within the Title VIII ANAC scope (PDF p. 70): under 26 employees or avventizi. Not a national table. Employer scope remains unmodelled."
     },
     {
       "id": "termination_notice_auxiliary_area_four",
@@ -2546,6 +2548,21 @@
         "tests/knowledge/italian_payroll_engine/absence/test_injury_advance_share_text.py::test_autoferrotranvieri"
       ],
       "remediation": "Recheck the agreements of 2005 at the next renewal"
+    },
+    {
+      "id": "termination_notice_statutory_resignation_acceptance",
+      "institute": "termination_notice",
+      "variant": "statutory_resignation_acceptance",
+      "source": {
+        "document_id": "autoferrotranvieri-internavigatori-text-4",
+        "section": "Annex A, Art. 30, PDF p. 180"
+      },
+      "discriminant": "statutory_resignation_acceptance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/autoferrotranvieri-internavigatori.json#coverage.notes",
+      "calculation": "termination_notice",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "A written resignation is effective upon company acceptance, ordinarily within a month; no national period is inferred. Pending disciplinary dismissal can suspend or prevent acceptance. No dismissal notice is inferred."
     }
   ]
 }

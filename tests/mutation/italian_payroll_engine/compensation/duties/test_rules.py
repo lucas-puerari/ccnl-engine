@@ -78,6 +78,21 @@ def _starts(request: PeriodCalculationRequest, kind: RunKind) -> list[tuple[int,
     return [(s.starts_on.day, s.level_code) for s in split.month_segments]
 
 
+@pytest.mark.parametrize(
+    ("replacement", "expected"), [(False, "35.32"), (True, "0")],
+    ids=["reggenza", "substitution"],
+)
+def test_reggenza_excludes_substitution(replacement: bool, expected: str) -> None:
+    """Pay 1,367.15 - (1,288.97 + 42.86) = 35.32, or zero to a substitute."""
+    request = _request(
+        HigherDuties("110", date(2026, 3, 1), replaces_absent=replacement),
+        ccnl_id="autoferrotranvieri-internavigatori",
+        level_code="100",
+        category=WorkerCategory.OPERAIO,
+    )
+    assert _duties(_run(request)) == Decimal(expected)
+
+
 def test_the_stretches_of_the_month() -> None:
     """One from each day the duties change inside the employed days."""
     inside = _request(HigherDuties("5", date(2026, 3, 10), date(2026, 3, 20)))
