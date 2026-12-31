@@ -28,6 +28,7 @@ import pytest
 from italian_payroll_engine import CompetenceYearPlan, Employment, PeriodFacts
 from italian_payroll_engine.absence.inputs import AbsenceEvent
 from italian_payroll_engine.balance.models import PeriodState
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.apprentice.inputs import Apprentice
@@ -114,6 +115,52 @@ def test_july_pays_twelve_percent_of_minimo_and_ipo(
 ) -> None:
     """A whole year of service: 12% of the minimo and the IPO in July."""
     assert _bonus(_result(7, level, ccnl)) == Decimal(amount)
+
+
+@pytest.mark.parametrize(
+    ("ccnl", "level", "quota"),
+    [
+        pytest.param(
+            _INDUSTRIA,
+            "C1",
+            "104.35",
+            marks=pytest.mark.census(_INDUSTRIA),
+            id="industria",
+        ),
+        pytest.param(
+            _SANITARIA,
+            "A",
+            "134.28",
+            marks=pytest.mark.census(_SANITARIA),
+            id="sanitaria",
+        ),
+    ],
+)
+@pytest.mark.parametrize(
+    "period",
+    [
+        EmploymentPeriod(date(2026, 7, 17)),
+        EmploymentPeriod(date(2026, 7, 16)),
+        EmploymentPeriod(_SINCE_2020, date(2026, 9, 15)),
+        EmploymentPeriod(_SINCE_2020, date(2026, 9, 16)),
+    ],
+    ids=["entry-15", "entry-16", "exit-15", "exit-16"],
+)
+def test_august_quota_does_not_import_twelfths(
+    ccnl: str, level: str, quota: str, period: EmploymentPeriod
+) -> None:
+    """The August base includes IPO and, at Sanitaria A, EUR 172 EAR."""
+    work = load_ccnl(ccnl).work_rules
+    assert work is not None and work.sunday_holidays is not None
+    clause = work.sunday_holidays.ex_november_fourth
+    assert clause is not None and clause.part_year_reading is not None
+    assert clause.provenance.status == "verified"
+    assert clause.part_year_reading.status == "derived"
+    result = _result(8, level, ccnl, period)
+    (decision,) = [d for d in result.decisions if d.reason_code == "ex_november_fourth"]
+    assert decision.amount == Decimal(quota)
+    (notice,) = (i for i in result.issues if i.code == "ex_november_fourth_full_quota")
+    assert not notice.blocks
 
 
 def test_the_earning_and_its_decision() -> None:

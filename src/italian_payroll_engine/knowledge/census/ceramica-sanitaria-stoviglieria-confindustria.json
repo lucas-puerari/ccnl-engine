@@ -575,6 +575,26 @@
       "remediation": "Recheck the linked test against Art. 44 on renewal"
     },
     {
+      "id": "holiday_bonus_november_fourth_part_year",
+      "institute": "holiday_bonus",
+      "variant": "november_fourth_part_year",
+      "source": {
+        "document_id": "ccnl-2014",
+        "section": "August former-holiday annual quota, PDF p. 102"
+      },
+      "discriminant": "november_fourth_part_year",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/ceramica-sanitaria-stoviglieria-confindustria.json#work_rules.sunday_holidays.ex_november_fourth.part_year_reading",
+      "calculation": "src/italian_payroll_engine/compensation/sunday_holiday/services.py",
+      "state": "unverified",
+      "scenarios": [
+        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[entry-15-sanitaria]",
+        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[entry-16-sanitaria]",
+        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[exit-15-sanitaria]",
+        "tests/mutation/italian_payroll_engine/compensation/holiday_bonus/test_ceramica.py::test_august_quota_does_not_import_twelfths[exit-16-sanitaria]"
+      ],
+      "remediation": "Independent reading of PDF pp. 102 and 64: retain full quota and the non-blocking notice for August pay. NOT FOUND: a separate signed rule resolving proration or settlement for someone with no August pay."
+    },
+    {
       "id": "late_payment_interest",
       "institute": "late_payment",
       "variant": "interest",
