@@ -6,11 +6,12 @@ June 2026: the June run pays the month and the ratei of the thirteenth,
 6/12 of January to June.
 
 - Month: 60 school, 20 training and 80 work hours, (80 x 0.55 + 20 x 0.20)
-  / 160 = 0.30 of T.E.M. 1,746.84 and I.A.R. 95.26 at level 3A: 524.05 and
-  28.58.
-- Ratei: 100 work hours over the period, 0.55: 960.76 and 52.39; the
-  thirteenth is (960.76 + 52.39) / 2 = 506.575 -> 506.58.  At the month's
-  hours it would be (524.05 + 28.58) / 2 = 276.32.
+  / 160 = 0.30 of 3A base, contingenza, E.D.R. and I.A.R.:
+  524.05 + 157.75 + 3.10 + 28.58.
+- Ratei: 100 work hours over the period, 0.55: 960.76 + 289.21 + 5.68 +
+  52.39. The thirteenth's 6/12, rounded per element, is
+  480.38 + 144.61 + 2.84 + 26.20 = 654.03. At the month's hours it would
+  be 262.03 + 78.88 + 1.55 + 14.29 = 356.75.
 """
 
 from __future__ import annotations
@@ -99,7 +100,7 @@ def _pay(request: PeriodInput) -> dict[str, Decimal]:
 
 @pytest.mark.parametrize(
     ("ratei_hours", "thirteenth"),
-    [(_WORK, Decimal("506.58")), (_MONTH, Decimal("276.32"))],
+    [(_WORK, Decimal("654.03")), (_MONTH, Decimal("356.75"))],
 )
 def test_the_ratei_take_their_own_hours(
     ratei_hours: DualHours, thirteenth: Decimal

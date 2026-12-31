@@ -13,6 +13,10 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.sickness.handlers import _handle_sickness_episode
+from italian_payroll_engine.sickness.medical.services import (
+    counts_appointments,
+    hourly_visit_effect,
+)
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:
@@ -104,9 +108,12 @@ def handle_medical_visit(
         )
     source = clause.medical_visit_provenance.location
     assert source is not None
-    issues = _limit_issues(
-        event, clause.medical_visit_hours_limit, source.section or "the clause"
-    )
+    assert rules is not None
+    limit = clause.medical_visit_hours_limit
+    counts = counts_appointments(ctx.sickness)
+    if counts:
+        limit *= rules.worker.hours_share
+    issues = _limit_issues(event, limit, source.section or "the clause")
     if any(issue.blocks for issue in issues):
         return EventEffect(issues=issues)
     daily = event.hours is None
@@ -115,6 +122,8 @@ def handle_medical_visit(
             f"visit_{event.event_date.isoformat()}", event.event_date, event.event_date
         )
         effect = _handle_sickness_episode(sick, ctx)
+    elif counts:
+        effect = hourly_visit_effect(event, ctx, rules)
     else:
         effect = EventEffect()
     effect.issues.extend(issues)
@@ -130,7 +139,7 @@ def handle_medical_visit(
                 "day": event.event_date.isoformat(),
                 "hours": event.hours or Decimal(0),
             },
-            amount=None,
+            amount=effect.deducted if counts and not daily else None,
         )
     )
     return effect

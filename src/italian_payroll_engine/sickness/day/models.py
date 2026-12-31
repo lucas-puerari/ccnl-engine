@@ -145,6 +145,7 @@ class SickPayRules:
                 episode.prior_worked_days,
                 episode.started_on,
                 episode.certified_until or episode.ended_on,
+                contract_days=self.worker.contract_days(),
             )
         cumulation = with_vertical_limits(cumulation, self.worker)
         return CumulativeTreatment(

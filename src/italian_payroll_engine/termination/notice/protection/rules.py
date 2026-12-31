@@ -122,6 +122,10 @@ def nil_reason(
     """
     if in_probation(event, terms) and not _probation_notice(terms, cause):
         return PROBATION
+    if cause is TerminationCause.DISMISSAL and terms.rules is not None:
+        role = terms.rules.dismissal_without_notice_role
+        if role in (terms.roles or ()):
+            return "notice_excluded_on_dismissal"
     return None
 
 

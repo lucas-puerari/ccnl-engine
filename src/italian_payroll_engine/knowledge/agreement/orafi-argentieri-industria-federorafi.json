@@ -2856,7 +2856,7 @@
     "effective_from": "2022-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2022/01/20211223-CCNL-Orafi-ipotesi-di-rinnovo-apprendistato-firmato.pdf",
-    "source_hash": "bf9ea8067850675dc39ae52bbdb2f37fa81e91483613db0b9f03396c72fb5612",
+    "source_hash": "01343b31a252c302eb47908857768f115c7f5fbc285d987c2563b8a685653708",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4124,6 +4124,67 @@
           "effective_from": "2022-06-01"
         },
         "transformation": "Floor for the signed categories present in the bundle: 2 and 3 at 1.3%, 4 and 5 at 1.5% of the table minimum per eligible hour, using /173. No extension without a signed rate for 5S or higher categories, and category 1 is not bundled. Caller attests the missed tariff profit was not the worker’s fault; conversion on the same operation preserves the supplied realized profit if conditions and output stay unchanged. 2021 renewal p. 27 excludes apprentices from piecework; 2026 p. 19 still names the contractual tariff minimum and does not replace the table."
+      }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_26",
+        "daily_hours": null,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "orafi-2017",
+              "title": "CCNL 18 maggio 2017",
+              "kind": "associazione",
+              "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+              "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b",
+              "published_on": "2017-05-18"
+            },
+            "page": "79, 88, 90",
+            "section": "Parte I artt. 3-4; Parte II art. 2; Parte III art. 3",
+            "quote": "ottenuto verrà moltiplicato per le ore lavorate e per quelle contrattualmente dovute."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:09:00+01:00",
+            "verification_status": "unverified",
+            "effective_from": "2022-06-01"
+          },
+          "transformation": "The ordinary hourly divisor is 173; Part I pays worked or contractually due hours, so a candidate unpaid day is its scheduled hours times that hourly quota. No general unpaid-day posting clause was found; do not extend Part I to Parts II and III. Their hourly divisor is not itself a daily deduction. The Sunday holiday 1/26 is not a general unpaid-day divisor. Preserve the existing daily fallback while derived. Renewals of 2021 and 2026 do not replace these articles."
+        },
+        "unpaid_day": [
+          {
+            "method": "hours",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "orafi-2017",
+                  "title": "CCNL 18 maggio 2017",
+                  "kind": "associazione",
+                  "url": "https://www.fim-cisl.it/wp-content/uploads/2021/03/CCNL-orafi-argentieri-18-5-2017.pdf",
+                  "sha256": "093a8610fb069f16df77cee5fec9e858568f2f3776bcf14013eb4673869dc45b",
+                  "published_on": "2017-05-18"
+                },
+                "page": "79",
+                "section": "Parte I, artt. 3-4",
+                "quote": "ottenuto verrà moltiplicato per le ore lavorate e per quelle contrattualmente dovute."
+              },
+              "extraction": {
+                "effective_from": "2022-06-01",
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:57:35+00:00",
+                "verification_status": "unverified"
+              },
+              "transformation": "Part I pays worked or contractually due hours at monthly earnings over 173, implying missed scheduled hours at that rate. Parts II and III are outside this clause."
+            },
+            "divisor": "173",
+            "base_excluded": []
+          }
+        ]
       }
     }
   }

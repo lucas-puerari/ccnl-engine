@@ -11,13 +11,15 @@
         "section": "Art. 78"
       },
       "discriminant": "operai",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.absence_rules_by_category.operaio",
-      "calculation": "absence_deduction",
-      "state": "absent",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/laterizi-industria-f021.json#work_rules.absence_rules_by_category.operaio.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_gaps_text.py::test_ordinary_hour_and_unverified_day"
+        "tests/knowledge/italian_payroll_engine/absence/test_laterizi_gaps_text.py::test_ordinary_hour_and_unverified_day",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-laterizi-industria-f021-operaio]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-laterizi-industria-f021-operaio]"
       ],
-      "remediation": "Allow a by_month_hours method scoped to unpaid absence only. Applying it to the shared category divisor changes an unrelated maternity top-up from EUR 38.87 to EUR 0 in August. Review the derived Art. 78 reading without switching the insured divisor."
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold monthly pay times missed hours over contractual month hours. The hourly divisor 174 cancels the 174 numerator. Keep the comparison quota for insured absence."
     },
     {
       "id": "annual_leave_impiegati_cashout",

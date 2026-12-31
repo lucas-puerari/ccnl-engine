@@ -98,6 +98,7 @@ class OvertimeBand(BaseModel):
     those of the ordinary hour; ``hour_base``: those of the hour itself (Cooperative
     agricole art. 48); ``base_excluded``: what the hour and its premium leave out, in
     place of ``hourly_base_excluded`` (Edilizia artigianato art. 97: the cash is in).
+    ``rateo_base_excluded`` leaves elements out only when accruing extra payments.
     ``shift_workers`` keeps an overtime band to the turnisti
     (``OvertimeEvent.in_periodic_shift``) if ``True``, to the others if ``False``, to
     all if ``None`` (Federmeccanica art. 7); ``after_night_shift`` to that after a night
@@ -131,6 +132,7 @@ class OvertimeBand(BaseModel):
     premium_base: HourlyBaseMethod | None = None
     hour_base: HourlyBaseMethod | None = None
     base_excluded: tuple[str, ...] | None = None
+    rateo_base_excluded: tuple[str, ...] = ()
     shift_workers: bool | None = None
     after_night_shift: Decimal | None = Field(default=None, gt=Decimal(0))
     occasional: bool | None = None

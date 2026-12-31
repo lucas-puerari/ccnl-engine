@@ -42,6 +42,10 @@ def _allowance(event: TravelAllowanceEvent) -> Decimal:
         (24, True, False, "6.31"),
         (7, True, False, "6.31"),
         (24, False, True, "12.62"),
+        (7, False, True, "12.62"),
+        (24, True, True, "12.62"),
+        (7, True, True, "12.62"),
+        (6, True, True, "0"),
     ],
     ids=[
         "full",
@@ -50,6 +54,10 @@ def _allowance(event: TravelAllowanceEvent) -> Decimal:
         "habitual-full",
         "habitual-partial",
         "abroad-full",
+        "abroad-partial",
+        "abroad-habitual-full",
+        "abroad-habitual-partial",
+        "abroad-six-hours",
     ],
 )
 def test_mission_allowance(

@@ -3,6 +3,26 @@
   "ccnl_id": "bcc-credito-cooperativo",
   "requirements": [
     {
+      "id": "absence_deduction_unpaid_day",
+      "institute": "absence_deduction",
+      "variant": "unpaid_day",
+      "source": {
+        "document_id": "bcc-testo-coordinato-2024-12-19-first-cisl",
+        "section": "Arts. 103 and 114"
+      },
+      "discriminant": "unpaid_day",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/bcc-credito-cooperativo.json#work_rules.absence_rules.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-bcc-credito-cooperativo-quadro]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-bcc-credito-cooperativo-impiegato]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-bcc-credito-cooperativo-quadro]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-bcc-credito-cooperativo-impiegato]"
+      ],
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. State the annual total of the earnings listed for the worker’s category in Art. 103 or 114. Apply 90.66% to a twelfth; divide by weekly workdays times 52 over 12 rounded down to a half, then multiply by absent workdays. These articles define daily pay, not an express deduction."
+    },
+    {
       "id": "annual_leave_area_one_reduced_hours",
       "institute": "annual_leave",
       "variant": "area_one_reduced_hours",

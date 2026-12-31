@@ -16,6 +16,7 @@ from italian_payroll_engine.working_time.travel.band.models import TravelAllowan
 from italian_payroll_engine.working_time.travel.hours.models import TravelHoursTiers
 from italian_payroll_engine.working_time.travel.mission.models import MissionDiaria
 from italian_payroll_engine.working_time.travel.quota.models import TravelQuotas
+from italian_payroll_engine.working_time.travel.receipts.models import MissionExpenses
 from italian_payroll_engine.working_time.travel.relocation.models import (
     RelocationDays,
     RelocationMonths,
@@ -174,6 +175,8 @@ class CcnlTravelAllowance(BaseModel):
         host_element: The hourly element of the provincial tables the pay of a
             trasferta is kept up to, less the diaria, in the province of the
             work (Edilizia ANCE art. 21 A: "indennità territoriale temporanea").
+        documented_refunds: Clauses that repay approved actual expenses,
+            by the caller's refund code, separately from any daily allowance.
         provenance: Source and status of the amounts.
     """
 
@@ -209,6 +212,7 @@ class CcnlTravelAllowance(BaseModel):
     meal_day: TravelMealDay | None = None
     quotas: TravelQuotas | None = None
     mission_diaria: MissionDiaria | None = None
+    mission_expenses: MissionExpenses | None = None
     daily_share: TravelDailyShare | None = None
     categories: tuple[WorkerCategory, ...] = ()
     roles: tuple[str, ...] = ()
@@ -230,6 +234,7 @@ class CcnlTravelAllowance(BaseModel):
     relocation_share: RelocationShare | None = None
     relocation_months: RelocationMonths | None = None
     host_element: str | None = None
+    documented_refunds: dict[str, RuleProvenance] = Field(default_factory=dict)
     provenance: RuleProvenance | None = None
 
     @property
@@ -241,6 +246,7 @@ class CcnlTravelAllowance(BaseModel):
             self.daily_share is not None,
             self.expense_share is not None,
             self.meal_day is not None,
+            self.mission_expenses is not None,
         ))
 
     @property

@@ -75,6 +75,7 @@ from italian_payroll_engine.sickness.base.inputs import (
     SpettacoloSicknessBase,
 )
 from italian_payroll_engine.sickness.diagnosis.types import SeriousIllnessKind
+from italian_payroll_engine.variable_pay.travel.inputs import DocumentedRefund
 
 __all__ = [
     "AbsenceEvent",
@@ -88,6 +89,7 @@ __all__ = [
     "CallBackEvent",
     "DisabilityPermitEvent",
     "DisciplinaryFineEvent",
+    "DocumentedRefund",
     "ExtraordinaryLeaveEvent",
     "FlexibilityWeekEvent",
     "FringeEvent",

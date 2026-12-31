@@ -198,8 +198,12 @@ def _span(episode: SicknessEpisode, terms: SicknessTerms) -> tuple[date, date]:
 
     Raises:
         InvalidInputError: When the run posts no monthly pay, or the
-            episode does not touch the employed days of its month.
+            episode does not touch the employed days of its month, or when
+            the episode is an imported hourly appointment.
     """
+    if episode.medical_visit_hours is not None:
+        msg = "Use MedicalVisitEvent for an hourly appointment in the current run"
+        raise InvalidInputError(msg, field="SicknessEpisode.medical_visit_hours")
     employed = terms.employed
     span = None if employed is None else episode.within(*employed)
     if span is None:

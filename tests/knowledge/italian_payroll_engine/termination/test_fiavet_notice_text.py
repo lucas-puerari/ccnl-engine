@@ -16,8 +16,9 @@ import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.employment.period.causes.types import NaspiCase
-from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.events import NoticeIndemnityEvent, TerminationTFREvent
 from italian_payroll_engine.inputs import Apprentice, EmploymentPeriod, TerminationCause
+from tests.knowledge.italian_payroll_engine.termination.builders import decision
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
 if TYPE_CHECKING:
@@ -120,3 +121,52 @@ def test_apprenticeship_notice_runs_for_thirty_days_from_the_training_end() -> N
     )
     assert decision.inputs["notice_first_day"] == "2026-04-01"
     assert decision.inputs["notice_last_day"] == "2026-04-30"
+
+
+def test_just_cause_resignation_pays_notice_to_the_worker() -> None:
+    """Art. 192 p. 74: level 4, EUR 1640.69 x 14/12 x 20/30 = EUR 1276.09."""
+    hired = date(2025, 1, 1)
+    result = run(
+        "regular",
+        3,
+        ccnl=_AGREEMENT,
+        hired=hired,
+        period=EmploymentPeriod(hired, _ACT, TerminationCause.RESIGNATION, True),
+        events=(NoticeIndemnityEvent(_ACT),),
+    )
+    assert decision(result, "notice_indemnity_due").amount == Decimal("1276.09")
+    assert not any(
+        i.item_id.startswith("notice_worker_debt_") for i in result.pay_items
+    )
+
+
+def test_after_certified_comporto_expiry_no_notice_is_due() -> None:
+    """Art. 169(4) p. 66: pay no substitute, rather than ordinary EUR 1276.09."""
+    result = run(
+        "regular",
+        3,
+        ccnl=_AGREEMENT,
+        ended=_ACT,
+        employment={"roles": frozenset({"certified_comporto_expiry"})},
+        events=(NoticeIndemnityEvent(_ACT),),
+    )
+    assert decision(result, "notice_excluded_on_dismissal").amount == 0
+    assert not any(i.item_id.endswith("_evt0") for i in result.pay_items)
+
+
+def test_marriage_resignation_settles_tfr_after_worked_notice() -> None:
+    """Art. 194 pp. 74: certified marriage after probation, notice worked, TFR due."""
+    hired, last = date(2025, 1, 1), date(2026, 3, 31)
+    result = run(
+        "regular",
+        3,
+        ccnl=_AGREEMENT,
+        hired=hired,
+        period=EmploymentPeriod(hired, last, TerminationCause.RESIGNATION, False),
+        events=(
+            NoticeIndemnityEvent(date(2026, 2, 28)),
+            TerminationTFREvent(last, Decimal(500), separate_tax_rate=Decimal("0.23")),
+        ),
+    )
+    assert decision(result, "notice_worked").amount == 0
+    assert amount(result, "_evt1") == Decimal(500)

@@ -98,3 +98,44 @@ def test_exactly_two_months_retains_reduced_tiers() -> None:
     result = _rule().band(_band(), 90, date(2026, 2, 1), date(2026, 4, 1))
     assert result.full_pay_days == 45
     assert result.steps[0].integration_rate == Decimal(".9")
+
+
+@pytest.mark.parametrize(
+    ("contract", "payable", "full", "steps"),
+    [
+        (90, 90, 45, ((46, 61), (61, 91))),
+        (90, 70, 45, ((46, 61), (61, 71))),
+        (180, 90, 90, ()),
+        (90, 59, 59, ()),
+        (45, 90, 45, ()),
+        (600, 180, 180, ()),
+        (None, 90, 90, ()),
+    ],
+)
+def test_contract_length_scales_tiers_not_job_protection(
+    contract: int | None, payable: int, full: int, steps: tuple[tuple[int, int], ...]
+) -> None:
+    """Use the agreed length for shares and paid days only for the ceiling."""
+    rule = _rule().model_copy(update={"scale_by_contract": True})
+    result = rule.band(
+        _band(), payable, date(2026, 2, 1), date(2026, 5, 1), contract_days=contract
+    )
+    assert result.full_pay_days == full
+    assert tuple((step.day_from, step.day_until) for step in result.steps) == steps
+    assert result.comporto_days == 540
+
+
+def test_contract_length_caps_an_open_reduced_tier() -> None:
+    """An open tier must stop when the payable days end."""
+    rule = _rule().model_copy(update={"scale_by_contract": True})
+    ordinary = _band()
+    open_step = ordinary.steps[0].model_copy(update={"day_until": None})
+    result = rule.band(
+        ordinary.model_copy(update={"steps": (open_step,)}),
+        70,
+        date(2026, 2, 1),
+        date(2026, 5, 1),
+        contract_days=90,
+    )
+    assert result.steps[0].day_from == 46
+    assert result.steps[0].day_until == 71

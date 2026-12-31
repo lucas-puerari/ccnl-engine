@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from decimal import Decimal
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.validity.rules import rule_scope
 from italian_payroll_engine.decision.models import (
@@ -17,6 +17,7 @@ from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
 from italian_payroll_engine.pay_item.facade import TravelAllowanceItem
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _ZERO, _require_resolution
+from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.travel.agreed.rules import paid_share
 from italian_payroll_engine.variable_pay.travel.host.rules import host_supplement
 from italian_payroll_engine.variable_pay.travel.hours.rules import (
@@ -38,6 +39,7 @@ from italian_payroll_engine.variable_pay.travel.rules import (
 )
 from italian_payroll_engine.variable_pay.travel.trip.rules import trip_overtime
 from italian_payroll_engine.working_time.travel.mission.rules import mission_daily
+from italian_payroll_engine.working_time.travel.receipts.rules import meal_daily
 from italian_payroll_engine.working_time.travel.rules import (
     band_hours,
     band_series,
@@ -48,8 +50,12 @@ from italian_payroll_engine.working_time.travel.rules import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.models import TravelAllowanceRules
-    from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
+    from italian_payroll_engine.variable_pay.travel.inputs import (
+        DocumentedRefund,
+        TravelAllowanceEvent,
+    )
     from italian_payroll_engine.variable_pay.travel.models import TravelTerms
+    from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 
 __all__ = ["TravelAllowanceAssessment", "_handle_travel_allowance"]
 
@@ -176,6 +182,16 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
     if terms is None or rules is None:
         msg = "the CCNL of the run has no travel allowance amounts: state daily_amount"
         raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    mission = rules.mission_expenses
+    if mission is not None:
+        return (
+            mission.special_daily.value_at(event.event_date)
+            if event.special_mission
+            else _ZERO
+        )
+    if event.special_mission:
+        msg = "the CCNL has no special mission allowance"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
     if (
         not terms.entitled(rules, event.event_date)
         or short_mission(event, rules)
@@ -190,6 +206,20 @@ def _daily_amount(event: TravelAllowanceEvent, terms: TravelTerms | None) -> Dec
         share = rules.daily_share
         monthly = terms.share_base(share, event.event_date)
         return discounted_daily(event, rules, share_amount(event, share, monthly))
+    return _band_daily_amount(event, rules, terms)
+
+
+def _band_daily_amount(
+    event: TravelAllowanceEvent, rules: CcnlTravelAllowance, terms: TravelTerms
+) -> Decimal:
+    """Resolve the duration band and the applicable mission discount.
+
+    Returns:
+        The discounted daily amount, or zero below the first band.
+
+    Raises:
+        MissingRuleError: When the exact mission duration is unpriced.
+    """
     hours = band_hours(event, rules)
     band = rules.band_of(hours)
     if (
@@ -229,13 +259,19 @@ def _tax(ctx: _EventHandlerCtx) -> tuple[TravelAllowanceRules, int]:
     return ctx.travel_allowance, ctx.tax_year
 
 
-def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> EventEffect:
-    """Post the employer-stated vehicle refund, without inventing a km rate.
+def _refund(
+    event: TravelAllowanceEvent,
+    ctx: _EventHandlerCtx,
+    refund: Decimal,
+    exempt: Decimal,
+    decision: CalculationDecision,
+) -> EventEffect:
+    """Post an actual expense repayment without applying the diaria caps.
 
     Returns:
-        The exempt refund, cash posting and decision.
+        The item, cash posting, tax deltas and decision, without TFR accrual.
     """
-    refund = cast("Decimal", event.mileage_reimbursement)
+    taxable = refund - exempt
     resolution = _require_resolution(ctx.resolver, _KIND, ctx.context)
     item = TravelAllowanceItem(
         item_id=ctx.evt_id,
@@ -243,18 +279,8 @@ def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> Event
         payment_date=ctx.payment_date,
         quantity=Decimal(event.days),
         amount=refund,
-        exempt_amount=refund,
-        taxable_amount=_ZERO,
-    )
-    rules, year = _tax(ctx)
-    decision = replace(
-        TravelAllowanceAssessment(event, rules, year, _ZERO).decision(),
-        reason_code="documented_vehicle_refund",
-        inputs={
-            "mileage_reimbursement": refund,
-            "outside_municipality": str(event.outside_municipality).lower(),
-        },
-        amount=_ZERO,
+        exempt_amount=exempt,
+        taxable_amount=taxable,
     )
     return EventEffect(
         items=[item],
@@ -268,8 +294,106 @@ def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> Event
                 policy_decision_id=resolution.policy_id,
             )
         ],
+        inps_delta=taxable,
+        irpef_delta=taxable,
         decisions=[decision],
     )
+
+
+def _meal_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> EventEffect:
+    """Calculate an approved meal refund with the contract's duration cap.
+
+    Returns:
+        The refund as cash, taxable only inside the municipality.
+
+    Raises:
+        MissingRuleError: When the agreement has no documented meal clause.
+    """
+    terms = ctx.ccnl_travel
+    rules = None if terms is None else terms.resolved(event.event_date)
+    mission = None if rules is None else rules.mission_expenses
+    if mission is None:
+        msg = "the CCNL has no documented meal cap"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    gross = money(meal_daily(event, mission) * event.days)
+    taxable = _ZERO if event.outside_municipality else gross
+    decision = _expense_decision(
+        event, ctx, ("meal_reimbursement", gross), taxable, "documented_meal_refund"
+    )
+    return _refund(event, ctx, gross, gross - taxable, decision)
+
+
+def _expense_decision(
+    event: TravelAllowanceEvent,
+    ctx: _EventHandlerCtx,
+    expense: tuple[str, Decimal],
+    taxable: Decimal,
+    reason: str,
+) -> CalculationDecision:
+    """Explain an expense repaid under the tax rules of the travel allowance.
+
+    Returns:
+        The decision with the name and the amount of the expense.
+    """
+    name, refund = expense
+    rules, year = _tax(ctx)
+    return replace(
+        TravelAllowanceAssessment(event, rules, year, _ZERO).decision(),
+        reason_code=reason,
+        inputs={
+            name: refund,
+            "outside_municipality": str(event.outside_municipality).lower(),
+        },
+        amount=taxable,
+    )
+
+
+def _mileage_refund(event: TravelAllowanceEvent, ctx: _EventHandlerCtx) -> EventEffect:
+    """Post the approved exempt vehicle expense.
+
+    Returns:
+        The cash payment and its exemption decision.
+    """
+    refund = present(event.mileage_reimbursement)
+    decision = _expense_decision(
+        event,
+        ctx,
+        ("mileage_reimbursement", refund),
+        _ZERO,
+        "documented_vehicle_refund",
+    )
+    return _refund(event, ctx, refund, refund, decision)
+
+
+def _documented_refund(
+    event: TravelAllowanceEvent, ctx: _EventHandlerCtx, refund: DocumentedRefund
+) -> EventEffect:
+    """Post the approved contractual expense with the caller's tax split.
+
+    Returns:
+        The cash payment, tax deltas and contractual decision.
+
+    Raises:
+        MissingRuleError: When the caller's code is not a documented clause.
+    """
+    terms = ctx.ccnl_travel
+    rules = None if terms is None else terms.resolved(event.event_date)
+    clause = None if rules is None else rules.documented_refunds.get(refund.code)
+    if clause is None:
+        msg = f"the CCNL has no documented refund clause {refund.code!r}"
+        raise MissingRuleError(msg, as_of=event.event_date, feature=_FEATURE)
+    gross, exempt = money(refund.amount), money(refund.exempt_amount)
+    decision = CalculationDecision(
+        capability=_FEATURE,
+        status=CalculationStatus.FINAL,
+        reason_code="documented_expense_refund",
+        rule=f"work_rules.travel_allowance.documented_refunds.{refund.code}",
+        rule_version=ctx.hourly.version,
+        source=clause.location,
+        inputs={"refund_code": refund.code, "expense": gross, "exempt": exempt},
+        amount=gross - exempt,
+    )
+    return _refund(event, ctx, gross, exempt, decision)
 
 
 def _handle_travel_allowance(
@@ -285,8 +409,12 @@ def _handle_travel_allowance(
         Handler result with the travel allowance item, its ledger entry, the
         base deltas and the ``travel_allowance`` decision.
     """
+    if event.documented_refund is not None:
+        return _documented_refund(event, ctx, event.documented_refund)
     if event.mileage_reimbursement is not None:
         return _mileage_refund(event, ctx)
+    if event.eligible_meal_expenses is not None:
+        return _meal_refund(event, ctx)
     event = relocated(event, ctx.ccnl_travel)
     paid, daily = capped(event, ctx.ccnl_travel, _daily_amount(event, ctx.ccnl_travel))
     hours_pay = travel_hours_pay(event, ctx.ccnl_travel, daily)

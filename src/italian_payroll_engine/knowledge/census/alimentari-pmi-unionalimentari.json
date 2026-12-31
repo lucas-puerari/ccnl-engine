@@ -11,13 +11,15 @@
         "section": "art. 45 b"
       },
       "discriminant": "unworked_hours",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.absence_rules",
-      "calculation": "absence_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-pmi-unionalimentari.json#work_rules.absence_rules.unpaid_day",
+      "calculation": "src/italian_payroll_engine/absence/day/rules.py",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_pmi_text.py::test_unworked_hours"
+        "tests/knowledge/italian_payroll_engine/absence/test_alimentari_pmi_text.py::test_unworked_hours",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[day-alimentari-pmi-unionalimentari]",
+        "tests/knowledge/italian_payroll_engine/absence/test_unpaid_day_text.py::test_day_and_week[week-alimentari-pmi-unionalimentari]"
       ],
-      "remediation": "Verify the derived scheduled-hour deduction and accessory-pay perimeter before enabling the whole-day posting. Do not infer the hours of an unpaid shift."
+      "remediation": "Independently verify and sign the unpaid-day clause before whole-day posting. Withhold each scheduled missed hour at monthly pay over 173, retaining the existing exclusions."
     },
     {
       "id": "annual_leave_apprentice_proration",

@@ -3688,7 +3688,7 @@
     "effective_from": "2023-05-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
-    "source_hash": "e6831ec48a7188b577447ffddb3fc634933f8a7763e0a0320906479b56cdb1eb",
+    "source_hash": "4f21180306f86f2b31986f5c0fcf3ee2c7ff29442419ee278aa7cd93234b72db",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5132,7 +5132,36 @@
             "effective_from": "2023-12-04",
             "verification_status": "unverified"
           }
-        }
+        },
+        "unpaid_day": [
+          {
+            "method": "month_hours",
+            "provenance": {
+              "status": "derived",
+              "location": {
+                "source_document": {
+                  "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+                  "title": "Occhiali signed coordinated CCNL 4 December 2023 (CNEL 176781)",
+                  "kind": "associazione",
+                  "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/176781",
+                  "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1",
+                  "published_on": "2023-12-04"
+                },
+                "page": "91",
+                "section": "Art. 75 b), operai",
+                "quote": "proporzionale alle ore non lavorate."
+              },
+              "transformation": "Withhold actual monthly pay times missed hours over the worker’s working hours in the month before all absences, including holiday hours.",
+              "extraction": {
+                "effective_from": "2023-12-04",
+                "method": "ai",
+                "model": "gpt-6.2-sol",
+                "extraction_timestamp": "2026-12-31T03:56:57+00:00",
+                "verification_status": "unverified"
+              }
+            }
+          }
+        ]
       }
     },
     "sickness_rules_by_role": {

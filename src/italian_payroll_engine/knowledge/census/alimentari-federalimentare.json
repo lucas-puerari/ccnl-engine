@@ -296,11 +296,13 @@
         "section": "Art. 21"
       },
       "discriminant": "first_level_internal_training",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#dual_apprenticeship",
       "calculation": "apprentice_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_salary/first_level_internal_training, including the eligibility and applicable rates in Art. 21; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_training_includes_all_of_tem_and_iar"
+      ],
+      "remediation": "Include level 3A contingenza and E.D.R. in the 20% employer-training rate; exclude school hours."
     },
     {
       "id": "apprentice_salary_first_level_work_years",
@@ -311,11 +313,22 @@
         "section": "Art. 21"
       },
       "discriminant": "first_level_work_years",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#dual_apprenticeship",
       "calculation": "apprentice_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_salary/first_level_work_years, including the eligibility and applicable rates in Art. 21; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[qualifica-2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[qualifica-3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[diploma-2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[diploma-3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[diploma-4]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[diploma-5]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[post-qualification]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[integrative-1]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[integrative-2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_first_level_work_uses_the_school_year_table[ifts]"
+      ],
+      "remediation": "Apply the school-year work rate to all level 3A T.E.M. components plus I.A.R. for each listed course."
     },
     {
       "id": "apprentice_salary_higher_training_and_levels",
@@ -326,11 +339,15 @@
         "section": "Art. 21"
       },
       "discriminant": "higher_training_and_levels",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#dual_apprenticeship",
       "calculation": "apprentice_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_salary/higher_training_and_levels, including the eligibility and applicable rates in Art. 21; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_higher_training_uses_the_underclassified_tem[short]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_higher_training_uses_the_underclassified_tem[long-first-half]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_higher_training_uses_the_underclassified_tem[long-second-half]"
+      ],
+      "remediation": "Use the under-classified grade for the 20% training base, including contingenza and E.D.R., in both long-programme halves and the short track."
     },
     {
       "id": "apprentice_salary_professionalizing_periods",
@@ -341,11 +358,18 @@
         "section": "Art. 21"
       },
       "discriminant": "professionalizing_periods",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#apprenticeship",
       "calculation": "apprentice_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement apprentice_salary/professionalizing_periods, including the eligibility and applicable rates in Art. 21; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-5]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-4]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-3]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-3a]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-2]",
+        "tests/knowledge/italian_payroll_engine/apprenticeship/test_alimentari_apprentice_pay_text.py::test_professionalising_pay_at_transitions[level-1]"
+      ],
+      "remediation": "Check each level transition against the Art. 21 duration table, including grade 5 moving directly to destination after six months."
     },
     {
       "id": "base_salary_absent_hours_divisor_173",
@@ -576,11 +600,13 @@
         "section": "Art. 74 quinquies"
       },
       "discriminant": "employer_2_50",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full bilateral_funds/employer_2_50 coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_employer_funds_post_their_monthly_shares"
+      ],
+      "remediation": "Check the permanent worker contribution rises from €2 to €2.50 in January 2025."
     },
     {
       "id": "bilateral_funds_nonadherent_edr_20",
@@ -591,11 +617,13 @@
         "section": "Art. 74 bis"
       },
       "discriminant": "nonadherent_edr_20",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full bilateral_funds/nonadherent_edr_20 coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_nonadherent_employer_pays_one_edr_outside_tfr"
+      ],
+      "remediation": "Pay one €20 gross E.D.R. per ordinary month without adding it to contractual TFR pay."
     },
     {
       "id": "bilateral_funds_nonadherent_part_time_apprentice",
@@ -606,11 +634,14 @@
         "section": "Art. 74 bis"
       },
       "discriminant": "nonadherent_part_time_apprentice",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
       "calculation": "bilateral_funds",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full bilateral_funds/nonadherent_part_time_apprentice coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_edr_follows_the_hours_and_apprentice_rate[half-time]",
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_edr_follows_the_hours_and_apprentice_rate[half-time-apprentice]"
+      ],
+      "remediation": "Scale the E.D.R. by contracted hours and by the paid apprentice percentage when both conditions apply."
     },
     {
       "id": "board_lodging_sugar_in_kind_monetisation",
@@ -805,11 +836,11 @@
         "section": "Art. 6"
       },
       "discriminant": "negotiated",
-      "rule": "No confirmed rule in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 6 p. 29: «potranno essere presentate ulteriori richieste»; bargaining permission creates no national pay entitlement.",
       "calculation": "company_supplement",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Model company-negotiated economic clauses as external inputs where applicable; add a scenario."
+      "remediation": "Treat improvements under Art. 6 as separately negotiated additions, not as a second national supplement."
     },
     {
       "id": "damage_deduction_oil_max_10pct",
@@ -855,21 +886,6 @@
       "state": "absent",
       "scenarios": [],
       "remediation": "Implement damage_deduction/sugar_max_10pct per Sugar Art. 50, reconcile existing bundle and collect variant-specific test."
-    },
-    {
-      "id": "death_indemnity_heirs",
-      "institute": "death_indemnity",
-      "variant": "heirs",
-      "source": {
-        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Art. 77-78"
-      },
-      "discriminant": "heirs",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
-      "calculation": "death_indemnity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full death_indemnity/heirs coverage against the article, implement missing conditions and collect a variant-specific test."
     },
     {
       "id": "delayed_wages_oil_5_points",
@@ -1115,11 +1131,13 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term_365ths",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.accrual_rule_fixed_term",
       "calculation": "fourteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement fourteenth_month/fixed_term_365ths per Art. 18 and collect a variant-specific test; cross-check with any existing bundle rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_alimentari_fixed_term_ratei_text.py::test_settlement_of_ten_service_days[fixed-term]"
+      ],
+      "remediation": "Value an otherwise nonqualifying short fixed-term spell in calendar 365ths of the fourteenth, excluding its E.D.R."
     },
     {
       "id": "fourteenth_month_oil_firm_size_35_50_100",
@@ -1362,11 +1380,11 @@
         "section": "Art. 74 quater"
       },
       "discriminant": "fasa_family_2",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
+      "rule": "Art. 74 quater p. 157 and FASA notice 2026 p. 2: «Il versamento della quota contributiva deve essere effettuato con bollettino MAV»; direct worker payment.",
       "calculation": "health_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Art. 74 quater: from 1 January 2022 each dependent family member may join FASA for 2 EUR a month over 12 months; the engine has no input for enrolled family members nor the payer of the 2 EUR (left to the FASA board)"
+      "remediation": "Exclude family enrolment fees from payroll because the member pays FASA directly by MAV."
     },
     {
       "id": "higher_duties_oil_20_days_substitute",
@@ -2571,11 +2589,13 @@
         "section": "Art. 74 quater"
       },
       "discriminant": "employer_4_50",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.health_funds",
       "calculation": "parental_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full parental_fund/employer_4_50 coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_the_employer_funds_post_their_monthly_shares"
+      ],
+      "remediation": "Post €3.50 plus the January 2025 increase of €1 as the employer monthly parental fund share."
     },
     {
       "id": "parental_fund_historic_postpartum_fasa_income_net_inps",
@@ -2586,11 +2606,11 @@
         "section": "Annex 38"
       },
       "discriminant": "historic_postpartum_fasa_income_net_inps",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Annex 38 p. 425: «il Fondo FASA provvederà a liquidare»; the benefit is paid by the fund, not the employer.",
       "calculation": "parental_fund",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement parental_fund/historic_postpartum_fasa_income_net_inps per Annex 38, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Exclude the historical postpartum benefit from employer payroll because Annex 38 makes FASA the payer."
     },
     {
       "id": "parental_leave_birth_two_days",
@@ -2708,11 +2728,13 @@
         "section": "Art. 74"
       },
       "discriminant": "alifond_tfr_quota_2_percent",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds; PensionFundEnrolment.tfr_share",
       "calculation": "pension_fund",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Art. 74: workers first employed before 29 April 1993 pay to Alifond a TFR quota of 2% of the TFR base, tfr_share 0.27 (2 x 13.5 / 100). The engine splits the 0.50% IVS reduction pro rata (40.73 to the fund on 2184.22, not 43.68): confirm on a primary source whether the reduction falls first on the TFR kept in the company"
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_pre_1993_member_can_transfer_part_or_all_tfr[ordinary-share]"
+      ],
+      "remediation": "Supply Alifond’s published 28.94% of net TFR for pre-1993 members who retain the standard quota."
     },
     {
       "id": "pension_fund_pre_1993_optional_full_tfr",
@@ -2723,11 +2745,13 @@
         "section": "Annex 34"
       },
       "discriminant": "pre_1993_optional_full_tfr",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.employer_funds; PensionFundEnrolment.tfr_share",
       "calculation": "pension_fund",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement pension_fund/pre_1993_optional_full_tfr per Annex 34, reconcile existing bundle and collect variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/fund/test_alimentari_funds_text.py::test_pre_1993_member_can_transfer_part_or_all_tfr[elects-whole-tfr]"
+      ],
+      "remediation": "Set the pre-1993 member’s TFR share to 100% only when the member has elected the full transfer."
     },
     {
       "id": "production_bonus_sugar_distillery_yeast",
@@ -2813,11 +2837,11 @@
         "section": "Art. 21 ter"
       },
       "discriminant": "negotiated_indemnity",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 21 ter p. 61: «Gli accordi di secondo livello, o in loro assenza i contratti individuali, stabiliscono» the optional indemnity; there is no national entitlement.",
       "calculation": "remote_work",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement remote_work/negotiated_indemnity, accounting for applicable employee and company-level conditions; collect a variant-specific test."
+      "remediation": "Keep any smart-working allowance in the applicable local or individual agreement because Art. 21 ter sets no national rate."
     },
     {
       "id": "salary_increment_iar_levels_2027",
@@ -3414,11 +3438,13 @@
         "section": "Art. 31"
       },
       "discriminant": "compensated_sunday",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.time_supplements",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/compensated_sunday with article-specific conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sunday_holiday_text.py::test_ordinary_sunday_with_compensatory_rest_pays_the_table_premium"
+      ],
+      "remediation": "Select the sector’s ordinary Sunday premium when weekly rest moves to another day; do not pay it as festive work."
     },
     {
       "id": "sunday_holiday_november_fourth",
@@ -3429,11 +3455,13 @@
         "section": "Art. 30"
       },
       "discriminant": "november_fourth",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.sunday_holidays",
       "calculation": "sunday_holiday",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement sunday_holiday/november_fourth per Art. 30 including date and eligibility; collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_alimentari_sunday_holiday_text.py::test_a_holiday_on_sunday_pays_a_26th[all-saints-and-fourth-november]"
+      ],
+      "remediation": "Pay one daily quota for the November observance even when All Saints falls on the same Sunday."
     },
     {
       "id": "sunday_holiday_oil_compensatory_50",
@@ -3629,11 +3657,15 @@
         "section": "Art. 21"
       },
       "discriminant": "apprentice_end",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/apprentice_end per Art. 21 and collect a variant-specific test; cross-check with any existing bundle rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship[carni]",
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship[birra_malto]",
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship[avicoli]"
+      ],
+      "remediation": "Value the 15 days of notice from the end of training at apprentice pay, including in the beer and poultry branches."
     },
     {
       "id": "termination_notice_bankruptcy",
@@ -3641,14 +3673,14 @@
       "variant": "bankruptcy",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Art. 77-78"
+        "section": "Art. 78"
       },
       "discriminant": "bankruptcy",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 78 p. 159: «nei confronti della gestione liquidatrice il diritto al preavviso»; liquidation claim, no new payroll formula.",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm full termination_notice/bankruptcy coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Record the notice entitlement as a claim against the liquidation estate, not a second payment by the employer."
     },
     {
       "id": "termination_notice_beer_malt_impiegati",
@@ -3694,11 +3726,13 @@
         "section": "Art. 70"
       },
       "discriminant": "dismissal_for_cause_zero",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/dismissal_for_cause_zero coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_disciplinary_dismissal_has_no_notice_indemnity"
+      ],
+      "remediation": "Pay no notice indemnity when dismissal for serious misconduct has immediate effect."
     },
     {
       "id": "termination_notice_illness_expiry",
@@ -3804,11 +3838,13 @@
         "section": "Art. 72"
       },
       "discriminant": "payment_in_lieu",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/payment_in_lieu coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_cash_in_lieu_of_twelve_unworked_days"
+      ],
+      "remediation": "Price the unworked calendar notice days using ordinary monthly remuneration and the applicable extra-month shares."
     },
     {
       "id": "termination_notice_poultry_level_service",
@@ -3836,11 +3872,11 @@
         "section": "Art. 17"
       },
       "discriminant": "probation",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 17 p. 41: «senza obbligo di preavviso né di indennità».",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_notice/probation per Art. 17 and collect a variant-specific test; cross-check with any existing bundle rule."
+      "remediation": "Exclude notice pay during general probation; only the days actually worked are paid."
     },
     {
       "id": "termination_notice_rejected_transfer",
@@ -3971,11 +4007,11 @@
         "section": "Sugar special Art. 17"
       },
       "discriminant": "sugar_probation_zero",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar special Art. 17 p. 185: «aver luogo in qualsiasi momento senza preavviso».",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_notice/sugar_probation_zero per Sugar special Art. 17, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Exclude sugar-sector notice when either party ends a written probation; the shifts worked remain payable."
     },
     {
       "id": "termination_tfr_advance_housing_health_parental",
@@ -4256,11 +4292,13 @@
         "section": "Art. 18"
       },
       "discriminant": "fixed_term_365ths",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#parameters.accrual_rule_fixed_term",
       "calculation": "thirteenth_month",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement thirteenth_month/fixed_term_365ths per Art. 18 and collect a variant-specific test; cross-check with any existing bundle rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_alimentari_fixed_term_ratei_text.py::test_settlement_of_ten_service_days[fixed-term]"
+      ],
+      "remediation": "Accrue the thirteenth from the first fixed-term service day at one 365th of its annual payment per day."
     },
     {
       "id": "thirteenth_month_oil_global_actual_month",

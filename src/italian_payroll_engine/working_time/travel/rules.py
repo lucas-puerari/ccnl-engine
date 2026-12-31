@@ -184,12 +184,16 @@ def _rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal:
         (:func:`share_rules.day_rate`) or ``rate``; for a day of fewer than 24
         hours away, ``partial_rate`` (``habitual_rate`` for habitual
         travel) past ``partial_from_hours`` or a long mission's last fraction.
+        An overriding foreign rate replaces both the habitual and partial
+        rates without waiving the hours threshold.
     """
-    habitual = share.habitual_rate if event.habitual_travel else None
+    preferred = share.habitual_rate if event.habitual_travel else None
     rate = share_rules.day_rate(event, share) or share.rate
     if event.abroad and share.abroad_rate is not None:
         rate = share.abroad_rate
-    rate = habitual or rate
+        if share.abroad_rate_overrides:
+            preferred = rate
+    rate = preferred or rate
     if share.partial_from_hours is None or share.partial_rate is None:
         return rate
     _require(event, "hours_away", "the hours away of each day")
@@ -200,7 +204,7 @@ def _rate(event: TravelAllowanceEvent, share: TravelDailyShare) -> Decimal:
         event, share
     ):
         return _ZERO
-    return habitual or share.partial_rate
+    return preferred or share.partial_rate
 
 
 def _require(event: TravelAllowanceEvent, field: str, what: str) -> None:
