@@ -49,6 +49,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.calendar.holiday.models import NationalHolidays
     from italian_payroll_engine.employment.category.models import WorkerCategory
+    from italian_payroll_engine.employment.fact.inputs import WorkPattern
     from italian_payroll_engine.employment.period.inputs import DismissalGround
     from italian_payroll_engine.period.context.services import RunContext
     from italian_payroll_engine.provenance.source.models import SourceLocation
@@ -87,6 +88,7 @@ class NoticeTerms:
         training_hours: Hours of the training a longer resignation notice
             follows (:mod:`.training`), ``None`` when not stated.
         weekly_hours: Contractual weekly hours of the worker, if stated.
+        work_pattern: How the worker's scheduled hours fall in the week and year.
         protected_parent: Whether a resignation falls in the protected period
             of a parent (``EmploymentPeriod.naspi_case`` protected
             maternity): D.Lgs. 151/2001 art. 55 cc. 1 and 5 give the
@@ -137,6 +139,7 @@ class NoticeTerms:
     roles: frozenset[str] | None = None
     training_hours: Decimal | None = None
     weekly_hours: Decimal | None = None
+    work_pattern: WorkPattern | None = None
     regime_unknown: bool = False
     extra_unpaid: Decimal = Decimal(0)
     outside_tfr: Decimal = Decimal(0)
@@ -353,5 +356,6 @@ def notice_terms(ctx: RunContext) -> NoticeTerms:
             seasonal=seasonal_business(ccnl, request.employer.options),
         ),
         weekly_hours=None if hours is None else hours.value,
+        work_pattern=request.work_pattern,
         regime_unknown=regime_unknown(ccnl, request),
     )

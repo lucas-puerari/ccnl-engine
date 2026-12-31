@@ -640,8 +640,8 @@
       },
       {
         "kind": "missing",
-        "text": "TERMINATION NOTICE NOT MODELLED: the notice of this CCNL is not encoded, and a termination reports notice_rule_missing. Reason: discipline of dismissal with/without notice and legislative references, but no verified term table for SECONDA_FASCIA.",
-        "capability": "termination_notice"
+        "capability": "termination_notice",
+        "text": "Regular notice is encoded only for stated area_v or area_vii employers. The ASI clause was not found and remains unpriced."
       }
     ]
   },
@@ -651,7 +651,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://quifinanza.it/lavoro/ccnl-istruzione-ricerca-2022-2024-tabelle-retributive/1011686/",
-    "source_hash": "558bb6aeeb9b7011a09876f9a084f034e515206b09dfccefdeb6bd3bf07ff627",
+    "source_hash": "c0c886bf4874d61fb10e4f4abb8597a4678133dc98086b719feaa961e2a5db4a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -1192,6 +1192,119 @@
           }
         }
       ]
+    },
+    "subsector_rules": {
+      "area_v": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "SECONDA_FASCIA"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 8,
+              "annual_steps": {
+                "after_months": 24,
+                "days_per_year": 15,
+                "rounding_months": 6,
+                "cap_months": 4
+              }
+            },
+            {
+              "levels": [
+                "SECONDA_FASCIA"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 8,
+              "annual_steps": {
+                "after_months": 24,
+                "days_per_year": 15,
+                "rounding_months": 6,
+                "cap_months": 4
+              },
+              "notice_divisor": 4
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dirigenza-area-v",
+                "title": "Signed Area V agreement of 11 April 2006",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20060411/ccnl-area-v-11aprile-2006-1839225.pdf",
+                "sha256": "92f6a40c6ef0e7cc51eba6ecb6ea6cebee6db4bbf44a8fe3a9578d126b524686"
+              },
+              "page": "27",
+              "section": "Art. 32(1)-(4)",
+              "quote": "8 mesi per dirigenti con anzianità di servizio fino a 2 anni; […] ulteriori 15 giorni per ogni successivo anno di anzianità fino a un massimo di altri 4 mesi di preavviso. […] In caso di recesso del dirigente, i termini di cui al comma 1 sono ridotti ad un quarto. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
+            },
+            "transformation": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term. Read for the stated legacy area only under Art. 1(12) of the signed 2026 agreement, PDF p. 5."
+          }
+        }
+      },
+      "area_vii": {
+        "notice": {
+          "bands": [
+            {
+              "levels": [
+                "SECONDA_FASCIA",
+                "PRIMA_FASCIA"
+              ],
+              "causes": [
+                "dismissal"
+              ],
+              "months": 8,
+              "annual_steps": {
+                "after_months": 24,
+                "days_per_year": 15,
+                "rounding_months": 6,
+                "cap_months": 4
+              }
+            },
+            {
+              "levels": [
+                "SECONDA_FASCIA",
+                "PRIMA_FASCIA"
+              ],
+              "causes": [
+                "resignation"
+              ],
+              "months": 8,
+              "annual_steps": {
+                "after_months": 24,
+                "days_per_year": 15,
+                "rounding_months": 6,
+                "cap_months": 4
+              },
+              "notice_divisor": 4
+            }
+          ],
+          "starts": "first_or_sixteenth",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-dirigenza-area-vii",
+                "title": "Signed Area VII agreement of 5 March 2008",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20080305/ccnl-area-vii-dirigenza-universita-e-ricerca-2002-2005-e-biennio-economico-2002-2003-5-marzo-2008-3659601.pdf",
+                "sha256": "c6c33df581d6090f7c778169b3427b84ac26df4a61b02b767dd3d556d1ca88b8"
+              },
+              "page": "40",
+              "section": "Art. 29(1)-(4)",
+              "quote": "8 mesi per dirigenti con anzianità di servizio fino a 2 anni; […] ulteriori 15 giorni per ogni successivo anno di anzianità fino a un massimo di altri 4 mesi di preavviso. […] In caso di dimissioni del dirigente i termini di cui al comma 1 sono ridotti ad un quarto. I termini di preavviso decorrono dal primo o dal sedicesimo giorno di ciascun mese."
+            },
+            "transformation": "Eight calendar months plus 15 calendar days per additional year above two, rounded at the inclusive half year and capped at four additional months. One quarter on ordinary resignation, dropping fractional days. From the first 1st or 16th after receipt; pay only the missing term. Read for the stated legacy area only under Art. 1(12) of the signed 2026 agreement, PDF p. 5."
+          }
+        }
+      },
+      "asi": {}
     }
   },
   "verification": {

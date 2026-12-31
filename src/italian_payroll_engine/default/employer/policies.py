@@ -167,7 +167,8 @@ EMPLOYER_DEFAULTS: Mapping[str, FieldDefault] = {
         "unknown INAIL rate of the position: the rate the sector sets by law "
         "for the category applies; without one no premium is accrued and the "
         "run has a missing_fact inail_rate blocker on the employer cost only; "
-        "InailCoverage.NOT_APPLICABLE states that no premium is owed",
+        "InailCoverage.NOT_APPLICABLE states that no premium is owed; "
+        "InailCoverage.STATE_MANAGED also identifies the State injury payer",
     ),
     "EmployerProfile.options": requires_fact(
         "sunday_holiday",

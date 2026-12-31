@@ -25,6 +25,11 @@ from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.seniority.inputs import SeniorityFact
 from italian_payroll_engine.termination.notice.rules import add_months
+from italian_payroll_engine.termination.notice.service.qualification.rules import (
+    former_share,
+    weighted_service,
+)
+from italian_payroll_engine.termination.notice.service.steps.rules import stepped_notice
 from italian_payroll_engine.termination.notice.training.rules import extended, extension
 
 if TYPE_CHECKING:
@@ -155,7 +160,10 @@ def service_band(
     assert seniority is not None
     own = own_service(rules, seniority, terms.hired_on, day)
     months, part = counted_service(rules, own, day)
-    if (
+    share = former_share(rules, terms)
+    if share is not None and seniority.operaio_months is not None:
+        months, part = weighted_service(months, part, seniority.operaio_months, share)
+    elif (
         terms.category is WorkerCategory.IMPIEGATO
         and rules.prior_operaio_share is not None
         and seniority.operaio_months is not None
@@ -180,6 +188,9 @@ def service_band(
     if band is None:
         return None, months
     band = per_year(band, months, round_up=cause is TerminationCause.DISMISSAL)
+    band = stepped_notice(
+        band, months, round_up=cause is not TerminationCause.RESIGNATION
+    )
     hours = terms.training_hours
     if cause is TerminationCause.RESIGNATION and hours is not None:
         added = extension(rules.training_extensions, terms, hours, months, day)

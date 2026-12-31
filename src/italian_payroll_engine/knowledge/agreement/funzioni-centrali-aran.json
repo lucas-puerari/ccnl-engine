@@ -1834,7 +1834,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "d47d49a09be3585fdfa0768b6bdf86b025d4bfb014aab9a20bc1d206daa2028f",
+    "source_hash": "7430a9b9b620f79402df4002bad4b4d9af2dd521d0d0b20f94c8b83e4389af0d",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2721,6 +2721,28 @@
       }
     },
     "insured_absence": {
+      "injury": {
+        "inail_by_employer": true,
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2025-01-ccnl-definitivo-funzioni-centrali-trie",
+              "title": "CCNL 2016-2018",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL-definitivo-Funzioni-centrali-triennio-2016-2018_firmato_12-2-2018.pdf",
+              "sha256": "d374410b7e202197f2cfd5828994bb56572533daf3dc39c4e775e888c915762e",
+              "published_on": "2018-02-12"
+            },
+            "page": "45",
+            "section": "Art. 39 cc. 1-2, 5",
+            "quote": "al dipendente spetta l'intera retribuzione di cui all' art. 37, comma\n10 lettera a), comprensiva del trattamento accessorio ivi previsto."
+          },
+          "transformation": "Full fixed and eligible accessory pay until certified clinical recovery; injury does not consume ordinary sickness comporto. Specific accessory eligibility under Art. 37(10)(a) requires review. Waiting days are paid in full. An ordinary INAIL indemnity offsets the contractual pay; State management has no daily indemnity under DM 10 October 1985 Art. 2."
+        }
+      },
       "employer_paid": [
         {
           "leave": "maternity_leave",

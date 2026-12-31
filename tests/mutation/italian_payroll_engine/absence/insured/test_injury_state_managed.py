@@ -10,12 +10,18 @@ from __future__ import annotations
 from datetime import date
 from decimal import Decimal
 
+import pytest
+
+from italian_payroll_engine import EmployerProfile, Headcount
+from italian_payroll_engine.absence.insured.injury.payer.rules import injury_payer
 from italian_payroll_engine.absence.insured.injury_pay import injury_pay
 from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.models import InjuryRules
 from italian_payroll_engine.absence.insured.rules import MonthPay
 from italian_payroll_engine.absence.models import DailyDivisorMethod
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
+from italian_payroll_engine.contribution.inail.types import InailCoverage
+from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
@@ -70,3 +76,45 @@ def test_an_insured_worker_takes_the_inail_share() -> None:
     _, _, indemnity, integration = _paid(insured=True)
 
     assert (indemnity, integration) == (Decimal("2025.00"), Decimal("575.00"))
+
+
+def test_fixed_or_absent_injury_rules_are_unchanged() -> None:
+    """The employer's position cannot override clauses without an opt-in."""
+    employer = EmployerProfile(Headcount(20), inail_rate=InailCoverage.STATE_MANAGED)
+    fixed = _rules(insured=True)
+    assert injury_payer(None, employer) == (None, ())
+    assert injury_payer(fixed, employer) == (fixed, ())
+
+
+@pytest.mark.parametrize(
+    ("employer", "insured", "notice"),
+    [
+        (None, True, True),
+        (EmployerProfile(Headcount(20)), True, True),
+        (
+            EmployerProfile(Headcount(20), inail_rate=InailCoverage.NOT_APPLICABLE),
+            True,
+            True,
+        ),
+        (EmployerProfile(Headcount(20), inail_rate=Decimal(0)), True, False),
+        (
+            EmployerProfile(Headcount(20), inail_rate=InailCoverage.STATE_MANAGED),
+            False,
+            False,
+        ),
+    ],
+)
+def test_opted_in_injury_payer_uses_only_the_stated_position(
+    employer: EmployerProfile | None, insured: bool, notice: bool
+) -> None:
+    """A missing or ambiguous premium position does not waive indemnity."""
+    rules = _rules(insured=True).model_copy(update={"inail_by_employer": True})
+    selected, issues = injury_payer(rules, employer)
+    assert selected is not None
+    assert selected.inail_indemnity is insured
+    assert bool(issues) is notice
+    for issue in issues:
+        assert issue.fact == "inail_rate"
+        assert issue.status is CalculationStatus.PROVISIONAL
+        assert not issue.blocks
+        assert "EmployerProfile.inail_rate" in issue.message

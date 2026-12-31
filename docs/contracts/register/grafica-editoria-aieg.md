@@ -10,7 +10,7 @@
 | **Lavoratori** | 65.528 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 18 su 164 |
+| **Clausole con risposta** | 22 su 166 |
 
 [← Scheda del contratto](../grafica-editoria-aieg.md)
 
