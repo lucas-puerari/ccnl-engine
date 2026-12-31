@@ -93,10 +93,18 @@ def test_bundle_uses_fpld_without_agricultural_zone(
         for c in components
     )
     base = next(c.base for c in components if c.name == "ivs_employer")
-    assert result.contribution_breakdown.employer == money(
+    # ENPAIA, impiegati alone: 41.12 worker and 65.78 employer on 2,055.79.
+    fund = [c for c in components if c.name.startswith("occupational_")]
+    worker = sum(c.amount for c in fund if c.name.endswith("_employee"))
+    enpaia = sum(c.amount for c in fund) - worker
+    enrolled = level == "A134"
+    assert (worker, enpaia) == (
+        (Decimal("41.12"), Decimal("65.78")) if enrolled else (0, 0)
+    )
+    assert result.contribution_breakdown.employer == enpaia + money(
         base * Decimal("0.2381")
     ) + money(base * (Decimal(employer_rate) - Decimal("0.2381")))
-    assert result.contribution_breakdown.employee == money(
+    assert result.contribution_breakdown.employee == worker + money(
         base * Decimal(employee_rate)
     )
 

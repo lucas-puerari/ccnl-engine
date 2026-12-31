@@ -15,7 +15,10 @@ from italian_payroll_engine.compensation.duties.rules import (
     _eligible_minimum,
     clause_of,
 )
-from italian_payroll_engine.compensation.duties.services import _by_destination
+from italian_payroll_engine.compensation.duties.services import (
+    _by_destination,
+    _passage,
+)
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.inputs import HigherDuties
 from tests.mutation.italian_payroll_engine.compensation.duties.test_rules import (
@@ -88,3 +91,12 @@ def test_split_assignment_requires_enough_time_at_one_destination() -> None:
     assert _by_destination({"5": term}, (march, other), last) is None
     # The December assignment is not counted in the accumulated window.
     assert _by_destination({"5": term}, (outside, march), last) is None
+
+
+def test_a_clause_with_no_term_never_reaches_a_passage(clause: HigherDutiesPay) -> None:
+    """A clause that only prices the duties gives no notice, however long they last."""
+    priced = clause.model_copy(update={"passage_terms": {}})
+    year = HigherDuties("5", date(2026, 1, 1), None, False)
+    assert _passage(priced, (year,), date(2026, 12, 31)) is None
+    named = {"4": PassageTerm(months=1, within_months=3)}
+    assert _by_destination(named, (year,), date(2026, 12, 31)) is None
