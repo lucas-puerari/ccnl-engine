@@ -14,8 +14,11 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.employment.inputs import Apprentice, Permanent
+from italian_payroll_engine.employment.inputs import Apprentice
 from italian_payroll_engine.sickness.variant.rules import (
+    _apprentice_rules,
+    _with_injury_of_kind,
+    _with_leave_of_kind,
     section_issue,
     with_sickness_variant,
 )
@@ -61,7 +64,7 @@ def test_the_leave_of_the_level_then_of_the_category(
         leave_rules_by_category={_IMPIEGATO: of_category},
     )
 
-    varied = with_sickness_variant(ccnl, category, Permanent(), level).work_rules
+    varied = _with_leave_of_kind(ccnl, category, level).work_rules
 
     assert varied is not None
     assert varied.leave_rules is not None
@@ -69,15 +72,16 @@ def test_the_leave_of_the_level_then_of_the_category(
 
 
 @pytest.mark.parametrize(
-    ("track", "carenza", "excluded"),
+    ("track", "category", "carenza", "excluded"),
     [
-        ("revisione_legale_24_mesi", "0.9", False),
-        ("consulenza_24_mesi", "0.6", True),
-        (None, "0.6", True),
+        ("revisione_legale_24_mesi", _OPERAIO, "0.9", False),
+        ("consulenza_24_mesi", _OPERAIO, "0.7", True),
+        ("consulenza_24_mesi", _IMPIEGATO, "0.6", True),
+        (None, None, "0.6", True),
     ],
 )
 def test_the_sickness_of_the_track_the_apprentice_names(
-    track: str | None, carenza: str, *, excluded: bool
+    track: str | None, category: WorkerCategory | None, carenza: str, *, excluded: bool
 ) -> None:
     """A track of qualified sickness takes the general rules, apprentices in."""
     work = _COMMERCIO.work_rules
@@ -94,13 +98,19 @@ def test_the_sickness_of_the_track_the_apprentice_names(
         apprentice_sickness_rules=general.model_copy(
             update={"carenza_integration_rate": Decimal("0.6")}
         ),
+        apprentice_sickness_rules_by_category={
+            _OPERAIO: general.model_copy(
+                update={"carenza_integration_rate": Decimal("0.7")}
+            )
+        },
+    )
+    assert ccnl.work_rules is not None
+
+    rules = _apprentice_rules(
+        ccnl, ccnl.work_rules, Apprentice(3, track=track), category
     )
 
-    varied = with_sickness_variant(ccnl, None, Apprentice(3, track=track), "2")
-
-    assert varied.work_rules is not None
-    assert varied.work_rules.sickness_rules is not None
-    rules = varied.work_rules.sickness_rules
+    assert rules is not None
     assert rules.carenza_integration_rate == Decimal(carenza)
     assert rules.apprentices_excluded is excluded
 
@@ -115,6 +125,36 @@ def test_a_track_of_qualified_sickness_without_general_rules() -> None:
     assert varied is not None
     assert ccnl.work_rules is not None
     assert varied.sickness_rules == ccnl.work_rules.apprentice_sickness_rules
+
+
+@pytest.mark.parametrize("apprentice", [False, True])
+def test_injury_uses_the_apprentice_clause_before_the_level(
+    *, apprentice: bool
+) -> None:
+    """The level's advance rule applies unless the apprentice clause displaces it."""
+    ccnl = load_ccnl("turismo-federalberghi")
+    work = ccnl.work_rules
+    assert work is not None
+    assert work.insured_absence is not None
+    injury = work.insured_absence.injury
+    assert injury is not None
+    level = injury.model_copy(update={"advanced": True})
+    training = injury.model_copy(update={"advanced": False})
+    ccnl = ccnl.model_copy(
+        update={
+            "work_rules": work.model_copy(
+                update={
+                    "injury_rules_by_level": {"4": level},
+                    "apprentice_injury_rules": training,
+                }
+            )
+        }
+    )
+    varied = _with_injury_of_kind(ccnl, None, "4", apprentice=apprentice).work_rules
+
+    assert varied is not None
+    assert varied.insured_absence is not None
+    assert varied.insured_absence.injury is (training if apprentice else level)
 
 
 def test_the_unstated_section_names_its_fact() -> None:
