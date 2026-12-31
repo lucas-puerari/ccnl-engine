@@ -18,8 +18,8 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 |---|---|---|---|---|---|
 | [commercio-confcommercio](../contracts/register/commercio-confcommercio.md#prove) | ai_verified | 130/130 | 0 | 0 | 4 |
 | [metalmeccanico-federmeccanica](../contracts/register/metalmeccanico-federmeccanica.md#prove) | ai_verified | 104/104 | 0 | 0 | 3 |
-| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 91/105 | 14 requisiti, 14 esame | 0 | 3 |
-| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 144/145 | 1 requisiti, 19 esame | 0 | 3 |
+| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 91/106 | 15 requisiti, 14 esame | 0 | 3 |
+| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 144/149 | 5 requisiti, 21 esame | 0 | 3 |
 | [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 180/194 | 14 requisiti, 15 esame | 0 | 3 |
 | [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 146/149 | 3 requisiti, 4 esame | 0 | 3 |
 | [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 136/138 | 2 requisiti, 2 esame | 0 | 3 |
@@ -32,7 +32,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 119/119 | 0 | 0 | 3 |
 | [turismo-federalberghi](../contracts/register/turismo-federalberghi.md#prove) | ai_verified | 169/169 | 0 | 0 | 3 |
 | [turismo-federalberghi-alberghi-minori](../contracts/register/turismo-federalberghi-alberghi-minori.md#prove) | ai_verified | 167/167 | 0 | 0 | 3 |
-| [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 161/173 | 12 requisiti, 13 esame | 0 | 4 |
+| [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 161/174 | 13 requisiti, 12 esame | 0 | 4 |
 | [logistica-trasporto-confetra](../contracts/register/logistica-trasporto-confetra.md#prove) | ai_verified | 119/119 | 0 | 0 | 3 |
 | [logistica-trasporto-confetra-viaggiante](../contracts/register/logistica-trasporto-confetra-viaggiante.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
 | [metalmeccanico-artigianato](../contracts/register/metalmeccanico-artigianato.md#prove) | ai_verified | 203/203 | 0 | 0 | 3 |
@@ -126,10 +126,10 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [cemento-calce-gesso-industria](../contracts/register/cemento-calce-gesso-industria.md#prove) | draft | 12/170 | 158 requisiti, 152 esame | 0 | 3 |
 | [ortofrutticoli-agrumari](../contracts/register/ortofrutticoli-agrumari.md#prove) | draft | 15/137 | 122 requisiti, 120 esame | 0 | 3 |
 | [autoscuole-unasca](../contracts/register/autoscuole-unasca.md#prove) | ai_verified | 84/84 | 0 | 0 | 3 |
-| [dirigenza-funzioni-locali-aran](../contracts/register/dirigenza-funzioni-locali-aran.md#prove) | draft | 11/148 | 137 requisiti, 132 esame, 1 funzioni | 0 | 3 |
+| [dirigenza-funzioni-locali-aran](../contracts/register/dirigenza-funzioni-locali-aran.md#prove) | draft | 11/150 | 139 requisiti, 130 esame, 1 funzioni | 0 | 3 |
 | [dirigenza-istruzione-ricerca-aran](../contracts/register/dirigenza-istruzione-ricerca-aran.md#prove) | draft | 8/43 | 35 requisiti, 36 esame, 1 funzioni | 0 | 3 |
 | [cinema-audiovisivi-industria](../contracts/register/cinema-audiovisivi-industria.md#prove) | draft | 19/76 | 57 requisiti, 53 esame | 0 | 3 |
-| [anas](../contracts/register/anas.md#prove) | draft | 4/108 | 104 requisiti, 104 esame | 0 | 3 |
+| [anas](../contracts/register/anas.md#prove) | draft | 4/110 | 106 requisiti, 102 esame | 0 | 3 |
 | [esercizi-cinematografici-anec](../contracts/register/esercizi-cinematografici-anec.md#prove) | draft | 10/71 | 61 requisiti, 62 esame | 0 | 3 |
 | [funivie-anef](../contracts/register/funivie-anef.md#prove) | draft | 8/102 | 94 requisiti, 93 esame | 0 | 3 |
 | [dirigenza-funzioni-centrali-aran](../contracts/register/dirigenza-funzioni-centrali-aran.md#prove) | draft | 11/112 | 101 requisiti, 103 esame, 1 funzioni | 0 | 3 |

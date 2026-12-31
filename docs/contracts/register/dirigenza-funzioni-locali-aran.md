@@ -10,7 +10,7 @@
 | **Lavoratori** | 8.222 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 11 su 148 |
+| **Clausole con risposta** | 11 su 150 |
 
 [← Scheda del contratto](../dirigenza-funzioni-locali-aran.md)
 
@@ -43,7 +43,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 1. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 2 verified / 11 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 2 verified / 15 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -112,6 +112,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | Riepilogo CCNL Area Dirigenza Funzioni Locali 2022-2024. Conferma tabellare 50.005,77€/anno per dirigenti e segretari fascia A/B, incremento +230€/mese da 1/1/2024, signatari. | altro | 2026-02-23 | [↗](https://www.truenumbers.it/ccnl-dirigenti-enti-locali-aumenti-arretrati/) |
 | Dettaglio incrementi: dirigenti RAL +491€/mese totale, segretari +400€, dirigenti PTA +377€ (comprensivi di tabellare + posizione). | altro | 2026-02-23 | [↗](https://www.logospa.it/contratto-dirigenza-funzioni-locali-2022-2024-tutte-le-novita-su-stipendi-e-normativa/) |
 | SIMPLIFICATION: codice CNEL S125 da fonte secondaria (ilccnl.it). Non riportato nel testo ufficiale ARAN. | altro | — | [↗](https://ilccnl.it/ccnl/dirigenti---funzioni-locali/dirigenti---enti-locali-dal-010195) |
+| Supplementary CCNL of 22 February 2001, reduced-hours management in the health service | amministrazione | — | [↗](https://docs.univr.it/documenti/Documento/allegati/allegati282860.pdf) |
 
 ??? note "Note di copertura"
     RETRIBUZIONE DI POSIZIONE (CCNL Area Funzioni Locali 2022-2024 of 23 February 2026, art. 22 c. 6, https://www.aranagenzia.it/wp-content/uploads/2026/02/2026_02_23_AREA-FL-2022-2024.pdf, sha256 2f2980b58b803cb535dc8f86c895a491049c7cc835021100e07341dabfa407bd): 'i nuovi valori minimi e massimi a regime della retribuzione di posizione sono rispettivamente rideterminati nel valore minimo di € 14.515,11 e nel valore massimo di € 48.084,81' a year for 13 months for the dirigenti; the segretari comunali and provinciali have the ranges of art. 38 by class of ente (fascia A metropolitan 46,707.00 to 68,139.96, down to 8,829.00 to 11,617.87); the ente grades each incarico within its range. The amount of the incarico is a fact of the employer: the caller states it as a non-absorbable individual element (Employment.individual_elements, monthly = annual / 13, on the extra months), which the engine pays like the stipendio tabellare.

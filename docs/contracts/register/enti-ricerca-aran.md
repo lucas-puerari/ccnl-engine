@@ -10,7 +10,7 @@
 | **Lavoratori** | 1.254.737 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 144 su 145 |
+| **Clausole con risposta** | 144 su 149 |
 
 [← Scheda del contratto](../enti-ricerca-aran.md)
 
@@ -145,6 +145,7 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
 | CCNL 2022-2024 (FLC CGIL did not sign). Tabella A2 (pp. 50-51): tabellare from 1.1.2024. | altro | 2025-12-23 | [↗](https://www.aranagenzia.it/wp-content/uploads/2025/12/2025_12_23_COMP-IR_2022-2024.pdf) |
 | CCNL 2019-2021. Tabelle C1 and E1.5 (pp. 246, 256): tabellare from 1.2.2023. | altro | 2024-01-18 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/01/2024_01_18_COMP-IR_2019-2021.pdf) |
 | CCNL Scuola 2006-2009 (School section; comparator only for the thirteenth-month cutoff). | altro | 2007-11-29 | [↗](https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf) |
+| CCNL Research management, researchers and technologists, 5 March 1998 | gazzetta | — | [↗](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO) |
 
 ??? note "Note di copertura"
     SCOPE: staff of the enti pubblici di ricerca (ASI included): levels IV-VIII (Tabella C3, one tabellare) and the ricercatori and tecnologi of levels I-III (Tabella C4, seven bands of anzianità di servizio as seniority steps), from 1.1.2024 (CCNL 2022-2024) and 2025-2027 (CCNL 2025-2027).
@@ -154,6 +155,14 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     SHARED RULES, verified for the research bodies (review of 2026-11-15): the CCNL 23/12/2025 keeps the earlier CCNLs where not replaced (art. 1 c. 13). Ferie: 32 working days on 6 days (28 on 5), 30 (26) in the first 3 years (CCNL Ricerca 21/2/2002 art. 6 cc. 2-5, sha256 862e64ba15c4e7287602ba271d4c504d31426b5019232818e0cef0b28a3c275a, p. 10): as leave_rules. Sickness: 18 months of comporto over the triennio, 9 months at 100%, 3 at 90%, 6 at 50% of the fixed pay (art. 17 cc. 1-2, 9, pp. 17-19): as sickness_rules. The 4 days of rest of the festività soppresse (CCNL 18/1/2024 art. 126 c. 1 lett. b, p. 152) and the 18 hours of permits (art. 128) are leave taken, with no pay effect: not modelled. Overtime: individual limit of 200 hours a year (CCNL 2002 art. 34 c. 3 lett. o); its hourly base is not set by the texts read.
     
     For public employees hired before 2001 who opt into TFR and join Perseo Sirio, 28.94% of the TFR accrual is allocated notionally by INPS or the public employer (for staff not enrolled with INPS for end-of-service benefits). For those enrolled with INPS for TFS, the additional 1.5% of the TFS contribution base is also accrued notionally by INPS. Neither is a monthly cash fund contribution or extra employer payroll cost. The run posts the ordinary TFR base and accrual, not these outside-run notional allocations; transfer to the fund occurs on termination subject to the continuity condition. Fund information note, public employee schedule p. 3, note (1): 'Le quote di TFR dei dipendenti pubblici non sono versate al fondo ma sono accantonate figurativamente presso:'.
+    
+    Gazzetta Ufficiale 5 June 1998, Art. 4 cc. 6 and 9 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): "sulla base dell'accertamento positivo". Use the approved step as recognized by the employer, reflecting a positive employer assessment and taking effect on the first day of the month when the service threshold is reached. The older tables A, B and C are not in the local text; no substitution for later tables. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00.
+    
+    Gazzetta Ufficiale 5 June 1998, Art. 8 cc. 1-2 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): "corrisposta per tredici mensilita'". The employer states the decentralized award as an individual monthly element with thirteen payments. The percentages of the wage bill are funding, not individual rates. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00.
+    
+    Gazzetta Ufficiale 5 June 1998, Art. 9 cc. 2-4 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): "40.000.000 annui lordi.". The 1998 amount is a ceiling for an employer award to a researcher or technologist directing a nationally important structure, not an automatic award. Use the actual employer-stated individual amount. Whether the old ceiling survives later bargaining is not established; no current cap is applied. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00.
+    
+    Gazzetta Ufficiale 5 June 1998, Art. 10 c. 1 (unpaginated, https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticoloDefault/originario?atto.dataPubblicazioneGazzetta=1998-06-05&atto.codiceRedazionale=098A4544&atto.tipoProvvedimento=COMUNICATO, SHA-256 d6972b3a39ef4eaee630cbdaa007d1d6472d4f346311b7ab680b98581b683bea): "per cui e' richiesta l'iscrizione ad albi professionali.". The referred treatment is only for functions requiring professional registration. Use the award the employer states as an individual element. No national amount is stated here. Evidence derived and unverified, recorded 2026-12-31T12:52:50.691411+00:00.
     
 
 ## Prove { #prove }

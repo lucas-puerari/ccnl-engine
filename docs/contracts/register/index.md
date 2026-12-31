@@ -37,8 +37,8 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 |---|---|---|---|---:|:---:|:---:|---|---|---:|:---:|
 | 1 | H011 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | terziario | 2.353.179 | 2024 | ⏳ | base_salary (dal 01/10/2027) | 105 / 13 / 0 / 0 | 130 su 130 | 🤖 |
 | 2 | C011 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | metalmeccanico | 1.584.560 | 2025 | ✅ | — | 106 / 18 / 0 / 0 | 104 su 104 | 🤖 |
-| 3 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 26 / 19 / 0 / 0 | 91 su 105 | 📝 |
-| 4 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 34 / 26 / 0 / 0 | 144 su 145 | 📝 |
+| 3 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 26 / 20 / 0 / 0 | 91 su 106 | 📝 |
+| 4 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 34 / 26 / 0 / 0 | 144 su 149 | 📝 |
 | 5 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 60 / 62 / 0 / 0 | 180 su 194 | 📝 |
 | 6 | S305 | [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 22 / 23 / 0 / 0 | 146 su 149 | 📝 |
 | 7 | S305 | [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | Pubblica Amministrazione | 1.254.737 | 2026 | ✅ | — | 4 / 9 / 0 / 0 | 136 su 138 | 📝 |
@@ -51,7 +51,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 14 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | 562.729 | 2024 | ✅ | — | 72 / 21 / 0 / 0 | 119 su 119 | 📝 |
 | 15 | H052 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | Turismo | 562.729 | 2024 | ✅ | — | 85 / 2 / 0 / 0 | 169 su 169 | 🤖 |
 | 16 | H052 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | Turismo | 562.729 | 2024 | ✅ | — | 75 / 2 / 0 / 0 | 167 su 167 | 🤖 |
-| 17 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | 537.450 | 2025 | ⚠️ | base_salary | 77 / 58 / 0 / 0 | 161 su 173 | 📝 |
+| 17 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | 537.450 | 2025 | ⚠️ | base_salary | 77 / 86 / 0 / 0 | 161 su 174 | 📝 |
 | 18 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra)](logistica-trasporto-confetra.md) | logistica | 531.762 | 2024 | ✅ | — | 201 / 3 / 0 / 0 | 119 su 119 | 🤖 |
 | 19 | I100 | [CCNL Logistica, Trasporto Merci e Spedizione (Confetra) - Personale viaggiante](logistica-trasporto-confetra-viaggiante.md) | logistica | 531.762 | 2024 | ✅ | — | 183 / 29 / 0 / 0 | 151 su 151 | 🤖 |
 | 20 | C030 | [CCNL Metalmeccanica e Installazione di Impianti — Artigianato](metalmeccanico-artigianato.md) | metalmeccanico | 513.858 | 2024 | ✅ | — | 177 / 41 / 0 / 0 | 203 su 203 | 🤖 |
@@ -145,10 +145,10 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 108 | F032 | [CCNL Cemento, Calce e Gesso — Industria (Federbeton)](cemento-calce-gesso-industria.md) | industria del cemento calce e gesso | 9.963 | 2025 | ✅ | — | 68 / 31 / 0 / 0 | 12 su 170 | 📝 |
 | 109 | H341 | [CCNL Ortofrutticoli ed Agrumari (Import-Export)](ortofrutticoli-agrumari.md) | ortofrutticoli ed agrumari import-export | 9.160 | 2024 | ✅ | — | 66 / 0 / 0 / 0 | 15 su 137 | 📝 |
 | 110 | IC91 | [CCNL per i dipendenti da autoscuole, scuole nautiche e studi di consulenza automobilistica](autoscuole-unasca.md) | autoscuole e consulenza automobilistica | 8.548 | 2026 | ✅ | — | 70 / 9 / 0 / 0 | 84 su 84 | 🤖 |
-| 111 | S125 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | Pubblica Amministrazione | 8.222 | 2026 | ✅ | termination_notice | 2 / 11 / 0 / 0 | 11 su 148 | 📝 |
+| 111 | S125 | [CCNL Area Dirigenza Funzioni Locali 2022-2024 — ARAN](dirigenza-funzioni-locali-aran.md) | Pubblica Amministrazione | 8.222 | 2026 | ✅ | termination_notice | 2 / 15 / 0 / 0 | 11 su 150 | 📝 |
 | 112 | S325 | [CCNL Area Dirigenza Istruzione e Ricerca 2022-2024 — ARAN](dirigenza-istruzione-ricerca-aran.md) | Pubblica Amministrazione | 8.126 | 2026 | ✅ | termination_notice | 0 / 17 / 0 / 0 | 8 su 43 | 📝 |
 | 113 | G111 | [CCNL Industrie Cineaudiovisive (ANICA)](cinema-audiovisivi-industria.md) | Cinema e audiovisivo | 8.038 | 2025 | ✅ | — | 87 / 3 / 0 / 0 | 19 su 76 | 📝 |
-| 114 | T511 | [CCNL Gruppo ANAS](anas.md) | anas spa - personale non dirigente | 6.753 | 2025 | ✅ | — | 41 / 18 / 0 / 0 | 4 su 108 | 📝 |
+| 114 | T511 | [CCNL Gruppo ANAS](anas.md) | anas spa - personale non dirigente | 6.753 | 2025 | ✅ | — | 41 / 25 / 0 / 0 | 4 su 110 | 📝 |
 | 115 | G211 | [CCNL Esercizi Cinematografici e Cinema-Teatrali (ANEC)](esercizi-cinematografici-anec.md) | cinema | 6.427 | 2025 | ✅ | — | 75 / 5 / 0 / 0 | 10 su 71 | 📝 |
 | 116 | I911 | [CCNL Trasporto a Fune (Funivie Terrestri ed Aeree) - ANEF](funivie-anef.md) | Trasporto a fune | 6.364 | 2025 | ✅ | — | 44 / 11 / 0 / 0 | 8 su 102 | 📝 |
 | 117 | S025 | [CCNL Area Dirigenza Funzioni Centrali 2022-2024 — ARAN](dirigenza-funzioni-centrali-aran.md) | Pubblica Amministrazione | 6.169 | 2025 | ✅ | termination_notice | 6 / 16 / 0 / 0 | 11 su 112 | 📝 |
