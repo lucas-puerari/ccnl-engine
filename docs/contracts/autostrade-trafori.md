@@ -8,7 +8,7 @@
 | **Codice CNEL** | I192 |
 | **Ultimo rinnovo** | 1° gennaio 2023 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 9 su 76 |
+| **Clausole con risposta** | 9 su 77 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -137,7 +137,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti (2 clausole) | Art. 56 lett. I | non ancora calcolata |
     | Permessi retribuiti | Art. 71 c. 13 | non ancora calcolata |
 
-??? note "Malattia e infortunio: 7 clausole, 3 calcolate"
+??? note "Malattia e infortunio: 8 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 22 c. 2 | non ancora calcolata |
@@ -145,6 +145,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Malattia | Art. 21 c. 15 | non ancora calcolata |
     | Malattia (3 clausole) | Art. 21 c. 5 | calcolata |
     | Malattia | Art. 21 cc. 17-19 | non ancora calcolata |
+    | Malattia | Art. 82(23, 30–32) | calcolata, lettura da confermare |
 
 ??? note "Indennità, trasferte e rimborsi: 11 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
