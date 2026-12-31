@@ -60,6 +60,16 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     |---:|---:|---|
     | 0 | fine | un livello sotto |
 
+??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional first period"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | 2 livelli sotto |
+
+??? note "Per i livelli 3, 4, 4S, 5, 5S, 6, 6S, 7, 7S: professional second period"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | fine | un livello sotto |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.

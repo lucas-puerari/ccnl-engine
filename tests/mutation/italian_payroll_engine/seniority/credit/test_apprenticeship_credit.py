@@ -20,7 +20,6 @@ from italian_payroll_engine.compensation.element.services import _resolve_chain
 from italian_payroll_engine.decision.models import CalculationStatus
 from italian_payroll_engine.employment.inputs import Apprentice, Permanent
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
-from italian_payroll_engine.period.requests import PeriodCalculationRequest
 from italian_payroll_engine.seniority.credit.rules import credited_increment_months
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
 from italian_payroll_engine.seniority.services import run_seniority
@@ -31,6 +30,7 @@ from tests.unit.italian_payroll_engine.compensation.element.builders import (
 
 if TYPE_CHECKING:
     from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.requests import PeriodCalculationRequest
 
 _ORIGINAL = load_ccnl("metalmeccanico-confapi")
 _RULES = _ORIGINAL.parameters.seniority_increments.model_copy(

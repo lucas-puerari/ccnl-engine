@@ -111,6 +111,100 @@ Uno scatto ogni 24 mesi, al massimo 4.
 | **2bis** | 7,75 € | 1° aprile 2024 |
 | **3bis** | 8,26 € | 1° aprile 2024 |
 
+## Apprendistato
+
+La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
+
+??? note "Per il livello 2: professional textile level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per il livello 2bis: professional textile level two bis"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: professional textile progression"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | 24 | 100% del livello finale |
+    | 24 | fine | 100% del livello finale |
+
+??? note "Per il livello 2: professional pelli cuoio level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per i livelli 3, 4, 4s, 5, 6: professional pelli cuoio progression"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | 24 | 100% del livello finale |
+    | 24 | fine | 100% del livello finale |
+
+??? note "Per il livello 2: professional occhiali level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per i livelli 3, 4, 4s, 5, 6: professional occhiali progression"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | 24 | 100% del livello finale |
+    | 24 | fine | 100% del livello finale |
+
+??? note "Per il livello 2: professional penne level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per i livelli 3, 4, 4s, 5, 6, 7: professional penne progression"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | 24 | 100% del livello finale |
+    | 24 | fine | 100% del livello finale |
+
+??? note "Per il livello 2: professional giocattoli level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per i livelli 3, 4, 4s, 5, 6, 7: professional giocattoli progression"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | 24 | 100% del livello finale |
+    | 24 | fine | 100% del livello finale |
+
+??? note "Per il livello 2: professional calzature level two"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per il livello 2bis: professional calzature level two bis"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | fine | 100% del livello finale |
+
+??? note "Per i livelli 3, 3bis, 4, 5, 6, 7, 8: professional calzature progression"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 100% del livello finale |
+    | 12 | 24 | 100% del livello finale |
+    | 24 | fine | 100% del livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.

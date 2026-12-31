@@ -81,6 +81,13 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
     | 17 | 25 | un livello sotto |
     | 25 | fine | come il livello finale |
 
+??? note "Per il livello P5: bakery 28 floor"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 17 | un livello sotto |
+    | 17 | 25 | un livello sotto |
+    | 25 | fine | come il livello finale |
+
 ## Cosa prevede il contratto
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
