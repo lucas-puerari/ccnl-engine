@@ -38,6 +38,7 @@ from italian_payroll_engine.absence.insured.violence.inputs import (
     GenderViolenceLeaveEvent,
 )
 from italian_payroll_engine.absence.insured.weather.inputs import (
+    WageSupportEvent,
     WeatherStopDay,
     WeatherStopEvent,
 )
@@ -274,6 +275,14 @@ _EVENTS: dict[type, WorkEvent] = {
         DisabilityPermitEvent((_DAY,), kind=InsuredPermitKind.MARRIAGE),
         ExtraordinaryLeaveEvent(_DAY, _DAY, Decimal("2000.00")),
         MilitaryRecallEvent(_DAY, _DAY, Decimal("1000.00"), 1),
+        WageSupportEvent(
+            _DAY,
+            hours=Decimal(40),
+            scheduled_hours=Decimal(160),
+            reference_monthly_pay=Decimal(2400),
+            reference_hourly_pay=Decimal(15),
+            deduction=Decimal(600),
+        ),
         WeatherStopEvent(
             (WeatherStopDay(_DAY, Decimal(8), Decimal("2.5")),), Decimal(40)
         ),
