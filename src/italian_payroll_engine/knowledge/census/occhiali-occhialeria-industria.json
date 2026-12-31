@@ -3,6 +3,23 @@
   "ccnl_id": "occhiali-occhialeria-industria",
   "requirements": [
     {
+      "id": "absence_deduction_operai_mobile_hours",
+      "institute": "absence_deduction",
+      "variant": "operai_mobile_hours",
+      "source": {
+        "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+        "section": "Art. 75 b"
+      },
+      "discriminant": "operai_mobile_hours",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.absence_rules_by_category.operaio",
+      "calculation": "absence_deduction",
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_occhiali_text.py::test_hourly_absence"
+      ],
+      "remediation": "Independently verify the ordinary mobile method before whole-day posting. Validate a stated six-day rota with holidays against the scheduled month rather than inferring a fixed 6x6 day."
+    },
+    {
       "id": "annual_leave_cig_operai_80_hours",
       "institute": "annual_leave",
       "variant": "cig_operai_80_hours",
@@ -482,11 +499,13 @@
         "section": "Art. 73"
       },
       "discriminant": "operai_minimum_plus_8_percent",
-      "rule": "ccnl/occhiali-occhialeria-industria:piecework",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.piecework",
       "calculation": "piecework",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement output-based piecework floor 108% of level minimum and salary integration."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_occhiali_text.py::test_piecework"
+      ],
+      "remediation": "Check actual same-tariff group-average presumption and the special guarantee beyond the second settling month. Verify the divisor for 6x6 grades and usual hourly premiums separately."
     },
     {
       "id": "professional_bonus_behavioural_levels_2_3_3s_4",
@@ -623,11 +642,14 @@
         "section": "Art. 84"
       },
       "discriminant": "intermedi_first_six_months",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.sickness_rules_by_role.intermedio",
       "calculation": "sickness",
       "state": "unverified",
-      "scenarios": [],
-      "remediation": "Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine: an intermedio stated as impiegato takes art. 93. Needs an intermedio category or sickness_rules_by_level."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_occhiali_text.py::test_intermediate_sickness[full-pay]",
+        "tests/knowledge/italian_payroll_engine/absence/test_occhiali_text.py::test_intermediate_sickness[reduced-pay]"
+      ],
+      "remediation": "Verify legal INPS eligibility independently. Add a calendar-tier gross flag for a worker still receiving INPS after six months and separate the CIG comparator and payer."
     },
     {
       "id": "sickness_operai_50_100_70",
@@ -897,6 +919,21 @@
       "remediation": "Pay three additional months of certified violence-protection leave after statutory INPS period."
     },
     {
+      "id": "workplace_injury_conditional_inail_advance",
+      "institute": "workplace_injury",
+      "variant": "conditional_inail_advance",
+      "source": {
+        "document_id": "occhiali-rinnovo-2026-01-30",
+        "section": "Art. 53"
+      },
+      "discriminant": "conditional_inail_advance",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Add entitlement to contribution-exempt advance with guaranteed insurer reimbursement within three months, and reconcile actual awards. At EUR 60 direct INAIL the advance moves EUR 60 cash timing but adds zero employer cost."
+    },
+    {
       "id": "workplace_injury_full_net_until_recovery",
       "institute": "workplace_injury",
       "variant": "full_net_until_recovery",
@@ -905,11 +942,13 @@
         "section": "Art. 53"
       },
       "discriminant": "full_net_until_recovery",
-      "rule": "ccnl/occhiali-occhialeria-industria:workplace_injury",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/occhiali-occhialeria-industria.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Integrate INAIL benefit to 100% ordinary net salary until clinical recovery; preserve seniority."
+      "state": "unverified",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_occhiali_text.py::test_injury"
+      ],
+      "remediation": "Recognize and reconcile the final insurer certificate and payroll awards; identify clinical retention independently of payable temporary injury dates."
     }
   ]
 }

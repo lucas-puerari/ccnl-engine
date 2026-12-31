@@ -3688,7 +3688,7 @@
     "effective_from": "2023-05-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
-    "source_hash": "ec1eb4bab5f80aab84227e01eb4dbe0c9598bc4fdfae77e2de95255eb56db118",
+    "source_hash": "5b7aa4c222017ab86b97a834134622d31a2270824608613d2c2ff038653bf79e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -4306,18 +4306,24 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-occhiali-industria-2023",
-            "title": "CCNL Occhiali e Articoli Inerenti l'Occhialeria — Industria (ANFAO) 2023-2025",
-            "kind": "tabella_retributiva",
-            "url": "https://italpaghe.ilccnl.it/ccnl/occhiali---industria/occhiali---industria/tabelleretributive"
+            "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+            "title": "Occhiali signed coordinated CCNL 4 December 2023 (CNEL 176781)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/176781",
+            "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1",
+            "published_on": "2023-12-04"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "page": "64, 91",
+          "section": "Artt. 44 and 75 b, scope",
+          "quote": "La retribuzione oraria si ottiene dividendo la retribuzione mensile per 173, fermo restando"
         },
+        "transformation": "Whole-day formula outside the operai clause not found. Keep the derived by_26 fallback for workers outside the category and do not infer a contractual deduction.",
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2023-01-01"
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:29:21.784862+00:00",
+          "effective_from": "2023-12-04",
+          "verification_status": "unverified"
         }
       }
     },
@@ -4401,7 +4407,8 @@
           "effective_from": "2023-04-28"
         },
         "note": "Artt. 77, 84 and 93 are the same in the text of 2023; the renewal of 2026 changes only the unpaid leave past the comporto. Not modelled: the day hospital and the oncological therapy days (up to 2 more months) left out of the comporto; the fixed-term comporto of a third of the contract. Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine. The 70% runs from day 181 of the illness, the day INPS stops paying a long illness."
-      }
+      },
+      "daily_divisor_method": "by_26"
     },
     "parental_hourly": {
       "part_time_scaled": true,
@@ -4953,7 +4960,8 @@
           "effective_from": "2023-04-28"
         },
         "note": "Artt. 77, 84 and 93 are the same in the text of 2023; the renewal of 2026 changes only the unpaid leave past the comporto. Not modelled: the day hospital and the oncological therapy days (up to 2 more months) left out of the comporto; the fixed-term comporto of a third of the contract. Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine. The 70% runs from day 181 of the illness, the day INPS stops paying a long illness."
-      }
+      },
+      "daily_divisor_method": "by_26"
     },
     "sickness_rules_by_category": {
       "impiegato": {
@@ -5007,7 +5015,8 @@
             "effective_from": "2023-04-28"
           },
           "note": "Artt. 77, 84 and 93 are the same in the text of 2023; the renewal of 2026 changes only the unpaid leave past the comporto. Not modelled: the day hospital and the oncological therapy days (up to 2 more months) left out of the comporto; the fixed-term comporto of a third of the contract. Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine."
-        }
+        },
+        "daily_divisor_method": "by_26"
       },
       "quadro": {
         "carenza_integration_rate": "1",
@@ -5060,6 +5069,160 @@
             "effective_from": "2023-04-28"
           },
           "note": "Artt. 77, 84 and 93 are the same in the text of 2023; the renewal of 2026 changes only the unpaid leave past the comporto. Not modelled: the day hospital and the oncological therapy days (up to 2 more months) left out of the comporto; the fixed-term comporto of a third of the contract. Intermedi (art. 84: the whole net pay for 6 months, then 70%) have no category in the engine."
+        },
+        "daily_divisor_method": "by_26"
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "occhiali-rinnovo-2026-01-30",
+              "title": "Occhiali signed renewal 30 January 2026",
+              "kind": "associazione",
+              "url": "https://www.filctemcgil.it/images/download/CONTRATTI/occhiali/260130_OCCHIALI_RINNOVO%20CCNL%202026_2028.pdf",
+              "sha256": "d89575d27ada28b26a5397b086ce9ca472aca6dfc66f28f70f2654e0fb82d79c",
+              "published_on": "2026-01-30"
+            },
+            "page": "22-23",
+            "section": "Art. 53",
+            "quote": "fino a raggiungere il 100% della retribuzione netta normale di fatto."
+          },
+          "transformation": "Recognized injury is topped up to full normal actual net pay from the first absence after the paid accident day through clinical recovery. Worker-favourable first-day reading pays full waiting pay, even without an insurer award on those days. Insurer advance is conditional on contribution exemption and guaranteed reimbursement within three months; leave it direct until those facts can be supplied. Final certificates determine reconciliation.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:29:21.784643+00:00",
+            "effective_from": "2026-01-01",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "absence_rules_by_category": {
+      "operaio": {
+        "daily_divisor_method": "by_month_hours",
+        "daily_hours": "8",
+        "base_excluded": [],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+              "title": "Occhiali signed coordinated CCNL 4 December 2023 (CNEL 176781)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/176781",
+              "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1",
+              "published_on": "2023-12-04"
+            },
+            "page": "91",
+            "section": "Art. 75 b, operai",
+            "quote": "proporzionale alle ore non lavorate."
+          },
+          "transformation": "Deduct scheduled missed hours times actual monthly pay over the hours the worker would have worked in the month including notional holiday hours. A standard full-time five-day schedule uses eight hours. Art. 44 page 64 fixes the ordinary hourly wage at monthly pay divided by 173 and Art. 75 provides a separate 156 divisor for hourly pay on 6x6 shifts, neither is the mobile unpaid-hours divisor. Keep the 1/26 insured treatment quota separate as Art. 53 does not price it. The 2026 renewal does not replace Art. 75.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:29:21.784855+00:00",
+            "effective_from": "2023-12-04",
+            "verification_status": "unverified"
+          }
+        }
+      }
+    },
+    "sickness_rules_by_role": {
+      "intermedio": {
+        "carenza_integration_rate": "1",
+        "full_pay_integration_rate": "1",
+        "comporto_bands": [
+          {
+            "seniority_months_from": 0,
+            "comporto_days": 395,
+            "serious_comporto_days": 548
+          }
+        ],
+        "comporto_windows": [
+          {
+            "seniority_months_from": 0,
+            "window_months": 30,
+            "comporto_days": 395,
+            "serious_comporto_days": 548,
+            "hospital_excluded": true
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+              "title": "Occhiali signed coordinated CCNL 4 December 2023 (CNEL 176781)",
+              "kind": "associazione",
+              "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/176781",
+              "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1",
+              "published_on": "2023-12-04"
+            },
+            "page": "96-97",
+            "section": "Art. 84",
+            "quote": "all'intera retribuzione netta normale di fatto per i primi 6 mesi"
+          },
+          "transformation": "For a declared intermedio outside CIG, whole contractual net pay for six calendar months. An uninsured worker then receives gross 70% until protection expires: with zero insurer offset the engine net-target formula yields the same gross employer amount. Exact gross basis after six months when statutory INPS is still paying and the CIG comparator cannot be selected by this rule. Declare actual legal insurance category independently of the role.",
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:29:21.784884+00:00",
+            "effective_from": "2023-12-04",
+            "verification_status": "unverified"
+          }
+        },
+        "net_basis": true,
+        "after_probation": true,
+        "tiers": [
+          {
+            "month_from": 7,
+            "calendar_months": true,
+            "integration_rate": "0.70"
+          }
+        ],
+        "daily_divisor_method": "by_26"
+      }
+    },
+    "piecework": {
+      "minimum": {
+        "periods": [
+          {
+            "valid_from": "2023-12-04",
+            "valid_until": null,
+            "value": "0.08"
+          }
+        ]
+      },
+      "provenance": {
+        "status": "derived",
+        "location": {
+          "source_document": {
+            "document_id": "occhiali-ccnl-definitivo-2023-12-04",
+            "title": "Occhiali signed coordinated CCNL 4 December 2023 (CNEL 176781)",
+            "kind": "associazione",
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/176781",
+            "sha256": "f32ae476b175e22d8b918c7f3e07f5472d91852505dc29e3ab022547f3b139c1",
+            "published_on": "2023-12-04"
+          },
+          "page": "89",
+          "section": "Art. 73 b",
+          "quote": "della percentuale dell'8 per cento."
+        },
+        "transformation": "The ordinary individual floor is 8% above hourly category base pay when the shortfall is not attributable to the worker. Same-tariff group presumption and special settling after month two are distinct. The 2026 renewal does not replace this article.",
+        "extraction": {
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:29:21.784889+00:00",
+          "effective_from": "2023-12-04",
+          "verification_status": "unverified"
         }
       }
     }
