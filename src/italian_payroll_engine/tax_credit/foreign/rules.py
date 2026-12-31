@@ -51,6 +51,7 @@ from italian_payroll_engine.decision.models import (
 )
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.provenance.statute.rules import INCOME_TAX_CODE_FROM
+from italian_payroll_engine.provenance.statute.services import income_tax_citation
 
 if TYPE_CHECKING:
     from italian_payroll_engine.irpef.net.rules import NetIrpef
@@ -70,9 +71,12 @@ def foreign_credit_rule(tax_year: int) -> tuple[str, str]:
     Returns:
         Art. 185 c. 1 D.Lgs. 117/2026 from 2027, art. 165 c. 1 TUIR before.
     """
-    if tax_year >= INCOME_TAX_CODE_FROM:
-        return "dlgs117-2026-art185-c1", "Art. 185 D.Lgs. 117/2026"
-    return "tuir-art165-c1", "Art. 165 TUIR"
+    rule = (
+        "dlgs117-2026-art185-c1"
+        if tax_year >= INCOME_TAX_CODE_FROM
+        else "tuir-art165-c1"
+    )
+    return rule, income_tax_citation("Art. 165 TUIR", tax_year)
 
 
 @dataclass(frozen=True, slots=True)

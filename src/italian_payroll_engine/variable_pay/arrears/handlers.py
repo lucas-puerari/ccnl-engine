@@ -63,12 +63,12 @@ REFERENCE_PERIOD_UNKNOWN = "reference_period_unknown"
 #: art. 21 c. 4 TUIR the worker did not use in the years of the arrears.
 UNUSED_DEDUCTIONS_UNKNOWN = "arrears_unused_deductions_unknown"
 _RATE_UNKNOWN = "arrears_separate_rate_unknown"
-_AWARD_RATE_UNKNOWN = "termination_award_rate_unknown"
+AWARD_RATE_UNKNOWN = "termination_award_rate_unknown"
 #: Issues of the facts only the separate tax needs.
 RATE_FACTS_UNKNOWN = frozenset({
     UNUSED_DEDUCTIONS_UNKNOWN,
     _RATE_UNKNOWN,
-    _AWARD_RATE_UNKNOWN,
+    AWARD_RATE_UNKNOWN,
 })
 
 
@@ -175,15 +175,15 @@ def _termination_award(
     """Return a sum paid once because of the termination, taxed apart.
 
     Returns:
-        The sum in the INPS base, taxed at the caller's rate of the TFR;
-        without the rate, an incomplete decision and issue.
+        The sum in the INPS base, with the caller's rate if supplied.
+        Otherwise the issue remains open until the run prices its TFR.
     """
     rate = event.separate_tax_rate
     issues = []
     if rate is None:
         issues.append(
             CalculationIssue(
-                code=_AWARD_RATE_UNKNOWN,
+                code=AWARD_RATE_UNKNOWN,
                 capability=_CAPABILITY,
                 message=(
                     f"ArrearsEvent {ctx.evt_id} is paid once because of the "

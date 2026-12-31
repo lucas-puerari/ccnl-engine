@@ -159,7 +159,7 @@ def advance_tax(
     whole = accrued.gross - revalued + earlier
     months = _months(ctx, accrued, rules)
     brackets = ctx.contract.year_rules.irpef_brackets
-    reference, rate = average_rate(whole, months, brackets, rules)
+    reference, rate, brackets_year = average_rate(whole, months, brackets, rules)
     taxable, withheld = amount - held, fund.advances_tax or _ZERO
     paid = (fund.advances_taxable or _ZERO) + taxable
     tax = max(_ZERO, money(paid * rate) - withheld)
@@ -169,6 +169,7 @@ def advance_tax(
         "months_of_service": str(months),
         "reference_income": money(reference),
         "average_rate": rate,
+        "brackets_year": brackets_year,
         "advances_taxable": paid,
         "advances_tax": withheld,
     }

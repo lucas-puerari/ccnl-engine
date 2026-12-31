@@ -112,6 +112,7 @@ nav = [
       { "Codici dei blocchi e stati" = "trust/result-blockers.md" },
       { "Decisioni e versioni" = "trust/decisions.md" },
       { "Provenienza dei dati" = "trust/provenance.md" },
+      { "Concordanza TUIR dal 2027" = "trust/tuir-2027.md" },
       { "Cosa è verificato" = "trust/what-is-verified.md" },
       { "Confrontare due risultati" = "trust/comparing-payroll-results.md" },
       { "Verifiche per contratto" = "trust/validation-matrix.md" },

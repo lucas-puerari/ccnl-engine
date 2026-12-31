@@ -33,7 +33,6 @@ from italian_payroll_engine.period.posting.services import post_run, run_credits
 from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.period.result.services import assemble_result
 from italian_payroll_engine.period.step.accrual.services import run_accruals
-from italian_payroll_engine.period.step.arrears.services import run_arrears
 from italian_payroll_engine.period.step.employer.services import run_employer_charges
 from italian_payroll_engine.period.step.renewal.services import run_renewal
 from italian_payroll_engine.period.step.services import (
@@ -110,9 +109,8 @@ def calculate_period(
     ctx, reduced_totals = reduce_foreign_salary(ctx, events.totals)
     events = replace(events, totals=reduced_totals)
     amounts = run_amounts(ctx, events.totals)
-    events, amounts = run_arrears(ctx, events, amounts)
     events = run_accruals(ctx, events, amounts)
-    events = run_tfr_settlement(ctx, events, amounts)
+    events, amounts = run_tfr_settlement(ctx, events, amounts)
     events = run_employer_charges(ctx, events, amounts)
     decisions = run_decisions(ctx, events.totals, amounts)
     ulteriore = amounts.amounts.ulteriore

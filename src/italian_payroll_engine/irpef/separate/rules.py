@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.irpef.rules import _exact_marginal_tax
 from italian_payroll_engine.provenance.statute.rules import INCOME_TAX_CODE_FROM
+from italian_payroll_engine.provenance.statute.services import income_tax_citation
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -53,16 +54,14 @@ def separate_tax_rule(tax_year: int) -> SeparateTaxRule:
         Art. 19 c. 1 lett. b of the testo unico of D.Lgs. 117/2026 from
         2027, art. 17 c. 1 lett. b TUIR before.
     """
-    if tax_year >= INCOME_TAX_CODE_FROM:
-        return SeparateTaxRule(
-            rule="dlgs117-2026-art19-c1-b",
-            citation="art. 19 c. 1 lett. b D.Lgs. 117/2026",
-            rate_citation="art. 23 c. 1 D.Lgs. 117/2026",
-        )
     return SeparateTaxRule(
-        rule="tuir-art17-c1-b",
-        citation="art. 17 c. 1 lett. b TUIR",
-        rate_citation="art. 21 c. 1 TUIR",
+        rule=(
+            "dlgs117-2026-art19-c1-b"
+            if tax_year >= INCOME_TAX_CODE_FROM
+            else "tuir-art17-c1-b"
+        ),
+        citation=income_tax_citation("art. 17 c. 1 lett. b TUIR", tax_year),
+        rate_citation=income_tax_citation("art. 21 c. 1 TUIR", tax_year),
     )
 
 
