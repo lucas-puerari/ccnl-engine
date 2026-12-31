@@ -69,7 +69,7 @@ def test_a_holiday_on_sunday_pays_a_26th(
 
 @pytest.mark.census("alimentari-federalimentare")
 def test_ordinary_sunday_with_compensatory_rest_pays_the_table_premium() -> None:
-    """Art. 31 pp. 84-87: 8 × (1566.16 + 522.32) / 173 × 10% = €9.66."""
+    """Art. 31 pp. 84-87: 8 x (1566.16 + 522.32) / 173 x 10% = €9.66."""
     result = calculate_period(
         PeriodCalculationRequest(
             employer=EmployerProfile(headcount=Headcount(50), subsector="carni"),

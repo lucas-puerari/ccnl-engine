@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -41,7 +42,9 @@ from italian_payroll_engine.inputs import (
     WorkerCategory,
 )
 from italian_payroll_engine.pay_item.facade import NoticeIndemnityItem
-from italian_payroll_engine.period.results import PeriodResult
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.results import PeriodResult
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _IMPIEGATI = (
@@ -190,7 +193,7 @@ def _dismissal(
 
 @pytest.mark.census("alimentari-federalimentare")
 def test_cash_in_lieu_of_twelve_unworked_days() -> None:
-    """Art. 72 pp. 149-150: (2184.22 × 14 - 10.33) / 360 × 12 = 1018.96."""
+    """Art. 72 pp. 149-150: (2184.22 x 14 - 10.33) / 360 x 12 = 1018.96."""
     result = _dismissal("3", Permanent(), date(2025, 4, 1))
     assert [
         item.amount
@@ -211,7 +214,7 @@ def test_disciplinary_dismissal_has_no_notice_indemnity() -> None:
 def test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship(
     subsector: str,
 ) -> None:
-    """Art. 21 p. 50: (1925.46 × 14 - 10.33) / 360 × 15 = 1122.75."""
+    """Art. 21 p. 50: (1925.46 x 14 - 10.33) / 360 x 15 = 1122.75."""
     end = date(2026, 3, 31)
     apprentice = Apprentice(
         23, training_ends_on=end, hired_on_unemployment_benefit=False

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -37,7 +38,6 @@ from italian_payroll_engine.employment.apprentice.inputs import (
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.inputs import Permanent
-from italian_payroll_engine.fund.health.models import ContractualFund
 from italian_payroll_engine.inputs import (
     ContributionHistory,
     EmploymentPeriod,
@@ -57,7 +57,12 @@ from italian_payroll_engine.period.services import (
 from italian_payroll_engine.results import AccountKind
 from italian_payroll_engine.run.types import PeriodId
 
+if TYPE_CHECKING:
+    from italian_payroll_engine.fund.health.models import ContractualFund
+
 _CCNL = "alimentari-federalimentare"
+_PERMANENT = Permanent()
+_NO_PENSION = NoPensionFund()
 _ALL_FUNDS = frozenset({"fasa", "cassa_maternita", "rischio_vita", "bilateralita"})
 
 
@@ -138,10 +143,10 @@ def test_the_fasa_contributions(on: date, employer: Decimal, employee: Decimal) 
 
 def _january(
     *,
-    contract: Apprentice | Permanent = Permanent(),
+    contract: Apprentice | Permanent = _PERMANENT,
     hours: int = 40,
     funds: frozenset[str] = frozenset(),
-    pension: PensionFundEnrolment | NoPensionFund = NoPensionFund(),
+    pension: PensionFundEnrolment | NoPensionFund = _NO_PENSION,
     first_insured: date = date(2026, 1, 1),
     level: str = "3",
 ) -> PeriodResult:
@@ -170,7 +175,7 @@ def _january(
     )
 
 
-@pytest.mark.census(_CCNL)
+@pytest.mark.census("alimentari-federalimentare")
 def test_the_employer_funds_post_their_monthly_shares() -> None:
     """Arts. 74 quater and quinquies, pp. 157-158: 3.50 + 1 and 2 + 0.50."""
     result = _january(funds=_ALL_FUNDS)
@@ -187,9 +192,9 @@ def test_the_employer_funds_post_their_monthly_shares() -> None:
     }
 
 
-@pytest.mark.census(_CCNL)
+@pytest.mark.census("alimentari-federalimentare")
 def test_nonadherent_employer_pays_one_edr_outside_tfr() -> None:
-    """Art. 74 bis: €20 outside TFR pay, but IVS rises by €20 × 0.005."""
+    """Art. 74 bis: EUR 20 outside TFR pay, but IVS rises by 20 x 0.005."""
     result = _january()
     covered = _january(funds=_ALL_FUNDS)
     amounts = {item.item_id: item.amount for item in result.pay_items}
@@ -206,7 +211,7 @@ def test_nonadherent_employer_pays_one_edr_outside_tfr() -> None:
     ) == Decimal("150.87")
 
 
-@pytest.mark.census(_CCNL)
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("contract", "hours", "expected"),
     [
@@ -228,7 +233,7 @@ def test_nonadherent_employer_pays_one_edr_outside_tfr() -> None:
 def test_the_edr_follows_the_hours_and_apprentice_rate(
     contract: Apprentice | Permanent, hours: int, expected: str
 ) -> None:
-    """Art. 74 bis, p. 156: €20 × 20/40, then × 55% for a qualifica year 2."""
+    """Art. 74 bis, p. 156: EUR 20 x 20/40, then x 55% for a qualifica year 2."""
     result = _january(contract=contract, hours=hours, level="3A")
     assert next(
         item.amount
@@ -237,7 +242,7 @@ def test_the_edr_follows_the_hours_and_apprentice_rate(
     ) == Decimal(expected)
 
 
-@pytest.mark.census(_CCNL)
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("share", "fund_tfr"),
     [("0.2894", "43.66"), ("1", "150.87")],

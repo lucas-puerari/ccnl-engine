@@ -78,7 +78,7 @@ def _hand(level: str, factor: str = "1") -> tuple[Decimal, ...]:
     )
 
 
-@pytest.mark.census(_C)
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("destination", "months", "paid_levels"),
     [
@@ -99,7 +99,7 @@ def test_professionalising_pay_at_transitions(
         assert _pay(destination, Apprentice(elapsed)) == _hand(paid)
 
 
-@pytest.mark.census(_C)
+@pytest.mark.census("alimentari-federalimentare")
 def test_first_level_training_includes_all_of_tem_and_iar() -> None:
     """Half the hours at school and half at 20% gives 10% of level 3A pay."""
     apprentice = Apprentice(
@@ -112,7 +112,7 @@ def test_first_level_training_includes_all_of_tem_and_iar() -> None:
     assert _pay("2", apprentice) == _hand("3A", "0.10")
 
 
-@pytest.mark.census(_C)
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("track", "year", "factor"),
     [
@@ -154,7 +154,7 @@ def test_first_level_work_uses_the_school_year_table(
     assert _pay("2", apprentice) == _hand("3A", factor)
 
 
-@pytest.mark.census(_C)
+@pytest.mark.census("alimentari-federalimentare")
 @pytest.mark.parametrize(
     ("duration", "elapsed", "paid"),
     [(12, 3, "2"), (24, 11, "3A"), (24, 12, "2")],

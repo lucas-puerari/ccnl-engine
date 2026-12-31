@@ -1,5 +1,7 @@
 """Dual apprenticeship passes service and worker category to its pay level."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 
@@ -16,6 +18,7 @@ from italian_payroll_engine.employment.inputs import Apprentice
 def test_first_level_apprentice_keeps_service_gated_category_element() -> None:
     """Food 3A: 160 work hours, base 1746.84 x .55 = 960.76.
 
+    Contingenza 525.83 x .55 = 289.21 and EDR 10.33 x .55 = 5.68.
     IAR 95.26 x .55 = 52.39, after twelve months; operai have no IAR TFR.
     """
     ccnl = load_ccnl("alimentari-federalimentare")
@@ -67,8 +70,8 @@ def test_first_level_apprentice_keeps_service_gated_category_element() -> None:
         Decimal("960.76"),
         Decimal(0),
         (
-            ("CONTINGENZA", Decimal(0), True),
-            ("EDR", Decimal(0), True),
+            ("CONTINGENZA", Decimal("289.21"), True),
+            ("EDR", Decimal("5.68"), True),
             ("IAR", Decimal("52.39"), False),
             ("MANCATA_CONTRATTAZIONE", Decimal(0), False),
         ),
