@@ -19,8 +19,7 @@ and tests too:
   fits fail.
 - Name gate: a module is named by its technical role (``ROLES``), or at
   the package root by a root module (``ROOT_MODULES``).  The modules named
-  otherwise are listed in ``names.json``; a new one fails, and so does a
-  listed one that is gone or now named by a role.
+  otherwise fail.
 - Marker gate: no file of the folders of ``MERGED`` holds a line a merge
   opens or closes a conflict with.
 
@@ -32,9 +31,9 @@ Usage::
     python scripts/architecture/check.py
     python scripts/architecture/check.py --update-baseline
 
-``--update-baseline`` rewrites both baselines from the tree, to record a
-module that shrank or was renamed; it refuses a module that grew, a new
-oversize module and a new module not named by a role.
+``--update-baseline`` rewrites the size baseline from the tree, to record a
+module that shrank; it refuses a module that grew or a new oversize module,
+and reports modules not named by a role.
 
 Exit codes:
     0   All checks pass.
@@ -59,7 +58,6 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "src" / "italian_payroll_engine"
 CONTRACT = ROOT / "docs" / "engine" / "architecture-contract.md"
 BASELINE = Path(__file__).resolve().with_name("baseline.json")
-NAMES = Path(__file__).resolve().with_name("names.json")
 
 PACKAGE = "italian_payroll_engine"
 MAX_LINES = 500
@@ -362,50 +360,16 @@ def misnamed(source: Path) -> list[str]:
     return found
 
 
-def check_names(source: Path, listed: list[str]) -> list[str]:
-    """Return every module of ``source`` that breaks the name ratchet.
+def check_names(source: Path) -> list[str]:
+    """Check the module names in ``source``.
 
     Returns:
-        One message per module not named by a role and not listed, and per
-        listed module that is gone or now named by a role.
+        One message per module not named by a role.
     """
-    current = set(misnamed(source))
     return [
         f"{module}: not named by a technical role ({', '.join(sorted(ROLES))})"
-        for module in sorted(current - set(listed))
-    ] + [
-        f"{module}: listed in names.json but gone or named by a role"
-        for module in sorted(set(listed) - current)
+        for module in misnamed(source)
     ]
-
-
-def load_names(path: Path) -> list[str]:
-    """Read the name baseline.
-
-    Returns:
-        The modules allowed a name that is not a role.
-    """
-    data: list[str] = json.loads(path.read_text(encoding="utf-8"))
-    return data
-
-
-def update_names(source: Path, path: Path) -> list[str]:
-    """Rewrite the name baseline from ``source`` unless a module is new.
-
-    Returns:
-        The new modules not named by a role; the baseline is left untouched
-        when there is any.
-    """
-    current = misnamed(source)
-    listed = set(load_names(path))
-    errors = [
-        f"{module}: not named by a technical role"
-        for module in current
-        if module not in listed
-    ]
-    if not errors:
-        path.write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
-    return errors
 
 
 def check_markers(root: Path) -> list[str]:
@@ -441,11 +405,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--update-baseline", action="store_true")
     args = parser.parse_args(argv)
     if args.update_baseline:
-        errors = update_baseline(SOURCE, BASELINE) + update_names(SOURCE, NAMES)
+        errors = update_baseline(SOURCE, BASELINE) + check_names(SOURCE)
     else:
         errors = check_imports(SOURCE, CONTRACT.read_text(encoding="utf-8"))
         errors += check_sizes(SOURCE, load_baseline(BASELINE))
-        errors += check_names(SOURCE, load_names(NAMES))
+        errors += check_names(SOURCE)
         errors += check_markers(ROOT)
     for error in errors:
         print(error)
