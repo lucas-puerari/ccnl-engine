@@ -67,7 +67,7 @@ def injury_comporto(
         span[1],
         serious_illness_kind=diagnosis,
     )
-    aggregate = bool(sick.ccnl.comporto_windows)
+    aggregate = sick.ccnl.comporto_calendar_year or bool(sick.ccnl.comporto_windows)
     if aggregate:
         sickness.history.check(episode, span[0])
     recorded = episode if aggregate else None

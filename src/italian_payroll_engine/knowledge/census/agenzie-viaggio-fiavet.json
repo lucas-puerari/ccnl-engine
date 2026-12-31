@@ -1343,11 +1343,13 @@
         "section": "Articolo 171"
       },
       "discriminant": "oncological_extra",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement oncology-specific unpaid extension beyond 120 days; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_comporto_text.py::test_approved_unpaid_extension_suspends_pay_and_ratei[oncological]"
+      ],
+      "remediation": "Keep the same unpaid treatment for certified oncology days beyond 120; use the further days stated in the timely medical certificate."
     },
     {
       "id": "sickness_tuberculosis_seniority",
@@ -1373,11 +1375,13 @@
         "section": "Articolo 170"
       },
       "discriminant": "unpaid_extra_120",
-      "rule": "",
-      "calculation": "src/italian_payroll_engine: sickness",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement up to 120 additional unpaid days with no accrual; collect exact test."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules.reasons",
+      "calculation": "absence_deduction",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_comporto_text.py::test_approved_unpaid_extension_suspends_pay_and_ratei[ordinary]"
+      ],
+      "remediation": "Suspend wages and accrual on an approved one-time certified extension up to 120 days; count service separately if employment resumes."
     },
     {
       "id": "sunday_holiday_november_fourth",
@@ -2045,11 +2049,13 @@
         "section": "Articoli 169-170"
       },
       "discriminant": "shared_retention",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.injury",
-      "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Combine sickness and injury in the 180-day calendar-year protection; retain the fixed-term cap and certified unpaid extension under Article 170."
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.injury.shared_comporto",
+      "calculation": "sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_comporto_text.py::test_injury_uses_the_last_day_of_the_shared_annual_pool"
+      ],
+      "remediation": "Count covered sickness and work injury together in the 180-day calendar year; the fixed term and any certified unpaid leave remain separate."
     }
   ]
 }

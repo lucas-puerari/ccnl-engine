@@ -135,7 +135,11 @@ def _run_handlers(
     """
     tag, date_ctx = run
     terms = base_ctx.sickness
-    order = processing_order(events)
+    insured_rules = getattr(base_ctx.insured, "rules", None)
+    injury = getattr(insured_rules, "injury", None)
+    order = processing_order(
+        events, shared_injury_pool=getattr(injury, "shared_comporto", False)
+    )
     for i, event in order:
         _check_event_date(event, date_ctx, i)
     check_absences_off_sick_days(events)

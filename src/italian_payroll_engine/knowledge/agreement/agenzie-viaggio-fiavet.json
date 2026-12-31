@@ -5429,7 +5429,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "ec97b60f0ab296ea671b53f5557cf2eccbd3c9dbfc46b68660ddf3ec029fd4dc",
+    "source_hash": "6cff02673d81ce0b3f4e2f53f6ead7804f5ca115e19ac441b8b861a335152a40",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -6440,6 +6440,118 @@
               "effective_from": "2019-07-24"
             }
           }
+        },
+        {
+          "reason": "post_comporto_leave",
+          "suspends_accrual": true,
+          "retains_seniority": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "66",
+              "section": "Art. 170 cc. 1-3",
+              "quote": "senza retribuzione e senza diritto a maturazione di alcun istituto contrattuale"
+            },
+            "transformation": "Suspend wages and accrual on an approved one-time certified extension up to 120 days; count service separately if employment resumes. Employer attests the qualified absence and its duration; use the resumed reason only when continued employment preserves service under Art. 170 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:02:58",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "post_comporto_leave_resumed",
+          "suspends_accrual": true,
+          "retains_seniority": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "66",
+              "section": "Art. 170 cc. 1-3",
+              "quote": "senza retribuzione e senza diritto a maturazione di alcun istituto contrattuale"
+            },
+            "transformation": "Suspend wages and accrual on an approved one-time certified extension up to 120 days; count service separately if employment resumes. Employer attests the qualified absence and its duration; use the resumed reason only when continued employment preserves service under Art. 170 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:02:58",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "oncological_post_comporto_leave",
+          "suspends_accrual": true,
+          "retains_seniority": false,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "66",
+              "section": "Art. 171 cc. 1-2",
+              "quote": "il periodo di aspettativa generica di cui all’art. 170 sarà prorogato anche se eccedente i 120 giorni"
+            },
+            "transformation": "Keep the same unpaid treatment for certified oncology days beyond 120; use the further days stated in the timely medical certificate. Employer attests the qualified absence and its duration; use the resumed reason only when continued employment preserves service under Art. 170 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:02:58",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
+        },
+        {
+          "reason": "oncological_post_comporto_leave_resumed",
+          "suspends_accrual": true,
+          "retains_seniority": true,
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "ccnl-agenzie-viaggio-fiavet-2019",
+                "title": "CCNL agenzie di viaggio e turismo, testo firmato il 24 luglio 2019",
+                "kind": "associazione",
+                "url": "https://www.fiavet.lazio.it/wp-content/uploads/2020/01/CCNL-firmato_24_luglio_2019-1.pdf",
+                "sha256": "397cf5d201544ad9d803513c884508932924f650db791c428a9b530cee054ff7"
+              },
+              "page": "66",
+              "section": "Art. 171 cc. 1-2",
+              "quote": "il periodo di aspettativa generica di cui all’art. 170 sarà prorogato anche se eccedente i 120 giorni"
+            },
+            "transformation": "Keep the same unpaid treatment for certified oncology days beyond 120; use the further days stated in the timely medical certificate. Employer attests the qualified absence and its duration; use the resumed reason only when continued employment preserves service under Art. 170 c. 3.",
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T05:02:58",
+              "verification_status": "unverified",
+              "effective_from": "2019-07-24"
+            }
+          }
         }
       ]
     },
@@ -7050,8 +7162,9 @@
             "page": "65",
             "quote": "l'intera retribuzione per la giornata in cui avviene l'infortunio ed una indennità pari al sessanta per cento della normale retribuzione giornaliera per i tre giorni successivi (periodo di carenza)."
           },
-          "note": "Art. 168: “al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l’indennità per inabilità temporanea assoluta”. The 60% is solely employer waiting pay. Advance the full INAIL indemnity for permanent workers, conditional on INAIL authorization; no contractual top-up from the fourth day after injury. Refused advance recovery is not modelled."
-        }
+          "note": "Art. 168: “al lavoratore assunto a tempo indeterminato, a titolo di anticipazione, l’indennità per inabilità temporanea assoluta”. The 60% is solely employer waiting pay. Advance the full INAIL indemnity for permanent workers, conditional on INAIL authorization; no contractual top-up from the fourth day after injury. Refused advance recovery is not modelled. Art. 169 cc. 1-3 p. 66: \"i relativi periodi di assenza sono cumulabili\" in the 180-day calendar-year pool. Record the work injury for the sickness count but do not change its independent waiting pay or INAIL treatment. The fixed-term contract still ends on its own date."
+        },
+        "shared_comporto": true
       },
       "maternity": {
         "integration_rate": "1",

@@ -73,6 +73,25 @@ def test_common_comporto_band_end(
     )
 
 
+def test_calendar_year_pool_records_injury_without_changing_injury_pay() -> None:
+    """A yearly pool also accepts an injury when no integration bands exist."""
+    work = load_ccnl("agenzie-viaggio-fiavet").work_rules
+    assert work is not None
+    assert work.sickness_rules is not None
+    assert work.insured_absence is not None
+    injury = work.insured_absence.injury
+    assert injury is not None
+    start = date(2026, 3, 10)
+    sickness = SickPayRules(load_sick_pay_rates(), False, work.sickness_rules)
+    event = WorkInjuryEvent(start, start)
+    rules, recorded, issues = injury_comporto(
+        injury, event, (start, start), SicknessTerms(rules=sickness), 3
+    )
+    assert rules == injury
+    assert not issues
+    assert recorded == SicknessEpisode("work-injury:2026-03-10", start, start)
+
+
 def test_no_comporto_table_does_not_replace_injury_pay() -> None:
     """Without a sickness table the original injury treatment remains."""
     work = load_ccnl("bancari-abi").work_rules
