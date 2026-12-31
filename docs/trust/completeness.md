@@ -32,7 +32,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 15/127 | 112 requisiti, 111 esame | 0 | 3 |
 | [turismo-federalberghi](../contracts/register/turismo-federalberghi.md#prove) | ai_verified | 169/169 | 0 | 0 | 3 |
 | [turismo-federalberghi-alberghi-minori](../contracts/register/turismo-federalberghi-alberghi-minori.md#prove) | ai_verified | 167/167 | 0 | 0 | 3 |
-| [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 116/132 | 16 requisiti, 18 esame | 0 | 4 |
+| [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 129/132 | 3 requisiti, 5 esame | 0 | 4 |
 | [logistica-trasporto-confetra](../contracts/register/logistica-trasporto-confetra.md#prove) | ai_verified | 119/119 | 0 | 0 | 3 |
 | [logistica-trasporto-confetra-viaggiante](../contracts/register/logistica-trasporto-confetra-viaggiante.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
 | [metalmeccanico-artigianato](../contracts/register/metalmeccanico-artigianato.md#prove) | ai_verified | 203/203 | 0 | 0 | 3 |

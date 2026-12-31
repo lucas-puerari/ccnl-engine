@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 27 ottobre 2025 |
 | **Scadenza** | 31 dicembre 2024 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 116 su 132 |
+| **Clausole con risposta** | 129 su 132 |
 | **Ultimo controllo** | 28 dicembre 2026 |
 
 ## Minimo per livello
@@ -32,14 +32,14 @@ Gli importi sono lordi e mensili, a tempo pieno. Le mensilità sono 13 all'anno.
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 22 clausole, 7 calcolate"
+??? note "Paga base: 22 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Anticipo aumenti contrattuali | Art. 2 | non cambia la busta paga |
     | Anticipo aumenti contrattuali | Art. 2 c. 6 | calcolata |
     | Compenso per collaborazione intramuraria | Art. 33 cc. 1-2, 5 | non cambia la busta paga |
     | Compenso per collaborazione intramuraria | Art. 33 cc. 3, 5 | non cambia la busta paga |
-    | Compenso per formazione (2 clausole) | Art. 66 c. 17 | non ancora calcolata |
+    | Compenso per formazione (2 clausole) | Art. 66 c. 17 | calcolata |
     | Conservazione della retribuzione | Art. 18 c. 4 | non cambia la busta paga |
     | Conservazione della retribuzione | Art. 20 c. 1 | non cambia la busta paga |
     | Conservazione della retribuzione | Art. 23 cc. 2-3 | non cambia la busta paga |
@@ -72,7 +72,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Art. 25 c. 8 | calcolata |
     | Tredicesima | Art. 60 c. 4 | calcolata |
 
-??? note "Orario, straordinari e turni: 13 clausole, 10 calcolate"
+??? note "Orario, straordinari e turni: 13 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di turno | Art. 67 c. 2 | calcolata |
@@ -80,7 +80,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Orario di lavoro | Art. 27 c. 1 | calcolata |
     | Orario di lavoro | Art. 27 c. 13 | non cambia la busta paga |
     | Orario di lavoro | Art. 27 c. 14 | non cambia la busta paga |
-    | Prestazioni aggiuntive | Art. 32 c. 2 | non ancora calcolata |
+    | Prestazioni aggiuntive | Art. 32 c. 2 | calcolata |
     | Reperibilità | Art. 31 c. 7 | calcolata |
     | Straordinario | Art. 45 c. 7 | calcolata |
     | Straordinario (2 clausole) | Art. 47 c. 8 | calcolata |
@@ -94,12 +94,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Art. 45 c. 1 | non cambia la busta paga |
     | Domeniche e festività | Art. 67 c. 4 | calcolata |
 
-??? note "Ferie, permessi e congedi: 22 clausole, 8 calcolate"
+??? note "Ferie, permessi e congedi: 22 clausole, 11 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Aspettativa non retribuita | Art. 55 c. 3 | non ancora calcolata |
+    | Aspettativa non retribuita | Art. 55 c. 3 | calcolata |
     | Congedo per vittime di violenza | Art. 53 cc. 1, 3-5 | calcolata |
-    | Ferie | Art. 27 c. 4 | non ancora calcolata |
+    | Ferie | Art. 27 c. 4 | calcolata |
     | Ferie | Art. 35 c. 11 | calcolata |
     | Ferie | Art. 35 c. 13 | non cambia la busta paga |
     | Ferie | Art. 35 c. 4 | calcolata |
@@ -109,9 +109,9 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Art. 37 c. 4 | non cambia la busta paga |
     | Ferie | Art. 38 cc. 1-2 | non cambia la busta paga |
     | Ferie | Art. 51 c. 1 lett. a | calcolata |
-    | Ferie | Art. 75 c. 9 | non ancora calcolata |
+    | Ferie | Art. 75 c. 9 | calcolata |
     | Permessi per formazione | Art. 48 cc. 3-4 | non cambia la busta paga |
-    | Permessi per formazione | Art. 68 c. 2 | non ancora calcolata |
+    | Permessi per formazione | Art. 68 c. 2 | non cambia la busta paga |
     | Permessi per studio | Art. 62 c. 1 | calcolata |
     | Permessi per studio | Art. 62 c. 12 | non cambia la busta paga |
     | Permessi retribuiti | Art. 50 c. 1 lett. b | non cambia la busta paga |
@@ -142,7 +142,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo parentale | Art. 45 cc. 2-3 | calcolata |
     | Permessi legge 104 | Art. 39 c. 1 | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 32 clausole, 25 calcolate"
+??? note "Indennità, trasferte e rimborsi: 32 clausole, 27 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di funzione | Art. 15 | calcolata |
@@ -164,17 +164,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Indennità per unità disagiata (2 clausole) | Art. 68 c. 2 | calcolata |
     | Indennità professionale (8 clausole) | Tabella J | calcolata |
     | Rimborso spese di formazione | Art. 66 c. 8 | non cambia la busta paga |
-    | Rimborso spese di viaggio | Art. 91 c. 1 | non ancora calcolata |
-    | Rimborso spese di viaggio | Art. 91 c. 3 | non ancora calcolata |
+    | Rimborso spese di viaggio | Art. 91 c. 1 | calcolata |
+    | Rimborso spese di viaggio | Art. 91 c. 3 | calcolata |
 
-??? note "Part-time e contratti a termine: 5 clausole, 1 calcolata"
+??? note "Part-time e contratti a termine: 5 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Part-time | Art. 75 c. 10 | calcolata |
     | Part-time | Art. 75 c. 11 | non cambia la busta paga |
-    | Part-time | Art. 75 c. 2 | non ancora calcolata |
-    | Part-time | Art. 75 c. 5 | non ancora calcolata |
-    | Part-time | Art. 75 c. 6 | non ancora calcolata |
+    | Part-time | Art. 75 c. 2 | calcolata |
+    | Part-time | Art. 75 c. 5 | calcolata |
+    | Part-time | Art. 75 c. 6 | calcolata |
 
 ??? note "Fondi, previdenza e welfare: 1 clausola, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -194,11 +194,11 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenuta per sciopero | Art. 57 c. 2 | calcolata |
     | Trattenute sindacali | Art. 12 cc. 2-4 | calcolata |
 
-??? note "Fine del rapporto e TFR: 5 clausole, 4 calcolate"
+??? note "Fine del rapporto e TFR: 5 clausole, 5 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Preavviso | Art. 40 c. 5 | calcolata |
-    | Preavviso | Art. 51 c. 4 | non ancora calcolata |
+    | Preavviso | Art. 51 c. 4 | calcolata |
     | Preavviso | Art. 53 c. 1 | calcolata |
     | Preavviso | Art. 53 c. 9 | calcolata |
     | Trattamento di fine rapporto | Art. 62 c. 1 | calcolata |
