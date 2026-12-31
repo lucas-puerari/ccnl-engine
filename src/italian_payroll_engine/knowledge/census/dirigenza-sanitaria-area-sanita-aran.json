@@ -11,11 +11,13 @@
         "section": "Art. 21(3)"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:additional_services",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[7]",
       "calculation": "additional_services",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[additional-hours-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price approved non-guard additional service at EUR 80 per hour, keeping a higher approved regional rate separate."
     },
     {
       "id": "additional_services_night_guard",
@@ -26,11 +28,13 @@
         "section": "Art. 21(6)(d)"
       },
       "discriminant": "night_guard",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:additional_services",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[6]",
       "calculation": "additional_services",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[additional-guard-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay EUR 640 per approved additional night turn rather than the ordinary guard rate or an hourly total."
     },
     {
       "id": "annual_leave_first_three_years",
@@ -41,11 +45,14 @@
         "section": "Art. 9(4)"
       },
       "discriminant": "first_three_years",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.entitlement_tiers[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "26 days for a five-day rota are encoded; the quoted 30-day six-day rota is missing. Add the six-day tier and a collected CCNL-specific test for both rotas."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[5-35-26-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[6-35-30-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Credit 26 or 30 annual days in the entry tier using recognised public service, not just this employer’s hire date."
     },
     {
       "id": "annual_leave_five_days",
@@ -56,11 +63,13 @@
         "section": "Art. 9(2)"
       },
       "discriminant": "five_days",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.default_annual_days; work_rules.leave_rules.entitlement_tiers[1]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[5-36-28-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Credit 28 annual working days on the five-day rota after the first three years of recognised public service."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -71,11 +80,14 @@
         "section": "Art. 85(1)(a)"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.ferie_accrual",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_first_fixed_term_month[16-26-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_first_fixed_term_month[17-0-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Credit a fixed-term March from the 16th with 26/12 days; a March starting on the 17th has only fifteen days of service."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -86,11 +98,14 @@
         "section": "Art. 87(9)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.vertical_week_prorated",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_vertical_part_time_reduces_days[vertical-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_vertical_part_time_reduces_days[horizontal-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Use the working-day fraction for vertical part time; the same weekly hours spread across five days do not reduce annual days."
     },
     {
       "id": "annual_leave_six_days",
@@ -101,11 +116,13 @@
         "section": "Art. 9(3)"
       },
       "discriminant": "six_days",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_entry_and_established_leave[6-36-32-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Switch to 32 annual working days on the six-day rota after the entry period."
     },
     {
       "id": "annual_leave_termination_cashout",
@@ -116,11 +133,14 @@
         "section": "Art. 9(12)"
       },
       "discriminant": "termination_cashout",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:annual_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.leave_rules.termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_eligible_leave_is_cashed_out_at_exit[True-dirigenza-sanitaria-area-sanita-aran-348.01]",
+        "tests/knowledge/italian_payroll_engine/leave/test_health_manager_leave_text.py::test_only_eligible_leave_is_cashed_out_at_exit[False-dirigenza-sanitaria-area-sanita-aran-348.01]"
+      ],
+      "remediation": "At exit pay EUR 348.01 for the eligible unused March entitlement; do not pay if certification is negative."
     },
     {
       "id": "base_salary_ordinary",
@@ -131,13 +151,13 @@
         "section": "Art. 11(3)"
       },
       "discriminant": "ordinary",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:base_salary",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].base_salary.periods",
       "calculation": "base_salary",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_salary_tranche2"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-area-sanita-aran-specificity]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Check the EUR 3,846.60 monthly tabellare against the EUR 50,005.77 annual rate over thirteen payments."
     },
     {
       "id": "base_salary_trainee_prorated",
@@ -148,11 +168,13 @@
         "section": "Art. 86(7)"
       },
       "discriminant": "trainee_prorated",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:base_salary",
+      "rule": "repo/src/italian_payroll_engine/employment/full_time/rules.py",
       "calculation": "base_salary",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_trainee_salary_uses_thirty_two_over_thirty_eight[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "For a qualifying specializzando, prorate the standard monthly salary by the stated 32/38 hours to EUR 3,239.24."
     },
     {
       "id": "bilingualism_allowance_special_region",
@@ -167,7 +189,7 @@
       "calculation": "bilingualism_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Resolve the locally applicable bilingualism rate and eligibility before booking the monthly qualifying allowance."
     },
     {
       "id": "biological_rest_radiology",
@@ -182,7 +204,7 @@
       "calculation": "biological_rest",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Track annual biological rest separately from ordinary annual leave and prorate for months of actual radiological exposure."
     },
     {
       "id": "complex_director_allowance_all",
@@ -193,13 +215,13 @@
         "section": "Art. 16(1)"
       },
       "discriminant": "all",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:complex_director_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[1]",
       "calculation": "complex_director_allowance",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-area-sanita-aran-director]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Check that a non-medical complex-structure director receives the full national EUR 858.23 monthly instalment."
     },
     {
       "id": "consultation_proceeds_diagnostic_fifty_percent_cap",
@@ -214,7 +236,7 @@
       "calculation": "consultation_proceeds",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Cap the historical diagnostic proceeds at fifty percent of the relevant net revenue after the costs named in the article."
     },
     {
       "id": "consultation_proceeds_third_party_ninety_five_percent",
@@ -229,7 +251,7 @@
       "calculation": "consultation_proceeds",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Post ninety-five percent of the eligible third-party consultancy base with the employer share excluded."
     },
     {
       "id": "daily_divisor_all",
@@ -240,11 +262,13 @@
         "section": "Art. 59(3)"
       },
       "discriminant": "all",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_divisor_method; work_rules.absence_rules.daily_hours",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.daily_divisor_method",
       "calculation": "daily_divisor",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle uses 7.6 hours × hourly rate (156 divisor), not the quoted monthly remuneration / 26. Correct the daily divisor and collect a CCNL-specific /26 test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_an_absence_takes_off_the_whole_pay[dirigenza-sanitaria-area-sanita-aran-a-day]"
+      ],
+      "remediation": "Use the twenty-sixth daily quota to deduct EUR 175.94 for the worked example of one unpaid day."
     },
     {
       "id": "disciplinary_deduction_suspension",
@@ -259,7 +283,7 @@
       "calculation": "disciplinary_deduction",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Classify a certified disciplinary suspension as unpaid for the specified service days and apply the relevant accrual consequences."
     },
     {
       "id": "disciplinary_fine_two_hundred_to_five_hundred",
@@ -274,7 +298,7 @@
       "calculation": "disciplinary_fine",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Add a currency-denominated sanction range instead of using the unrelated cap based on hours or a fraction of daily pay."
     },
     {
       "id": "exclusivity_allowance_complex_structure",
@@ -285,11 +309,13 @@
         "section": "Art. 64(3), table"
       },
       "discriminant": "complex_structure",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[25]",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2000-STRUTTURA_COMPLESSA-1804.70]"
+      ],
+      "remediation": "Pay the other health rate of EUR 1804.70 for the complex-structure appointment irrespective of career band."
     },
     {
       "id": "exclusivity_allowance_five_to_fifteen_years",
@@ -300,11 +326,13 @@
         "section": "Art. 64(3), table"
       },
       "discriminant": "five_to_fifteen_years",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[27]",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2019-5_15_ANNI-565.09]"
+      ],
+      "remediation": "Pay the other health rate of EUR 565.09 for the middle career band."
     },
     {
       "id": "exclusivity_allowance_negative_evaluation",
@@ -319,7 +347,7 @@
       "calculation": "exclusivity_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Switch a complex director to the eligible lower exclusivity band when the negative assessment and resulting appointment change take effect."
     },
     {
       "id": "exclusivity_allowance_nonexclusive_zero",
@@ -330,11 +358,13 @@
         "section": "Art. 20(1)(e)"
       },
       "discriminant": "nonexclusive_zero",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[27].excluded_roles",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_nonexclusive_position_keeps_only_reduced_fixed_pay[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Remove the exclusivity instalment once the non-exclusive relationship applies, rather than reducing it by the position percentage."
     },
     {
       "id": "exclusivity_allowance_over_fifteen_years",
@@ -345,11 +375,13 @@
         "section": "Art. 64(3), table"
       },
       "discriminant": "over_fifteen_years",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[28]",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2008-OLTRE_15_ANNI-1315.07]"
+      ],
+      "remediation": "Pay the other health rate of EUR 1315.07 for the most experienced band."
     },
     {
       "id": "exclusivity_allowance_part_time_full",
@@ -360,11 +392,13 @@
         "section": "Art. 87(10)"
       },
       "discriminant": "part_time_full",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[26].part_time_proportionable",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2024-FINO_5_ANNI-166.86]"
+      ],
+      "remediation": "Keep the full EUR 166.86 exclusivity rate at 19/38 hours even though ordinary pay is reduced by half."
     },
     {
       "id": "exclusivity_allowance_under_five_years",
@@ -375,11 +409,13 @@
         "section": "Art. 64(3), table"
       },
       "discriminant": "under_five_years",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:exclusivity_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[26]",
       "calculation": "exclusivity_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_exclusivity_is_paid_in_full_at_reduced_hours[dirigenza-sanitaria-area-sanita-aran-2024-FINO_5_ANNI-166.86]"
+      ],
+      "remediation": "Pay the other health rate of EUR 166.86 for the first service band."
     },
     {
       "id": "guard_allowance_emergency_room",
@@ -390,11 +426,13 @@
         "section": "Art. 29(5)"
       },
       "discriminant": "emergency_room",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:guard_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[4]",
       "calculation": "guard_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[emergency-guard-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Classify a qualifying in-hours emergency guard separately to pay EUR 120 in place of EUR 100."
     },
     {
       "id": "guard_allowance_night_or_holiday",
@@ -405,11 +443,13 @@
         "section": "Art. 29(5)"
       },
       "discriminant": "night_or_holiday",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:guard_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[2]",
       "calculation": "guard_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[ordinary-guard-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price each ordinary in-hours night or holiday guard at EUR 100, inclusive of the ordinary night and holiday supplements."
     },
     {
       "id": "health_specificity_nonmedical",
@@ -420,13 +460,13 @@
         "section": "Art. 15(3)"
       },
       "discriminant": "nonmedical",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:health_specificity",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[0]",
       "calculation": "health_specificity",
       "state": "implemented",
       "scenarios": [
-        "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_specificita_allowance"
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_salary_text.py::test_monthly_salary_and_allowance[dirigenza-sanitaria-area-sanita-aran-specificity]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Divide the stipulated EUR 1,614.46 non-medical specificity allowance by thirteen to pay EUR 124.19 a month."
     },
     {
       "id": "hourly_divisor_all",
@@ -443,7 +483,7 @@
       "scenarios": [
         "tests/integration/italian_payroll_engine/catalog/loaders/test_data_contracts_a_5.py::TestLoadDirigenzaSanitariaAreaSanitaAran::test_dirigenza_sanitaria_area_sanita_aran_hourly_divisor"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Use the 156 divisor for ordinary hourly quotas under Art. 59(4)."
     },
     {
       "id": "judicial_police_allowance_inspector",
@@ -454,11 +494,13 @@
         "section": "Art. 19(1-2)"
       },
       "discriminant": "inspector",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:judicial_police_allowance",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[29]",
       "calculation": "judicial_police_allowance",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_monthly_working_condition_allowance[roles2-IND_POLIZIA_GIUDIZIARIA-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay an eligible inspector EUR 1,239.48 over twelve instalments, stopping in the month after eligibility ends."
     },
     {
       "id": "medical_visits_hourly",
@@ -469,11 +511,13 @@
         "section": "Art. 37(1-3)"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:medical_visits",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid[7]",
       "calculation": "medical_visits",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_ten_medical_hours_are_taken_off_and_paid_back[dirigenza-sanitaria-area-sanita-aran-293.23]"
+      ],
+      "remediation": "Replace the EUR 293.23 deduction for ten qualifying medical hours in full without deducting accessory pay."
     },
     {
       "id": "missing_hours_salary_deduction",
@@ -484,11 +528,13 @@
         "section": "Art. 27(15)"
       },
       "discriminant": "salary_deduction",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:missing_hours",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.absence_rules.hours",
       "calculation": "missing_hours",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_an_absence_takes_off_the_whole_pay[dirigenza-sanitaria-area-sanita-aran-two-hours]"
+      ],
+      "remediation": "Deduct EUR 58.65 for two unrecovered hours from the individual monthly pay under the 156 divisor."
     },
     {
       "id": "night_work_hourly",
@@ -499,11 +545,13 @@
         "section": "Art. 77(1)"
       },
       "discriminant": "hourly",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[0].rate.periods[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[0]",
       "calculation": "night_work",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[ordinary-night-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay EUR 2.74 for each ordinary hour from 22:00 to 06:00 outside the separately priced guard turn."
     },
     {
       "id": "on_call_hourly",
@@ -514,11 +562,14 @@
         "section": "Art. 30(7)"
       },
       "discriminant": "hourly",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:on_call",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.standby_rules",
       "calculation": "on_call",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[short-standby-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[full-standby-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price authorised standby at EUR 2 per hour, EUR 8 for four hours and EUR 24 for twelve; do not treat actual calls as standby."
     },
     {
       "id": "overtime_agile_work_zero",
@@ -533,7 +584,7 @@
       "calculation": "overtime",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Suppress an overtime event during agile work only when that mode legally excludes it under the agreement."
     },
     {
       "id": "overtime_day",
@@ -544,13 +595,13 @@
         "section": "Art. 8(3)"
       },
       "discriminant": "day",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.overtime_bands[0]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day4-weekday-30.72]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[overtime-day-dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Price three paid daytime overtime hours at EUR 30.72 each from March 2026."
     },
     {
       "id": "overtime_night_holiday",
@@ -561,13 +612,13 @@
         "section": "Art. 8(3)"
       },
       "discriminant": "night_holiday",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.overtime_bands[2]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day7-night_holiday-40.07]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[overtime-night-holiday-dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Pay EUR 40.07 per overtime hour that is both night and festive rather than adding the two premiums."
     },
     {
       "id": "overtime_night_or_holiday",
@@ -578,14 +629,14 @@
         "section": "Art. 8(3)"
       },
       "discriminant": "night_or_holiday",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:overtime",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.overtime_bands[1]",
       "calculation": "overtime",
       "state": "implemented",
       "scenarios": [
-        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day5-night-34.73]",
-        "tests/mutation/italian_payroll_engine/working_time/overtime/hourly/test_hourly_bands.py::test_dirigenza_hourly_band_is_paid[day6-holiday-34.73]"
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[overtime-night-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[overtime-holiday-dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Pay the shared EUR 34.73 hourly rate for either night-only or holiday-only overtime."
     },
     {
       "id": "overtime_sunday_rest_on_another_day",
@@ -602,7 +653,7 @@
       "scenarios": [
         "tests/knowledge/italian_payroll_engine/working_time/test_sunday_public_sector_text.py::test_the_sunday_overtime_of_the_public_sector[dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck 34.73 an hour, at night 40.07; the text does not define the festive day."
+      "remediation": "Use the festive overtime rate for the stated Sunday variant with weekly rest on another day; apply the higher rate at night."
     },
     {
       "id": "paid_leave_bereavement",
@@ -617,7 +668,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Add a full-pay bereavement event with three days per qualifying death and the documented seven-working-day window."
     },
     {
       "id": "paid_leave_disability_caregiver",
@@ -635,7 +686,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-law-104]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-law-104-by-the-hour]"
       ],
-      "remediation": "Recheck Art. 35 c. 1 (assenze previste da particolari disposizioni di legge), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 60)."
+      "remediation": "Preserve ordinary monthly pay during the permitted days or hours of qualifying disability caregiver leave."
     },
     {
       "id": "paid_leave_personal_hours",
@@ -650,7 +701,7 @@
       "calculation": "paid_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Track the eighteen-hour paid personal and family allowance, its first-hour minimum and consumption on a complete workday."
     },
     {
       "id": "paid_leave_wedding",
@@ -661,11 +712,13 @@
         "section": "Art. 33(2)"
       },
       "discriminant": "wedding",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:paid_leave",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.employer_paid[6]",
       "calculation": "paid_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_public_permits_text.py::test_a_marriage_of_fifteen_days_is_paid_whole[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Keep the whole month’s remuneration for fifteen consecutive days of eligible marriage leave."
     },
     {
       "id": "paid_union_assembly_all",
@@ -680,7 +733,7 @@
       "calculation": "paid_union_assembly",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Track the annual paid assembly-hour entitlement without withholding salary for an eligible attendance."
     },
     {
       "id": "parental_leave_child_illness",
@@ -698,7 +751,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-child-sickness]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_the_sickness_of_the_child[dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck Art. 41 c. 4 (congedi dei genitori), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 70)."
+      "remediation": "Pay the first thirty eligible child-illness days at the contractual rate and test the transition to unpaid leave."
     },
     {
       "id": "parental_leave_first_thirty_days",
@@ -716,7 +769,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-parental]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_thirty_first_day_of_parental_leave[dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck Art. 41 c. 3 (congedi dei genitori), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 69)."
+      "remediation": "Retain the individual remuneration for the first thirty shared parental days and verify the amount at the next day."
     },
     {
       "id": "position_guarantee_fifteen_to_nineteen",
@@ -727,11 +780,13 @@
         "section": "Art. 17(2)"
       },
       "discriminant": "fifteen_to_nineteen",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[23]",
       "calculation": "position_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2009-584.62-391.47-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Compare the assigned position with the EUR 7,600 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_guarantee_five_to_fourteen",
@@ -742,11 +797,13 @@
         "section": "Art. 17(2)"
       },
       "discriminant": "five_to_fourteen",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[22]",
       "calculation": "position_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2020-522.92-329.77-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Compare the assigned position with the EUR 6,798 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_guarantee_twenty_plus",
@@ -757,11 +814,13 @@
         "section": "Art. 17(2)"
       },
       "discriminant": "twenty_plus",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_guarantee",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[24]",
       "calculation": "position_guarantee",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_guaranteed_position[2005-700.00-506.85-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Compare the assigned position with the EUR 9,100 annual floor and subtract the actual variable position before paying the residual."
     },
     {
       "id": "position_pay_department_director",
@@ -776,7 +835,7 @@
       "calculation": "position_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Price the authorised departmental percentage against the correct national complex-structure ceiling and keep the variable supplement separate."
     },
     {
       "id": "position_pay_fixed_complex_health",
@@ -787,11 +846,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_complex_health",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[3]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_sc_medica-SC_MEDICA-1562.46]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1562.46 for the non-medical health complex structure without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_high_specialisation",
@@ -802,11 +863,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_high_specialisation",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[13]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_alta_specializzazione-ALTA_SPECIALIZZAZIONE-618.00]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 618.00 for the high-specialisation role without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_initial",
@@ -817,11 +880,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_initial",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[17]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_professionale_iniziale-PROFESSIONALE_INIZIALE-193.15]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 193.15 for the initial professional appointment without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_professional",
@@ -832,11 +897,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_professional",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[15]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_professionale-PROFESSIONALE-522.92]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 522.92 for the consultancy, study, research or comparable professional role without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_simple_department",
@@ -847,11 +914,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_simple_department",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[5]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_ss_dipartimentale-SS_DIPARTIMENTALE-1148.85]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1148.85 for the district or departmental simple structure without assuming any variable amount."
     },
     {
       "id": "position_pay_fixed_simple_internal",
@@ -862,11 +931,13 @@
         "section": "Art. 14(3), table"
       },
       "discriminant": "fixed_simple_internal",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[7]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_fixed_position[dirigenza-sanitaria-area-sanita-aran-incarico_ss-SS-1011.00]"
+      ],
+      "remediation": "Pay the fixed instalment of EUR 1011.00 for the internal simple structure without assuming any variable amount."
     },
     {
       "id": "position_pay_maximum_role",
@@ -881,7 +952,7 @@
       "calculation": "position_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Validate fixed plus variable appointment pay against the role-specific annual ceilings in the signed tables."
     },
     {
       "id": "position_pay_negative_evaluation",
@@ -896,7 +967,7 @@
       "calculation": "position_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Apply the assessed reduction to the covered position amount without treating the forty-percent maximum as a mandatory cut."
     },
     {
       "id": "position_pay_nonexclusive",
@@ -907,11 +978,13 @@
         "section": "Art. 14(9)"
       },
       "discriminant": "nonexclusive",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[16]",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_nonexclusive_position_keeps_only_reduced_fixed_pay[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay EUR 339.90 for a non-exclusive professional appointment, the 65% fixed position with no guarantee top-up."
     },
     {
       "id": "position_pay_signed_appointment",
@@ -922,11 +995,13 @@
         "section": "Art. 23(12)"
       },
       "discriminant": "signed_appointment",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:position_pay",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances",
       "calculation": "position_pay",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_health_manager_position_text.py::test_no_position_or_guarantee_without_appointment"
+      ],
+      "remediation": "Do not submit an appointment role until the appointment is signed; neither fixed position nor the guarantee is due without it."
     },
     {
       "id": "precautionary_suspension_criminal_half_base",
@@ -941,7 +1016,7 @@
       "calculation": "precautionary_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Keep the half-pay criminal precautionary entitlement distinct from unpaid disciplinary suspension and from any later restoration."
     },
     {
       "id": "precautionary_suspension_disciplinary_full_pay",
@@ -956,7 +1031,7 @@
       "calculation": "precautionary_suspension",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Carry salary for the eligible precautionary disciplinary interval and reconcile only the days later covered by a final unpaid sanction."
     },
     {
       "id": "radiology_risk_permanently_exposed",
@@ -967,11 +1042,13 @@
         "section": "Art. 78(2)"
       },
       "discriminant": "permanently_exposed",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:radiology_risk",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[31]",
       "calculation": "radiology_risk",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_monthly_working_condition_allowance[roles1-IND_RISCHIO_RADIOLOGICO_ESPOSTO-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Book EUR 103.29 per month while permanent exposure is certified, without requiring the specialist title."
     },
     {
       "id": "radiology_risk_physicists",
@@ -982,11 +1059,13 @@
         "section": "Art. 78(1)"
       },
       "discriminant": "physicists",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:radiology_risk",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#levels[0].fixed_allowances[30]",
       "calculation": "radiology_risk",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_monthly_working_condition_allowance[roles0-IND_RISCHIO_RADIOLOGICO_SPECIALISTA-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Pay the EUR 103.29 monthly radiology allowance once to qualifying specialists even if they also meet the exposure criterion."
     },
     {
       "id": "rehabilitation_leave_paid_two_hours",
@@ -1001,7 +1080,7 @@
       "calculation": "rehabilitation_leave",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Add a paid rehabilitation-hours ledger for qualifying treatment without charging the hours against personal permits."
     },
     {
       "id": "reinstatement_compensation_age_increment",
@@ -1016,7 +1095,7 @@
       "calculation": "reinstatement_compensation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Index the historic age increment by completed years at the relevant termination date and distinguish it from ordinary payment in lieu."
     },
     {
       "id": "reinstatement_compensation_unlawful_dismissal",
@@ -1031,7 +1110,7 @@
       "calculation": "reinstatement_compensation",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Price the awarded compensatory months within the contractual lower and upper bounds without substituting a default award."
     },
     {
       "id": "result_pay_nonexclusive_zero",
@@ -1046,7 +1125,7 @@
       "calculation": "result_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Reject result pay after the non-exclusive change takes effect while preserving eligible salary under the separate position rule."
     },
     {
       "id": "result_pay_performance",
@@ -1061,7 +1140,7 @@
       "calculation": "result_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Book the certified performance award using its awarded periodicity and contributory treatment."
     },
     {
       "id": "result_pay_top_performer",
@@ -1076,7 +1155,7 @@
       "calculation": "result_pay",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Check the minimum differential on the positive-performance population mean, not on the top manager’s own award."
     },
     {
       "id": "sickness_extra_unpaid",
@@ -1087,11 +1166,13 @@
         "section": "Art. 38(10)(d)"
       },
       "discriminant": "extra_unpaid",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]; work_rules.sickness_rules.max_duration_days",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.max_duration_days",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 50% final tier has no end date and max_duration_days=540 is a comporto limit, not a zero-pay rule for the extra period. Encode the unpaid period and collect a CCNL-specific post-comporto test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[dirigenza-sanitaria-area-sanita-aran-unpaid]"
+      ],
+      "remediation": "Pay no sickness cash after exhausting the ordinary 18-month retention window; additional job retention is unpaid."
     },
     {
       "id": "sickness_first_nine_months",
@@ -1104,9 +1185,11 @@
       "discriminant": "first_nine_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[0]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Verify the first-ten-day accessory-pay exception as well as the nine-month 100% tier in a collected CCNL-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[dirigenza-sanitaria-area-sanita-aran-full]"
+      ],
+      "remediation": "Pay the full daily quota in the first nine months outside the statutory first-ten-day accessory cut."
     },
     {
       "id": "sickness_fixed_term",
@@ -1121,7 +1204,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Prorate the sickness bands to the compensated or remaining contract period and retain full pay for the article’s short-episode exception."
     },
     {
       "id": "sickness_lifesaving_treatment",
@@ -1136,7 +1219,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Pay certified therapy days in full and exclude them from the ordinary sickness count, even after the paid window is exhausted."
     },
     {
       "id": "sickness_next_six_months",
@@ -1149,9 +1232,11 @@
       "discriminant": "next_six_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[2]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bound the 50% tier to months 13–18 and collect a CCNL-specific six-month test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[dirigenza-sanitaria-area-sanita-aran-half]"
+      ],
+      "remediation": "Pay half of the 175.94 daily quota in the third band, or EUR 87.97 for the Monday tested."
     },
     {
       "id": "sickness_next_three_months",
@@ -1164,9 +1249,11 @@
       "discriminant": "next_three_months",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.sickness_rules.tiers[1]",
       "calculation": "sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/sickness/test_health_manager_sickness_text.py::test_ordinary_sickness_band[dirigenza-sanitaria-area-sanita-aran-ninety]"
+      ],
+      "remediation": "Reduce the 175.94 daily quota by a rounded tenth, paying 158.35 in the second band."
     },
     {
       "id": "substitution_allowance_complex_structure",
@@ -1181,7 +1268,7 @@
       "calculation": "substitution_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Pay EUR 600 per eligible substitution month and release the first two months only when the assignment continues beyond them."
     },
     {
       "id": "substitution_allowance_district_simple",
@@ -1196,7 +1283,7 @@
       "calculation": "substitution_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Validate the highest district structure and backpay the first two continuous months once the EUR 300 rate becomes due."
     },
     {
       "id": "substitution_allowance_fifty_percent",
@@ -1211,7 +1298,7 @@
       "calculation": "substitution_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Price half the prescribed substituted appointment value using the actual incumbent reference for the assignment."
     },
     {
       "id": "sunday_holiday_festive_hour",
@@ -1222,11 +1309,13 @@
         "section": "Art. 77(2)"
       },
       "discriminant": "festive_hour",
-      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[1].rate.periods[0]",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.time_supplements.supplement_bands[1]",
       "calculation": "sunday_holiday",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The bundle pays the €2.55 national festive-hour base; test the CCNL-specific holiday event and confirm any employer increment separately."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/working_time/test_health_manager_work_text.py::test_price_of_an_authorised_event[ordinary-holiday-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price each ordinary festive hour at the national EUR 2.55 rate, apart from any local increase."
     },
     {
       "id": "supplementary_work_part_time_fifteen_percent",
@@ -1241,7 +1330,7 @@
       "calculation": "supplementary_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Apply the fifteen-percent supplement on global hourly pay within the monthly quota, or the annual quota for qualifying vertical hours."
     },
     {
       "id": "supplementary_work_part_time_twenty_five_percent",
@@ -1256,7 +1345,7 @@
       "calculation": "supplementary_work",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Track the monthly or vertical annual quota to identify hours that must be paid at twenty-five percent rather than fifteen."
     },
     {
       "id": "teaching_allowance_inside_hours",
@@ -1271,7 +1360,7 @@
       "calculation": "teaching_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Price actual in-schedule teaching at EUR 6 per hour without treating it as a night shift or applying part-time scaling twice."
     },
     {
       "id": "teaching_allowance_outside_hours",
@@ -1286,7 +1375,7 @@
       "calculation": "teaching_allowance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Use EUR 25.82 for each approved teaching hour outside the scheduled hours without duplicating ordinary overtime."
     },
     {
       "id": "termination_notice_death_or_disability",
@@ -1297,11 +1386,14 @@
         "section": "Art. 20(8)"
       },
       "discriminant": "death_or_disability",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.bands",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[death-dirigenza-sanitaria-area-sanita-aran-4176.12]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[incapacity-dirigenza-sanitaria-area-sanita-aran-4176.12]"
+      ],
+      "remediation": "Pay the employer notice band to the beneficiaries after death or for termination on certified permanent incapacity."
     },
     {
       "id": "termination_notice_employer",
@@ -1320,7 +1412,7 @@
         "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[30-8-15-8.5-dirigenza-sanitaria-area-sanita-aran]",
         "tests/mutation/italian_payroll_engine/termination/test_notice_tables.py::test_the_dirigenti_grow_by_fifteen_days_a_year[114-12-0-12-dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck bundle value and collected scenario after contract revision."
+      "remediation": "Verify the eight-month initial employer band, the half-year rounding and the twelve-month ceiling."
     },
     {
       "id": "termination_notice_fixed_term",
@@ -1331,11 +1423,15 @@
         "section": "Art. 85(4)"
       },
       "discriminant": "fixed_term",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.fixed_term_contract_notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[dismissal-60-4-dirigenza-sanitaria-area-sanita-aran-4176.12]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[resignation-60-2-dirigenza-sanitaria-area-sanita-aran-4176.12]",
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_fixed_term_health_manager_notice[dismissal-580-30-dirigenza-sanitaria-area-sanita-aran-4176.12]"
+      ],
+      "remediation": "Use one notice day per fifteen contracted days, cap at thirty, and round up the half notice owed on resignation."
     },
     {
       "id": "termination_notice_pay_basis",
@@ -1346,11 +1442,13 @@
         "section": "Art. 20(9)"
       },
       "discriminant": "pay_basis",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:termination_notice",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_the_indemnity_has_the_ratei[dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Use individual pay including exclusivity and the ongoing advance plus the recurring thirteenth-month share for the notice indemnity."
     },
     {
       "id": "termination_notice_resignation",
@@ -1363,9 +1461,11 @@
       "discriminant": "resignation",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.notice.bands[9]",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_notice_ratei_text.py::test_health_manager_special_exit[resignation-dirigenza-sanitaria-area-sanita-aran-4176.12]"
+      ],
+      "remediation": "Withhold the three-month recurring-pay equivalent if the resigning manager owes the entire notice period."
     },
     {
       "id": "termination_tfr_reinstated_pensioner",
@@ -1380,7 +1480,7 @@
       "calculation": "termination_tfr",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Determine the adjustment to public severance for the reinstated pensioner without duplicating the prior liquidation."
     },
     {
       "id": "thirteenth_month_days_365",
@@ -1393,9 +1493,11 @@
       "discriminant": "days_365",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle has the quoted value but no collected CCNL-specific test exercises this exact clause; add one covering its value and eligibility in 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[False-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Price the March exit on thirty-one 365ths of the monthly elements, not as one twelfth."
     },
     {
       "id": "thirteenth_month_unpaid_absence",
@@ -1408,9 +1510,12 @@
       "discriminant": "unpaid_absence",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#parameters.accrual_rule",
       "calculation": "thirteenth_month",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 365-day service-accrual rule is encoded, but unpaid-absence exclusion is not proven. Collect a CCNL-specific unpaid-absence accrual test and correct any mismatch."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[False-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/extra_month/test_health_manager_thirteenth_text.py::test_exit_thirteenth_is_per_service_day[True-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Exclude one certified unpaid calendar day from the March thirteenth accrual, leaving thirty 365ths."
     },
     {
       "id": "travel_reimbursement_advance",
@@ -1425,7 +1530,7 @@
       "calculation": "travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Account for the documented advance against the final reimbursement rather than paying both independently."
     },
     {
       "id": "travel_reimbursement_local",
@@ -1440,7 +1545,7 @@
       "calculation": "travel_reimbursement",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Verify which expenses qualify under the local mission rule before reimbursing the supported cost."
     },
     {
       "id": "union_dues_voluntary",
@@ -1451,11 +1556,16 @@
         "section": "Art. 13(1)"
       },
       "discriminant": "voluntary",
-      "rule": "ccnl/dirigenza-sanitaria-area-sanita-aran:union_dues",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.union_dues",
       "calculation": "union_dues",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_union_text.py::test_only_the_effective_monthly_delegation_withholds_dues[effective-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_union_text.py::test_only_the_effective_monthly_delegation_withholds_dues[not-yet-effective-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_union_text.py::test_only_the_effective_monthly_delegation_withholds_dues[no-delegation-dirigenza-sanitaria-area-sanita-aran]",
+        "tests/knowledge/italian_payroll_engine/personal_withholding/test_health_manager_union_text.py::test_only_the_effective_monthly_delegation_withholds_dues[no-second-charge-dirigenza-sanitaria-area-sanita-aran]"
+      ],
+      "remediation": "Withhold the authorised EUR 15 only from regular pay in effective months, without a second December deduction."
     },
     {
       "id": "violence_leave_ninety_days",
@@ -1473,7 +1583,7 @@
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_a_leave_paid_whole_leaves_the_month_as_it_was[dirigenza-sanitaria-area-sanita-aran-violence]",
         "tests/knowledge/italian_payroll_engine/absence/test_public_paid_leaves_text.py::test_the_violence_leave_lasts_the_days_of_the_agreement[dirigenza-sanitaria-area-sanita-aran]"
       ],
-      "remediation": "Recheck Art. 36 c. 3 (congedi per le donne vittime di violenza), CCNL Area Sanità 2019-2021, sottoscritto il 23 gennaio 2024 (ARAN) (PDF p. 61)."
+      "remediation": "Keep contractual pay during eligible violence leave and check the separately imposed ninety-day contractual limit."
     },
     {
       "id": "wage_advance_vacancy_ipca",
@@ -1488,7 +1598,7 @@
       "calculation": "wage_advance",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Separate the earlier conditional thirty- and fifty-percent IPCA rule from the current renewal advance and test actual applicable tranches."
     },
     {
       "id": "welfare_integrative_company",
@@ -1503,7 +1613,7 @@
       "calculation": "welfare_integrative",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Carry the locally granted welfare benefit as a fact; determine whether the article itself creates a nationally priced entitlement."
     },
     {
       "id": "work_schedule_thirty_eight_hours",
@@ -1518,7 +1628,7 @@
       "calculation": "work_schedule",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "7.6 daily hours implies 38 only for a five-day week; the bundle has no explicit 38-hour full-time weekly rule. Encode/verify weekly hours and collect a CCNL-specific test."
+      "remediation": "Store and verify a contractual default full-time schedule of thirty-eight hours without overriding a stated valid rota."
     },
     {
       "id": "work_schedule_trainee_thirty_two_hours",
@@ -1533,7 +1643,7 @@
       "calculation": "work_schedule",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Add the missing CCNL-specific bundle value and engine rule for this clause, then collect a CCNL-specific variant test for 2026–2027."
+      "remediation": "Distinguish the specializzando work schedule on five and six days, in addition to the already tested 32/38 salary ratio."
     },
     {
       "id": "workplace_injury_full_pay",
@@ -1544,11 +1654,13 @@
         "section": "Art. 40(1)"
       },
       "discriminant": "full_pay",
-      "rule": "Art. 40(1), PDF p. 69: work_rules.insured_absence.injury pays full fixed items in the waiting days and tops up ordinary INAIL after them, with a 36-month outside cap.",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/dirigenza-sanitaria-area-sanita-aran.json#work_rules.insured_absence.injury",
       "calculation": "workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "The fixed-pay cases are covered by test_area_sanita_absence_text.py. Model the distinct injury protection clock and granted grave-case extension at month 18, Art. 59(2)(c) result pay and legacy service cause. A day without an extension after month 18 has up to EUR 154.21 at stake before the insurer offset on EUR 4,009.26 monthly pay, plus any eligible result pay."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_area_sanita_absence_text.py::test_health_manager_injury[dirigenza-sanitaria-area-sanita-aran-6-703.75-527.81-55.23]"
+      ],
+      "remediation": "Replace the waiting-day deductions in full and pay the difference between the fourth day quota and the INAIL amount."
     }
   ]
 }

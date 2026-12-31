@@ -10,7 +10,7 @@
 | **Lavoratori** | 133.021 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 8 su 117 |
+| **Clausole con risposta** | 84 su 117 |
 
 [← Scheda del contratto](../dirigenza-sanitaria-medico-veterinaria-aran.md)
 
@@ -46,7 +46,7 @@ Semplificazioni documentate: 4. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 40 verified / 7 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 40 verified / 37 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -202,6 +202,9 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 | Livello | Descrizione | Minimo al mese | Dal |
 |---|---|---:|:---:|
+| `VETERINARIO_AD_ESAURIMENTO` | Closed non-exclusive veterinary classification | € 2,803.58 | 2024-01-01 |
+| `MEDICO_AD_ESAURIMENTO` | Closed non-exclusive medical classification | € 2,195.85 | 2024-01-01 |
+| `EX_MEDICO_CONDOTTO` | Former non-exclusive municipal physician (all-in pay) | € 683.83 | 2024-01-01 |
 | `DIRIGENTE` | Dirigente medico o veterinario SSN (rapporto esclusivo o non esclusivo) | € 3,846.60 | 2024-01-01 |
 
 ## Semplificazioni note
@@ -268,6 +271,14 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     PENSION FUND. Perseo Sirio (1% + 1% of the retribuzione utile ai fini del TFR). Enrolment is a fact: the silenzio-assenso of the hires from 2 January 2019 (accordo ARAN 16/09/2021) is not inferred, nor the three months a fixed term needs to enrol. The TFR conferred stays a notional INPS accrual.
     
     Art. 16 CCNL 27.2.2026 (art. 80 CCNL 23.1.2024): the indennità di direzione di struttura complessa, 11,157 EUR a year on 13 payments from 2024 (10,525 from 2022), is paid with the role 'direttore_sc' at 858.23 a month (809.62 before 2024); the yearly amount differs from 13 payments by 1 cent of rounding.
+    
+    State only authorised turns. ShiftWorkEvent.service ordinary_guard or emergency_guard prices guards within working hours; do not enter Art. 77 ordinary supplements for the same turn. additional_guard is a distinct authorised night turn. additional_service takes actual hours, not the guard count; a locally authorised total can be entered instead of the national hourly rate. State appropriate radiology or judicial-police role eligibility; the worker does not receive two radiology allowances.
+    
+    For vertical reduced hours, state the actual WorkPattern and the full-time rota so only the scheduled-day share of the leave accrues. For the entry entitlement state recognised service across public employers. Exit cashout requires affirmative eligibility; the stored exit rate is not a reconstruction of a different vintage of unused leave.
+    
+    For a retained non-exclusive classification under Art. 12, use MEDICO_AD_ESAURIMENTO, VETERINARIO_AD_ESAURIMENTO or EX_MEDICO_CONDOTTO instead of DIRIGENTE. These levels price the legacy salary line, or the all-inclusive amount for the former municipal physician; other retained entitlements, if any, need their specifically established individual amounts. The 2022/23 advances are not inferred from the ordinary salary.
+    
+    For a specializzando covered by Art. 86(4) and (7), agreement signed 23 January 2024, PDF p. 124, state 32 weekly hours and a 38-hour full-time reference: EUR 3,846.60 x 32/38 gives EUR 3,239.24 of monthly tabellare. The training contract stipend is not added.
     
     Stipendio tabellare da Art. 11 CCNL 27.02.2026: incremento +230€/mese da 1/1/2024, valore a regime 50.005,77€/anno per 13 mensilità = 3.846,60€/mese. Art. 11 riferisce Art. 61 comma 3 CCNL 23.1.2024 come base preesistente.
     
