@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import replace
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_UP, Decimal, localcontext
 from typing import TYPE_CHECKING
 
 import pytest
@@ -182,29 +182,33 @@ def test_week_facts_must_be_stated() -> None:
     """Neither the days nor the hours of the week are supplied by a default."""
     clause = _clause(UnpaidDayMethod.WEEK_HOURS, 167)
     terms = _terms(clause)
-    assert isinstance(
-        day_units(_EVENT, replace(terms, full_time_week_days=None), clause, _BASE),
-        Unstated,
-    )
-    assert isinstance(
-        day_units(_EVENT, replace(terms, full_time_weekly_hours=None), clause, _BASE),
-        Unstated,
-    )
+    for field in ("full_time_week_days", "full_time_weekly_hours"):
+        missing = day_units(_EVENT, replace(terms, **{field: None}), clause, _BASE)
+        assert isinstance(missing, Unstated)
+        assert missing.field == f"Employment.{field}"
     six_days = replace(terms, full_time_week_days=6)
     quota = resolve_absence(_EVENT, six_days)
     assert quota.amount == Decimal("79.84")
 
 
-def test_annual_pay_uses_listed_earnings_and_six_days() -> None:
-    """A 26th of EUR 26,000 / 12 at 90.66% is EUR 75.55, not EUR 76.92."""
+@pytest.mark.parametrize(
+    ("week_days", "divisor", "amount"), [(5, "21.5", "91.36"), (6, "26", "75.55")]
+)
+def test_annual_pay_uses_listed_earnings_and_completed_half_days(
+    week_days: int, divisor: str, amount: str
+) -> None:
+    """Annual EUR 26,000 at 90.66%, divided by 12 and 21.5 or 26 days."""
     clause = _clause(UnpaidDayMethod.ANNUAL_WEEK_DAYS).model_copy(
         update={"multiplier": Decimal("0.9066")}
     )
-    terms = replace(_terms(clause), full_time_week_days=6)
-    assert isinstance(day_units(_EVENT, terms, clause, _BASE), Unstated)
+    terms = replace(_terms(clause), full_time_week_days=week_days)
+    missing = day_units(_EVENT, terms, clause, _BASE)
+    assert isinstance(missing, Unstated)
+    assert missing.field == "AbsenceEvent.listed_annual_pay"
     event = replace(_EVENT, listed_annual_pay=Decimal(26000))
-    quota = resolve_absence(event, terms)
-    assert (quota.divisor, quota.amount) == (Decimal(26), Decimal("75.55"))
+    with localcontext(rounding=ROUND_UP):
+        quota = resolve_absence(event, terms)
+    assert (quota.divisor, quota.amount) == (Decimal(divisor), Decimal(amount))
 
 
 def test_fixed_day_cannot_price_vertical_part_time() -> None:

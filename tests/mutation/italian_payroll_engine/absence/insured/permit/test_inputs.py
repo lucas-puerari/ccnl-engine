@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
 from italian_payroll_engine.absence.insured.hours.inputs import LeaveHours
-from italian_payroll_engine.absence.insured.permit.inputs import DisabilityPermitEvent
+from italian_payroll_engine.absence.insured.permit.inputs import (
+    DisabilityPermitEvent,
+    InsuredPermitKind,
+)
 from italian_payroll_engine.errors import InvalidInputError
+from italian_payroll_engine.sickness.base.inputs import InpsSicknessBase
 
 _MARCH = (date(2026, 3, 1), date(2026, 3, 31))
 
@@ -74,6 +80,44 @@ def test_wrong_days_are_rejected(days: tuple[date, ...], match: str) -> None:
 
 
 _HOUR = LeaveHours(date(2026, 3, 2), Decimal(2))
+_MEDICAL = DisabilityPermitEvent((), (_HOUR,), kind=InsuredPermitKind.MEDICAL)
+
+
+@pytest.mark.parametrize(
+    ("field", "changes"),
+    [
+        ("kind", {"kind": "medical"}),
+        ("permit_base_pay", {"permit_base_pay": Decimal(1800)}),
+        ("kind", {"days": (date(2026, 3, 3),)}),
+        ("kind", {"hours": (LeaveHours(_HOUR.day, Decimal("0.5")),)}),
+        ("kind", {"hours": (LeaveHours(_HOUR.day, Decimal(11)),)}),
+        ("kind", {"hours": (LeaveHours(date(2025, 12, 31), Decimal(1)),)}),
+    ],
+)
+def test_medical_permit_rejection_names_the_field(
+    field: str, changes: dict[str, Any]
+) -> None:
+    """The medical permit counts hours only, starting in 2026."""
+    with pytest.raises(InvalidInputError) as rejected:
+        replace(_MEDICAL, **changes)
+    assert (rejected.value.field, rejected.value.feature) == (
+        f"DisabilityPermitEvent.{field}",
+        "disability_permits",
+    )
+
+
+def test_first_medical_day_and_tenth_hour_are_inclusive() -> None:
+    """One hour on January 1 and nine afterward can all be covered."""
+    first, last = date(2026, 1, 1), date(2026, 1, 2)
+    base = InpsSicknessBase(Decimal(1800), Decimal(0))
+    event = replace(
+        _MEDICAL,
+        hours=(LeaveHours(first, Decimal(1)), LeaveHours(last, Decimal(9))),
+        permit_base_pay=base,
+    )
+    assert event.within(first, last) == (first, last)
+    assert event.hours_within(first, last) == Decimal(10)
+    assert event.permit_base_pay == base
 
 
 @pytest.mark.parametrize(
