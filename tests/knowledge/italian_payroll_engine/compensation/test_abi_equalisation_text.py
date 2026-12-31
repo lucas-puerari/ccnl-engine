@@ -8,7 +8,7 @@ import pytest
 
 from italian_payroll_engine import EmployerProfile, Headcount
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import WeeklyHours
+from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 pytestmark = pytest.mark.census("bancari-abi")
@@ -67,3 +67,27 @@ def test_half_time_guarantee_and_tfr_categories() -> None:
     for level in ccnl.levels:
         guarantee = next(a for a in level.fixed_allowances if a.code == "ABI_GUARANTEE")
         assert guarantee.tfr_relevant == level.code.startswith("QD")
+
+
+@pytest.mark.parametrize(
+    ("level", "category", "increase"),
+    [("3A1", WorkerCategory.IMPIEGATO, "0"), ("QD3", WorkerCategory.QUADRO, "21.50")],
+)
+def test_only_quadri_include_the_guarantee_in_tfr(
+    level: str, category: WorkerCategory, increase: str
+) -> None:
+    """The art. 90 base changes by the recurring allowance only for quadri."""
+    bases = []
+    for premium in (True, False):
+        result = commercio_run(
+            ccnl_id="bancari-abi",
+            level_code=level,
+            category=category,
+            employer=EmployerProfile(
+                headcount=Headcount(20), second_level_premium=premium
+            ),
+        )
+        base = next(d for d in result.decisions if d.capability == "tfr").inputs["base"]
+        assert isinstance(base, Decimal)
+        bases.append(base)
+    assert bases[1] - bases[0] == Decimal(increase)

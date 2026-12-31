@@ -11,7 +11,11 @@ from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
 from italian_payroll_engine.leave.accrual.ferie.models import FerieAccrual
 from italian_payroll_engine.leave.accrual.models import AccrualFacts, MonthService
 from italian_payroll_engine.leave.accrual.patron.rules import PatronDay
-from italian_payroll_engine.leave.accrual.rules import accrue_month, month_service
+from italian_payroll_engine.leave.accrual.rules import (
+    accrue_month,
+    ferie_month_service,
+    month_service,
+)
 from italian_payroll_engine.leave.balance.models import LeaveAccount, LeaveBalance
 from italian_payroll_engine.leave.models import LeaveEntitlementTier, LeaveRules
 from italian_payroll_engine.leave.permit.models import (
@@ -67,6 +71,22 @@ def _rol(permit: PermitRules, **facts: object) -> tuple[Decimal, bool]:
     account = accrue_month(LeaveAccount(), rules, _facts(**facts))
     balance = account.balance(LeaveBucket.ROL, 2026)
     return balance.accrued_twelfths, balance.exact
+
+
+def test_ferie_service_changes_only_under_the_whole_absence_clause() -> None:
+    """Keep a partial suspension separate from hiring and from wholly unpaid months."""
+    suspended = MonthService(26, 31, known=False, working=22, weekdays=19)
+    employed = MonthService(31, 31, working=26, weekdays=23)
+    assert (
+        ferie_month_service(_facts(service=suspended), whole_absence=True) is suspended
+    )
+    partial = _facts(service=suspended, employment=employed, unpaid_share=_D("0.2"))
+    assert ferie_month_service(partial, whole_absence=False) is suspended
+    kept = ferie_month_service(partial, whole_absence=True)
+    assert (kept.served, kept.working, kept.weekdays, kept.known) == (31, 26, 23, False)
+    wholly = _facts(service=suspended, employment=employed, unpaid_share=_D(1))
+    lost = ferie_month_service(wholly, whole_absence=True)
+    assert (lost.served, lost.working, lost.weekdays, lost.known) == (0, 0, 0, False)
 
 
 def test_the_weekdays_of_a_month_that_starts_on_one() -> None:

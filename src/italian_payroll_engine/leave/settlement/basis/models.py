@@ -29,6 +29,8 @@ class LeaveTermination(BaseModel):
             paid at the hourly quota of the monthly pay (the monthly pay
             over the hourly divisor of the CCNL).  ``False`` when the text
             read gives no basis for them: they are not paid.
+        reduction_cashout: Source of the rule paying unused reduction hours
+            at the ordinary hourly quota on exit, separate from overtime.
         ferie_in_tfr: Whether the indemnity of the ferie enters the TFR base
             by the CCNL (Commercio art. 253 leaves it out, not the permits);
             ``None`` follows the policy of the pay item.
@@ -45,6 +47,7 @@ class LeaveTermination(BaseModel):
     ferie_divisor: Decimal | None = Field(default=None, gt=_ZERO)
     ferie_divisor_by_role: dict[str, Annotated[Decimal, Field(gt=_ZERO)]] = {}
     permits_hourly: bool
+    reduction_cashout: RuleProvenance | None = None
     ferie_in_tfr: bool | None = None
     permits_in_tfr: bool | None = None
     provenance: RuleProvenance | None = None

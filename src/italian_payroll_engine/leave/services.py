@@ -332,9 +332,7 @@ def run_leave(
         )
         account = accrue_banked(account, rules, ctx.request.events, bands)
         if rules.banked_reduction is not None:
-            account, election = accrue_reduction(
-                account, rules.banked_reduction, ctx.request
-            )
+            account, election = accrue_reduction(account, rules.banked_reduction, ctx)
             notices += election
     month = ctx.request.employer.flexibility_programme_month
     if rules is not None and rules.flexibility is not None:

@@ -20,6 +20,7 @@ the balance inexact
 from __future__ import annotations
 
 import calendar
+from dataclasses import replace
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING
@@ -131,6 +132,19 @@ def worked_weeks(
     return count
 
 
+def ferie_month_service(facts: AccrualFacts, *, whole_absence: bool) -> MonthService:
+    """Keep employment days under a rule that cuts only wholly unpaid months.
+
+    Returns:
+        The ferie service preserving employment month rules and absence certainty.
+    """
+    if not whole_absence or facts.employment is None:
+        return facts.service
+    if facts.unpaid_share == 1:
+        return replace(facts.service, served=0, working=0, weekdays=0)
+    return replace(facts.employment, known=facts.service.known)
+
+
 def _ferie(
     rules: LeaveRules, facts: AccrualFacts, before: int
 ) -> tuple[Decimal, bool, int] | None:
@@ -146,8 +160,11 @@ def _ferie(
     accrual = rules.ferie_accrual
     if accrual is None:
         return None
+    service = ferie_month_service(
+        facts, whole_absence=accrual.whole_month_absence is not None
+    )
     credited, exact, summed = paid_month_credit(
-        accrual.month_credit, facts.employment or facts.service, facts.service, before
+        accrual.month_credit, facts.employment or facts.service, service, before
     )
     day = facts.last_day
     days = rules.annual_days(ferie_months(rules, facts), day, facts.roles)
@@ -278,8 +295,12 @@ def _abolished_credit(
         if permit.abolished_scheduled_only
         else facts.festivities
     )
+    area_waiver = (
+        facts.full_time_week in permit.abolished_reduction_weeks
+        and not facts.fixed_term
+    )
     if (
-        facts.quadro
+        (facts.quadro or area_waiver)
         and permit.abolished_quadro_reduction_through is not None
         and facts.year <= permit.abolished_quadro_reduction_through
     ):

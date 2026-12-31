@@ -129,6 +129,8 @@ class PermitRules(BaseModel):
             (Terme art. 32), instead of a twelfth a month.
         abolished_scheduled_only: Credit an abolished holiday only when the
             worker's ordinary weekly schedule includes its weekday.
+        abolished_reduction_weeks: Full-time weeks for which permanent area
+            staff also give up the first qualifying day during the same period.
         abolished_quadro_reduction_through: Last year in which a quadro loses
             the first eligible abolished-holiday day (ABI art. 61 c. 5).
         absences_by_day: Whether an absence without pay takes off its share
@@ -185,6 +187,7 @@ class PermitRules(BaseModel):
     abolished_festivities: bool = False
     abolished_scheduled_only: bool = False
     abolished_quadro_reduction_through: int | None = Field(default=None, ge=1900)
+    abolished_reduction_weeks: frozenset[Decimal] = frozenset()
     absences_by_day: bool = False
     unpaid_days_unserved: bool = False
     parental_leave_unserved: bool = False
