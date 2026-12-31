@@ -272,6 +272,7 @@ source_paths = [
     "src/italian_payroll_engine/working_time/category/services.py",
     "src/italian_payroll_engine/period/context/agreement/category/services.py",
     "src/italian_payroll_engine/sickness/pay/handlers.py",
+    "src/italian_payroll_engine/sickness/pay/segment/rules.py",
     "src/italian_payroll_engine/variable_pay/travel/handlers.py",
     "src/italian_payroll_engine/variable_pay/arrears/handlers.py",
     "src/italian_payroll_engine/termination/handlers.py",

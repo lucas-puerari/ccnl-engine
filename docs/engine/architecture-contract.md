@@ -59,7 +59,7 @@ I sottodomini sono le cartelle sotto ogni concetto nell'[albero dei sorgenti](ht
 | `employment`, `employer` | Rapporto di lavoro e dati relativi; profilo del datore di lavoro |
 | `apprenticeship`, `seniority` | Percorsi e paga degli apprendisti; scatti e relativa progressione |
 | `working_time`, `absence` | Orario, straordinari, permessi; assenze |
-| `sickness` | Episodi, giorni di malattia, integrazione CCNL, indennità INPS, cumulo |
+| `sickness` | Episodi, giorni di malattia, integrazione CCNL, indennità INPS, cumulo. `pay/handlers.py` coordina il pagamento dell’episodio; `pay/segment/rules.py` calcola le quote del singolo segmento. |
 | `extra_month` | Tredicesima e quattordicesima: diritto, calendario, ratei, saldo, liquidazione |
 | `termination` | Eventi di cessazione e relativi handler |
 | `contribution` | Aliquote INPS, imponibili, massimale, minimo, NASpI, lavoro domestico, apprendisti, ENAM |
