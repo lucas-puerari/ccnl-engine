@@ -1362,7 +1362,7 @@
     "effective_from": "2022-01-01",
     "effective_until": "2024-12-31",
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
-    "source_hash": "6eb60d4b05fc378356550c6a1ed600454987fff17467ffc092d40ef2686cc54e",
+    "source_hash": "9328832a501e55bcaaa750a11779db1e58afc94d1faa6f444f6cf7fc97b71c41",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2102,12 +2102,82 @@
           ],
           "months": 4,
           "days": 0
+        },
+        {
+          "levels": [
+            "OPERATORI",
+            "OPERATORI_ESPERTI",
+            "ISTRUTTORI",
+            "FUNZIONARI_EQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 60,
+          "months": 2,
+          "notice_divisor": 2
+        },
+        {
+          "levels": [
+            "OPERATORI",
+            "OPERATORI_ESPERTI",
+            "ISTRUTTORI",
+            "FUNZIONARI_EQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "up_to_months": 120,
+          "months": 3,
+          "notice_divisor": 2
+        },
+        {
+          "levels": [
+            "OPERATORI",
+            "OPERATORI_ESPERTI",
+            "ISTRUTTORI",
+            "FUNZIONARI_EQ"
+          ],
+          "causes": [
+            "resignation"
+          ],
+          "months": 4,
+          "notice_divisor": 2
         }
       ],
       "starts": "day_after",
       "tfr_base": null,
+      "fixed_term_contract_notice": {
+        "contract_days": 15,
+        "maximum_days": 30,
+        "resignation_divisor": 2,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
+              "title": "CCNL Comparto Funzioni Locali 2022-2024",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2026/02/CCNL-Comparto-2022-2024-23-02-26.pdf",
+              "published_on": "2026-02-23",
+              "sha256": "b08e21d819f677203e914f4925afbdf0dcd916fc92c1cdb260a1144f4656cd08"
+            },
+            "page": "72-73",
+            "section": "Art. 52 c. 4",
+            "quote": "il termine di preavviso è fissato in un giorno per ogni periodo di lavoro di 15 giorni contrattualmente stabilito e, comunque, non può superare i 30 giorni"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T02:51:21Z",
+            "verification_status": "unverified",
+            "effective_from": "2026-02-24"
+          },
+          "note": "The later 2025-2027 text does not replace Art. 52. The 30-day ceiling only binds after a year. On an employer debt, count a leftover block in the worker's favour; on resignation count complete blocks before halving, then round the half up as expressly required. An Istruttore with a 46-day term gets 4 days instead of 3 on dismissal, about EUR 74 more."
+        }
+      },
       "provenance": {
-        "status": "verified",
+        "status": "derived",
         "location": {
           "source_document": {
             "document_id": "funzioni-locali-aran-notice-text",
@@ -2120,15 +2190,13 @@
           "section": "Art. 39, commi 1–4 e 9",
           "quote": "a) due mesi per dipendenti con anzianità di servizio fino a cinque anni; b) tre mesi per dipendenti con anzianità di servizio fino a dieci anni; c) quattro mesi per dipendenti con anzianità di servizio oltre dieci anni. 2. In caso di dimissioni del dipendente i termini di cui al comma 1 sono ridotti alla metà. 3. I termini di preavviso decorrono dal giorno successivo a quello di comunicazione della risoluzione del rapporto di lavoro."
         },
-        "transformation": "Bands proposed by a delegated search and checked band by band against the PDF by a separate session. A start day the text does not set is read as the day after the notice. C. 9 (p. 56) lists the pay of the indemnity and names 'il rateo della tredicesima mensilità maturato'. The other items it names (family allowance, indennità di comparto, the items already in the TFR) count as far as the run knows them. The notice is computed in the service 'a tutti gli effetti', which does not name the indemnity in the TFR base: tfr_base unset, out of it.",
+        "transformation": "Art. 39 remains in force under the later 2025-2027 agreement. C. 2 halves the employer's ladder for a resignation; the middle band is one calendar month and 15 days. C. 3 starts notice on the day after receipt. C. 9 names 'il rateo della tredicesima mensilità maturato'; family allowance, indennità di comparto and items already in TFR count to the extent known. The notice period counts towards service under c. 7; the indemnity is not stated as a TFR item, so tfr_base remains unset.",
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-11-01T18:19:31Z",
-          "verified_by": "claude-opus-5-5",
-          "verified_at": "2026-11-01T18:19:31Z",
-          "verification_status": "verified",
-          "review_id": "2026-11-01-ai-notice-2"
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T02:51:21Z",
+          "verification_status": "unverified",
+          "effective_from": "2026-02-24"
         }
       }
     },

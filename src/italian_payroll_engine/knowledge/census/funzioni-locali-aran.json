@@ -1991,14 +1991,16 @@
       "variant": "death",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 39(8)"
+        "section": "2022-2024 Art. 39(8), PDF p. 56"
       },
       "discriminant": "death",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/death identified (checked Art. 39(8)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/death from Art. 39(8) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "The stated death notice pays the employer-service band to the survivors; unused leave cashout is a distinct exit amount.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_death_notice_pays_the_employer_band"
+      ],
+      "remediation": "State the death and calculate the survivors' notice using the dismissal ladder unless a specific band applies."
     },
     {
       "id": "termination_notice_disciplinary_with_notice",
@@ -2006,14 +2008,16 @@
       "variant": "disciplinary_with_notice",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 72(9)(1)"
+        "section": "2019-2021 Art. 72(9)(1), PDF pp. 91-92"
       },
       "discriminant": "disciplinary_with_notice",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_with_notice identified (checked Art. 72(9)(1)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/disciplinary_with_notice from Art. 72(9)(1) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "The employer determines the sanction; a dismissal with notice uses the ordinary employer ladder and pays its unworked portion.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_disciplinary_dismissal_with_notice"
+      ],
+      "remediation": "Use the employer's with-notice classification and pay the unworked time; do not infer a sanction from conduct."
     },
     {
       "id": "termination_notice_disciplinary_without_notice",
@@ -2021,14 +2025,16 @@
       "variant": "disciplinary_without_notice",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2022-11-2022_11_16_comp-fl_2019-2021-pdf",
-        "section": "Art. 72(9)(2)"
+        "section": "2019-2021 Art. 72(9)(2), PDF p. 92"
       },
       "discriminant": "disciplinary_without_notice",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/disciplinary_without_notice identified (checked Art. 72(9)(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/disciplinary_without_notice from Art. 72(9)(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "A disciplinary dismissal the employer has classified as without notice generates no indemnity (EmploymentPeriod.just_cause).",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_disciplinary_dismissal_without_notice"
+      ],
+      "remediation": "Record the classification without notice as just cause and check the zero indemnity decision."
     },
     {
       "id": "termination_notice_employer_service_bands",
@@ -2036,14 +2042,19 @@
       "variant": "employer_service_bands",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 39(1)"
+        "section": "2022-2024 Art. 39(1), (3), PDF pp. 55-56"
       },
       "discriminant": "employer_service_bands",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/work_rules/notice/bands",
+      "rule": "work_rules.notice.bands pays two, three or four months by service; notice starts the day after receipt.",
       "calculation": "termination_notice",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle records up to 60 months: 2 months; up to 120: 3; thereafter: 4; dismissal only; collect exact variant-specific pytest node, and confirm the computing path and eligibility."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[five-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[over-five]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[ten-years]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[over-ten]"
+      ],
+      "remediation": "Check the next-day start and the boundary immediately after each inclusive service ceiling."
     },
     {
       "id": "termination_notice_fixed_term_early",
@@ -2051,14 +2062,18 @@
       "variant": "fixed_term_early",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 52(4)"
+        "section": "2022-2024 Art. 52(4), PDF pp. 72-73"
       },
       "discriminant": "fixed_term_early",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_early identified (checked Art. 52(4)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/fixed_term_early from Art. 52(4) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.notice.fixed_term_contract_notice: one notice day per 15 contracted days, maximum 30, half rounded up on resignation.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_fixed_term_early_notice[employer-partial-block]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_fixed_term_early_notice[worker-rounded-half]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_fixed_term_early_notice[long-term-cap]"
+      ],
+      "remediation": "Use agreed start and end dates, not the elapsed service, for the fifteen-day blocks and the ceiling."
     },
     {
       "id": "termination_notice_fixed_term_expiry",
@@ -2066,14 +2081,16 @@
       "variant": "fixed_term_expiry",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 51(10)"
+        "section": "2022-2024 Art. 51(10), PDF p. 69"
       },
       "discriminant": "fixed_term_expiry",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/fixed_term_expiry identified (checked Art. 51(10)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/fixed_term_expiry from Art. 51(10) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "An automatic expiry pays no notice. For a replacement ending on the incumbent's return, record the automatic end, not a dismissal.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_fixed_term_expires_without_notice"
+      ],
+      "remediation": "Close the term without a notice event when expiry or the substituted worker's return ends it automatically."
     },
     {
       "id": "termination_notice_indemnity_basis",
@@ -2081,14 +2098,16 @@
       "variant": "indemnity_basis",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 39(9)"
+        "section": "2022-2024 Art. 39(9), PDF p. 56"
       },
       "discriminant": "indemnity_basis",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/indemnity_basis identified (checked Art. 39(9)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/indemnity_basis from Art. 39(9) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "The ordinary Art. 39 base is individual monthly salary plus compartment allowance and the thirteenth rateo. Declare other eligible end-of-service pay and any family allowance separately.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_employer_ladder[five-years]"
+      ],
+      "remediation": "Keep the compartment allowance on twelve months while the individual salary also supplies the thirteenth rateo."
     },
     {
       "id": "termination_notice_part_time_vertical",
@@ -2096,14 +2115,14 @@
       "variant": "part_time_vertical",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 55(9-ter)"
+        "section": "2022-2024 Art. 55(9-ter), (9-quater), PDF p. 78"
       },
       "discriminant": "part_time_vertical",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/part_time_vertical identified (checked Art. 55(9-ter)).",
+      "rule": "A full-time theoretical day count must be worked out on the actual vertical or mixed schedule. Ordinary calendar bands do not represent that conversion.",
       "calculation": "",
       "state": "absent",
       "scenarios": [],
-      "remediation": "Model termination_notice/part_time_vertical from Art. 55(9-ter) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "remediation": "Add a notice clock that converts the full-time term to theoretical workdays, then counts only days worked on the vertical or mixed schedule."
     },
     {
       "id": "termination_notice_probation",
@@ -2111,14 +2130,16 @@
       "variant": "probation",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 21(6)"
+        "section": "2022-2024 Art. 21(6), PDF p. 32"
       },
       "discriminant": "probation",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/probation identified (checked Art. 21(6)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/probation from Art. 21(6) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "Given a permitted exit after half of probation, the stated probation end triggers the existing zero-notice path. Eligibility to exit remains an employer fact.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_exit_after_half_of_probation_has_no_notice"
+      ],
+      "remediation": "Supply the active probation end and apply the waiver only to an exit the employer has established as valid."
     },
     {
       "id": "termination_notice_resignation_half",
@@ -2126,14 +2147,18 @@
       "variant": "resignation_half",
       "source": {
         "document_id": "aranagenzia-it-wp-content-uploads-2026-02-ccnl-comparto-2022-2024-23-02-26-pdf",
-        "section": "Art. 39(2)"
+        "section": "2022-2024 Art. 39(2), PDF p. 55"
       },
       "discriminant": "resignation_half",
-      "rule": "No clause-specific value in src/italian_payroll_engine/knowledge/agreement/funzioni-locali-aran.json#/ or computing path for termination_notice/resignation_half identified (checked Art. 39(2)).",
-      "calculation": "",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Model termination_notice/resignation_half from Art. 39(2) (including its eligibility, amounts and dates where applicable) in the agreement bundle and engine; collect an exact funzioni-locali-aran pytest node."
+      "rule": "work_rules.notice.bands uses notice_divisor 2 for resignation, with a calendar month and 15 days in the middle band.",
+      "calculation": "termination_notice",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_resignation_halves_employer_notice[one-month]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_resignation_halves_employer_notice[month-and-half]",
+        "tests/knowledge/italian_payroll_engine/termination/test_local_authorities_notice_text.py::test_resignation_halves_employer_notice[two-months]"
+      ],
+      "remediation": "Halve the selected service band rather than defaulting to an employer-length debt on resignation."
     },
     {
       "id": "termination_tfr_salary_tranches",
