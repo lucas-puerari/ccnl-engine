@@ -20,18 +20,29 @@ Hired on 1 June 2025, dismissed on 10 March 2026, by hand:
   14 / 12 x 4 = 14042.05, where the clause alone gives 12036.04;
 - Dirigenza sanitaria art. 20 c. 9 (p. 28): the pay of art. 59 c. 2 lett. c)
   of 2024, a list without the 13th, that names the tabellare and not its advance,
-  which is counted.  Eight months: (3846.60 + 38.47 of
-  the advance + 124.19) x 13 / 12 x 8 = 34746.92, 32074.08 without the rateo.
+  which is counted. Art. 59 c. 2 lett. b) also includes exclusivity.
+  Other health managers: (3846.60 + 38.47 + 124.19 + 166.86) x 13 / 12 x 8
+  = 36193.04, or 33408.96 without the rateo.
+  Medical/veterinary: (3846.60 + 38.47 + 728.15 + 246.11) x 13 / 12 x 8
+  = 42114.19, or 38874.64 without the rateo.
 """
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, timedelta
 from decimal import Decimal
 
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
+    EmploymentPeriod,
+    FixedTerm,
+    Permanent,
+    TerminationCause,
+)
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 from tests.knowledge.italian_payroll_engine.termination.builders import (
     Leaver,
     decision,
@@ -49,9 +60,17 @@ _HIRED, _ACT = date(2025, 6, 1), date(2026, 3, 10)
         ("formazione-professionale", "V", "6687.30"),
         ("trasporto-ferroviario-agens", "C1", "7200.55"),
         ("trasporto-ferroviario-agens", "Q1", "14042.05"),
-        ("dirigenza-sanitaria-area-sanita-aran", "DIRIGENTE", "34746.92"),
+        ("dirigenza-sanitaria-area-sanita-aran", "DIRIGENTE", "36193.04"),
+        ("dirigenza-sanitaria-medico-veterinaria-aran", "DIRIGENTE", "42114.19"),
     ],
-    ids=["unsic", "formazione", "ferrovie", "ferrovie-quadri", "dirigenza"],
+    ids=[
+        "unsic",
+        "formazione",
+        "ferrovie",
+        "ferrovie-quadri",
+        "dirigenza-sanitaria-area-sanita-aran",
+        "dirigenza-sanitaria-medico-veterinaria-aran",
+    ],
 )
 def test_the_indemnity_has_the_ratei(ccnl_id: str, level: str, amount: str) -> None:
     """Each on its own ground: the clause or art. 2121 c.c."""
@@ -97,3 +116,109 @@ def test_a_list_of_the_tfr_pay_leaves_the_indemnity_out(ccnl_id: str) -> None:
     assert work.notice is not None
 
     assert work.notice.tfr_base is False
+
+
+@pytest.mark.parametrize(
+    ("agreement", "month_pay"),
+    [
+        ("dirigenza-sanitaria-area-sanita-aran", "4176.12"),
+        ("dirigenza-sanitaria-medico-veterinaria-aran", "4859.33"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("cause", "contractual_days", "notice"),
+    [
+        (TerminationCause.DISMISSAL, 60, 4),
+        (TerminationCause.RESIGNATION, 60, 2),
+        (TerminationCause.DISMISSAL, 580, 30),
+    ],
+)
+def test_fixed_term_health_manager_notice(
+    agreement: str,
+    month_pay: str,
+    cause: TerminationCause,
+    contractual_days: int,
+    notice: int,
+) -> None:
+    """Art. 85(4): 60 / 15 is four days, half on resignation; 580 caps at 30.
+
+    Pay the days over 30 at recurring monthly pay times 13/12.
+    """
+    hired = date(2026, 3, 1)
+    ended = date(2026, 3, 31)
+    term = hired + timedelta(days=contractual_days - 1)
+    result = commercio_run(
+        NoticeIndemnityEvent(
+            ended, withheld_from_worker=cause is TerminationCause.RESIGNATION
+        ),
+        ccnl_id=agreement,
+        level_code="DIRIGENTE",
+        contract_type=FixedTerm(term_ends_on=term),
+        employment_period=EmploymentPeriod(
+            hired, ended, ended_by=cause, just_cause=False
+        ),
+    )
+    code = (
+        "notice_indemnity_due"
+        if cause is TerminationCause.DISMISSAL
+        else "notice_withheld_from_worker"
+    )
+    actual = decision(result, code)
+    assert actual.inputs["unworked_days"] == str(notice)
+    assert actual.amount == (Decimal(month_pay) * 13 * notice / 360).quantize(
+        Decimal("0.01")
+    )
+
+
+@pytest.mark.parametrize(
+    ("agreement", "month_pay"),
+    [
+        ("dirigenza-sanitaria-area-sanita-aran", "4176.12"),
+        ("dirigenza-sanitaria-medico-veterinaria-aran", "4859.33"),
+    ],
+)
+@pytest.mark.parametrize(
+    ("cause", "incapacity", "months", "code"),
+    [
+        pytest.param(
+            TerminationCause.DEATH, False, 8, "notice_indemnity_due", id="death"
+        ),
+        pytest.param(
+            TerminationCause.DISMISSAL, True, 8, "notice_indemnity_due", id="incapacity"
+        ),
+        pytest.param(
+            TerminationCause.RESIGNATION,
+            False,
+            3,
+            "notice_withheld_from_worker",
+            id="resignation",
+        ),
+    ],
+)
+def test_health_manager_special_exit(
+    agreement: str,
+    month_pay: str,
+    cause: TerminationCause,
+    incapacity: bool,
+    months: int,
+    code: str,
+) -> None:
+    """Art. 20: eight paid months on death or incapacity; three on resignation."""
+    resigned = cause is TerminationCause.RESIGNATION
+    result = commercio_run(
+        NoticeIndemnityEvent(_ACT, withheld_from_worker=resigned),
+        ccnl_id=agreement,
+        level_code="DIRIGENTE",
+        contract_type=Permanent(),
+        employment_period=EmploymentPeriod(
+            _HIRED,
+            _ACT,
+            ended_by=cause,
+            just_cause=None if cause is TerminationCause.DEATH else False,
+            permanent_incapacity=incapacity,
+        ),
+    )
+    actual = decision(result, code)
+    assert actual.amount == (Decimal(month_pay) * 13 * months / 12).quantize(
+        Decimal("0.01")
+    )

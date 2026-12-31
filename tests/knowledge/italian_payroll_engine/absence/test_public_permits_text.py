@@ -53,7 +53,7 @@ _POSTS = {
     "dirigenza-funzioni-centrali-aran": ("SECONDA_FASCIA", _DIRIGENTE, "5001.62"),
     "dirigenza-funzioni-locali-aran": ("DIRIGENTE", _DIRIGENTE, "3885.07"),
     "dirigenza-istruzione-ricerca-aran": ("SECONDA_FASCIA", _DIRIGENTE, "5001.61"),
-    "dirigenza-sanitaria-area-sanita-aran": ("DIRIGENTE", _DIRIGENTE, "4009.26"),
+    "dirigenza-sanitaria-area-sanita-aran": ("DIRIGENTE", _DIRIGENTE, "4574.35"),
     "dirigenza-sanitaria-medico-veterinaria-aran": (
         "DIRIGENTE",
         _DIRIGENTE,
@@ -193,8 +193,8 @@ def test_the_medical_hours_are_paid_whole(ccnl: str, hours: tuple[str, ...]) -> 
     ("ccnl", "ten_hours"),
     [
         (_FC, "117.60"),
-        # CCNL 23.1.2024 art. 59 c. 4 (96): 4,009.26 / 156 x 10, 5,606.55 / 156 x 10.
-        ("dirigenza-sanitaria-area-sanita-aran", "257.00"),
+        # Art. 59(4), p. 96: 4,574.35 / 156 x 10, 5,606.55 / 156 x 10.
+        ("dirigenza-sanitaria-area-sanita-aran", "293.23"),
         ("dirigenza-sanitaria-medico-veterinaria-aran", "359.39"),
     ],
 )

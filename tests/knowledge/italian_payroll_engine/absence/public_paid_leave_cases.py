@@ -157,16 +157,17 @@ POSTS = {
         "366.78",
         "308.74",
     ),
-    # CCNL 23.1.2024 art. 59 c. 3 (p. 96), "per 26": 4,009.26 / 26 x 5.
+    # Art. 59(3), p. 96: 4,574.35 (including 565.09 exclusivity) / 26 x 5.
+    # Reduced cash for pension: 4,398.41 x 8.85% and 23.8%; unpaid: 3,694.67 x 8.85%.
     "dirigenza-sanitaria-area-sanita-aran": _Post(
         "DIRIGENTE",
         _DIRIGENTE,
-        "4009.26",
-        "771.01",
-        "154.20",
-        "341.17",
-        "917.50",
-        "286.59",
+        "4574.35",
+        "879.68",
+        "175.94",
+        "389.26",
+        "1046.82",
+        "326.98",
         "232.44",
     ),
     # 5,606.55 / 26 x 5 = 1,078.18; its elements are rounded apart, a cent more.

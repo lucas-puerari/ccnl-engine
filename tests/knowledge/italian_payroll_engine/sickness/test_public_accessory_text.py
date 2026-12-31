@@ -10,7 +10,8 @@ One March 2026 day, in EUR (round the full quota and the cut separately):
 - Local executive: (3,846.60 + 38.47) / 30 = 129.50 (no accessory).
 - Central and education executives: (3,846.60 or 3,846.59 + 1,116.55
   + 38.47) / 30 = 166.72 (retain fixed position and the renewal advance).
-- Health executives, Art. 60: 187.22 - 858.23 / 26 = 154.21;
+- Health executives, Art. 60: including 1,804.70 director exclusivity,
+  the rounded quota is 256.63 - 858.23 / 26 = 223.62;
   physician executive with fixed position/exclusivity: 343.49 - 33.01
   = 310.48. The direction allowance is accessory in both.
 """
@@ -109,8 +110,8 @@ def _case(
             "dirigenza-sanitaria-area-sanita-aran",
             "DIRIGENTE",
             ("direttore_sc",),
-            "187.22",
-            "154.21",
+            "256.63",
+            "223.62",
         ),
         _case(
             "dirigenza-sanitaria-medico-veterinaria-aran",

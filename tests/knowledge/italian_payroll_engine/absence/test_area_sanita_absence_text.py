@@ -8,7 +8,8 @@ CCNL 23.1.2024 (pages of the PDF), kept by the CCNL of 27.2.2026 art. 3 c. 1:
   decurtazione della retribuzione e del trattamento economico accessorio, come
   determinato dall'art. 59".
 
-In March 2026 a dirigente sanitario has 4,009.26 a month, a medico 5,606.55.
+In March 2026 a dirigente sanitario has 4,574.35 a month (including
+565.09 for exclusivity), a medico 5,606.55.
 """
 
 from __future__ import annotations
@@ -31,9 +32,9 @@ _MEDICA = "dirigenza-sanitaria-medico-veterinaria-aran"
 @pytest.mark.parametrize(
     ("ccnl", "hours", "days", "off"),
     [
-        (_SANITARIA, "7.6", 1, "154.20"),
-        (_SANITARIA, "38", 5, "771.01"),
-        (_SANITARIA, "2", None, "51.40"),
+        (_SANITARIA, "7.6", 1, "175.94"),
+        (_SANITARIA, "38", 5, "879.68"),
+        (_SANITARIA, "2", None, "58.65"),
         (_MEDICA, "7.6", 1, "215.64"),
         (_MEDICA, "38", 5, "1078.18"),
         (_MEDICA, "2", None, "71.88"),
@@ -74,9 +75,9 @@ def test_an_absence_takes_off_the_whole_pay(
     ("ccnl", "last", "deduction", "waiting", "top_up"),
     [
         (_SANITARIA, 2, "0", "0", "0"),
-        (_SANITARIA, 3, "154.21", "154.21", "0"),
-        (_SANITARIA, 5, "462.61", "462.61", "0"),
-        (_SANITARIA, 6, "616.81", "462.61", "48.41"),
+        (_SANITARIA, 3, "175.94", "175.94", "0"),
+        (_SANITARIA, 5, "527.81", "527.81", "0"),
+        (_SANITARIA, 6, "703.75", "527.81", "55.23"),
         (_MEDICA, 2, "0", "0", "0"),
         (_MEDICA, 3, "215.65", "215.65", "0"),
         (_MEDICA, 5, "646.92", "646.92", "0"),
@@ -88,10 +89,10 @@ def test_health_manager_injury(
 ) -> None:
     """Art. 40, PDF p. 69; Art. 59, pp. 95-96: round the 1/26 per item.
 
-    Day one: 3846.60/26 + 124.19/26 + 38.47/26 gives 147.95 + 4.78 + 1.48.
-    On March 6 INAIL is 4009.26/156 x 38/6 x 13/12 x 60% = 105.80
-    after rounding; the fourth day quota is 616.81 - 462.61 = 154.20.
-    The engine rounds the fourth day separately for the 48.41 top-up.
+    Day one: (3846.60 + 124.19 + 565.09 + 38.47) / 26 gives 175.94.
+    On March 6 INAIL is 4574.35/156 x 38/6 x 13/12 x 60% = 120.71
+    after rounding; the fourth day quota is 703.75 - 527.81 = 175.94.
+    The employer pays the 55.23 difference.
     Medical: the items 3846.60, 728.15, 993.33 and 38.47 over 26 give
     147.95 + 28.01 + 38.21 + 1.48. On day four the insurer pays 5606.55/156
     x 38/6 x 13/12 x 60% = 147.95; 215.65 - 147.95 gives 67.70.
