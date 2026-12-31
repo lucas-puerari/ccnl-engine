@@ -129,14 +129,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Permessi retribuiti | Art. 57 c. 2 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Permessi retribuiti | Art. 58 c. 1 a-b [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
 
-??? note "Malattia e infortunio: 5 clausole, 1 calcolata"
+??? note "Malattia e infortunio: 5 clausole, 2 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Infortunio sul lavoro | Art. 51 c. 6 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Infortunio sul lavoro | Art. 56 c. 1 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
     | Malattia | Art. 38 c. 7 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
-    | Malattia | Art. 51 c. 4 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
-    | Malattia | Art. 51 c. 5 [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | non ancora calcolata |
+    | Malattia | Art. 51 c. 4 (PDF p. 47) [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
+    | Malattia | Art. 51 c. 5 (PDF p. 47) [↗](https://cislfp.it/wp-content/uploads/2024/11/CCNL-Federcasa-2022-2024.pdf) | calcolata, lettura da confermare |
 
 ??? note "Maternità, paternità e famiglia: 2 clausole, 0 calcolate"
     | Argomento | Articolo | Nel calcolo |

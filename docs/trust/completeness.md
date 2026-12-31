@@ -44,7 +44,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [edilizia-ance](../contracts/register/edilizia-ance.md#prove) | ai_verified | 302/302 | 0 | 0 | 3 |
 | [edilizia-ance-impiegati](../contracts/register/edilizia-ance-impiegati.md#prove) | ai_verified | 89/89 | 0 | 0 | 3 |
 | [studi-professionali-confprofessioni](../contracts/register/studi-professionali-confprofessioni.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
-| [bancari-abi](../contracts/register/bancari-abi.md#prove) | draft | 270/271 | 1 requisiti, 1 esame | 0 | 4 |
+| [bancari-abi](../contracts/register/bancari-abi.md#prove) | draft | 281/286 | 5 requisiti, 5 esame | 0 | 4 |
 | [chimica-farmaceutica-federchimica](../contracts/register/chimica-farmaceutica-federchimica.md#prove) | ai_verified | 157/157 | 0 | 0 | 4 |
 | [alimentari-federalimentare](../contracts/register/alimentari-federalimentare.md#prove) | draft | 64/330 | 266 requisiti, 269 esame | 0 | 3 |
 | [dmo-federdistribuzione](../contracts/register/dmo-federdistribuzione.md#prove) | ai_verified | 153/153 | 0 | 0 | 4 |
@@ -74,7 +74,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [distribuzione-cooperativa-ancc](../contracts/register/distribuzione-cooperativa-ancc.md#prove) | draft | 4/77 | 73 requisiti, 73 esame | 0 | 3 |
 | [trasporto-ferroviario-agens](../contracts/register/trasporto-ferroviario-agens.md#prove) | draft | 13/152 | 139 requisiti, 139 esame | 0 | 3 |
 | [edilizia-pmi-confapi-aniem](../contracts/register/edilizia-pmi-confapi-aniem.md#prove) | ai_verified | 126/126 | 0 | 0 | 3 |
-| [grafica-editoria-aieg](../contracts/register/grafica-editoria-aieg.md#prove) | draft | 22/166 | 144 requisiti, 143 esame, 1 funzioni | 0 | 3 |
+| [grafica-editoria-aieg](../contracts/register/grafica-editoria-aieg.md#prove) | draft | 22/167 | 145 requisiti, 143 esame, 1 funzioni | 0 | 3 |
 | [terziario-confesercenti](../contracts/register/terziario-confesercenti.md#prove) | ai_verified | 256/256 | 0 | 0 | 4 |
 | [scuole-private-laiche-aninsei](../contracts/register/scuole-private-laiche-aninsei.md#prove) | draft | 26/131 | 105 requisiti, 103 esame | 0 | 3 |
 | [elettrico-elettricita-futura](../contracts/register/elettrico-elettricita-futura.md#prove) | draft | 12/246 | 234 requisiti, 235 esame | 0 | 3 |
@@ -131,10 +131,10 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [cinema-audiovisivi-industria](../contracts/register/cinema-audiovisivi-industria.md#prove) | draft | 19/75 | 56 requisiti, 55 esame | 0 | 3 |
 | [anas](../contracts/register/anas.md#prove) | draft | 4/108 | 104 requisiti, 104 esame | 0 | 3 |
 | [esercizi-cinematografici-anec](../contracts/register/esercizi-cinematografici-anec.md#prove) | draft | 10/71 | 61 requisiti, 62 esame | 0 | 3 |
-| [funivie-anef](../contracts/register/funivie-anef.md#prove) | draft | 8/102 | 94 requisiti, 95 esame | 0 | 3 |
+| [funivie-anef](../contracts/register/funivie-anef.md#prove) | draft | 8/102 | 94 requisiti, 93 esame | 0 | 3 |
 | [dirigenza-funzioni-centrali-aran](../contracts/register/dirigenza-funzioni-centrali-aran.md#prove) | draft | 11/111 | 100 requisiti, 102 esame, 1 funzioni | 0 | 3 |
 | [farmacie-municipalizzate-assofarm](../contracts/register/farmacie-municipalizzate-assofarm.md#prove) | draft | 2/36 | 34 requisiti, 35 esame | 0 | 3 |
-| [ooss-unsic-confsal](../contracts/register/ooss-unsic-confsal.md#prove) | draft | 2/91 | 89 requisiti, 86 esame | 0 | 3 |
+| [ooss-unsic-confsal](../contracts/register/ooss-unsic-confsal.md#prove) | draft | 2/91 | 89 requisiti, 81 esame | 0 | 3 |
 | [agenzie-marittime-i481](../contracts/register/agenzie-marittime-i481.md#prove) | draft | 8/90 | 82 requisiti, 81 esame | 0 | 3 |
 | [consorzi-di-bonifica-snebi](../contracts/register/consorzi-di-bonifica-snebi.md#prove) | draft | 9/217 | 208 requisiti, 209 esame | 0 | 3 |
 | [contoterzismo-caiagromec](../contracts/register/contoterzismo-caiagromec.md#prove) | draft | 6/59 | 53 requisiti, 52 esame | 0 | 3 |
@@ -146,10 +146,10 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [consorzi-agrari-assocap](../contracts/register/consorzi-agrari-assocap.md#prove) | draft | 5/121 | 116 requisiti, 114 esame | 0 | 3 |
 | [organizzazioni-allevatori-aia](../contracts/register/organizzazioni-allevatori-aia.md#prove) | draft | 14/79 | 65 requisiti, 64 esame | 0 | 3 |
 | [attivita-minerarie-assorisorse](../contracts/register/attivita-minerarie-assorisorse.md#prove) | draft | 10/162 | 152 requisiti, 153 esame | 0 | 3 |
-| [fiori-recisi-ancef](../contracts/register/fiori-recisi-ancef.md#prove) | draft | 5/76 | 71 requisiti, 70 esame | 0 | 3 |
+| [fiori-recisi-ancef](../contracts/register/fiori-recisi-ancef.md#prove) | draft | 5/76 | 71 requisiti, 68 esame | 0 | 3 |
 | [sistemazioni-idraulico-forestali-impiegati](../contracts/register/sistemazioni-idraulico-forestali-impiegati.md#prove) | draft | 1/1 | 1 esame, 1 funzioni | 0 | 3 |
-| [sistemazioni-idraulico-forestali-operai](../contracts/register/sistemazioni-idraulico-forestali-operai.md#prove) | draft | 0/0 | 1 esame | 0 | 3 |
-| [federcasa](../contracts/register/federcasa.md#prove) | draft | 3/63 | 60 requisiti, 61 esame | 0 | 3 |
+| [sistemazioni-idraulico-forestali-operai](../contracts/register/sistemazioni-idraulico-forestali-operai.md#prove) | draft | 0/1 | 1 requisiti, 1 esame | 0 | 3 |
+| [federcasa](../contracts/register/federcasa.md#prove) | draft | 3/63 | 60 requisiti, 59 esame | 0 | 3 |
 | [vigilanza-privata-federdat-gpg](../contracts/register/vigilanza-privata-federdat-gpg.md#prove) | draft | 15/120 | 105 requisiti, 103 esame | 0 | 3 |
 | [vigilanza-privata-federdat-sf](../contracts/register/vigilanza-privata-federdat-sf.md#prove) | draft | 10/87 | 77 requisiti, 76 esame | 0 | 3 |
 | [tabacco-apti](../contracts/register/tabacco-apti.md#prove) | draft | 11/83 | 72 requisiti, 72 esame | 0 | 3 |

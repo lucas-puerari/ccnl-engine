@@ -2062,7 +2062,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.ccnlportatili.it/ccnl/fiori-recisi/",
-    "source_hash": "d69edd069537e4c6533b70e9f7e916a48327527c7f17dfae330983918728e1c6",
+    "source_hash": "6928d0bd9c448ebbed1ebcae4200bd890b7a18fd2df079efab4440c3f889ad16",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -3071,6 +3071,7 @@
             "rate": "0.9"
           }
         ],
+        "advanced": true,
         "provenance": {
           "status": "derived",
           "location": {
@@ -3081,7 +3082,7 @@
               "url": "https://www.ancef.eu/wp-content/uploads/2025/01/Librettro-Ancef-A5-con-copertina-per-uso-digitale.pdf",
               "sha256": "371f86a796d33168137e99730c70c9df1c580d789695644fad8cef6eda69d8fd"
             },
-            "page": "35",
+            "page": "35-36",
             "section": "Art. 57",
             "quote": "complessivamente il 100% della normale retribuzione."
           },
@@ -3092,7 +3093,7 @@
             "verification_status": "unverified",
             "effective_from": "2023-03-30"
           },
-          "transformation": "Employer pays the injury day in full and the next three days at 60%. For recognised injuries, offset the whole INAIL indemnity against ordinary gross pay: 100% for non-apprentices, 80% of apprentice pay on injury days 5 to 20 inclusive, 90% from day 21. No employer advance. No separate pay expiry is stated. Article 56 job protection and fixed-term clipping are distinct from the integration; insurer refusals are not represented by an insured injury event."
+          "transformation": "Employer pays the injury day in full and the next three days at 60%. For recognised injuries, offset the whole INAIL indemnity against ordinary gross pay: 100% for non-apprentices, 80% of apprentice pay on injury days 5 to 20 inclusive, 90% from day 21. No separate pay expiry is stated. Article 56 job protection and fixed-term clipping are distinct from the integration; insurer refusals are not represented by an insured injury event. The employer advances the INAIL share (Art. 57, p. 36: \"Le aziende anticiperanno ai lavoratori assenti per infortuni sul lavoro\")."
         }
       }
     }

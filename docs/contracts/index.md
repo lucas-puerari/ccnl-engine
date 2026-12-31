@@ -37,7 +37,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Edilizia — Industria (ANCE), operai](edilizia-ance.md) | 366.342 | febbraio&nbsp;2025 | 302 su 302 | 🤖&nbsp;AI |
 | [CCNL Edilizia — Industria (ANCE), impiegati e quadri](edilizia-ance-impiegati.md) | 366.342 | febbraio&nbsp;2025 | 89 su 89 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | 317.554 | dicembre&nbsp;2026 | 151 su 151 | 🤖&nbsp;AI |
-| [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | 291.295 | novembre&nbsp;2023 | 270 su 271 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | 291.295 | novembre&nbsp;2023 | 281 su 286 | 📝&nbsp;Bozza |
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | 210.296 | marzo&nbsp;2024 | 64 su 330 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
@@ -67,7 +67,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | 72.740 | marzo&nbsp;2024 | 4 su 77 | 📝&nbsp;Bozza |
 | [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | 71.518 | maggio&nbsp;2025 | 13 su 152 | 📝&nbsp;Bozza |
 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | 69.707 | aprile&nbsp;2025 | 126 su 126 | 🤖&nbsp;AI |
-| [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | 65.528 | dicembre&nbsp;2023 | 22 su 166 | 📝&nbsp;Bozza |
+| [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | 65.528 | dicembre&nbsp;2023 | 22 su 167 | 📝&nbsp;Bozza |
 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | 65.227 | marzo&nbsp;2024 | 256 su 256 | 🤖&nbsp;AI |
 | [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | 63.999 | giugno&nbsp;2024 | 26 su 131 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | 60.735 | febbraio&nbsp;2025 | 12 su 246 | 📝&nbsp;Bozza |
