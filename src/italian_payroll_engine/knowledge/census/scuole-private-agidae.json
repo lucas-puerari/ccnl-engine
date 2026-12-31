@@ -1029,9 +1029,10 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [
-        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_net_sickness_target"
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_net_sickness_target",
+        "tests/knowledge/italian_payroll_engine/absence/test_agidae_text.py::test_sickness_pay_cap_accumulates_separate_episodes"
       ],
-      "remediation": "Verify the stable-wage net target and calendar-year cap. Add a previous-month wage input and INPS-specific relapse/year attribution for nonstandard cases."
+      "remediation": "Verify the stable-wage net target and calendar-year cap. Extend the existing gross-only reference wage option to a net target, and add INPS-specific relapse/year attribution."
     },
     {
       "id": "sickness_lifesaving_excluded_full_pay",

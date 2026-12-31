@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
     AbsenceEvent,
@@ -70,6 +72,31 @@ def test_net_sickness_target() -> None:
     assert sick.inputs["inps_indemnity"] == Decimal("65.77")
     assert sick.inputs["carenza_pay"] == Decimal("210.15")
     assert sick.inputs["employer_integration"] == Decimal("67.22")
+
+
+def test_sickness_pay_cap_accumulates_separate_episodes() -> None:
+    """Jan 1 to Jun 28 uses 179 days; only Jul 1 pays 1821.30/26 = 70.05."""
+    previous = SicknessEpisode("prior", date(2026, 1, 1), date(2026, 6, 28))
+    opening = PeriodState.zero()
+    opening = replace(
+        opening,
+        accrual=replace(
+            opening.accrual,
+            sickness_episodes=(previous,),
+            sickness_known_from=date(2023, 7, 1),
+        ),
+    )
+    result = commercio_run(
+        SicknessEpisode("new", date(2026, 7, 1), date(2026, 7, 2)),
+        ccnl_id=_AGREEMENT,
+        level_code="L4",
+        month=7,
+        category=WorkerCategory.IMPIEGATO,
+        opening=opening,
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    assert decision.inputs["carenza_pay"] == Decimal("70.05")
+    assert "sickness_beyond_comporto" not in {issue.code for issue in result.issues}
 
 
 def test_continuous_calendar_months() -> None:

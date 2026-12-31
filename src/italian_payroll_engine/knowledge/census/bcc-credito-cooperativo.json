@@ -1543,7 +1543,7 @@
       "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "No matching bundle value and engine reader for this clause. Implement apprentice sick/injury pay integration to 100%, up to six months. Collect a specific pytest node."
+      "remediation": "Add a combined six-calendar-month balance for sickness and injury of apprentices after probation, independent of ordinary seniority tiers. The serious-disease recommendation is not a guaranteed extension."
     },
     {
       "id": "sickness_ordinary_comporto",

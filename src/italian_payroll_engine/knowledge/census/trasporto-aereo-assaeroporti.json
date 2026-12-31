@@ -1336,7 +1336,7 @@
       "calculation": "sickness",
       "state": "unverified",
       "scenarios": [],
-      "remediation": "The sickness engine reads the bundle full-pay integration_rate=1, not G14 apprentice 66% through day 180. Add apprentice-specific sickness rules and a source-specific day-180 test."
+      "remediation": "G14 c. 9 owes 66% from the employer for up to 180 days while still in training. Add an unconditional employer share whose pay limit is separate from comporto; the existing additive share depends on INPS recognition. Verify that effective training dates end the payment."
     },
     {
       "id": "sickness_disability",

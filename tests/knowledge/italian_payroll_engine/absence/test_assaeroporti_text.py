@@ -40,7 +40,8 @@ def test_recognized_injury_waiting_and_advance() -> None:
     assert _injury_on(12).amount == Decimal("211.11")
     insured = _injury_on(13)
     # INAIL: 1829.66/173 x 40/6 x 14/12 x 60% = 49.35;
-    # Unrounded daily gross 70.37154 less 49.344 of INAIL rounds to 21.03.
+    # Round the four days and the three waiting days separately:
+    # 281.49 - 211.11 - 49.35 = 21.03.
     assert insured.inputs["indemnity"] == Decimal("49.35")
     assert insured.inputs["indemnity_advanced"] == "yes"
     assert insured.inputs["integration"] == Decimal("21.03")
