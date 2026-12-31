@@ -16,8 +16,8 @@ from italian_payroll_engine.employment.change.services import (
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.extra_month.balance.models import window_days
 from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
-from italian_payroll_engine.extra_month.days import PlanAccrualDays
-from italian_payroll_engine.extra_month.leave_share import (
+from italian_payroll_engine.extra_month.days.rules import PlanAccrualDays
+from italian_payroll_engine.extra_month.leave_share.rules import (
     LeaveShare,
     leave_share,
 )

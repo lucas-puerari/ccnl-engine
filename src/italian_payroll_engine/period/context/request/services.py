@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.named.rules import with_named_leaves
 from italian_payroll_engine.absence.named.validators import within_their_clause
-from italian_payroll_engine.apprenticeship.completion import (
+from italian_payroll_engine.apprenticeship.completion.rules import (
     contribution_contract,
     training_end,
 )

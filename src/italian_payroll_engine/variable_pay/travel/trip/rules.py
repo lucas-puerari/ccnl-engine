@@ -17,7 +17,7 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 
 __all__ = ["trip_overtime"]
 

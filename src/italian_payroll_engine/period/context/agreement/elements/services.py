@@ -38,7 +38,7 @@ from italian_payroll_engine.fund.health.alternative.pay.rules import with_fund_e
 from italian_payroll_engine.period.context.agreement.commission.services import (
     with_commission_pay,
 )
-from italian_payroll_engine.territorial.absence import daily_hours, deducted_days
+from italian_payroll_engine.territorial.absence.rules import daily_hours, deducted_days
 from italian_payroll_engine.territorial.rules import with_territorial_elements
 from italian_payroll_engine.variable_pay.piecework.average.rules import (
     check_piecework_average,

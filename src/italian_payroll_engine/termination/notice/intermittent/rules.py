@@ -11,12 +11,12 @@ from __future__ import annotations
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.event.handlers import EventEffect
 from italian_payroll_engine.pay_item.rounding.policies import money
+from italian_payroll_engine.termination.notice.band.services import _issue
 from italian_payroll_engine.termination.notice.inputs import employer_owes
 from italian_payroll_engine.termination.notice.posting.services import decided, post
-from italian_payroll_engine.termination.notice.selection import _issue
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:

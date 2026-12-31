@@ -22,7 +22,9 @@ from italian_payroll_engine.period.input.services import competence_plan
 from italian_payroll_engine.validators import require_instance
 from italian_payroll_engine.year.competence.services import calculate_competence_year
 from italian_payroll_engine.year.payment.closed.rules import check_closed_payments
-from italian_payroll_engine.year.payment.order import validate_competence_order
+from italian_payroll_engine.year.payment.sequence.validators import (
+    validate_competence_order,
+)
 from italian_payroll_engine.year.payment.services import prepare_year
 
 if TYPE_CHECKING:

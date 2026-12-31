@@ -16,7 +16,7 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from italian_payroll_engine.variable_pay.travel.inputs import TravelAllowanceEvent
-    from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
+    from italian_payroll_engine.variable_pay.travel.models import TravelTerms
     from italian_payroll_engine.working_time.travel.hours.models import TravelHoursTiers
     from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 

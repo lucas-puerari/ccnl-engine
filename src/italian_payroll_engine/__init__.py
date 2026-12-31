@@ -24,8 +24,8 @@ namespaces:
 - :mod:`italian_payroll_engine.catalog`: bundled contracts, ruleset readiness and the
   capability catalog.
 
-:mod:`italian_payroll_engine.repository` is the knowledge port, public to extend the
-bundle with a repository of one's own; computing on the bundled data does
+:mod:`italian_payroll_engine.repository.ports` is the knowledge port, public to extend
+the bundle with a repository of one's own; computing on the bundled data does
 not need it.
 
 Usage::

@@ -9,7 +9,9 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.services import insured_terms
 from italian_payroll_engine.amount.types import PublicTerms, _AmountsInput
-from italian_payroll_engine.apprenticeship.completion import contribution_contract_of
+from italian_payroll_engine.apprenticeship.completion.rules import (
+    contribution_contract_of,
+)
 from italian_payroll_engine.balance.obligation.models import (
     TRATTAMENTO_RECOVERY,
     ULTERIORE_RECOVERY,
@@ -44,7 +46,7 @@ from italian_payroll_engine.family.inputs import DependentRelationship
 from italian_payroll_engine.fund.assistance.policies import assistance_terms
 from italian_payroll_engine.fund.contractual.rules import contractual_run
 from italian_payroll_engine.fund.health.rules import event_cassa_share
-from italian_payroll_engine.fund.solidarity.coverage import (
+from italian_payroll_engine.fund.solidarity.coverage.rules import (
     covered_fund,
     permanent_amount,
 )

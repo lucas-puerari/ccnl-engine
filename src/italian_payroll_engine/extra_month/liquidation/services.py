@@ -35,7 +35,10 @@ from italian_payroll_engine.extra_month.balance.models import (
     window_days,
 )
 from italian_payroll_engine.extra_month.balance.rules import with_weighted_balance
-from italian_payroll_engine.extra_month.leave_share import leave_share, maternity_share
+from italian_payroll_engine.extra_month.leave_share.rules import (
+    leave_share,
+    maternity_share,
+)
 from italian_payroll_engine.extra_month.liquidation.weight.rules import (
     run_ratio,
     weighted_settlements,

@@ -15,7 +15,7 @@ from italian_payroll_engine.absence.insured.parental.rules import allocate
 from italian_payroll_engine.absence.insured.public.models import PublicLeave
 from italian_payroll_engine.absence.insured.public.rules import parental_shares
 from italian_payroll_engine.absence.paid.models import paid_share
-from italian_payroll_engine.extra_month.days import absence_days
+from italian_payroll_engine.extra_month.days.rules import absence_days
 from italian_payroll_engine.sickness.models import SicknessEpisode
 
 if TYPE_CHECKING:

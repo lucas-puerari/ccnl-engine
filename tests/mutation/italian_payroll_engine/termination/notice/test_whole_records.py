@@ -15,7 +15,7 @@ from italian_payroll_engine.decision.models import (
     IssueCause,
 )
 from italian_payroll_engine.employment.category.models import WorkerCategory
-from italian_payroll_engine.employment.period.causes import NaspiCase
+from italian_payroll_engine.employment.period.causes.types import NaspiCase
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.termination.notice.handlers import _cause, _not_owed
 from tests.knowledge.italian_payroll_engine.termination.builders import (

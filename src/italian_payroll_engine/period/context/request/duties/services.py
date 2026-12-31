@@ -28,7 +28,7 @@ if TYPE_CHECKING:
     from italian_payroll_engine.employment.fact.hours.inputs import LevelHours
     from italian_payroll_engine.period.context.agreement.services import RunContract
     from italian_payroll_engine.period.requests import PeriodCalculationRequest
-    from italian_payroll_engine.repository import KnowledgeRepository
+    from italian_payroll_engine.repository.ports import KnowledgeRepository
 
 __all__ = ["pay_stated_hours", "with_level_hours"]
 

@@ -29,7 +29,7 @@ from italian_payroll_engine.compensation.sunday_holiday.absence.rules import (
 )
 from italian_payroll_engine.contribution.rate.rules import resolve_rates
 from italian_payroll_engine.employment.inputs import Apprentice
-from italian_payroll_engine.fund.solidarity.coverage import covered_fund
+from italian_payroll_engine.fund.solidarity.coverage.rules import covered_fund
 from italian_payroll_engine.fund.solidarity.services import owed_rates
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.sickness.cumulation.worker.models import worker_of

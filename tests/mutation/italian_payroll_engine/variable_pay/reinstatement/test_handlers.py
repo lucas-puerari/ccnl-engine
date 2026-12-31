@@ -14,7 +14,7 @@ from italian_payroll_engine.period.request.events.validators import (
     reinstatement_overlap_errors,
 )
 from italian_payroll_engine.period.results import PeriodResult
-from italian_payroll_engine.repository import BundledKnowledgeRepository
+from italian_payroll_engine.repository.ports import BundledKnowledgeRepository
 from italian_payroll_engine.variable_pay.reinstatement.handlers import (
     ReinstatementTerms,
     _handle_reinstatement,

@@ -31,7 +31,7 @@ from italian_payroll_engine.leave.flexibility.models import FlexibilityPermits
 from italian_payroll_engine.leave.models import LeaveRules
 from italian_payroll_engine.personal_withholding.fine.models import FineCap
 from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
-from italian_payroll_engine.seniority.definitions import PromotionRepricing
+from italian_payroll_engine.seniority.definitions.models import PromotionRepricing
 from italian_payroll_engine.sickness.integration.models import SicknessRules
 from italian_payroll_engine.termination.notice.models import NoticeRules
 from italian_payroll_engine.variable_pay.commission.models import (

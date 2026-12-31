@@ -21,7 +21,7 @@ import pytest
 
 from italian_payroll_engine import PayrollRun
 from italian_payroll_engine.inputs import SeniorityFact, SenioritySource
-from italian_payroll_engine.seniority.earned import EarnedIncrements
+from italian_payroll_engine.seniority.earned.models import EarnedIncrements
 from tests.knowledge.italian_payroll_engine.fism_cases import (
     NO_ROLES,
     item,

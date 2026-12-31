@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
 from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.territorial.province import check_province_code
+from italian_payroll_engine.territorial.province.validators import check_province_code
 from italian_payroll_engine.validators import (
     require_bool,
     require_choice,

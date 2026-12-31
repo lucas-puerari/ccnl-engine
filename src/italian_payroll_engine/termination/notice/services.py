@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.apprenticeship.completion import training_end
+from italian_payroll_engine.apprenticeship.completion.rules import training_end
 from italian_payroll_engine.compensation.board.live_in.rules import free_board_value
 from italian_payroll_engine.compensation.element.indemnity.rules import (
     extra_months_unpaid,
@@ -22,9 +22,9 @@ from italian_payroll_engine.employment.apprentice.inputs import Apprentice
 from italian_payroll_engine.employment.fixed_term.inputs import FixedTerm
 from italian_payroll_engine.employment.full_time.rules import part_time_ratio
 from italian_payroll_engine.employment.inputs import Permanent
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.termination.inputs import TerminationTFREvent
-from italian_payroll_engine.termination.notice.absences import (
+from italian_payroll_engine.termination.notice.absences.rules import (
     notice_absences,
     open_absences,
 )

@@ -9,7 +9,7 @@ from typing import Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries
-from italian_payroll_engine.apprenticeship.unsourced import UnsourcedDestination
+from italian_payroll_engine.apprenticeship.unsourced.models import UnsourcedDestination
 from italian_payroll_engine.compensation.accrual_comparison.models import (
     AccrualComparison as AccrualComparison,  # noqa: PLC0414
 )

@@ -33,7 +33,7 @@ from italian_payroll_engine.seniority.cohort.rules import (
     frozen_increments_issue,
     frozen_unstated,
 )
-from italian_payroll_engine.seniority.credit import credited_increment_months
+from italian_payroll_engine.seniority.credit.rules import credited_increment_months
 from italian_payroll_engine.seniority.rules import (
     NOT_APPLICABLE_BY_CONTRACT,
     increments_apply,

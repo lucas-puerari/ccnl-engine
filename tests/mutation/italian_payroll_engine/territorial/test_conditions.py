@@ -32,7 +32,7 @@ from italian_payroll_engine.compensation.meal.site.rules import (
     SITE_DAYS_UNKNOWN,
     site_meal_exempt,
 )
-from italian_payroll_engine.employment.fact.province import (
+from italian_payroll_engine.employment.fact.province.validators import (
     CONDITION_UNSTATED,
     condition_issue,
 )

@@ -20,14 +20,16 @@ from typing import TYPE_CHECKING
 from italian_payroll_engine.employment.period.inputs import TerminationCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect
-from italian_payroll_engine.termination.notice.inputs import employer_owes
-from italian_payroll_engine.termination.notice.posting.services import decided
-from italian_payroll_engine.termination.notice.selection import (
+from italian_payroll_engine.termination.notice.band.services import (
     _employer_period,
     _issue,
     _unstated,
 )
-from italian_payroll_engine.termination.notice.worker import resignation_period
+from italian_payroll_engine.termination.notice.inputs import employer_owes
+from italian_payroll_engine.termination.notice.posting.services import decided
+from italian_payroll_engine.termination.notice.resignation.rules import (
+    resignation_period,
+)
 from italian_payroll_engine.types import present
 
 if TYPE_CHECKING:

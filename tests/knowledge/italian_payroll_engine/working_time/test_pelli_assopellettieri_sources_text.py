@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.agreement.coverage.basis import CapabilityBasisKind
+from italian_payroll_engine.agreement.coverage.basis.models import CapabilityBasisKind
 from italian_payroll_engine.catalog.loaders import load_ccnl
 
 if TYPE_CHECKING:

@@ -32,9 +32,12 @@ from italian_payroll_engine.ledger.models import AccountKind, PostingIntent
 from italian_payroll_engine.pay_item.rounding.policies import money
 from italian_payroll_engine.pay_item.services import _require_resolution
 from italian_payroll_engine.pay_item.severance.models import OwnershipChangeItem
-from italian_payroll_engine.termination.notice.selection import NOTICE, _unstated
+from italian_payroll_engine.termination.notice.band.services import NOTICE, _unstated
 from italian_payroll_engine.termination.notice.service.rules import service_band
-from italian_payroll_engine.termination.notice.workdays import period_months, period_of
+from italian_payroll_engine.termination.notice.workdays.rules import (
+    period_months,
+    period_of,
+)
 
 if TYPE_CHECKING:
     from datetime import date

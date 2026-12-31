@@ -18,8 +18,8 @@ from pydantic import ValidationError
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.types import present
+from italian_payroll_engine.variable_pay.travel.models import TravelTerms
 from italian_payroll_engine.variable_pay.travel.relocation.rules import relocated
-from italian_payroll_engine.variable_pay.travel.terms import TravelTerms
 from italian_payroll_engine.working_time.travel.models import CcnlTravelAllowance
 from tests.mutation.italian_payroll_engine.variable_pay.travel.test_daily_share import (
     _trip,

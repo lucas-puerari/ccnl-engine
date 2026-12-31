@@ -11,7 +11,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.apprenticeship.completion import completed_contract
+from italian_payroll_engine.apprenticeship.completion.rules import completed_contract
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,

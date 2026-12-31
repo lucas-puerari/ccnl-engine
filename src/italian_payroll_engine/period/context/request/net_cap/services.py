@@ -13,7 +13,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.apprenticeship.completion import (
+from italian_payroll_engine.apprenticeship.completion.rules import (
     contribution_contract,
     training_end,
 )

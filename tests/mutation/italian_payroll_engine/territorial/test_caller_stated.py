@@ -29,7 +29,7 @@ from italian_payroll_engine.compensation.second_level.inputs import (
     SecondLevelAgreement,
     SecondLevelElement,
 )
-from italian_payroll_engine.employment.fact.province import (
+from italian_payroll_engine.employment.fact.province.validators import (
     CALLER_STATED,
     caller_stated_issue,
 )

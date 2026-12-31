@@ -13,7 +13,7 @@ from decimal import Decimal
 import pytest
 
 from italian_payroll_engine.compensation.individual.inputs import IndividualElement
-from italian_payroll_engine.employment.period.causes import TerminationCause
+from italian_payroll_engine.employment.period.causes.types import TerminationCause
 from italian_payroll_engine.events import (
     BonusEvent,
     DisabilityPermitEvent,

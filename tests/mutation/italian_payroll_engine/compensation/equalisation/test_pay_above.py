@@ -17,7 +17,7 @@ import pytest
 from italian_payroll_engine import Employment
 from italian_payroll_engine.compensation.equalisation.rules import equalisation_outcome
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
-from italian_payroll_engine.employer.headcount import Headcount
+from italian_payroll_engine.employer.headcount.models import Headcount
 from italian_payroll_engine.employer.inputs import EmployerProfile
 from italian_payroll_engine.inputs import EmploymentPeriod, Permanent, PriorYearTaxFacts
 from italian_payroll_engine.run.models import RunKind

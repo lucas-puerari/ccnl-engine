@@ -19,7 +19,9 @@ from italian_payroll_engine.tax_credit.recovery.models import InstallmentRun
 
 if TYPE_CHECKING:
     from italian_payroll_engine.balance.cash.models import TaxCashState
-    from italian_payroll_engine.contribution.exemption.social import SocialRelief
+    from italian_payroll_engine.contribution.exemption.social.services import (
+        SocialRelief,
+    )
     from italian_payroll_engine.contribution.occupational_fund.models import (
         OccupationalFund,
     )
@@ -149,7 +151,7 @@ class _AmountsInput:
     the run (:mod:`~italian_payroll_engine.contribution.minimum_base.rules`), ``None``
     when none is determined.  ``solidarity_fixed`` is the fixed employer
     amount of the solidarity fund the run owes for the worker
-    (:func:`~italian_payroll_engine.fund.solidarity.coverage.permanent_amount`).
+    (:func:`~italian_payroll_engine.fund.solidarity.coverage.rules.permanent_amount`).
     """
 
     monthly_gross: Decimal

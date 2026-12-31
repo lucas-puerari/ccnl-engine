@@ -22,7 +22,7 @@ from italian_payroll_engine.inputs import (
     SenioritySource,
     WorkerCategory,
 )
-from italian_payroll_engine.seniority.definitions import PromotionRepricing
+from italian_payroll_engine.seniority.definitions.models import PromotionRepricing
 from italian_payroll_engine.seniority.repricing.rules import promoted_seniority
 
 _RULES = load_ccnl("chimica-affini-pmi-unionchimica").parameters.seniority_increments
