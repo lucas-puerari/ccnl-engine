@@ -1,0 +1,103 @@
+"""AGIDAE schools, signed July 2024 agreement, arts. 38 and 62-63."""
+
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+from typing import TYPE_CHECKING
+
+import pytest
+
+from italian_payroll_engine.errors import MissingRuleError
+from italian_payroll_engine.events import (
+    AbsenceEvent,
+    InpsSicknessBase,
+    SicknessEpisode,
+    WorkInjuryEvent,
+)
+from italian_payroll_engine.inputs import WeeklyHours, WorkerCategory
+from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.decision.models import CalculationDecision
+
+_AGREEMENT = "scuole-private-agidae"
+pytestmark = pytest.mark.census("scuole-private-agidae")
+
+
+def _sickness(first: date, last: date, *excluded: date) -> CalculationDecision:
+    """Return the sickness decision with stated previous-month insured pay."""
+    base = InpsSicknessBase(
+        theoretical_pay=Decimal("1821.30"), recurring_annual=Decimal(0)
+    )
+    result = commercio_run(
+        SicknessEpisode(
+            "s", first, last, excluded_comporto_days=excluded, inps_base=base
+        ),
+        ccnl_id=_AGREEMENT,
+        level_code="L4",
+        month=last.month,
+        category=WorkerCategory.IMPIEGATO,
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "sickness"]
+    return decision
+
+
+def test_work_injury() -> None:
+    """Art. 63: 1821.30/26 x 3 = 210.15; 70.05 less 48.12 is 21.93."""
+    result = commercio_run(
+        WorkInjuryEvent(date(2026, 3, 9), date(2026, 3, 13)),
+        ccnl_id=_AGREEMENT,
+        level_code="L4",
+    )
+    (decision,) = [d for d in result.decisions if d.capability == "workplace_injury"]
+    assert decision.inputs["carenza"] == Decimal("210.15")
+    # 1821.30/164 x 40/6 x 13/12 x 60% = 48.12 direct INAIL.
+    assert decision.inputs["indemnity"] == Decimal("48.12")
+    assert decision.inputs["indemnity_advanced"] == "no"
+    assert decision.inputs["integration"] == Decimal("21.93")
+
+
+def test_net_sickness_target() -> None:
+    """Art. 62: 210.15 waiting; two insured days at the net target."""
+    sick = _sickness(date(2026, 3, 9), date(2026, 3, 13))
+    # 1821.30 x 13/12 / 30 x 50% x 2 = 65.77 INPS.
+    # 2 x 70.05 - 65.77 / .9025 = 67.22 employer gross-up difference.
+    assert sick.inputs["inps_indemnity"] == Decimal("65.77")
+    assert sick.inputs["carenza_pay"] == Decimal("210.15")
+    assert sick.inputs["employer_integration"] == Decimal("67.22")
+
+
+def test_continuous_calendar_months() -> None:
+    """Six calendar months from September 2 cover March 1, but not March 2."""
+    sick = _sickness(date(2025, 9, 2), date(2026, 3, 3))
+    assert "2026-03-01..2026-03-01:indemnified" in str(sick.inputs["segments"])
+    assert "2026-03-02..2026-03-03:beyond_comporto" in str(sick.inputs["segments"])
+
+
+def test_certified_therapy_past_pay_cap() -> None:
+    """July 1 alone is exempt: 1821.30/26 = 70.05; no regular day is paid."""
+    first, last = date(2026, 1, 1), date(2026, 7, 5)
+    assert _sickness(first, last).amount == Decimal("0.00")
+    assert _sickness(first, last, date(2026, 7, 1)).amount == Decimal("70.05")
+
+
+def test_hourly_quota_by_profile() -> None:
+    """Art. 38: 1821.30/104 = 17.51 for a 24-hour full-time week."""
+    result = commercio_run(
+        AbsenceEvent(date(2026, 3, 10), Decimal(1)),
+        ccnl_id=_AGREEMENT,
+        level_code="L4",
+        full_time_weekly_hours=WeeklyHours(Decimal(24)),
+    )
+    assert result.unpaid_absence_deduction == Decimal("17.51")
+
+
+def test_gated_daily_quota() -> None:
+    """Art. 38 defines 1821.30/26 = 70.05 but does not enable posting."""
+    with pytest.raises(MissingRuleError, match="status derived"):
+        commercio_run(
+            AbsenceEvent(date(2026, 3, 10), Decimal(8), working_days=1),
+            ccnl_id=_AGREEMENT,
+            level_code="L4",
+        )

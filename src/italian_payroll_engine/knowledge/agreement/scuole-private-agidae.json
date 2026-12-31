@@ -1757,7 +1757,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "source_hash": "56f5e264775fb25267e22cbc56f9f1e0aa111ec57f3855f855c5317b020cb7ab",
+    "source_hash": "fffbc46feda999dbdf7a2888ae037d43ee382f9ecc5fe72c22720b360520c362",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2139,6 +2139,233 @@
             }
           }
         }
+      ],
+      "week_divisors": [
+        {
+          "weekly_hours": 38,
+          "divisor": "164",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 38 ore settimanali: retribuzione globale mensile diviso 164"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        },
+        {
+          "weekly_hours": 37,
+          "divisor": "160",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 37 ore settimanali: retribuzione globale mensile diviso 160"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        },
+        {
+          "weekly_hours": 34,
+          "divisor": "147",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 34 ore settimanali: retribuzione globale mensile diviso 147"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        },
+        {
+          "weekly_hours": 32,
+          "divisor": "139",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 32 ore settimanali: retribuzione globale mensile diviso 139"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        },
+        {
+          "weekly_hours": 31,
+          "divisor": "134",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 31 ore settimanali: retribuzione globale mensile diviso 134"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        },
+        {
+          "weekly_hours": 30,
+          "divisor": "130",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 30 ore settimanali: retribuzione globale mensile diviso 130"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        },
+        {
+          "weekly_hours": 24,
+          "divisor": "104",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 24 ore settimanali: retribuzione globale mensile diviso 104"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        },
+        {
+          "weekly_hours": 22,
+          "divisor": "95",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 22 ore settimanali: retribuzione globale mensile diviso 95"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        },
+        {
+          "weekly_hours": 18,
+          "divisor": "78",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "agidae-ccnl-2024-07-03",
+                "title": "CCNL 3 luglio 2024",
+                "kind": "associazione",
+                "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+                "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+              },
+              "section": "Art. 38.2",
+              "page": "24",
+              "quote": "per i dipendenti a 18 ore settimanali: retribuzione globale mensile diviso 78"
+            },
+            "extraction": {
+              "method": "manual",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "unverified"
+            },
+            "note": "The worker’s full-time weekly profile sets the divisor."
+          }
+        }
       ]
     },
     "absence_rules": {
@@ -2148,19 +2375,22 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuole-private-agidae-2024",
-            "title": "CCNL Scuole Private Religiose AGIDAE 2024",
-            "kind": "tabella_retributiva",
-            "url": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf"
+            "document_id": "agidae-ccnl-2024-07-03",
+            "title": "CCNL 3 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+            "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
           },
-          "section": "Art. orario di lavoro"
+          "section": "Art. 38.1",
+          "page": "24",
+          "quote": "La quota giornaliera viene determinata dividendo la retribuzione globale in godimento per 26."
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
-        }
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "note": "Monthly global actual pay /26. This defines the quota; independently check general application to unpaid days. Hourly profile uses the normal full-time week stated by the caller."
       }
     },
     "leave_rules": {
@@ -2193,30 +2423,41 @@
     "sickness_rules": {
       "carenza_integration_rate": "1",
       "full_pay_integration_rate": "1",
-      "max_duration_days": 180,
       "provenance": {
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuole-private-agidae-2024",
-            "title": "CCNL Scuole Private Religiose AGIDAE 2024",
-            "kind": "tabella_retributiva",
-            "url": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf"
+            "document_id": "agidae-ccnl-2024-07-03",
+            "title": "CCNL 3 luglio 2024",
+            "kind": "associazione",
+            "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+            "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
           },
-          "section": "Art. malattia"
+          "section": "Art. 62 A and B.1, 5",
+          "page": "36-37",
+          "quote": "il 100% della normale retribuzione mensile netta del mese precedente la\nmalattia per un massimo di 180 giorni nell'anno solare"
         },
         "extraction": {
           "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
-        }
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "unverified"
+        },
+        "note": "Full pay from the first day up to 180 days in the calendar year. Use net integration on unchanged wages; previous-month wage changes and INPS cross-year/relapse exceptions require a separate historical wage input and counting option. Retention is six continuous calendar months and 365 days in 36 months. The caller identifies certified qualifying therapy dates, excluded from both counts and fully paid."
       },
       "comporto_windows": [
         {
           "seniority_months_from": 0,
           "window_months": 36,
           "comporto_days": 365
+        }
+      ],
+      "net_basis": true,
+      "integration_year_days": 180,
+      "excluded_treatment_days": true,
+      "comporto_bands": [
+        {
+          "seniority_months_from": 0,
+          "comporto_months": 6
         }
       ]
     },
@@ -2418,6 +2659,42 @@
           "verified_at": "2026-12-16T18:50:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-agidae-notice"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_bands": [
+          {
+            "day_from": 1,
+            "rate": "1"
+          },
+          {
+            "day_from": 181,
+            "rate": "0"
+          }
+        ],
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "agidae-ccnl-2024-07-03",
+              "title": "CCNL 3 luglio 2024",
+              "kind": "associazione",
+              "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+              "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+            },
+            "section": "Art. 63.1, 5-6",
+            "page": "37",
+            "quote": "fino al raggiungimento del 100% della normale retribuzione."
+          },
+          "extraction": {
+            "method": "manual",
+            "extraction_timestamp": "2026-12-31T00:00:00Z",
+            "verification_status": "unverified"
+          },
+          "note": "Art. 63 is the work-injury rule, distinct from Art. 62 on non-work injuries. With no net wording, use gross normal wages from the first absence after the fully paid accident day (worker-favourable). No INAIL advance is stated. The ordinary event represents an insurer-recognized injury. Job preservation through documented recovery is distinct."
         }
       }
     }
