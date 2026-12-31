@@ -273,7 +273,7 @@ Nessun limite ancora valido registrato per questo contratto.
     Levels QA and QB (Quadri) excluded from the apprenticeship track (apprenticeship not applicable to Quadri by law).
 
 !!! note ""
-    Layer 3 (overtime, night shifts, public holidays) out of scope. Partly superseded: work_rules now holds overtime bands (OT_DIURNO, OT_NOTTURNO, OT_FESTIVO), the supplements on ordinary holiday and Sunday work (U_HOLIDAY_0, U_SUNDAY_1), leave and sickness rules; only a supplement on ordinary night hours is left to the caller, who states it.
+    The bundle includes overtime, holiday and Sunday supplements, leave and sickness rules. State the supplement for ordinary night hours.
 
 ### Di tutto il motore
 

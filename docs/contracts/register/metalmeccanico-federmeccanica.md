@@ -614,7 +614,7 @@ Solo per memoria, non sono più limiti.
     **Nota di chiusura:** Resolved (2026-11-15): exempt_quota_hours_before stated places the overtime in the regime, absent it is agreed overtime; an event in the regime whose quota needs the turnista status has a missing_fact in_periodic_shift (overtime_exempt_quota_unknown).
 
 !!! note "metalmeccanico-federmeccanica/part_time_supplementary_rate · overtime · effetto sugli importi: yes · resolved"
-    PART-TIME SUPPLEMENTARY HOURS: work up to 40 weekly hours earns an all-inclusive 10% on the overtime-premium pay elements until supplementary hours exceed 50% of agreed annual part-time hours; the excess earns 20% (CCNL 5 February 2021, PDF p. 58). The rate past the yearly share is paid when the event states the supplementary hours worked earlier in the year and the agreed annual hours (OvertimeEvent.supplementary_hours_before, agreed_annual_hours); without them the base rate is paid and the run carries this limitation. The elastic clauses of the same section (PDF p. 57: 10% for a rearranged placement of hours, 15% for an increase in duration up to 25% of the normal annual part-time hours) and the conditions of supplementary work are not modelled.
+    Supplementary hours up to 40 a week carry 10%, rising to 20% above half of the agreed annual part-time hours. State prior supplementary hours and agreed annual hours to apply the higher rate. Elastic clauses are modelled separately: 10% for moving hours and 15% for adding hours.
 
     **Ambito registrato:** il calcolo passa da quella parte del motore.
 

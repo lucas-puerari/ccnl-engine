@@ -194,7 +194,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
 !!! warning "autostrade-trafori/sections_two_to_five_paid_as_section_one · base_salary · effetto sugli importi: yes · open"
-    SECTIONS 2 TO 5: only the una tantum of July 2026 follows the sezione speciale of the employer. The minimi, the seniority increments, the overtime, holiday and night percentages, the ferie, the extra months and the ASTRI fund of this file are those of sezione 1. At level C sezione 2 the minimo and the contingenza are 1,448.92 (renewal of 26 June 2026, p. 23), while the engine pays 2,593.63 of gross in July 2026 before the una tantum. Tables: renewal pp. 23-24 and 47-48; clauses: stesura of 5 July 2024 pp. 178-197.
+    Sections 2 to 5 have different pay tables and other rules. Except for the July 2026 lump sum, the engine uses those of sezione 1: minimum pay, seniority, overtime, holiday and night premiums, leave, extra months and the ASTRI fund. Section 2 level C minimum pay plus contingency is 1,448.92 (2026 renewal, p. 23).
 
     **Quando:** ogni cedolino nel campo di applicazione; sezione: sezione_2, sezione_3, sezione_4, sezione_5.
 

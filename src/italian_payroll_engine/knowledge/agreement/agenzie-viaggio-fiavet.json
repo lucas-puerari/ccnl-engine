@@ -5478,7 +5478,7 @@
       },
       {
         "kind": "simplification",
-        "text": "Layer 3 (overtime, night shifts, public holidays) out of scope. Partly superseded: work_rules now holds overtime bands (OT_DIURNO, OT_NOTTURNO, OT_FESTIVO), the supplements on ordinary holiday and Sunday work (U_HOLIDAY_0, U_SUNDAY_1), leave and sickness rules; only a supplement on ordinary night hours is left to the caller, who states it.",
+        "text": "The bundle includes overtime, holiday and Sunday supplements, leave and sickness rules. State the supplement for ordinary night hours.",
         "capability": "overtime",
         "monetary_impact": "no"
       },
@@ -5550,7 +5550,7 @@
     "effective_from": "2024-07-01",
     "effective_until": "2027-12-31",
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2019//20108.pdf",
-    "source_hash": "08938a4b92d0cde8f648e40f6c83b17d979abe84228f8d9efc499a2f3deb4636",
+    "source_hash": "44d663e68d7f55e1cd0ae663d137bf212d5be906f80f99a8fe33920068f05bf4",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

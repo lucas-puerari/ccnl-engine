@@ -5,7 +5,7 @@
       "id": "apprenticeship_midpoint_allowances",
       "capability": "base_salary",
       "variant": "apprenticeship_midpoint_to_destination",
-      "summary": "A midpoint_to_destination period pays the mean of the whole monthly pay of the pay level and the destination level: base salary and every active fixed allowance (an allowance of one level counts as zero on the other); the base takes the rest of the rounded mean of the totals. A CCNL whose text leaves the averaged components open carries its own limitation <ccnl_id>/apprenticeship_midpoint_components, recorded on the midpoint path.",
+      "summary": "Midpoint pay averages the base salaries and active fixed allowances of both levels. An allowance missing from one level counts as zero there.",
       "monetary_impact": "yes",
       "status": "resolved",
       "rulesets": [
@@ -19,13 +19,13 @@
         ]
       },
       "source": "italian_payroll_engine.apprenticeship.rules._midpoint_chain; CCNL Aziende Termali Federterme 2024-2027 Art. 13 lett. g ('maggiorato di un importo pari al 50% del differenziale previsto tra il 5° e il 6° livello'); tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_midpoint.py",
-      "remediation": "Resolved: CCNLs whose midpoint components are unsourced are tracked by their own apprenticeship_midpoint_components limitation."
+      "remediation": "The midpoint now includes fixed allowances, not just base salary."
     },
     {
       "id": "apprentice_seniority_simplified",
       "capability": "seniority",
       "variant": "apprentice_seniority",
-      "summary": "Apprentices accrue only the CCNL apprentice-specific seniority increment, paid in full: the apprenticeship percentage no longer reduces it a second time. A CCNL that declares no apprentice amount pays none and carries its own open limitation <ccnl_id>/apprentice_seniority, recorded when the level pays matured increments.",
+      "summary": "Apprentices receive the declared apprentice increment in full. Without a declared amount, no apprentice increment is paid.",
       "monetary_impact": "unknown",
       "status": "resolved",
       "rulesets": [
@@ -136,7 +136,7 @@
         ]
       },
       "source": "italian_payroll_engine.compensation.element.rules and MonthlyPayChain.scaled_for_apprenticeship; apprentice amounts as sourced in the CCNL notes (acconciatura-estetica 2024 renewal Art. 25: 6 EUR; tessile-moda-artigianato 2024 renewal: 6 EUR; panificazione Art. 34-bis 'esclusi gli apprendisti' and 2024 renewal: 10 EUR; comunicazione-artigianato 2024 renewal: 10 EUR; legno-lapidei-artigianato 2024 renewal: 8 EUR); tests/knowledge/italian_payroll_engine/apprenticeship/rules/test_seniority.py",
-      "remediation": "Resolved: the remaining CCNLs are tracked by their own apprentice_seniority limitation."
+      "remediation": "The apprentice pay percentage no longer reduces an apprentice increment."
     },
     {
       "id": "apprenticeship_pct_undeclared_components",
@@ -1876,7 +1876,7 @@
         "trigger": "path"
       },
       "source": "italian_payroll_engine.absence.insured.parental.hourly.handlers._handle_hourly_parental; INPS circ. 152/2015 (sha256 6e74e62dd50378c23117df7aaca509ab9b8b93e60f99cad23e9c64982fd3734e) par. 2.2; INPS msg. 6704/2015 (sha256 df53a5985edfad727f8f7fcab3c2e21ee70181181ef35194935394157ef12204)",
-      "remediation": "Source the collective rules on the leave by the hour of the CCNL (hours of a day of leave, cumulation) and apply them, then resolve this limitation."
+      "remediation": "Bundled agreements declare their hourly parental leave rule. The event can name an applicable local agreement."
     },
     {
       "id": "disability_permit_tfr",

@@ -158,22 +158,16 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Limiti ancora validi per questo contratto
+### Di questo contratto
 
-Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
-
-Nessun limite ancora valido registrato per questo contratto.
-
-### Voci chiuse
-
-Solo per memoria, non sono più limiti.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
 !!! note "ceramica-industria-confindustria/apprentice_seniority_amount · seniority · effetto sugli importi: unknown · resolved"
-    APPRENTICE INCREMENT: apprentice_amount=null. No confirmation from any accessible primary source for B122 industria. The EUR 6 value is confirmed only for CCNL Ceramica Artigianato (V751), not B122. Italian CCNLs frequently exclude apprentices from seniority accrual during the training period (D.Lgs 81/2015 Art. 47), so null may be the correct answer rather than a gap. Verification requires full CCNL text (Arts. 80-82 of the July 2024 rinnovo), which is not publicly machine-readable.
+    No apprentice seniority amount is set. The engine does not pay an apprentice increment without one.
 
-    **Ambito registrato:** si applica `seniority`; tipo di rapporto: apprentice.
+    **Quando:** si applica `seniority`; tipo di rapporto: apprentice.
 
-    **Nota di chiusura:** Resolved as a duplicate of ceramica-industria-confindustria/apprentice_seniority, which stays open (review of 2026-10-30): both track the missing parameters.seniority_increments.apprentice_amount, which makes seniority_first_cadence pay apprentices no increment.
+    **Come si risolve:** The earlier review marked this as a duplicate. The other entry is not in the register.
 
 ### Di tutto il motore
 

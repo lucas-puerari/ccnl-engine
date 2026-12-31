@@ -58,7 +58,7 @@
     "notes": [
       {
         "kind": "simplification",
-        "text": "Art. 71(5) tops up letter (b) and (c) holidays in reduced paid sickness or injury for eligible legacy-section employers when EmployerProfile.legacy_section_applicable is true; an unknown fact blocks the target. The separate art. 60 coincident-holiday quota is calculated for national letter (b) holidays; the local patron holiday and any locally substituted day are not calendared.",
+        "text": "Art. 71(5) tops up letter (b) and (c) holidays in reduced paid sickness or injury for eligible legacy-section employers when EmployerProfile.legacy_section_applicable is true; an unknown fact blocks the target. The separate art. 60 coincident-holiday quota is calculated for national letter (b) holidays; the holiday rules read the local patron day from EmployerProfile.patron_saint_day.",
         "capability": "sickness",
         "monetary_impact": "yes",
         "limitation": {
@@ -66,7 +66,7 @@
           "applies_when": {
             "trigger": "outside_input"
           },
-          "remediation": "Resolved: art. 71(5) injury holidays reach full actual daily pay for eligible legacy-section employers; the national coincident-holiday quota is calculated separately; local patron holidays remain outside the calendar.",
+          "remediation": "Eligible legacy-section injury holidays reach full actual daily pay. The coincident holiday quota is separate and uses the stated local patron day where covered.",
           "status": "resolved"
         }
       },
@@ -9744,7 +9744,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-    "source_hash": "be15586ec817e64ff3258addf5bdddc71f65e099e044ae2b44ba146572c0922b",
+    "source_hash": "a56e2829e50484aaf5cc983c931985deb79637e6d2a6f5912b370e1c1164b95d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

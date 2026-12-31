@@ -185,7 +185,7 @@ Solo per memoria, non sono più limiti.
 ### Senza effetto sugli importi
 
 !!! note ""
-    SIMPLIFICATION: Work rules (overtime rates, leave, sickness) not modeled — source document is a renewal protocol covering salary increases and HSE provisions, not the full CCNL text.
+    The bundle includes overtime, absence, sickness, notice and travel rules. See the separate notes for the cases it does not cover.
 
 ### Di tutto il motore
 

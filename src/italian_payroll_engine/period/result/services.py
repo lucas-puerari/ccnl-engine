@@ -271,6 +271,7 @@ def _result(
         + _input_issues(ctx, events, amounts)
         + missing_source_issues(sources)
     )
+    limitations, issues = run_limitations(ctx, report, events.totals, issues)
     fund = ctx.contract.ccnl.parameters.occupational_fund
     return PeriodResult(
         period_id=ctx.request.period_id,
@@ -294,7 +295,7 @@ def _result(
         issues=issues,
         decisions=with_open_facts(all_decisions, issues),
         rulesets=run_rulesets(ctx, sources),
-        limitations=run_limitations(ctx, report, events.totals),
+        limitations=limitations,
         extra_months=run_extra_month_progress(ctx),
         net_pay_debt=posted.net_pay_debt.residual,
     )

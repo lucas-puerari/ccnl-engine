@@ -1384,9 +1384,16 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Limiti ancora validi per questo contratto
+### Di questo contratto
 
-Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+
+!!! note "bancari-abi/inps_credit_rate_unverified · inps_employer · effetto sugli importi: unknown · resolved"
+    The credit contribution table uses 26.76% from the INPS 2012 table. The solidarity fund is handled separately.
+
+    **Quando:** si applica `inps_employer`.
+
+    **Come si risolve:** The earlier review closed this duplicate by decision. The 2026 rate was not confirmed by an INPS source for 2026.
 
 !!! warning "bancari-abi/inflation_reconciliation · base_salary · effetto sugli importi: unknown · awaiting_publication"
     Signed coordinated CCNL, Appendix 11 art. 2, PDF p. 399: 'L'eventuale recupero di detti significativi' is contingent on the parties assessing the gap. No amount is established by the text and no automatic index uplift is applied.
@@ -1394,17 +1401,6 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
     **Quando:** si applica `base_salary`; dal 2027-01-01.
 
     **Come si risolve:** Read the parties’ decision, then model any agreed amounts and the operative date, including arrears if due. Do not infer the decision from an index.
-
-### Voci chiuse
-
-Solo per memoria, non sono più limiti.
-
-!!! note "bancari-abi/inps_credit_rate_unverified · inps_employer · effetto sugli importi: unknown · resolved"
-    Do not use the former flat 26.76% estimate. See the separate contribution components and solidarity fund in the derived rates note.
-
-    **Ambito registrato:** si applica `inps_employer`.
-
-    **Nota di chiusura:** Resolved as a duplicate of bancari-abi/inps_sector_rates_unsourced (review of 2026-10-30), itself closed on 2026-12-06 by maintainer decision: both say the credito employer rate is not confirmed by a 2026 INPS source. contribution/2026/credito.json now takes 26.76 from the INPS 2012 table and keeps the Fondo di solidarietà out of the totals, in parameters.solidarity_fund.
 
 ### Di tutto il motore
 

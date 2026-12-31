@@ -59,7 +59,7 @@
       },
       {
         "kind": "simplification",
-        "text": "APPRENTICE INCREMENT: apprentice_amount=null. No confirmation from any accessible primary source for B122 industria. The EUR 6 value is confirmed only for CCNL Ceramica Artigianato (V751), not B122. Italian CCNLs frequently exclude apprentices from seniority accrual during the training period (D.Lgs 81/2015 Art. 47), so null may be the correct answer rather than a gap. Verification requires full CCNL text (Arts. 80-82 of the July 2024 rinnovo), which is not publicly machine-readable.",
+        "text": "The bundle sets the apprentice seniority amount to zero. The engine pays no apprentice increment.",
         "capability": "seniority",
         "monetary_impact": "unknown",
         "limitation": {
@@ -69,7 +69,7 @@
               "apprentice"
             ]
           },
-          "remediation": "Resolved as a duplicate of ceramica-industria-confindustria/apprentice_seniority, which stays open (review of 2026-10-30): both track the missing parameters.seniority_increments.apprentice_amount, which makes seniority_first_cadence pay apprentices no increment.",
+          "remediation": "The earlier review marked this as a duplicate. The other entry is not in the register.",
           "status": "resolved"
         }
       },
@@ -4413,7 +4413,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "1d881a7c710e5b5c7a9b7652b8be297f12344ac61b139e6a6a1a90144630c3ac",
+    "source_hash": "4f0fcbaa1a24254b03405b87e7a22e552642c26f35fec428ff4266c8b04b9189",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },

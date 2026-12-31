@@ -73,7 +73,9 @@ def test_every_monetary_simplification_is_mapped(ccnls: tuple[CCNL, ...]) -> Non
     monetary = [n for n in notes if n.monetary_impact is not MonetaryImpact.NO]
     assert len(notes) >= 212
     assert all(note.limitation is not None for note in monetary)
-    assert sum(len(ccnl.limitations) for ccnl in ccnls) == len(monetary)
+    # A note without impact may keep its entry: the engine refuses those months.
+    mapped = [note for note in notes if note.limitation is not None]
+    assert sum(len(ccnl.limitations) for ccnl in ccnls) == len(mapped)
 
 
 @pytest.mark.parametrize("year", [2026, 2027])

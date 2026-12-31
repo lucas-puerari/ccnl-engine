@@ -35,8 +35,8 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | inps_employer |
+| **Calcolo di base** | ✅ |
+| **Limiti di questo contratto** | — |
 
 Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
@@ -810,16 +810,16 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Limiti ancora validi per questo contratto
+### Di questo contratto
 
-Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
 
-!!! note "edilizia-ance/contribution_reduction · inps_employer · effetto sugli importi: yes · awaiting_publication"
+!!! note "edilizia-ance/contribution_reduction · inps_employer · effetto sugli importi: yes · resolved"
     RIDUZIONE CONTRIBUTIVA EDILE (D.L. 244/1995 art. 29 c. 2, L. 341/1995): a yearly interministerial decree sets the cut of the employer INPS contributions other than the pension ones (less the 0.30% for continuing training) for the operai on 40 weekly hours, not part time, of the firms of CSC 1.13.01-1.13.05 (and of the artisan 4.13.01-4.13.05) that the INPS admits (Rid-Edil, code 7N): 11.50% for 2025 (D.M. 29 September 2025; INPS circ. 145/2025) and 11.50% for the pay periods from January to December 2026 (decree of 6 November 2026, published on 14 December 2026; INPS circ. 131 of 23 December 2026, p. 2: 'si applica ai soli operai occupati per 40 ore a settimana. Non spetta, quindi, per i lavoratori a tempo parziale'). The engine cuts the employer contributions of 2026 when EmployerProfile.building_reduction states the admission; a firm that does not say so has a notice and no cut. It changes the employer cost only, never the pay of the worker. In the UniEmens INPS takes the months before December 2026 as arrears (L207) and December as current (L206): the engine shows the cut in the month it belongs to. Not applied to apprentices, whom the sources do not name. The CCNL has a reduction of its own on the contributions to the Cassa Edile, but the accrual (coordinated text of 2025, PDF pp. 97-98): the Cassa refunds it later under its own rules, so it is not in the run.
 
-    **Quando:** voce informativa, non associata ai calcoli; categoria: operaio; dal 2026-01-01.
+    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
 
-    **Come si risolve:** When the decree for 2026 is out, model the cut: its rate on the employer contributions other than IVS less the 0.30% for continuing training (not the base the hiring exemptions cut), for full-time operai on 40 hours of a firm the INPS admitted (an employer input), and the same cut on the Cassa Edile contributions.
+    **Come si risolve:** The 2026 INPS cut is applied for admitted employers. The Cassa Edile refund is separate and is not on the payslip. The 2027 rate is not in the bundle; the run gives a notice and takes no cut.
 
 ### Di tutto il motore
 
