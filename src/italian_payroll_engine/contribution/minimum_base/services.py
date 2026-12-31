@@ -17,6 +17,7 @@ from decimal import Decimal
 from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.contribution.minimum_base.day.rules import span_dates
 from italian_payroll_engine.contribution.minimum_base.day.services import (
     run_absent_time,
 )
@@ -138,7 +139,22 @@ def _unread(
     return MinimumBaseReason.ABSENCE_IN_MONTH if len(covers) < suspensions else None
 
 
-def _position(ctx: RunContext, totals: _EventTotals) -> MonthPosition:
+def _scheduled_days(ctx: RunContext, span: tuple[date, date]) -> int | None:
+    """Count the explicitly scheduled days of a partial month.
+
+    Returns:
+        The scheduled days, or ``None`` if the worker has no weekday pattern.
+    """
+    pattern = ctx.request.work_pattern
+    if pattern is None or pattern.weekday_hours is None:
+        return None
+    hours = pattern.weekday_hours
+    return sum(hours[day.weekday()] > 0 for day in span_dates(span))
+
+
+def _position(
+    ctx: RunContext, totals: _EventTotals, *, use_schedule: bool = False
+) -> MonthPosition:
     """Return what the run of ``ctx`` pays of its month.
 
     Returns:
@@ -150,6 +166,11 @@ def _position(ctx: RunContext, totals: _EventTotals) -> MonthPosition:
     span = _month_span(ctx)
     hourly = proration.hourly
     counted = None if hourly is None else hourly.counted_hours
+    scheduled = (
+        _scheduled_days(ctx, span)
+        if use_schedule and proration.span is not None
+        else None
+    )
     return MonthPosition(
         month_pay=ctx.regular_gross,
         adds_to_month=(
@@ -157,7 +178,8 @@ def _position(ctx: RunContext, totals: _EventTotals) -> MonthPosition:
         ),
         extra_month=ctx.run_kind in _EXTRA_MONTHS,
         span=None if proration.span is None and counted is None else span,
-        absent=run_absent_time(ctx, span),
+        scheduled_days=scheduled,
+        absent=run_absent_time(ctx, span, exact_days=scheduled is not None),
         suspended=bool(suspensions),
         benefit=DayCover.INSURER in totals.covers,
         unread=_unread(ctx, suspensions, totals.covers),
@@ -193,5 +215,5 @@ def run_minimum_base(ctx: RunContext, totals: _EventTotals) -> MinimumBase | Non
     return resolve_minimum_base(
         inps.minimum_base,
         ctx.monthly_gross + totals.inps_base,
-        _position(ctx, totals),
+        _position(ctx, totals, use_schedule=inps.minimum_base.monthly_days is None),
     )

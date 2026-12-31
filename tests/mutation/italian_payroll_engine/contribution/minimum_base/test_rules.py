@@ -116,6 +116,21 @@ def test_unknown_monthly_count(position: MonthPosition, needs_count: bool) -> No
     assert not _needs_monthly_count(_PRIVATE, position)
 
 
+def test_public_weekend_span_uses_the_stated_schedule() -> None:
+    """One of three dates is scheduled: EUR 50 is raised only with the calendar."""
+    public = _PUBLIC.model_copy(update={"daily": _D("58.20")})
+    span = (date(2026, 3, 27), date(2026, 3, 29))
+    unknown = resolve_minimum_base(public, _D(50), MonthPosition(_D(50), span=span))
+    known = resolve_minimum_base(
+        public, _D(50), MonthPosition(_D(50), span=span, scheduled_days=1)
+    )
+    assert (unknown.base, unknown.reason) == (
+        _D(50),
+        MinimumBaseReason.MONTHLY_DAYS_UNSOURCED,
+    )
+    assert (known.base, known.days, known.undetermined) == (_D("58.20"), 1, False)
+
+
 def test_public_partial_month_with_one_unpaid_day() -> None:
     """Monday unpaid and Tuesday paid: one daily minimum instead of EUR 50."""
     public = _PUBLIC.model_copy(update={"daily": _D("58.20")})

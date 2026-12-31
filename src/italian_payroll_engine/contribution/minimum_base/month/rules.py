@@ -33,7 +33,8 @@ def bound_days(rule: MinimumBaseRule, position: MonthPosition) -> int:
     of a six-day week also when the hours are spread on five, so the bound
     is the most days of a six-day week a calendar month holds (27).  A
     partly employed month counts no more than the days of a six-day week in
-    its employed span.  The month of a worker paid the hours of the calendar
+    its employed span, or the stated scheduled days for a full-time public
+    worker.  The month of a worker paid the hours of the calendar
     counts the days of a six-day week it holds, 24 to 27: "per ciascuna
     settimana, il numero delle giornate per le quali è stabilita
     contrattualmente la corresponsione della retribuzione" (UniEmens technical
@@ -42,6 +43,8 @@ def bound_days(rule: MinimumBaseRule, position: MonthPosition) -> int:
     Returns:
         The days the highest minimum of the month is counted on.
     """
+    if position.scheduled_days is not None and position.part_time is None:
+        return position.scheduled_days
     most = rule.monthly_days or MOST_MONTH_DAYS
     span = position.span
     if span is None:
