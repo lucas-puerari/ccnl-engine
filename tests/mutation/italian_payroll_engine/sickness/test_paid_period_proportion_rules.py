@@ -125,6 +125,18 @@ def test_contract_length_scales_tiers_not_job_protection(
     assert result.comporto_days == 540
 
 
+@pytest.mark.parametrize(("paid", "full"), [(30, 30), (100, 59), (180, 90)])
+def test_calendar_full_pay_floor_respects_ceiling_and_higher_tier(
+    paid: int, full: int
+) -> None:
+    """The first 59 days are full unless pay ends sooner or already lasts longer."""
+    rule = _rule().model_copy(update={"initial_full_pay_floor": True})
+    result = rule.band(_band(), paid, date(2026, 1, 11), date(2026, 4, 1))
+    assert result.full_pay_days == full
+    assert result.steps[-1].day_until == paid + 1
+    assert result.comporto_days == 540
+
+
 def test_contract_length_caps_an_open_reduced_tier() -> None:
     """An open tier must stop when the payable days end."""
     rule = _rule().model_copy(update={"scale_by_contract": True})

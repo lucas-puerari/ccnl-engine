@@ -231,6 +231,9 @@ def _fixed_term_cap(
         counts in working days, that part of its working days.
     """
     months, hired = worker.contract_months, worker.hired_on
+    rule = cumulation.fixed_term_paid_period
+    if rule is not None and rule.term_caps_protection:
+        return worker.contract_days()
     days = cumulation.fixed_term_cap(months)
     share = cumulation.fixed_term_comporto_share
     if share is None or months is None or hired is None or not cumulation.working_days:

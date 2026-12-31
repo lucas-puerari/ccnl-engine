@@ -54,7 +54,11 @@ def fixed_term_issues(
             ),
         )
     paid = cumulation.fixed_term_paid_period
-    if paid is not None and paid.scale_by_contract and terms.rules is not None:
+    if (
+        paid is not None
+        and (paid.scale_by_contract or paid.term_caps_protection)
+        and terms.rules is not None
+    ):
         return _contract_facts_issue(terms.rules.worker)
     if (
         cumulation.fixed_term_proportion is None
