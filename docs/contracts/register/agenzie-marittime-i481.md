@@ -173,16 +173,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "agenzie-marittime-i481/level_1_seniority_zero · seniority · effetto sugli importi: unknown · resolved"
     LEVEL 1 SENIORITY (Art. 23, p. 26; Art. 4, p. 11 of the 2021 text): the seniority table has no row for level 1, the 'primo livello di ingresso' of new hires, whose 'passaggio alla qualifica di appartenenza dovrà avvenire non oltre 12 mesi dalla data di assunzione': no worker stays at level 1 for the biennio of an increment. The 0.00 stands.
 
-    **Quando:** si applica `seniority`; livello: 1.
+    **Ambito registrato:** si applica `seniority`; livello: 1.
 
-    **Come si risolve:** Resolved: level 1 is an entry level left within 12 months (art. 4), short of the biennio of art. 23; read on 2026-11-06.
+    **Nota di chiusura:** Resolved: level 1 is an entry level left within 12 months (art. 4), short of the biennio of art. 23; read on 2026-11-06.
 
 ### Senza effetto sugli importi
 

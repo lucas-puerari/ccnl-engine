@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, SicknessEpisode, WorkInjuryEvent
 from italian_payroll_engine.inputs import WorkerCategory
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
@@ -72,15 +71,15 @@ def test_qualifying_stay_pauses_pay_count() -> None:
 
 
 def test_daily_and_hourly_absence() -> None:
-    """Art. 40: 2352.15/173 = 13.60; art. 69 /26 is still gated."""
+    """Art. 40: 2352.15/173 = 13.60; art. 69: 2352.15/26 = 90.47."""
     day = date(2026, 3, 10)
     result = commercio_run(
         AbsenceEvent(day, Decimal(1)), ccnl_id=_AGREEMENT, level_code="B2"
     )
     assert result.unpaid_absence_deduction == Decimal("13.60")
-    with pytest.raises(MissingRuleError, match="status derived"):
-        commercio_run(
-            AbsenceEvent(day, Decimal(8), working_days=1),
-            ccnl_id=_AGREEMENT,
-            level_code="B2",
-        )
+    whole = commercio_run(
+        AbsenceEvent(day, Decimal(8), working_days=1),
+        ccnl_id=_AGREEMENT,
+        level_code="B2",
+    )
+    assert whole.unpaid_absence_deduction == Decimal("90.47")

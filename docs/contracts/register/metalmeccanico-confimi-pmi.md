@@ -159,16 +159,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "metalmeccanico-confimi-pmi/overtime_shift_column · overtime · effetto sugli importi: unknown · resolved"
     WORK RULES (Art. 27, CCNL 2021 PDF pp. 135-136): overtime 20% by day, night 50% (shift workers 40% for the first two hours and 45% after), holiday 55%, holiday night beyond 8 hours 75% (shift workers 65%); OvertimeEvent.in_periodic_shift chooses the column. Ordinary night 25% until 22 and 35% after (shift workers 25%), holiday 55% and 10% with a compensatory rest day, night holiday 60% / 55% on shifts, 35% / 30% with a compensatory rest day. The overtime with a compensatory rest day (letters f and m: 35%, 55% / 50% on shifts) has no work kind of its own: the caller states it as OvertimeEvent.multiplier.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved: the shift column as overtime bands with shift_workers and the night shift supplements (review of 2026-11-28); the compensatory-rest overtime by OvertimeEvent.multiplier.
+    **Nota di chiusura:** Resolved: the shift column as overtime bands with shift_workers and the night shift supplements (review of 2026-11-28); the compensatory-rest overtime by OvertimeEvent.multiplier.
 
 ### Senza effetto sugli importi
 

@@ -315,16 +315,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "portieri-fabbricati-confedilizia/b5_short_schedule_premium · base_salary · effetto sugli importi: yes · resolved"
     B5 SHORT SCHEDULE (art. 122 c. 2, PDF p. 75): a B5 worker with stated weekly hours below 8 receives 15% of the salario conglobato as allowance B5_ORARIO_RIDOTTO, proportioned to the hours like the conglobato. The percentage base is the conglobato (art. 122 c. 1 lett. a) and the scatti, to which art. 126 c. 4 applies the same comma, without the individual elements; a worker without stated weekly hours is treated as full time and receives nothing.
 
-    **Quando:** si applica `base_salary`; livello: B5.
+    **Ambito registrato:** si applica `base_salary`; livello: B5.
 
-    **Come si risolve:** Resolved: allowance B5_ORARIO_RIDOTTO gated by Employment.weekly_hours below 8, read on 2026-11-09.
+    **Nota di chiusura:** Resolved: allowance B5_ORARIO_RIDOTTO gated by Employment.weekly_hours below 8, read on 2026-11-09.
 
 ### Di tutto il motore
 

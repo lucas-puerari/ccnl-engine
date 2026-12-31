@@ -207,16 +207,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "consorzi-agrari-assocap/filcoop_health_fund_missing · contractual_funds · effetto sugli importi: yes · resolved"
     HEALTH FUND (Art. 37, p. 37): FILCOOP SANITARIO, 186 EUR a year for each permanent worker, two thirds the employer and one third the worker, modelled as health_funds filcoop_sanitario; a worker who opted out in writing owes none.
 
-    **Quando:** si applica `contractual_funds`.
+    **Ambito registrato:** si applica `contractual_funds`.
 
-    **Come si risolve:** Resolved: FILCOOP SANITARIO of art. 37, read on 2026-11-06.
+    **Nota di chiusura:** Resolved: FILCOOP SANITARIO of art. 37, read on 2026-11-06.
 
 ### Senza effetto sugli importi
 

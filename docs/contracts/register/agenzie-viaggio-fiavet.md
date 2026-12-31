@@ -261,9 +261,11 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
 
 ### Senza effetto sugli importi
 
@@ -271,7 +273,7 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
     Levels QA and QB (Quadri) excluded from the apprenticeship track (apprenticeship not applicable to Quadri by law).
 
 !!! note ""
-    Layer 3 (overtime, night shifts, public holidays) out of scope. Partly superseded: work_rules now holds overtime bands (OT_DIURNO, OT_NOTTURNO, OT_FESTIVO), the supplements on ordinary holiday and Sunday work (U_HOLIDAY_0, U_SUNDAY_1), leave and sickness rules; only a supplement on ordinary night hours is left to the caller, who states it.
+    The bundle includes overtime, holiday and Sunday supplements, leave and sickness rules. State the supplement for ordinary night hours.
 
 ### Di tutto il motore
 

@@ -92,7 +92,7 @@
       },
       {
         "kind": "simplification",
-        "text": "SIMPLIFICATION: Work rules (overtime rates, leave, sickness) not modeled — source document is a renewal protocol covering salary increases and HSE provisions, not the full CCNL text.",
+        "text": "The bundle includes overtime, absence, sickness, notice and travel rules. See the separate notes for the cases it does not cover.",
         "monetary_impact": "no"
       },
       {
@@ -3416,7 +3416,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/miniere/220713_ATTIVITA%20MINERARIE_RINNOVO%20CCNL%202022-2025.pdf",
-    "source_hash": "88de2bbf05dc4c5ee9a62680db1d7b6e02e8f2624640b8919e27279782ba0815",
+    "source_hash": "40a131296c59ccc36eb5fbf9d55e1bf52e592c11c3fa90f4013551305635298a",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

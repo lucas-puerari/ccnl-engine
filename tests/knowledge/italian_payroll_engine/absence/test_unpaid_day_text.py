@@ -27,6 +27,12 @@ if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
 
 
+# Clauses confirmed by a second model: the bundled rule prices the day by itself.
+_READ_TWICE = frozenset({
+    "alimentari-pmi-unionalimentari",
+    "ceramica-industria-confindustria",
+    "ceramica-sanitaria-stoviglieria-confindustria",
+})
 _DAY = date(2026, 3, 9)
 _FRIDAY = date(2026, 3, 13)
 _CHAIN = MonthlyPayChain(base=Decimal(2000), seniority=Decimal(0), allowances=())
@@ -74,10 +80,14 @@ def _simulate_review(ccnl: CCNL, rules: AbsenceRules) -> CCNL:
     assert work is not None
     assert rules.unpaid_day
     for clause in rules.unpaid_day:
-        assert clause.provenance.status is ProvenanceStatus.DERIVED
+        read_twice = ccnl.meta.ccnl_id in _READ_TWICE
+        expected = ProvenanceStatus.VERIFIED if read_twice else ProvenanceStatus.DERIVED
+        assert clause.provenance.status is expected
         extraction = clause.provenance.extraction
         assert extraction is not None
-        assert extraction.verification_status == "unverified"
+        assert extraction.verification_status == (
+            "verified" if read_twice else "unverified"
+        )
     reviewed = tuple(
         clause.model_copy(
             update={
@@ -135,11 +145,14 @@ def test_day_and_week(
         contract_month_hours=Decimal(176),
         listed_annual_pay=Decimal(26000),
     )
-    with pytest.raises(MissingRuleError, match="absence rule is not verified"):
-        resolve_absence(event, terms)
+    if slug not in _READ_TWICE:
+        with pytest.raises(MissingRuleError, match="absence rule is not verified"):
+            resolve_absence(event, terms)
     used = _simulate_review(ccnl, rules)
     quota = resolve_absence(event, replace(terms, ccnl=used))
     assert quota.amount == Decimal(expected[days == 5])
+    if slug in _READ_TWICE:
+        assert resolve_absence(event, terms).amount == quota.amount
     assert used.work_rules is not None
     assert used.work_rules.absence_rules is not None
     assert (

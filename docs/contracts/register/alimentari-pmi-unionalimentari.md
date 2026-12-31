@@ -42,7 +42,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | Aspetto | Valore | Cosa dice |
 |---|---|---|
 | **Metodo di lettura** | 🤖 Con l'aiuto dell'AI | Come gli importi sono stati letti dalle fonti |
-| **Provenienza delle regole** | 273 verified / 43 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
+| **Provenienza delle regole** | 274 verified / 42 derived / 0 assumed / 0 missing | Regole che muovono importi, per tipo di prova ([stati](../../trust/provenance.md#provenance-status)) |
 | **Verifica** | 📝 Bozza | Chi ha controllato gli importi; una bozza non si paga in modalità `operational` ([livelli](../../trust/what-is-verified.md#the-three-levels)) |
 
 ## Aggiornamento
@@ -50,7 +50,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-05-28 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2028-01-01 |
 
 ## Storia dei controlli
@@ -75,6 +75,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-sonnet-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -177,6 +178,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - The file had no maternity rule: the run paid the INPS indemnity alone, with the notice that the treatment of the CCNL was not modelled.
 
+??? note "Controllo 2026-12-31: claude-sonnet-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid absence, read on the page text of the signed agreement with the rule of the file beside it.
+
+    - PDF page 142: Art. 45 b. 5-day 40h day = 8/173 = 92.49 on 2,000; 6-day 6h40 = 77.07. by_hourly takes the hours stated by the caller.
+
 ## Minimi con descrizione
 
 Ultimo minimo noto di ogni livello, lordo e mensile.
@@ -202,11 +208,11 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
-Nessuna semplificazione registrata.
+Nessun limite ancora valido registrato per questo contratto.
 
 ### Di tutto il motore
 

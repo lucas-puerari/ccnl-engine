@@ -173,16 +173,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "sistemazioni-idraulico-forestali-operai/structural_rules_from_2021_text · base_salary · effetto sugli importi: unknown · resolved"
     Structural rules: arts. 49 and 52 as reproduced by the renewal of 4 December 2025 (OCR read, PDF pp. 20-22: levels 1-5, divisors 26 and 169); art. 7 from the 2021-2024 text, which the renewal does not amend.
 
-    **Quando:** si applica `base_salary`.
+    **Ambito registrato:** si applica `base_salary`.
 
-    **Come si risolve:** Resolved: renewal of 4 December 2025 read on 2026-11-15.
+    **Nota di chiusura:** Resolved: renewal of 4 December 2025 read on 2026-11-15.
 
 ### Senza effetto sugli importi
 

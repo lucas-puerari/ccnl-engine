@@ -39,23 +39,28 @@ if TYPE_CHECKING:
 __all__ = [
     "BEYOND_COMPORTO",
     "COVER_UNKNOWN",
-    "CUMULATION_EQUITY",
-    "CUMULATION_LIMITATION",
     "PAID",
     "QUOTA_MISSING",
     "RULE_MISSING",
     "episode_decision",
     "episode_issues",
-    "episode_limitations",
+    "episode_window_notices",
 ]
 
 CAPABILITY = "sickness"
 #: INPS pays a share and the episode states no base INPS reads.
 BASE_UNKNOWN = "sickness_inps_base_unknown"
-#: Engine limitation of the CCNL tiers counted over one relapse chain.
-CUMULATION_LIMITATION = "sickness_cumulation_window"
-#: Declared residual of a comporto per sommatoria left to equity.
-CUMULATION_EQUITY = "sickness_cumulation_equity"
+_WINDOW_NOTICE = CalculationIssue(
+    code="sickness_earlier_episodes_not_counted",
+    message=(
+        "No sickness cumulation window was applied. Earlier episodes outside "
+        "this relapse chain are not counted in this episode's calculation."
+    ),
+    status=CalculationStatus.FINAL,
+    capability=CAPABILITY,
+    cause=IssueCause.CONDITION,
+    blocks=False,
+)
 #: Reason of an episode paid from the CCNL and INPS rules.
 PAID = "sickness_episode_paid"
 #: The CCNL defines no sickness rule: nothing is posted.
@@ -304,28 +309,26 @@ def episode_decision(
     )
 
 
-def episode_limitations(
+def episode_window_notices(
     event: SicknessEpisode, pay: EpisodePay | None, terms: SicknessTerms
-) -> tuple[str, ...]:
-    """Return the engine limitations whose path the episode took.
+) -> tuple[CalculationIssue, ...]:
+    """Explain when earlier sickness episodes have not been counted.
 
     Returns:
-        The cumulation window of a per-episode CCNL with an earlier episode
-        outside the relapse chain (not of a comporto counted over the year
-        or windows).
+        A notice for an earlier episode outside the relapse chain if no
+        cross-episode rule or intentional per-illness reading was applied.
     """
-    found: list[str] = []
     ccnl = None if terms.rules is None else terms.rules.ccnl
     cumulated = (pay is not None and pay.report is not None) or (
         ccnl is not None
         and (ccnl.comporto_calendar_year or bool(ccnl.comporto_windows))
     )
     # A comporto left to equity (maintainer decision of 2026-12-05) or of each
-    # illness (ABI art. 66 c. 1) is counted over the episode: no limitation.
+    # illness is counted over the episode by design: no notice.
     equity = ccnl is not None and (ccnl.comporto_by_equity or ccnl.comporto_per_illness)
     chain = relapse_chain(event, terms.history.episodes)
     if not (cumulated or equity) and any(
         e not in chain for e in terms.history.earlier(event)
     ):
-        found.append(CUMULATION_LIMITATION)
-    return tuple(found)
+        return (_WINDOW_NOTICE,)
+    return ()

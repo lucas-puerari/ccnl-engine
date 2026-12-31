@@ -33,8 +33,8 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | base_salary |
+| **Calcolo di base** | ✅ |
+| **Limiti di questo contratto** | — |
 
 Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
@@ -556,23 +556,27 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
-!!! warning "turismo-federalberghi-alberghi-minori/hires_2016_ramp · base_salary · effetto sugli importi: yes · open"
+!!! note "turismo-federalberghi-alberghi-minori/hires_2016_ramp · base_salary · effetto sugli importi: no · open"
     Verbale of 30 November 2016 (CNEL 1537, scanned pp. 1-2): the relations established from 14 November 2016 reach the small-hotel paga base 'entro il 31 gennaio 2018', with lower tranches in November 2016 and August 2017 (and a lower extra/surroga table); the January 2018 column equals the April 2016 table of the 2014 renewal (A 2.196,97, 4 1.542,89), so from February 2018 the two cohorts are paid the same, and the 2024 renewal has no ramp. The ramp is not modelled: it concerns November 2016 to January 2018 only.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Quando:** voce informativa, non associata ai calcoli; dal 2016-11-14; prima del 2018-02-01.
 
     **Come si risolve:** Model the cohort tables of November 2016 and August 2017 for a run of those months; nothing is owed from February 2018.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "turismo-federalberghi-alberghi-minori/balneari_reduction_hours · leave · effetto sugli importi: yes · resolved"
     LEAVE AND EXTRAS, ANNEXED BEACHES (Art. 111 c. 2, p. 114; Art. 155 c. 4, p. 139): 108 hours of reduction a year instead of 104, and 20% more pay of the extra staff, for an employer whose EmployerProfile.subsector is 'stabilimenti_balneari'. In this CCNL that is a beach annexed to a hotel under the direct management of the hotelier (Art. 1 I b of 2024, p. 4): the beaches that stand alone left it. The two clauses do not say whether they reach an annexed beach. General criterion, the reading more favourable to the worker: they do, 108 hours and 142.56 EUR for eight hours of an extra of level 5 in July 2026. On the other reading 104 hours and 118.80 EUR: such an employer states no sub-sector.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved: rol annual_hours tier of 108 hours for the sub-sector stabilimenti_balneari, read on 2026-11-06.
+    **Nota di chiusura:** Resolved: rol annual_hours tier of 108 hours for the sub-sector stabilimenti_balneari, read on 2026-11-06.
 
 ### Di tutto il motore
 

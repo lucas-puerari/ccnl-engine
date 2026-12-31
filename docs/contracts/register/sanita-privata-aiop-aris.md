@@ -242,37 +242,43 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "sanita-privata-aiop-aris/frozen_individual_seniority · seniority · effetto sugli importi: yes · resolved"
     Art. 56 freezes the worker's RIA balance acquired by 31 December 1993; maximum_count=0 stops new accrual but does not provide the balance. Supply the actual preserved monthly balance as IndividualElement(code='frozen_ria', monthly=<worker balance>, absorbable=False, as_of=None, extra_months=True, tfr_relevant=True). It is paid monthly and included in the Art. 58 daily/hourly base and Art. 66 thirteenth; Art. 73 applies the ordinary TFR base. No national amount is specified.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the RIA frozen at 31 December 1993 (art. 56, AIOP PDF p. 125) is a historical balance of the worker, not a CCNL amount; the caller states it as IndividualElement(code='frozen_ria', absorbable=False, extra_months=True, tfr_relevant=True), which the engine adds to the daily and hourly base (art. 58), the thirteenth (art. 66) and the TFR base (art. 73). Art. 49 names the superminimi and the mansioni superiori as absorbable, not the RIA: the worker-favourable reading keeps it whole.
+    **Nota di chiusura:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the RIA frozen at 31 December 1993 (art. 56, AIOP PDF p. 125) is a historical balance of the worker, not a CCNL amount; the caller states it as IndividualElement(code='frozen_ria', absorbable=False, extra_months=True, tfr_relevant=True), which the engine adds to the daily and hourly base (art. 58), the thirteenth (art. 66) and the TFR base (art. 73). Art. 49 names the superminimi and the mansioni superiori as absorbable, not the RIA: the worker-favourable reading keeps it whole.
 
 !!! note "sanita-privata-aiop-aris/shift_on_call_allowances · overtime · effetto sugli importi: yes · resolved"
     SHIFT AND RISK ALLOWANCES (Arts. 30, 31, 60-61, pp. 41-42, 90-91): night hours between 22:00 and 06:00 (EUR 2.74 an hour) and on-call turns of 4 to 12 hours (EUR 21.69 for 12 hours, pro rata plus 10% below) are paid from event facts, the on-call pay in the TFR base as an indennità specifica of art. 73. A holiday or Sunday turn is a HolidayWorkEvent with shifts=1 and the service over_half_shift (EUR 17.82) or half_shift_or_less (EUR 8.91, at least two hours), one per festività; with the compensatory rest of art. 31 or on a Sunday of art. 30 the hours are covered by the monthly pay, without the rest they are due apart and the run reports them. Radiation risk (art. 61 a): EUR 1,239.50 a year, 103.29 a month to the role radiation_risk, out of the tredicesima, in the TFR. Calls are separate work events; the compensatory and eleven-hour rests change no pay and the eight on-call days a month are a norm that caps no payment.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved (review of 2026-12-07). Art. 61(b) holiday turns: per-turn bands of EUR 17.82 and EUR 8.91 for the holiday with and without the compensatory rest of art. 31 and the Sunday of art. 30, the service stating the share of the scheduled turn worked, one per festività (the higher one: maintainer decision of 2026-12-07, general criterion: worker-favourable reading), night hours apart at EUR 2.74. Art. 61(a) radiation risk: EUR 1,239.50 a year as a monthly allowance of 103.29 to the role radiation_risk, in the TFR, out of the tredicesima. Art. 60 on-call: in the TFR base (worker-favourable reading of 'indennità specifiche'); calls are work events; rests and the eight-day norm change no pay.
+    **Nota di chiusura:** Resolved (review of 2026-12-07). Art. 61(b) holiday turns: per-turn bands of EUR 17.82 and EUR 8.91 for the holiday with and without the compensatory rest of art. 31 and the Sunday of art. 30, the service stating the share of the scheduled turn worked, one per festività (the higher one: maintainer decision of 2026-12-07, general criterion: worker-favourable reading), night hours apart at EUR 2.74. Art. 61(a) radiation risk: EUR 1,239.50 a year as a monthly allowance of 103.29 to the role radiation_risk, in the TFR, out of the tredicesima. Art. 60 on-call: in the TFR base (worker-favourable reading of 'indennità specifiche'); calls are work events; rests and the eight-day norm change no pay.
 
 !!! note "sanita-privata-aiop-aris/daily_rotating_shift_allowances · overtime · effetto sugli importi: yes · resolved"
     DAILY ROTATING SHIFT ALLOWANCES (Art. 61(c), p. 91): EUR 4.50 per counted actual service day for eligible staff stably rotating across three shifts, or EUR 2.06 for eligible staff stably alternating scheduled morning and afternoon shifts; these rates are mutually exclusive. Caller-stated roles assert both the qualifying profile and stable monthly rotation; night-hour facts do not establish either. The PDF cover prints 8 October 2020 and Art. 4 makes effects start the following day, 9 October 2020.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the stable monthly rotation on three shifts (art. 61 c) 1, EUR 4.50 a day) or on morning and afternoon (art. 61 c) 4, EUR 2.06 a day, not cumulable) is a fact of the employer's roster, stated by the role of the worker; the CCNL sets no numeric threshold of rotation (AIOP PDF pp. 128-129).
+    **Nota di chiusura:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the stable monthly rotation on three shifts (art. 61 c) 1, EUR 4.50 a day) or on morning and afternoon (art. 61 c) 4, EUR 2.06 a day, not cumulable) is a fact of the employer's roster, stated by the role of the worker; the CCNL sets no numeric threshold of rotation (AIOP PDF pp. 128-129).
 
 !!! note "sanita-privata-aiop-aris/enterprise_on_call_adoption_profiles · standby · effetto sugli importi: yes · resolved"
     ENTERPRISE ON-CALL ADOPTION AND COVERED PROFILES (Art. 60, p. 89): enterprise-level evaluation and regulation, after consultation, defines the profiles involved. The caller asserts the enterprise has adopted the service and the worker is covered by submitting on-call events; the engine does not verify the enterprise agreement or profile eligibility.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the adoption of the pronta disponibilità and the profiles it covers are set by the enterprise after the consultation of art. 8 (a verbale even without agreement, art. 60, AIOP PDF pp. 126-127); the turns the employer states are paid at the art. 60 rates, the reading favourable to the worker who served them.
+    **Nota di chiusura:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: rare cases through the closest existing input): the adoption of the pronta disponibilità and the profiles it covers are set by the enterprise after the consultation of art. 8 (a verbale even without agreement, art. 60, AIOP PDF pp. 126-127); the turns the employer states are paid at the art. 60 rates, the reading favourable to the worker who served them.
 
 ### Di tutto il motore
 

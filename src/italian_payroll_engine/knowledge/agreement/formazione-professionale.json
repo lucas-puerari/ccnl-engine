@@ -1151,7 +1151,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.cislscuola.it/download/ccnl-formazione-professionale-2024-2027/",
-    "source_hash": "576c041729540cf1a6d8bf3afcf599495cad267dc52ebd7a6219076f4186b5b4",
+    "source_hash": "bdc180ee6db57eabcd15d601c2a707f74d91edf36e50fe572272fa30de45d644",
     "published_at": "2026-09-11",
     "source_type": "contracting_party"
   },
@@ -1452,7 +1452,7 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "cnel-236584-estratto.pdf",
@@ -1470,8 +1470,11 @@
           "method": "ai",
           "model": "gpt-6.2-sol",
           "extraction_timestamp": "2026-12-31T03:09:00+01:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-01-01"
+          "verification_status": "verified",
+          "effective_from": "2024-01-01",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-31T03:31:03Z",
+          "review_id": "2026-12-31-claude-sonnet-unpaid-day"
         },
         "transformation": "The signed daily quota is monthly remuneration divided by 26; the ordinary hourly quota is monthly remuneration divided by 156. The article defines rates, not a general unpaid-day posting clause. The preceding draft article numbering is superseded by the signed official 2024-2027 text."
       }
@@ -2209,6 +2212,27 @@
           "Overtime on a Sunday with the rest on another day stays that of a working day: open question.",
           "15% and 30% match."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-sonnet-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid absence, read on the page text of the signed agreement with the rule of the file beside it.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/236584",
+            "sha256": "9b42f827613b72c414f475c30a8aaf0ff107baafc954b5c178feffb12a3990cf"
+          }
+        ],
+        "findings": [
+          "PDF page 42: Art. 28 c.5. No unpaid-day clause found; Art. 29 covers strikes by hours (/156)."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

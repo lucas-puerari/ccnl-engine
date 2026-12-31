@@ -91,11 +91,12 @@ def test_an_impiegato_is_paid_a_twenty_sixth_each() -> None:
 
 
 def test_an_unknown_category_reads_no_clause() -> None:
-    """Level 4 admits operai and impiegati: the CCNL holidays stay open."""
+    """Level 4 admits both categories; the notice explains the unread quota."""
     result = _november("4", None)
-    ids = {lim.id for lim in result.assurance.limitations}
-
-    assert "sunday_holiday_ccnl_clause" in ids
+    (notice,) = (
+        i for i in result.issues if i.code == "sunday_holiday_quota_unresolved"
+    )
+    assert not notice.blocks
 
 
 def test_the_hours_divisor_of_fixed_hours_and_of_no_hours() -> None:

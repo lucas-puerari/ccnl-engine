@@ -124,4 +124,7 @@ def test_two_half_days_of_parental_leave() -> None:
 
     assert item(result, "2026-04-regular_evt0_abs") == Decimal("53.05")
     assert item(result, "2026-04-regular_evt0_inps") == Decimal("39.85")
-    assert not [i for i in result.issues if "parental" in i.code or "ccnl" in i.code]
+    # The pay of the month before was not stated: the run says which pay it used.
+    (notice,) = [i for i in result.issues if "parental" in i.code or "ccnl" in i.code]
+    assert notice.code == "parental_leave_run_pay_fallback"
+    assert not notice.blocks

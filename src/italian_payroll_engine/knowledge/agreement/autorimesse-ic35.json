@@ -4438,7 +4438,7 @@
     "effective_from": "2025-12-09",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilita/ic35-verbale-accordo-09122025.pdf",
-    "source_hash": "8c6eff5470d96e3779c6f1d8ac4573f16555bee08e809648eccbdc835a5ff28f",
+    "source_hash": "1b93a8385beea8622abe620a0765f0b6398615d0251095cc2e814a0ac2f9b63e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -5015,7 +5015,7 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "ccnl-aniasa-2022-12-15",
@@ -5031,7 +5031,10 @@
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-31T00:00:00Z",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-31T03:27:49Z",
+          "review_id": "2026-12-31-claude-sonnet-unpaid-day"
         },
         "note": "Monthly global salary divided by 26 per unpaid working day. Art. 40 hourly schedule is 173 (40h), 182 (drivers) and 191 (night guards), already selected by the normal weekly profile. Signed December 2025 renewal did not replace these articles; Art. 69 is restated on p. 116 of the consolidated text. Retain the derived posting gate."
       }
@@ -6039,6 +6042,27 @@
           "Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.",
           "MATCH: paid by 15 July."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-sonnet-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid absence, read on the page text of the signed agreement with the rule of the file beside it.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/CCNL-AUTONOLEGGIO-ANIASA_2022-2024.pdf",
+            "sha256": "fafa013d5843ab750bb1f6e0ccad3b3c60e560ada3a07e576793f68e4d40196e"
+          }
+        ],
+        "findings": [
+          "PDF page 115: Art. 69 (title: assenza non retribuita) also covers \"giorni lavorativi non prestati per qualsiasi causa\". Art. 63 permessi also 1/26."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

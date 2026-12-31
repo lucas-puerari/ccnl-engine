@@ -28,8 +28,8 @@ import pytest
 
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.sunday_holiday.services import (
+    _QUOTA_NOTICE,
     CAPABILITY,
-    CLAUSE_LIMITATION,
 )
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
@@ -100,7 +100,7 @@ def _paid(result: PeriodResult) -> tuple[str, Decimal] | None:
 
 
 def _limited(result: PeriodResult) -> bool:
-    return CLAUSE_LIMITATION in {lim.id for lim in result.limitations}
+    return _QUOTA_NOTICE in result.issues
 
 
 def _quota(result: PeriodResult) -> Decimal:

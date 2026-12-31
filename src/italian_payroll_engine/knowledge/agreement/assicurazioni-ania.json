@@ -87,12 +87,12 @@
       },
       {
         "kind": "simplification",
-        "text": "INPS employer_rate 26.76% flat from kitech.it (Credito e Assicurazioni 2026); reuses 2026-credito.json. Verify against the annual INPS circular.",
+        "text": "The credit contribution table uses 26.76% from the INPS 2012 table. The solidarity fund is handled separately.",
         "capability": "inps_employer",
         "monetary_impact": "unknown",
         "limitation": {
           "variant": "inps_credit_rate_unverified",
-          "remediation": "Resolved as a duplicate of assicurazioni-ania/inps_sector_rates_unsourced (review of 2026-10-30), itself closed on 2026-12-06 by maintainer decision: both say the credito employer rate is not confirmed by a 2026 INPS source. contribution/2026/credito.json now takes 26.76 from the INPS 2012 table and keeps the Fondo di solidarietà out of the totals, in parameters.solidarity_fund.",
+          "remediation": "The earlier review closed this duplicate by decision. The 2026 rate was not confirmed by an INPS source for 2026.",
           "status": "resolved"
         }
       },
@@ -19513,7 +19513,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/",
-    "source_hash": "de553353e191b9784d5be26ece08e4169f51c37951d091c7ae6ad390d8aa6e71",
+    "source_hash": "8463b3408fa7bce68b081be8c13be7d2d89229b8bc2c39f380efd2fd3b015182",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

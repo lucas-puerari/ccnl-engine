@@ -288,16 +288,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "comunicazione-artigianato-confartigianato/previgente_apprenticeship_rules · base_salary · effetto sugli importi: unknown · resolved"
     APPRENTICESHIP COHORT: 'Le nuove percentuali retributive previste nell'art. 36 [...] trovano applicazione solo per i lavoratori assunti a far data dalla sottoscrizione dell'Accordo di rinnovo del 16 maggio 2022. Per tutti gli altri lavoratori continuano a trovare applicazione le previgenti percentuali retributive' (dichiarazione a verbale, renewal of 18 November 2024, p. 12). The tables before 16 May 2022 (art. 36 par. 7 of the CCNL 27 febbraio 2018, PDF p. 35) are the tracks named *_previgente_2018: the caller selects them with Apprentice.track for an apprentice hired before that day.
 
-    **Quando:** si applica `base_salary`; tipo di rapporto: apprentice; prima del 2027-05-16.
+    **Ambito registrato:** si applica `base_salary`; tipo di rapporto: apprentice; prima del 2027-05-16.
 
-    **Come si risolve:** Resolved: previgente tables added as tracks on 2026-11-15; the caller chooses the track by hire date.
+    **Nota di chiusura:** Resolved: previgente tables added as tracks on 2026-11-15; the caller chooses the track by hire date.
 
 ### Di tutto il motore
 

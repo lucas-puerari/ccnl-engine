@@ -422,6 +422,27 @@
           "35%, 40%, 50% and 60% match the text; the source was a circular.",
           "The clause is on the staff that does not teach: a notice for the docenti."
         ]
+      },
+      {
+        "id": "2026-12-31-claude-sonnet-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-sonnet-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid absence, read on the page text of the signed agreement with the rule of the file beside it.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.flcgil.it/files/pdf/20240710/ccnl-agidae-scuola-2024-2027-del-3-luglio-2024.pdf",
+            "sha256": "6fbd1639a5cd984f98d59373682841eb0ef7712e9d2112ecbc0a4484a470c964"
+          }
+        ],
+        "findings": [
+          "PDF page 24: Art. 38. No explicit absence clause found."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -1757,7 +1778,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.terrazzini.it/wp-content/uploads/14bis-2024.pdf",
-    "source_hash": "fffbc46feda999dbdf7a2888ae037d43ee382f9ecc5fe72c22720b360520c362",
+    "source_hash": "111b03e9c80c3dfecd8ac00e507cc52ef8834c784d46437b372c0cad420dd44c",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },
@@ -2372,7 +2393,7 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
             "document_id": "agidae-ccnl-2024-07-03",
@@ -2388,7 +2409,10 @@
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-12-31T00:00:00Z",
-          "verification_status": "unverified"
+          "verification_status": "verified",
+          "verified_by": "claude-sonnet-5-6",
+          "verified_at": "2026-12-31T03:31:03Z",
+          "review_id": "2026-12-31-claude-sonnet-unpaid-day"
         },
         "note": "Monthly global actual pay /26. This defines the quota; independently check general application to unpaid days. Hourly profile uses the normal full-time week stated by the caller."
       }

@@ -19,6 +19,7 @@ from italian_payroll_engine.pay_item.services import (
 )
 
 if TYPE_CHECKING:
+    from italian_payroll_engine.decision.models import CalculationIssue
     from italian_payroll_engine.event.total.handlers import _EventTotals
     from italian_payroll_engine.ledger.models import LedgerEntry
     from italian_payroll_engine.pay_item.facade import PayItem
@@ -42,7 +43,7 @@ class SundayHoliday:
     amount: Decimal = _ZERO
     taxed: tuple[bool, bool, bool] = (False, False, False)
     decisions: tuple[CalculationDecision, ...] = ()
-    limitations: frozenset[str] = frozenset()
+    issues: tuple[CalculationIssue, ...] = ()
     #: Part of ``amount`` measured on the elements the TFR leaves out.
     outside_tfr: Decimal = _ZERO
 
@@ -50,7 +51,7 @@ class SundayHoliday:
         """Return the two quotas of the run together.
 
         Returns:
-            The items, entries, amounts, decisions and limitations of both,
+            The items, entries, amounts, decisions and notices of both,
             taxed as the one that pays (both are the same kind of item).
         """
         return SundayHoliday(
@@ -59,7 +60,7 @@ class SundayHoliday:
             amount=self.amount + other.amount,
             taxed=self.taxed if self.items else other.taxed,
             decisions=self.decisions + other.decisions,
-            limitations=self.limitations | other.limitations,
+            issues=self.issues + other.issues,
             outside_tfr=self.outside_tfr + other.outside_tfr,
         )
 
@@ -76,7 +77,7 @@ class SundayHoliday:
             tfr_base=totals.tfr_base + (tfr - self.outside_tfr if tfr else tfr),
             irpef_base=totals.irpef_base + irpef,
             decisions=totals.decisions + self.decisions,
-            limitations=totals.limitations | self.limitations,
+            issues=totals.issues + self.issues,
         )
 
 

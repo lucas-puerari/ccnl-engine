@@ -967,58 +967,64 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "logistica-trasporto-confetra/holiday_during_injury · sickness · effetto sugli importi: yes · resolved"
-    Art. 71(5) tops up letter (b) and (c) holidays in reduced paid sickness or injury for eligible legacy-section employers when EmployerProfile.legacy_section_applicable is true; an unknown fact blocks the target. The separate art. 60 coincident-holiday quota is calculated for national letter (b) holidays; the local patron holiday and any locally substituted day are not calendared.
+    Art. 71(5) tops up letter (b) and (c) holidays in reduced paid sickness or injury for eligible legacy-section employers when EmployerProfile.legacy_section_applicable is true; an unknown fact blocks the target. The separate art. 60 coincident-holiday quota is calculated for national letter (b) holidays; the holiday rules read the local patron day from EmployerProfile.patron_saint_day.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved: art. 71(5) injury holidays reach full actual daily pay for eligible legacy-section employers; the national coincident-holiday quota is calculated separately; local patron holidays remain outside the calendar.
+    **Nota di chiusura:** Eligible legacy-section injury holidays reach full actual daily pay. The coincident holiday quota is separate and uses the stated local patron day where covered.
 
 !!! note "logistica-trasporto-confetra/edr_2021_in_daily_base · absence · effetto sugli importi: unknown · resolved"
     EDR: the EDR of EUR 10.33/month (agreement 26 Jan 2001) is conglobated into the minimum pay tables (Art. 61 note). The EDR of art. 60 c. 8 (workers in service on 26 January 2011; art. 71 c. 6 sets half of it for the firms of Sezione seconda, EmployerProfile.legacy_section_applicable true) and the EDR of the agreement of 18 May 2021 (13 mensilità, no effect on other institutes) are paid as allowances; The 2021 EDR 'non avrà incidenza su alcun istituto contrattuale' (renewal of 18 May 2021, CNEL deposit, PDF p. 3, scanned, https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/136045, sha256 0462ec99c68e13a4444203cfafba20142016ba20175c443fae43ccdeeb9feb39): absence_relevant false keeps it out of the daily quota of absences and sickness.
 
-    **Quando:** si applica `absence`.
+    **Ambito registrato:** si applica `absence`.
 
-    **Come si risolve:** Resolved: EDR_2021 has absence_relevant false (renewal of 18 May 2021 read on 2026-11-15).
+    **Nota di chiusura:** Resolved: EDR_2021 has absence_relevant false (renewal of 18 May 2021 read on 2026-11-15).
 
 !!! note "logistica-trasporto-confetra/sixth_day_overtime · overtime · effetto sugli importi: yes · resolved"
     SIXTH DAY: Art. 13 c. 6 (p. 39) pays 50% for the overtime of the sixth day of a non-travelling worker whose normal week is spread over five days: OT_SESTO_GIORNO, for an overtime event of kind saturday.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved: the sixth-day overtime is the saturday kind with its 50% band (2026-11-15).
+    **Nota di chiusura:** Resolved: the sixth-day overtime is the saturday kind with its 50% band (2026-11-15).
 
 !!! note "logistica-trasporto-confetra/health_and_bilateral_funds · bilateral_funds · effetto sugli importi: yes · resolved"
     HEALTH AND BILATERAL FUNDS (artt. 51-52, pp. 64-65): Sanilog EUR 150 a year from the employer for the permanent workers with the 10% INPS solidarity, Ebilog EUR 3.50 + 0.50 a month, and the EAR of EUR 8 on 12 months of an employer that does not pay Ebilog, when it states so in EmployerProfile.contractual_funds. An employer of the artisan section (EmployerProfile.subsector artigianato) pays EBNA and SAN.ARTI. in their place; one of the INPS sector artigianato (EmployerProfile.inps_sector) pays the FSBA too (0.45% + 0.15%, 0.75% + 0.25% above 15 employees). An employer of the INPS sector artigianato that does not state its sub-sector is charged the funds of the main sector with a blocking missing fact.
 
-    **Quando:** si applica `bilateral_funds`.
+    **Ambito registrato:** ogni cedolino nel campo di applicazione.
 
-    **Come si risolve:** Resolved: parameters.health_funds sanilog and ebilog, read on 2026-11-05.
+    **Nota di chiusura:** Resolved: parameters.health_funds sanilog and ebilog, read on 2026-11-05.
 
 !!! note "logistica-trasporto-confetra/inps_employer_class_unconfirmed · inps_employer · effetto sugli importi: unknown · resolved"
     INPS CONTRIBUTION CLASS: the file applies the rates of the industria (impiegati 29.06% from 16 to 50 employees and 29.36% from 51, operai 31.28% and 31.58% with the 2.22% malattia). The cost table of the Ministry of Labour for this CCNL (DD 135 of 19 December 2025) applies 29.44% to operai and impiegati alike, and states neither the INPS class of the employer nor the composition of the rate: the class of a logistica employer is not confirmed, and the employer and worker contributions may differ.
 
-    **Quando:** si applica `inps_employer`.
+    **Ambito registrato:** si applica `inps_employer`.
 
-    **Come si risolve:** Resolved: the employer states its INPS sector (EmployerProfile.inps_sector, industria or terziario by the CSC of its ATECO in the INPS manual); without it the run has a missing_fact inps_sector blocker. Tested in tests/integration/italian_payroll_engine/api/test_engine_modes.py.
+    **Nota di chiusura:** Resolved: the employer states its INPS sector (EmployerProfile.inps_sector, industria or terziario by the CSC of its ATECO in the INPS manual); without it the run has a missing_fact inps_sector blocker. Tested in tests/integration/italian_payroll_engine/api/test_engine_modes.py.
 
 !!! note "logistica-trasporto-confetra/level_6j_apprenticeship · base_salary · effetto sugli importi: yes · resolved"
     Level 6J uses the 2018, 2019 and 2020 hire cohorts until the mandatory 1 January 2026 promotion. Pre-2018 non-apprentice hires are refused without verified prior classification. An apprentice at 6J is paid 75% and 85% of the 6J minimum in the first and second year (Table A, 6° Junior) and moves to level 6 after 24 months of apprenticeship (art. 6), or on 1 January 2026 if earlier; there it continues on the level 6 row of Table A by the same apprenticeship year (Table A: 'Dopo un biennio di apprendistato al 6° livello Junior il lavoratore prosegue l'apprendistato per un ulteriore anno al 6° livello'). Promotions with matured seniority increments are refused unless the worker states earned increments at their original amounts; that fact preserves the unfinished biennium.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli; dal 2025-01-01.
 
-    **Come si risolve:** Resolved: Level.transition_apprentice_months 24 promotes the 6J apprentice on Apprentice.months_elapsed; the standard track covers 6J (2026-11-28).
+    **Nota di chiusura:** Resolved: Level.transition_apprentice_months 24 promotes the 6J apprentice on Apprentice.months_elapsed; the standard track covers 6J (2026-11-28).
 
 !!! note "logistica-trasporto-confetra/part_time_supplementary_rate · overtime · effetto sugli importi: yes · resolved"
     PART-TIME SUPPLEMENTARY HOURS: Art. 56 pays 18% of the global hourly pay on supplementary hours up to 30% of agreed annual hours, and 40% on the excess. The rate past the yearly share is paid when the event states the supplementary hours worked earlier in the year and the agreed annual hours (OvertimeEvent.supplementary_hours_before, agreed_annual_hours); without them the base rate is paid and the run carries this limitation. Saturday work has separate Art. 13 rates.
 
-    **Quando:** si applica `overtime`; il calcolo passa da quella parte del motore.
+    **Ambito registrato:** il calcolo passa da quella parte del motore.
 
-    **Come si risolve:** Resolved (2026-11-15): the supplementary hours without the earlier hours or the agreed annual hours have a missing_fact supplementary_hours_before or agreed_annual_hours (overtime_supplementary_share_unknown).
+    **Nota di chiusura:** Resolved (2026-11-15): the supplementary hours without the earlier hours or the agreed annual hours have a missing_fact supplementary_hours_before or agreed_annual_hours (overtime_supplementary_share_unknown).
 
 ### Di tutto il motore
 

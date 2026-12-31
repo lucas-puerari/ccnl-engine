@@ -276,23 +276,29 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "ortofrutticoli-agrumari/quas_contribution · contractual_funds · effetto sugli importi: yes · resolved"
     QUADRI (art. 30): the quadri join QuAS 'come previsto dall'art. 2 del Regolamento della Cassa'; the contribution of the QuAS rules (370 + 56 in 2025, 390 + 56 from 2026) is parameters.health_funds quas.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli; livello: Q.
 
-    **Come si risolve:** Resolved: QuAS rules 2025 and 2026 read on 2026-11-15.
+    **Nota di chiusura:** Resolved: QuAS rules 2025 and 2026 read on 2026-11-15.
 
 !!! note "ortofrutticoli-agrumari/apprenticeship_other_durations · base_salary · effetto sugli importi: yes · resolved"
     APPRENTICESHIP DURATION: levels 5 and 4 are paid two levels below for the first half of the stated duration (6 months to 3 years) and one level below for the second half (Art. 42): Apprentice.programme_months.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli; tipo di rapporto: apprentice; livello: 4, 5.
 
-    **Come si risolve:** Resolved on 2026-11-28: track professionalizzante_meta pays the first and second half of Apprentice.programme_months.
+    **Nota di chiusura:** Resolved on 2026-11-28: track professionalizzante_meta pays the first and second half of Apprentice.programme_months.
 
 ### Di tutto il motore
 

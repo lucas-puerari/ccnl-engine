@@ -10,24 +10,15 @@ whose data can take its code path.
 
 from __future__ import annotations
 
+import ast
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine import PayrollEngine
-from italian_payroll_engine.absence.insured.handlers import MATERNITY_BASE_LIMITATION
 from italian_payroll_engine.absence.insured.parental.handlers import (
-    PARENTAL_BASE_LIMITATION,
     PARENTAL_INCOME_LIMITATION,
-)
-from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
-    HOURLY_CCNL_LIMITATION,
-)
-from italian_payroll_engine.absence.insured.paternity.handlers import (
-    PATERNITY_BASE_LIMITATION,
-)
-from italian_payroll_engine.absence.insured.violence.handlers import (
-    VIOLENCE_BASE_LIMITATION,
 )
 from italian_payroll_engine.agreement.facade import NoteKind
 from italian_payroll_engine.apprenticeship.models import (
@@ -42,9 +33,6 @@ from italian_payroll_engine.assurance.ruleset.services import (
 from italian_payroll_engine.capability.loaders import (
     load_capability_catalog,
 )
-from italian_payroll_engine.compensation.sunday_holiday.services import (
-    CLAUSE_LIMITATION as SUNDAY_CLAUSE,
-)
 from italian_payroll_engine.limitation.loaders import load_engine_limitations
 from italian_payroll_engine.limitation.models import (
     HOLDING,
@@ -55,8 +43,6 @@ from italian_payroll_engine.period.repositories import (
     BundledKnowledgeRepository,
 )
 from italian_payroll_engine.seniority.rules import APPRENTICE_SENIORITY_VARIANT
-from italian_payroll_engine.sickness.handlers import CUMULATION_LIMITATION
-from italian_payroll_engine.sickness.issue.handlers import CUMULATION_EQUITY
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -87,7 +73,9 @@ def test_every_monetary_simplification_is_mapped(ccnls: tuple[CCNL, ...]) -> Non
     monetary = [n for n in notes if n.monetary_impact is not MonetaryImpact.NO]
     assert len(notes) >= 212
     assert all(note.limitation is not None for note in monetary)
-    assert sum(len(ccnl.limitations) for ccnl in ccnls) == len(monetary)
+    # A note without impact may keep its entry: the engine refuses those months.
+    mapped = [note for note in notes if note.limitation is not None]
+    assert sum(len(ccnl.limitations) for ccnl in ccnls) == len(mapped)
 
 
 @pytest.mark.parametrize("year", [2026, 2027])
@@ -124,8 +112,8 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         PARENTAL_INCOME_LIMITATION,
     }
     assert by_status[LimitationStatus.RESOLVED] == {
-        SUNDAY_CLAUSE,
-        CUMULATION_LIMITATION,
+        "sunday_holiday_ccnl_clause",
+        "sickness_cumulation_window",
         "cassa_edile_net_without_work",
         "apprenticeship_pct_undeclared_components",
         "arrears_unused_deductions",
@@ -137,7 +125,7 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         _MIDPOINT,
         _APPRENTICE_SENIORITY,
         "sickness_inps_daily_base",
-        HOURLY_CCNL_LIMITATION,
+        "parental_hourly_ccnl_rule",
         "notice_indemnity_tfr",
         "notice_indemnity_extra_months",
         "notice_indemnity_partial",
@@ -146,19 +134,56 @@ def test_engine_limitations_are_raised_by_their_code() -> None:
         "naspi_dismissal_exceptions",
         "sickness_agricultural_fixed_term_days",
         "tfr_compensation_apprentice_guarantee_fund",
-        MATERNITY_BASE_LIMITATION,
-        PATERNITY_BASE_LIMITATION,
-        VIOLENCE_BASE_LIMITATION,
-        PARENTAL_BASE_LIMITATION,
+        "maternity_daily_base",
+        "paternity_daily_base",
+        "gender_violence_daily_base",
+        "parental_daily_base",
         "disability_permit_tfr",
         "notice_indemnity_day_measure",
         "mid_month_level_change",
         "parental_month_split",
         "parental_extra_month_share",
         "pension_extra_deduction_first_employed",
-        CUMULATION_EQUITY,
+        "sickness_cumulation_equity",
     }
     assert by_status[LimitationStatus.UNSOURCED] == set()
+
+
+def test_no_engine_path_names_a_resolved_limitation() -> None:
+    """Engine path ids are literals or constants, not synthesized from data.
+
+    Inspect all branches, including ones no bundled contract takes. The only
+    permitted name collisions are a function export and an input validator.
+    """
+    src = Path(__file__).resolve().parents[5] / "src" / "italian_payroll_engine"
+    resolved = {
+        lim.id
+        for lim in load_engine_limitations()
+        if lim.status is LimitationStatus.RESOLVED
+    }
+    non_paths = {
+        ("absence/insured/rules.py", '"maternity_daily_base",'),
+        (
+            "irpef/declaration/inputs.py",
+            'for name in ("arrears_unused_deductions", "pay_above_ccnl"):',
+        ),
+    }
+    files = sorted(src.rglob("*.py"))
+    assert files
+    found: list[str] = []
+    for path in files:
+        name = path.relative_to(src).as_posix()
+        text = path.read_text(encoding="utf-8")
+        lines = text.splitlines()
+        found.extend(
+            f"{name}:{node.lineno}: {node.value}"
+            for node in ast.walk(ast.parse(text, filename=name))
+            if isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and node.value in resolved
+            and (name, lines[node.lineno - 1].strip()) not in non_paths
+        )
+    assert not found, "Resolved engine limitation ids in code:\n" + "\n".join(found)
 
 
 def _has_midpoint(ccnl: CCNL) -> bool:
@@ -293,7 +318,8 @@ def test_the_cumulation_window_covers_the_per_episode_ccnls(
     its path; nor does one whose comporto is of each illness (ABI).
     """
     limitations = {lim.id: lim for lim in load_engine_limitations()}
-    window, equity = limitations[CUMULATION_LIMITATION], limitations[CUMULATION_EQUITY]
+    window = limitations["sickness_cumulation_window"]
+    equity = limitations["sickness_cumulation_equity"]
     per_episode = {
         ccnl.meta.ccnl_id
         for ccnl in ccnls

@@ -57,7 +57,6 @@ if TYPE_CHECKING:
 
 __all__ = [
     "PARENTAL",
-    "PARENTAL_BASE_LIMITATION",
     "PARENTAL_BASE_UNKNOWN",
     "PARENTAL_INCOME_LIMITATION",
     "PROTECTION_END_UNKNOWN",
@@ -68,8 +67,6 @@ __all__ = [
 PARENTAL = "parental_leave"
 #: INPS pays a parental indemnity and the leave states no base.
 PARENTAL_BASE_UNKNOWN = "parental_base_pay_unknown"
-#: Parental leave paid on the pay of the run: the base of art. 23 is not computed.
-PARENTAL_BASE_LIMITATION = "parental_daily_base"
 #: Days beyond the indemnified months: the income condition is not modelled.
 PARENTAL_INCOME_LIMITATION = "parental_income_condition"
 #: The unstated end of the protected leave could give more enhanced months.
@@ -168,7 +165,6 @@ def _handle_parental_leave(
         capability=PARENTAL,
         field="ParentalLeaveEvent.parental_base_pay",
         code=PARENTAL_BASE_UNKNOWN,
-        limitation=PARENTAL_BASE_LIMITATION,
     )
     daily = base.rmgg
     if daily is None:
@@ -252,7 +248,7 @@ def _handle_parental_leave(
     effect.issues.extend(
         _fact_issues(missing_counter, missing_sixth_end, days.cohort_unknown)
     )
-    limitations, income = _parental_limitations(base.limitations, days, in_span, event)
+    limitations, income = _parental_limitations(days, in_span, event)
     effect.cover = day_cover(pay)
     effect.limitations = limitations
     effect.issues.extend(income)
@@ -260,21 +256,17 @@ def _handle_parental_leave(
 
 
 def _parental_limitations(
-    base: tuple[str, ...],
     days: ParentalDays,
     in_span: list[date],
     event: ParentalLeaveEvent,
 ) -> tuple[tuple[str, ...], list[CalculationIssue]]:
-    """Keep the base and parental leave limitations on the covered days.
+    """Report the unpublished income threshold on the covered days.
 
     Returns:
         Limitations of the days, and the missing facts past the paid months.
     """
-    limitations = [*base]
     issues, unpublished = further_days_check(event, days.rates, in_span, PARENTAL)
-    if unpublished:
-        limitations.append(PARENTAL_INCOME_LIMITATION)
-    return tuple(limitations), issues
+    return ((PARENTAL_INCOME_LIMITATION,) if unpublished else ()), issues
 
 
 def _fact_issues(

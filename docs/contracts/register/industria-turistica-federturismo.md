@@ -317,23 +317,29 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "industria-turistica-federturismo/seniority_cadence_unconfirmed · seniority · effetto sugli importi: unknown · resolved"
     SENIORITY CADENCE (Art. 114, p. 91 of the 2016 definitive text): 'A tutto il personale verranno riconosciuti sei scatti triennali [...] Gli scatti triennali decorreranno dal primo giorno del mese immediatamente successivo a quello in cui si compie il triennio': 36 months, six increments; the renewal of 21 December 2024 does not amend art. 114.
 
-    **Quando:** si applica `seniority`.
+    **Ambito registrato:** si applica `seniority`.
 
-    **Come si risolve:** Resolved: six triennial increments (art. 114); read on 2026-11-06.
+    **Nota di chiusura:** Resolved: six triennial increments (art. 114); read on 2026-11-06.
 
 !!! note "industria-turistica-federturismo/seasonal_business_notice · termination_notice · effetto sugli importi: yes · resolved"
     SEASONAL BUSINESSES (art. 331, PDF p. 253, of the open-air firms, and art. 158, p. 153, of the hotels): 'Il periodo di preavviso per il personale assunto a tempo indeterminato nelle Aziende Stagionali è di quindici giorni.' A seasonal employer states EmployerProfile.options['seasonal_business'] = 'seasonal'; otherwise the notice of art. 138 applies. Of the hotels and the open-air firms alone: the other special parts set no such term and keep art. 138.
 
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
 
-    **Come si risolve:** Resolved: the employer option seasonal_business selects the 15 days of art. 331 (notice.seasonal_bands).
+    **Nota di chiusura:** Resolved: the employer option seasonal_business selects the 15 days of art. 331 (notice.seasonal_bands).
 
 ### Di tutto il motore
 

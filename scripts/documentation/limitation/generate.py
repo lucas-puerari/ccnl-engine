@@ -1,9 +1,7 @@
 """Render the model limitations of a CCNL for its documentation page.
 
-The "Semplificazioni note" section of a contract page is generated from the
-limitation registry: the limitations the simplification notes of the CCNL
-declare, then the engine limitations whose rulesets include it.  The
-simplification notes without a monetary impact follow, as plain notes.
+The contract page separates holding entries from closed entries in the
+limitation registry. Notes without a monetary impact follow on their own.
 """
 
 from __future__ import annotations
@@ -12,6 +10,8 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.agreement.facade import NoteKind
 from italian_payroll_engine.limitation.loaders import load_engine_limitations
+from italian_payroll_engine.limitation.models import HOLDING
+from italian_payroll_engine.limitation.scope.models import LimitationTrigger
 
 if TYPE_CHECKING:
     from italian_payroll_engine.agreement.facade import CCNL
@@ -19,10 +19,9 @@ if TYPE_CHECKING:
     from italian_payroll_engine.limitation.scope.models import LimitationScope
 
 _INTRO = (
-    "Ogni voce è un limite noto del modello. Un limite aperto che può cambiare"
-    " gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui"
-    " si applica (`open_limitation`); il risultato elenca quelli che lo riguardano"
-    " in `assurance.limitations`."
+    "Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento"
+    " se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti"
+    " che lo riguardano in `assurance.limitations`."
 )
 
 
@@ -40,16 +39,19 @@ def ccnl_registry(ccnl: CCNL) -> tuple[ModelLimitation, ...]:
 
 
 def _scope_text(capability: str, scope: LimitationScope) -> str:
-    if scope.trigger == "outside_input":
-        return "un fatto che la richiesta non può esprimere: non compare in un calcolo"
-    parts = [f"si applica `{capability}`"]
-    if scope.trigger == "path":
-        parts.append("il calcolo passa da quella parte del motore")
+    parts = {
+        LimitationTrigger.OUTSIDE_INPUT: ["voce informativa, non associata ai calcoli"],
+        LimitationTrigger.OWED: ["ogni cedolino nel campo di applicazione"],
+        LimitationTrigger.RUN: [f"si applica `{capability}`"],
+        LimitationTrigger.PATH: ["il calcolo passa da quella parte del motore"],
+    }[scope.trigger]
     for label, values in (
         ("tipo di rapporto", scope.contract_types),
         ("livello", scope.levels),
         ("categoria", scope.worker_categories),
         ("tipo di calcolo", scope.run_kinds),
+        ("sezione", scope.subsectors),
+        ("ruolo", scope.roles),
     ):
         if values is not None:
             parts.append(f"{label}: {', '.join(sorted(values))}")
@@ -57,6 +59,8 @@ def _scope_text(capability: str, scope: LimitationScope) -> str:
         parts.append(f"almeno {scope.seniority_months_from} mesi di anzianità")
     if scope.headcount_from is not None:
         parts.append(f"almeno {scope.headcount_from} dipendenti")
+    if scope.hired_by is not None:
+        parts.append(f"assunzione entro il {scope.hired_by.isoformat()}")
     if scope.effective_from is not None:
         parts.append(f"dal {scope.effective_from.isoformat()}")
     if scope.effective_until is not None:
@@ -65,16 +69,24 @@ def _scope_text(capability: str, scope: LimitationScope) -> str:
 
 
 def _limitation_block(lim: ModelLimitation) -> list[str]:
-    kind = "warning" if lim.blocks else "note"
+    holding = lim.status in HOLDING
+    kind = (
+        "warning"
+        if lim.blocks
+        and lim.applies_when.trigger is not LimitationTrigger.OUTSIDE_INPUT
+        else "note"
+    )
+    scope_label = "Quando" if holding else "Ambito registrato"
+    action_label = "Come si risolve" if holding else "Nota di chiusura"
     impact = f"effetto sugli importi: {lim.monetary_impact}"
     title = f"{lim.id} · {lim.capability} · {impact} · {lim.status}"
     return [
         f'!!! {kind} "{title}"',
         *(f"    {line.rstrip()}" for line in lim.summary.splitlines()),
         "",
-        f"    **Quando:** {_scope_text(lim.capability, lim.applies_when)}.",
+        f"    **{scope_label}:** {_scope_text(lim.capability, lim.applies_when)}.",
         "",
-        f"    **Come si risolve:** {lim.remediation}",
+        f"    **{action_label}:** {lim.remediation}",
         "",
     ]
 
@@ -94,15 +106,29 @@ def limitation_lines(ccnl: CCNL) -> list[str]:
     lines = [
         "## Semplificazioni note",
         "",
-        "### Di questo contratto",
+        "### Limiti ancora validi per questo contratto",
         "",
         _INTRO,
         "",
     ]
-    if not registry and not plain:
-        lines.extend(["Nessuna semplificazione registrata.", ""])
-    for lim in registry:
+    holding = [lim for lim in registry if lim.status in HOLDING]
+    closed = [lim for lim in registry if lim.status not in HOLDING]
+    if not holding:
+        lines.extend([
+            "Nessun limite ancora valido registrato per questo contratto.",
+            "",
+        ])
+    for lim in holding:
         lines.extend(_limitation_block(lim))
+    if closed:
+        lines.extend([
+            "### Voci chiuse",
+            "",
+            "Solo per memoria, non sono più limiti.",
+            "",
+        ])
+        for lim in closed:
+            lines.extend(_limitation_block(lim))
     if plain:
         lines.extend(["### Senza effetto sugli importi", ""])
         for text in plain:

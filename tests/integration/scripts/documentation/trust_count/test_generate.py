@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 import shutil
+from datetime import date
 from typing import TYPE_CHECKING
 
 import pytest
 
 from italian_payroll_engine.bundle.loaders import resources
 from italian_payroll_engine.catalog.loaders import load_ccnl
+from italian_payroll_engine.limitation.models import ModelLimitation, MonetaryImpact
+from italian_payroll_engine.limitation.scope.models import LimitationScope
 from italian_payroll_engine.provenance.ruleset.models import RulesetReadiness
 from scripts.documentation.trust_count.generate import (
     TRUST_DIR,
+    _bundled_ccnls,
+    _limitation_counts,
+    _limitation_effect,
     bundle_counts,
     main,
     render,
@@ -100,6 +106,71 @@ def test_readiness_counts_follow_the_loader_default() -> None:
         (RulesetReadiness.HUMAN_VERIFIED, "readiness-human"),
     ):
         assert readiness.count(level) == int(counts[marker])
+
+
+def test_holding_limits_by_payroll_year() -> None:
+    """The 2026 split excludes closed entries and counts the three live paths later."""
+    ccnls = _bundled_ccnls()
+    counts = _limitation_counts(ccnls, 2026)
+    assert counts == {
+        "limitations-year": "2026",
+        "limitations-holding": "25",
+        "limitations-current": "7",
+        "limitations-later": "16",
+        "limitations-none": "2",
+        "limitations-past": "",
+    }
+    assert (
+        _limitation_counts(ccnls, 2030)["limitations-current"]
+        != counts["limitations-current"]
+    )
+
+
+@pytest.mark.parametrize(
+    ("scope", "impact", "path_years", "effect"),
+    [
+        (LimitationScope(), MonetaryImpact.NO, None, "none"),
+        (
+            LimitationScope(effective_until=date(2026, 1, 1)),
+            MonetaryImpact.YES,
+            None,
+            "past",
+        ),
+        (LimitationScope(), MonetaryImpact.YES, {2026}, "past"),
+        (LimitationScope(), MonetaryImpact.YES, set(), "none"),
+        (
+            LimitationScope(effective_from=date(2028, 1, 1)),
+            MonetaryImpact.YES,
+            {2027},
+            "none",
+        ),
+        (
+            LimitationScope(effective_until=date(2028, 1, 1)),
+            MonetaryImpact.YES,
+            {2028},
+            "none",
+        ),
+    ],
+)
+def test_limitation_effect_respects_impact_dates_and_path(
+    scope: LimitationScope,
+    impact: MonetaryImpact,
+    path_years: set[int] | None,
+    effect: str,
+) -> None:
+    """Historical supported runs differ from limits that can never block."""
+    lim = ModelLimitation(
+        id="example",
+        capability="irpef",
+        variant="example",
+        summary="Example limitation",
+        monetary_impact=impact,
+        rulesets=("example",),
+        applies_when=scope,
+        source="example",
+        remediation="example",
+    )
+    assert _limitation_effect(lim, 2027, 2025, path_years) == effect
 
 
 def test_provenance_table_splits_ccnl_rules_from_fiscal_blocks() -> None:

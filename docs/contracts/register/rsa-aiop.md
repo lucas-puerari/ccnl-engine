@@ -198,16 +198,22 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
+
+Nessun limite ancora valido registrato per questo contratto.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
 
 !!! note "rsa-aiop/apprenticeship_under_classification · base_salary · effetto sugli importi: yes · resolved"
     Apprenticeship: art. 23 pays the apprentice a share of the minimo of the destination level, 80% then 90% (A-D: 18 + 18 months; E-F: 21 + 21 months); the earlier note read it as sotto-inquadramento. (review of 2026-12-04)
 
-    **Quando:** si applica `base_salary`.
+    **Ambito registrato:** si applica `base_salary`.
 
-    **Come si risolve:** Resolved: percentage tracks of art. 23 (review of 2026-12-04).
+    **Nota di chiusura:** Resolved: percentage tracks of art. 23 (review of 2026-12-04).
 
 ### Di tutto il motore
 

@@ -80,6 +80,16 @@ def _ids(result: PeriodResult) -> set[str]:
     return {limitation.id for limitation in result.assurance.limitations}
 
 
+def test_resolved_contract_entry_does_not_appear_in_assurance() -> None:
+    """The closed entry stays in the contract but not in an applicable run."""
+    slug = "autostrade-trafori"
+    entry = f"{slug}/apprenticeship_full_pay_passthrough"
+    assert entry in {lim.id for lim in load_ccnl(slug).limitations}
+    result = _run(slug, "C", Permanent())
+    assert entry not in _ids(result)
+    assert all(blocker.detail != entry for blocker in result.blockers)
+
+
 def test_sourced_midpoint_period_has_no_component_limitation() -> None:
     """A sourced third-period midpoint does not block the calculated pay."""
     result = _run("legno-arredamento-federlegno", "AE3", Apprentice(months_elapsed=30))

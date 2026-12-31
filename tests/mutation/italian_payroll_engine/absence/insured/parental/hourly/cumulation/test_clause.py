@@ -19,9 +19,8 @@ import pytest
 
 from italian_payroll_engine.absence.insured.parental.hourly import handlers
 from italian_payroll_engine.absence.insured.parental.hourly.handlers import (
-    HOURLY_CCNL_LIMITATION,
     _day_hours,
-    _limitations,
+    _hourly_conditions,
 )
 from italian_payroll_engine.absence.insured.parental.hourly.models import (
     ParentalHourlyClause,
@@ -34,6 +33,7 @@ from italian_payroll_engine.events import (
     NursingRestEvent,
     ParentalLeaveTaken,
 )
+from italian_payroll_engine.period.repositories import BundledKnowledgeRepository
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
@@ -48,10 +48,12 @@ from tests.mutation.italian_payroll_engine.absence.insured.parental.test_handler
 
 if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.services import InsuredTerms
+    from italian_payroll_engine.agreement.facade import CCNL
 
 _RECORD = RuleProvenance(status=ProvenanceStatus.MISSING)
 _COMMERCIO = ("commercio-confcommercio", "4")
 _UNRECORDED = ("tessile-pmi-uniontessile", "5")
+_CRITERION_NOTICE = "parental_hourly_general_criterion"
 
 
 @pytest.mark.parametrize(
@@ -99,14 +101,21 @@ def test_a_silent_ccnl_applies_the_criterion() -> None:
     assert work.parental_hourly.day_hours is None
     leave = replace(_leave(2, 3), local_hourly_agreement=False)
     result = _run(leave, ccnl_id=_COMMERCIO[0], level_code=_COMMERCIO[1])
-    assert HOURLY_CCNL_LIMITATION not in {lim.id for lim in result.limitations}
+    assert _CRITERION_NOTICE not in {issue.code for issue in result.issues}
 
 
-def test_an_unrecorded_ccnl_keeps_the_limitation() -> None:
-    """A CCNL whose rule is not in the bundle yet."""
-    assert _limitations((), None, unpublished=False) == (HOURLY_CCNL_LIMITATION,)
+def test_an_unrecorded_ccnl_explains_the_used_criterion() -> None:
+    """An absent rule gives a notice, independent of the income threshold."""
+    limitations, (notice,) = _hourly_conditions(None, unpublished=False)
+    assert not limitations
+    assert notice.code == _CRITERION_NOTICE
+    assert not notice.blocks
+    assert "general criterion" in notice.message
     recorded = ParentalHourlyClause(provenance=_RECORD)
-    assert _limitations((), recorded, unpublished=False) == ()
+    assert _hourly_conditions(recorded, unpublished=True) == (
+        ("parental_income_condition",),
+        (),
+    )
 
 
 @pytest.mark.census("commercio-confcommercio")
@@ -199,14 +208,23 @@ def test_the_run_makes_the_days_with_the_ccnl_hours(
     result = _run(leave, ccnl_id=_COMMERCIO[0], level_code=_COMMERCIO[1])
     (item,) = (i for i in result.pay_items if i.kind == "maternity_item")
     assert item.absence_days == 2
-    assert HOURLY_CCNL_LIMITATION not in {lim.id for lim in result.limitations}
+    assert _CRITERION_NOTICE not in {issue.code for issue in result.issues}
 
 
-def test_only_an_unrecorded_ccnl_takes_the_limitation() -> None:
-    """A recorded rule, with hours or not, is applied."""
-    clause = ParentalHourlyClause(day_hours=Decimal(6), provenance=_RECORD)
-    assert HOURLY_CCNL_LIMITATION not in _limitations((), clause, unpublished=False)
-    assert HOURLY_CCNL_LIMITATION in _limitations((), None, unpublished=False)
+def test_the_run_surfaces_the_unrecorded_rule(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The notice from the hourly handler reaches the result without blocking."""
+
+    def without_hourly_rule(_repo: BundledKnowledgeRepository, slug: str) -> CCNL:
+        ccnl = load_ccnl(slug)
+        assert ccnl.work_rules is not None
+        work = ccnl.work_rules.model_copy(update={"parental_hourly": None})
+        return ccnl.model_copy(update={"work_rules": work})
+
+    monkeypatch.setattr(BundledKnowledgeRepository, "load_ccnl", without_hourly_rule)
+    leave = replace(_leave(2, 3), local_hourly_agreement=False)
+    result = _run(leave, ccnl_id=_COMMERCIO[0], level_code=_COMMERCIO[1])
+    (notice,) = (i for i in result.issues if i.code == _CRITERION_NOTICE)
+    assert not notice.blocks
 
 
 def test_an_aran_ccnl_makes_the_days_with_its_six_hours() -> None:

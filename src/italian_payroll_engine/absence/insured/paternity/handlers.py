@@ -35,7 +35,6 @@ if TYPE_CHECKING:
 
 __all__ = [
     "PATERNITY",
-    "PATERNITY_BASE_LIMITATION",
     "PATERNITY_BASE_UNKNOWN",
     "_handle_paternity_leave",
 ]
@@ -44,8 +43,6 @@ __all__ = [
 PATERNITY = "paternity_leave"
 #: INPS pays a paternity indemnity and the leave states no base.
 PATERNITY_BASE_UNKNOWN = "paternity_base_pay_unknown"
-#: Paternity paid on the pay of the run: the base of art. 23 is not computed.
-PATERNITY_BASE_LIMITATION = "paternity_daily_base"
 
 
 def _handle_paternity_leave(
@@ -67,7 +64,6 @@ def _handle_paternity_leave(
         capability=PATERNITY,
         field="PaternityLeaveEvent.paternity_base_pay",
         code=PATERNITY_BASE_UNKNOWN,
-        limitation=PATERNITY_BASE_LIMITATION,
     )
     days, employer_days = employer_split(
         event, None if terms.rules is None else terms.rules.paternity, span
@@ -111,7 +107,6 @@ def _handle_paternity_leave(
     ]
     effect.issues = [*base.issues, *terms.payer(PATERNITY)]
     effect.cover = day_cover(pay)
-    effect.limitations = base.limitations
     effect.tfr_delta += suspension_tfr(
         terms, pay.units + own_units, (*days, *employer_days)
     )

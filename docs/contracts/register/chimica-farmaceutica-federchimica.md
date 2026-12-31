@@ -506,114 +506,118 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
-
-!!! note "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo · base_salary · effetto sugli importi: yes · resolved"
-    APPRENTICESHIP (art. 3 A 7, text of 19 July 2018, pp. 16-17): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the 'Minimo contrattuale senza I.P.O.'; 'per gli stessi non è previsto l’EDR'. Modelled as an under-classification track by halves (Apprentice.programme_months): the minimo of the category (minimum_by_group). Our reading: the EAR and the elemento perequativo, which the clause does not name, stay; the first half is at the highest position of the category below, and the midpoint month of an odd programme is in the second half. LUBRIFICANTI E GPL (art. 3 A 7, p. 17): two levels, then one, below the destination, at their minimo, on the ladder I, H, G, F, E, D, C, B, A, Q2, Q1; a D of July 2026 2,123.00 and 2,289.00; destination H the level I for two thirds of the contract, then H (two periods, the length read from programme_months, 36 when not stated; the month that holds the two thirds at the H, our reading); the I is no destination. Category F of the Chimica is no destination (p. 17) and has no track; the apprentice Informatore scientifico del farmaco is stated in category C. The Fibre and the Abrasivi have a track each with the minimi of their own table (category D from 1 July 2026, 1,998.03 and 1,828.44; the chemical sector 2,053.03). No table of theirs was found for 1 July 2027: the run of their apprentices stops from that date. Position C3, of the Abrasivi alone, has no apprentices here: the run refuses it as a destination.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: a track by halves at the minimo of the category without IPO nor EDR (text of 19 July 2018, pp. 16-17, review of 2026-12-26).
-
-!!! note "chimica-farmaceutica-federchimica/excess_hours · overtime · effetto sugli importi: yes · resolved"
-    Art. 9 point 1 and art. 8 F: the 5% premium from 37h45 to 40 weekly hours (OvertimeEvent.weekly_hours_before), at night, in the Chimica and the Fibre, 50%, or 34% for a worker on shifts (pp. 52-53); the calendared hours of a multi-period schedule compensated within the programme are not excess work (art. 8 F 4). The premium is paid in the month and the hour is paid or rested as the worker states (OvertimeEvent.banked, overtime_bank_share 1; the 50/50 option is two events). The non-collective hours added to a multi-period programme between 37h45 and 40 take 10% in place of 5% (art. 9 E, p. 50; 38 hours and p. 213 in the Abrasivi, p. 261 in the Lubrificanti e GPL): the worker of such a programme holds the role orario_pluriperiodale, whose weekday bands are in role_overtime_bands.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: overtime_bank_share 1; the multi-period 10% by the role orario_pluriperiodale (reviews of 2026-12-07 and 2026-12-26).
-
-!!! note "chimica-farmaceutica-federchimica/ordinary_hours_premiums · overtime · effetto sugli importi: yes · resolved"
-    Art. 9 punti 9-11: the calendared hours of a multi-period schedule beyond the 8th of the day or on Saturday take 10%, premium only (OT_PLURI_OLTRE_8, OT_PLURI_SABATO; one 10% for an hour that is both). The premio presenza of art. 8 G and art. 9 punto 11 is abolished: 'Gli Art.8 lettera G) e 28 comma 9, b1 e b2 (x quadri e direttivi) inerenti il Premio presenza sono aboliti dal 31.12.2016' (renewal of 15/10/2015, p. 9), before every modelled tranche. The Saturday of a 4- or 6-day week (point 10, 10%) is CHIM_SABATO; holiday, night, shift and 3x7 Sunday premiums are modelled.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: multi-period bands; the premio presenza abolished from 31/12/2016 (review of 2026-12-07).
-
-!!! note "chimica-farmaceutica-federchimica/night_shift_indemnity · base_salary · effetto sugli importi: yes · resolved"
-    Art. 9 H (renewal of 2009 p. 64, of 2018 p. 16, of 2025 p. 47): the night-shift indemnity in cifra for the night-shift hours actually worked, on top of the 34%/46% supplement and outside the TFR base: 13.50 EUR per 8 hours from 1/4/2019, 15.50 from 1/7/2027; Fibre 5, then 6. Our reading: due on the night overtime of the workers on shifts too (OvertimeEvent of kind night or night_holiday, roles turno_3x7, turno_2x7, turno_semicontinuo, due_turni), for the letter H pays 'le prestazioni effettivamente svolte' and the letter D absorbs the percentages alone. It is a line of its own, added by the engine. Modelled as the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour (the 8-hour amount over 8), outside the TFR base.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: added band CHIM_TURNO_NOTTURNO_CIFRA, per hour of night shift, outside the TFR base (review of 2026-12-07).
-
-!!! note "chimica-farmaceutica-federchimica/easter_and_sunday_holiday · base_salary · effetto sugli importi: yes · resolved"
-    Art. 11 (text of 19 July 2018, PDF p. 55): a holiday on a Sunday pays 1/25 of the pay of art. 14 point 1 (art. 16 point 2), without the EAR and the EDR. The Easter quota of 1/25 (art. 12 of 2006) ended on 1 March 2017 (renewal of 15 October 2015, PDF p. 12) and the 8/173 of the ex 4 November, of the Abrasivi alone, with the year 2016 (PDF p. 214): neither is paid.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: neither Easter nor the ex 4 November pays anything more (review of 2026-12-24).
-
-!!! note "chimica-farmaceutica-federchimica/participation_premiums · base_salary · effetto sugli importi: yes · resolved"
-    Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14). The premio di partecipazione is set by the company agreement and the premio variabile PMI by an agreement with the RSU on company parameters: facts of the employer (EmployerProfile.second_level_premium true, its amounts in second_level_elements). An employer with neither pays the elemento perequativo (renewal of 15/10/2015, p. 9, art. 26; table p. 22 from 1/1/2018: A 41, B 37, C 33, D 31, E 26, F 21 a month; Abrasivi 37, 33, 31, 28, 22, 19 and GPL from 42 to 18, text of 2018 pp. 132-133; none in the Lubrificanti, EmployerProfile.options oil_sector), modelled as the allowance ELEMENTO_PEREQUATIVO replaced_by second_level_premium. An employer that does not state second_level_premium pays it, with a non-blocking notice (paid_when_unstated; maintainer decision of 2026-12-07, general criterion 4: an employer option without a contractual default is paid by default).
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: elemento perequativo by category, replaced by a second-level premium (review of 2026-12-07).
-
-!!! note "chimica-farmaceutica-federchimica/una_tantum_withholding_2025 · base_salary · effetto sugli importi: yes · resolved"
-    Renewal of 2025, p. 45: 'Secondo le modalità definite dalle Organizzazioni sindacali stipulanti il CCNL, le imprese effettueranno ai lavoratori non iscritti alle Organizzazioni sindacali medesime una trattenuta a titolo di contributo straordinario per il rinnovo del contratto fissata in Euro 25 da effettuarsi sulla retribuzione del mese di luglio 2025 e che verrà trasferita alle stesse Organizzazioni.' A one-off deduction from the net pay of July 2025, paid over to the unions: it changes no gross, contribution, tax or TFR. Rare and extinct (general criterion of 2026-12-06 for rare or historical cases): the employer states it for a non-member through the closest existing input, a PersonalWithholding of kind payment_delegation (installment and total_due 25, starts_on the July 2025 payment date), which deducts it from the net within the legal limits.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: stated as a PersonalWithholding (payment_delegation, 25 EUR) on the July 2025 run (review of 2026-12-07).
-
-!!! note "chimica-farmaceutica-federchimica/edr_absences · base_salary · effetto sugli importi: yes · resolved"
-    EDR AND ABSENCES (art. 15 B 2, renewal 19/7/2018 p. 14): 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese' and has 'nessun riflesso' on the other institutes: the EDR allowances are absence_relevant false (never deducted for an absence, out of the daily quota of a sickness) and tfr_relevant false. A hire or termination within the month is not an absence: the EDR follows the month's proration as the rest of the pay. A month in which the employer owes no pay at all (an aspettativa senza assegni over the whole month) deducts the EDR too.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: EDR absence_relevant false on the 15 levels (review of 2026-12-07).
-
-!!! note "chimica-farmaceutica-federchimica/absence_hours · base_salary · effetto sugli importi: yes · resolved"
-    ABSENCE HOURS (art. 16 and art. 8 E, PDF pp. 71 and 44): an unpaid absence deducts the hours of the worker's schedule on the absent day (AbsenceEvent.hours, a fact of the worker's timetable) at 1/175 of the monthly pay of art. 14 point 1; only the ferie and the causali paying a whole day count a conventional 8-hour day (daily_hours 8). The engine derives the deduction from the stated hours. PART OF A MONTH: art. 16 point 1 b) (p. 71) deducts the hours not worked from the month of a hire or an end ('verrà detratta la retribuzione afferente le ore non lavorate') (absence_rules.part_month_less_hours), 1/175 each; past half of the month off, the hours worked keep one quota each, as for an absence.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: absence_rules verified, by_hourly on the scheduled hours of the event (review of 2026-12-07).
-
-!!! note "chimica-farmaceutica-federchimica/sickness_scales_and_comporto · sickness · effetto sugli importi: yes · resolved"
-    Sickness (art. 31 B-C, PDF pp. 87-89, and the renewal of 2025, pp. 36-37): seniority scale 3+5, 4+6, 5+7 months (90/240, 120/300, 150/360 days of full pay and comporto, the pay ending with the half days); contracts of a planned length up to 3 years and apprenticeships by the length (30/60, 45/90, 60/120, 75/150, FixedTerm.planned_months or Apprentice.programme_months); the comporto 30% longer, rounded up, for a worker with a certified disability (role certified_disability; the pay not extended); the therapy days of oncological and degenerative illnesses out of the comporto up to 100% of it (SicknessEpisode.excluded_comporto_days); hospital stays over 7 days out of the comporto up to 40 days of each continuous event; the treatment restarts from the 15th day of a stay and, once exhausted in an episode, from the first day of a stay of more than 10 days. Maintainer decisions of 2026-12-07 (general criterion: worker-favourable reading) for the 40 days per event, the restart from the first day of the stay and the rounding up.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: term bands, disability increase, therapy cap, hospital stays per event and the restart of an exhausted treatment (review of 2026-12-07).
-
-!!! note "chimica-farmaceutica-federchimica/other_sector_tables · base_salary · effetto sugli importi: yes · resolved"
-    OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. No table is published from July 2027 (renewal of 15 April 2025, PDF p. 47: 'saranno diffusi non appena definiti'): the minimi of July 2026 stay in force in the file and a run of the three sectors from July 2027 is not payable (limitation sector_tables_july_2027); the EDR of the sectors, which starts on the same day, is to be added with them. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica is not a sector of this CCNL: the signed renewals of 13 June 2022 and 15 April 2025 (p. 1) cover 'L'INDUSTRIA CHIMICA, CHIMICO-FARMACEUTICA, DELLE FIBRE CHIMICHE E DEI SETTORI ABRASIVI, LUBRIFICANTI E GPL'; ceramics workers fall under the Confindustria Ceramica CCNL (ceramica-industria-confindustria, ceramica-sanitaria-stoviglieria-confindustria in the bundle). For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. The Abrasivi hourly divisor 173 (2006 text) and the Lubrificanti/GPL quattordicesima are modelled (subsector_rules).
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: Ceramica is outside the scope of the signed renewals (2022 and 2025, p. 1) and has CCNLs of its own in the bundle; Abrasivi divisor 173 and Lubrificanti/GPL quattordicesima modelled.
-
-!!! note "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month · base_salary · effetto sugli importi: yes · resolved"
-    LUBRIFICANTI/GPL FOURTEENTH MONTH (chapter XVII, art. 17, PDF pp. 269-270): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June: modelled as fourteen monthly payments for the sub-sector lubrificanti (work_rules.subsector_rules.lubrificanti.additional_months).
-
-    **Quando:** si applica `base_salary`; tipo di calcolo: fourteenth.
-
-    **Come si risolve:** Implement the fourteenth month for Lubrificanti/GPL only, then verify its source and payment date.
-
-!!! note "chimica-farmaceutica-federchimica/rol_shift_workers · leave · effetto sugli importi: yes · resolved"
-    LEAVE, ROL AND EX FESTIVITA (art. 12, PDF p. 56): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; neither ROL nor ex festività hours for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose 28.5 rest days of art. 8 B 3 hold both and are placed by the company agreement. Abrasivi (p. 214): 64 hours and 4 days; the 3x5 and 3x6 have no 8 hours more but the same two rest days for the night shift (16 hours in the ex festività bucket; rules of the sub-sector). Lubrificanti e GPL (pp. 58 and 263): 72 hours for the 3x5 and 3x6 and no further days, ferie of 20, 23 and 27 days, for every level (rules of the sub-sector). The shift pattern is Employment.roles, a fact of the worker.
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: extra hours of the role turno_semicontinuo, no ROL for turno_3x7 and turno_2x7 (review of 2026-12-07).
-
-!!! note "chimica-farmaceutica-federchimica/injury_full_pay_periods · workplace_injury · effetto sugli importi: yes · resolved"
-    INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, art. 32) and work injury (net pay with the INAIL indemnity advanced, art. 31 C) as work_rules.insured_absence. The injury is topped up to the full net pay for three, four or five months by seniority (90, 120, 150 days from the injury day) and to half of it for five, six or seven more (to day 240, 300, 360), none after; its days are counted apart from the sickness ('non sono cumulabili': maintainer decision of 2026-12-07, worker-favourable reading). An earlier injury of the same chain is not added and a hospital stay does not restart the injury treatment from its 15th day (no history of injuries nor stays of an injury: rare cases the caller states as an adjustment).
-
-    **Quando:** si applica `workplace_injury`.
-
-    **Come si risolve:** Resolved: injury top-up by seniority band, full then half, apart from the sickness (insured_absence.injury.seniority_bands, review of 2026-12-07).
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
 !!! warning "chimica-farmaceutica-federchimica/sector_tables_july_2027 · base_salary · effetto sugli importi: yes · awaiting_publication"
     FIBRE, ABRASIVI, LUBRIFICANTI E GPL FROM JULY 2027: the renewal of 15 April 2025 (PDF p. 47) raises the minimi and starts the EDR on 1 July 2027, and leaves the tables of the three sectors to a later publication ('saranno diffusi non appena definiti'). The minimi here are those of July 2026 and no EDR is paid, so a pay from July 2027 is too low.
 
-    **Quando:** si applica `base_salary`; dal 2027-07-01.
+    **Quando:** si applica `base_salary`; sezione: abrasivi, fibre, lubrificanti; dal 2027-07-01.
 
     **Come si risolve:** Read the tables of July 2027 of the three sectors when the parties publish them: the minimi of every level and of the apprentices, and the EDR of each sector, with page and hash (issue 3041 of the repository).
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
+
+!!! note "chimica-farmaceutica-federchimica/apprenticeship_minimo_without_ipo · base_salary · effetto sugli importi: yes · resolved"
+    APPRENTICESHIP (art. 3 A 7, text of 19 July 2018, pp. 16-17): the contract of 6 months to 3 years is split in two halves; in the first the apprentice is one category below the destination, in the second at the destination, both paid the 'Minimo contrattuale senza I.P.O.'; 'per gli stessi non è previsto l’EDR'. Modelled as an under-classification track by halves (Apprentice.programme_months): the minimo of the category (minimum_by_group). Our reading: the EAR and the elemento perequativo, which the clause does not name, stay; the first half is at the highest position of the category below, and the midpoint month of an odd programme is in the second half. LUBRIFICANTI E GPL (art. 3 A 7, p. 17): two levels, then one, below the destination, at their minimo, on the ladder I, H, G, F, E, D, C, B, A, Q2, Q1; a D of July 2026 2,123.00 and 2,289.00; destination H the level I for two thirds of the contract, then H (two periods, the length read from programme_months, 36 when not stated; the month that holds the two thirds at the H, our reading); the I is no destination. Category F of the Chimica is no destination (p. 17) and has no track; the apprentice Informatore scientifico del farmaco is stated in category C. The Fibre and the Abrasivi have a track each with the minimi of their own table (category D from 1 July 2026, 1,998.03 and 1,828.44; the chemical sector 2,053.03). No table of theirs was found for 1 July 2027: the run of their apprentices stops from that date. Position C3, of the Abrasivi alone, has no apprentices here: the run refuses it as a destination.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli; tipo di rapporto: apprentice.
+
+    **Nota di chiusura:** Resolved: a track by halves at the minimo of the category without IPO nor EDR (text of 19 July 2018, pp. 16-17, review of 2026-12-26).
+
+!!! note "chimica-farmaceutica-federchimica/excess_hours · overtime · effetto sugli importi: yes · resolved"
+    Art. 9 point 1 and art. 8 F: the 5% premium from 37h45 to 40 weekly hours (OvertimeEvent.weekly_hours_before), at night, in the Chimica and the Fibre, 50%, or 34% for a worker on shifts (pp. 52-53); the calendared hours of a multi-period schedule compensated within the programme are not excess work (art. 8 F 4). The premium is paid in the month and the hour is paid or rested as the worker states (OvertimeEvent.banked, overtime_bank_share 1; the 50/50 option is two events). The non-collective hours added to a multi-period programme between 37h45 and 40 take 10% in place of 5% (art. 9 E, p. 50; 38 hours and p. 213 in the Abrasivi, p. 261 in the Lubrificanti e GPL): the worker of such a programme holds the role orario_pluriperiodale, whose weekday bands are in role_overtime_bands.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: overtime_bank_share 1; the multi-period 10% by the role orario_pluriperiodale (reviews of 2026-12-07 and 2026-12-26).
+
+!!! note "chimica-farmaceutica-federchimica/ordinary_hours_premiums · overtime · effetto sugli importi: yes · resolved"
+    Art. 9 punti 9-11: the calendared hours of a multi-period schedule beyond the 8th of the day or on Saturday take 10%, premium only (OT_PLURI_OLTRE_8, OT_PLURI_SABATO; one 10% for an hour that is both). The premio presenza of art. 8 G and art. 9 punto 11 is abolished: 'Gli Art.8 lettera G) e 28 comma 9, b1 e b2 (x quadri e direttivi) inerenti il Premio presenza sono aboliti dal 31.12.2016' (renewal of 15/10/2015, p. 9), before every modelled tranche. The Saturday of a 4- or 6-day week (point 10, 10%) is CHIM_SABATO; holiday, night, shift and 3x7 Sunday premiums are modelled.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: multi-period bands; the premio presenza abolished from 31/12/2016 (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/night_shift_indemnity · base_salary · effetto sugli importi: yes · resolved"
+    Art. 9 H (renewal of 2009 p. 64, of 2018 p. 16, of 2025 p. 47): the night-shift indemnity in cifra for the night-shift hours actually worked, on top of the 34%/46% supplement and outside the TFR base: 13.50 EUR per 8 hours from 1/4/2019, 15.50 from 1/7/2027; Fibre 5, then 6. Our reading: due on the night overtime of the workers on shifts too (OvertimeEvent of kind night or night_holiday, roles turno_3x7, turno_2x7, turno_semicontinuo, due_turni), for the letter H pays 'le prestazioni effettivamente svolte' and the letter D absorbs the percentages alone. It is a line of its own, added by the engine. Modelled as the added band CHIM_TURNO_NOTTURNO_CIFRA, per hour (the 8-hour amount over 8), outside the TFR base.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: added band CHIM_TURNO_NOTTURNO_CIFRA, per hour of night shift, outside the TFR base (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/easter_and_sunday_holiday · base_salary · effetto sugli importi: yes · resolved"
+    Art. 11 (text of 19 July 2018, PDF p. 55): a holiday on a Sunday pays 1/25 of the pay of art. 14 point 1 (art. 16 point 2), without the EAR and the EDR. The Easter quota of 1/25 (art. 12 of 2006) ended on 1 March 2017 (renewal of 15 October 2015, PDF p. 12) and the 8/173 of the ex 4 November, of the Abrasivi alone, with the year 2016 (PDF p. 214): neither is paid.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: neither Easter nor the ex 4 November pays anything more (review of 2026-12-24).
+
+!!! note "chimica-farmaceutica-federchimica/participation_premiums · base_salary · effetto sugli importi: yes · resolved"
+    Artt. 48-50 (numbering of the renewal of 19/7/2018, p. 14). The premio di partecipazione is set by the company agreement and the premio variabile PMI by an agreement with the RSU on company parameters: facts of the employer (EmployerProfile.second_level_premium true, its amounts in second_level_elements). An employer with neither pays the elemento perequativo (renewal of 15/10/2015, p. 9, art. 26; table p. 22 from 1/1/2018: A 41, B 37, C 33, D 31, E 26, F 21 a month; Abrasivi 37, 33, 31, 28, 22, 19 and GPL from 42 to 18, text of 2018 pp. 132-133; none in the Lubrificanti, EmployerProfile.options oil_sector), modelled as the allowance ELEMENTO_PEREQUATIVO replaced_by second_level_premium. An employer that does not state second_level_premium pays it, with a non-blocking notice (paid_when_unstated; maintainer decision of 2026-12-07, general criterion 4: an employer option without a contractual default is paid by default).
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: elemento perequativo by category, replaced by a second-level premium (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/una_tantum_withholding_2025 · base_salary · effetto sugli importi: yes · resolved"
+    Renewal of 2025, p. 45: 'Secondo le modalità definite dalle Organizzazioni sindacali stipulanti il CCNL, le imprese effettueranno ai lavoratori non iscritti alle Organizzazioni sindacali medesime una trattenuta a titolo di contributo straordinario per il rinnovo del contratto fissata in Euro 25 da effettuarsi sulla retribuzione del mese di luglio 2025 e che verrà trasferita alle stesse Organizzazioni.' A one-off deduction from the net pay of July 2025, paid over to the unions: it changes no gross, contribution, tax or TFR. Rare and extinct (general criterion of 2026-12-06 for rare or historical cases): the employer states it for a non-member through the closest existing input, a PersonalWithholding of kind payment_delegation (installment and total_due 25, starts_on the July 2025 payment date), which deducts it from the net within the legal limits.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: stated as a PersonalWithholding (payment_delegation, 25 EUR) on the July 2025 run (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/edr_absences · base_salary · effetto sugli importi: yes · resolved"
+    EDR AND ABSENCES (art. 15 B 2, renewal 19/7/2018 p. 14): 'L'EDR è riconosciuto negli importi definiti indipendentemente dalle assenze del lavoratore, nel corso del mese, salvo i casi che non comportino alcuna retribuzione in capo al datore di lavoro per l'intero mese' and has 'nessun riflesso' on the other institutes: the EDR allowances are absence_relevant false (never deducted for an absence, out of the daily quota of a sickness) and tfr_relevant false. A hire or termination within the month is not an absence: the EDR follows the month's proration as the rest of the pay. A month in which the employer owes no pay at all (an aspettativa senza assegni over the whole month) deducts the EDR too.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: EDR absence_relevant false on the 15 levels (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/absence_hours · base_salary · effetto sugli importi: yes · resolved"
+    ABSENCE HOURS (art. 16 and art. 8 E, PDF pp. 71 and 44): an unpaid absence deducts the hours of the worker's schedule on the absent day (AbsenceEvent.hours, a fact of the worker's timetable) at 1/175 of the monthly pay of art. 14 point 1; only the ferie and the causali paying a whole day count a conventional 8-hour day (daily_hours 8). The engine derives the deduction from the stated hours. PART OF A MONTH: art. 16 point 1 b) (p. 71) deducts the hours not worked from the month of a hire or an end ('verrà detratta la retribuzione afferente le ore non lavorate') (absence_rules.part_month_less_hours), 1/175 each; past half of the month off, the hours worked keep one quota each, as for an absence.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: absence_rules verified, by_hourly on the scheduled hours of the event (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/sickness_scales_and_comporto · sickness · effetto sugli importi: yes · resolved"
+    Sickness (art. 31 B-C, PDF pp. 87-89, and the renewal of 2025, pp. 36-37): seniority scale 3+5, 4+6, 5+7 months (90/240, 120/300, 150/360 days of full pay and comporto, the pay ending with the half days); contracts of a planned length up to 3 years and apprenticeships by the length (30/60, 45/90, 60/120, 75/150, FixedTerm.planned_months or Apprentice.programme_months); the comporto 30% longer, rounded up, for a worker with a certified disability (role certified_disability; the pay not extended); the therapy days of oncological and degenerative illnesses out of the comporto up to 100% of it (SicknessEpisode.excluded_comporto_days); hospital stays over 7 days out of the comporto up to 40 days of each continuous event; the treatment restarts from the 15th day of a stay and, once exhausted in an episode, from the first day of a stay of more than 10 days. Maintainer decisions of 2026-12-07 (general criterion: worker-favourable reading) for the 40 days per event, the restart from the first day of the stay and the rounding up.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: term bands, disability increase, therapy cap, hospital stays per event and the restart of an exhausted treatment (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/other_sector_tables · base_salary · effetto sugli importi: yes · resolved"
+    OTHER SECTORS: published Federchimica TEM tables for Fibre (p. 1), Abrasivi (p. 2), Lubrificanti e GPL (p. 2): July 2024 available/acquired/validated; July 2025 available/acquired/validated; December 2025 available/acquired/validated; July 2026 available/acquired/validated. No table is published from July 2027 (renewal of 15 April 2025, PDF p. 47: 'saranno diffusi non appena definiti'): the minimi of July 2026 stay in force in the file and a run of the three sectors from July 2027 is not payable (limitation sector_tables_july_2027); the EDR of the sectors, which starts on the same day, is to be added with them. Fibre keeps its July 2024 historical row. Abrasivi has its own C3, no A2/A3/E4. Lubrificanti/GPL has Q1, Q2, A-I and no IPO. Ceramica is not a sector of this CCNL: the signed renewals of 13 June 2022 and 15 April 2025 (p. 1) cover 'L'INDUSTRIA CHIMICA, CHIMICO-FARMACEUTICA, DELLE FIBRE CHIMICHE E DEI SETTORI ABRASIVI, LUBRIFICANTI E GPL'; ceramics workers fall under the Confindustria Ceramica CCNL (ceramica-industria-confindustria, ceramica-sanitaria-stoviglieria-confindustria in the bundle). For Fibre the chimica EDR, apprenticeship minimo and elemento perequativo remain as previously modelled. The Abrasivi hourly divisor 173 (2006 text) and the Lubrificanti/GPL quattordicesima are modelled (subsector_rules).
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: Ceramica is outside the scope of the signed renewals (2022 and 2025, p. 1) and has CCNLs of its own in the bundle; Abrasivi divisor 173 and Lubrificanti/GPL quattordicesima modelled.
+
+!!! note "chimica-farmaceutica-federchimica/lubrificanti_fourteenth_month · base_salary · effetto sugli importi: yes · resolved"
+    LUBRIFICANTI/GPL FOURTEENTH MONTH (chapter XVII, art. 17, PDF pp. 269-270): 'alla fine del mese di giugno una quattordicesima mensilità', accrued from 1 July to 30 June: modelled as fourteen monthly payments for the sub-sector lubrificanti (work_rules.subsector_rules.lubrificanti.additional_months).
+
+    **Ambito registrato:** si applica `base_salary`; tipo di calcolo: fourteenth; sezione: lubrificanti.
+
+    **Nota di chiusura:** The engine pays a fourteenth month for the lubricants and LPG subsector only.
+
+!!! note "chimica-farmaceutica-federchimica/rol_shift_workers · leave · effetto sugli importi: yes · resolved"
+    LEAVE, ROL AND EX FESTIVITA (art. 12, PDF p. 56): 68 hours for the giornalieri and the turnisti 2x5 and 2x6; 76 for the turnisti 3x5 and 3x6 (role turno_semicontinuo: 8 extra hours), with 2 more rest days (16 hours in the ex festività bucket) for their night-shift work; neither ROL nor ex festività hours for the turnisti a ciclo continuo 3x7 and 2x7 (roles turno_3x7, turno_2x7), whose 28.5 rest days of art. 8 B 3 hold both and are placed by the company agreement. Abrasivi (p. 214): 64 hours and 4 days; the 3x5 and 3x6 have no 8 hours more but the same two rest days for the night shift (16 hours in the ex festività bucket; rules of the sub-sector). Lubrificanti e GPL (pp. 58 and 263): 72 hours for the 3x5 and 3x6 and no further days, ferie of 20, 23 and 27 days, for every level (rules of the sub-sector). The shift pattern is Employment.roles, a fact of the worker.
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: extra hours of the role turno_semicontinuo, no ROL for turno_3x7 and turno_2x7 (review of 2026-12-07).
+
+!!! note "chimica-farmaceutica-federchimica/injury_full_pay_periods · workplace_injury · effetto sugli importi: yes · resolved"
+    INSURED ABSENCES: compulsory maternity leave (top-up to 100% of the gross retribuzione globale di fatto for five months, art. 32) and work injury (net pay with the INAIL indemnity advanced, art. 31 C) as work_rules.insured_absence. The injury is topped up to the full net pay for three, four or five months by seniority (90, 120, 150 days from the injury day) and to half of it for five, six or seven more (to day 240, 300, 360), none after; its days are counted apart from the sickness ('non sono cumulabili': maintainer decision of 2026-12-07, worker-favourable reading). An earlier injury of the same chain is not added and a hospital stay does not restart the injury treatment from its 15th day (no history of injuries nor stays of an injury: rare cases the caller states as an adjustment).
+
+    **Ambito registrato:** si applica `workplace_injury`.
+
+    **Nota di chiusura:** Resolved: injury top-up by seniority band, full then half, apart from the sickness (insured_absence.injury.seniority_bands, review of 2026-12-07).
 
 ### Di tutto il motore
 

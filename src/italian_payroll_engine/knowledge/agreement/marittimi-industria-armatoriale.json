@@ -90,7 +90,7 @@
         "kind": "simplification",
         "text": "UNA TANTUM: backpay EUR 200 paid in July 2024 and EUR 180 in January 2025, uniform for all levels. Not encoded as a una tantum of the agreement: the runs of those months are outside the years the bundle computes (contribution tables from 2026), so the limitation applies to them only.",
         "capability": "una_tantum",
-        "monetary_impact": "yes",
+        "monetary_impact": "no",
         "limitation": {
           "variant": "una_tantum_2024_2025",
           "applies_when": {
@@ -2988,7 +2988,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mare/15_-_SEZIONE_PERSONALE_DI_TERRA.pdf",
-    "source_hash": "769099c8dc2bd64b0bc1b46b0460ce12d82155f18242c0ec843c229bffc68099",
+    "source_hash": "b370e4a983cfeba8ce6944595fd83efaae7b020ddf9d41ea88e12bb4900df63d",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

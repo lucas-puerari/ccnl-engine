@@ -8,9 +8,8 @@ indemnity, half the daily base at the rate of each day (art. 34 c. 1 D.Lgs.
 151/2001; INPS circ. 152/2015 par. 2.2).  A collective rule on the hours
 that make a day of leave prevails over the general criterion of art. 32 c.
 1-ter: the CCNL hours in force on the first day of leave make the days of
-leave (``work_rules.parental_hourly``), and the run records the open engine
-limitation ``parental_hourly_ccnl_rule`` while the bundle does not record
-the rule of the CCNL.
+leave (``work_rules.parental_hourly``). If no contract rule is recorded,
+the run explains that it uses the general criterion.
 """
 
 from __future__ import annotations
@@ -25,7 +24,6 @@ from italian_payroll_engine.absence.insured.hours.rules import hours_pay
 from italian_payroll_engine.absence.insured.issue.rules import no_quota, not_modelled
 from italian_payroll_engine.absence.insured.parental.handlers import (
     PARENTAL,
-    PARENTAL_BASE_LIMITATION,
     PARENTAL_BASE_UNKNOWN,
     PARENTAL_INCOME_LIMITATION,
     _cohort_issue,
@@ -65,10 +63,19 @@ if TYPE_CHECKING:
     from italian_payroll_engine.absence.insured.services import InsuredTerms
     from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 
-__all__ = ["HOURLY_CCNL_LIMITATION", "HOURS_UNDERIVED", "_handle_hourly_parental"]
+__all__ = ["HOURS_UNDERIVED", "_handle_hourly_parental"]
 
-#: The collective rule on the hours of a day of leave is not in the bundle.
-HOURLY_CCNL_LIMITATION = "parental_hourly_ccnl_rule"
+_GENERAL_CRITERION_NOTICE = CalculationIssue(
+    code="parental_hourly_general_criterion",
+    message=(
+        "No contract rule for converting hourly parental leave into days is recorded. "
+        "The calculation uses the general criterion instead."
+    ),
+    status=CalculationStatus.FINAL,
+    capability=PARENTAL,
+    cause=IssueCause.CONDITION,
+    blocks=False,
+)
 #: Hours of leave whose CCNL hourly base the engine cannot derive.
 HOURS_UNDERIVED = "parental_hours_underived"
 _DEDUCTION = "absence_deduction"
@@ -102,7 +109,6 @@ def _handle_hourly_parental(
         capability=PARENTAL,
         field="HourlyParentalLeaveEvent.parental_base_pay",
         code=PARENTAL_BASE_UNKNOWN,
-        limitation=PARENTAL_BASE_LIMITATION,
     )
     daily = base.rmgg
     if daily is None:
@@ -179,34 +185,23 @@ def _handle_hourly_parental(
         and not clause.criterion_on(event.hours[0].day)
         else agreement_issue(event.local_hourly_agreement, PARENTAL)
     )
-    effect.issues = [*issues, *(i for i in (issue, local) if i is not None)]
-    effect.limitations = _limitations(
-        base.limitations,
-        terms.hourly_clause,
-        unpublished=unpublished,
-    )
+    effect.limitations, notices = _hourly_conditions(clause, unpublished=unpublished)
+    effect.issues = [*issues, *(i for i in (issue, local) if i is not None), *notices]
     return effect
 
 
-def _limitations(
-    base: tuple[str, ...],
-    clause: ParentalHourlyClause | None,
-    *,
-    unpublished: bool,
-) -> tuple[str, ...]:
-    """Return the limitations of the leave by the hour of the run.
+def _hourly_conditions(
+    clause: ParentalHourlyClause | None, *, unpublished: bool
+) -> tuple[tuple[str, ...], tuple[CalculationIssue, ...]]:
+    """Report the two independent conditions of hourly parental leave.
 
     Returns:
-        Those of the daily base and of the indemnified months; the income
-        threshold when it is not published; the CCNL rule while the bundle
-        does not record it.
+        The limitation for the unpublished threshold and a notice when no
+        collective conversion rule is recorded, each only when applicable.
     """
-    limitations = [*base]
-    if unpublished:
-        limitations.append(PARENTAL_INCOME_LIMITATION)
-    if clause is None:
-        limitations.append(HOURLY_CCNL_LIMITATION)
-    return tuple(limitations)
+    limitations = (PARENTAL_INCOME_LIMITATION,) if unpublished else ()
+    notices = (_GENERAL_CRITERION_NOTICE,) if clause is None else ()
+    return limitations, notices
 
 
 def _day_hours(

@@ -7,7 +7,6 @@ from decimal import Decimal
 
 import pytest
 
-from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import AbsenceEvent, PieceworkEvent, WorkInjuryEvent
 from italian_payroll_engine.inputs import (
     EmploymentPeriod,
@@ -67,7 +66,7 @@ def test_inail_advance_if_declared() -> None:
 
 
 def test_hourly_absence() -> None:
-    """Chapter VII Art. 66 p. 124: EUR 1,602.65 / 173 x 4 = 37.06."""
+    """Chapter VII Art. 66 p. 124: EUR 1,602.65 / 173 x 4 = 37.06, x 8 = 74.11."""
     result = commercio_run(
         AbsenceEvent(_JULY, Decimal(4)),
         ccnl_id=_AGREEMENT,
@@ -76,14 +75,14 @@ def test_hourly_absence() -> None:
         employment_period=_EMPLOYMENT,
     )
     assert result.unpaid_absence_deduction == Decimal("37.06")
-    with pytest.raises(MissingRuleError, match="status derived"):
-        commercio_run(
-            AbsenceEvent(_JULY, Decimal(8), end_date=_JULY, working_days=1),
-            ccnl_id=_AGREEMENT,
-            level_code="F",
-            month=7,
-            employment_period=_EMPLOYMENT,
-        )
+    whole = commercio_run(
+        AbsenceEvent(_JULY, Decimal(8), end_date=_JULY, working_days=1),
+        ccnl_id=_AGREEMENT,
+        level_code="F",
+        month=7,
+        employment_period=_EMPLOYMENT,
+    )
+    assert whole.unpaid_absence_deduction == Decimal("74.11")
 
 
 def test_piecework() -> None:

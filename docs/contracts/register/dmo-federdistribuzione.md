@@ -514,23 +514,9 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 ## Semplificazioni note
 
-### Di questo contratto
+### Limiti ancora validi per questo contratto
 
-Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento di ogni risultato a cui si applica (`open_limitation`); il risultato elenca quelli che lo riguardano in `assurance.limitations`.
-
-!!! note "dmo-federdistribuzione/commission_guarantee · base_salary · effetto sugli importi: yes · resolved"
-    Art. 201: the fixed part of the commission-paid staff is stated as CommissionFacts.fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
-
-    **Quando:** un fatto che la richiesta non può esprimere: non compare in un calcolo.
-
-    **Come si risolve:** Resolved: work_rules.commission_guarantee with CommissionFacts.fixed_part (review of 2026-11-28).
-
-!!! note "dmo-federdistribuzione/health_and_bilateral_funds · bilateral_funds · effetto sugli importi: yes · resolved"
-    HEALTH AND BILATERAL FUNDS (artt. 18-20, pp. 15-16): E.Bi.Di.M. 0.10% + 0.05% of paga base and contingenza on 14 months, Fondo EST EUR 10 (13 from April 2025) + 2 a month for the permanent non-quadri, Cassa QuAS EUR 350/370/390 + 56 a year for the quadri; the elements of an employer that does not pay them (0.30%, EUR 16 and 37 on 14 months) when it states so in EmployerProfile.contractual_funds.
-
-    **Quando:** si applica `bilateral_funds`.
-
-    **Come si risolve:** Resolved: parameters.health_funds ebidim, fondo_est and quas, read on 2026-11-05.
+Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
 !!! warning "dmo-federdistribuzione/vacancy_allowance_2027 · base_salary · effetto sugli importi: yes · awaiting_publication"
     INDENNITÀ DI VACANZA CONTRATTUALE (art. 4 cc. 6-9, PDF p. 11): the CCNL expires on 31 March 2027 (art. 240). Without a renewal, 'dopo un periodo di sei mesi dalla data di scadenza del CCNL', or from the platform when later, the worker is owed 'un elemento provvisorio della retribuzione (c.d. indennità di vacanza contrattuale), per quattordici mensilità', 30% of the forecast IPCA net of imported energy of the year on the minimi and the ex contingenza. The forecast of 2027 is not published and the renewal is not known: the runs from 1 October 2027 do not hold it.
@@ -538,6 +524,24 @@ Ogni voce è un limite noto del modello. Un limite aperto che può cambiare gli 
     **Quando:** si applica `base_salary`; dal 2027-10-01.
 
     **Come si risolve:** Renewed by 30 September 2027: resolve it on the new text. Otherwise add the element of art. 4 from 1 October 2027 at 30% of the 2027 forecast.
+
+### Voci chiuse
+
+Solo per memoria, non sono più limiti.
+
+!!! note "dmo-federdistribuzione/commission_guarantee · base_salary · effetto sugli importi: yes · resolved"
+    Art. 201: the fixed part of the commission-paid staff is stated as CommissionFacts.fixed_part, and a regular run tops it and the commissions of the month up to 105% of the paga base (work_rules.commission_guarantee), as for Commercio art. 217. The una tantum of Art. 197 (July 2024 and 2025) is historic and outside the TFR base (c. 6).
+
+    **Ambito registrato:** voce informativa, non associata ai calcoli.
+
+    **Nota di chiusura:** Resolved: work_rules.commission_guarantee with CommissionFacts.fixed_part (review of 2026-11-28).
+
+!!! note "dmo-federdistribuzione/health_and_bilateral_funds · bilateral_funds · effetto sugli importi: yes · resolved"
+    HEALTH AND BILATERAL FUNDS (artt. 18-20, pp. 15-16): E.Bi.Di.M. 0.10% + 0.05% of paga base and contingenza on 14 months, Fondo EST EUR 10 (13 from April 2025) + 2 a month for the permanent non-quadri, Cassa QuAS EUR 350/370/390 + 56 a year for the quadri; the elements of an employer that does not pay them (0.30%, EUR 16 and 37 on 14 months) when it states so in EmployerProfile.contractual_funds.
+
+    **Ambito registrato:** ogni cedolino nel campo di applicazione.
+
+    **Nota di chiusura:** Resolved: parameters.health_funds ebidim, fondo_est and quas, read on 2026-11-05.
 
 ### Di tutto il motore
 
