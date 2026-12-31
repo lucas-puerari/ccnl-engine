@@ -42,6 +42,12 @@
       "sha256": "2be9f6c0127f627e8f27b3668955df1e5c7bcab618243980163efda1f30a1d8b",
       "version": "ARAN AFAM compilation, January 2017; excerpt of the 4 August 2010 second economic biennium",
       "signed_on": "2010-08-04"
+    },
+    {
+      "url": "https://www.aranagenzia.it/wp-content/uploads/2023/10/CCNL_-ISTR-RICERCA-SIGLATO-19_4_2018-DEF_PUBB_2.pdf",
+      "sha256": "e3e567d838c91749a194acedf737b06c676bd6fcfc39007c3d7077641fb18341",
+      "version": "CCNL Istruzione e Ricerca 19 aprile 2018, signed edition",
+      "signed_on": "2018-04-19"
     }
   ],
   "institutes": [
@@ -1274,7 +1280,7 @@
     {
       "institute": "historical_equalisation_award",
       "clause": "Art. 107",
-      "text": 4,
+      "text": 7,
       "page": 140,
       "quote": "un elemento perequativo mensile una tantum",
       "reason": "This historical payment or placement ended before 2026, the first year covered by the engine."
