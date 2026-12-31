@@ -1666,7 +1666,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/organizzazioni-allevatori-aia",
       "ruleset_version": "2026.2",
-      "source_hash": "d3c7db9c5fd3f9fcc9f65112178b1f69abeb7abab949f24b15de8d1995048548",
+      "source_hash": "e160f6e87719870249771e42c3f4009d0f6b724487225628ad760e0b1a51cb59",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/organizzazioni-allevatori-aia.json.gz"

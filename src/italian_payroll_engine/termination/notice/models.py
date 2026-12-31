@@ -130,6 +130,8 @@ class NoticeRules(BaseModel):
         housed_bands: The bands of a worker who has an independent dwelling
             of the employer (``Employment.service_lodging``), in place of
             ``bands`` (Lavoro domestico art. 40 c. 3); empty for none.
+        apprentices_excluded: Whether the ordinary notice does not apply to
+            an active apprentice and the agreement gives no substitute.
         apprentice_bands: The bands of an apprentice, in place of ``bands``
             (Chimica PMI art. 62: "un mese"); empty for none.
         probation_notice: The notice within the probation of some workers.
@@ -197,6 +199,7 @@ class NoticeRules(BaseModel):
     protected_resignation_month_end: bool = False
     doubled_after_maternity_days: int | None = Field(default=None, ge=1)
     housed_bands: tuple[NoticeBand, ...] = ()
+    apprentices_excluded: bool = False
     apprentice_bands: tuple[NoticeBand, ...] = ()
     probation_notice: ProbationNotice | None = None
     dismissal_without_notice_role: str | None = None
