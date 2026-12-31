@@ -5814,7 +5814,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: every level carries IND_CASSA, 5% of its paga base nazionale conglobata, for the role cassiere of Employment.roles.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5828,7 +5829,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: work_rules.time_supplements.week_divisors holds 182 and 195, read for an employment whose full_time_weekly_hours is 42 or 45.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5854,7 +5856,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: leave_rules.permit_deadline with the employer fact permit_carryover, read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5910,7 +5913,7 @@
     "effective_from": "2023-04-01",
     "effective_until": "2027-03-31",
     "source": "https://www.confesercenti.it/wp-content/uploads/2023/01/CCNL_contratto-collettivo-nazionale.pdf",
-    "source_hash": "e9cc4f47ba67c7ff6bd0d8a52f87c02277a083f4d288cfa1770b70c2b3f91e11",
+    "source_hash": "515481c19c7e6f662fc3d7a875731bf4774c877222056ec0c90488a9b7a96c36",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

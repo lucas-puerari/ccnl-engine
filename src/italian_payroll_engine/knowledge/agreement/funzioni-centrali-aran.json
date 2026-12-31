@@ -1811,7 +1811,8 @@
         "limitation": {
           "variant": "ctps_rates_proxy",
           "remediation": "Resolved: the CTPS rates of the bundle (employee 8.80%, employer 24.20%) are read from the INPS page 'I contributi dei dipendenti pubblici', table of the Gestione Dipendenti Pubblici, checked again on 2026-10-17 (contribution/2026/pubblica-amministrazione.json, inps.provenance, verified).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -1834,7 +1835,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "160e8da0c2ee10d500f5f5307cd68dc92d62ab58888b2ea22652ab444a9dde19",
+    "source_hash": "e6560610c231007c087046df085fba2e0f2633c2ae724ff957ac6803f456b6d9",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

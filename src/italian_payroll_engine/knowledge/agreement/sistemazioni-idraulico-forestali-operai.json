@@ -76,7 +76,8 @@
         "limitation": {
           "variant": "structural_rules_from_2021_text",
           "remediation": "Resolved: renewal of 4 December 2025 read on 2026-11-15.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -1353,7 +1354,7 @@
     "effective_until": null,
     "source": "https://redigo.info/",
     "published_at": "2026-09-11",
-    "source_hash": "fad9b1699dcdbb5e432d5a3864124f867edb94358cd2c32f7cd92a3f09b34966",
+    "source_hash": "f6150aa76d062912ff204d0034bb356299f2f061b92922ad987cff0b41e8299f",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

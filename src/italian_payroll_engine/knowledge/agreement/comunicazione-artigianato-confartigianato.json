@@ -122,7 +122,8 @@
             "effective_until": "2027-05-16"
           },
           "remediation": "Resolved: previgente tables added as tracks on 2026-11-15; the caller chooses the track by hire date.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5446,7 +5447,7 @@
     "effective_from": "2024-12-01",
     "effective_until": null,
     "source": "https://www.cna.it/wp-content/uploads/2025/10/CCNL-Area-Comunicazione.pdf",
-    "source_hash": "bbaadefd1259c4285c966494d4826e8486a445608618b68c10e121426de8e8f7",
+    "source_hash": "4f0d5dca703faddb3967cb9c8bd1fc80c2ac34cf327f38cf9027dd56e95413de",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -192,14 +192,14 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "consorzi-di-bonifica-snebi/higher_tier_scatto_amounts · seniority · effetto sugli importi: unknown · resolved"
+!!! note "consorzi-di-bonifica-snebi/higher_tier_scatto_amounts · seniority · effetto sugli importi: unknown · chiuso con una fonte"
     Seniority: 10 increments, 6 biennial, 1 after twelve years and 3 quadriennial. Art. 72 (PDF p. 80, https://www.faicisl.it/attachments/article/2356/FAI%20CISL%20-%20CCNL%20BONIFICA%202023%20-%202026.pdf, sha256 8f09770620642bc2d3179029ddacf84f7f5530831c5d5d5d6f854f2fb955c83a): 'L'importo di ciascun aumento periodico è determinato in cifra fissa, di ammontare pari, per ciascuna fascia funzionale e per ciascun livello, a quello indicato al precedente 4° comma', so every tier pays the same unit amount.
 
     **Ambito registrato:** si applica `seniority`.
 
     **Nota di chiusura:** Resolved: art. 72 read on 2026-11-15, one unit amount for every increment.
 
-!!! note "consorzi-di-bonifica-snebi/quadri_function_allowance · base_salary · effetto sugli importi: unknown · resolved"
+!!! note "consorzi-di-bonifica-snebi/quadri_function_allowance · base_salary · effetto sugli importi: unknown · chiuso con una fonte"
     The engine pays a 140.00 function allowance over 14 months at levels AQ162, AQ164, AQ185 and AQ187 (2026 agreement, p. 83).
 
     **Ambito registrato:** si applica `base_salary`; livello: AQ162, AQ164, AQ185, AQ187.

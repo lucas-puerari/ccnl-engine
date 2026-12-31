@@ -247,6 +247,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 95 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | non ancora calcolata |
     | Trattamento di fine rapporto (2 clausole) | Art. 96 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/210360) | non ancora calcolata |
 
+## Limiti chiusi
+
+- `quas_contribution`: chiuso con una fonte
+- `apprenticeship_other_durations`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/ortofrutticoli-agrumari.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/ortofrutticoli-agrumari.md): fonti, controlli e limiti.

@@ -83,7 +83,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: art. 19 and Allegato 3.1 read on 2026-11-15; the 3.1 increment is a worker fact (EarnedIncrements).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -2095,7 +2096,7 @@
     "effective_from": "2025-05-01",
     "effective_until": null,
     "source": "https://www.funiviearabba.it/wp-content/uploads/2025/12/Sintesi-CCNL-ANEF.pdf",
-    "source_hash": "2e24ccfef8beed606560e8416bbbc4940e6f1f1aa984f5d1308d77ddb58d2082",
+    "source_hash": "9ab29bcdc8a436e27c57a4b007db61ce09b75a760be64c9745da9f0974d0ab54",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

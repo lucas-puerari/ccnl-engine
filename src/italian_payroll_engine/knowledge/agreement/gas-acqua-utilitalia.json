@@ -86,7 +86,8 @@
         "limitation": {
           "variant": "industria_rates_proxy",
           "remediation": "Resolved on 2026-11-28: L. 88/1989 art. 49 (normattiva, sha256 085dc633f326ca01dd65909aef9dbfab34cbb63b14174ee747e2e083993746ea) and D.Lgs. 148/2015 art. 10 (sha256 d3e317cebf7dc4fa8a683b3b1182ca0dc9616d546e518e1991744be89a668f1b): the industria rates apply.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -2400,7 +2401,7 @@
     "effective_from": "2022-10-01",
     "effective_until": null,
     "source": "https://sosvavsrl.it/media/attachments/2024/05/24/ccnl.pdf",
-    "source_hash": "ed223c2e57d73ff50e89675de608ed4d866465281e09341c3ef492253c95e385",
+    "source_hash": "ad7bd5720c063ad780a383b7b5a28ce23743af88997b135d4d3d2b945bc445cf",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

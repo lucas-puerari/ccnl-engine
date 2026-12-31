@@ -370,6 +370,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 90 comma 2 | calcolata |
     | Trattamento di fine rapporto | Art. 90 transitory norma, PDF p. 220 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747) | calcolata |
 
+## Limiti chiusi
+
+- `inps_credit_rate_unverified`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/bancari-abi.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/bancari-abi.md): fonti, controlli e limiti.

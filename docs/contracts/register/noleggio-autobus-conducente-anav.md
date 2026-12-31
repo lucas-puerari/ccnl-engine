@@ -235,7 +235,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "noleggio-autobus-conducente-anav/una_tantum_effective_work_months · una_tantum · effetto sugli importi: yes · resolved"
+!!! note "noleggio-autobus-conducente-anav/una_tantum_effective_work_months · una_tantum · effetto sugli importi: yes · chiuso con una fonte"
     UNA TANTUM 2025: the agreement counts months of effective work and re-proportions part time on the individual contract; the caller states the months lost as Employment.una_tantum_reduced_months (UnaTantum.period_reductions). Unstated, the installment is not paid and the decision is incomplete.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

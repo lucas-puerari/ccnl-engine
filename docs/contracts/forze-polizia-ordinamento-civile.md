@@ -151,6 +151,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Buoni pasto | Art. 7 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `assegno_funzionale_conditions_and_special_ranks`: chiuso con una nostra scelta
+- `ctps_rates_proxy`: chiuso con una fonte
+- `renewal_2025_2027_pending_dpr`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/forze-polizia-ordinamento-civile.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/forze-polizia-ordinamento-civile.md): fonti, controlli e limiti.

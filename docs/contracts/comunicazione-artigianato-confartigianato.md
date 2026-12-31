@@ -306,6 +306,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Lavoro a domicilio (5 clausole) | Art. 54 | calcolata |
 
+## Limiti chiusi
+
+- `previgente_apprenticeship_rules`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/comunicazione-artigianato-confartigianato.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/comunicazione-artigianato-confartigianato.md): fonti, controlli e limiti.

@@ -255,7 +255,7 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
 
 Solo per memoria, non sono più limiti.
 
-!!! note "pelli-cuoio-industria-assopellettieri/ombrelli_minimi · base_salary · effetto sugli importi: yes · resolved"
+!!! note "pelli-cuoio-industria-assopellettieri/ombrelli_minimi · base_salary · effetto sugli importi: yes · chiuso con una nostra scelta"
     OMBRELLI (Art. 101, PDF p. 137): the ombrelli and ombrelloni sector has its own minimi, base_salary_by_subsector 'ombrelli' (EmployerProfile.subsector); the table has no level 4S, which keeps the pelletteria minimo.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

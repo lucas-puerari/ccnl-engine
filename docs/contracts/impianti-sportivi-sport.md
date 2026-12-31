@@ -194,6 +194,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 135 [↗](https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf) | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 63 [↗](https://www.cusi.it/wp-content/uploads/2024/02/CCNL-Sport-2024-2026.pdf) | non ancora calcolata |
 
+## Limiti chiusi
+
+- `long_week_divisor_195`: chiuso con una fonte
+- `night_overtime_cumulation`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/impianti-sportivi-sport.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/impianti-sportivi-sport.md): fonti, controlli e limiti.

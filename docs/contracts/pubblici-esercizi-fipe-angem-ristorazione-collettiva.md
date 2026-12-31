@@ -266,6 +266,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Articolo 217 [↗](https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf) | calcolata |
     | Trattamento di fine rapporto | Articolo 217 comma 3 [↗](https://www.confcommerciomilano.it/export/sites/unione/doc/contratti_lavoro/contrattazione_collettiva/ccnl_ristorazione_2018.pdf) | calcolata |
 
+## Limiti chiusi
+
+- `health_and_bilateral_funds`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md): fonti, controlli e limiti.

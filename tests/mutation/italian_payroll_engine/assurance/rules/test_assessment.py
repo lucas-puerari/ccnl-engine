@@ -307,7 +307,7 @@ def test_an_open_limitation_blocks_only_the_totals_it_names() -> None:
 
 def test_a_resolved_limitation_is_listed_without_blocking() -> None:
     """A limitation that no longer holds is reported, never a blocker."""
-    fund = _fund(status="resolved")
+    fund = _fund(status="resolved", resolved_by="source")
 
     assurance = assess((), (), _report(), (), _SIMULATION, _PAID, (fund,))
 

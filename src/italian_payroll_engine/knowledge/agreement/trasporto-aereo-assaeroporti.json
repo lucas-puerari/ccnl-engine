@@ -85,7 +85,8 @@
             ]
           },
           "remediation": "Resolved: level 9 accrues no increment (6 months at level 9 under the 2025 G6, no classification at level 9 from 1 March 2026), read on 2026-11-05.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5306,7 +5307,7 @@
     "effective_from": "2025-01-01",
     "effective_until": "2027-12-31",
     "source": "https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf",
-    "source_hash": "8639bd57b8e47b0b144e72ddd6e3e8696e0778a241359b150e421bf4480171d9",
+    "source_hash": "564a8b8c711a1c96312e8d195ee0b507ab1850d286fa0f2435c32db5e12503e4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

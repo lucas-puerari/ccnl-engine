@@ -63,7 +63,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Eligible legacy-section injury holidays reach full actual daily pay. The coincident holiday quota is separate and uses the stated local patron day where covered.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -137,7 +138,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: EDR_2021 has absence_relevant false (renewal of 18 May 2021 read on 2026-11-15).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -10881,7 +10883,7 @@
     "effective_from": "2025-01-01",
     "effective_until": null,
     "source": "https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf",
-    "source_hash": "c488752e09ead9146666c43b54e52023582e7768c8001f1a9e8e2050f98d3f19",
+    "source_hash": "fe431dbe00693964bdfe6300ded712b2fffc5e8ec3cf4a732ef4064f434ed1c9",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -160,7 +160,8 @@
             ]
           },
           "remediation": "Resolved: QuAS rules 2025 and 2026 read on 2026-11-15.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -186,7 +187,8 @@
             ]
           },
           "remediation": "Resolved on 2026-11-28: track professionalizzante_meta pays the first and second half of Apprentice.programme_months.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       }
     ]
@@ -3314,7 +3316,7 @@
     "effective_until": "2027-12-31",
     "source": "https://www.flai.it/wp-content/uploads/2018/11/CCNL-Ortofrutticolo-Agrumario-2025-FLAI.pdf",
     "published_at": "2026-09-11",
-    "source_hash": "1700a139572dc4afee1cae34cffcfb1b30b8f619f545a7d4575b969ffa72981e",
+    "source_hash": "546ec5447672ac453afcc5bfe99e7b44c46feb649d0c95f977b6739de59abcdf",
     "source_type": "contracting_party"
   },
   "work_rules": {

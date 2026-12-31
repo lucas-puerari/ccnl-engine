@@ -188,6 +188,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 45 c. 1 lett. c | calcolata |
     | Preavviso | Art. 45 c. 2 | calcolata, lettura da confermare |
 
+## Limiti chiusi
+
+- `apprenticeship_full_pay_passthrough`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/autostrade-trafori.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/autostrade-trafori.md): fonti, controlli e limiti.

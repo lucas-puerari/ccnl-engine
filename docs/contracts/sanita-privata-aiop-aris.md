@@ -223,6 +223,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 73 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Art. 73 [↗](https://www.fondazionerimed.eu/wp-content/uploads/2023/12/CCNL-CASE-DI-CURA-PRIVATE-08.10.2020.pdf) | non ancora calcolata |
 
+## Limiti chiusi
+
+- `frozen_individual_seniority`: chiuso con una nostra scelta
+- `shift_on_call_allowances`: chiuso con una nostra scelta
+- `daily_rotating_shift_allowances`: chiuso con una nostra scelta
+- `enterprise_on_call_adoption_profiles`: chiuso con una nostra scelta
+
+[Note di chiusura nel registro tecnico](register/sanita-privata-aiop-aris.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/sanita-privata-aiop-aris.md): fonti, controlli e limiti.

@@ -85,7 +85,8 @@
             "effective_from": "2026-04-01"
           },
           "remediation": "Resolved on 2026-11-28: the signed renewal read in full has no clause absorbing or abolishing the EMC (sources in review 2026-11-28-ai-carta-emc).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -3078,7 +3079,7 @@
     "effective_from": "2024-07-01",
     "effective_until": null,
     "source": "https://archiviocontrattiapi.cnel.it/cne/cne-sa-0002/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/138131",
-    "source_hash": "f26f22578d1379d9556e7f1c8a914209ecf63f66f94d252564f1024394d70348",
+    "source_hash": "1ed1540e03e18e799f30603ec1afe4647080932cefa2f683bdb04c511eddeb8c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

@@ -256,6 +256,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Parte operai art. 21 c. 1 a-c | non ancora calcolata |
     | Trattamento di fine rapporto | Parte operai art. 21 c. 1 d | non ancora calcolata |
 
+## Limiti chiusi
+
+- `additional_months_unconfirmed`: chiuso con una fonte
+- `ocr_salary_values`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/attivita-minerarie-assorisorse.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/attivita-minerarie-assorisorse.md): fonti, controlli e limiti.

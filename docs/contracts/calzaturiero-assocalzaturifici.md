@@ -248,6 +248,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Lavoro a domicilio (2 clausole) | Art. 77 e | non ancora calcolata |
     | Lavoro a domicilio | Art. 77 f | non ancora calcolata |
 
+## Limiti chiusi
+
+- `seniority_secondary_source`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/calzaturiero-assocalzaturifici.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/calzaturiero-assocalzaturifici.md): fonti, controlli e limiti.

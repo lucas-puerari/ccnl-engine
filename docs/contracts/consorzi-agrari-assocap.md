@@ -219,6 +219,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 48 c. 3 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 48 cc. 1–2 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `filcoop_health_fund_missing`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/consorzi-agrari-assocap.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/consorzi-agrari-assocap.md): fonti, controlli e limiti.

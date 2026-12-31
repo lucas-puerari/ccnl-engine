@@ -144,7 +144,8 @@
             ]
           },
           "remediation": "Resolved: allowance B5_ORARIO_RIDOTTO gated by Employment.weekly_hours below 8, read on 2026-11-09.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -8177,7 +8178,7 @@
     "effective_from": "2026-01-01",
     "effective_until": null,
     "source": "https://www.confedilizia.it/retribuzioni-dipendenti-da-proprietari-di-fabbricati/",
-    "source_hash": "828df8d9dcf09e84475f026b3198ea1a5fb062849f7fce5a739000527cdbb9b6",
+    "source_hash": "e2b2f4847fa67d35dfac947835e4a1173cd2d214b6a0cd84fee22d36e1f02da2",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

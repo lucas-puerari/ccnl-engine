@@ -226,6 +226,18 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 37 norma transitoria [↗](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf) | non cambia la busta paga |
     | Trattamento di fine rapporto | Art. 43 c. 7 [↗](https://www.confetra.com/wp-content/uploads/Nuovo-Testo-Unico-del-CCNL-logistica-trasporto-e-spedizione_pulito.pdf) | non cambia la busta paga |
 
+## Limiti chiusi
+
+- `holiday_during_injury`: chiuso con una fonte
+- `edr_2021_in_daily_base`: chiuso con una fonte
+- `sixth_day_overtime`: chiuso con una fonte
+- `health_and_bilateral_funds`: chiuso con una fonte
+- `inps_employer_class_unconfirmed`: chiuso con una fonte
+- `level_6j_apprenticeship`: chiuso con una fonte
+- `part_time_supplementary_rate`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/logistica-trasporto-confetra.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/logistica-trasporto-confetra.md): fonti, controlli e limiti.

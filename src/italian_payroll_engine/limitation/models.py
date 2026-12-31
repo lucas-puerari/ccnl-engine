@@ -30,7 +30,7 @@ from __future__ import annotations
 
 from datetime import date
 from enum import StrEnum
-from typing import Self
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -79,7 +79,7 @@ class LimitationStatus(StrEnum):
 
     Attributes:
         OPEN: The engine still computes the simplified amount.
-        RESOLVED: The model was corrected, with a source and a test.
+        RESOLVED: The limit is closed on the basis of a source or a model decision.
         UNSOURCED: A declared residual: a documented search of the law,
             the INPS and Ministry practice and the signed text found no
             source and no statutory default for the case. The engine still
@@ -104,6 +104,17 @@ HOLDING = frozenset({
     LimitationStatus.UNSOURCED,
     LimitationStatus.AWAITING_PUBLICATION,
 })
+
+
+def _require_resolution(status: LimitationStatus, basis: str | None) -> None:
+    """Require a closure basis for a resolved limitation and only for it.
+
+    Raises:
+        ValueError: If the presence of the basis does not match the status.
+    """
+    if (status is LimitationStatus.RESOLVED) != (basis is not None):
+        msg = "a resolved limitation, and only it, requires resolved_by"
+        raise ValueError(msg)
 
 
 class AwaitedPublication(BaseModel):
@@ -175,6 +186,7 @@ class NoteLimitation(BaseModel):
         applies_when: The runs of the CCNL it concerns.
         totals: The totals of a run it can make wrong.
         status: Whether it still holds.
+        resolved_by: Source or model decision, for a resolved limitation only.
         remediation: What closes it, for a human reader.
         searched: The documents read, for an unsourced limitation only.
         covers: Paths of the payable rules of the CCNL file whose missing
@@ -188,6 +200,7 @@ class NoteLimitation(BaseModel):
     applies_when: LimitationScope = LimitationScope()
     totals: frozenset[ResultTotal] = Field(ALL_TOTALS, min_length=1)
     status: LimitationStatus = LimitationStatus.OPEN
+    resolved_by: Literal["source", "decision"] | None = None
     remediation: str = Field(min_length=1)
     searched: tuple[SearchedDocument, ...] = ()
     covers: tuple[str, ...] = ()
@@ -197,6 +210,7 @@ class NoteLimitation(BaseModel):
     def _check_searched(self) -> Self:
         _require_search(self.status, self.searched, self.variant, self.covers)
         _require_awaited(self.status, self.awaited, self.variant)
+        _require_resolution(self.status, self.resolved_by)
         return self
 
 
@@ -211,6 +225,7 @@ class ModelLimitation(BaseModel):
         summary: What the engine does differently, for a human reader.
         monetary_impact: Whether it can change an amount.
         status: Whether it still holds.
+        resolved_by: Source or model decision, for a resolved limitation only.
         rulesets: Ids of the CCNLs it affects.
         applies_when: The runs it concerns.
         totals: The totals of a run it can make wrong: both by default,
@@ -231,6 +246,7 @@ class ModelLimitation(BaseModel):
     summary: str = Field(min_length=1)
     monetary_impact: MonetaryImpact
     status: LimitationStatus = LimitationStatus.OPEN
+    resolved_by: Literal["source", "decision"] | None = None
     rulesets: tuple[str, ...] = Field(min_length=1)
     applies_when: LimitationScope = LimitationScope()
     totals: frozenset[ResultTotal] = Field(ALL_TOTALS, min_length=1)
@@ -244,6 +260,7 @@ class ModelLimitation(BaseModel):
     def _check_searched(self) -> Self:
         _require_search(self.status, self.searched, self.id, self.covers)
         _require_awaited(self.status, self.awaited, self.id)
+        _require_resolution(self.status, self.resolved_by)
         return self
 
     def awaited_on(self, today: date) -> bool:

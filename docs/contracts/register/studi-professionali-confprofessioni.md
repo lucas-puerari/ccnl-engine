@@ -617,28 +617,28 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "studi-professionali-confprofessioni/rolling_comporto_365_day_boundary · sickness · effetto sugli importi: yes · resolved"
+!!! note "studi-professionali-confprofessioni/rolling_comporto_365_day_boundary · sickness · effetto sugli importi: yes · chiuso con una fonte"
     Artt. 120-121: the comporto counts the sick days of the 365 days back from the last sickness event ('per anno solare si intende un periodo di 365 giorni partendo a ritroso dell'ultimo evento morboso'), comporto_windows window_days 365. The documented listed serious illnesses receive 90 additional days (100% in months 7-8 and 70% in month 9); day hospital and life-saving therapy days are excluded from the comporto when stated.
 
     **Ambito registrato:** si applica `sickness`.
 
     **Nota di chiusura:** Resolved: day-exact 365-day lookback (window_days), read on 2026-11-10.
 
-!!! note "studi-professionali-confprofessioni/intermittent_availability · base_salary · effetto sugli importi: yes · resolved"
+!!! note "studi-professionali-confprofessioni/intermittent_availability · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     Art. 58: the indennità di disponibilità of the lavoro intermittente, owed only to who guarantees the availability: at least 30% of the normal pay with the ratei of the extra months. The engine pays the 30%.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved on 2026-11-28: work_rules.intermittent_availability, paid by IntermittentAvailabilityEvent.
 
-!!! note "studi-professionali-confprofessioni/rol_not_accrued · leave · effetto sugli importi: yes · resolved"
+!!! note "studi-professionali-confprofessioni/rol_not_accrued · leave · effetto sugli importi: yes · chiuso con una fonte"
     LEAVE, ROL (Art. 91 cc.2-3, p. 47): 40 hours a year on a five-day week, 66 on a six-day week. The file accrues the 40 hours of the five-day week and the 66 of the six-day week when Employment.full_time_week_days is 6. The hires within the 2024-2027 term accrue 50% from the twelfth month, 75% from the twenty-fourth to the thirty-sixth, 100% after; the clause states no share before the twelfth month, read as nothing, as Commercio's 'decorsi due anni' (steps 0, 11, 23, 36 completed months). The contratto di reimpiego (c.4, the entry pay of art. 56: Permanent.entry_pay) accrues 50% from the sixth month, 75% from the twelfth to the eighteenth, 100% after (permit entry_ramp).
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved: rol entry_ramp of art. 91 c.4 for the contratto di reimpiego (Permanent.entry_pay), read on 2026-11-06.
 
-!!! note "studi-professionali-confprofessioni/maternity_holiday_scope · maternity_leave · effetto sugli importi: yes · resolved"
+!!! note "studi-professionali-confprofessioni/maternity_holiday_scope · maternity_leave · effetto sugli importi: yes · chiuso con una nostra scelta"
     A holiday on a Sunday (paid by its own quota) and 4 October (a holiday from 2026, which the text, signed before, does not list) are not topped up.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

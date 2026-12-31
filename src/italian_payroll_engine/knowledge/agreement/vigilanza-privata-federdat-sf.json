@@ -67,7 +67,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the F of the first 12 months of D duties is classified E from July 2026 (1188.57, 1207.14 from December 2026), the lowest level the 2026 table pays; the text prints no wage below E and keeps E as the step of months 13-24, so D for the first months would undo it. The level is stated by Employment.level_code; the F level ends on 30 June 2026 and a later run at F is rejected with the instruction to restate it.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -81,7 +82,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (review of 2026-12-07). The 50% of ordinary Sunday work by night is the band SF_DOMENICA_NOTTURNO (HolidayWorkEvent kind night_sunday), the 10% of the sixth day the band SF_SESTO_GIORNO (kind saturday_sixth_day), both on the hourly quota of art. 142 (normale retribuzione over 173). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the sixth-day 10% is paid on each hour of the sixth day worked in the week and adds to the Sunday or holiday premium of the same hours.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -99,7 +101,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the clause owes the elements on 14 payments whatever the monthly payments of the section, so each regular run pays a twelfth of the fourteenth on top (alternative_extra_payments 1: 25 x 13/12 = 27.08 and 15 x 13/12 = 16.25 a month, the full element on the tredicesima), which also accrues it in proportion to the months served.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -1208,7 +1211,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-    "source_hash": "9e6462c0b720c9be02b3862b0ed2ef0bb0448e36d4770a836cc14e181530e5e3",
+    "source_hash": "7c7714639b30e0f933ef993d0987315a7988c0f8c0043260cddad3d1a270b099",
     "published_at": "2026-11-06",
     "source_type": "contracting_party"
   },

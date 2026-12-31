@@ -103,7 +103,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: UnaTantum.period_reductions with Employment.una_tantum_reduced_months (review of 2026-11-28).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -4656,7 +4657,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://anav.it/wp-content/uploads/2025/05/accordo-nazionale-di-rinnovo-del-ccnl-noleggio-autobus-con-conducente-e-le-relativie-attivita-correlate-23-maggio-2025.pdf",
-    "source_hash": "2a2d8c8951bf26ce5b0739935d0b66effc79a2f9652df6d3e78a813e770efc6d",
+    "source_hash": "8789312d5385d40b52be6b4e61a4c5fa69f2d7d42260e6cfe44160c9ef5e473d",
     "published_at": "2026-09-18",
     "source_type": "contracting_party"
   },

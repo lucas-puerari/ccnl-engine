@@ -571,7 +571,7 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
 
 Solo per memoria, non sono più limiti.
 
-!!! note "turismo-federalberghi-alberghi-minori/balneari_reduction_hours · leave · effetto sugli importi: yes · resolved"
+!!! note "turismo-federalberghi-alberghi-minori/balneari_reduction_hours · leave · effetto sugli importi: yes · chiuso con una nostra scelta"
     LEAVE AND EXTRAS, ANNEXED BEACHES (Art. 111 c. 2, p. 114; Art. 155 c. 4, p. 139): 108 hours of reduction a year instead of 104, and 20% more pay of the extra staff, for an employer whose EmployerProfile.subsector is 'stabilimenti_balneari'. In this CCNL that is a beach annexed to a hotel under the direct management of the hotelier (Art. 1 I b of 2024, p. 4): the beaches that stand alone left it. The two clauses do not say whether they reach an annexed beach. General criterion, the reading more favourable to the worker: they do, 108 hours and 142.56 EUR for eight hours of an extra of level 5 in July 2026. On the other reading 104 hours and 118.80 EUR: such an employer states no sub-sector.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

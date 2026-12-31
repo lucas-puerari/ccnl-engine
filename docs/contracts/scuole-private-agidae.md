@@ -205,6 +205,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 90.4 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 90.6 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `salario_di_anzianita`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/scuole-private-agidae.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/scuole-private-agidae.md): fonti, controlli e limiti.

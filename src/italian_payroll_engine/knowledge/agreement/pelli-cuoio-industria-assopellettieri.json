@@ -90,7 +90,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: ombrelli table as a sub-sector (review of 2026-12-04).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -2533,7 +2534,7 @@
     "effective_from": "2023-04-01",
     "effective_until": null,
     "source": "https://cdcpcnelblg01sa.blob.core.windows.net/archivio/2023//20201.pdf",
-    "source_hash": "7771112f46a471557b608b44cf1cc44d19a2e44344a7531001d6fbd556b7f976",
+    "source_hash": "b8259b16a4f8dcabb82037e13d1841cb03ad59209bf0dab131228e56e9f970c5",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },

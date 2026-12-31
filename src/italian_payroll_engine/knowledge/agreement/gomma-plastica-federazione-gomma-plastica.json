@@ -92,7 +92,8 @@
             "effective_until": "2025-04-01"
           },
           "remediation": "Resolved: 50 EUR from 1 September 2008 (2021 stesura, p. 40); read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -122,7 +123,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: art. 39 bands by seniority and category (review of 2026-12-04).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -8485,7 +8487,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/gomma_plastica/251002-_GOMMAPLASTICA_RINNOVO%20CCNL%202026-2028_tabelle_minimi.pdf",
-    "source_hash": "16f52115d16be40a00452c2b919c2fccb8e49556740d92a54f20fe3552965e37",
+    "source_hash": "762ba801c534343e23c7a8b849f9d63e3a9b6748c1eb4e0b34c702c1c7cd03fb",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

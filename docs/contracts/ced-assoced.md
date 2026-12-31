@@ -210,6 +210,17 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 190 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 192 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `conditional_allowances_title_xxiii`: chiuso con una nostra scelta
+- `terziario_inps_rates_unverified`: chiuso con una fonte
+- `maternity_holiday_scope`: chiuso con una nostra scelta
+- `injury_rate_text_conflict`: chiuso con una nostra scelta
+- `shift_allowances`: chiuso con una fonte
+- `fixed_night_shift_allowance`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/ced-assoced.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/ced-assoced.md): fonti, controlli e limiti.

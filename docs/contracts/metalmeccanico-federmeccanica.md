@@ -226,6 +226,15 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Sez. IV Tit. VI art. 1, p. 157 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
     | Preavviso | Sez. IV Tit. VIII art. 1, p. 192 [↗](https://www.fim-cisl.it/wp-content/uploads/2026/09/CCNL-FedermeccanicaAssistal-2025_28.pdf) | calcolata |
 
+## Limiti chiusi
+
+- `overtime_exempt_quota_supplement`: chiuso con una nostra scelta
+- `part_time_supplementary_rate`: chiuso con una fonte
+- `elemento_perequativo`: chiuso con una nostra scelta
+- `part_time_elastic_clauses`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/metalmeccanico-federmeccanica.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/metalmeccanico-federmeccanica.md): fonti, controlli e limiti.

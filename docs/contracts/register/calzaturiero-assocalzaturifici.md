@@ -191,7 +191,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "calzaturiero-assocalzaturifici/seniority_secondary_source · seniority · effetto sugli importi: unknown · resolved"
+!!! note "calzaturiero-assocalzaturifici/seniority_secondary_source · seniority · effetto sugli importi: unknown · chiuso con una fonte"
     SENIORITY (Art. 46, p. 97 of the text of 17 July 2024): five increments, 'i primi quattro con cadenza biennale ed il quinto dopo un quadriennio', of 6.89 (1st) to 12.24 (8th) EUR a month.
 
     **Ambito registrato:** si applica `seniority`.

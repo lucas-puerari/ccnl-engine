@@ -193,6 +193,13 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Contributi ENPAIA (5 clausole) | 11. Aliquote, printed p. 8 | calcolata |
 
+## Limiti chiusi
+
+- `eban_agrifondo_missing`: chiuso con una fonte
+- `dual_apprenticeship_school_year`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/impiegati-tecnici-agricoli.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/impiegati-tecnici-agricoli.md): fonti, controlli e limiti.

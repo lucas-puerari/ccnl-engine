@@ -780,7 +780,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "vigilanza-privata-assiv/terziario_tax_sector_unverified · inps_employer · effetto sugli importi: unknown · resolved"
+!!! note "vigilanza-privata-assiv/terziario_tax_sector_unverified · inps_employer · effetto sugli importi: unknown · chiuso con una fonte"
     INPS SECTOR: the INPS Manuale di classificazione dei datori di lavoro (May 2021, PDF p. 246, https://www.inps.it/content/dam/inps-site/pdf/allegati/3212KEY-manuale_di_classificazione_dei_datori_di_lavoro_maggio_2021.pdf, sha256 ad8704fbb47ccf22b7f3728a2537351294a12b2aa031a7bb2cce88121d884678) classes '80.10.00 Servizi di vigilanza privata' under CSC 70708, settore 7 'TERZIARIO (COMMERCIO, SERVIZI, PROFESSIONI E ARTI)' (p. 36): the terziario contribution table. An employer's own matricola may carry other authorisation codes, which the caller states.
 
     **Ambito registrato:** si applica `inps_employer`.

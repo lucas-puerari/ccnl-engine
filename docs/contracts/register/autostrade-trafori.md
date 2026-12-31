@@ -204,7 +204,7 @@ Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento 
 
 Solo per memoria, non sono più limiti.
 
-!!! note "autostrade-trafori/apprenticeship_full_pay_passthrough · base_salary · effetto sugli importi: yes · resolved"
+!!! note "autostrade-trafori/apprenticeship_full_pay_passthrough · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     APPRENTICESHIP (Art. 10 cc. 7-8, pp. 20-21 of the stesura signed 5 July 2024): 36 months for every profile, paid 80% the first 12 months, 85% the next 12, 95% after; the renewal of 26 June 2026 does not amend art. 10.
 
     **Ambito registrato:** si applica `base_salary`.

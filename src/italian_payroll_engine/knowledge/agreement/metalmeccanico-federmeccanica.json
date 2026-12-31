@@ -150,7 +150,8 @@
           "applies_when": {
             "trigger": "path"
           },
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -172,7 +173,8 @@
             "trigger": "path"
           },
           "remediation": "Resolved (2026-11-15): the supplementary hours without the earlier hours or the agreed annual hours have a missing_fact supplementary_hours_before or agreed_annual_hours (overtime_supplementary_share_unknown).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -186,7 +188,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-11-15): PriorYearTaxFacts.pay_above_ccnl states the pay above the CCNL of the year before, which the element is reduced by 'fino a concorrenza'; not stated, the run reads the individual elements and names the missing fact pay_above_ccnl.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -233,6 +236,7 @@
             "trigger": "outside_input"
           },
           "status": "resolved",
+          "resolved_by": "source",
           "remediation": "Resolved (2026-11-15): OvertimeEvent kind elastica_collocazione pays the 10% on the moved hours, elastica_aumento the added hours at 15% (bands OT_ELASTICA_*)."
         }
       },
@@ -4562,7 +4566,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2025/11/20251122-CCNL-Federmeccanica-Assistal-Fim-Fiom-Uilm_Ipotesi-di-accordo-siglata.pdf",
-    "source_hash": "03dfab5a87b9f8fb154ce14eb541c03e54a62450298ef15d43332917bed368a5",
+    "source_hash": "f6d3df0b0b92e15c27084448bbdd85b106de0efaf19b98f0a48c5a768898942c",
     "published_at": "2026-09-08",
     "source_type": "contracting_party"
   },

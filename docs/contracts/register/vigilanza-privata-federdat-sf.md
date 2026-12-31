@@ -163,21 +163,21 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "vigilanza-privata-federdat-sf/level_f_transition_2026 · base_salary · effetto sugli importi: yes · resolved"
+!!! note "vigilanza-privata-federdat-sf/level_f_transition_2026 · base_salary · effetto sugli importi: yes · chiuso con una nostra scelta"
     LEVEL F: the 2023 table pays level F until June 2026; the 2026 renewal (from July 2026) drops it from the table (art. 156) and the classification, and gives E to the months 13-24 of D duties. From July 2026 a run at F asks the caller to restate the level: E for the first 24 months of D duties, D after them.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved (review of 2026-12-07). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the F of the first 12 months of D duties is classified E from July 2026 (1188.57, 1207.14 from December 2026), the lowest level the 2026 table pays; the text prints no wage below E and keeps E as the step of months 13-24, so D for the first months would undo it. The level is stated by Employment.level_code; the F level ends on 30 June 2026 and a later run at F is rejected with the instruction to restate it.
 
-!!! note "vigilanza-privata-federdat-sf/ordinary_hours_premiums · overtime · effetto sugli importi: yes · resolved"
+!!! note "vigilanza-privata-federdat-sf/ordinary_hours_premiums · overtime · effetto sugli importi: yes · chiuso con una nostra scelta"
     ORDINARY HOURS (Art. 143): the premiums of 40% on ordinary Sunday and holiday work by day, 50% on Sunday and holiday work by night (SF_DOMENICA_NOTTURNO, SF_FESTIVO_NOTTURNO) and the indennità sesto giorno of 10% (SF_SESTO_GIORNO) are modelled as supplement bands.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved (review of 2026-12-07). The 50% of ordinary Sunday work by night is the band SF_DOMENICA_NOTTURNO (HolidayWorkEvent kind night_sunday), the 10% of the sixth day the band SF_SESTO_GIORNO (kind saturday_sixth_day), both on the hourly quota of art. 142 (normale retribuzione over 173). Maintainer decision of 2026-12-07 (general criterion: worker-favourable reading): the sixth-day 10% is paid on each hour of the sixth day worked in the week and adds to the Sunday or holiday premium of the same hours.
 
-!!! note "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen · contractual_funds · effetto sugli importi: yes · resolved"
+!!! note "vigilanza-privata-federdat-sf/federdat_sf_fund_substitutes_fourteen · contractual_funds · effetto sugli importi: yes · chiuso con una nostra scelta"
     Arts. 21 and 64: the elements an employer owes when it does not pay EBILAV (25 EUR) or the health fund (15 EUR) are paid 'per 14 mensilità', while this section has 13 monthly payments (art. 158): the engine pays the fourteenth in twelfths on the regular runs.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

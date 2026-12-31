@@ -217,7 +217,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "consorzi-agrari-assocap/filcoop_health_fund_missing · contractual_funds · effetto sugli importi: yes · resolved"
+!!! note "consorzi-agrari-assocap/filcoop_health_fund_missing · contractual_funds · effetto sugli importi: yes · chiuso con una fonte"
     HEALTH FUND (Art. 37, p. 37): FILCOOP SANITARIO, 186 EUR a year for each permanent worker, two thirds the employer and one third the worker, modelled as health_funds filcoop_sanitario; a worker who opted out in writing owes none.
 
     **Ambito registrato:** si applica `contractual_funds`.

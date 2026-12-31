@@ -299,6 +299,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Contributo aziendale per licenziamento | Art. 96 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `tranches_2027_2028_rounding`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/lavanderie-industriali-assosistema.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/lavanderie-industriali-assosistema.md): fonti, controlli e limiti.

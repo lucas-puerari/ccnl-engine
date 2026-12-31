@@ -195,7 +195,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "ceramica-sanitaria-stoviglieria-confindustria/apprentice_seniority_amount · seniority · effetto sugli importi: unknown · resolved"
+!!! note "ceramica-sanitaria-stoviglieria-confindustria/apprentice_seniority_amount · seniority · effetto sugli importi: unknown · chiuso con una nostra scelta"
     The bundle sets the apprentice seniority amount to zero. The engine pays no apprentice increment.
 
     **Ambito registrato:** si applica `seniority`; tipo di rapporto: apprentice.

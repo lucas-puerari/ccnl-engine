@@ -92,7 +92,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: work_rules.time_supplements.week_divisors holds 195 for a full_time_weekly_hours of 45 (Art. 120 lett. b, p. 90).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -103,7 +104,8 @@
         "limitation": {
           "variant": "night_overtime_cumulation",
           "remediation": "Resolved: art. 84 covers ordinary night work only; the ordinary night premium is the supplement band U_NIGHT_0, read on 2026-11-05.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -2166,7 +2168,7 @@
     "effective_until": null,
     "source": "https://www.lavoro-economia.it/ccnl/ccnl.aspx?c=13",
     "published_at": "2026-09-11",
-    "source_hash": "0e847bf5c8dd6faf98b420d74d65b8735547994d27a2178ea82512bba49479ef",
+    "source_hash": "e9b14a5f6447855332bc07dd83ecd3149b7f272db290ac5390a1e4d6e3adc0c7",
     "source_type": "commercial_secondary"
   },
   "work_rules": {

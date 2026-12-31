@@ -376,6 +376,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (2 clausole) | Art. 253 [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
     | Trattamento di fine rapporto | Art. 255 (p. 164) [↗](https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246163) | calcolata |
 
+## Limiti chiusi
+
+- `cashier_allowance`: chiuso con una fonte
+- `long_week_divisors`: chiuso con una fonte
+- `permit_deadline_payout`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/terziario-confesercenti.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/terziario-confesercenti.md): fonti, controlli e limiti.

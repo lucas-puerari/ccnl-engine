@@ -297,6 +297,16 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Assicurazione INAIL | Appendice 9 – Protocollo nazionale lavoro agile – Art. 7 (PDF p. 616) [↗](https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1) | non cambia la busta paga |
     | Contributi INPS aziendali | Allegato 4 (PDF p. 289) [↗](https://www.confcommercio.it/documents/20126/64376/CCNL_dipendenti-terziario-distribuzione-servizi_2026.pdf/f0e7f8ce-b355-e3bf-fe51-6200636391a8?version=1.0&t=1) | non cambia la busta paga |
 
+## Limiti chiusi
+
+- `profile_specific_apprenticeship`: chiuso con una fonte
+- `local_patron_holiday`: chiuso con una fonte
+- `sales_operators_commissions`: chiuso con una fonte
+- `notice_daily_quota`: chiuso con una nostra scelta
+- `commission_fixed_part`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/commercio-confcommercio.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/commercio-confcommercio.md): fonti, controlli e limiti.

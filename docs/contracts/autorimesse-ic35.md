@@ -201,6 +201,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 49 | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | Art. 50 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `meal_voucher`: chiuso con una fonte
+- `apprenticeship_percentages_2019`: chiuso con una fonte
+- `parental_top_up_scope`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/autorimesse-ic35.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/autorimesse-ic35.md): fonti, controlli e limiti.

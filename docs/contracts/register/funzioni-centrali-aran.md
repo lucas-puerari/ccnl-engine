@@ -202,7 +202,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "funzioni-centrali-aran/ctps_rates_proxy · inps_employer · effetto sugli importi: unknown · resolved"
+!!! note "funzioni-centrali-aran/ctps_rates_proxy · inps_employer · effetto sugli importi: unknown · chiuso con una fonte"
     aliquote INPS CTPS (ex-INPDAP) — dipendente 8,80%, datore 24,20% — da proxy kitech.it 2026; verificare circolare INPS annuale per valori esatti.
 
     **Ambito registrato:** si applica `inps_employer`.

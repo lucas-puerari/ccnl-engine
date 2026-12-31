@@ -281,6 +281,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 39 | non ancora calcolata |
     | Trattamento di fine rapporto (8 clausole) | Art. 70 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `overtime_shift_column`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/metalmeccanico-confimi-pmi.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/metalmeccanico-confimi-pmi.md): fonti, controlli e limiti.

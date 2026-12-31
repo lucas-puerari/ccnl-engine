@@ -220,6 +220,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | G38 cc. 2,5-6 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
     | Trattamento di fine rapporto | G19 c. 4 [↗](https://assaeroporti.com/wp-content/uploads/2025/06/CCNL-Parte-Specifica-versione-accessibile.pdf) | calcolata, lettura da confermare |
 
+## Limiti chiusi
+
+- `level_9_seniority_zero`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/trasporto-aereo-assaeroporti.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/trasporto-aereo-assaeroporti.md): fonti, controlli e limiti.

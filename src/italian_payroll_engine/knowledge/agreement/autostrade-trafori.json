@@ -70,7 +70,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: percentages of art. 10, read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5685,7 +5686,7 @@
     "effective_from": "2023-01-01",
     "effective_until": null,
     "source": "https://www.aiscat.it/contratto-collettivo-autostrade-trafori",
-    "source_hash": "8c1fe3e878f5b525ff8aff155cafcd1057d797df7212ffd0541d8b4fd4f5eb41",
+    "source_hash": "0ee2270dcedd62ce2e9c79cc6225f23e45867fe5d0720c4e99213edc418e011f",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

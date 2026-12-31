@@ -70,7 +70,8 @@
             ]
           },
           "remediation": "The earlier review marked this as a duplicate. The other entry is not in the register.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -3042,7 +3043,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filctemcgil.it/images/download/CONTRATTI/ceramica_piastrelle/240722_CERAMICHE_RINNOVO_1LUGLIO2023_30GIUGNO2027_TABELLE.pdf",
-    "source_hash": "3b6e7386e141f5d1ca9b8cdcb306ab65b3d0e1e28091f21a4b3a5cd5d47a926d",
+    "source_hash": "46fb3dbe530de8a351a99f17de41b1795fe36035f98121467448e3d60a2d3961",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

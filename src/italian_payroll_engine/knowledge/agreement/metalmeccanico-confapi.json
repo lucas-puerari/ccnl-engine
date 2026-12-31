@@ -139,7 +139,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-11-15): PriorYearTaxFacts.pay_above_ccnl states the pay above the CCNL of the year before, which the element is reduced by 'fino a concorrenza'; not stated, the run reads the individual elements and names the missing fact pay_above_ccnl.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -153,7 +154,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): standby_rules (StandbyEvent) and travel_allowance.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -167,7 +169,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): bands OT_NOTTURNO_TURNI(_EXTRA), OT_NOTTURNO_FESTIVO_TURNI and CONFAPI_NOTTURNO_FESTIVO_RIPOSO(_TURNI); rows f) and m) through OvertimeEvent.multiplier.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -181,7 +184,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): the hourly elements are PeriodFacts.hourly_pay_elements, the local holiday EmployerProfile.patron_saint_day, the company arrangement Employment.holiday_company_offset, paid in full with a notice when unstated.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -195,7 +199,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): week_days_annual_days of six days (24, 25, 30); the 2007 cohort's extra day and seniority from 2008 are caller facts (general criterion 2).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -209,7 +214,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): cumulation.prolonged with its full pay, cumulation.pay_count and cumulation.disability; hospital stays are SicknessEpisode.hospital_stays.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -223,7 +229,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): absence_rules.reasons child_sickness on AbsenceEvent.reason; the oncological permit hours are paid as worked hours.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -237,7 +244,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: apprenticeship_credit_share 0.65 on the stated apprenticeship months, read on 2026-11-09.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -274,7 +282,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): art. 21 a) hours on the role production_maintenance_area, steel shift hours paid with the tredicesima, the 2027-2028 hours on the role production_unit_50; company absorption left to the employer (general criterion 4).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -288,7 +297,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): maintainer decision (general criterion 4): the conto ore of art. 22 applies as written; contributions are charged on the payout.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -311,7 +321,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): OT_FLESSIBILITA(_SABATO) bands and banked hours in the rol account (LeaveRules.banked_overtime).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -329,7 +340,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): EmployerProfile.patron_saint_day states the letter c) date of the workplace, the agreed substitute or Rome's 29 June included (general criteria 2 and 5); 4 October is topped up as a letter b) holiday from 2026.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -347,7 +359,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved (2026-12-07): extra_hours of 4 in 2027-2028 on the role production_unit_50 (general criteria 1 and 2).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -4862,7 +4875,7 @@
     "effective_from": "2021-06-01",
     "effective_until": null,
     "source": "https://www.uilmnazionale.it/wp-content/uploads/2026/06/20260604-CCNL-Unionmeccanica-Confapi-2025-2028.pdf",
-    "source_hash": "98f30533b0e0c6d6c8874536452d8c4d975cba8c40ed43b79d1c56779625c0f2",
+    "source_hash": "a7cc8c5186fb421fe072e3b70fbc512ed8b19e196b69f372c75c9137eb6c5ed3",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

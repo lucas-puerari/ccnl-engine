@@ -188,7 +188,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "assicurazioni-ania/inps_credit_rate_unverified · inps_employer · effetto sugli importi: unknown · resolved"
+!!! note "assicurazioni-ania/inps_credit_rate_unverified · inps_employer · effetto sugli importi: unknown · chiuso con una nostra scelta"
     The credit contribution table uses 26.76% from the INPS 2012 table. The solidarity fund is handled separately.
 
     **Ambito registrato:** si applica `inps_employer`.

@@ -113,6 +113,9 @@ def test_holding_limits_by_payroll_year() -> None:
     ccnls = _bundled_ccnls()
     counts = _limitation_counts(ccnls, 2026)
     assert counts == {
+        "limitations-closed": (
+            "Limiti chiusi con una fonte: 124; limiti chiusi con una nostra scelta: 54."
+        ),
         "limitations-year": "2026",
         "limitations-holding": "25",
         "limitations-current": "7",
@@ -123,6 +126,15 @@ def test_holding_limits_by_payroll_year() -> None:
     assert (
         _limitation_counts(ccnls, 2030)["limitations-current"]
         != counts["limitations-current"]
+    )
+
+
+def test_closure_counts_change_with_the_agreement_data() -> None:
+    """Removing an agreement subtracts its closure, not any shared entry."""
+    ccnls = _bundled_ccnls()
+    without_bancari = [c for c in ccnls if c.meta.ccnl_id != "bancari-abi"]
+    assert _limitation_counts(without_bancari, 2026)["limitations-closed"] == (
+        "Limiti chiusi con una fonte: 124; limiti chiusi con una nostra scelta: 53."
     )
 
 

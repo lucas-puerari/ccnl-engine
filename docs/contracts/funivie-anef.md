@@ -203,6 +203,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 35 B | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 8 c. 3 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `pre_2016_seniority_cohort`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/funivie-anef.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/funivie-anef.md): fonti, controlli e limiti.

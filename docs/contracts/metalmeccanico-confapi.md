@@ -303,6 +303,24 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 77, p. 172 | non cambia la busta paga |
     | Trattamento di fine rapporto | Art. 77, p. 173 | non cambia la busta paga |
 
+## Limiti chiusi
+
+- `elemento_perequativo`: chiuso con una nostra scelta
+- `standby_and_travel`: chiuso con una fonte
+- `ordinary_hours_premiums`: chiuso con una fonte
+- `sunday_holiday_and_ex_operai`: chiuso con una nostra scelta
+- `six_day_leave`: chiuso con una fonte
+- `sickness_rules`: chiuso con una fonte
+- `child_sickness_and_oncological_permits`: chiuso con una fonte
+- `apprentice_seniority_credit`: chiuso con una nostra scelta
+- `par_sector_shift_and_renewal_hours`: chiuso con una nostra scelta
+- `par_conto_ore_payout`: chiuso con una nostra scelta
+- `flexibility_and_hours_bank`: chiuso con una fonte
+- `holiday_outside_calendar`: chiuso con una fonte
+- `par_2027_large_units`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/metalmeccanico-confapi.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/metalmeccanico-confapi.md): fonti, controlli e limiti.

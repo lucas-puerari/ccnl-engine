@@ -236,6 +236,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     |---|---|---|
     | Decorrenza del contratto | arts 1-5 exclusion scope e procedure; | calcolata, lettura da confermare |
 
+## Limiti chiusi
+
+- `apprenticeship_under_classification`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/rsa-aiop.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/rsa-aiop.md): fonti, controlli e limiti.

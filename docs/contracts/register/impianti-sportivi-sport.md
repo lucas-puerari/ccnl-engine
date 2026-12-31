@@ -282,14 +282,14 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "impianti-sportivi-sport/long_week_divisor_195 · workplace_injury · effetto sugli importi: unknown · resolved"
+!!! note "impianti-sportivi-sport/long_week_divisor_195 · workplace_injury · effetto sugli importi: unknown · chiuso con una fonte"
     SIMPLIFICATION: Divisore orario. Art. 120 prevede 173 (40h) e 195 (45h). Solo il divisore 173 e modellato. Le assunzioni a 45h settimanali non sono gestite.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved: work_rules.time_supplements.week_divisors holds 195 for a full_time_weekly_hours of 45 (Art. 120 lett. b, p. 90).
 
-!!! note "impianti-sportivi-sport/night_overtime_cumulation · overtime · effetto sugli importi: unknown · resolved"
+!!! note "impianti-sportivi-sport/night_overtime_cumulation · overtime · effetto sugli importi: unknown · chiuso con una fonte"
     NIGHT OVERTIME (Artt. 83-84, p. 76): the night overtime is paid at 50% (OT_NOTTURNO); the 10% of art. 84 is for 'le ore di lavoro ordinario prestate di notte' (the supplement band U_NIGHT_0, ordinary night work only), so the two do not add up on an overtime hour.
 
     **Ambito registrato:** si applica `overtime`.

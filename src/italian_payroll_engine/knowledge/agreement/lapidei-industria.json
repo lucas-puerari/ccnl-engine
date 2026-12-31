@@ -140,7 +140,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: SicknessCumulation with an 18-month pay window and a 152-day restart (review of 2026-12-04).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -3280,7 +3281,7 @@
     "effective_from": "2022-12-31",
     "effective_until": null,
     "source": "https://www.consulenza.it/Contenuti/Scadenziario/Scadenza/19851/lapidei-industria",
-    "source_hash": "b12d52e41b69d461a71383fe5542d0a54473fb6a1b00ad7e1c1a51309f067825",
+    "source_hash": "47dc2812eb20b5b40e0e7d55602291448da1dbee26ca7c77709a7b791f264ac9",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

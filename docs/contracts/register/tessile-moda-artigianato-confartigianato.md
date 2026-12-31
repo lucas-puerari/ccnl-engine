@@ -247,14 +247,14 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors · base_salary · effetto sugli importi: yes · resolved"
+!!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_subsectors · base_salary · effetto sugli importi: yes · chiuso con una fonte"
     SUB-SECTORS (verbale integrativo of 22 July 2024, pp. 2-6): EmployerProfile.subsector chooses the table: none or tessile_abbigliamento for tessile abbigliamento, calzaturiero, lavorazioni_a_mano (a mano e su misura), pulitintolavanderie and occhialeria (levels 1-6, the 6S of the first three with the quadri indennità of 20.66 conglobated), chimica (chimica, concia, gomma and plastica: levels 1-7 and 5s), vetro (the same table, its own trasferta and 5s increment) and ceramica (levels A-G). A level the sector's table does not print is rejected (Level.absent_subsectors: no 6S for chimica, vetro, ceramica and occhialeria, no 1-6 for ceramica). Chimica, vetro and ceramica take their own increments and apprenticeship groups; the other sectors keep the tessile ones.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved (review of 2026-12-07): the four other sector tables are modelled from the page images, checked against the printed increases, and the levels a table lacks are rejected.
 
-!!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules · seniority · effetto sugli importi: yes · resolved"
+!!! note "tessile-moda-artigianato-confartigianato/chimica_ceramica_level_rules · seniority · effetto sugli importi: yes · chiuso con una fonte"
     SUB-SECTOR RULES (chimica and ceramica, art. 67-68, stesura 16 July 2024 pp. 89-95, 133-134): five biennial increments by sector and level and three apprenticeship groups each; apprentices 6 EUR per increment from 2025. The impiegati amministrativi of every sector take the track impiegati_amministrativi (3 years, 70-90%) when Apprentice.track names it. The quadri of chimica (level 7) take the art. 120 indennità di funzione of 51.60, the occhialeria quadri on level 6 the art. 119 one of 20.66 (role quadro), both absorbing up to half of the individual superminimo; ceramica prints no level allowance. The levels holding several categories read Employment.category, as the LEVEL CATEGORY note says.
 
     **Ambito registrato:** si applica `seniority`; livello: 5s, 7, A, B, C, D, E, F, G.

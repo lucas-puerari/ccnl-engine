@@ -183,7 +183,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "sistemazioni-idraulico-forestali-operai/structural_rules_from_2021_text · base_salary · effetto sugli importi: unknown · resolved"
+!!! note "sistemazioni-idraulico-forestali-operai/structural_rules_from_2021_text · base_salary · effetto sugli importi: unknown · chiuso con una fonte"
     Structural rules: arts. 49 and 52 as reproduced by the renewal of 4 December 2025 (OCR read, PDF pp. 20-22: levels 1-5, divisors 26 and 169); art. 7 from the 2021-2024 text, which the renewal does not amend.
 
     **Ambito registrato:** si applica `base_salary`.

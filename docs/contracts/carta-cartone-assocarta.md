@@ -274,6 +274,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto (3 clausole) | Page 51 | non ancora calcolata |
     | Trattamento di fine rapporto | Page 52 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `emc_absorption_unconfirmed`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/carta-cartone-assocarta.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/carta-cartone-assocarta.md): fonti, controlli e limiti.

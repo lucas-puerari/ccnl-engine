@@ -99,7 +99,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: track 'farmacista_parafarmacia' (second level for the 36 months, accordo 31 October 2024, edizione Confcommercio 2026 p. 368) (review of 2026-11-16).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -129,7 +130,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: the art. 191 holiday top-ups count the art. 154 local patron saint day the employer states (EmployerProfile.patron_saint_day), read on 2026-11-10.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -167,7 +169,8 @@
             ]
           },
           "remediation": "Resolved: commissions as BonusEvent kind 'commission'; work_rules.commission_pay with the averages of CommissionFacts (review of 2026-12-23); the art. 221 minimum as work_rules.commission_guarantee with CommissionFacts.fixed_part.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -181,7 +184,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved by the maintainer decision of 2026-11-15: a day of notice is a calendar day of the month, paid at the monthly pay over 30, as art. 209 refers the monthly pay to all the days of the calendar month; the 1/26 daily quota of art. 210 measures the working days of the absences and deductions, not the calendar days of a notice.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "decision"
         }
       },
       {
@@ -199,7 +203,8 @@
             "trigger": "outside_input"
           },
           "remediation": "Resolved: CommissionFacts.fixed_part and work_rules.commission_guarantee (review of 2026-11-28).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5147,7 +5152,7 @@
     "effective_from": "1993-11-01",
     "effective_until": null,
     "source": "https://uiltucs.it/wp-content/uploads/2022/02/testo-unico-CCNL-TDS-Confcommercio-2019.pdf",
-    "source_hash": "10af3484e52578e1dcff06de6ba8d6f01cad9e7b65147dd0c382f4535d16a877",
+    "source_hash": "9ddcb828b89e12c09e180f160e5ef403bfc73bbf49638cb3806989c03634fcd4",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

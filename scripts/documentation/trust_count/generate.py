@@ -196,7 +196,7 @@ def _limitation_effect(
 
 
 def _limitation_counts(ccnls: list[CCNL], year: int) -> dict[str, str]:
-    """Render the holding limits and their potential effect on payslips.
+    """Render holding limits by effect on payslips and closed limits by basis.
 
     Returns:
         Snippets keyed by marker name.
@@ -212,7 +212,12 @@ def _limitation_counts(ccnls: list[CCNL], year: int) -> dict[str, str]:
         for lim in registry
         if lim.status in HOLDING
     )
+    closures = Counter(lim.resolved_by for lim in registry)
     return {
+        "limitations-closed": (
+            f"Limiti chiusi con una fonte: {closures['source']}; "
+            f"limiti chiusi con una nostra scelta: {closures['decision']}."
+        ),
         "limitations-year": str(year),
         "limitations-holding": str(effects.total()),
         **{

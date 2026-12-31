@@ -606,28 +606,28 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "metalmeccanico-federmeccanica/overtime_exempt_quota_supplement · overtime · effetto sugli importi: yes · resolved"
+!!! note "metalmeccanico-federmeccanica/overtime_exempt_quota_supplement · overtime · effetto sugli importi: yes · chiuso con una nostra scelta"
     OVERTIME, QUOTE ESENTI (art. 7, ipotesi of 22 November 2025 p. 35): 8% more per overtime hour of the regime past 40 hours a year (shift workers, firms above 200 employees) or 48 (workers not on shifts in firms up to 200) is added when the event states the hours of the regime worked earlier in the year (OvertimeEvent.exempt_quota_hours_before) and, in a firm up to 200 employees, whether the worker is on shifts (OvertimeEvent.in_periodic_shift). Without those facts the premium is not added and the run carries this limitation.
 
     **Ambito registrato:** il calcolo passa da quella parte del motore.
 
     **Nota di chiusura:** Resolved (2026-11-15): exempt_quota_hours_before stated places the overtime in the regime, absent it is agreed overtime; an event in the regime whose quota needs the turnista status has a missing_fact in_periodic_shift (overtime_exempt_quota_unknown).
 
-!!! note "metalmeccanico-federmeccanica/part_time_supplementary_rate · overtime · effetto sugli importi: yes · resolved"
+!!! note "metalmeccanico-federmeccanica/part_time_supplementary_rate · overtime · effetto sugli importi: yes · chiuso con una fonte"
     Supplementary hours up to 40 a week carry 10%, rising to 20% above half of the agreed annual part-time hours (CCNL 5 February 2021, PDF p. 58). State prior supplementary hours and agreed annual hours to apply the higher rate. Elastic clauses are modelled separately: 10% for moving hours and 15% for adding hours.
 
     **Ambito registrato:** il calcolo passa da quella parte del motore.
 
     **Nota di chiusura:** Resolved (2026-11-15): the supplementary hours without the earlier hours or the agreed annual hours have a missing_fact supplementary_hours_before or agreed_annual_hours (overtime_supplementary_share_unknown).
 
-!!! note "metalmeccanico-federmeccanica/elemento_perequativo · base_salary · effetto sugli importi: yes · resolved"
+!!! note "metalmeccanico-federmeccanica/elemento_perequativo · base_salary · effetto sugli importi: yes · chiuso con una nostra scelta"
     ELEMENTO PEREQUATIVO (Sez. Quarta Tit. IV Art. 13): 485 euro a year with the June pay to the worker in service on 1 January of a company without second-level bargaining (EmployerProfile.second_level_premium false), for the months of the year before over twelve; the engine pays it (parameters.equalisation_element). It is reduced by the pay above the CCNL of the year before, which the caller states in PriorYearTaxFacts.pay_above_ccnl; not stated, the run reads the individual elements in force on 31 December of the year before, for each month served, on twelve monthly payments, and names the missing fact. A run without the employment period pays none; a second-level element the employer states counts when in force in the year before.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.
 
     **Nota di chiusura:** Resolved (2026-11-15): PriorYearTaxFacts.pay_above_ccnl states the pay above the CCNL of the year before, which the element is reduced by 'fino a concorrenza'; not stated, the run reads the individual elements and names the missing fact pay_above_ccnl.
 
-!!! note "metalmeccanico-federmeccanica/part_time_elastic_clauses · overtime · effetto sugli importi: yes · resolved"
+!!! note "metalmeccanico-federmeccanica/part_time_elastic_clauses · overtime · effetto sugli importi: yes · chiuso con una fonte"
     PART-TIME ELASTIC CLAUSES (CCNL 5 February 2021, PDF p. 57): 10% for a rearranged placement of the hours and 15% for an increase in duration up to 25% of the normal annual part-time hours. The caller states the hours in an OvertimeEvent of kind elastica_collocazione or elastica_aumento.
 
     **Ambito registrato:** voce informativa, non associata ai calcoli.

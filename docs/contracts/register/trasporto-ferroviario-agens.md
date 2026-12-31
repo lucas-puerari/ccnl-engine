@@ -200,7 +200,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "trasporto-ferroviario-agens/seniority_amounts_before_june_2026 · seniority · effetto sugli importi: unknown · resolved"
+!!! note "trasporto-ferroviario-agens/seniority_amounts_before_june_2026 · seniority · effetto sugli importi: unknown · chiuso con una fonte"
     SENIORITY AMOUNTS: art. 69 of the CCNL signed on 22 May 2025 (PDF p. 118) has one table of biennial increments, with no date of its own; the same amounts apply from 1 June 2025, 1 November 2025 and 1 June 2026.
 
     **Ambito registrato:** si applica `seniority`; prima del 2026-06-01.

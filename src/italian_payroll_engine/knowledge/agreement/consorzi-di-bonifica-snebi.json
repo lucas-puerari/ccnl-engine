@@ -94,7 +94,8 @@
             "trigger": "run"
           },
           "remediation": "Resolved: art. 72 read on 2026-11-15, one unit amount for every increment.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -114,7 +115,8 @@
             ]
           },
           "remediation": "Resolved: the AQ levels carry IND_FUNZIONE_QUADRI, 140.00 for 14 months (Art. 78, p. 83 of the FLAI-CGIL text).",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -5287,7 +5289,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
-    "source_hash": "146c8180889234c1b2fae3185e59637e7c6241ba9396696633e897ace3ec8134",
+    "source_hash": "5d52b6b910cb07690d58f4e25e4684af4f2b4945af5c29bf1a1d8c5415be27a0",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

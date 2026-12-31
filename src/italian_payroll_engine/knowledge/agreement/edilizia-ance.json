@@ -165,7 +165,8 @@
             "employer_cost"
           ],
           "remediation": "The 2026 INPS cut is applied for admitted employers. The Cassa Edile refund is separate and is not on the payslip. The 2027 rate is not in the bundle; the run gives a notice and takes no cut.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -3442,7 +3443,7 @@
     "effective_from": "2025-02-01",
     "effective_until": null,
     "source": "https://ance.it/wp-content/uploads/allegati/Tabella_nuovi_minimi_orari-_CCNL_2025.pdf",
-    "source_hash": "b7bea2c9d7a2d512357c98ec47e19b75dfe617edae2c1a8f1256132d9065e859",
+    "source_hash": "0df6646c653b815e47c55eda4ca1f65fc6b2e91e410fd1d112e8fe39900efb1e",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

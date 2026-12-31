@@ -208,7 +208,7 @@ Nessun limite ancora valido registrato per questo contratto.
 
 Solo per memoria, non sono più limiti.
 
-!!! note "metalmeccanica-cooperative/cooperative_inps_rates_unverified · inps_employer · effetto sugli importi: unknown · resolved"
+!!! note "metalmeccanica-cooperative/cooperative_inps_rates_unverified · inps_employer · effetto sugli importi: unknown · chiuso con una fonte"
     INPS: employer rates of contribution/2026/industria.json. INPS classifies an employer by its activity, a manufacturing one in the industria sector (L. 88/1989 art. 49 c. 1 lett. a), whatever its legal form; the CIGO contributions apply to the cooperative di produzione e lavoro doing work like the operai of industry (D.Lgs. 148/2015 art. 10 c. 1 lett. b), the DPR 602/1970 cooperatives excepted. A cooperative of the DPR 602/1970 list, or a socio paid on conventional wages, is outside this file.
 
     **Ambito registrato:** si applica `inps_employer`.

@@ -192,6 +192,12 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattamento di fine rapporto | Art. 16 | non ancora calcolata |
     | Trattamento di fine rapporto | Art. 41 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `una_tantum_effective_work_months`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/noleggio-autobus-conducente-anav.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/noleggio-autobus-conducente-anav.md): fonti, controlli e limiti.

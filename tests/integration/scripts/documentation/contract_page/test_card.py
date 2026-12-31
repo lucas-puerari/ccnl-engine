@@ -104,6 +104,15 @@ def test_commercio_minimums_are_those_of_the_signed_table() -> None:
     assert '!!! warning "Bozza"' not in page
 
 
+def test_card_labels_both_closure_bases() -> None:
+    """The public page distinguishes a sourced closure from a model choice."""
+    slug = "commercio-confcommercio"
+    page = card_page(_data(slug), slug)
+    assert "`local_patron_holiday`: chiuso con una fonte" in page
+    assert "`notice_daily_quota`: chiuso con una nostra scelta" in page
+    assert f"register/{slug}.md#voci-chiuse" in page
+
+
 def test_a_draft_says_so_before_the_amounts() -> None:
     """The warning of a draft stands above its first table."""
     page = card_page(_data("sanita-aran"), "sanita-aran")

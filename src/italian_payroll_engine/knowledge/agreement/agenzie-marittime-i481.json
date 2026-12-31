@@ -97,7 +97,8 @@
             ]
           },
           "remediation": "Resolved: level 1 is an entry level left within 12 months (art. 4), short of the biennio of art. 23; read on 2026-11-06.",
-          "status": "resolved"
+          "status": "resolved",
+          "resolved_by": "source"
         }
       },
       {
@@ -1688,7 +1689,7 @@
     "effective_from": "2024-09-01",
     "effective_until": null,
     "source": "https://www.filtcgil.it/images/Contratti/Mobilit%C3%A0/ccnl-agenziemarittime21-23.pdf",
-    "source_hash": "882082be3d948394cbccbff5045fdff99cc89279681ff02eabb5666a95a07c82",
+    "source_hash": "4d58860adac8c01ec46fc67f6dfe4ecfbaf340fa4cde6054e380acc3ce0b9e05",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

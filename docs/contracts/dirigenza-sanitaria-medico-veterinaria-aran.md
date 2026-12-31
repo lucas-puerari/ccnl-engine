@@ -171,6 +171,14 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Preavviso | Art. 85 c. 4 | calcolata |
     | Trattamento di fine rapporto | Art. 13 c. 1 | non ancora calcolata |
 
+## Limiti chiusi
+
+- `approximate_hourly_divisor`: chiuso con una fonte
+- `specificita_pre_2025_estimated`: chiuso con una fonte
+- `tabellare_pre_2024_estimated`: chiuso con una fonte
+
+[Note di chiusura nel registro tecnico](register/dirigenza-sanitaria-medico-veterinaria-aran.md#voci-chiuse).
+
 ## Per saperne di più
 
 - [Registro tecnico](register/dirigenza-sanitaria-medico-veterinaria-aran.md): fonti, controlli e limiti.
