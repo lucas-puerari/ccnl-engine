@@ -991,11 +991,13 @@
         "section": "Art. 16"
       },
       "discriminant": "non_prevalent_hours",
-      "rule": "ccnl/sanita-privata-aiop-aris:higher_duties",
+      "rule": "ccnl/sanita-privata-aiop-aris:monthly_duty_hours",
       "calculation": "higher_duties",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Need a partial-duty oracle that applies the hourly grade difference rather than moving the whole day to the higher grade."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/compensation/test_aiop_duty_hours_text.py::test_exceptional_hours_pay_the_difference_not_the_full_hour"
+      ],
+      "remediation": "Independently verify the cash pay comparator and monthly divisor."
     },
     {
       "id": "higher_duties_temporary",

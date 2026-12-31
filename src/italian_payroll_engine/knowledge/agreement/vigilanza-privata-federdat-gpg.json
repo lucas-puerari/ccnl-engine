@@ -1356,7 +1356,7 @@
     "effective_from": "2023-06-01",
     "effective_until": null,
     "source": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
-    "source_hash": "f2964dda774025db7a87ae4f3340cf47efb8904eef4527f2ce1d6e28d564e865",
+    "source_hash": "866059b9f749b40515291b3fc1b97fc9ccfab060e515bd440246640900611472",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -1879,22 +1879,30 @@
       "daily_divisor_method": "by_26",
       "daily_hours": null,
       "provenance": {
-        "status": "derived",
+        "status": "verified",
         "location": {
           "source_document": {
-            "document_id": "ccnl-vigilanza-privata-federdat-gpg-2024",
-            "title": "CCNL Vigilanza Privata FEDERDAT (GPG) 2023-2026",
-            "kind": "tabella_retributiva",
-            "url": "https://uiltucs.it/wp-content/uploads/2024/07/Tabelle-CCNL-16.2.2024_firmato-2023-2026.pdf"
+            "document_id": "vigilanza-privata-federdat-gpg-quota-accordo-245848",
+            "title": "vigilanza-privata-federdat-gpg: accordo-245848.txt",
+            "kind": "altro",
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
           },
-          "section": "Art. orario di lavoro"
+          "page": "65",
+          "section": "Art. 127",
+          "quote": "La quota giornaliera della retribuzione mensile normale e di quella di fatto, agli effetti contrattualmente previsti, si ottiene dividendo convenzionalmente la retribuzione stessa per 26."
         },
         "extraction": {
-          "method": "manual",
-          "extraction_timestamp": "2026-09-08T00:00:00",
-          "verification_status": "unverified",
-          "effective_from": "2024-02-16"
-        }
+          "method": "ai",
+          "model": "gpt-6.2-sol",
+          "extraction_timestamp": "2026-12-31T00:00:00Z",
+          "verification_status": "verified",
+          "verified_by": "claude-opus-5-6",
+          "verified_at": "2026-12-31T08:40:20+01:00",
+          "review_id": "2026-12-31-ai-opus-unpaid-day"
+        },
+        "transformation": "General daily quota for the GPG section; not the distinct Servizi fiduciari clause.",
+        "note": "Local text: supplements/accordo-245848.txt. Text SHA-256: d0033ac057247d7867b90056e8ff46daac10ee96d08a8a2f04e1ee942dd0867e."
       }
     },
     "leave_rules": {
@@ -2370,6 +2378,37 @@
           "review_id": "2026-12-22-ai-federdat-gpg-notice"
         }
       }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "advanced": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-hv51-245848-ccnl-2026",
+              "title": "CCNL Vigilanza privata e servizi fiduciari FEDERDAT, 9 luglio 2026 (archivio CNEL HV51, accordo 245848)",
+              "kind": "cnel",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+              "published_on": "2026-07-09"
+            },
+            "page": "52",
+            "section": "Art. 106",
+            "quote": "normale retribuzione netta mensile comprensiva\ndell'indennità di infortunio a carico dell'INAIL."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2026-07-09"
+          },
+          "transformation": "Full ordinary net pay through clinical recovery, including waiting days; employer advances the INAIL indemnity with payroll reconciliation. Recognised temporary injury only: refusal and conversion to total permanent disability end the contractual treatment. The excess when INAIL alone exceeds normal pay belongs to the worker. Direct settlement of that excess by INAIL is not split out by the engine."
+        }
+      }
     }
   },
   "verification": {
@@ -2748,6 +2787,27 @@
           "Not settled by the clause: it gives no day of the pay the quattordicesima equals. Its own reading is the pay at the payment, with low confidence; the file declares the same.",
           "MATCH: paid by 15 July."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/245848",
+            "sha256": "6a3c337847f6be1a3bae390eff58b7d95b9ec2f7a21d79130cb6ae1519de3a29"
+          }
+        ],
+        "findings": [
+          "arts. 119 and 127: monthly pay divided by 26 for the day in the guard institutes."
+        ],
+        "outcome": "confirmed"
       }
     ]
   }

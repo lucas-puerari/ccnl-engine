@@ -83,6 +83,10 @@ PARENTAL_DEFAULTS: Mapping[str, FieldDefault] = {
         "the days of the year (florovivaisti art. 62: 45) has a missing_fact "
         "top_up_days_in_year blocker",
     ),
+    "WorkInjuryEvent.prior_average_net_monthly_pay": absence_is_fact(
+        "No alternative pay basis supplied: use current ordinary pay and issue "
+        "a non-blocking notice when the contract calls for historical net pay."
+    ),
     "WorkInjuryEvent.inail_ferie_pay": requires_fact(
         "workplace_injury",
         "event.inail_ferie_pay",

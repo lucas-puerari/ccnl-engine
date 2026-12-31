@@ -39,13 +39,13 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL per i dipendenti degli studi e delle attività professionali (Confprofessioni)](studi-professionali-confprofessioni.md) | 317.554 | dicembre&nbsp;2026 | 151 su 151 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dipendenti dalle aziende di credito (ABI)](bancari-abi.md) | 291.295 | novembre&nbsp;2023 | 281 su 286 | 📝&nbsp;Bozza |
 | [CCNL Industria Chimica e Farmaceutica (Federchimica-Farmindustria-Assistal)](chimica-farmaceutica-federchimica.md) | 215.950 | aprile&nbsp;2025 | 157 su 157 | 🤖&nbsp;AI |
-| [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | 210.296 | marzo&nbsp;2024 | 64 su 330 | 📝&nbsp;Bozza |
+| [CCNL per i lavoratori dell'industria alimentare (Federalimentare)](alimentari-federalimentare.md) | 210.296 | marzo&nbsp;2024 | 65 su 330 | 📝&nbsp;Bozza |
 | [Distribuzione Moderna Organizzata — Federdistribuzione](dmo-federdistribuzione.md) | 195.873 | aprile&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
 | [CCNL Comparto Funzioni Centrali — Triennio 2022-2024](funzioni-centrali-aran.md) | 192.966 | agosto&nbsp;2026 | 66 su 167 | 📝&nbsp;Bozza |
 | [CCNL Edilizia e Affini Artigianato](edilizia-artigianato-cna.md) | 178.173 | maggio&nbsp;2025 | 208 su 208 | 🤖&nbsp;AI |
 | [CCNL Gomma e Plastica Industria (Federazione Gomma Plastica)](gomma-plastica-federazione-gomma-plastica.md) | 161.320 | dicembre&nbsp;2025 | 155 su 155 | 🤖&nbsp;AI |
 | [CCNL per i lavoratori dell'industria tessile, abbigliamento, moda (SMI)](tessile-smi.md) | 157.917 | novembre&nbsp;2024 | 232 su 232 | 🤖&nbsp;AI |
-| [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | 146.397 | ottobre&nbsp;2020 | 95 su 184 | 📝&nbsp;Bozza |
+| [CCNL Case di Cura Private - Personale Non Medico (AIOP/ARIS)](sanita-privata-aiop-aris.md) | 146.397 | ottobre&nbsp;2020 | 96 su 184 | 📝&nbsp;Bozza |
 | [CCNL Area Tessile-Moda e Chimica-Ceramica — Artigianato](tessile-moda-artigianato-confartigianato.md) | 143.396 | luglio&nbsp;2024 | 6 su 14 | 📝&nbsp;Bozza |
 | [CCNL Istituzioni Socio-Assistenziali — UNEBA](uneba-uneba.md) | 134.985 | gennaio&nbsp;2025 | 192 su 192 | 🤖&nbsp;AI |
 | [DPR 24 marzo 2025, n. 53 — Forze di Polizia ad ordinamento civile (Triennio 2022-2024)](forze-polizia-ordinamento-civile.md) | 133.775 | marzo&nbsp;2025 | 16 su 64 | 📝&nbsp;Bozza |
@@ -77,7 +77,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Gas e Acqua — Utilitalia/Proxigas/Anfida/Assogas](gas-acqua-utilitalia.md) | 55.914 | maggio&nbsp;2025 | 10 su 109 | 📝&nbsp;Bozza |
 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (GPG)](vigilanza-privata-assiv.md) | 55.327 | maggio&nbsp;2023 | 119 su 119 | 🤖&nbsp;AI |
 | [CCNL Istituti e Imprese di Vigilanza Privata e Servizi Fiduciari — ASSIV/ANIVP/UNIV (Servizi fiduciari)](vigilanza-privata-assiv-sf.md) | 55.327 | maggio&nbsp;2023 | 24 su 101 | 📝&nbsp;Bozza |
-| [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | 53.767 | febbraio&nbsp;2025 | 23 su 191 | 📝&nbsp;Bozza |
+| [CCNL Tessile-Abbigliamento-Moda PMI (Uniontessile-Confapi)](tessile-pmi-uniontessile.md) | 53.767 | febbraio&nbsp;2025 | 24 su 191 | 📝&nbsp;Bozza |
 | [CCNL Turismo (Assoturismo-Confesercenti)](turismo-confesercenti.md) | 52.092 | luglio&nbsp;2024 | 32 su 279 | 📝&nbsp;Bozza |
 | [CCNL Chimica e Affini PMI — Unionchimica Confapi](chimica-affini-pmi-unionchimica.md) | 50.006 | febbraio&nbsp;2026 | 94 su 94 | 🤖&nbsp;AI |
 | [CCNL Trasporto Aereo — Gestori Aeroportuali](trasporto-aereo-assaeroporti.md) | 46.026 | giugno&nbsp;2025 | 15 su 104 | 📝&nbsp;Bozza |

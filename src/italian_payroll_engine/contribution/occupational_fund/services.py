@@ -16,6 +16,9 @@ from italian_payroll_engine.pay_item.rounding.policies import money
 
 if TYPE_CHECKING:
     from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.contribution.occupational_fund.models import (
+        OccupationalFund,
+    )
     from italian_payroll_engine.period.context.services import RunContext
 
 _ZERO = Decimal(0)
@@ -43,6 +46,22 @@ def pension_fraction(start: date, end: date, birth: date | None, age: int) -> De
     return Decimal(max(0, min(days, (birthday - start).days))) / Decimal(days)
 
 
+def occupational_fund(ctx: RunContext) -> OccupationalFund | None:
+    """Select the agreement fund only for workers covered by its terms.
+
+    Returns:
+        The applicable fund or ``None`` for an uncovered worker.
+    """
+    fund = ctx.contract.ccnl.parameters.occupational_fund
+    if fund is None or (fund.categories and ctx.worker_category not in fund.categories):
+        return None
+    if fund.required_role is not None and fund.required_role not in (
+        ctx.request.roles or ()
+    ):
+        return None
+    return fund
+
+
 def occupational_terms(ctx: RunContext) -> Decimal:
     """Return the fraction of this run's paid span before the age limit.
 
@@ -52,7 +71,7 @@ def occupational_terms(ctx: RunContext) -> Decimal:
     Returns:
         Share of the pay subject to the pension contribution.
     """
-    fund = ctx.contract.ccnl.parameters.occupational_fund
+    fund = occupational_fund(ctx)
     if fund is None:
         return Decimal(1)
     year, month = ctx.cp.year, ctx.cp.month

@@ -1,5 +1,7 @@
 """Occupational fund branches: birthday, base, surcharge, and optional fund."""
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
@@ -7,17 +9,21 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.contribution.occupational_fund.models import (
     OccupationalFund,
 )
 from italian_payroll_engine.contribution.occupational_fund.services import (
+    occupational_fund,
     pension_fraction,
     with_occupational_fund,
 )
 from italian_payroll_engine.contribution.results import ContributionBreakdown
+from italian_payroll_engine.employment.category.models import WorkerCategory
 
 if TYPE_CHECKING:
     from italian_payroll_engine.amount.types import _AmountsInput
+    from italian_payroll_engine.period.context.services import RunContext
 
 
 @pytest.mark.parametrize(
@@ -44,6 +50,44 @@ def test_leap_birthday_and_partial_span() -> None:
         pension_fraction(date(2026, 3, 16), date(2026, 3, 20), date(1961, 3, 16), 65)
         == 0
     )
+
+
+def test_select_fund_by_category_and_enrollment() -> None:
+    """The eligibility restriction applies only when declared by the agreement."""
+    ccnl = load_ccnl("impiegati-tecnici-agricoli")
+    params = ccnl.parameters
+    fund = params.occupational_fund
+    assert fund is not None
+    eligible = fund.model_copy(
+        update={
+            "categories": frozenset({WorkerCategory.IMPIEGATO}),
+            "required_role": "enrolled",
+        }
+    )
+    for configured, category, roles, expected in (
+        (None, None, None, None),
+        (fund, None, None, fund),
+        (eligible, WorkerCategory.OPERAIO, frozenset({"enrolled"}), None),
+        (eligible, WorkerCategory.IMPIEGATO, None, None),
+        (eligible, WorkerCategory.IMPIEGATO, frozenset({"other"}), None),
+        (eligible, WorkerCategory.IMPIEGATO, frozenset({"enrolled"}), eligible),
+    ):
+        patched = ccnl.model_copy(
+            update={
+                "parameters": params.model_copy(
+                    update={"occupational_fund": configured}
+                ),
+            }
+        )
+        ctx = cast(
+            "RunContext",
+            SimpleNamespace(
+                contract=SimpleNamespace(ccnl=patched),
+                request=SimpleNamespace(roles=roles),
+                worker_category=category,
+            ),
+        )
+        assert occupational_fund(ctx) is expected
 
 
 def test_shares_on_actual_pay_and_without_fund() -> None:

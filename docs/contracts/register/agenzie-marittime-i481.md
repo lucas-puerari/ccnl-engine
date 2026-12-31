@@ -50,7 +50,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2024-09-13 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-09-01 |
 
 ## Storia dei controlli
@@ -73,6 +73,7 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | gpt-6-sol (ai) | confirmed |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -156,6 +157,11 @@ Semplificazioni documentate: 2. Funzioni mancanti: 0. Vedi le [note di questo co
 
     - MATCH: the clause names the twelve months, 1 July to 30 June.
     - MATCH: a worker hired on 17 March 2026 does not count July 2026, and a payment in the July payslip does not change the months.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 20: the daily pay is the monthly pay divided by 22, the hourly pay by 168.
 
 ## Minimi con descrizione
 

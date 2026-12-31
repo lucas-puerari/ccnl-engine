@@ -51,7 +51,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-12-18 |
-| **Ultimo controllo** | 2026-12-24 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2027-07-01 |
 
 ## Storia dei controlli
@@ -74,6 +74,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | gpt-6-sol (ai) | flagged |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-24 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -162,6 +163,11 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
     **Ambito:** Art. 102 c. 1, p. 147, and art. 99 c. 2, p. 146: the hour of the ordinary work on a holiday.
 
     - The ordinary hours of a holiday and their premium were on the hour of art. 99 c. 1: art. 102 c. 1 names that of c. 2, with 1/12 of the 13th.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.
+
+    - art. 99: the hourly pay is the monthly pay divided by 156, and the daily pay is the hourly pay times the hours due that day.
 
 ## Minimi con descrizione
 

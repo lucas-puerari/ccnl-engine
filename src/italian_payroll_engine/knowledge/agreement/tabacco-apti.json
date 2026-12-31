@@ -3258,7 +3258,7 @@
     "published_at": "2026-09-18",
     "source": "https://www.uila.eu/web/wp-content/uploads/2022/04/Accordo-rinnovo-ccnl-nazionale-tabacco-sciolto-2025-2028-02-07-25.pdf",
     "source_type": "contracting_party",
-    "source_hash": "a2873aadd08d358cac53012cccfa03bb16b60981d9aa5601f772d02b556eecb0"
+    "source_hash": "8c8e7fed83d6684b6e180446fbd002648c8eddaa797d4673475609ff3b688c1a"
   },
   "work_rules": {
     "sunday_holidays": {
@@ -4144,6 +4144,37 @@
           "verified_at": "2026-12-16T15:20:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-16-ai-tabacco-notice"
+        }
+      }
+    },
+    "injury_rules_by_category": {
+      "operaio": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "net_basis": true,
+        "after_probation": "everyone",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "flai-ccnl-tabacco-2025-2028",
+              "title": "CCNL per i dipendenti dalle aziende di lavorazione della foglia di tabacco secco allo stato sciolto, 2025-2028 (FLAI-CGIL)",
+              "kind": "associazione",
+              "url": "https://www.flai.it/wp-content/uploads/2018/11/CCNL_Tabacco_2025-2028.pdf",
+              "sha256": "b52fa670e61e93229a3c30db2bc8682df454f80493e5d7a3a904612ad77eb650"
+            },
+            "page": "24, 47",
+            "section": "Arts. 6 and 35",
+            "quote": "tale indennità in modo da raggiungere il 100% della retribuzione normale netta."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-07-02"
+          },
+          "transformation": "Recognised workers after probation receive ordinary net pay from the first absence day through temporary indemnity, including the waiting days. Seasonal treatment cannot outlast the employment or the work in progress. Art. 6 separately says normal pay for apprentices within their contract; the distinction between gross and net for apprentices is not represented."
         }
       }
     }

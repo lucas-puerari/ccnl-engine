@@ -427,6 +427,27 @@
         "findings": [
           "The ordinary hours of a holiday and their premium were on the hour of art. 99 c. 1: art. 102 c. 1 names that of c. 2, with 1/12 of the 13th."
         ]
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause on the daily or hourly pay withheld for an unpaid day, read on the page text of the agreement beside the rule of the file. Only the clauses marked with this review.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules"
+        ],
+        "sources": [
+          {
+            "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+            "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+          }
+        ],
+        "findings": [
+          "art. 99: the hourly pay is the monthly pay divided by 156, and the daily pay is the hourly pay times the hours due that day."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -2398,7 +2419,7 @@
     "effective_from": "2026-03-01",
     "effective_until": null,
     "source": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
-    "source_hash": "cd3ef73078e8d97b7cebc4404468ac97482de54bfcd000fec1116c97ef86526c",
+    "source_hash": "3abdbcf36abcc308795f979a6e8cb38094be323a650e9dc0bdc522124c874a55",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -2965,7 +2986,39 @@
           "verification_status": "unverified",
           "effective_from": "2022-01-01"
         }
-      }
+      },
+      "unpaid_day": [
+        {
+          "method": "hours",
+          "divisor": 156,
+          "provenance": {
+            "status": "verified",
+            "location": {
+              "source_document": {
+                "document_id": "anas-quota-p146",
+                "title": "anas: p146.txt",
+                "kind": "altro",
+                "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+                "sha256": "c81e33f8253fff7a7df65b5959f24e3cfaeabecda8a77d48b0739c1285ad9027"
+              },
+              "page": "146",
+              "section": "Art. 99(1, 3)",
+              "quote": "Per determinare la retribuzione giornaliera si moltiplica la retribuzione oraria - di cui al punto | che precede - per le ore di prestazione giornaliera previste."
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T00:00:00Z",
+              "verification_status": "verified",
+              "verified_by": "claude-opus-5-6",
+              "verified_at": "2026-12-31T08:40:20+01:00",
+              "review_id": "2026-12-31-ai-opus-unpaid-day"
+            },
+            "transformation": "Divide the six listed monthly pay elements by 156 and multiply by the scheduled hours of the missed day.",
+            "note": "Local text: quote-search/verified/p146.txt. Text SHA-256: d11ab547774ab39b61ea869ac52d894fe10cadb7e0f78198f600baf3ecc28eb5."
+          }
+        }
+      ]
     },
     "leave_rules": {
       "default_annual_days": "22",
@@ -3209,6 +3262,35 @@
           "verified_at": "2026-12-05T00:00:00Z",
           "verification_status": "verified",
           "review_id": "2026-12-05-ai-anas-travel"
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "stradeanas-it-sites-default-files-azienda-lavora_con_noi-ccnl-2025-2027-pdf",
+              "title": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+              "kind": "altro",
+              "url": "https://www.stradeanas.it/sites/default/files/Azienda/Lavora_con_noi/CCNL-2025-2027.pdf",
+              "published_on": "2025-12-18"
+            },
+            "page": "124",
+            "section": "Art. 91 cc. 1 and 4",
+            "quote": "la retribuzione fissa e variabile, ivi compresa quella assegnata dal secondo\n     livello o territoriale, con esclusione dello straordinario."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T07:15:12+00:00",
+            "verification_status": "unverified",
+            "effective_from": "2025-12-18"
+          },
+          "transformation": "Recognised work injury: full ordinary fixed and regularly payable variable pay, excluding overtime, through recovery. Deduct INAIL to reach that wage; no advance specified by this article. Uninsured service-related cases and separately calculated variable elements are not represented."
         }
       }
     }
