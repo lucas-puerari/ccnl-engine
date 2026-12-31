@@ -52,7 +52,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | | |
 |---|---|
 | **Ultimo rinnovo** | 2025-02-26 |
-| **Ultimo controllo** | 2026-12-23 |
+| **Ultimo controllo** | 2026-12-31 |
 | **Ultimo aumento noto** | 2026-09-01 |
 
 ## Storia dei controlli
@@ -72,6 +72,7 @@ Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo co
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
 | 2026-12-23 | claude-opus-5-6 (ai) | confirmed |
 | 2026-12-23 | claude-opus-5-6 (ai) | corrected |
+| 2026-12-31 | claude-opus-5-6 (ai) | confirmed |
 
 ??? note "Controllo 2026-10-18: claude-opus-5-5"
     **Ambito:** The accrual rule of the tredicesima (fractions of a month) against the full CCNL text.
@@ -149,6 +150,11 @@ E.D.R., eventuali elementi derivanti dalla contrattazione di secondo livello:
     - Overtime on a holiday was 55%: 30% and 20% make 50%.
     - Overtime on a Sunday was 30%, and on the rest day 55%: 75% for bread, 55% for the other products.
     - Overtime on a holiday at night had no rate and was refused: 55%.
+
+??? note "Controllo 2026-12-31: claude-opus-5-6"
+    **Ambito:** The clause used to withhold an unpaid day, read on the page text.
+
+    - The common part (p. 34) calls 173 the hourly divisor of the agreement, and art. 31 bis (p. 51) uses it too; art. 50 (p. 63) states it for artisan bakeries, art. 50 bis prints none. The text sets no separate amount for a missed day: charging its hours is our reading.
 
 ## Minimi con descrizione
 

@@ -311,7 +311,7 @@ def test_a_ccnl_without_hardship_rejects_the_event() -> None:
         ({"conditions": ("Acqua",)}, "conditions"),
         ({"conditions": ("a-b",)}, "conditions"),
         ({"conditions": (1,)}, "conditions"),
-        ({"conditions": "acqua"}, "conditions"),
+        ({"conditions": "water"}, "conditions"),
         ({"local_rates": {"b": Decimal("0.1")}}, "local_rates"),
         ({"local_rates": {"a": Decimal(0)}}, "local_rates"),
         ({"local_rates": {"a": Decimal("2.01")}}, "local_rates"),

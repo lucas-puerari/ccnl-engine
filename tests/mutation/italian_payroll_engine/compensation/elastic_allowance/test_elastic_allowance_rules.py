@@ -30,24 +30,61 @@ def test_no_allowance_leaves_the_ccnl() -> None:
     assert with_elastic_allowance(ccnl, None) is ccnl
 
 
-def test_a_ccnl_without_the_clause_refuses_the_allowance() -> None:
-    """Only a CCNL with the clause has the allowance."""
-    with pytest.raises(InvalidInputError, match="no allowance") as caught:
-        with_elastic_allowance(load_ccnl("lapidei-industria"), Decimal(120))
-    assert caught.value.field == "Employment.elastic_clause_allowance"
+@pytest.mark.parametrize("missing", ["work", "supplements", "allowance"])
+def test_a_ccnl_without_the_clause_refuses_the_allowance(missing: str) -> None:
+    """An absent rule at any level prevents the allowance."""
+    ccnl = load_ccnl("turismo-federalberghi")
+    work = ccnl.work_rules
+    assert work is not None
+    supplements = work.time_supplements
+    assert supplements is not None
+    if missing == "work":
+        ccnl = ccnl.model_copy(update={"work_rules": None})
+    else:
+        value = (
+            None
+            if missing == "supplements"
+            else supplements.model_copy(update={"elastic_allowance": None})
+        )
+        ccnl = ccnl.model_copy(
+            update={"work_rules": work.model_copy(update={"time_supplements": value})}
+        )
+    with pytest.raises(InvalidInputError) as caught:
+        with_elastic_allowance(ccnl, Decimal(120))
+    assert (caught.value.field, caught.value.feature) == (
+        "Employment.elastic_clause_allowance",
+        "overtime",
+    )
 
 
 def test_the_allowance_is_at_least_120() -> None:
     """119.99 is refused, 120 taken."""
     ccnl = load_ccnl("turismo-federalberghi")
-    with pytest.raises(InvalidInputError, match="at least 120 EUR a year"):
+    with pytest.raises(InvalidInputError) as caught:
         with_elastic_allowance(ccnl, Decimal("119.99"))
+    assert (caught.value.field, caught.value.feature) == (
+        "Employment.elastic_clause_allowance",
+        "overtime",
+    )
     assert with_elastic_allowance(ccnl, Decimal(120)) is not ccnl
 
 
-def test_every_level_pays_a_twelfth_in_full() -> None:
-    """10.00 a month on every level, not cut by the part time, in the TFR."""
+@pytest.mark.parametrize("tfr", [False, True])
+def test_every_level_pays_a_twelfth_in_full(*, tfr: bool) -> None:
+    """10.00 a month on every level, with the classification of the rule."""
     ccnl = load_ccnl("turismo-federalberghi")
+    work = ccnl.work_rules
+    assert work is not None
+    supplements = work.time_supplements
+    assert supplements is not None
+    rule = supplements.elastic_allowance
+    assert rule is not None
+    supplements = supplements.model_copy(
+        update={"elastic_allowance": rule.model_copy(update={"tfr_relevant": tfr})}
+    )
+    ccnl = ccnl.model_copy(
+        update={"work_rules": work.model_copy(update={"time_supplements": supplements})}
+    )
     agreed = with_elastic_allowance(ccnl, Decimal(120))
     assert len(agreed.levels) == len(ccnl.levels)
     for level in agreed.levels:
@@ -55,7 +92,8 @@ def test_every_level_pays_a_twelfth_in_full() -> None:
         assert line.code == ALLOWANCE_CODE
         assert line.monthly.value_at(_DAY) == Decimal(10)
         assert line.months_per_year == 12
-        assert line.tfr_relevant is True
+        assert line.tfr_relevant is tfr
+        assert line.provenance is rule.provenance
         assert line.part_time_proportionable is False
         assert line.apprenticeship_pct_relevant is False
 

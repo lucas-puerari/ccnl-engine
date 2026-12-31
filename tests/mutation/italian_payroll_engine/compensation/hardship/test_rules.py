@@ -144,6 +144,7 @@ def test_share_error(
         assert (caught.value.code, caught.value.field) == ("invalid_input", field)
     else:
         assert caught.value.code == "missing_required_fact"
+        assert caught.value.remediation is not None
 
 
 @pytest.mark.parametrize(

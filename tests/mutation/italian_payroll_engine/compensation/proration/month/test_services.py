@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.compensation.hourly.month.models import MonthHours
 from italian_payroll_engine.compensation.proration.month.results import CountedHours
@@ -19,8 +20,12 @@ from italian_payroll_engine.compensation.proration.month.services import (
 from italian_payroll_engine.employment.fact.hours.inputs import ContributableHours
 from italian_payroll_engine.employment.fact.inputs import WeeklyHours, WorkPattern
 from italian_payroll_engine.employment.rest_day.inputs import Weekday
-from italian_payroll_engine.errors import InvalidInputError
-from italian_payroll_engine.event.facade import AbsenceEvent, LeaveTakenEvent
+from italian_payroll_engine.errors import InvalidInputError, MissingRuleError
+from italian_payroll_engine.event.facade import (
+    AbsenceEvent,
+    LeaveTakenEvent,
+    WorkInjuryEvent,
+)
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.sickness.models import SicknessEpisode
 from tests.mutation.italian_payroll_engine.sickness.test_handlers import _req
@@ -125,7 +130,7 @@ def test_calendar_and_stated_hours(agreement: CCNL, *, partial: bool) -> None:
             ),
             weekly_hours=WeeklyHours(Decimal(30)),
             full_time_weekly_hours=WeeklyHours(Decimal(40)),
-            work_pattern=WorkPattern((Decimal(6),) * 5 + (Decimal(0),) * 2),
+            work_pattern=WorkPattern(tuple(Decimal(h) for h in (6, 6, 7, 5, 6, 0, 0))),
             ordinary_hours_worked=ContributableHours(Decimal(15)),
         )
     found = counted_month(request, agreement, rules, span)
@@ -144,7 +149,7 @@ def test_calendar_and_stated_hours(agreement: CCNL, *, partial: bool) -> None:
     assert basis.stated is partial
     assert basis.leave is partial
     if partial:
-        # Three weekdays at 6 hours minus two unpaid hours; Easter Monday
+        # 7 + 5 + 6 ordinary hours minus two unpaid hours; Easter Monday
         # pays 6, and the sick Tuesday's 6 hours are kept only in the TFR.
         assert (basis.hours, basis.calendar, basis.holiday_hours, basis.kept) == (
             Decimal(15),
@@ -155,7 +160,7 @@ def test_calendar_and_stated_hours(agreement: CCNL, *, partial: bool) -> None:
         assert (basis.divisor, basis.holiday_day, basis.whole) == (
             Decimal("129.75"),
             Decimal(6),
-            Decimal(138),
+            Decimal(137),
         )
     else:
         assert (basis.hours, basis.calendar, basis.holiday_hours, basis.kept) == (
@@ -169,6 +174,75 @@ def test_calendar_and_stated_hours(agreement: CCNL, *, partial: bool) -> None:
             Decimal(8),
             Decimal(184),
         )
+
+
+def test_six_day_month_keeps_the_holiday_hours_during_injury() -> None:
+    """April has 24 working days at 6 h and two holiday quotas at 7.2 h."""
+    ccnl = load_ccnl(_SLUG)
+    ruleset = ccnl.ruleset
+    assert ruleset is not None
+    tasks = load_ccnl("portieri-fabbricati-confedilizia").parameters.task_allowances
+    assert tasks is not None
+    task = next(item for item in tasks.tasks if item.code == "cadastral_rooms")
+    ccnl = ccnl.model_copy(
+        update={
+            "parameters": ccnl.parameters.model_copy(
+                update={"task_allowances": tasks.model_copy(update={"tasks": (task,)})}
+            ),
+            "ruleset": ruleset.model_copy(update={"id": "ccnl/hourly-example"}),
+        }
+    )
+    monday = date(2026, 4, 6)
+    request = replace(
+        _req(4, WorkInjuryEvent(date(2026, 4, 5), monday)),
+        weekly_hours=WeeklyHours(Decimal(36)),
+        full_time_week_days=6,
+    )
+    month = counted_month(request, ccnl, _rules(ccnl), (monday, date(2026, 4, 11)))
+    basis = month.hourly
+    assert isinstance(basis, CountedHours)
+    assert (basis.hours, basis.holiday_hours, basis.kept, basis.whole) == (
+        Decimal(30),
+        Decimal(0),
+        Decimal("7.2"),
+        Decimal("158.4"),
+    )
+    assert basis.monthly == frozenset({"cadastral_rooms"})
+    assert month.rules[0][0] == "ccnl/hourly-example:hourly_pay.month"
+
+
+def test_divisor_absent_on_the_first_day_has_salary_scope(agreement: CCNL) -> None:
+    """A 2 April effective date cannot supply the divisor for April 1."""
+    divisor = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 4, 2),
+                valid_until=None,
+                value=Decimal(173),
+            ),
+        )
+    )
+    incomplete = agreement.model_copy(
+        update={
+            "parameters": agreement.parameters.model_copy(
+                update={"hourly_divisor": divisor}
+            ),
+        }
+    )
+    with pytest.raises(MissingRuleError) as caught:
+        counted_month(_req(4), incomplete, _rules(agreement), None)
+    assert (caught.value.ruleset, caught.value.feature, caught.value.as_of) == (
+        _SLUG,
+        "base_salary",
+        _APRIL,
+    )
+
+
+def test_coverage_excludes_an_unworked_thursday(agreement: CCNL) -> None:
+    """April 30 is not worked under a six-slot week with Thursday off."""
+    pattern = WorkPattern(tuple(Decimal(h) for h in (8, 8, 8, 0, 8, 8, 0)))
+    request = replace(_req(4), work_pattern=pattern)
+    assert covers_working_days(request, agreement, (_APRIL, date(2026, 4, 29)))
 
 
 def test_caller_rate_is_rejected_at_its_event_index(agreement: CCNL) -> None:

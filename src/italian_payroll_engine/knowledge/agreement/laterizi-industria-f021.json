@@ -665,6 +665,27 @@
           "art. 23: the hour is the month divided by 174 for all contract purposes. Art. 78, for the operai, has its own coefficient and stays apart."
         ],
         "outcome": "confirmed"
+      },
+      {
+        "id": "2026-12-31-ai-opus-unpaid-day-hour",
+        "date": "2026-12-31",
+        "reviewer": "claude-opus-5-6",
+        "reviewer_kind": "ai",
+        "scope": "The clause used to withhold an unpaid day, read on the page text.",
+        "independence": "separate_model",
+        "checked": [
+          "work_rules.absence_rules_by_category.operaio.unpaid_day[0]"
+        ],
+        "sources": [
+          {
+            "url": "https://www.filleacgil.net/images/MORELLO/CCNL12.2.2020laterizi-manufatti-industria.pdf",
+            "sha256": "d26fb2b0ebd79c0562f7e786d77cc25d97b894369b0a34841163a46acd6e1e0b"
+          }
+        ],
+        "findings": [
+          "Art. 78 b), operai: the hours missed without right to pay are multiplied by 174 over the contractual hours of the month, counted as if there were no absences. With the hourly pay of art. 23 the 174 cancels: monthly pay times hours missed over the hours of the month."
+        ],
+        "outcome": "confirmed"
       }
     ]
   },
@@ -4700,7 +4721,7 @@
     "effective_from": "2022-04-01",
     "effective_until": null,
     "source": "https://www.filcacisl.it/sindacato/wp-content/uploads/2022/06/Ccnl-laterizi-manufatti-industria-31-5-2022.pdf",
-    "source_hash": "939b2055b35865f7adbd92115eb539c0fd9e19b55444517a886e055b545440f1",
+    "source_hash": "54ee55223a96ec11c907706943a22339f34ba94b6d3cccd90ff0bbba3c643f7c",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -7728,7 +7749,7 @@
           {
             "method": "month_hours",
             "provenance": {
-              "status": "derived",
+              "status": "verified",
               "location": {
                 "source_document": {
                   "document_id": "ccnl-laterizi-manufatti-2020",
@@ -7746,7 +7767,10 @@
                 "method": "ai",
                 "model": "gpt-6.2-sol",
                 "extraction_timestamp": "2026-12-31T03:57:35+00:00",
-                "verification_status": "unverified"
+                "verification_status": "verified",
+                "verified_by": "claude-opus-5-6",
+                "verified_at": "2026-12-31T18:52:51+01:00",
+                "review_id": "2026-12-31-ai-opus-unpaid-day-hour"
               },
               "transformation": "Withhold monthly pay times missed hours over contractual month hours. The hourly divisor 174 cancels the 174 numerator. Keep the comparison quota for insured absence."
             },

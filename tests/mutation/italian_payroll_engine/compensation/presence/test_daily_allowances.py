@@ -136,11 +136,29 @@ def test_conflicting_airport_distance_roles_are_invalid() -> None:
 
 def test_site_days_cannot_exceed_work_days() -> None:
     """A site count of 21 cannot be paid as 21 x 0.21 for 20 workdays."""
-    with pytest.raises(InvalidInputError, match="site_presence_days"):
+    with pytest.raises(InvalidInputError) as caught:
         PeriodFacts(presence_days=20, site_presence_days=21)
+    assert (caught.value.field, caught.value.feature) == (
+        "PeriodFacts.site_presence_days",
+        "period_facts",
+    )
 
 
-def test_negative_days_are_invalid() -> None:
-    """A negative count cannot be converted into negative daily earnings."""
-    with pytest.raises(InvalidInputError, match="presence_days"):
-        PeriodFacts(presence_days=-1)
+@pytest.mark.parametrize(
+    ("field", "count"), [("presence_days", -1), ("site_presence_days", 32)]
+)
+def test_counts_outside_a_calendar_month_are_invalid(field: str, count: int) -> None:
+    """Neither negative days nor more than 31 days can become earnings."""
+    with pytest.raises(InvalidInputError) as caught:
+        PeriodFacts(**{field: count})  # type: ignore[arg-type]
+    assert (caught.value.field, caught.value.feature) == (
+        f"PeriodFacts.{field}",
+        "period_facts",
+    )
+
+
+@pytest.mark.parametrize("count", [0, 31])
+def test_equal_site_and_work_counts_at_the_boundaries(count: int) -> None:
+    """All site days may be work days even at the minimum and maximum."""
+    facts = PeriodFacts(presence_days=count, site_presence_days=count)
+    assert (facts.presence_days, facts.site_presence_days) == (count, count)

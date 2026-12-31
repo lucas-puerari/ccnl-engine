@@ -4,16 +4,23 @@ With EUR 2,000 monthly chain pay and one award month, the award is EUR 2,000;
 INPS, TFR and IRPEF bases each increase by EUR 2,000, not extra-month pay.
 """
 
+from __future__ import annotations
+
 from datetime import date
 from decimal import Decimal
 from types import SimpleNamespace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
+from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.balance.models import PeriodState
 from italian_payroll_engine.compensation.loyalty.models import LoyaltyPremium
-from italian_payroll_engine.compensation.loyalty.rules import loyalty_premium
+from italian_payroll_engine.compensation.loyalty.rules import (
+    _award_anniversary,
+    _qualified_before,
+    loyalty_premium,
+)
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount
 from italian_payroll_engine.employment.category.models import WorkerCategory
 from italian_payroll_engine.employment.period.inputs import EmploymentPeriod
@@ -21,9 +28,7 @@ from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.total.handlers import _EventTotals
 from italian_payroll_engine.pay_item.policies import PolicyContext
 from italian_payroll_engine.pay_item.selection.policies import CompetencePeriod
-from italian_payroll_engine.period.context.services import RunContext
 from italian_payroll_engine.period.requests import PeriodCalculationRequest
-from italian_payroll_engine.period.results import PeriodResult
 from italian_payroll_engine.period.services import (
     bundled_policies,
     bundled_repository,
@@ -32,6 +37,10 @@ from italian_payroll_engine.period.services import (
 from italian_payroll_engine.run.models import RunKind
 from italian_payroll_engine.run.types import PeriodId
 from italian_payroll_engine.seniority.inputs import SeniorityFact, SenioritySource
+
+if TYPE_CHECKING:
+    from italian_payroll_engine.period.context.services import RunContext
+    from italian_payroll_engine.period.results import PeriodResult
 
 
 def _context(
@@ -129,23 +138,43 @@ def test_historical_in_service_gate_and_monthly_manual_award() -> None:
         )
         return cast("RunContext", ctx)
 
-    paid = loyalty_premium(eligible(date(1997, 4, 15), 2022))
+    cohort = eligible(date(1997, 4, 15), 2022)
+    clause = cast("SimpleNamespace", cohort.contract.ccnl.parameters.loyalty_premium)
+    clause.in_service_on = date(1997, 4, 15)
+    paid = loyalty_premium(cohort)
     assert paid.amount == Decimal(6000)
     assert paid.items[0].kind == "bonus_earning"
     assert paid.taxed == (True, False, True)
+    updated = paid.added_to(_EventTotals(*(Decimal(0),) * 7))
+    assert (updated.inps_base, updated.tfr_base, updated.irpef_base) == (
+        Decimal(6000),
+        Decimal(0),
+        Decimal(6000),
+    )
     assert loyalty_premium(eligible(date(1997, 4, 15), 2026)).amount == 0
     assert loyalty_premium(eligible(date(2001, 4, 15), 2026)).amount == 0
 
 
 def test_twentieth_anniversary_posts_earning_and_all_three_bases() -> None:
     """EUR 1,800 base + EUR 200 seniority = EUR 2,000 in each base."""
-    paid = loyalty_premium(_context())
+    ctx = _context()
+    paid = loyalty_premium(ctx)
     assert paid.amount == Decimal(2000)
     assert paid.items[0].kind == "loyalty_premium_earning"
     assert paid.entries[0].amount == Decimal(2000)
     assert paid.entries[0].policy_decision_id is not None
     assert paid.taxed == (True, True, True)
-    assert paid.decisions[0].reason_code == "loyalty_anniversary"
+    (decision,) = paid.decisions
+    assert (decision.reason_code, decision.capability) == (
+        "loyalty_anniversary",
+        "base_salary",
+    )
+    assert decision.inputs == {"service_years": "20", "monthly": Decimal(2000)}
+    assert decision.amount == Decimal(2000)
+    assert decision.rule_version == "2026"
+    clause = ctx.contract.ccnl.parameters.loyalty_premium
+    assert clause is not None
+    assert decision.source is clause.provenance.location
     totals = _EventTotals(
         inps_base=Decimal(0),
         tfr_base=Decimal(0),
@@ -288,8 +317,17 @@ def test_one_time_subsector_award(
         hourly_divisor=None,
         provenance=SimpleNamespace(location=SimpleNamespace(section="Rule 25")),
     )
-    ctx.contract.ccnl.parameters.hourly_divisor = SimpleNamespace(
-        period_at=lambda _day: SimpleNamespace(value=Decimal(173))
+    ctx.contract.ccnl.parameters.hourly_divisor = TimeSeries(
+        periods=(
+            ValidityPeriod(
+                valid_from=date(2026, 1, 1),
+                valid_until=date(2026, 4, 16),
+                value=Decimal(173),
+            ),
+            ValidityPeriod(
+                valid_from=date(2026, 4, 16), valid_until=None, value=Decimal(200)
+            ),
+        )
     )
     ctx.request.employer = SimpleNamespace(subsector=subsector)
     ctx.worker_category = category
@@ -351,6 +389,41 @@ def test_manual_milestone_without_hourly_divisor_pays_nothing(
     )
     ctx.worker_category = WorkerCategory.OPERAIO
     assert loyalty_premium(cast("RunContext", ctx)).amount == 0
+
+
+@pytest.mark.parametrize(
+    ("month", "snapshot", "end", "expected"),
+    [
+        (3, date(2026, 2, 28), date(2026, 3, 28), date(2026, 4, 15)),
+        (4, date(2026, 3, 1), date(2026, 4, 1), date(2026, 4, 15)),
+        (4, date(2026, 3, 1), date(2026, 3, 31), None),
+    ],
+)
+def test_recognised_service_accepts_the_prior_day_snapshot_and_first_day_exit(
+    month: int, snapshot: date, end: date, expected: date | None
+) -> None:
+    """239 months become 240 on 28 March or 1 April, before or at exit."""
+    ctx = cast("SimpleNamespace", _context(month, date(2008, 4, 15)))
+    ctx.request.seniority = SeniorityFact(239, snapshot, SenioritySource.PAYSLIP)
+    clause = LoyaltyPremium.model_validate({
+        "service_years": 20,
+        "recurrence": "once",
+        "service_basis": "recognised",
+        "categories": ["impiegato"],
+        "provenance": {"status": "missing"},
+    })
+    period = EmploymentPeriod(date(2008, 4, 15), end)
+    assert _award_anniversary(cast("RunContext", ctx), clause, period) == expected
+
+
+def test_a_leap_day_hire_qualifies_on_february_28() -> None:
+    """Twenty years from February 29, 2080 end on February 28, 2100."""
+    ctx = _context(2, date(2080, 2, 29), year=2100)
+    clause = ctx.contract.ccnl.parameters.loyalty_premium
+    assert clause is not None
+    period = EmploymentPeriod(date(2080, 2, 29), date(2100, 2, 28))
+    assert _award_anniversary(ctx, clause, period) == date(2100, 2, 28)
+    assert _qualified_before(date(2028, 2, 29), date(2027, 2, 28))
 
 
 @pytest.mark.census("edilizia-artigianato-cna")
