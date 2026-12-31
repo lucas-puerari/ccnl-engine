@@ -888,21 +888,6 @@
       "remediation": "Implement damage_deduction/sugar_max_10pct per Sugar Art. 50, reconcile existing bundle and collect variant-specific test."
     },
     {
-      "id": "death_indemnity_heirs",
-      "institute": "death_indemnity",
-      "variant": "heirs",
-      "source": {
-        "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Art. 77-78"
-      },
-      "discriminant": "heirs",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
-      "calculation": "death_indemnity",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full death_indemnity/heirs coverage against the article, implement missing conditions and collect a variant-specific test."
-    },
-    {
       "id": "delayed_wages_oil_5_points",
       "institute": "delayed_wages",
       "variant": "oil_5_points",
@@ -3666,11 +3651,15 @@
         "section": "Art. 21"
       },
       "discriminant": "apprentice_end",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement termination_notice/apprentice_end per Art. 21 and collect a variant-specific test; cross-check with any existing bundle rule."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship[carni]",
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship[birra_malto]",
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship[avicoli]"
+      ],
+      "remediation": "Value the 15 days of notice from the end of training at apprentice pay, including in the beer and poultry branches."
     },
     {
       "id": "termination_notice_bankruptcy",
@@ -3678,14 +3667,14 @@
       "variant": "bankruptcy",
       "source": {
         "document_id": "flai-it-wp-content-uploads-2018-11-ccnl-industria-alimentare-2023-2027-pdf",
-        "section": "Art. 77-78"
+        "section": "Art. 78"
       },
       "discriminant": "bankruptcy",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 78 p. 159: «nei confronti della gestione liquidatrice il diritto al preavviso»; liquidation claim, no new payroll formula.",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Confirm full termination_notice/bankruptcy coverage against the article, implement missing conditions and collect a variant-specific test."
+      "remediation": "Record the notice entitlement as a claim against the liquidation estate, not a second payment by the employer."
     },
     {
       "id": "termination_notice_beer_malt_impiegati",
@@ -3731,11 +3720,13 @@
         "section": "Art. 70"
       },
       "discriminant": "dismissal_for_cause_zero",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/dismissal_for_cause_zero coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_disciplinary_dismissal_has_no_notice_indemnity"
+      ],
+      "remediation": "Pay no notice indemnity when dismissal for serious misconduct has immediate effect."
     },
     {
       "id": "termination_notice_illness_expiry",
@@ -3841,11 +3832,13 @@
         "section": "Art. 72"
       },
       "discriminant": "payment_in_lieu",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json#work_rules.notice",
       "calculation": "termination_notice",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Confirm full termination_notice/payment_in_lieu coverage against the article, implement missing conditions and collect a variant-specific test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/termination/test_alimentari_notice_text.py::test_cash_in_lieu_of_twelve_unworked_days"
+      ],
+      "remediation": "Price the unworked calendar notice days using ordinary monthly remuneration and the applicable extra-month shares."
     },
     {
       "id": "termination_notice_poultry_level_service",
@@ -3873,11 +3866,11 @@
         "section": "Art. 17"
       },
       "discriminant": "probation",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Art. 17 p. 41: «senza obbligo di preavviso né di indennità».",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_notice/probation per Art. 17 and collect a variant-specific test; cross-check with any existing bundle rule."
+      "remediation": "Exclude notice pay during general probation; only the days actually worked are paid."
     },
     {
       "id": "termination_notice_rejected_transfer",
@@ -4008,11 +4001,11 @@
         "section": "Sugar special Art. 17"
       },
       "discriminant": "sugar_probation_zero",
-      "rule": "No verified equivalent in src/italian_payroll_engine/knowledge/agreement/alimentari-federalimentare.json",
+      "rule": "Sugar special Art. 17 p. 185: «aver luogo in qualsiasi momento senza preavviso».",
       "calculation": "termination_notice",
-      "state": "absent",
+      "state": "not_applicable",
       "scenarios": [],
-      "remediation": "Implement termination_notice/sugar_probation_zero per Sugar special Art. 17, reconcile existing bundle and collect variant-specific test."
+      "remediation": "Exclude sugar-sector notice when either party ends a written probation; the shifts worked remain payable."
     },
     {
       "id": "termination_tfr_advance_housing_health_parental",

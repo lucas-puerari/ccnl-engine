@@ -626,17 +626,6 @@
       "quote": "rare il 10% della retribuzione normale"
     },
     {
-      "id": "death_indemnity",
-      "variant": "heirs",
-      "clause": "Art. 77-78",
-      "requirement_ids": [
-        "death_indemnity_heirs"
-      ],
-      "text": 0,
-      "page": 159,
-      "quote": "In caso di morte del lavoratore sono dovute agli aventi diritto le indennità previste dall’art."
-    },
-    {
       "id": "delayed_wages",
       "variant": "oil_5_points",
       "clause": "Oil Art. 50",
@@ -2542,7 +2531,7 @@
     {
       "id": "termination_notice",
       "variant": "bankruptcy",
-      "clause": "Art. 77-78",
+      "clause": "Art. 78",
       "requirement_ids": [
         "termination_notice_bankruptcy"
       ],

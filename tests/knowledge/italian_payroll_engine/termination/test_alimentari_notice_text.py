@@ -12,10 +12,36 @@ Every cell of the tables, read through the bundle bands:
 - avicoli: months by level (under 4 years, over 4), halved on resignation.
 """
 
+from __future__ import annotations
+
+from datetime import date
+from decimal import Decimal
+
 import pytest
 
+from italian_payroll_engine import (
+    EmployerProfile,
+    Employment,
+    Headcount,
+    PayrollEngine,
+    PayrollRun,
+    PeriodFacts,
+    PeriodInput,
+)
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import TerminationCause, WorkerCategory
+from italian_payroll_engine.events import NoticeIndemnityEvent
+from italian_payroll_engine.inputs import (
+    Apprentice,
+    EmploymentPeriod,
+    NoPensionFund,
+    Permanent,
+    SeniorityFact,
+    SenioritySource,
+    TerminationCause,
+    WorkerCategory,
+)
+from italian_payroll_engine.pay_item.facade import NoticeIndemnityItem
+from italian_payroll_engine.period.results import PeriodResult
 
 _D, _R = TerminationCause.DISMISSAL, TerminationCause.RESIGNATION
 _IMPIEGATI = (
@@ -131,3 +157,73 @@ def test_the_avicoli_table() -> None:
                 level,
                 months,
             )
+
+
+def _dismissal(
+    level: str,
+    contract: Permanent | Apprentice,
+    hired: date,
+    *,
+    just_cause: bool = False,
+    subsector: str = "carni",
+) -> PeriodResult:
+    ended = date(2026, 3, 31)
+    return PayrollEngine.bundled().calculate_period(
+        PeriodInput(
+            run=PayrollRun.regular(2026, 3),
+            payment_date=ended,
+            employment=Employment(
+                ccnl_id="alimentari-federalimentare",
+                level_code=level,
+                category=WorkerCategory.OPERAIO,
+                contract_type=contract,
+                employment_period=EmploymentPeriod(hired, ended, _D, just_cause),
+                seniority=SeniorityFact.since(hired, SenioritySource.EMPLOYER_RECORDS),
+                pension_fund=NoPensionFund(),
+                tfr_treasury_fund=False,
+            ),
+            employer=EmployerProfile(headcount=Headcount(20), subsector=subsector),
+            facts=PeriodFacts(events=(NoticeIndemnityEvent(ended),)),
+        )
+    )
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_cash_in_lieu_of_twelve_unworked_days() -> None:
+    """Art. 72 pp. 149-150: (2184.22 × 14 - 10.33) / 360 × 12 = 1018.96."""
+    result = _dismissal("3", Permanent(), date(2025, 4, 1))
+    assert [
+        item.amount
+        for item in result.pay_items
+        if isinstance(item, NoticeIndemnityItem)
+    ] == [Decimal("1018.96")]
+
+
+@pytest.mark.census("alimentari-federalimentare")
+def test_disciplinary_dismissal_has_no_notice_indemnity() -> None:
+    """Art. 70 p. 147: the pay for unworked notice is zero for just cause."""
+    result = _dismissal("3", Permanent(), date(2025, 4, 1), just_cause=True)
+    assert not any(isinstance(item, NoticeIndemnityItem) for item in result.pay_items)
+
+
+@pytest.mark.census("alimentari-federalimentare")
+@pytest.mark.parametrize("subsector", ["carni", "birra_malto", "avicoli"])
+def test_notice_in_lieu_on_withdrawal_at_the_end_of_apprenticeship(
+    subsector: str,
+) -> None:
+    """Art. 21 p. 50: (1925.46 × 14 - 10.33) / 360 × 15 = 1122.75."""
+    end = date(2026, 3, 31)
+    apprentice = Apprentice(
+        23, training_ends_on=end, hired_on_unemployment_benefit=False
+    )
+    result = _dismissal("5", apprentice, date(2024, 4, 1), subsector=subsector)
+    (decision,) = [
+        row for row in result.decisions if row.reason_code == "notice_indemnity_due"
+    ]
+    assert decision.inputs["notice_first_day"] == "2026-04-01"
+    assert decision.inputs["unworked_days"] == "15"
+    assert [
+        item.amount
+        for item in result.pay_items
+        if isinstance(item, NoticeIndemnityItem)
+    ] == [Decimal("1122.75")]
