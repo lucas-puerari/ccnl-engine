@@ -29,7 +29,6 @@ from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-
 from italian_payroll_engine.sickness.term.rules import DailyQuota
 
 _PAY = MonthPay(

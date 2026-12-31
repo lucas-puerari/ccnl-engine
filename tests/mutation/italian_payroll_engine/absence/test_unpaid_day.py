@@ -182,8 +182,11 @@ def test_week_facts_must_be_stated() -> None:
     """Neither the days nor the hours of the week are supplied by a default."""
     clause = _clause(UnpaidDayMethod.WEEK_HOURS, 167)
     terms = _terms(clause)
-    for field in ("full_time_week_days", "full_time_weekly_hours"):
-        missing = day_units(_EVENT, replace(terms, **{field: None}), clause, _BASE)
+    for field, adjusted in (
+        ("full_time_week_days", replace(terms, full_time_week_days=None)),
+        ("full_time_weekly_hours", replace(terms, full_time_weekly_hours=None)),
+    ):
+        missing = day_units(_EVENT, adjusted, clause, _BASE)
         assert isinstance(missing, Unstated)
         assert missing.field == f"Employment.{field}"
     six_days = replace(terms, full_time_week_days=6)

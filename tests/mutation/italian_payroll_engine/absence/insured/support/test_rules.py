@@ -10,15 +10,18 @@ from unittest.mock import patch
 
 import pytest
 
+from italian_payroll_engine.absence.insured.loaders import load_insured_absence_rates
 from italian_payroll_engine.absence.insured.support.handlers import handle_wage_support
 from italian_payroll_engine.absence.insured.support.inputs import wage_support_errors
 from italian_payroll_engine.absence.insured.support.rules import support_pay
 from italian_payroll_engine.absence.payer.models import DayCover
+from italian_payroll_engine.catalog.loaders import load_ccnl
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.errors import InvalidInputError
 from italian_payroll_engine.event.handlers import EventEffect, _EventHandlerCtx
 from italian_payroll_engine.event.registry.handlers import _HANDLER_REGISTRY
 from italian_payroll_engine.events import WageSupportEvent
+from italian_payroll_engine.types import present
 from tests.knowledge.italian_payroll_engine.employment.builders import commercio_run
 
 _CLAIM = WageSupportEvent(
@@ -62,6 +65,24 @@ def test_a_claim_can_cover_all_scheduled_hours_without_a_deduction() -> None:
     """A claim may cover 160 of 160 hours already left out of ordinary pay."""
     claim = replace(_CLAIM, hours=Decimal(160), deduction=Decimal(0))
     assert (claim.hours, claim.deduction) == (Decimal(160), Decimal(0))
+
+
+@pytest.mark.parametrize(("rate", "advance"), [("0.6", "576"), ("0.9", "720")])
+def test_uncapped_support_selects_the_higher_net_comparator(
+    rate: str, advance: str
+) -> None:
+    """EUR 800 lost: the comparator pays 80% less 10%, the fund has no reduction."""
+    work = present(load_ccnl("bancari-abi").work_rules)
+    terms = present(present(work.insured_absence).wage_support)
+    claim = replace(_CLAIM, reference_hourly_pay=Decimal(10))
+    limits = present(terms.limits_at(claim.event_date))
+    general = load_insured_absence_rates().wage_guarantee.model_copy(
+        update={
+            "rate": Decimal("0.8"),
+            "worker_share": Decimal("0.1"),
+        }
+    )
+    assert support_pay(claim, Decimal(rate), limits, general) == Decimal(advance)
 
 
 def test_handler_prices_the_claim_and_rejects_missing_terms() -> None:

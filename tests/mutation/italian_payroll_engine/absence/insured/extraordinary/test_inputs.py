@@ -39,9 +39,7 @@ def test_a_leave_is_dated_by_its_first_day_and_cut_to_the_month() -> None:
         ({"last_month_paid_days": 32}, "last_month_paid_days"),
     ],
 )
-def test_a_wrong_leave_is_rejected(
-    kwargs: dict[str, object], field: str
-) -> None:
+def test_a_wrong_leave_is_rejected(kwargs: dict[str, object], field: str) -> None:
     """Each field is checked when the event is built."""
     fields: dict[str, object] = {
         "started_on": date(2026, 3, 1),

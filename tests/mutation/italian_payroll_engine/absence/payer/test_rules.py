@@ -25,7 +25,7 @@ _DEDUCTED = _D("111.09")
         (InsuredPay(_D(2), _DEDUCTED, _D(0), 2, integration=_D(1)), DayCover.EMPLOYER),
         (InsuredPay(_D(2), _DEDUCTED, _D(0), 0, carenza=_D(1)), DayCover.EMPLOYER),
         (InsuredPay(_D(0), _D(0), _D(0), 0), DayCover.EMPLOYER),
-        (InsuredPay(_D(2), _DEDUCTED, _D(0), 2), DayCover.NOBODY),
+        (InsuredPay(_D(2), _D("0.01"), _D(0), 2), DayCover.NOBODY),
     ],
     ids=["insurer", "both", "top-up", "waiting-days", "nothing-taken", "nobody"],
 )
