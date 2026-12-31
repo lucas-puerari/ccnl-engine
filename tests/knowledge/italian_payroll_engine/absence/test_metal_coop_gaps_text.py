@@ -11,8 +11,8 @@ import pytest
 
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.events import (
-    AbsentTeammateEvent,
     AbsenceEvent,
+    AbsentTeammateEvent,
     PieceworkEvent,
     WorkInjuryEvent,
 )

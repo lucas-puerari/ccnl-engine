@@ -64,11 +64,10 @@ def test_injury_waiting_and_net_target() -> None:
 def test_apprentice_has_no_ordinary_pay_cutoff() -> None:
     """After 18 months, the ordinary target is zero; the apprentice keeps 100%."""
     work = load_ccnl(_AGREEMENT).work_rules
-    assert work is not None and work.insured_absence is not None
+    assert work is not None
+    assert work.insured_absence is not None
     rules = work.insured_absence.injury
     assert rules is not None
-    assert (
-        rules.integration_bands[-1].month_from,
-        rules.integration_bands[-1].rate,
-    ) == (18, 0)
+    last = rules.integration_bands[-1]
+    assert (last.month_from, last.rate) == (18, Decimal(0))
     assert tuple(band.rate for band in rules.apprentice_bands) == (Decimal(1),)

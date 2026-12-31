@@ -51,11 +51,10 @@ def test_hourly_quota_and_day_gate() -> None:
 def test_apprentice_until_end_of_inail() -> None:
     """At month 19, the ordinary target is zero; an apprentice still has 100%."""
     work = load_ccnl(_AGREEMENT).work_rules
-    assert work is not None and work.insured_absence is not None
+    assert work is not None
+    assert work.insured_absence is not None
     rules = work.insured_absence.injury
     assert rules is not None
-    assert (
-        rules.integration_bands[-1].month_from,
-        rules.integration_bands[-1].rate,
-    ) == (18, 0)
+    last = rules.integration_bands[-1]
+    assert (last.month_from, last.rate) == (18, Decimal(0))
     assert [band.rate for band in rules.apprentice_bands] == [Decimal(1)]

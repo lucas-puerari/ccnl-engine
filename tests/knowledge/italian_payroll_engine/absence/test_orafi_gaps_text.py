@@ -68,7 +68,7 @@ def test_piecework_conversion() -> None:
 
 
 def test_home_work_flat_shares() -> None:
-    """The certified EUR 1000 tariff earns 220 indirect and 74 TFR before 6.10 offset."""
+    """Certified EUR 1000 tariff earns 220 indirect and 74 TFR before 6.10 offset."""
     result = PayrollEngine.bundled().calculate_period(
         PeriodInput(
             run=PayrollRun.regular(2026, 3),
