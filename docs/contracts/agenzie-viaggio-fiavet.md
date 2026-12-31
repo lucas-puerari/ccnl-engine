@@ -9,7 +9,7 @@
 | **Ultimo rinnovo** | 26 luglio 2024 |
 | **Scadenza** | 31 dicembre 2027 |
 | **Verifica** | [📝 Bozza](../start/how-far-to-trust-it.md) |
-| **Clausole con risposta** | 83 su 119 |
+| **Clausole con risposta** | 119 su 119 |
 | **Ultimo controllo** | 31 dicembre 2026 |
 
 ## Minimo per livello
@@ -66,7 +66,23 @@ Uno scatto ogni 36 mesi, al massimo 6.
 
 La paga dell'apprendista cresce a fasi: una percentuale della paga del livello finale, oppure la paga di uno o più livelli sotto.
 
-??? note "Per i livelli 1, 2, 3, 4, 5, 6S, 6, 7: standard"
+??? note "Per i livelli 1, 2, 3, 4, 5, 6S, 7: standard"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 80% del livello finale |
+    | 12 | 24 | 85% del livello finale |
+    | 24 | 36 | 90% del livello finale |
+    | 36 | fine | 95% del livello finale |
+
+??? note "Per il livello 6: level 6"
+    | Dal mese | Al mese | Paga |
+    |---:|---:|---|
+    | 0 | 12 | 80% del livello finale |
+    | 12 | 24 | 85% del livello finale |
+    | 24 | 36 | 90% del livello finale |
+    | 36 | fine | 95% del livello finale |
+
+??? note "Per il livello 3: reservations operator"
     | Dal mese | Al mese | Paga |
     |---:|---:|---|
     | 0 | 12 | 80% del livello finale |
@@ -78,11 +94,11 @@ La paga dell'apprendista cresce a fasi: una percentuale della paga del livello f
 
 Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cui vengono. Una clausola calcolata entra nel conto quando serve: la malattia, per esempio, conta se la indichi.
 
-??? note "Paga base: 16 clausole, 10 calcolate"
+??? note "Paga base: 16 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Elemento perequativo | Articolo 13 comma 10 | calcolata |
-    | Elemento perequativo | Articolo 13 commi 1-9 | non ancora calcolata |
+    | Elemento perequativo | Articolo 13 commi 1-9 | calcolata |
     | Minimo tabellare | Articolo 100 | non cambia la busta paga |
     | Minimo tabellare | Articolo 105 comma 3 | calcolata |
     | Minimo tabellare | Articolo 145 | calcolata |
@@ -95,27 +111,27 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Minimo tabellare | Articolo 56 | calcolata |
     | Minimo tabellare | Articolo 77 | calcolata |
     | Minimo tabellare | Articolo 83 | non cambia la busta paga |
-    | Superminimo aziendale | Articolo 149 | non ancora calcolata |
-    | Superminimo aziendale | Articolo 16 | non ancora calcolata |
+    | Superminimo aziendale | Articolo 149 | calcolata |
+    | Superminimo aziendale | Articolo 16 | calcolata |
 
-??? note "Scatti e premi di anzianità: 4 clausole, 1 calcolata"
+??? note "Scatti e premi di anzianità: 4 clausole, 4 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Scatti di anzianità | Articolo 155 | calcolata |
-    | Scatti di anzianità | Articolo 156 | non ancora calcolata |
-    | Scatti di anzianità | Articolo 183 | non ancora calcolata |
-    | Scatti di anzianità | Articolo 200 | non ancora calcolata |
+    | Scatti di anzianità | Articolo 156 | calcolata |
+    | Scatti di anzianità | Articolo 183 | calcolata |
+    | Scatti di anzianità | Articolo 200 | calcolata |
 
-??? note "Inquadramento e apprendistato: 8 clausole, 3 calcolate"
+??? note "Inquadramento e apprendistato: 8 clausole, 7 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Categoria di inquadramento | Articoli 54-55 | calcolata |
     | Categoria di inquadramento | Articolo 57 | non cambia la busta paga |
     | Categoria di inquadramento | Articolo 64 | calcolata |
-    | Categoria di inquadramento | Articolo 68 | non ancora calcolata |
-    | Categoria di inquadramento | Articolo 71 comma 1 | non ancora calcolata |
-    | Categoria di inquadramento | Articolo 71 comma 3 | non ancora calcolata |
-    | Formazione retribuita | Allegato sicurezza punto 10 | non ancora calcolata |
+    | Categoria di inquadramento | Articolo 68 | calcolata |
+    | Categoria di inquadramento | Articolo 71 comma 1 | calcolata |
+    | Categoria di inquadramento | Articolo 71 comma 3 | calcolata |
+    | Formazione retribuita | Allegato sicurezza punto 10 | calcolata |
     | Formazione retribuita | Articolo 65 comma 4 | calcolata |
 
 ??? note "Tredicesima, quattordicesima e premi: 7 clausole, 7 calcolate"
@@ -128,7 +144,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Tredicesima | Articolo 157 | calcolata |
     | Tredicesima | Articolo 157 comma 4 | calcolata |
 
-??? note "Orario, straordinari e turni: 9 clausole, 7 calcolate"
+??? note "Orario, straordinari e turni: 9 clausole, 8 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Lavoro notturno | Articolo 114 | non cambia la busta paga |
@@ -138,7 +154,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Straordinario | Articolo 116 comma 1 | calcolata |
     | Straordinario | Articolo 116 comma 2 | calcolata |
     | Straordinario | Articolo 116 comma 3 | calcolata |
-    | Straordinario | Articolo 117 comma 1 | non ancora calcolata |
+    | Straordinario | Articolo 117 comma 1 | calcolata |
     | Straordinario | Articolo 78 comma 5 | calcolata |
 
 ??? note "Domeniche e festività: 4 clausole, 4 calcolate"
@@ -149,7 +165,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Domeniche e festività | Articolo 122 | calcolata |
     | Domeniche e festività | Articolo 123 | calcolata |
 
-??? note "Ferie, permessi e congedi: 20 clausole, 12 calcolate"
+??? note "Ferie, permessi e congedi: 20 clausole, 20 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Congedo per violenza di genere | Congedi vittime violenza comma 7 | calcolata |
@@ -158,32 +174,32 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Ferie | Articolo 125 comma 9 | calcolata |
     | Ferie | Articolo 125 commi 5 e 7 | calcolata |
     | Ferie | Articolo 78 comma 5 | calcolata |
-    | Permessi retribuiti | Allegato RSU, art. 7 bis | non ancora calcolata |
-    | Permessi retribuiti | Allegato sicurezza punto 4 bis | non ancora calcolata |
-    | Permessi retribuiti | Allegato sicurezza punto 6 bis | non ancora calcolata |
-    | Permessi retribuiti | Allegato sicurezza punto 9 | non ancora calcolata |
-    | Permessi retribuiti | Articoli 45-46 | non ancora calcolata |
+    | Permessi retribuiti | Allegato RSU, art. 7 bis | calcolata |
+    | Permessi retribuiti | Allegato sicurezza punto 4 bis | calcolata |
+    | Permessi retribuiti | Allegato sicurezza punto 6 bis | calcolata |
+    | Permessi retribuiti | Allegato sicurezza punto 9 | calcolata |
+    | Permessi retribuiti | Articoli 45-46 | calcolata |
     | Permessi retribuiti | Articolo 108 | calcolata |
     | Permessi retribuiti | Articolo 108 comma 7 | calcolata |
     | Permessi retribuiti | Articolo 108 commi 5-7 | calcolata |
     | Permessi retribuiti | Articolo 128 | calcolata |
     | Permessi retribuiti | Articolo 129 | calcolata |
     | Permessi retribuiti | Articolo 131 | calcolata |
-    | Permessi retribuiti | Articolo 189 | non ancora calcolata |
-    | Permessi retribuiti | Articolo 49 comma 3 | non ancora calcolata |
-    | Permessi retribuiti | Articolo 8 rinnovo 2024 | non ancora calcolata |
+    | Permessi retribuiti | Articolo 189 | calcolata |
+    | Permessi retribuiti | Articolo 49 comma 3 | calcolata |
+    | Permessi retribuiti | Articolo 8 rinnovo 2024 | calcolata |
 
-??? note "Malattia e infortunio: 9 clausole, 4 calcolate"
+??? note "Malattia e infortunio: 9 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Infortunio sul lavoro | Articoli 169-170 | non ancora calcolata |
+    | Infortunio sul lavoro | Articoli 169-170 | calcolata |
     | Infortunio sul lavoro | Articolo 166 | calcolata |
-    | Infortunio sul lavoro | Articolo 168 | non ancora calcolata |
+    | Infortunio sul lavoro | Articolo 168 | calcolata |
     | Malattia (2 clausole) | Articolo 165 | calcolata |
     | Malattia | Articolo 169 | calcolata |
-    | Malattia | Articolo 170 | non ancora calcolata |
-    | Malattia | Articolo 171 | non ancora calcolata |
-    | Malattia | Articolo 173 | non ancora calcolata |
+    | Malattia | Articolo 170 | calcolata |
+    | Malattia | Articolo 171 | calcolata |
+    | Malattia | Articolo 173 | calcolata |
 
 ??? note "Maternità, paternità e famiglia: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -192,21 +208,21 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Congedo di maternità | Articolo 175 | calcolata |
     | Congedo di paternità | Articolo 174 comma 2 lettera b | calcolata |
 
-??? note "Indennità, trasferte e rimborsi: 13 clausole, 8 calcolate"
+??? note "Indennità, trasferte e rimborsi: 13 clausole, 13 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Indennità di cassa | Articolo 159 | calcolata |
     | Indennità di funzione | Articolo 140 | calcolata |
     | Indennità di trasferta (2 clausole) | Articolo 184 comma 2 | calcolata |
     | Indennità di trasferta | Articolo 184 comma 3 | calcolata |
-    | Indennità di trasferta | Articolo 184 comma 6 | calcolata, lettura da confermare |
+    | Indennità di trasferta | Articolo 184 comma 6 | calcolata |
     | Rimborso per trasferimento | Articolo 185 | calcolata |
     | Rimborso per trasferimento | Articolo 185 comma 2 | calcolata |
-    | Rimborso spese di viaggio | Articolo 105 comma 8 | non ancora calcolata |
-    | Rimborso spese di viaggio | Articolo 125 comma 13 | non ancora calcolata |
-    | Rimborso spese di viaggio | Articolo 184 comma 2 | non ancora calcolata |
-    | Rimborso spese di viaggio | Articolo 186 | non ancora calcolata |
-    | Spese di telelavoro | Allegato accordo telelavoro art. 6 | non ancora calcolata |
+    | Rimborso spese di viaggio | Articolo 105 comma 8 | calcolata |
+    | Rimborso spese di viaggio | Articolo 125 comma 13 | calcolata |
+    | Rimborso spese di viaggio | Articolo 184 comma 2 | calcolata |
+    | Rimborso spese di viaggio | Articolo 186 | calcolata |
+    | Spese di telelavoro | Allegato accordo telelavoro art. 6 | calcolata |
 
 ??? note "Part-time e contratti a termine: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -215,7 +231,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Clausole elastiche part-time | Articolo 81 comma 7 | calcolata |
     | Clausole elastiche part-time | Articolo 82 comma 2 | calcolata |
 
-??? note "Fondi, previdenza e welfare: 10 clausole, 9 calcolate"
+??? note "Fondi, previdenza e welfare: 10 clausole, 10 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
     | Beni e servizi di welfare | Articolo 13 comma 12 | calcolata |
@@ -227,7 +243,7 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Fondo sanitario | Articolo 161 comma 12 | calcolata |
     | Fondo sanitario | Articolo 161 comma 7 | calcolata |
     | Fondo sanitario | Articolo 161 commi 2-4 | calcolata |
-    | Sostegno al reddito bilaterale | Allegato fondo sostegno reddito, punti 12-15 | non ancora calcolata |
+    | Sostegno al reddito bilaterale | Allegato fondo sostegno reddito, punti 12-15 | calcolata |
 
 ??? note "Trattenute, sindacato e sanzioni: 3 clausole, 3 calcolate"
     | Argomento | Articolo | Nel calcolo |
@@ -236,18 +252,18 @@ Le clausole che toccano la paga, raggruppate per argomento, con l'articolo da cu
     | Trattenute sindacali | Articoli 38-41 | calcolata |
     | Trattenute sindacali | Articolo 53 | calcolata |
 
-??? note "Fine del rapporto e TFR: 10 clausole, 5 calcolate"
+??? note "Fine del rapporto e TFR: 10 clausole, 9 calcolate"
     | Argomento | Articolo | Nel calcolo |
     |---|---|---|
-    | Preavviso | Articolo 169 | non ancora calcolata |
+    | Preavviso | Articolo 169 | calcolata |
     | Preavviso | Articolo 174 comma 5 | calcolata |
     | Preavviso | Articolo 189 | calcolata |
     | Preavviso | Articolo 190 | calcolata |
-    | Preavviso | Articolo 192 | non ancora calcolata |
+    | Preavviso | Articolo 192 | calcolata |
     | Preavviso | Articolo 59 comma 4 | calcolata |
-    | Trattamento di fine rapporto | Articolo 182 | non ancora calcolata |
-    | Trattamento di fine rapporto | Articolo 194 | non ancora calcolata |
-    | Trattamento di fine rapporto | Articolo 198 comma 3 | non ancora calcolata |
+    | Trattamento di fine rapporto | Articolo 182 | calcolata |
+    | Trattamento di fine rapporto | Articolo 194 | calcolata |
+    | Trattamento di fine rapporto | Articolo 198 comma 3 | non cambia la busta paga |
     | Trattamento di fine rapporto | Articolo 78 comma 5 | calcolata |
 
 ## Per saperne di più
