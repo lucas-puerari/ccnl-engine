@@ -48,7 +48,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 11 | A011 | [CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA](operai-agricoli-florovivaisti.md) | agricoltura | circa 600.000 | 2026 | ✅ | — | 33 / 8 / 0 / 0 | 148 su 148 | 🤖 |
 | 12 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | turismo | 592.364 | 2024 | ✅ | — | 80 / 0 / 0 / 0 | 153 su 153 | 🤖 |
 | 13 | H05Y | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | turismo | 592.364 | 2024 | ✅ | — | 72 / 5 / 0 / 0 | 122 su 122 | 🤖 |
-| 14 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | 562.729 | 2024 | ✅ | — | 64 / 9 / 0 / 0 | 15 su 127 | 📝 |
+| 14 | H052 | [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | Turismo (agenzie di viaggio) | 562.729 | 2024 | ✅ | — | 62 / 27 / 0 / 0 | 71 su 119 | 📝 |
 | 15 | H052 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | Turismo | 562.729 | 2024 | ✅ | — | 85 / 2 / 0 / 0 | 169 su 169 | 🤖 |
 | 16 | H052 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | Turismo | 562.729 | 2024 | ⚠️ | base_salary | 75 / 2 / 0 / 0 | 167 su 167 | 🤖 |
 | 17 | S205 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | Pubblica Amministrazione | 537.450 | 2025 | ⚠️ | base_salary | 78 / 26 / 0 / 0 | 116 su 132 | 📝 |

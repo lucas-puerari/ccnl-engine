@@ -22,7 +22,7 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA](operai-agricoli-florovivaisti.md) | circa 600.000 | maggio&nbsp;2026 | 148 su 148 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | 592.364 | giugno&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | 592.364 | giugno&nbsp;2024 | 122 su 122 | 🤖&nbsp;AI |
-| [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | 562.729 | luglio&nbsp;2024 | 15 su 127 | 📝&nbsp;Bozza |
+| [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | 562.729 | luglio&nbsp;2024 | 71 su 119 | 📝&nbsp;Bozza |
 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | 562.729 | luglio&nbsp;2024 | 169 su 169 | 🤖&nbsp;AI |
 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | 562.729 | luglio&nbsp;2024 | 167 su 167 | 🤖&nbsp;AI |
 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | 537.450 | ottobre&nbsp;2025 | 116 su 132 | 📝&nbsp;Bozza |

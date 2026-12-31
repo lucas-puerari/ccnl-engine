@@ -16,7 +16,11 @@ from typing import TYPE_CHECKING
 import pytest
 
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.inputs import ContributableHours, EmploymentPeriod, FixedTerm
+from italian_payroll_engine.inputs import (
+    ContributableHours,
+    EmploymentPeriod,
+    FixedTerm,
+)
 from italian_payroll_engine.ledger.models import AccountKind
 from tests.knowledge.italian_payroll_engine.turismo_cases import amount, run
 
