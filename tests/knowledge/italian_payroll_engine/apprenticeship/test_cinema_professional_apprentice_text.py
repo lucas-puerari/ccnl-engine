@@ -31,7 +31,15 @@ from tests.knowledge.italian_payroll_engine.support import EMPLOYER, ENGINE
         ("3", 0, "professional_first_period", "1309.54"),
         ("3", 12, "professional_second_period", "1462.13"),
     ],
-    ids=["2-0-1309.54", "2-17-1309.54", "2-18-1462.13", "first-default", "second-default", "first", "second"],
+    ids=[
+        "2-0-1309.54",
+        "2-17-1309.54",
+        "2-18-1462.13",
+        "first-default",
+        "second-default",
+        "first",
+        "second",
+    ],
 )
 def test_only_the_single_period_has_a_sourced_pay_date(
     level: str, months: int, track: str | None, gross: str

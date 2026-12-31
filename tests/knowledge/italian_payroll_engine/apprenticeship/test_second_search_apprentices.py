@@ -29,8 +29,12 @@ _THIRD = ApprenticeshipProgramme.THIRD_LEVEL
 @pytest.mark.parametrize(
     ("agreement", "level", "programme", "expected"),
     [
-        pytest.param(_FEDERCASA, "C1", _FIRST, "422.30", marks=pytest.mark.census(_FEDERCASA)),
-        pytest.param(_FEDERCASA, "C1", _THIRD, "875.32", marks=pytest.mark.census(_FEDERCASA)),
+        pytest.param(
+            _FEDERCASA, "C1", _FIRST, "422.30", marks=pytest.mark.census(_FEDERCASA)
+        ),
+        pytest.param(
+            _FEDERCASA, "C1", _THIRD, "875.32", marks=pytest.mark.census(_FEDERCASA)
+        ),
         pytest.param(_FOOD, "4", _FIRST, "403.12", marks=pytest.mark.census(_FOOD)),
         pytest.param(_FOOD, "4", _THIRD, "741.35", marks=pytest.mark.census(_FOOD)),
     ],
@@ -39,7 +43,7 @@ _THIRD = ApprenticeshipProgramme.THIRD_LEVEL
 def test_dual_rates(
     agreement: str, level: str, programme: ApprenticeshipProgramme, expected: str
 ) -> None:
-    """80 hours at 45% of C1 or 4, or full pay at C3 or 6, of 156 declared monthly hours."""
+    """Of 156 hours, pay 80 at 45% of C1 or 4, or at full pay of C3 or 6."""
     result = commercio_run(
         ccnl_id=agreement,
         level_code=level,
@@ -55,7 +59,7 @@ def test_dual_rates(
     assert amounts(result, "base_salary") == [Decimal(expected)]
 
 
-@pytest.mark.census(_RECAPITO)
+@pytest.mark.census("recapito-corrispondenza-fise")
 def test_recapito_halfway() -> None:
     """Destination 2 is paid as 3 before month 18, then as 3S."""
     for months, expected in [(17, "1651.29"), (18, "1752.16")]:
@@ -64,6 +68,8 @@ def test_recapito_halfway() -> None:
             level_code="2",
             category=WorkerCategory.OPERAIO,
             contract_type=Apprentice(months, hired_on_unemployment_benefit=False),
-            employment_period=EmploymentPeriod(date(2024, 10 if months == 17 else 9, 1)),
+            employment_period=EmploymentPeriod(
+                date(2024, 10 if months == 17 else 9, 1)
+            ),
         )
         assert amounts(result, "base_salary") == [Decimal(expected)]

@@ -27,12 +27,27 @@ pytestmark = pytest.mark.census("carta-cartone-assocarta")
 @pytest.mark.parametrize(
     ("category", "contract", "advance", "clause", "amounts"),
     [
-        (WorkerCategory.OPERAIO, Permanent(), "yes", "Art. 70(b)",
-         ("214.05", "46.47", "20.01")),
-        (WorkerCategory.IMPIEGATO, Permanent(), "no", "Art. 91",
-         ("214.05", "46.47", "20.01")),
-        (WorkerCategory.OPERAIO, Apprentice(0, "triennale"), "no", "Apprenticeship",
-         ("149.84", "32.53", "15.28")),
+        (
+            WorkerCategory.OPERAIO,
+            Permanent(),
+            "yes",
+            "Art. 70(b)",
+            ("214.05", "46.47", "20.01"),
+        ),
+        (
+            WorkerCategory.IMPIEGATO,
+            Permanent(),
+            "no",
+            "Art. 91",
+            ("214.05", "46.47", "20.01"),
+        ),
+        (
+            WorkerCategory.OPERAIO,
+            Apprentice(0, "triennale"),
+            "no",
+            "Apprenticeship",
+            ("149.84", "32.53", "15.28"),
+        ),
     ],
     ids=["manual", "clerical", "apprentice"],
 )

@@ -261,7 +261,7 @@
     {
       "id": "base_salary",
       "variant": "letter_b_custodians",
-      "clause": "Artt. 8 A e 14 B",
+      "clause": "Artt. 8 A e 14 B; Annex F point 3, PDF pp. 176–177, corroborates the proportions for APE only",
       "text": 0,
       "page": 33,
       "quote": "per i quali valgono i minimi di paga base oraria di cui alla lettera b) della medesima tabella;",
@@ -2313,17 +2313,6 @@
       "quote": "La premialità, che sarà determinata a livello territoriale, avverrà mediante una ri-\nduzione della percentuale di contribuzione",
       "requirement_ids": [
         "training_safety_fund_level_1_share_reduction"
-      ]
-    },
-    {
-      "id": "base_salary",
-      "variant": "discontinuous_ape_shares",
-      "clause": "Annex F, point 3",
-      "text": 0,
-      "page": 177,
-      "quote": "rispettivamente al 90% ed all’80% di quello dell’operaio comune.",
-      "requirement_ids": [
-        "base_salary_discontinuous_ape_shares"
       ]
     }
   ],

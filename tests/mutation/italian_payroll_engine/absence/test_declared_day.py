@@ -114,6 +114,7 @@ def test_selects_whole_days_without_promoting_provenance() -> None:
     assert _RULE.provenance is _DERIVED
 
 
+@pytest.mark.census("assicurazioni-ania")
 def test_separate_declared_thirtieth_keeps_the_ordinary_rule() -> None:
     """The previous rejection becomes an EUR 80 deduction with a notice."""
     work = load_ccnl("assicurazioni-ania").work_rules

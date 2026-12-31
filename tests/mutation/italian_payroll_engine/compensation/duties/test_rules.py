@@ -78,8 +78,10 @@ def _starts(request: PeriodCalculationRequest, kind: RunKind) -> list[tuple[int,
     return [(s.starts_on.day, s.level_code) for s in split.month_segments]
 
 
+@pytest.mark.census("autoferrotranvieri-internavigatori")
 @pytest.mark.parametrize(
-    ("replacement", "expected"), [(False, "35.32"), (True, "0")],
+    ("replacement", "expected"),
+    [(False, "35.32"), (True, "0")],
     ids=["reggenza", "substitution"],
 )
 def test_reggenza_excludes_substitution(replacement: bool, expected: str) -> None:
