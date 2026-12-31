@@ -215,6 +215,13 @@ class NoticeRules(BaseModel):
     provenance: RuleProvenance
 
     @model_validator(mode="after")
+    def _band_only_start(self) -> Self:
+        if self.starts is NoticeStart.NEXT_WORKING_WEEK:
+            msg = "set the next working week start on the scheduled-hour band"
+            raise ValueError(msg)
+        return self
+
+    @model_validator(mode="after")
     def _ordered(self) -> Self:
         if self.apprentice_end_by_level and self.apprentice_end_days is not None:
             msg = "the notice at the end of the training is in days or by level"

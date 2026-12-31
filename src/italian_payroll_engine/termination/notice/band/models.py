@@ -170,6 +170,9 @@ class NoticeBand(BaseModel):
 
     @model_validator(mode="after")
     def _scheduled_weeks(self) -> Self:
+        if self.starts is NoticeStart.NEXT_WORKING_WEEK and not self.scheduled_hours:
+            msg = "the next working week start requires scheduled-hour notice"
+            raise ValueError(msg)
         if self.scheduled_hours and any((
             self.days % 7,
             self.months,

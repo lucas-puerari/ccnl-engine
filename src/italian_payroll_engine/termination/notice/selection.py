@@ -347,7 +347,13 @@ def _employer_period(
     starts = present(terms.rules).start_of(band, event.received_on)
     period = deferred(
         lambda day: period_of(
-            band, day, starts, terms.week_days, terms.holidays, terms.absences
+            band,
+            day,
+            starts,
+            terms.week_days,
+            terms.holidays,
+            terms.absences,
+            work_pattern=terms.work_pattern,
         ),
         event.received_on,
         terms.deferral if cause is TerminationCause.DISMISSAL else (),
