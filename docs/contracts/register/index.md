@@ -156,7 +156,7 @@ Per esempio `105 / 13 / 0 / 0`: 105 verificate, 13 derivate, nessuna presunta o 
 | 119 | V925 | [CCNL Lavoratori Dipendenti Organizzazioni Sindacali (UNSIC/CONFSAL)](ooss-unsic-confsal.md) | Organizzazioni sindacali nazionali e territoriali | 5.272 | 2023 | ✅ | — | 25 / 12 / 0 / 0 | 2 su 91 | 📝 |
 | 120 | I481 | [CCNL Agenzie Marittime Raccomandatarie, Agenzie Aeree e Mediatori Marittimi](agenzie-marittime-i481.md) | Agenzie marittime e aeree | 5.018 | 2024 | ✅ | — | 13 / 32 / 0 / 0 | 8 su 90 | 📝 |
 | 121 | A131 | [CCNL Consorzi di Bonifica (SNEBI-FLAI-FAI-FILBI)](consorzi-di-bonifica-snebi.md) | Agricoltura | circa 4.000 | 2025 | ✅ | — | 65 / 9 / 0 / 0 | 12 su 217 | 📝 |
-| 122 | A051 | [CCNL Attivita Agromeccaniche (Contoterzismo) CAI Agromec-FAI-FLAI-UILA](contoterzismo-caiagromec.md) | Agricoltura | circa 4.000 | 2024 | ⚠️ | base_salary | 35 / 21 / 0 / 0 | 7 su 59 | 📝 |
+| 122 | A051 | [CCNL Attivita Agromeccaniche (Contoterzismo) CAI Agromec-FAI-FLAI-UILA](contoterzismo-caiagromec.md) | Agricoltura | circa 4.000 | 2024 | ✅ | — | 35 / 21 / 0 / 0 | 7 su 59 | 📝 |
 | 123 | K461 | [CCNL per i lavoratori dipendenti delle aziende termali](aziende-termali-federterme.md) | turismo termale | 3.950 | 2024 | ✅ | — | 106 / 0 / 0 / 0 | 85 su 85 | 🤖 |
 | 124 | H0B1 | [CCNL per i dipendenti da agenti immobiliari professionali e mandatari a titolo oneroso](agenti-immobiliari-fiaip.md) | agenzie immobiliari | 3.795 | 2025 | ✅ | — | 45 / 2 / 0 / 0 | 23 su 102 | 📝 |
 | 125 | K721 | [CCNL Servizi Postali in Appalto (ASSOPOSTE)](servizi-postali-appalto-fise.md) | Servizi postali in appalto e recapito | 3.759 | 2023 | ✅ | — | 38 / 25 / 0 / 0 | da leggere | 📝 |

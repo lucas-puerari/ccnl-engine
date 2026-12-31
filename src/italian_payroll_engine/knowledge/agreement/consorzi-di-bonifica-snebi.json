@@ -1475,7 +1475,7 @@
         "impiegato"
       ],
       "ladder": [
-        "D116",
+        "C118",
         "C127",
         "B128_clerk"
       ],
@@ -1507,7 +1507,7 @@
           "section": "Arts. 2, 40 and 41; Annex L art. 6",
           "quote": "spondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a"
         },
-        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination B128, B132, pay D116 in the first year and C127 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations.",
+        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination B128, B132, pay C118 in the first year and C127 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations. Area C lists two profiles: the specialised one at 127 and the operators, workshop and electrical mechanics who enter at 118. They are the first and the second profile below Area B.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -1527,7 +1527,7 @@
         "impiegato"
       ],
       "ladder": [
-        "D116",
+        "C118",
         "C127",
         "B132_clerk"
       ],
@@ -1559,7 +1559,7 @@
           "section": "Arts. 2, 40 and 41; Annex L art. 6",
           "quote": "spondente a due profili professionali inferiori per il primo anno ed a uno\nper i periodi successivi rispetto a quello spettante ai lavoratori addetti a"
         },
-        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination B128, B132, pay D116 in the first year and C127 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations.",
+        "transformation": "Art. 2 orders profiles by duties, not by each seniority parameter, and Art. 41 confirms that adjacent profiles can cross an area boundary. Treat indistinguishable wage groups as one step; use the highest independently attainable lower entry profile where several duties share a place, but exclude seniority-only increases. Annex L leaves the chosen profile blank. This is the worker-favourable parameter mapping where the text does not assign individual job titles to a parameter. With destination B128, B132, pay C118 in the first year and C127 during the remaining training term. Eligibility remains limited to the duties named in Art. 40. Senior-only Area A parameters and C122 are not additional training destinations. Area C lists two profiles: the specialised one at 127 and the operators, workshop and electrical mechanics who enter at 118. They are the first and the second profile below Area B.",
         "extraction": {
           "method": "ai",
           "model": "gpt-6.2-sol",
@@ -5895,7 +5895,7 @@
     "effective_from": "2025-07-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2026/03/06/ccnl-consorzi-di-bonifica-le-tabelle-retributive-aggiornate/",
-    "source_hash": "d4b778bf0fbb331b4bea03f5257d6f31716a7db086e02edf8d2886cbf8041cbb",
+    "source_hash": "31301381369ca35ef1c835ccce7916c800165a34dab1becd6b7977c14bba430a",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

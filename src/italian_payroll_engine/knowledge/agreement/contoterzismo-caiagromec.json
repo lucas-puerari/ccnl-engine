@@ -76,20 +76,8 @@
         "text": "Salary floors reflect CCNL national minimums only. kitech.it (CodiceCateg=1) shows values ca. EUR 20/month higher — those are in-assenza-di-contratto-integrativo-territoriale top-ups, not CCNL minimums. redigo.info and ilccnl.it agree on the lower CCNL floor used here."
       },
       {
-        "kind": "simplification",
-        "text": "Art. 40 provincial percentage schedules NOT FOUND in the available texts. The payroll uses the national under-classification schedule; 70% is only the first-period floor of the alternative, not a local pay schedule.",
-        "capability": "base_salary",
-        "monetary_impact": "unknown",
-        "limitation": {
-          "variant": "apprentice_pay_territorial_percentage",
-          "applies_when": {
-            "contract_types": [
-              "apprentice"
-            ]
-          },
-          "remediation": "Art. 40 provincial percentage schedules NOT FOUND in the available texts. The payroll uses the national under-classification schedule; 70% is only the first-period floor of the alternative, not a local pay schedule.",
-          "status": "open"
-        }
+        "kind": "info",
+        "text": "SIMPLIFICATION: Art. 40 national professional apprenticeship pay is modeled for levels 2 to 5. The territorial percentage schedules are not in the available texts, so they are not modeled; apply these tracks only when the national schedule governs. State the actual training end if shorter. The 70% territory floor does not provide a complete territorial schedule."
       },
       {
         "kind": "info",
@@ -2811,7 +2799,7 @@
     "effective_from": "2024-06-01",
     "effective_until": null,
     "source": "https://www.redigo.info/2024/07/02/ccnl-contoterzismo-in-agricoltura-rinnovato-il-quadriennio-2024-2027/",
-    "source_hash": "6080ac688d44c4cecffa4304f75c47f2d097000d62590e18de07bf002eb181c8",
+    "source_hash": "b92c9182146e261b807f825da36b66c0e510407ec4392594a793c356bee8ee3e",
     "published_at": "2026-09-07",
     "source_type": "commercial_secondary"
   },

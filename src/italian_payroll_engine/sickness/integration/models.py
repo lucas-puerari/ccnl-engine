@@ -26,7 +26,7 @@ from italian_payroll_engine.sickness.comporto.models import (
 )
 from italian_payroll_engine.sickness.event.models import EventPay, YearBandPay
 from italian_payroll_engine.sickness.holiday.models import SicknessHoliday
-from italian_payroll_engine.sickness.hospital.inpatient import InpatientTreatment
+from italian_payroll_engine.sickness.hospital.inpatient.models import InpatientTreatment
 from italian_payroll_engine.sickness.integration.band.models import (
     IndemnityAdditions,
     SicknessDayBand,

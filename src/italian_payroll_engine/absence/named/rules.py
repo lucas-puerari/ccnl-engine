@@ -17,7 +17,9 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.criminal.rules import REASON
 from italian_payroll_engine.absence.inputs import AbsenceEvent
-from italian_payroll_engine.absence.named.vacation import without_hospital_vacation
+from italian_payroll_engine.absence.named.vacation.rules import (
+    without_hospital_vacation,
+)
 from italian_payroll_engine.absence.paid.models import paid_share
 from italian_payroll_engine.absence.policies import (
     FEATURE,

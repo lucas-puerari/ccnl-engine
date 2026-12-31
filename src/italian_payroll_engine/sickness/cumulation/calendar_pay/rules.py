@@ -6,21 +6,11 @@ from datetime import date
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from pydantic import BaseModel, ConfigDict, Field
-
-from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
-
 if TYPE_CHECKING:
+    from italian_payroll_engine.sickness.cumulation.calendar_pay.models import (
+        CalendarFullPay,
+    )
     from italian_payroll_engine.sickness.models import SicknessEpisode
-
-
-class CalendarFullPay(BaseModel):
-    """Full pay for at most ``days`` calendar-year recognised sickness days."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    days: int = Field(ge=1)
-    provenance: RuleProvenance
 
 
 def calendar_pay_rate(

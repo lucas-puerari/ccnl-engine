@@ -10,24 +10,26 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from italian_payroll_engine.absence.models import AbsenceRules
-from italian_payroll_engine.absence.named.vacation import without_hospital_vacation
+from italian_payroll_engine.absence.named.vacation.rules import (
+    without_hospital_vacation,
+)
 from italian_payroll_engine.leave.inputs import LeaveTakenEvent
 from italian_payroll_engine.leave.types import LeaveBucket
 from italian_payroll_engine.provenance.source.rule.models import (
     ProvenanceStatus,
     RuleProvenance,
 )
-from italian_payroll_engine.sickness.cumulation.calendar_full_pay import (
+from italian_payroll_engine.sickness.cumulation.calendar_pay.models import (
     CalendarFullPay,
+)
+from italian_payroll_engine.sickness.cumulation.calendar_pay.rules import (
     calendar_pay_rate,
 )
 from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
 from italian_payroll_engine.sickness.day.models import SickPayRules
 from italian_payroll_engine.sickness.day.rules import SickDayKind, SickDaySegment
-from italian_payroll_engine.sickness.hospital.inpatient import (
-    InpatientTreatment,
-    inpatient_day,
-)
+from italian_payroll_engine.sickness.hospital.inpatient.models import InpatientTreatment
+from italian_payroll_engine.sickness.hospital.inpatient.rules import inpatient_day
 from italian_payroll_engine.sickness.indemnity.loaders import load_sick_pay_rates
 from italian_payroll_engine.sickness.integration.band.models import SicknessDayBand
 from italian_payroll_engine.sickness.integration.models import SicknessRules
@@ -36,7 +38,7 @@ from italian_payroll_engine.sickness.pay.agreed.rules import (
     normal_waiting_pay,
     waiting_global_issues,
 )
-from italian_payroll_engine.sickness.pay.reference.historical import (
+from italian_payroll_engine.sickness.pay.reference.historical.rules import (
     comparator_amount,
     historical_gross,
     historical_pay_issues,

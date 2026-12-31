@@ -61,7 +61,7 @@ from italian_payroll_engine.sickness.owed.rules import kept_share
 from italian_payroll_engine.sickness.pay.agreed.rules import waiting_global_issues
 from italian_payroll_engine.sickness.pay.guarantee.rules import within_wage_guarantee
 from italian_payroll_engine.sickness.pay.handlers import EpisodePay, episode_pay
-from italian_payroll_engine.sickness.pay.reference.historical import (
+from italian_payroll_engine.sickness.pay.reference.historical.rules import (
     historical_pay_issues,
 )
 from italian_payroll_engine.sickness.pay.site_allowance.hospital.rules import (

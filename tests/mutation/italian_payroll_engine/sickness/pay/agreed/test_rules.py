@@ -56,6 +56,7 @@ def _rules(
                 after_probation=True,
                 hospital_employer_share=None,
                 entitlement=None,
+                normal_waiting_until_days=None,
                 owed=SimpleNamespace(
                     missed_check_days=lost_days,
                     missed_check_until_end=False,

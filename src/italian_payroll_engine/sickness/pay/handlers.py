@@ -45,7 +45,7 @@ from italian_payroll_engine.sickness.pay.month.rules import (
     segment_adjustments,
     within_month,
 )
-from italian_payroll_engine.sickness.pay.reference.historical import (
+from italian_payroll_engine.sickness.pay.reference.historical.rules import (
     comparator_amount,
     historical_gross,
 )

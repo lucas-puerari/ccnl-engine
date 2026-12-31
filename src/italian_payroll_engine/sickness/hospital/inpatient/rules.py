@@ -5,26 +5,11 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING
 
-from pydantic import BaseModel, ConfigDict
-
-from italian_payroll_engine.provenance.source.rule.models import RuleProvenance
-from italian_payroll_engine.sickness.integration.band.models import SicknessDayBand
-
 if TYPE_CHECKING:
     from datetime import date
 
     from italian_payroll_engine.sickness.cumulation.rules import CcnlDay
     from italian_payroll_engine.sickness.day.models import SickPayRules
-
-
-class InpatientTreatment(BaseModel):
-    """The ordinary net pay bands substituted only on inpatient dates."""
-
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    bands: tuple[SicknessDayBand, ...]
-    follows_indemnity: bool = False
-    provenance: RuleProvenance
 
 
 def inpatient_day(

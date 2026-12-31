@@ -8,7 +8,7 @@ from decimal import Decimal
 from functools import cached_property
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.sickness.cumulation.calendar_full_pay import (
+from italian_payroll_engine.sickness.cumulation.calendar_pay.rules import (
     calendar_pay_rate,
 )
 from italian_payroll_engine.sickness.cumulation.events import rules as events

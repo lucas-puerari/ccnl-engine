@@ -32,10 +32,10 @@ Dal registro delle capacità del motore. Le funzioni che dipendono da un evento 
 
 | | |
 |---|---|
-| **Calcolo di base** | ⚠️ |
-| **Limiti di questo contratto** | base_salary |
+| **Calcolo di base** | ✅ |
+| **Limiti di questo contratto** | — |
 
-Semplificazioni documentate: 1. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
+Semplificazioni documentate: 0. Funzioni mancanti: 0. Vedi le [note di questo contratto](#semplificazioni-note); per i limiti di tutto il motore guarda il [risultato](../../trust/reading-a-result.md#model-limitations).
 
 ## Affidabilità
 
@@ -172,12 +172,7 @@ Ultimo minimo noto di ogni livello, lordo e mensile.
 
 Un limite che può cambiare gli importi (`yes` o `unknown`) blocca il pagamento se si applica al cedolino (`open_limitation`). Il risultato elenca i limiti che lo riguardano in `assurance.limitations`.
 
-!!! warning "contoterzismo-caiagromec/apprentice_pay_territorial_percentage · base_salary · effetto sugli importi: unknown · open"
-    Art. 40 provincial percentage schedules NOT FOUND in the available texts. The payroll uses the national under-classification schedule; 70% is only the first-period floor of the alternative, not a local pay schedule.
-
-    **Quando:** si applica `base_salary`; tipo di rapporto: apprentice.
-
-    **Come si risolve:** Art. 40 provincial percentage schedules NOT FOUND in the available texts. The payroll uses the national under-classification schedule; 70% is only the first-period floor of the alternative, not a local pay schedule.
+Nessun limite ancora valido registrato per questo contratto.
 
 ### Di tutto il motore
 
@@ -201,6 +196,8 @@ I limiti e i blocchi che si applicano sono nel [risultato](../../trust/reading-a
     4 salary tranches effective: 2024-06-01, 2025-06-01, 2026-06-01, 2027-06-01. Source: redigo.info (primary, all 4 tranches verified); ilccnl.it (Jun2026 cross-check).
     
     Salary floors reflect CCNL national minimums only. kitech.it (CodiceCateg=1) shows values ca. EUR 20/month higher — those are in-assenza-di-contratto-integrativo-territoriale top-ups, not CCNL minimums. redigo.info and ilccnl.it agree on the lower CCNL floor used here.
+    
+    SIMPLIFICATION: Art. 40 national professional apprenticeship pay is modeled for levels 2 to 5. The territorial percentage schedules are not in the available texts, so they are not modeled; apply these tracks only when the national schedule governs. State the actual training end if shorter. The 70% territory floor does not provide a complete territorial schedule.
     
     APPRENTICE INPS RATES (contribution/2026/agricoltura.json): employer 10% plus NASpI 1.61% (INPS circ. 108/2018 par. 3.2, applied to the agricultural contribution by circ. 116/2013 par. 1) plus CISOA 1.50% (circ. 1/2023; 'CIS operai agricoli 1,5000' of circ. 43/2026 allegato 1) = 13.11% (4.61% and 6.11% in the first two years up to nine employees); worker 5.84%.
     

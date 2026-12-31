@@ -18,7 +18,9 @@ from italian_payroll_engine.sickness.comporto.disability.models import (
 from italian_payroll_engine.sickness.comporto.leave.models import LeavePastComporto
 from italian_payroll_engine.sickness.comporto.models import HospitalComportoRule
 from italian_payroll_engine.sickness.comporto.prolonged.models import ProlongedComporto
-from italian_payroll_engine.sickness.cumulation.calendar_full_pay import CalendarFullPay
+from italian_payroll_engine.sickness.cumulation.calendar_pay.models import (
+    CalendarFullPay,
+)
 from italian_payroll_engine.sickness.cumulation.doubling.models import (
     ShortAbsenceDoubling,
 )

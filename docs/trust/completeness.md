@@ -137,7 +137,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [ooss-unsic-confsal](../contracts/register/ooss-unsic-confsal.md#prove) | draft | 2/91 | 89 requisiti, 80 esame | 0 | 3 |
 | [agenzie-marittime-i481](../contracts/register/agenzie-marittime-i481.md#prove) | draft | 8/90 | 82 requisiti, 81 esame | 0 | 3 |
 | [consorzi-di-bonifica-snebi](../contracts/register/consorzi-di-bonifica-snebi.md#prove) | draft | 12/217 | 205 requisiti, 206 esame | 0 | 3 |
-| [contoterzismo-caiagromec](../contracts/register/contoterzismo-caiagromec.md#prove) | draft | 7/59 | 52 requisiti, 51 esame, 1 limiti, 1 funzioni | 0 | 3 |
+| [contoterzismo-caiagromec](../contracts/register/contoterzismo-caiagromec.md#prove) | draft | 7/59 | 52 requisiti, 51 esame | 0 | 3 |
 | [aziende-termali-federterme](../contracts/register/aziende-termali-federterme.md#prove) | ai_verified | 85/85 | 0 | 0 | 3 |
 | [agenti-immobiliari-fiaip](../contracts/register/agenti-immobiliari-fiaip.md#prove) | draft | 23/102 | 79 requisiti, 78 esame | 0 | 3 |
 | [servizi-postali-appalto-fise](../contracts/register/servizi-postali-appalto-fise.md#prove) | draft | 0/2 | 2 requisiti, 1 esame | 0 | 3 |

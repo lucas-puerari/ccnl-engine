@@ -55,7 +55,7 @@ from italian_payroll_engine.sickness.day.worker.rules import (
 )
 from italian_payroll_engine.sickness.history.models import unbroken_since
 from italian_payroll_engine.sickness.holiday.rules import gross_holiday_boundary
-from italian_payroll_engine.sickness.hospital.inpatient import inpatient_day
+from italian_payroll_engine.sickness.hospital.inpatient.rules import inpatient_day
 from italian_payroll_engine.sickness.hospital.rules import paid_share
 from italian_payroll_engine.sickness.owed.rules import owed_treatment
 

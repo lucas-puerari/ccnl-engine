@@ -558,7 +558,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/consorzi-di-bonifica-snebi",
       "ruleset_version": "2026.2",
-      "source_hash": "d4b778bf0fbb331b4bea03f5257d6f31716a7db086e02edf8d2886cbf8041cbb",
+      "source_hash": "31301381369ca35ef1c835ccce7916c800165a34dab1becd6b7977c14bba430a",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/consorzi-di-bonifica-snebi.json.gz"
@@ -575,7 +575,7 @@
       "valid_to": null,
       "ruleset_id": "ccnl/contoterzismo-caiagromec",
       "ruleset_version": "2026.2",
-      "source_hash": "6080ac688d44c4cecffa4304f75c47f2d097000d62590e18de07bf002eb181c8",
+      "source_hash": "b92c9182146e261b807f825da36b66c0e510407ec4392594a793c356bee8ee3e",
       "source_type": "commercial_secondary",
       "owner": "italian-payroll-engine maintainers",
       "wheel_resource": "agreement/contoterzismo-caiagromec.json.gz"
