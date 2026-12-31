@@ -50,7 +50,11 @@ _AGENCY_INCREASES = (
 
 
 def _monthly(annual: str) -> Decimal:
-    """Convert the source's annual units without intermediate rounding."""
+    """Convert the source's annual units without intermediate rounding.
+
+    Returns:
+        The unrounded monthly salary.
+    """
     return Decimal(annual) / 12
 
 

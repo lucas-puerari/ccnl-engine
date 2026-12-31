@@ -178,9 +178,12 @@
       "discriminant": "five_day",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/default_annual_days",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 28-day default is present; no exact five-day entitlement test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five-2027]"
+      ],
+      "remediation": "Check 28 days per complete year on a normal five-day week before and after the renewal."
     },
     {
       "id": "annual_leave_fixed_term",
@@ -221,11 +224,16 @@
         "section": "Art. 21(4)"
       },
       "discriminant": "holiday_recovery",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/permits",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Accrue four suppressed-holiday recovery days. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five-2027]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six-2027]"
+      ],
+      "remediation": "Keep four recovery days in a distinct balance: 28.8 hours on five days, 24 hours on six."
     },
     {
       "id": "annual_leave_new_public_hire_five_days_2026",
@@ -238,9 +246,13 @@
       "discriminant": "new_public_hire_five_days_2026",
       "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/entitlement_tiers",
       "calculation": "annual_leave",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "26-day tier ends 2027-01-01; engine uses employer seniority rather than service at any PA; correct seniority and add exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five-first-public-hire]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five-2027]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[five]"
+      ],
+      "remediation": "Use 26 days through 2026 for first entrants below three years of qualifying service; state prior public service in seniority."
     },
     {
       "id": "annual_leave_new_public_hire_six_days_2026",
@@ -251,11 +263,15 @@
         "section": "Art. 21(4)"
       },
       "discriminant": "new_public_hire_six_days_2026",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "26-day tier is for five-day weeks only; six-day 30-day tier is missing; add it and an exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six-first-public-hire]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six-2027]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six]"
+      ],
+      "remediation": "Use 30 days through 2026 for first entrants on six days; drop that lower tier from January 2027."
     },
     {
       "id": "annual_leave_part_time_horizontal",
@@ -266,11 +282,13 @@
         "section": "Art. 29(9)"
       },
       "discriminant": "part_time_horizontal",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_part_time_leave_uses_scheduled_days_not_pay_share[horizontal]"
+      ],
+      "remediation": "Keep the same holiday count on five short days while paying the worker at their 60% salary."
     },
     {
       "id": "annual_leave_part_time_vertical",
@@ -281,11 +299,13 @@
         "section": "Art. 29(10)"
       },
       "discriminant": "part_time_vertical",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/vertical_week_prorated",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_part_time_leave_uses_scheduled_days_not_pay_share[vertical]"
+      ],
+      "remediation": "Apply the theoretical working-day ratio to leave; three days out of five give 16.8 days annually."
     },
     {
       "id": "annual_leave_payout_involuntary",
@@ -296,11 +316,14 @@
         "section": "Dichiarazione congiunta n. 5"
       },
       "discriminant": "payout_involuntary",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Limit unused leave termination payout to involuntary inability. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_unused_leave_cashout_requires_involuntary_inability[refused]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_unused_leave_cashout_requires_involuntary_inability[certified]"
+      ],
+      "remediation": "Require a declared inability not attributable to the worker before any residual leave is monetized."
     },
     {
       "id": "annual_leave_shift_allowance",
@@ -326,11 +349,14 @@
         "section": "Art. 21(3)"
       },
       "discriminant": "six_day",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/week_days_annual_days",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Five-day default exists but specific prorating or six-day entitlement is not configured; add variant rule and exact test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six]",
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_annual_entitlements_on_five_and_six_days[six-2027]"
+      ],
+      "remediation": "Credit 32 annual days on the six-day schedule rather than using the five-day default."
     },
     {
       "id": "annual_leave_termination_payout",
@@ -341,11 +367,13 @@
         "section": "Art. 21(12)"
       },
       "discriminant": "termination_payout",
-      "rule": "ccnl/funzioni-centrali-aran:annual_leave (no bundle value/reader)",
+      "rule": "repo/src/italian_payroll_engine/knowledge/agreement/funzioni-centrali-aran.json#/work_rules/leave_rules/termination",
       "calculation": "annual_leave",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Calculate accrued unused leave at termination subject to statutory limits. Add a collected variant-specific test. The clause-specific value and engine reader are missing; implement them and add a collected CCNL-specific clause test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/leave/test_ministries_annual_leave_text.py::test_unused_leave_cashout_requires_involuntary_inability[certified]"
+      ],
+      "remediation": "Pay certified residual days only at cessation using the contractual day quota, without paying recovery days."
     },
     {
       "id": "attendance_late_unrecovered",

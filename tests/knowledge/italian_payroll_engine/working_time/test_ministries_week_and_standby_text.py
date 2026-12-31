@@ -22,7 +22,8 @@ _DAY = date(2026, 3, 10)
 def test_normal_work_week_has_36_hours() -> None:
     """c84769 art. 17(1) p. 24 supplies 36 hours, not the general 40."""
     rules = load_ccnl(_CCNL).work_rules
-    assert rules is not None and rules.time_supplements is not None
+    assert rules is not None
+    assert rules.time_supplements is not None
     normal = rules.time_supplements.normal_week
     assert normal is not None
     assert normal.hours_at(_LEVEL, _DAY) == Decimal(36)

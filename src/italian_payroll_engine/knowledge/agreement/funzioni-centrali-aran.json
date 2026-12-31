@@ -1834,7 +1834,7 @@
     "effective_from": "2022-05-09",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2025/01/CCNL_L_C_FC_2022_2024.pdf",
-    "source_hash": "95300e2de37fc6a7d5efe91d9feb26c10f069b968e18ba68c60ba1dce4361222",
+    "source_hash": "5e7eed9ec5e051e989fc10494c130b0fb615b7ca5a8764d27f15be0fa9d029c5",
     "published_at": "2026-09-07",
     "source_type": "institutional_secondary"
   },
@@ -2758,6 +2758,164 @@
           "review_id": "2026-10-12-ai"
         },
         "transformation": "28 days on a five-day week (c. 2); 26 for a worker hired for the first time in a public administration, for the first three years of service (cc. 4-5). From 1 January 2027 art. 21 of the CCNL 2025-2027 (p. 31: 'Il presente articolo entra in vigore il 1° gennaio 2027') gives 28 days to every worker: the 26-day tier ends on that day. The CCNL counts the three years in any public administration ('a qualsiasi titolo prestato' / 'presso una qualsiasi pubblica amministrazione'); the tiers read the seniority with this employer, so a worker with earlier public service gets 26 (30) days when the text gives 28 (32): state the seniority with the earlier public service included."
+      },
+      "week_days_annual_days": [
+        {
+          "days": 6,
+          "annual_days": "32",
+          "entitlement_tiers": [
+            {
+              "service_months_min": 0,
+              "annual_days": "30",
+              "valid_until": "2027-01-01"
+            },
+            {
+              "service_months_min": 36,
+              "annual_days": "32"
+            }
+          ],
+          "permit_hours": [
+            {
+              "bucket": "ex_festivita",
+              "hours": "24",
+              "provenance": {
+                "status": "derived",
+                "location": {
+                  "source_document": {
+                    "document_id": "cnel-c246097",
+                    "title": "CCNL Comparto Funzioni Centrali 2025-2027",
+                    "kind": "amministrazione",
+                    "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+                    "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                    "published_on": "2026-08-06"
+                  },
+                  "page": "29",
+                  "section": "Art. 21(4)",
+                  "quote": "A tutti i dipendenti sono altresì attribuite quattro giornate di riposo"
+                },
+                "extraction": {
+                  "method": "ai",
+                  "model": "gpt-6.2-sol",
+                  "extraction_timestamp": "2026-12-31T03:31:34.641299+00:00",
+                  "verification_status": "unverified"
+                },
+                "transformation": "Four recovery days annually on both schedules; c209278 art. 21(6), p. 33 before 2027. Convert to the ordinary full-time daily hours for each schedule, and keep the recovery balance out of cashout."
+              }
+            }
+          ],
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c246097",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "29",
+              "section": "Art. 21(3)",
+              "quote": "periodo di ferie è di 32 giorni"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:31:34.641598+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "32 days for a six-day week. Before 2027, c209278 art. 21(3-5), pp. 32-33 gives 30 days in the first three years of service across public employers (state qualifying seniority), then 32."
+          }
+        }
+      ],
+      "vertical_week_prorated": true,
+      "permits": [
+        {
+          "bucket": "ex_festivita",
+          "annual_hours": [
+            {
+              "hours": "28.8"
+            }
+          ],
+          "month_credit": "more_than_half",
+          "provenance": {
+            "status": "derived",
+            "location": {
+              "source_document": {
+                "document_id": "cnel-c246097",
+                "title": "CCNL Comparto Funzioni Centrali 2025-2027",
+                "kind": "amministrazione",
+                "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+                "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+                "published_on": "2026-08-06"
+              },
+              "page": "29",
+              "section": "Art. 21(4)",
+              "quote": "A tutti i dipendenti sono altresì attribuite quattro giornate di riposo"
+            },
+            "extraction": {
+              "method": "ai",
+              "model": "gpt-6.2-sol",
+              "extraction_timestamp": "2026-12-31T03:31:34.641299+00:00",
+              "verification_status": "unverified"
+            },
+            "transformation": "Four recovery days annually on both schedules; c209278 art. 21(6), p. 33 before 2027. Convert to the ordinary full-time daily hours for each schedule, and keep the recovery balance out of cashout."
+          }
+        }
+      ],
+      "ferie_accrual": {
+        "month_credit": "more_than_half",
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-c246097",
+              "title": "CCNL Comparto Funzioni Centrali 2025-2027",
+              "kind": "amministrazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+              "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+              "published_on": "2026-08-06"
+            },
+            "page": "29",
+            "section": "Art. 21(5)",
+            "quote": "La frazione di mese\nsuperiore a quindici giorni è considerata a tutti gli effetti come mese intero."
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:31:34.641723+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "Credit one twelfth for service longer than 15 days. This was already set in c209278 art. 21(7), p. 33."
+        }
+      },
+      "termination": {
+        "ferie_divisor": "30",
+        "permits_hourly": false,
+        "requires_cashout_eligibility": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "cnel-c246097",
+              "title": "CCNL Comparto Funzioni Centrali 2025-2027",
+              "kind": "amministrazione",
+              "url": "https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/246097",
+              "sha256": "1a8142a37a08f1ed6558b4cd0b05f35fb9638ac14ef2a8ccc98c3b494824033e",
+              "published_on": "2026-08-06"
+            },
+            "page": "30",
+            "section": "Art. 21(12)",
+            "quote": "monetizzabili solo all’atto della cessazione del rapporto di lavoro"
+          },
+          "extraction": {
+            "method": "ai",
+            "model": "gpt-6.2-sol",
+            "extraction_timestamp": "2026-12-31T03:31:34.641836+00:00",
+            "verification_status": "unverified"
+          },
+          "transformation": "Use c209278 art. 29(4) p. 46 for the daily wage. Cash out only at cessation when the employer certifies involuntary inability, as in c209278 joint declaration 5 p. 34. Do not monetize recovery days."
+        }
       }
     },
     "sickness_rules": {
