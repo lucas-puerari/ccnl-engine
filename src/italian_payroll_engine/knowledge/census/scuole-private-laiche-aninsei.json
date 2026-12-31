@@ -3,6 +3,21 @@
   "ccnl_id": "scuole-private-laiche-aninsei",
   "requirements": [
     {
+      "id": "absence_deduction_daily_quota",
+      "institute": "absence_deduction",
+      "variant": "daily_quota",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 27"
+      },
+      "discriminant": "daily_quota",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Signed daily quota is monthly pay divided by 26 (EUR 52.08 at March 2026 level II). General unpaid-day posting clause NOT FOUND; the derived quota cannot auto-post a day."
+    },
+    {
       "id": "annual_leave_accrual_partial",
       "institute": "annual_leave",
       "variant": "accrual_partial",
@@ -1186,9 +1201,12 @@
       "discriminant": "days_11_180",
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
       "calculation": "src/italian_payroll_engine: sickness",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "The 100% full_pay_integration_rate is consumed; add a CCNL-specific test for payroll days 11–180 and INPS offsets (the existing comporto test only checks 180-day job protection)."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_one_ten_and_eleven[12-403.61-195.59]",
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_180_and_181"
+      ],
+      "remediation": "Recheck the bands and separate INPS share on amendment."
     },
     {
       "id": "sickness_days_1_10",
@@ -1201,9 +1219,27 @@
       "discriminant": "days_1_10",
       "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
       "calculation": "src/italian_payroll_engine: sickness",
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_one_ten_and_eleven[2-39.06-0.00]",
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_sickness_days_one_ten_and_eleven[11-351.53-171.14]"
+      ],
+      "remediation": "Recheck the bands and separate INPS share on amendment."
+    },
+    {
+      "id": "sickness_unpaid_extension",
+      "institute": "sickness",
+      "variant": "unpaid_extension",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 43"
+      },
+      "discriminant": "unpaid_extension",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.sickness_rules",
+      "calculation": "sickness",
       "state": "absent",
       "scenarios": [],
-      "remediation": "The consumed carenza_integration_rate is 1.00, not the signed 75% total for days 1–10. Correct the band/INPS offsets and add a CCNL-specific days-1–10 payroll test; the existing comporto test checks only job protection."
+      "remediation": "Track documented employee request for up to six unpaid months after 180 days; the period counts for no contractual purpose. No daily wage is due in this extension."
     },
     {
       "id": "solidarity_integration_lost_pay_half",
@@ -1965,6 +2001,21 @@
       "remediation": "The bundle has only the global 165 hourly divisor, not the working_hours/tutor_34 roster/annual limit or role selection. Model the Art. 33 hours and calculation in the bundle and engine; add a CCNL-specific hours test."
     },
     {
+      "id": "workplace_injury_clinical_recovery",
+      "institute": "workplace_injury",
+      "variant": "clinical_recovery",
+      "source": {
+        "document_id": "foe-it-files-2024-07-ccnl-aninsei_2024-2027cd-pdf",
+        "section": "Parte II, Art. 44"
+      },
+      "discriminant": "clinical_recovery",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Retain job and all contractual seniority until insurer-certified clinical recovery, including after day 180 (zero employer top-up from day 181); use statutory temporary-indemnity duration for occupational disease."
+    },
+    {
       "id": "workplace_injury_first_180",
       "institute": "workplace_injury",
       "variant": "first_180",
@@ -1973,11 +2024,14 @@
         "section": "Parte II, Art. 44"
       },
       "discriminant": "first_180",
-      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#[not modelled]",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/scuole-private-laiche-aninsei.json#work_rules.insured_absence.injury",
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
-      "scenarios": [],
-      "remediation": "Model the Parte II, Art. 44 workplace_injury/first_180 values, eligibility and calculation in the bundle and engine; add a CCNL-specific test. No clause value or selector exists in the bundle."
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_injury_waiting_and_first_insured_day",
+        "tests/knowledge/italian_payroll_engine/absence/test_aninsei_service_gaps_text.py::test_injury_days_180_and_181"
+      ],
+      "remediation": "Amounts and day cutoff are tested. Require INAIL recognition for contractual integration and distinguish occupational disease, which has statutory pay only. An unrecognized fourth day could wrongly pay EUR 18.30 employer integration at March 2026 level II."
     }
   ]
 }

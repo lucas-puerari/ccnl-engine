@@ -16,7 +16,7 @@ from datetime import timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, Literal
 
-from italian_payroll_engine.compensation.hourly.base import (
+from italian_payroll_engine.compensation.hourly.base.rules import (
     hour_pay,
     percentage_due,
     percentage_hourly_base,

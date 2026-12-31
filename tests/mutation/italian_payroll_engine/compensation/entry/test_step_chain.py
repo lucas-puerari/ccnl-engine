@@ -12,7 +12,9 @@ from italian_payroll_engine.compensation.entry.step.rules import (
     hired_within_wait,
     step_started_on,
 )
-from italian_payroll_engine.compensation.entry.transition import transitioned_level
+from italian_payroll_engine.compensation.entry.transition.rules import (
+    transitioned_level,
+)
 from italian_payroll_engine.inputs import Permanent
 
 _RIDERS = "logistica-trasporto-confetra-viaggiante"

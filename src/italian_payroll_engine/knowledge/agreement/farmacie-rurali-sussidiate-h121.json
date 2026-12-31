@@ -2197,7 +2197,7 @@
     "effective_from": "2021-11-01",
     "effective_until": null,
     "source": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
-    "source_hash": "49e7666f3a297ea2bfcf7c58618950d51acff9a67934c276ba6d5d8a2ecac8b7",
+    "source_hash": "d728cdb0e31fc4a0444b9dba5593ad4d401307bad1522978e20bb5391a129d4b",
     "published_at": "2026-11-01",
     "source_type": "contracting_party"
   },
@@ -2779,19 +2779,23 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-farmacie-private-2021",
-            "title": "CCNL Farmacie Private (MNLF / Federfarma) 2021",
-            "kind": "tabella_retributiva",
-            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf"
+            "document_id": "farmacie-private-ccnl-2021",
+            "title": "CCNL 7 settembre 2021, riproduzione MNLF",
+            "kind": "associazione",
+            "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+            "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
           },
-          "section": "Art. orario — divisore mensile standard"
+          "section": "Artt. 33 and 57",
+          "page": "25",
+          "quote": "si ottiene dividendo l’importo mensile per il divisore convenzionale 26"
         },
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-08T00:00:00",
           "verification_status": "unverified",
           "effective_from": "2021-01-01"
-        }
+        },
+        "note": "Art. 33 p. 18 specifies the actual daily wage for unjustified absence. Art. 57 also gives 173 hours at 40 hours per week. The derived day rule is cited but will not auto-post."
       }
     },
     "leave_rules": {
@@ -3263,6 +3267,30 @@
             "verification_status": "verified",
             "review_id": "2026-11-16-ai-farmacie-rurali-sussidiate-h121-time-supplements"
           }
+        }
+      }
+    },
+    "insured_absence": {
+      "injury": {
+        "carenza_rate": "1",
+        "integration_rate": "1",
+        "average_pay": true,
+        "advanced": true,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "farmacie-private-ccnl-2021",
+              "title": "CCNL 7 settembre 2021, riproduzione MNLF",
+              "kind": "associazione",
+              "url": "https://www.mnlf.it/documenti/ContrattoCollettivoNazionalediLavorodeidipendentidafarmaciaprivata2021.pdf",
+              "sha256": "b6798989a01293d9629dc61f8cb56faeb07f4f5eb4d447526b911c761ac40214"
+            },
+            "section": "Artt. 43-45",
+            "page": "20-22",
+            "quote": "Nel caso di infortunio sul lavoro il trattamento retributivo riconosciuto al dipendente sarà integrato al 100%."
+          },
+          "note": "Use the worker-favourable full waiting pay, and the INAIL daily basis on indemnified days (art. 44: “si ottiene applicando i criteri adottati dall’INPS e dall’INAIL”). Advance the full INAIL amount with a zero floor on the top-up. Separate injury retention and actual insurer earnings are not modelled."
         }
       }
     }

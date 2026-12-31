@@ -8,7 +8,9 @@ from typing import TYPE_CHECKING
 
 from italian_payroll_engine.absence.insured.recall.rules import unpaid_days
 from italian_payroll_engine.balance.opening.rules import opening_state_issue
-from italian_payroll_engine.compensation.hourly.inclusive import inclusive_tfr_excluded
+from italian_payroll_engine.compensation.hourly.inclusive.rules import (
+    inclusive_tfr_excluded,
+)
 from italian_payroll_engine.employment.inputs import FixedTerm
 from italian_payroll_engine.employment.spell.models import EmploymentSpell, spells_with
 from italian_payroll_engine.pay_item.rounding.policies import money

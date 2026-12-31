@@ -6,9 +6,11 @@ from dataclasses import replace
 from typing import TYPE_CHECKING, NoReturn
 
 from italian_payroll_engine.catalog.services import resolve_ccnl
-from italian_payroll_engine.compensation.allowance.hourly import pay_hourly_allowances
+from italian_payroll_engine.compensation.allowance.hourly.rules import (
+    pay_hourly_allowances,
+)
 from italian_payroll_engine.compensation.proration.duties.models import LevelPay
-from italian_payroll_engine.compensation.proration.hourly_rules import hourly_ratio
+from italian_payroll_engine.compensation.proration.hourly.rules import hourly_ratio
 from italian_payroll_engine.compensation.proration.month.results import CountedHours
 from italian_payroll_engine.errors import InvalidInputError, UnknownLevelError
 from italian_payroll_engine.period.context.request.chain import base_chain

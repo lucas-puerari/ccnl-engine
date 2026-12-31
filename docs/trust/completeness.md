@@ -6,7 +6,7 @@ Quanto del contratto è coperto dal modello? Leggi i requisiti chiusi sul totale
 
 Apri il registro del CCNL per censimento ed esame del testo. Lo [stato della verifica](what-is-verified.md#completeness-and-readiness) non sostituisce i [confronti indipendenti](validation-matrix.md).
 
-**Completi: 41/137 CCNL**; completi salvo residui dichiarati: 2.
+**Completi: 40/137 CCNL**; completi salvo residui dichiarati: 2.
 
 ## Periodo dichiarato { #declared-window }
 
@@ -18,18 +18,18 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 |---|---|---|---|---|---|
 | [commercio-confcommercio](../contracts/register/commercio-confcommercio.md#prove) | ai_verified | 130/130 | 0 | 0 | 4 |
 | [metalmeccanico-federmeccanica](../contracts/register/metalmeccanico-federmeccanica.md#prove) | ai_verified | 104/104 | 0 | 0 | 3 |
-| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 71/71 | 1 esame | 0 | 3 |
-| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 140/140 | 18 esame | 0 | 3 |
-| [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 171/171 | 2 esame | 0 | 3 |
-| [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 140/140 | 1 esame | 0 | 3 |
-| [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 132/132 | 0 | 0 | 3 |
+| [afam-aran](../contracts/register/afam-aran.md#prove) | draft | 74/77 | 3 requisiti, 4 esame | 0 | 3 |
+| [enti-ricerca-aran](../contracts/register/enti-ricerca-aran.md#prove) | draft | 141/141 | 18 esame | 0 | 3 |
+| [istruzione-ricerca-aran](../contracts/register/istruzione-ricerca-aran.md#prove) | draft | 172/172 | 2 esame | 0 | 3 |
+| [universita-aran](../contracts/register/universita-aran.md#prove) | draft | 141/143 | 2 requisiti, 4 esame | 0 | 3 |
+| [universita-tecnologi-aran](../contracts/register/universita-tecnologi-aran.md#prove) | draft | 133/133 | 1 esame | 0 | 3 |
 | [lavoro-domestico-convivente](../contracts/register/lavoro-domestico-convivente.md#prove) | ai_verified | 69/69 | 0 | 0 | 5 |
 | [lavoro-domestico-convivente-orario-ridotto](../contracts/register/lavoro-domestico-convivente-orario-ridotto.md#prove) | ai_verified | 68/68 | 0 | 0 | 4 |
 | [lavoro-domestico-non-convivente](../contracts/register/lavoro-domestico-non-convivente.md#prove) | ai_verified | 69/69 | 0 | 0 | 5 |
 | [operai-agricoli-florovivaisti](../contracts/register/operai-agricoli-florovivaisti.md#prove) | ai_verified | 148/148 | 0 | 0 | 3 |
 | [pubblici-esercizi-fipe-angem](../contracts/register/pubblici-esercizi-fipe-angem.md#prove) | ai_verified | 153/153 | 0 | 0 | 3 |
 | [pubblici-esercizi-fipe-angem-ristorazione-collettiva](../contracts/register/pubblici-esercizi-fipe-angem-ristorazione-collettiva.md#prove) | ai_verified | 122/122 | 0 | 0 | 3 |
-| [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 11/125 | 114 requisiti, 114 esame | 0 | 3 |
+| [agenzie-viaggio-fiavet](../contracts/register/agenzie-viaggio-fiavet.md#prove) | draft | 15/127 | 112 requisiti, 111 esame | 0 | 3 |
 | [turismo-federalberghi](../contracts/register/turismo-federalberghi.md#prove) | ai_verified | 169/169 | 0 | 0 | 3 |
 | [turismo-federalberghi-alberghi-minori](../contracts/register/turismo-federalberghi-alberghi-minori.md#prove) | ai_verified | 167/167 | 0 | 0 | 3 |
 | [sanita-aran](../contracts/register/sanita-aran.md#prove) | draft | 116/132 | 16 requisiti, 18 esame | 0 | 4 |
@@ -44,7 +44,7 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [edilizia-ance](../contracts/register/edilizia-ance.md#prove) | ai_verified | 302/302 | 0 | 0 | 4 |
 | [edilizia-ance-impiegati](../contracts/register/edilizia-ance-impiegati.md#prove) | ai_verified | 89/89 | 0 | 0 | 3 |
 | [studi-professionali-confprofessioni](../contracts/register/studi-professionali-confprofessioni.md#prove) | ai_verified | 151/151 | 0 | 0 | 3 |
-| [bancari-abi](../contracts/register/bancari-abi.md#prove) | draft | 270/271 | 1 requisiti, 2 esame, 1 funzioni | 0 | 4 |
+| [bancari-abi](../contracts/register/bancari-abi.md#prove) | draft | 270/271 | 1 requisiti, 1 esame | 0 | 4 |
 | [chimica-farmaceutica-federchimica](../contracts/register/chimica-farmaceutica-federchimica.md#prove) | ai_verified | 157/157 | 0 | 0 | 4 |
 | [alimentari-federalimentare](../contracts/register/alimentari-federalimentare.md#prove) | draft | 40/331 | 291 requisiti, 294 esame | 0 | 3 |
 | [dmo-federdistribuzione](../contracts/register/dmo-federdistribuzione.md#prove) | ai_verified | 153/153 | 0 | 0 | 4 |
@@ -69,14 +69,14 @@ Dal 2026-01-01 al 2027-12-31. In attesa del rinnovo si usano le ultime tabelle d
 | [edilizia-cooperative-ancpl](../contracts/register/edilizia-cooperative-ancpl.md#prove) | ai_verified | 111/111 | 0 | 0 | 3 |
 | [impiegati-tecnici-agricoli](../contracts/register/impiegati-tecnici-agricoli.md#prove) | ai_verified | 74/74 | 0 | 0 | 3 |
 | [legno-lapidei-artigianato-confartigianato](../contracts/register/legno-lapidei-artigianato-confartigianato.md#prove) | ai_verified | 203/203 | 0 | 0 | 3 |
-| [farmacie-private-h121](../contracts/register/farmacie-private-h121.md#prove) | draft | 14/90 | 76 requisiti, 74 esame | 0 | 3 |
-| [farmacie-rurali-sussidiate-h121](../contracts/register/farmacie-rurali-sussidiate-h121.md#prove) | draft | 12/70 | 58 requisiti, 59 esame | 0 | 3 |
-| [distribuzione-cooperativa-ancc](../contracts/register/distribuzione-cooperativa-ancc.md#prove) | draft | 4/73 | 69 requisiti, 70 esame | 0 | 3 |
-| [trasporto-ferroviario-agens](../contracts/register/trasporto-ferroviario-agens.md#prove) | draft | 12/150 | 138 requisiti, 139 esame | 0 | 3 |
+| [farmacie-private-h121](../contracts/register/farmacie-private-h121.md#prove) | draft | 14/91 | 77 requisiti, 74 esame | 0 | 3 |
+| [farmacie-rurali-sussidiate-h121](../contracts/register/farmacie-rurali-sussidiate-h121.md#prove) | draft | 12/70 | 58 requisiti, 58 esame | 0 | 3 |
+| [distribuzione-cooperativa-ancc](../contracts/register/distribuzione-cooperativa-ancc.md#prove) | draft | 4/77 | 73 requisiti, 73 esame | 0 | 3 |
+| [trasporto-ferroviario-agens](../contracts/register/trasporto-ferroviario-agens.md#prove) | draft | 13/152 | 139 requisiti, 139 esame | 0 | 3 |
 | [edilizia-pmi-confapi-aniem](../contracts/register/edilizia-pmi-confapi-aniem.md#prove) | ai_verified | 126/126 | 0 | 0 | 3 |
 | [grafica-editoria-aieg](../contracts/register/grafica-editoria-aieg.md#prove) | draft | 18/164 | 146 requisiti, 146 esame, 1 funzioni | 0 | 3 |
 | [terziario-confesercenti](../contracts/register/terziario-confesercenti.md#prove) | ai_verified | 256/256 | 0 | 0 | 4 |
-| [scuole-private-laiche-aninsei](../contracts/register/scuole-private-laiche-aninsei.md#prove) | draft | 24/128 | 104 requisiti, 103 esame | 0 | 3 |
+| [scuole-private-laiche-aninsei](../contracts/register/scuole-private-laiche-aninsei.md#prove) | draft | 26/131 | 105 requisiti, 103 esame | 0 | 3 |
 | [elettrico-elettricita-futura](../contracts/register/elettrico-elettricita-futura.md#prove) | draft | 12/246 | 234 requisiti, 235 esame | 0 | 3 |
 | [cooperative-consorzi-agricoli](../contracts/register/cooperative-consorzi-agricoli.md#prove) | draft | 19/141 | 122 requisiti, 124 esame | 0 | 3 |
 | [assicurazioni-ania](../contracts/register/assicurazioni-ania.md#prove) | draft | 11/192 | 181 requisiti, 181 esame | 0 | 3 |

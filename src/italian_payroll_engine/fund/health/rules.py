@@ -6,7 +6,7 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import TYPE_CHECKING
 
-from italian_payroll_engine.compensation.hourly.base import hourly_elements
+from italian_payroll_engine.compensation.hourly.base.rules import hourly_elements
 from italian_payroll_engine.compensation.hourly.services import run_percentages
 from italian_payroll_engine.decision.models import CalculationIssue, CalculationStatus
 from italian_payroll_engine.employment.category.models import WorkerCategory

@@ -15,7 +15,7 @@ from italian_payroll_engine.compensation.home_work.validators import (
     FUND_ELEMENTS,
     home_work_issues,
 )
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.decision.models import CalculationStatus, IssueCause
 from italian_payroll_engine.types import present
 from italian_payroll_engine.variable_pay.commission.rules import with_commission

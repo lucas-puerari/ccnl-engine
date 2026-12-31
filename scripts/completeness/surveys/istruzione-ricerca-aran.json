@@ -1788,6 +1788,17 @@
       ]
     },
     {
+      "id": "termination",
+      "variant": "retiree_pension_increases",
+      "clause": "Art. 5 c. 2, first sentence",
+      "text": 0,
+      "page": 7,
+      "quote": "nei confronti del personale\ncomunque cessato dal servizio, con diritto a pensione, nel periodo di vigenza del\npresente contratto.",
+      "requirement_ids": [
+        "termination_retiree_pension_increases"
+      ]
+    },
+    {
       "id": "termination_tfr",
       "variant": "school_salary_increases",
       "clause": "Art. 5",

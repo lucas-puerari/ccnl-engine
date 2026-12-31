@@ -21,8 +21,12 @@ _PENDING = FactEnforcement.PENDING
 _REPORTED = FactEnforcement.REPORTED
 
 SENIORITY_DEFAULTS: Mapping[str, FieldDefault] = {
-    "SeniorityFact.step_months_adjustment": absence_is_fact(
-        "no documented decision changing the eligibility date of salary steps"
+    "SeniorityFact.step_months_adjustment": requires_fact(
+        "seniority",
+        "seniority.step_months_adjustment",
+        _REPORTED,
+        "a step conditional on assessment is paid as eligible with a "
+        "non-blocking notice; zero confirms an assessment without delay",
     ),
     "SeniorityFact.career_months": requires_fact(
         "base_salary",

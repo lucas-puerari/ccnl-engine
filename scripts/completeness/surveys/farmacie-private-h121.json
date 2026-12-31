@@ -1004,6 +1004,17 @@
       "requirement_ids": [
         "workplace_injury_inail_integration"
       ]
+    },
+    {
+      "id": "absence_deduction",
+      "variant": "unjustified_absence",
+      "clause": "Art. 33",
+      "text": 0,
+      "page": 18,
+      "quote": "trattenuta della retribuzione giornaliera di fatto",
+      "requirement_ids": [
+        "absence_deduction_unjustified_absence"
+      ]
     }
   ],
   "exclusions": [

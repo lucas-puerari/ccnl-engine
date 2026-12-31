@@ -1388,6 +1388,17 @@
     },
     {
       "id": "work_hours",
+      "variant": "attendance_controls",
+      "clause": "Art. 3 c. 4",
+      "text": 0,
+      "page": 5,
+      "quote": "L’osservanza dell’orario di lavoro da parte del dipendente è accertata con efficaci\ncontrolli di tipo automatico.",
+      "requirement_ids": [
+        "work_hours_attendance_controls"
+      ]
+    },
+    {
+      "id": "work_hours",
       "variant": "five_or_six_days",
       "clause": "Art. 3 c. 1",
       "text": 0,
@@ -1487,6 +1498,6 @@
     }
   ],
   "exclusions": [],
-  "perimeter_verified": true,
-  "perimeter_reason": "Permanent university technologists only: sequence governs all pay; applicable latest university legal treatment governs leave, sickness, time and termination. University-area pay and fixed-term employment are excluded."
+  "perimeter_verified": false,
+  "perimeter_reason": "Read the February 2026 sequence, PDF pp. 1-9, including articles 1-7, Annex A and Table A. The contents on p. 3 are not extracted. The university legal-treatment referral is not fully audited, and the 2006-2009 university extract has no usable text on PDF p. 54."
 }

@@ -38,7 +38,7 @@ from italian_payroll_engine.compensation.polling_duty.rules import _divisor
 from italian_payroll_engine.compensation.polling_duty.validators import (
     polling_duty_errors,
 )
-from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
 from italian_payroll_engine.decision.models import (
     CalculationDecision,
     CalculationStatus,

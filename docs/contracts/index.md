@@ -11,18 +11,18 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 |---|---:|---|---:|---|
 | [CCNL Terziario, Distribuzione e Servizi (Confcommercio)](commercio-confcommercio.md) | 2.353.179 | marzo&nbsp;2024 | 130 su 130 | 🤖&nbsp;AI |
 | [CCNL Metalmeccanici e Installatori di Impianti (Federmeccanica-Assistal)](metalmeccanico-federmeccanica.md) | 1.584.560 | novembre&nbsp;2025 | 104 su 104 | 🤖&nbsp;AI |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | 1.254.737 | luglio&nbsp;2026 | 71 su 71 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 140 su 140 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 171 su 171 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | 1.254.737 | luglio&nbsp;2026 | 140 su 140 | 📝&nbsp;Bozza |
-| [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | 1.254.737 | luglio&nbsp;2026 | 132 su 132 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, AFAM (Alta formazione artistica, musicale e coreutica)](afam-aran.md) | 1.254.737 | luglio&nbsp;2026 | 74 su 77 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Enti pubblici di ricerca (ASI compresa)](enti-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 141 su 141 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN](istruzione-ricerca-aran.md) | 1.254.737 | luglio&nbsp;2026 | 172 su 172 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2022-2024 e 2025-2027 (trattamento economico) - ARAN, Università (personale tecnico-amministrativo e CEL)](universita-aran.md) | 1.254.737 | luglio&nbsp;2026 | 141 su 143 | 📝&nbsp;Bozza |
+| [CCNL Comparto Istruzione e Ricerca 2025-2027 (trattamento economico) - ARAN, Università, tecnologi a tempo indeterminato](universita-tecnologi-aran.md) | 1.254.737 | luglio&nbsp;2026 | 133 su 133 | 📝&nbsp;Bozza |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi)](lavoro-domestico-convivente.md) | 804.464 | ottobre&nbsp;2025 | 69 su 69 | 🤖&nbsp;AI |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (conviventi a orario ridotto, art. 14 c. 2)](lavoro-domestico-convivente-orario-ridotto.md) | 804.464 | ottobre&nbsp;2025 | 68 su 68 | 🤖&nbsp;AI |
 | [CCNL Lavoro Domestico — DOMINA/FIDALDO/ASSINDATCOLF (non conviventi)](lavoro-domestico-non-convivente.md) | 804.464 | ottobre&nbsp;2025 | 69 su 69 | 🤖&nbsp;AI |
 | [CCNL Operai Agricoli e Florovivaisti — Coldiretti/Confagricoltura/CIA](operai-agricoli-florovivaisti.md) | circa 600.000 | maggio&nbsp;2026 | 148 su 148 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo](pubblici-esercizi-fipe-angem.md) | 592.364 | giugno&nbsp;2024 | 153 su 153 | 🤖&nbsp;AI |
 | [CCNL per i dipendenti da aziende dei settori Pubblici Esercizi, Ristorazione Collettiva e Commerciale e Turismo - Ristorazione collettiva (aziende dell'art. 1 c. 1 par. II)](pubblici-esercizi-fipe-angem-ristorazione-collettiva.md) | 592.364 | giugno&nbsp;2024 | 122 su 122 | 🤖&nbsp;AI |
-| [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | 562.729 | luglio&nbsp;2024 | 11 su 125 | 📝&nbsp;Bozza |
+| [CCNL Agenzie di Viaggio e Turismo — Fiavet/Confcommercio](agenzie-viaggio-fiavet.md) | 562.729 | luglio&nbsp;2024 | 15 su 127 | 📝&nbsp;Bozza |
 | [CCNL Turismo — Federalberghi/Faita](turismo-federalberghi.md) | 562.729 | luglio&nbsp;2024 | 169 su 169 | 🤖&nbsp;AI |
 | [CCNL Turismo — Federalberghi/Faita - Alberghi a una e due stelle e campeggi minori](turismo-federalberghi-alberghi-minori.md) | 562.729 | luglio&nbsp;2024 | 167 su 167 | 🤖&nbsp;AI |
 | [CCNL Comparto Sanità 2022-2024 — ARAN](sanita-aran.md) | 537.450 | ottobre&nbsp;2025 | 116 su 132 | 📝&nbsp;Bozza |
@@ -62,14 +62,14 @@ Cerca il tuo CCNL: il nome è scritto sulla busta paga. In cima ci sono i contra
 | [CCNL Edilizia — Cooperative (ANCPL/Legacoop/Confcooperative/AGCI)](edilizia-cooperative-ancpl.md) | circa 90.000 | febbraio&nbsp;2025 | 111 su 111 | 🤖&nbsp;AI |
 | [CCNL Impiegati e Tecnici Agricoli — Confagricoltura/CIA/Coldiretti](impiegati-tecnici-agricoli.md) | circa 80.000 | giugno&nbsp;2024 | 74 su 74 | 🤖&nbsp;AI |
 | [CCNL Area Legno-Lapidei — Artigianato](legno-lapidei-artigianato-confartigianato.md) | 75.633 | marzo&nbsp;2024 | 203 su 203 | 🤖&nbsp;AI |
-| [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | 75.221 | settembre&nbsp;2021 | 14 su 90 | 📝&nbsp;Bozza |
+| [CCNL Dipendenti delle Farmacie Private](farmacie-private-h121.md) | 75.221 | settembre&nbsp;2021 | 14 su 91 | 📝&nbsp;Bozza |
 | [CCNL Dipendenti delle Farmacie Private - Farmacie rurali sussidiate](farmacie-rurali-sussidiate-h121.md) | 75.221 | settembre&nbsp;2021 | 12 su 70 | 📝&nbsp;Bozza |
-| [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | 72.740 | marzo&nbsp;2024 | 4 su 73 | 📝&nbsp;Bozza |
-| [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | 71.518 | maggio&nbsp;2025 | 12 su 150 | 📝&nbsp;Bozza |
+| [CCNL Distribuzione Cooperativa (ANCC-Coop / Confcooperative Consumo)](distribuzione-cooperativa-ancc.md) | 72.740 | marzo&nbsp;2024 | 4 su 77 | 📝&nbsp;Bozza |
+| [CCNL Attività Ferroviarie — AGENS](trasporto-ferroviario-agens.md) | 71.518 | maggio&nbsp;2025 | 13 su 152 | 📝&nbsp;Bozza |
 | [CCNL Edilizia PMI CONFAPI ANIEM](edilizia-pmi-confapi-aniem.md) | 69.707 | aprile&nbsp;2025 | 126 su 126 | 🤖&nbsp;AI |
 | [CCNL Grafici editoriali e affini industria (Assografici, AIE, ANES)](grafica-editoria-aieg.md) | 65.528 | dicembre&nbsp;2023 | 18 su 164 | 📝&nbsp;Bozza |
 | [CCNL Terziario Distribuzione e Servizi — Confesercenti](terziario-confesercenti.md) | 65.227 | marzo&nbsp;2024 | 256 su 256 | 🤖&nbsp;AI |
-| [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | 63.999 | giugno&nbsp;2024 | 24 su 128 | 📝&nbsp;Bozza |
+| [CCNL Scuole Private Laiche (ANINSEI-Assoscuola)](scuole-private-laiche-aninsei.md) | 63.999 | giugno&nbsp;2024 | 26 su 131 | 📝&nbsp;Bozza |
 | [CCNL per i lavoratori delle imprese produttrici, distributrici di energia elettrica (Elettricita Futura)](elettrico-elettricita-futura.md) | 60.735 | febbraio&nbsp;2025 | 12 su 246 | 📝&nbsp;Bozza |
 | [CCNL Cooperative e Consorzi Agricoli](cooperative-consorzi-agricoli.md) | circa 60.000 | luglio&nbsp;2024 | 19 su 141 | 📝&nbsp;Bozza |
 | [CCNL per il personale dipendente non dirigente delle imprese di assicurazione (ANIA)](assicurazioni-ania.md) | 57.281 | maggio&nbsp;2026 | 11 su 192 | 📝&nbsp;Bozza |

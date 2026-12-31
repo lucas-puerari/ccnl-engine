@@ -140,7 +140,7 @@
         "capability": "base_salary"
       },
       {
-        "kind": "missing",
+        "kind": "source",
         "capability": "sunday_holiday",
         "text": "Signed art. 59 c. 4, PDF p. 152: \"l'impresa ha facoltà di riconoscere, d'intesa con la lavo-\nratrice/lavoratore, in alternativa al compenso aggiun-\ntivo, altrettante giornate di permesso, da fruire compa-\ntibilmente con le esigenze di servizio.\" The three holidays are 25 April, 1 May and 2 June when coincident with Sunday. The installed Sunday-holiday rule computes the additional daily wage when banking is not agreed. DECLARED READING: absent worker consent, pay the additional day; at 3A1 the common 1/360 annual day is EUR 99.03, rather than zero. Source: https://az-apim-cne-sa-0002-lgc-we.azure-api.net/ricerca-api/ricerca/pubblica/accordi/scarica/accordi/221747 (sha256 f9b413d3c01fb0b7aa9d642d5f627b229f93a88b5e64e5325b24b339ff763b76)."
       },
@@ -259,7 +259,7 @@
               "section": "Art. 114 c. 15; Art. 108",
               "quote": "Il lavoro straordinario viene retribuito con la corresponsione di un compenso pari alla paga oraria calcolata secondo il comune criterio (1/360 della retribuzione annua per ogni giornata diviso 7,4)"
             },
-            "note": "Art. 114 c. 15 (p. 152) sets the paga oraria at 1/360 of the annual pay for each day divided by the daily hours; on the 13 monthly payments of additional_months the monthly pay is divided by 360 x daily hours / 13. The divisor applies to the monthly elements of time_supplements.hourly_base_method. Art. 108 c. 1 (p. 145) sets 37 ore e 30 minuti over five days, 7,5 hours a day: 360 x 7,5 / 13 = 207,69. The daily 7,5 is inferred from the weekly hours: the testo coordinato prints only the 7,4 in force from 1 July 2024.",
+            "note": "Art. 114 c. 15 (signed PDF p. 271) sets the paga oraria at 1/360 of the annual pay for each day divided by the daily hours; on the 13 monthly payments of additional_months the monthly pay is divided by 360 x daily hours / 13. The divisor applies to the monthly elements of time_supplements.hourly_base_method. Art. 108 c. 1 (signed PDF p. 255) sets 37 ore e 30 minuti over five days, 7,5 hours a day: 360 x 7,5 / 13 = 207,69. The daily 7,5 is inferred from the weekly hours: the testo coordinato prints only the 7,4 in force from 1 July 2024.",
             "transformation": "Divide 13 monthly payments by 360 days and 7.4 daily hours from July 2024; round the monthly divisor 360 x 7.4 / 13 to 204.92. The former 7.5 hours is inferred from the old 37.5 hour week."
           }
         },
@@ -282,7 +282,7 @@
               "section": "Art. 114 c. 15; Art. 108",
               "quote": "Il lavoro straordinario viene retribuito con la corresponsione di un compenso pari alla paga oraria calcolata secondo il comune criterio (1/360 della retribuzione annua per ogni giornata diviso 7,4)"
             },
-            "note": "Art. 114 c. 15 (p. 152) sets the paga oraria at 1/360 of the annual pay for each day divided by the daily hours; on the 13 monthly payments of additional_months the monthly pay is divided by 360 x daily hours / 13. The divisor applies to the monthly elements of time_supplements.hourly_base_method. Art. 108 c. 3 (p. 145) cuts the week to 37 hours from 1 July 2024, the 7,4 a day of art. 114 c. 15: 360 x 7,4 / 13 = 204,92.",
+            "note": "Art. 114 c. 15 (signed PDF p. 271) sets the paga oraria at 1/360 of the annual pay for each day divided by the daily hours; on the 13 monthly payments of additional_months the monthly pay is divided by 360 x daily hours / 13. The divisor applies to the monthly elements of time_supplements.hourly_base_method. Art. 108 c. 3 (signed PDF p. 255) cuts the week to 37 hours from 1 July 2024, the 7,4 a day of art. 114 c. 15: 360 x 7,4 / 13 = 204,92.",
             "transformation": "Divide 13 monthly payments by 360 days and 7.4 daily hours from July 2024; round the monthly divisor 360 x 7.4 / 13 to 204.92. The former 7.5 hours is inferred from the old 37.5 hour week."
           }
         }
@@ -19465,7 +19465,7 @@
     "effective_from": "2023-07-01",
     "effective_until": null,
     "source": "https://www.first-cisl.it/rinnovo-ccnl-bancari-2023/",
-    "source_hash": "6fc3deeb38d46b38cf38d78100fcfb371935f941cc9ad821b404ed49b1a47f5e",
+    "source_hash": "ea71979db1a154c7c97bab6d917209e4b0c2370751cf1564aaf1add1aaabf916",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },

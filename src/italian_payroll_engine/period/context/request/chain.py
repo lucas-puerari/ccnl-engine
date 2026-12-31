@@ -153,7 +153,7 @@ def _category_chain(
     )
     if increment_months is not None and request.seniority is not None:
         increment_months = max(
-            0, increment_months + request.seniority.step_months_adjustment
+            0, increment_months + (request.seniority.step_months_adjustment or 0)
         )
         if (
             contract.ccnl.parameters.seniority_increments.effective_from

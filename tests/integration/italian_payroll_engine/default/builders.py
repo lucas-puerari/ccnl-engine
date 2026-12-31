@@ -872,6 +872,31 @@ def _apprenticeship_credit(duration: int | None) -> PeriodInput:
     return _january(employment)
 
 
+def _assessed_step(adjustment: int | None) -> PeriodInput:
+    """Return a technologist with a step assessed or with a silent assessment.
+
+    Returns:
+        The April run of a university technologist in service since 2015.
+    """
+    start = date(2015, 1, 1)
+    employment = replace(
+        CONCIA_D2,
+        ccnl_id="universita-tecnologi-aran",
+        level_code="TECNOLOGO",
+        category=None,
+        seniority=SeniorityFact(
+            months=0,
+            as_of=start,
+            source=SenioritySource.EMPLOYER_RECORDS,
+            step_months_adjustment=adjustment,
+        ),
+        employment_period=EmploymentPeriod(start),
+    )
+    return regular_run(
+        4, employment=employment, facts=FACTS, opening_state=PeriodState.zero()
+    )
+
+
 def _staff_of_1979(earned: EarnedIncrements | None) -> PeriodInput:
     """Return the January run of an operaio of the Terme hired in 1975.
 
@@ -1448,6 +1473,9 @@ DEFAULT_CASES: Mapping[str, tuple[DefaultCase, ...]] = {
     ),
     "BonusEvent.agreement_signed_on": (
         _event_pair(_renewal(), _renewal(None), "agreement_signed_on"),
+    ),
+    "SeniorityFact.step_months_adjustment": (
+        DefaultCase(_assessed_step(0), _assessed_step(None)),
     ),
     "SeniorityFact.apprenticeship_months": (
         DefaultCase(

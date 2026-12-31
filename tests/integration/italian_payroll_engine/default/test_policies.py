@@ -500,6 +500,9 @@ _NAMES_NOT_SHOWN: dict[str, str] = {
     "NoticeIndemnityEvent.retirement_conditions_met": (
         "read as not met, the ordinary case: a notice names the fact and blocks nothing"
     ),
+    "SeniorityFact.step_months_adjustment": (
+        "a notice names it: the step is paid as after a positive assessment"
+    ),
     "SeniorityFact.apprenticeship_months": (
         "a notice names it: the increments of the service alone are paid"
     ),

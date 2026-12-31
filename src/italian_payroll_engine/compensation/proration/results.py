@@ -17,7 +17,7 @@ if TYPE_CHECKING:
 
     from italian_payroll_engine.capability.rule.services import Rule
     from italian_payroll_engine.compensation.element.types import MonthlyPayChain
-    from italian_payroll_engine.compensation.proration.hourly import HourlyBasis
+    from italian_payroll_engine.compensation.proration.hourly.models import HourlyBasis
     from italian_payroll_engine.compensation.proration.rules import MonthProration
     from italian_payroll_engine.provenance.source.models import SourceLocation
 

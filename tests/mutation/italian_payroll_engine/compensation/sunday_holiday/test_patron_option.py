@@ -11,7 +11,7 @@ import pytest
 
 from italian_payroll_engine.agreement.facade import TaxSector
 from italian_payroll_engine.catalog.loaders import load_ccnl
-from italian_payroll_engine.compensation.sunday_holiday.coincidence import (
+from italian_payroll_engine.compensation.sunday_holiday.coincidence.rules import (
     patron_holiday,
 )
 from italian_payroll_engine.employer.inputs import EmployerProfile, Headcount

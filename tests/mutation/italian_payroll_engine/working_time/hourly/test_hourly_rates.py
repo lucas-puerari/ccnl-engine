@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from italian_payroll_engine.agreement.validity.rules import TimeSeries, ValidityPeriod
 from italian_payroll_engine.compensation.allowance.models import Allowance
-from italian_payroll_engine.compensation.element.indemnity import hourly_month
+from italian_payroll_engine.compensation.element.indemnity.rules import hourly_month
 from italian_payroll_engine.compensation.element.types import MonthlyPayChain
 from italian_payroll_engine.errors import MissingRuleError
 from italian_payroll_engine.variable_pay.travel.terms import TravelTerms

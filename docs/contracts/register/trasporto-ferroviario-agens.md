@@ -10,7 +10,7 @@
 | **Lavoratori** | 71.518 |
 | **Versione delle regole** | `2026.2` |
 | **Verifica** | 📝 Bozza |
-| **Clausole con risposta** | 12 su 150 |
+| **Clausole con risposta** | 13 su 152 |
 
 [← Scheda del contratto](../trasporto-ferroviario-agens.md)
 

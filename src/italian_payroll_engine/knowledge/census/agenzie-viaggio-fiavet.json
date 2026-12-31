@@ -3,6 +3,21 @@
   "ccnl_id": "agenzie-viaggio-fiavet",
   "requirements": [
     {
+      "id": "absence_deduction_unpaid_day",
+      "institute": "absence_deduction",
+      "variant": "unpaid_day",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articolo 145"
+      },
+      "discriminant": "unpaid_day",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.absence_rules",
+      "calculation": "absence_deduction",
+      "state": "absent",
+      "scenarios": [],
+      "remediation": "Derived source does not unlock day posting. March 2026 level 4: EUR 1640.69 / 26 = EUR 63.10, versus the rejected day. Hourly deduction is unchanged at EUR 9.54 for a 40-hour week."
+    },
+    {
       "id": "additional_months_supplementary_conguaglio",
       "institute": "additional_months",
       "variant": "supplementary_conguaglio",
@@ -659,9 +674,11 @@
       "discriminant": "holiday_40",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[holiday-26.71]"
+      ],
+      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
     },
     {
       "id": "overtime_multiperiod_exemption",
@@ -704,9 +721,11 @@
       "discriminant": "night_50",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[night-28.62]"
+      ],
+      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
     },
     {
       "id": "overtime_part_time_supplementary_30",
@@ -749,9 +768,11 @@
       "discriminant": "weekday_30",
       "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands",
       "calculation": "src/italian_payroll_engine: overtime",
-      "state": "unverified",
-      "scenarios": [],
-      "remediation": "Bundle rule at src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.time_supplements.overtime_bands needs an exact collected scenario checking the signed text values and all variant conditions."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_overtime_bands[weekday-24.80]"
+      ],
+      "remediation": "Recheck the signed clause on amendment; caller classifies the hours, excluding regular night shifts and seasonal rest elections."
     },
     {
       "id": "paid_permits_annual_104",
@@ -1889,11 +1910,15 @@
         "section": "Articolo 166"
       },
       "discriminant": "carenza_60",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.injury",
       "calculation": "src/italian_payroll_engine: workplace_injury",
-      "state": "absent",
-      "scenarios": [],
-      "remediation": "Implement 100% accident day and 60% following three days; collect exact test."
+      "state": "implemented",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_employer_waiting_pay_and_insurer_advance[9-0.00-0.00]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_employer_waiting_pay_and_insurer_advance[10-37.86-0.00]",
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_employer_waiting_pay_and_insurer_advance[12-113.59-0.00]"
+      ],
+      "remediation": "Recheck the signed clause on amendment."
     },
     {
       "id": "workplace_injury_inail_advance",
@@ -1904,11 +1929,28 @@
         "section": "Articolo 168"
       },
       "discriminant": "inail_advance",
-      "rule": "",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.injury",
       "calculation": "src/italian_payroll_engine: workplace_injury",
       "state": "absent",
+      "scenarios": [
+        "tests/knowledge/italian_payroll_engine/absence/test_fiavet_service_gaps_text.py::test_employer_waiting_pay_and_insurer_advance[13-113.59-44.51]"
+      ],
+      "remediation": "The full INAIL indemnity is advanced only for permanent staff. INAIL authorization, reimbursement and recovery of refused amounts (installments or final-pay balance) are not modelled; one refused day in March 2026 exposes EUR 44.51."
+    },
+    {
+      "id": "workplace_injury_shared_retention",
+      "institute": "workplace_injury",
+      "variant": "shared_retention",
+      "source": {
+        "document_id": "fiavet-2019-07-24",
+        "section": "Articoli 169-170"
+      },
+      "discriminant": "shared_retention",
+      "rule": "src/italian_payroll_engine/knowledge/agreement/agenzie-viaggio-fiavet.json#work_rules.insured_absence.injury",
+      "calculation": "workplace_injury",
+      "state": "absent",
       "scenarios": [],
-      "remediation": "Implement advance INAIL benefit and recover if refused; collect exact test."
+      "remediation": "Count sickness and injury together for calendar-year 180-day job protection, outside probation and notice, capped at season or engagement for fixed-term. Support employee-requested certified unpaid extension up to 120 days with no accrual, on the art. 170 conditions. No employer pay during extension; a rejected protected day risks loss of employment."
     }
   ]
 }

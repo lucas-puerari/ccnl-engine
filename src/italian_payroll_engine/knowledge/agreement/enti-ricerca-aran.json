@@ -48,7 +48,7 @@
       },
       {
         "document_id": "aranagenzia-it-wp-content-uploads-2024-07-ccnl-scuola-2006-2009-pdf",
-        "title": "CCNL Scuola 2006-2009, still in force for ferie (art. 13), malattia (art. 17) and tredicesima (art. 80).",
+        "title": "CCNL Scuola 2006-2009 (School section; comparator only for the thirteenth-month cutoff).",
         "kind": "altro",
         "url": "https://www.aranagenzia.it/wp-content/uploads/2024/07/CCNL-SCUOLA-2006-2009.pdf",
         "pages": [],
@@ -65,7 +65,31 @@
     "workers_estimate": "1254737",
     "public_pension_fund": "ctps",
     "public_life_insurance": false,
-    "public_tfr_administrator_varies": true
+    "public_tfr_administrator_varies": true,
+    "public_end_of_service_items": [
+      {
+        "codes": [
+          "ind_ente"
+        ],
+        "tfr_only": false,
+        "provenance": {
+          "status": "derived",
+          "location": {
+            "source_document": {
+              "document_id": "aran-ricerca-raccolta-2017",
+              "title": "Raccolta sistematica delle disposizioni contrattuali delle Istituzioni di ricerca e sperimentazione, gennaio 2017",
+              "kind": "amministrazione",
+              "url": "https://www.aranagenzia.it/wp-content/uploads/2024/09/Ricerca_Raccolta-sistematica_Gennaio-2017_s1.pdf",
+              "sha256": "371e335f0501d71fa7854ff3f404cc375ecf4e44ca322f8c004be68217d6a60a"
+            },
+            "section": "CCNL 21/02/2002 art. 71(3)",
+            "page": "101",
+            "quote": "L’indennità di Ente, atteso il suo carattere di stabilità, è considerata utile ai fini dell’indennità premio di fine servizio e del trattamento di fine rapporto."
+          },
+          "transformation": "Common end-of-service pay, not TFR-only. The original signed agreement gives the same wording at p. 63. The employer supplies the local amount as IndividualElement with code ind_ente."
+        }
+      }
+    ]
   },
   "parameters": {
     "foreign_iis_deduction": {
@@ -2410,25 +2434,24 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-scuola-2006-2009",
-            "title": "CCNL Comparto Scuola 2006-2009, 29 novembre 2007",
-            "kind": "associazione",
-            "url": "https://usrfvg.regione.fvg.it/export/sites/default/USRFVG/allegati/archivio_file/TS/2016/CCNL_scuola_2006_2009.pdf",
-            "published_on": "2007-11-29",
-            "sha256": "4c7b272d8a2987c239d5f77e27af429c55096b71c8fa198265bac549f348dbf6"
+            "document_id": "dlcps-263-1946-art7",
+            "title": "D.Lgs.C.P.S. 25 ottobre 1946, n. 263, art. 7 (tredicesima mensilità dei personali statali), testo vigente",
+            "kind": "legge",
+            "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo.del.capo.provvisorio.dello.stato:1946-10-25;263~art7",
+            "published_on": "1946-10-25",
+            "sha256": "504b1aa30efcf760a84efcf5ee38f0d3a53bbc08b2a63671e165ad7c1fafafe0"
           },
-          "section": "Art. 80 c. 4 (tredicesima mensilità)",
-          "quote": "la tredicesima è dovuta in ragione di un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore a 15 giorni.",
-          "page": "52"
+          "section": "Art. 7",
+          "quote": "In caso di servizio prestato per un periodo inferiore all'anno la gratificazione stessa è dovuta in ragione di un dodicesimo per ogni mese di servizio prestato o frazione di mese superiore ai quindici giorni"
         },
         "extraction": {
           "method": "ai",
-          "model": "claude-opus-5-5",
-          "extraction_timestamp": "2026-10-12T07:59:31Z",
+          "model": "claude-opus-5-6",
+          "extraction_timestamp": "2026-12-30T23:15:25Z",
           "verification_status": "unverified",
-          "effective_from": "2007-11-29"
+          "effective_from": "1946-10-25"
         },
-        "note": "Kept in force by the CCNL Istruzione e Ricerca 2022-2024 of 23 December 2025, art. 1 c. 13 ('continuano a trovare applicazione [...] i CCNL dei precedenti comparti'). Copy of the ARAN text hosted by the USR Friuli Venezia Giulia. Scuola section only."
+        "note": "Declared reading: the agreements of this subsector give the thirteenth without a rule for part of a year, so the rule of the law on the State staff applies. The School agreement of 29 November 2007 (art. 80 c. 4) has the same threshold."
       }
     }
   },
@@ -4434,7 +4457,7 @@
       },
       {
         "kind": "info",
-        "text": "ALLOWANCES: the indennità di valorizzazione professionale of levels I-III is a fixed allowance for 13 mensilità (IND_VALORIZZAZIONE). The monthly quota of the indennità di Ente of levels IV-VIII is set by the integrative bargaining of each body (CCNL 7/4/2006 art. 14 c. 2: 'La quota mensile dell'indennità di ente, stabilita in sede di contrattazione integrativa [...] è definita in ciascun Ente'; sha256 86188afeb4c34f78a88cc719a7ef23d89e4f8b421e4ff92c33e92e5ac15b2023, p. 15): a fact of the employer, which the caller states; the national tables only raise its annual amount."
+        "text": "ALLOWANCES: the indennità di valorizzazione professionale of levels I-III is a fixed allowance for 13 mensilità (IND_VALORIZZAZIONE). The monthly quota of the indennità di Ente of levels IV-VIII is set by the integrative bargaining of each body (CCNL 7/4/2006 art. 14 c. 2: 'La quota mensile dell'indennità di ente, stabilita in sede di contrattazione integrativa [...] è definita in ciascun Ente'; sha256 86188afeb4c34f78a88cc719a7ef23d89e4f8b421e4ff92c33e92e5ac15b2023, p. 15): a fact of the employer, which the caller states as IndividualElement with code ind_ente; the national tables only raise its annual amount."
       },
       {
         "kind": "info",
@@ -4477,7 +4500,7 @@
     "effective_from": "2024-01-01",
     "effective_until": null,
     "source": "https://www.aranagenzia.it/wp-content/uploads/2026/07/2026_07_01_CCNL_C_IR_2025-2027.pdf",
-    "source_hash": "e5a530327c870d4fbde61fd47acc0acdb55b8cefe6e85e81c0a56b953ae0ec61",
+    "source_hash": "7816e3378c12833d51ac2c5de583ba366bae2694d6ba64be1fbd0638b611be0a",
     "published_at": "2026-09-07",
     "source_type": "official_primary"
   },

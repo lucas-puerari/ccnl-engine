@@ -3277,7 +3277,7 @@
     "effective_from": "2024-01-01",
     "effective_until": "2026-12-31",
     "source": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
-    "source_hash": "c08b5e3d775ad76c29592428ec0689c080fd6de2c7a7da78dfdbe74efa0ba44a",
+    "source_hash": "366b74015cdbbe5587f5725cc405984d3c5479dc8f7c2ec0af27b40d52278977",
     "published_at": "2026-09-07",
     "source_type": "contracting_party"
   },
@@ -3829,19 +3829,24 @@
         "status": "derived",
         "location": {
           "source_document": {
-            "document_id": "ccnl-trasporto-ferroviario-agens-2025",
-            "title": "CCNL Attività Ferroviarie AGENS 2025",
-            "kind": "tabella_retributiva",
-            "url": "https://ilccnl.it/ccnl/ferrovie/ferrovie-attivita-ferroviarie/tabelleretributive"
+            "document_id": "ccnl-mobilita-area-af-2025-05-22",
+            "title": "CCNL della Mobilità/Area contrattuale Attività Ferroviarie del 22 maggio 2025 (OrSA Ferrovie)",
+            "kind": "associazione",
+            "url": "https://www.sindacatoorsa.it/orsa_ferrovie/ultimora/anno2025/contratto_mobilita_area_af_22.05.2025.pdf",
+            "published_on": "2025-05-22",
+            "sha256": "07e476515e9517bf2ad8b89fa352b6ac9a9aee5d7764946755945cf9e929c224"
           },
-          "section": "Art. orario di lavoro"
+          "section": "Art. 68 point 6",
+          "page": "118",
+          "quote": "La retribuzione giornaliera e oraria si ottiene dividendo rispettivamente per 26 e per 160 la retribuzione mensile"
         },
         "extraction": {
           "method": "manual",
           "extraction_timestamp": "2026-09-08T00:00:00",
           "verification_status": "unverified",
           "effective_from": "2025-05-22"
-        }
+        },
+        "note": "Art. 68 limits the base to point 1.1 and point 1.2(d). A general unpaid-day posting clause was not located. Any use for a deduction must exclude other remuneration."
       }
     },
     "leave_rules": {
@@ -3887,12 +3892,17 @@
             "steps": [
               {
                 "day_from": 275,
-                "day_until": 366,
+                "day_until": null,
                 "integration_rate": "0.80"
               }
             ]
           }
-        ]
+        ],
+        "hospital_comporto": {
+          "more_than_days": 20,
+          "max_days": 1096,
+          "pay_as_other_days": true
+        }
       },
       "provenance": {
         "status": "verified",
@@ -3920,7 +3930,7 @@
           "verification_status": "verified",
           "review_id": "2026-10-31-ai-sickness-comporto"
         },
-        "note": "Not modelled: the comporto of 15 months, the extension paid 50%, when the illness in progress at its end lasts more than 40 days; the continuous hospital stays over 20 days left out of the comporto; the 30 months in 36 of the serious illnesses of p. 8 (100% for 18 months, 70% for 12); the absences of p. 10 (organ donation, pregnancy) left out of the 12 months."
+        "note": "Art. 31(6), signed May 2025, PDF p. 83: “dovute ai periodi di degenza ospedaliera continuativa di durata superiore a 20 giorni.” Exclude all days of each qualifying stay from retention; 1096 is only the largest possible size of the 36-month window, not a contractual cap. Keep the ordinary pay count and, on the more favourable reading of pay during job protection, continue the final 80% band while the hospital exclusion preserves protection. Still not modelled: 15 months at 50% in the final 3 months if the episode ongoing at the ordinary limit lasts more than 40 days; severe illness 30 months in 36 (100% for 18 months, then 70% for 12); organ donation and pregnancy/puerperium exclusions."
       }
     },
     "notice": {
